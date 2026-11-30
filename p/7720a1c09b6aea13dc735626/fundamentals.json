@@ -1,0 +1,1154 @@
+{
+ "updated": "2026-12-01",
+ "unit": "million EGP unless stated",
+ "source_note": "Mubasher annual statements, latest and previous fiscal year; own calculations marked calc/approx",
+ "s": {
+  "ADIB": {
+   "kind": "bank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "nii": 20152.34,
+     "interest_expense": 29110.12,
+     "interest_income": 49262.46,
+     "earning_assets_approx": 331519.11,
+     "nim_approx_pct": 6.91,
+     "cost_to_income_pct": 19.67,
+     "roe_pct": 36.39,
+     "gross_loans": 159499.09,
+     "loan_loss_allowance": 7450.53
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "nii": 15252.65,
+     "interest_expense": 21691.84,
+     "interest_income": 36944.49,
+     "earning_assets_approx": 251619.30000000002,
+     "nim_approx_pct": 7.5,
+     "cost_to_income_pct": 19.83,
+     "roe_pct": 39.24,
+     "gross_loans": 104386.72,
+     "loan_loss_allowance": 6664.92
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/ADIB/fundamental-analysis",
+   "missing": [
+    "npl_ratio (not published; stage3 proxy only where listed)"
+   ],
+   "flags": [],
+   "capital_adequacy": {
+    "pct": 19.5,
+    "asof": "2026-09-30",
+    "prev_pct": 19.44,
+    "prev_asof": "2025-12-31",
+    "basis": "Basel II",
+    "src": "https://www.adib.eg/media/102269/ADIBConsalidatedQ32026-English.pdf",
+    "page": 17
+   },
+   "stage3_proxy": {
+    "stage3": 4481313,
+    "total_financing": 230762234,
+    "pct": 1.94,
+    "asof": "2026-09-30",
+    "prev_pct": 2.59,
+    "prev_asof": "2025-12-31",
+    "unit": "thousand EGP",
+    "note": "IFRS9 stage 3 share of total financing (own calc), not a published NPL ratio",
+    "src": "https://www.adib.eg/media/102269/ADIBConsalidatedQ32026-English.pdf",
+    "page": 10
+   }
+  },
+  "AMIA": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": -1811.79,
+     "capex": 17.2,
+     "fcf": -1828.99,
+     "interest_expense": null,
+     "ebit": 446.31,
+     "ebitda": 456.32,
+     "total_debt": 6640.46,
+     "cash": 734.56,
+     "net_debt": 5905.9,
+     "net_debt_ebitda": 12.94,
+     "interest_cover_mubasher": null
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": -607.86,
+     "capex": 10.85,
+     "fcf": -618.71,
+     "interest_expense": null,
+     "ebit": 275.58,
+     "ebitda": 284.69,
+     "total_debt": 4843.75,
+     "cash": 556.22,
+     "net_debt": 4287.53,
+     "net_debt_ebitda": 15.06,
+     "interest_cover_mubasher": null
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/AMIA/fundamental-analysis",
+   "missing": [
+    "interest_cover_mubasher@2024-12-31",
+    "interest_cover_mubasher@2025-12-31"
+   ],
+   "flags": []
+  },
+  "AMOC": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": -403.46,
+     "capex": 354.71,
+     "fcf": -758.17,
+     "interest_expense": null,
+     "ebit": 2795.7,
+     "ebitda": 2907.95,
+     "total_debt": 36.44,
+     "cash": 2059.91,
+     "net_debt": -2023.47,
+     "net_debt_ebitda": -0.7,
+     "interest_cover_mubasher": null
+    },
+    {
+     "end": "2023-12-31",
+     "months": 12,
+     "ocf": 2529.06,
+     "capex": 163.46,
+     "fcf": 2365.6,
+     "interest_expense": null,
+     "ebit": 1205.31,
+     "ebitda": 1303.65,
+     "total_debt": 11.65,
+     "cash": 2966.06,
+     "net_debt": -2954.41,
+     "net_debt_ebitda": -2.27,
+     "interest_cover_mubasher": null
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/AMOC/fundamental-analysis",
+   "missing": [
+    "interest_cover_mubasher@2023-12-31",
+    "interest_cover_mubasher@2024-12-31"
+   ],
+   "flags": [
+    "latest annual on Mubasher is older than FY2025"
+   ]
+  },
+  "ARCC": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 3819.37,
+     "capex": 329.89,
+     "fcf": 3489.48,
+     "interest_expense": 49.84,
+     "ebit": 4727.27,
+     "ebitda": 4986.36,
+     "total_debt": 1135.11,
+     "cash": 3459.39,
+     "net_debt": -2324.28,
+     "net_debt_ebitda": -0.47,
+     "interest_cover_calc": 94.85,
+     "interest_cover_mubasher": 94.85
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 1412.14,
+     "capex": 206.54,
+     "fcf": 1205.6,
+     "interest_expense": 91.19,
+     "ebit": 1837.31,
+     "ebitda": 2058.87,
+     "total_debt": 766.18,
+     "cash": 1687.06,
+     "net_debt": -920.88,
+     "net_debt_ebitda": -0.45,
+     "interest_cover_calc": 20.15,
+     "interest_cover_mubasher": 20.15
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/ARCC/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "BONY": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 578.01,
+     "capex": 0.9,
+     "fcf": 577.11,
+     "interest_expense": 328.77,
+     "ebit": 2772.97,
+     "ebitda": 2778.47,
+     "total_debt": 981.8,
+     "cash": 301.57,
+     "net_debt": 680.23,
+     "net_debt_ebitda": 0.24,
+     "interest_cover_calc": 8.43,
+     "interest_cover_mubasher": 8.43
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/BONY/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "CPCI": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 395.18,
+     "capex": null,
+     "fcf": null,
+     "interest_expense": 24.73,
+     "ebit": 785.29,
+     "ebitda": 814.38,
+     "total_debt": 177.5,
+     "cash": 60.1,
+     "net_debt": 117.4,
+     "net_debt_ebitda": 0.14,
+     "interest_cover_calc": 31.75,
+     "interest_cover_mubasher": null
+    },
+    {
+     "end": "2021-12-31",
+     "months": 12,
+     "ocf": 161.8,
+     "capex": null,
+     "fcf": null,
+     "interest_expense": null,
+     "ebit": 199.72,
+     "ebitda": 197.47,
+     "total_debt": 223.34,
+     "cash": 114.96,
+     "net_debt": 108.38,
+     "net_debt_ebitda": 0.55,
+     "interest_cover_mubasher": null
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/CPCI/fundamental-analysis",
+   "missing": [
+    "fcf@2021-12-31",
+    "fcf@2024-12-31",
+    "interest_cover_mubasher@2021-12-31",
+    "interest_cover_mubasher@2024-12-31"
+   ],
+   "flags": [
+    "latest annual on Mubasher is older than FY2025"
+   ]
+  },
+  "EFID": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": null,
+     "capex": null,
+     "fcf": null,
+     "interest_expense": null,
+     "ebit": null,
+     "ebitda": null,
+     "total_debt": 5001.05,
+     "cash": 4162.12,
+     "net_debt": 838.93,
+     "interest_cover_mubasher": 6.3
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": null,
+     "capex": null,
+     "fcf": null,
+     "interest_expense": null,
+     "ebit": null,
+     "ebitda": null,
+     "total_debt": 3701.88,
+     "cash": 1324.16,
+     "net_debt": 2377.72,
+     "interest_cover_mubasher": 5.76
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/EFID/fundamental-analysis",
+   "missing": [
+    "ebitda@2024-12-31",
+    "ebitda@2025-12-31",
+    "fcf@2024-12-31",
+    "fcf@2025-12-31",
+    "net_debt_ebitda@2024-12-31",
+    "net_debt_ebitda@2025-12-31"
+   ],
+   "flags": []
+  },
+  "EFIH": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 1685.46,
+     "capex": 160.08,
+     "fcf": 1525.38,
+     "interest_expense": 31.02,
+     "ebit": 2538.65,
+     "ebitda": 2649.82,
+     "total_debt": 46.16,
+     "cash": 2847.85,
+     "net_debt": -2801.69,
+     "net_debt_ebitda": -1.06,
+     "interest_cover_calc": 81.84,
+     "interest_cover_mubasher": 81.84
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 571.18,
+     "capex": 2.0,
+     "fcf": 569.18,
+     "interest_expense": 114.39,
+     "ebit": 1846.37,
+     "ebitda": 1935.11,
+     "total_debt": 113.88,
+     "cash": 2285.28,
+     "net_debt": -2171.4,
+     "net_debt_ebitda": -1.12,
+     "interest_cover_calc": 16.14,
+     "interest_cover_mubasher": 16.14
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/EFIH/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "EGAL": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 6430.3,
+     "capex": 1015.37,
+     "fcf": 5414.93,
+     "interest_expense": 5.57,
+     "ebit": 13467.38,
+     "ebitda": null,
+     "ebitda_note": "depreciation not shown, EBITDA unreliable",
+     "total_debt": 0,
+     "cash": null,
+     "net_debt": null,
+     "interest_cover_calc": 2417.84,
+     "interest_cover_mubasher": 417.33
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 10927.43,
+     "capex": 1036.96,
+     "fcf": 9890.47,
+     "interest_expense": 107.36,
+     "ebit": 17312.92,
+     "ebitda": null,
+     "ebitda_note": "depreciation not shown, EBITDA unreliable",
+     "total_debt": 0,
+     "cash": null,
+     "net_debt": null,
+     "interest_cover_calc": 161.26,
+     "interest_cover_mubasher": 340.74
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/EGAL/fundamental-analysis",
+   "missing": [
+    "ebitda@2024-12-31",
+    "ebitda@2025-12-31",
+    "net_debt_ebitda@2024-12-31",
+    "net_debt_ebitda@2025-12-31"
+   ],
+   "flags": [
+    "interest cover differs between own calc (2417.84) and Mubasher (417.33) @2025-12-31",
+    "interest cover differs between own calc (161.26) and Mubasher (340.74) @2024-12-31"
+   ]
+  },
+  "ETEL": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 37623.55,
+     "capex": 1837.86,
+     "fcf": 35785.69,
+     "interest_expense": 13753.38,
+     "ebit": 28768.67,
+     "ebitda": null,
+     "ebitda_note": "depreciation not shown, EBITDA unreliable",
+     "total_debt": 75106.31,
+     "cash": 8312.47,
+     "net_debt": 66793.84,
+     "interest_cover_calc": 2.09,
+     "interest_cover_mubasher": 2.09
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 21520.22,
+     "capex": 6186.35,
+     "fcf": 15333.87,
+     "interest_expense": 16348.18,
+     "ebit": 18102.23,
+     "ebitda": null,
+     "ebitda_note": "depreciation not shown, EBITDA unreliable",
+     "total_debt": 82315.84,
+     "cash": 8279.24,
+     "net_debt": 74036.6,
+     "interest_cover_calc": 1.11,
+     "interest_cover_mubasher": 1.11
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/ETEL/fundamental-analysis",
+   "missing": [
+    "ebitda@2024-12-31",
+    "ebitda@2025-12-31",
+    "net_debt_ebitda@2024-12-31",
+    "net_debt_ebitda@2025-12-31"
+   ],
+   "flags": []
+  },
+  "FAIT": {
+   "kind": "bank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "nii": 11621.43,
+     "interest_expense": 21111.3,
+     "interest_income": 32732.73,
+     "earning_assets_approx": 247802.57,
+     "nim_approx_pct": 4.86,
+     "cost_to_income_pct": 37.49,
+     "roe_pct": 10.67,
+     "gross_loans": 19173.48,
+     "loan_loss_allowance": 3676.07
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "nii": 11116.29,
+     "interest_expense": 19033.49,
+     "interest_income": 30149.77,
+     "earning_assets_approx": 230907.68,
+     "nim_approx_pct": 5.57,
+     "cost_to_income_pct": 18.06,
+     "roe_pct": 30.35,
+     "gross_loans": 14705.61,
+     "loan_loss_allowance": 175.92
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/FAIT/fundamental-analysis",
+   "missing": [
+    "npl_ratio (not published; stage3 proxy only where listed)"
+   ],
+   "flags": [],
+   "capital_adequacy": null
+  },
+  "JUFO": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 777.59,
+     "capex": 2979.73,
+     "fcf": -2202.14,
+     "interest_expense": 1168.79,
+     "ebit": 3566.14,
+     "ebitda": 4043.65,
+     "total_debt": 7104.47,
+     "cash": 1091.76,
+     "net_debt": 6012.71,
+     "net_debt_ebitda": 1.49,
+     "interest_cover_calc": 3.05,
+     "interest_cover_mubasher": 3.05
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 2274.84,
+     "capex": 2356.92,
+     "fcf": -82.08,
+     "interest_expense": 596.43,
+     "ebit": 4692.98,
+     "ebitda": 5034.24,
+     "total_debt": 3826.56,
+     "cash": 1811.24,
+     "net_debt": 2015.32,
+     "net_debt_ebitda": 0.4,
+     "interest_cover_calc": 7.87,
+     "interest_cover_mubasher": 7.87
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/JUFO/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "LCSW": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": -195.98,
+     "capex": 466.76,
+     "fcf": -662.74,
+     "interest_expense": 280.96,
+     "ebit": 842.16,
+     "ebitda": 1075.56,
+     "total_debt": 1739.16,
+     "cash": 313.95,
+     "net_debt": 1425.21,
+     "net_debt_ebitda": 1.33,
+     "interest_cover_calc": 3.0,
+     "interest_cover_mubasher": 3.0
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 537.08,
+     "capex": 284.96,
+     "fcf": 252.12,
+     "interest_expense": 79.94,
+     "ebit": 1158.76,
+     "ebitda": 1333.74,
+     "total_debt": 1061.98,
+     "cash": 352.23,
+     "net_debt": 709.75,
+     "net_debt_ebitda": 0.53,
+     "interest_cover_calc": 14.5,
+     "interest_cover_mubasher": 14.5
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/LCSW/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "MCQE": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 2900.48,
+     "capex": 213.0,
+     "fcf": 2687.48,
+     "interest_expense": 45.16,
+     "ebit": 3702.52,
+     "ebitda": 3856.16,
+     "total_debt": 254.62,
+     "cash": 2623.4,
+     "net_debt": -2368.78,
+     "net_debt_ebitda": -0.61,
+     "interest_cover_calc": 81.99,
+     "interest_cover_mubasher": 81.99
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 916.51,
+     "capex": 64.62,
+     "fcf": 851.89,
+     "interest_expense": 222.69,
+     "ebit": 541.0,
+     "ebitda": 681.44,
+     "total_debt": 807.73,
+     "cash": 516.67,
+     "net_debt": 291.06,
+     "net_debt_ebitda": 0.43,
+     "interest_cover_calc": 2.43,
+     "interest_cover_mubasher": 2.43
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/MCQE/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "MFPC": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 9685.39,
+     "capex": 5848.07,
+     "fcf": 3837.32,
+     "interest_expense": 89.82,
+     "ebit": 12960.33,
+     "ebitda": 15253.54,
+     "total_debt": 149.97,
+     "cash": 6279.44,
+     "net_debt": -6129.47,
+     "net_debt_ebitda": -0.4,
+     "interest_cover_calc": 144.29,
+     "interest_cover_mubasher": 2.63
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 8151.1,
+     "capex": 1275.99,
+     "fcf": 6875.11,
+     "interest_expense": 52.41,
+     "ebit": 7587.93,
+     "ebitda": 9807.18,
+     "total_debt": 191.58,
+     "cash": 6679.91,
+     "net_debt": -6488.33,
+     "net_debt_ebitda": -0.66,
+     "interest_cover_calc": 144.78,
+     "interest_cover_mubasher": 2.24
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/MFPC/fundamental-analysis",
+   "missing": [],
+   "flags": [
+    "interest cover differs between own calc (144.29) and Mubasher (2.63) @2025-12-31",
+    "interest cover differs between own calc (144.78) and Mubasher (2.24) @2024-12-31"
+   ]
+  },
+  "MILS": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": -71.41,
+     "capex": null,
+     "fcf": null,
+     "interest_expense": null,
+     "ebit": 75.36,
+     "ebitda": 87.51,
+     "total_debt": 0,
+     "cash": 37.0,
+     "net_debt": -37.0,
+     "net_debt_ebitda": -0.42,
+     "interest_cover_mubasher": null
+    },
+    {
+     "end": "2023-12-31",
+     "months": 12,
+     "ocf": 144.42,
+     "capex": null,
+     "fcf": null,
+     "interest_expense": null,
+     "ebit": 85.43,
+     "ebitda": 96.61,
+     "total_debt": 0,
+     "cash": 67.55,
+     "net_debt": -67.55,
+     "net_debt_ebitda": -0.7,
+     "interest_cover_mubasher": 1.69
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/MILS/fundamental-analysis",
+   "missing": [
+    "fcf@2023-12-31",
+    "fcf@2024-12-31",
+    "interest_cover_mubasher@2024-12-31"
+   ],
+   "flags": [
+    "latest annual on Mubasher is older than FY2025"
+   ]
+  },
+  "MPCI": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": -78.45,
+     "capex": null,
+     "fcf": null,
+     "interest_expense": null,
+     "ebit": 588.54,
+     "ebitda": 735.69,
+     "total_debt": 83.98,
+     "cash": 424.65,
+     "net_debt": -340.67,
+     "net_debt_ebitda": -0.46,
+     "interest_cover_mubasher": null
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 18.31,
+     "capex": null,
+     "fcf": null,
+     "interest_expense": null,
+     "ebit": 461.77,
+     "ebitda": 548.2,
+     "total_debt": 107.71,
+     "cash": 553.61,
+     "net_debt": -445.9,
+     "net_debt_ebitda": -0.81,
+     "interest_cover_mubasher": null
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/MPCI/fundamental-analysis",
+   "missing": [
+    "fcf@2024-12-31",
+    "fcf@2025-12-31",
+    "interest_cover_mubasher@2024-12-31",
+    "interest_cover_mubasher@2025-12-31"
+   ],
+   "flags": []
+  },
+  "MTIE": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 516.62,
+     "capex": 132.73,
+     "fcf": 383.89,
+     "interest_expense": 57.03,
+     "ebit": 1465.91,
+     "ebitda": 1497.67,
+     "total_debt": 215.47,
+     "cash": 936.18,
+     "net_debt": -720.71,
+     "net_debt_ebitda": -0.48,
+     "interest_cover_calc": 25.7,
+     "interest_cover_mubasher": 25.7
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": -8.37,
+     "capex": 140.43,
+     "fcf": -148.8,
+     "interest_expense": 66.76,
+     "ebit": 1223.37,
+     "ebitda": 1247.0,
+     "total_debt": 171.93,
+     "cash": 637.1,
+     "net_debt": -465.17,
+     "net_debt_ebitda": -0.37,
+     "interest_cover_calc": 18.32,
+     "interest_cover_mubasher": 18.33
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/MTIE/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "OLFI": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 714.73,
+     "capex": 88.55,
+     "fcf": 626.18,
+     "interest_expense": 326.6,
+     "ebit": 1397.05,
+     "ebitda": 1491.03,
+     "total_debt": 3410.26,
+     "cash": 1095.89,
+     "net_debt": 2314.37,
+     "net_debt_ebitda": 1.55,
+     "interest_cover_calc": 4.28,
+     "interest_cover_mubasher": 4.28
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": -573.07,
+     "capex": 218.99,
+     "fcf": -792.06,
+     "interest_expense": 371.63,
+     "ebit": 1785.76,
+     "ebitda": 1852.54,
+     "total_debt": 1745.29,
+     "cash": 250.27,
+     "net_debt": 1495.02,
+     "net_debt_ebitda": 0.81,
+     "interest_cover_calc": 4.81,
+     "interest_cover_mubasher": 4.81
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/OLFI/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "ORAS": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 461.6,
+     "capex": 52.3,
+     "fcf": 409.3,
+     "interest_expense": 120.9,
+     "ebit": 272.2,
+     "ebitda": 305.0,
+     "total_debt": 314.9,
+     "cash": 1369.7,
+     "net_debt": -1054.8,
+     "net_debt_ebitda": -3.46,
+     "interest_cover_calc": 2.25,
+     "interest_cover_mubasher": 1.08
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 645.2,
+     "capex": 75.1,
+     "fcf": 570.1,
+     "interest_expense": 110.9,
+     "ebit": 120.1,
+     "ebitda": 151.5,
+     "total_debt": 313.2,
+     "cash": 1041.3,
+     "net_debt": -728.1,
+     "net_debt_ebitda": -4.81,
+     "interest_cover_calc": 1.08,
+     "interest_cover_mubasher": 3.8
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/ORAS/fundamental-analysis",
+   "missing": [],
+   "flags": [
+    "interest cover differs between own calc (2.25) and Mubasher (1.08) @2025-12-31",
+    "interest cover differs between own calc (1.08) and Mubasher (3.8) @2024-12-31"
+   ]
+  },
+  "ORWE": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 3191.17,
+     "capex": 974.46,
+     "fcf": 2216.71,
+     "interest_expense": 535.53,
+     "ebit": 2298.76,
+     "ebitda": 2433.82,
+     "total_debt": 7469.16,
+     "cash": 5930.13,
+     "net_debt": 1539.03,
+     "net_debt_ebitda": 0.63,
+     "interest_cover_calc": 4.29,
+     "interest_cover_mubasher": 4.29
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 1910.11,
+     "capex": 786.46,
+     "fcf": 1123.65,
+     "interest_expense": 552.55,
+     "ebit": 2218.35,
+     "ebitda": 3378.26,
+     "total_debt": 8052.02,
+     "cash": 6275.58,
+     "net_debt": 1776.44,
+     "net_debt_ebitda": 0.53,
+     "interest_cover_calc": 4.01,
+     "interest_cover_mubasher": 4.01
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/ORWE/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "POUL": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 2669.38,
+     "capex": null,
+     "fcf": null,
+     "interest_expense": 25.68,
+     "ebit": 3007.77,
+     "ebitda": 3172.12,
+     "total_debt": 191.1,
+     "cash": 4534.87,
+     "net_debt": -4343.77,
+     "net_debt_ebitda": -1.37,
+     "interest_cover_calc": 117.12,
+     "interest_cover_mubasher": 117.1
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 3254.75,
+     "capex": null,
+     "fcf": null,
+     "interest_expense": 29.0,
+     "ebit": 3027.6,
+     "ebitda": 3147.46,
+     "total_debt": 83.71,
+     "cash": 2540.85,
+     "net_debt": -2457.14,
+     "net_debt_ebitda": -0.78,
+     "interest_cover_calc": 104.4,
+     "interest_cover_mubasher": 104.42
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/POUL/fundamental-analysis",
+   "missing": [
+    "fcf@2024-12-31",
+    "fcf@2025-12-31"
+   ],
+   "flags": []
+  },
+  "RACC": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 402.72,
+     "capex": 138.51,
+     "fcf": 264.21,
+     "interest_expense": 83.44,
+     "ebit": 651.92,
+     "ebitda": 741.98,
+     "total_debt": 716.24,
+     "cash": 607.72,
+     "net_debt": 108.52,
+     "net_debt_ebitda": 0.15,
+     "interest_cover_calc": 7.81,
+     "interest_cover_mubasher": 7.81
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 500.96,
+     "capex": 49.57,
+     "fcf": 451.39,
+     "interest_expense": 50.06,
+     "ebit": 544.86,
+     "ebitda": 635.1,
+     "total_debt": 716.59,
+     "cash": 547.93,
+     "net_debt": 168.66,
+     "net_debt_ebitda": 0.27,
+     "interest_cover_calc": 10.88,
+     "interest_cover_mubasher": 10.88
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/RACC/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "RMDA": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": -43.67,
+     "capex": 53.66,
+     "fcf": -97.33,
+     "interest_expense": 537.97,
+     "ebit": 1080.8,
+     "ebitda": 1173.02,
+     "total_debt": 2343.4,
+     "cash": 36.18,
+     "net_debt": 2307.22,
+     "net_debt_ebitda": 1.97,
+     "interest_cover_calc": 2.01,
+     "interest_cover_mubasher": 2.01
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": -306.92,
+     "capex": 38.41,
+     "fcf": -345.33,
+     "interest_expense": 310.94,
+     "ebit": 750.67,
+     "ebitda": 834.1,
+     "total_debt": 1519.13,
+     "cash": 254.39,
+     "net_debt": 1264.74,
+     "net_debt_ebitda": 1.52,
+     "interest_cover_calc": 2.41,
+     "interest_cover_mubasher": 2.41
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/RMDA/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "SWDY": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 12765.92,
+     "capex": 13112.05,
+     "fcf": -346.13,
+     "interest_expense": 5858.44,
+     "ebit": 25354.23,
+     "ebitda": 28087.9,
+     "total_debt": 62509.21,
+     "cash": 42655.72,
+     "net_debt": 19853.49,
+     "net_debt_ebitda": 0.71,
+     "interest_cover_calc": 4.33,
+     "interest_cover_mubasher": 4.33
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 3979.45,
+     "capex": 8489.78,
+     "fcf": -4510.33,
+     "interest_expense": 7762.99,
+     "ebit": 29341.72,
+     "ebitda": 31361.37,
+     "total_debt": 59082.94,
+     "cash": 39054.53,
+     "net_debt": 20028.41,
+     "net_debt_ebitda": 0.64,
+     "interest_cover_calc": 3.78,
+     "interest_cover_mubasher": 3.78
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/SWDY/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "TMGH": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 8688.79,
+     "capex": 11352.48,
+     "fcf": -2663.69,
+     "interest_expense": 3936.55,
+     "ebit": 23321.98,
+     "ebitda": 23749.32,
+     "total_debt": 12123.07,
+     "cash": 66504.58,
+     "net_debt": -54381.51,
+     "net_debt_ebitda": -2.29,
+     "interest_cover_calc": 5.92,
+     "interest_cover_mubasher": 5.92
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 5358.38,
+     "capex": 72577.61,
+     "fcf": -67219.23,
+     "interest_expense": 1368.38,
+     "ebit": 15737.84,
+     "ebitda": 16804.2,
+     "total_debt": 2852.31,
+     "cash": 55895.56,
+     "net_debt": -53043.25,
+     "net_debt_ebitda": -3.16,
+     "interest_cover_calc": 11.5,
+     "interest_cover_mubasher": 11.5
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/TMGH/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  },
+  "VLMRA": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 113.44,
+     "capex": 37.78,
+     "fcf": 75.66,
+     "interest_expense": 58.13,
+     "ebit": 176.01,
+     "ebitda": 225.12,
+     "total_debt": 712.37,
+     "cash": 704.32,
+     "net_debt": 8.05,
+     "net_debt_ebitda": 0.04,
+     "interest_cover_calc": 3.03,
+     "interest_cover_mubasher": 3.03
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 62.21,
+     "capex": 34.27,
+     "fcf": 27.94,
+     "interest_expense": 62.47,
+     "ebit": 156.29,
+     "ebitda": 206.9,
+     "total_debt": 589.55,
+     "cash": 531.51,
+     "net_debt": 58.04,
+     "net_debt_ebitda": 0.28,
+     "interest_cover_calc": 2.5,
+     "interest_cover_mubasher": 2.5
+    }
+   ],
+   "src": "https://www.mubasher.info/markets/CASE/stocks/VLMRA/fundamental-analysis",
+   "missing": [],
+   "flags": []
+  }
+ }
+}
