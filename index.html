@@ -116,13 +116,13 @@ function parseHist(txt){const rows=[];txt.split(/\r?\n/).forEach(line=>{line=lin
  let ds=c[0],d=null,m;if(m=ds.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))d=new Date(+m[1],m[2]-1,+m[3]);else if(m=ds.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/))d=new Date(+m[3],m[2]-1,+m[1]);
  const r={d:d?iso(d):null,c:num(c[1]),h:num(c[2]),l:num(c[3]),v:num(c[4])};if(!r.d||[r.c,r.h,r.l].some(x=>!(x>0))||isNaN(r.v))return;rows.push(r)});
  const mp={};rows.forEach(r=>mp[r.d]=r);return Object.values(mp).sort((a,b)=>a.d<b.d?-1:1)}
-function histInd(a){const n=a.length;if(n<20)return null;
+function histInd(a0){const a=a0.map(x=>x.co?{d:x.d,c:x.c,h:x.c,l:x.c,v:0,co:1}:x),n=a.length;if(n<20)return null;
  const C=a.map(x=>x.c),last=C[n-1];
  let g=0,ls=0;for(let i=1;i<=14;i++){const d=C[i]-C[i-1];g+=Math.max(d,0);ls+=Math.max(-d,0)}g/=14;ls/=14;
  for(let i=15;i<n;i++){const d=C[i]-C[i-1];g=(g*13+Math.max(d,0))/14;ls=(ls*13+Math.max(-d,0))/14}
  const rsi=ls==0?100:100-100/(1+g/ls);
  const tr=i=>Math.max(a[i].h-a[i].l,Math.abs(a[i].h-C[i-1]),Math.abs(a[i].l-C[i-1]));let at=0;for(let i=1;i<=14;i++)at+=tr(i);at/=14;for(let i=15;i<n;i++)at=(at*13+tr(i))/14;
- const w=Math.min(20,n-1),va=a.slice(n-1-w,n-1).reduce((s,x)=>s+x.v,0)/w,vol=va>0?a[n-1].v/va:1;
+ const w=Math.min(20,n-1),vs=a.slice(n-1-w,n-1).filter(x=>!x.co&&x.v>0),va=vs.length?vs.reduce((s,x)=>s+x.v,0)/vs.length:0,vol=va>0&&!a[n-1].co?a[n-1].v/va:1;
  const sg=(x,th)=>x>th?1:x<-th?-1:0,ch=k=>n>k?(last/C[n-1-k]-1)*100:0;
  const sma=k=>{const m=Math.min(k,n);return C.slice(n-m).reduce((s,x)=>s+x,0)/m};
  const tr3=[sg(ch(5),1),sg(ch(15),2),n>=60?sg((last/sma(100)-1)*100,3):0];
@@ -150,7 +150,7 @@ const TP={e1:20,e2:50,e3:200,rsi:14,mf:12,ms:26,mg:9,atr:14,roc:20,vol:20,vols:5
 const rnd4=x=>Math.round(x*1e4)/1e4;
 function techCalc(a,cal,idx100){ // a: [{d,c,h,l,v}] معدّلة؛ cal: تقويم الجلسات
  const N=TP.N,w=cal.slice(-N),n=w.length;if(n<N)return null;const m={};a.forEach(x=>m[x.d]=x);
- const C=[],H=[],L_=[],V=[];w.forEach(d=>{const x=m[d];if(x&&x.c>0){C.push(x.c);H.push(x.h>0?x.h:x.c);L_.push(x.l>0?x.l:x.c);V.push(x.v||0)}else{C.push(null);H.push(null);L_.push(null);V.push(0)}});
+ const C=[],H=[],L_=[],V=[];w.forEach(d=>{const x=m[d];if(x&&x.c>0){C.push(x.c);H.push(x.h>0?x.h:x.co?null:x.c);L_.push(x.l>0?x.l:x.co?null:x.c);V.push(x.co?0:(x.v||0))}else{C.push(null);H.push(null);L_.push(null);V.push(0)}});
  const al=k=>2/(k+1),A1=al(TP.e1),A2=al(TP.e2),A3=al(TP.e3),AF=al(TP.mf),AS=al(TP.ms),AG=al(TP.mg);
  const E1=[],E2=[],E3=[],EF=[],ES=[],MC=[],SG=[],G=[],Lo=[],AT=[],OB=[];
  for(let k=0;k<n;k++){const c=C[k];
@@ -161,14 +161,14 @@ function techCalc(a,cal,idx100){ // a: [{d,c,h,l,v}] معدّلة؛ cal: تقو�
   if(k==0){G[k]=null;Lo[k]=null;AT[k]=(H[k]==null||L_[k]==null)?null:H[k]-L_[k];OB[k]=0;continue}
   const pc=C[k-1];
   if(c==null||pc==null){G[k]=null;Lo[k]=null}else{const up=Math.max(c-pc,0),dn=Math.max(pc-c,0);G[k]=G[k-1]==null?up:G[k-1]+(up-G[k-1])/TP.rsi;Lo[k]=Lo[k-1]==null?dn:Lo[k-1]+(dn-Lo[k-1])/TP.rsi}
-  if(H[k]==null||L_[k]==null||pc==null)AT[k]=null;else{const tr=Math.max(H[k]-L_[k],Math.abs(H[k]-pc),Math.abs(L_[k]-pc));AT[k]=AT[k-1]==null?tr:AT[k-1]+(tr-AT[k-1])/TP.atr}
+  if(c!=null&&pc!=null&&H[k]==null&&L_[k]==null&&AT[k-1]!=null)AT[k]=AT[k-1];else if(H[k]==null||L_[k]==null||pc==null)AT[k]=null;else{const tr=Math.max(H[k]-L_[k],Math.abs(H[k]-pc),Math.abs(L_[k]-pc));AT[k]=AT[k-1]==null?tr:AT[k-1]+(tr-AT[k-1])/TP.atr}
   OB[k]=(c==null||pc==null)?null:(OB[k-1]||0)+Math.sign(c-pc)*V[k]}
  const e=n-1,F=C[e];if(F==null)return null;
  const cnt=C.filter(x=>x!=null).length,rsi=Lo[e]==null?null:(Lo[e]==0?100:100-100/(1+G[e]/Lo[e]));
  const e1=E1[e],e2=E2[e],e3=E3[e];
  const word=(F>e1&&e1>e2&&e2>e3)?'صاعد قوي':(F>e3&&e2>e3)?'صاعد':(F<e1&&e1<e2&&e2<e3)?'هابط قوي':(F<e3&&e2<e3)?'هابط':'محايد';
  const atr=AT[e],atrp=atr/F,obvd=OB[e]-OB[N-TP.obv-1];
- const avg=k=>{let s=0;for(let i=n-k;i<n;i++)s+=V[i];return s/k},sv=avg(TP.vol),tv=avg(TP.vols),vr=sv>0?tv/sv:null;
+ const avg=k=>{let s=0,q=0;for(let i=n-k;i<n;i++)if(V[i]>0){s+=V[i];q++}return q?s/q:0},sv=avg(TP.vol),tv=avg(TP.vols),vr=sv>0?tv/sv:null;
  const roc=F/C[N-TP.roc-1]-1;
  let W=-Infinity,X=Infinity;for(let i=N-TP.sr-1;i<=N-2;i++){if(H[i]!=null)W=Math.max(W,H[i]);if(L_[i]!=null)X=Math.min(X,L_[i])}
  const brk=F>W?1:0,pos=W>X?Math.max(0,Math.min(1,(F-X)/(W-X))):0;
@@ -591,7 +591,7 @@ const tabs=a=>`<div class="tabs">${[['home','الرئيسية','#/home'],['pf','
 const seg=(items,cur)=>`<div class="seg">${items.map(([k,t,h])=>`<a href="${h}" class="${k==cur?'on':''}">${t}</a>`).join('')}</div>`;
 const fvScale=(s,price)=>{const {c,b,o}=s.fv,lo=Math.min(c,price)*0.97,hi=Math.max(o,price)*1.03,pos=(price-lo)/(hi-lo)*100,pc=(x)=>(x-lo)/(hi-lo)*100;const col=price>o?'#d64545':'#2aa05a';
  return `<div style="padding:10px 0 4px"><div class="scale"><span style="position:absolute;left:${pc(c)}%;transform:translateX(-50%)">${fmt(c,1)}</span><span style="position:absolute;left:${pc(b)}%;transform:translateX(-50%)">${fmt(b,1)}</span><span style="position:absolute;left:${pc(o)}%;transform:translateX(-50%)">${fmt(o,1)}</span><div class="mk" style="left:${pos}%;background:${col}"></div></div><div class="mut" style="direction:ltr;position:relative;height:22px"><span style="position:absolute;left:${Math.min(80,Math.max(20,pos))}%;transform:translateX(-50%);color:${col};font-weight:700;margin-top:6px;white-space:nowrap">▲ ${fmt(price,2)}</span></div><div class="mut" style="display:flex;justify-content:space-between;margin-top:4px"><span>متفائلة</span><span>أساسية</span><span>متحفظة</span></div></div>`}
-function candles(tk,n){const hh=S.hist[tk];if(hh&&hh.length>=20){const m=hh.slice(-n);return m.map((x,i)=>({o:i?m[i-1].c:(hh.length>m.length?hh[hh.length-m.length-1].c:x.c),c:x.c,h:x.h,l:x.l}))}const s=ST[tk],R=rng(tk.charCodeAt(0)*131+tk.charCodeAt(1));let arr=[],p=s.price;
+function candles(tk,n){const hh=S.hist[tk];if(hh&&hh.length>=20){const m=hh.slice(-n);return m.map((x,i)=>({o:i?m[i-1].c:(hh.length>m.length?hh[hh.length-m.length-1].c:x.c),c:x.c,h:x.h==null?x.c:x.h,l:x.l==null?x.c:x.l,co:x.co}))}const s=ST[tk],R=rng(tk.charCodeAt(0)*131+tk.charCodeAt(1));let arr=[],p=s.price;
  for(let i=0;i<n;i++){const o=p,ch=(R()-0.48)*s.atr/100*1.2,c=o*(1+ch),h=Math.max(o,c)*(1+R()*s.atr/100*0.5),l=Math.min(o,c)*(1-R()*s.atr/100*0.5);arr.unshift({o:c,c:o,h:Math.max(h,o,c),l:Math.min(l,o,c)});p=c}
  const k=s.price/arr[arr.length-1].c;arr.forEach(x=>{x.o*=k;x.c*=k;x.h*=k;x.l*=k});return arr}
 function chartSvg(tk,n){const a=candles(tk,n),s=ST[tk],W=360,H=210,pl=6,pr=40,pt=8,pb=8;let mn=Math.min(...a.map(x=>x.l),s.sup)*0.995,mx=Math.max(...a.map(x=>x.h),s.r1)*1.005;
@@ -601,7 +601,7 @@ function chartSvg(tk,n){const a=candles(tk,n),s=ST[tk],W=360,H=210,pl=6,pr=40,pt
  return `<svg id="ch" viewBox="0 0 ${W} ${H}" width="100%" style="direction:ltr;touch-action:pan-y">${g}${line(s.sup,'#d64545','دعم')}${line(s.r1,'#2aa05a','مقاومة')}<line id="cx" x1="0" x2="0" y1="0" y2="${H}" stroke="#14213d" stroke-opacity=".4" visibility="hidden"/></svg><div id="tip" class="mut" style="direction:ltr;text-align:center;min-height:18px">اضغط على الشارت لقراءة الشمعة</div>`}
 function wireChart(tk,n){const a=candles(tk,n),svg=$('#ch');if(!svg)return;const W=360,pl=6,pr=62,bw=(W-pl-pr)/a.length;
  const mv=e=>{const r=svg.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left,u=x/r.width*W,i=Math.max(0,Math.min(a.length-1,Math.floor((u-pl)/bw))),k=a[i];$('#cx').setAttribute('x1',pl+bw*(i+.5));$('#cx').setAttribute('x2',pl+bw*(i+.5));$('#cx').setAttribute('visibility','visible');
-  $('#tip').innerHTML=`فتح ${fmt(k.o)} · أعلى ${fmt(k.h)} · أدنى ${fmt(k.l)} · إغلاق <b>${fmt(k.c)}</b>`};
+  $('#tip').innerHTML=`${k.co?'<b>إغلاق فقط</b> · ':''}فتح ${fmt(k.o)} · أعلى ${fmt(k.h)} · أدنى ${fmt(k.l)} · إغلاق <b>${fmt(k.c)}</b>`};
  svg.addEventListener('click',mv);svg.addEventListener('touchmove',mv)}
 function perfChart(ps){if(!ps.ok)return '<div class="mut">لا توجد أيام كافية لرسم المنحنى بعد</div>';
  const W=360,H=170,pl=44,pr=8,pt=12,pb=26,V=ps.V,mn0=Math.min(...V),mx0=Math.max(...V),pad=(mx0-mn0)*.12||50,mn=Math.max(0,mn0-pad),mx=mx0+pad,x=i=>pl+(W-pl-pr)*i/Math.max(1,V.length-1),y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb);
@@ -685,8 +685,8 @@ const DROWS=[[120,'صافي الربح'],[137,'الإيرادات'],[153,'إجم
 const BROWS=[[99,'صافي دخل الفوائد'],[101,'مخصصات القروض'],[165,'إجمالي القروض'],[164,'صافي القروض'],[199,'الودائع']];
 function DataPage(t,back){t=(t||RAW[0][0]).toUpperCase();if(!META[t]&&!RAW.find(r=>r[0]==t))t=RAW[0][0];const m=META[t]||{type:'',sector:''},bank=m.type=='بنك',I=(S.inp||{})[t]||{},cell=(row,off)=>{const u=inpFin(t,row,off);const b=EGXD.fin.blocks[t];const o=b?(b[row-1]||[])[off]:null;return {u:u,o:isN(o)?o:''}},
  inp=(row,off)=>{const c=cell(row,off);return `<input type="number" step="any" id="fin_${row}_${off}" data-fin="${row}|${off}" placeholder="${c.o}" value="${c.u!=null&&isN(c.u)?c.u:''}" style="width:100%;padding:6px 4px;font-size:12px;direction:ltr">`};
- const rows=DROWS.concat(bank?BROWS:[]),yrs=[1,2,3,4,5];
- const tbl=`<div style="overflow-x:auto"><table style="min-width:420px"><tr><th>البند (مليون ج.م)</th>${yrs.map(o=>`<th>${FLAB[o]}</th>`).join('')}</tr>${rows.map(([r,n])=>`<tr><td style="font-size:11.5px">${n}</td>${yrs.map(o=>`<td>${inp(r,o)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ const rows=DROWS.concat(bank?BROWS:[]),yrs=[1,2,3,4,5],fnote=((EGXD.fin.notes||{})[t])?`<div class="mut" style="margin-bottom:6px">ملاحظة: ${EGXD.fin.notes[t]}</div>`:'';
+ const tbl=fnote+`<div style="overflow-x:auto"><table style="min-width:420px"><tr><th>البند (مليون ج.م)</th>${yrs.map(o=>`<th>${FLAB[o]}</th>`).join('')}</tr>${rows.map(([r,n])=>`<tr><td style="font-size:11.5px">${n}</td>${yrs.map(o=>`<td>${inp(r,o)}</td>`).join('')}</tr>`).join('')}</table></div>`;
  const q=`<div class="grid2">${[12,13,14,15].map(o=>`<div><label>صافي ربح ${FLAB[o]}</label>${inp(120,o)}</div>`).join('')}</div>`;
  const fl=(k,l,ph)=>`<div><label>${l}</label><input type="number" step="any" id="k_${k}" data-k="${k}" placeholder="${ph==null?'':ph}" value="${I[k]!=null&&I[k]!==''?I[k]:''}" style="direction:ltr"></div>`;
  const e=I.ext||[],mo=META0x(t),cur=extOv(t),X_=getRC()[t],lvA=(X_&&X_.lv)||{},fA=X_&&X_.fin||{},gAuto=(()=>{const q=(window.__azs||{})[t];return isN(q)?+(q*2).toFixed(3):''})(),dAuto=isN(fA.de)?+fA.de.toFixed(2):'',rAuto=isN(fA.roe)?+fA.roe.toFixed(3):'',avA=((ST[t]||{}).tc||{}).avgv?Math.round(ST[t].tc.avgv):'';
@@ -888,7 +888,7 @@ function wire(a,b,c){
  if($('#addh'))$('#addh').onclick=()=>{const v=$('#hd').value;if(v&&!S.settings.holidays.includes(v)){S.settings.holidays.push(v);save();route()}};
 }
 window.addEventListener('hashchange',route);route();
-async function loadPrices(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/prices.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json(),ds=Object.keys(j.days||{}).sort();let ch=0;for(const d of ds){const x=j.days[d];Object.entries(x.s||{}).forEach(([t,v])=>{if(!v||!(v.c>0))return;const a=(S.hist[t]=S.hist[t]||[]);const o=a.find(q=>q.d==d);if(o&&o.c==v.c&&(v.h==null||o.h==v.h))return;const row={d,c:v.c,h:v.h>0?v.h:v.c,l:v.l>0?v.l:v.c,v:v.v||0};S.hist[t]=a.filter(q=>q.d!=d).concat([row]).sort((p,q)=>p.d<q.d?-1:1);ch++});Object.entries(x.i||{}).forEach(([k,c])=>{if(!(c>0))return;S.idxH=S.idxH||{};S.idxH[k]=S.idxH[k]||{};if(S.idxH[k][d]!=c){S.idxH[k][d]=c;ch++}})}if(ch){save();applyHist();applyIdxH();route()}}catch(e){}}
+async function loadPrices(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/prices.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json(),ds=Object.keys(j.days||{}).sort();let ch=0;for(const d of ds){const x=j.days[d];Object.entries(x.s||{}).forEach(([t,v])=>{if(!v||!(v.c>0))return;const a=(S.hist[t]=S.hist[t]||[]);const o=a.find(q=>q.d==d);const co=!(v.h>0);if(o&&o.c==v.c&&(co?(o.co||!(o.h==o.c&&o.l==o.c&&!o.v)):o.h==v.h))return;const row=co?{d,c:v.c,h:null,l:null,v:null,co:1}:{d,c:v.c,h:v.h,l:v.l>0?v.l:v.c,v:v.v||0};S.hist[t]=a.filter(q=>q.d!=d).concat([row]).sort((p,q)=>p.d<q.d?-1:1);ch++});Object.entries(x.i||{}).forEach(([k,c])=>{if(!(c>0))return;S.idxH=S.idxH||{};S.idxH[k]=S.idxH[k]||{};if(S.idxH[k][d]!=c){S.idxH[k][d]=c;ch++}})}if(ch){save();applyHist();applyIdxH();route()}}catch(e){}}
 loadPrices();
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
