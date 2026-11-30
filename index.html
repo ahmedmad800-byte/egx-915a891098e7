@@ -399,10 +399,12 @@ function calcAll(){
 let RC=null,RCkey='',RCdirty=0;
 function getRC(){const k=RCdirty+'|'+JSON.stringify(S.inp||{}).length+JSON.stringify(S.settings.eng||{})+(S.evx||[]).length+JSON.stringify(S.sectPEo||{}).length+'|'+S.lots.map(l=>l.id+':'+l.rem).join(',')+'|'+S.cash.length+'|'+(S.sells||[]).length+'|'+TODAY.getTime();if(RC&&k==RCkey)return RC;RC=calcAll();RCkey=k;return RC}
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
-function calDates(){const m=new Set(EGXD.dates);Object.values(S.hist).forEach(a=>a.forEach(x=>m.add(x.d)));return [...m].sort()}
+function calDates(){const m=new Set(EGXD.dates);if(LIVE)m.add(LIVE.d);Object.values(S.hist).forEach(a=>a.forEach(x=>m.add(x.d)));return [...m].sort()}
+var LIVE=null;function withLive(t,a){if(!LIVE||!(LIVE.s[t]>0))return a;const l=a[a.length-1];if(l&&l.d>=LIVE.d)return a;return a.concat([{d:LIVE.d,c:LIVE.s[t],h:null,l:null,v:null,co:1,live:1}])}
+function liveBadge(){let b=document.getElementById('livebadge');if(!LIVE){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='livebadge';b.style.cssText='position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:50;background:#fff3cd;color:#7a5b00;border:1px solid #e6c65c;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:700;pointer-events:none';document.body.appendChild(b)}b.textContent='سعر لحظي '+LIVE.t.slice(11,16)+' · لا يُحفظ'}
 function applyHist(){RCdirty++;RAW.forEach(r=>{const t=r[0];if(!S.hist[t]||S.hist[t].length<30)S.hist[t]=baseHist(t)});
  const cal=calDates(),i1=EGXD.idx.EGX100,n1=i1.length,idx100=[i1[n1-1],i1[n1-1-TP.rsw]];
- Object.entries(S.hist).forEach(([t,a])=>{const s=ST[t];if(!s)return;const r=histInd(a);if(!r)return;s.hi=r;s.rsi=r.rsi;s.atr=r.atr;s.vol=r.vol;s.tr=r.tr;s.sup=r.sup;s.r1=r.r1;s.r2=Math.max(r.r2,r.r1*1.001);s.chg=r.chg;S.prices[t]=r.last;
+ Object.entries(S.hist).forEach(([t,a0])=>{const a=withLive(t,a0),s=ST[t];if(!s)return;const r=histInd(a);if(!r)return;s.hi=r;s.rsi=r.rsi;s.atr=r.atr;s.vol=r.vol;s.tr=r.tr;s.sup=r.sup;s.r1=r.r1;s.r2=Math.max(r.r2,r.r1*1.001);s.chg=r.chg;S.prices[t]=r.last;
   const m=META[t]||{};if(m.sup>0&&m.res>0&&m.piv>0&&m.res>m.sup&&m.sup>m.piv){s.sup=m.sup;s.r1=m.res;s.r2=Math.max(r.r2,m.res*1.001);s.piv=m.piv;s.lvSrc='يدوية (أدخلتها أنت)'}else s.lvSrc='تلقائية';
   const tc=techCalc(a,cal,idx100);s.tc=tc;if(tc){s.rsi=tc.rsi;s.atr=tc.atrp*100;s.vol=tc.vr==null?r.vol:tc.vr;s.tr=[tc.F>tc.e1?1:tc.F<tc.e1?-1:0,tc.e1>tc.e2?1:-1,tc.e2>tc.e3?1:-1];if(tc.ok)s.tech=tc.score;s.techOK=tc.ok}})}
 applyHist();
@@ -890,7 +892,8 @@ function wire(a,b,c){
 }
 window.addEventListener('hashchange',route);route();
 async function loadPrices(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/prices.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json(),ds=Object.keys(j.days||{}).sort();let ch=0;for(const d of ds){const x=j.days[d];Object.entries(x.s||{}).forEach(([t,v])=>{if(!v||!(v.c>0))return;const a=(S.hist[t]=S.hist[t]||[]);const o=a.find(q=>q.d==d);const co=!(v.h>0);if(o&&o.c==v.c&&(co?(o.co||!(o.h==o.c&&o.l==o.c&&!o.v)):o.h==v.h))return;const row=co?{d,c:v.c,h:null,l:null,v:null,co:1}:{d,c:v.c,h:v.h,l:v.l>0?v.l:v.c,v:v.v||0};S.hist[t]=a.filter(q=>q.d!=d).concat([row]).sort((p,q)=>p.d<q.d?-1:1);ch++});Object.entries(x.i||{}).forEach(([k,c])=>{if(!(c>0))return;S.idxH=S.idxH||{};S.idxH[k]=S.idxH[k]||{};if(S.idxH[k][d]!=c){S.idxH[k][d]=c;ch++}})}if(ch){save();applyHist();applyIdxH();route()}}catch(e){}}
-loadPrices();
+async function loadLive(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/live.json',{cache:'no-store'});let n=null;if(r.ok){const j=await r.json();const d=String(j.asof||'').slice(0,10),m={};Object.entries(j.s||{}).forEach(([k,v])=>{const p=v&&typeof v=='object'?v.p:v;if(p>0)m[k]=+p});const ok=d==iso(TODAY)&&Object.keys(m).length&&!Object.values(S.hist).some(a=>a.length&&a[a.length-1].d>=d);if(ok)n={d,t:j.asof,s:m}}const ch=JSON.stringify(n)!=JSON.stringify(LIVE);LIVE=n;liveBadge();if(ch){applyHist();route()}}catch(e){}}
+loadPrices().then(loadLive);setInterval(loadLive,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
