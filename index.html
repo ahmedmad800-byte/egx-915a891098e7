@@ -255,7 +255,7 @@ function planCalc(t,D,AN,AO,AP,hi42,tcm){ // محرك التوصيات: الدع
  return {sup,supN,supSrc,stop,reinf,res,resN,resSrc,weak,dur,first,strong,unc,entry,lo126,hi126}}
 
 function applyInp(){S.inp=S.inp||{};if(!window.META0)window.META0=JSON.parse(JSON.stringify(META));
- Object.keys(META).forEach(t=>{const o=META0[t],i=S.inp[t]||{},m=META[t];['piv','sup','res','ma200','avgvol','cap','risk','gr','eps','de','roe','npl','cfo','fvman','neg','negwhy'].forEach(k=>{m[k]=(i[k]!=null&&i[k]!=='')?i[k]:o[k]})});
+ Object.keys(META).forEach(t=>{const o=META0[t],i=S.inp[t]||{},m=META[t];['piv','sup','res','avgvol','cap','risk','gr','eps','de','roe','npl','cfo','fvman','neg','negwhy'].forEach(k=>{m[k]=(i[k]!=null&&i[k]!=='')?i[k]:o[k]});if(i.autoLv){m.piv=m.sup=m.res=null}});
  const c=cfg(),P=CF.P,e=c.eng||{};if(!CF.P0){CF.P0=JSON.parse(JSON.stringify(P));CF.wt0=CF.wt.slice()}Object.assign(P,CF.P0);CF.wt=CF.wt0.slice();Object.keys(e).forEach(k=>{if(isN(e[k])&&k in P)P[k]=e[k]});
  P.feeFix=P.feeFixS=c.commFixed;P.feeE=(c.commPct+c.stampBuy)/100;P.feeSE=(c.commPct+c.stampSell)/100;P.minTrade=Math.round(c.commFixed/(0.007-c.commPct/100-c.stampBuy/100));
  CF.blendOn=c.blendOn!=null?c.blendOn:1;CF.manualOn=c.manualOn!=null?c.manualOn:1;if(isN(c.blendDiv))CF.blendDiv=c.blendDiv;
@@ -279,7 +279,7 @@ function calcAll(){
  const val={};const azs={};
  tk.forEach(t=>{const m=META[t],b=FB(t);if(!b){azs[t]=null;return}const r=o=>finCell(t,120,o),n0=x=>x==null?0:x;
   let az=null;if(n0(r(2))>0&&n0(r(5))>0)az=.5*(Math.pow(r(5)/r(2),1/3)-1);else if(n0(r(3))>0&&n0(r(5))>0)az=.5*(Math.pow(r(5)/r(3),1/2)-1);azs[t]=az});
- const azv=Object.values(azs).filter(isN).sort((a,b)=>a-b),med=azv.length?(azv.length%2?azv[(azv.length-1)/2]:(azv[azv.length/2-1]+azv[azv.length/2])/2):null;
+ window.__azs=azs;const azv=Object.values(azs).filter(isN).sort((a,b)=>a-b),med=azv.length?(azv.length%2?azv[(azv.length-1)/2]:(azv[azv.length/2-1]+azv[azv.length/2])/2):null;
  tk.forEach(t=>{const m=META[t],bank=m.type=='بنك',s=ST[t],tc=s.tc,price=tc?tc.F:null,f=fin[t];
   const E=epsOv(t)!=null?epsOv(t):numStr(finRaw(t,15,0)),BV=numStr(finRaw(t,26,0)),beta=numStr(finRaw(t,25,0));
   const pe=sectorPE(m.sector),roe=bank?(numStr(finRaw(t,21,0))>0?numStr(finRaw(t,21,0)):(f.roe)):(f.roe);
@@ -319,14 +319,14 @@ function calcAll(){
   const stepE=P.step*(dn?P.mStep:1),rrE=P.minRR+(dn?P.mRR:0),BB=portTotal>0?Lmv/portTotal:0,BC=secVal[m.sector]||0,BD=portTotal>0?BC/portTotal:0;
   const RR=(AR==1&&D>AN&&AP>D)?(AP-D)/(D-AN):0;
   const netPL=Q>0?((Q*D-(P.feeFixS+P.feeSE*Q*D))-K)/K:null;
-  const BI=sectorPE(m.sector)||0,gIn=m.gr==null?null:m.gr,epsIn=m.eps==null?null:m.eps,deIn=m.de==null?null:m.de,roeIn=m.roe==null?null:m.roe,nplIn=m.npl==null?null:m.npl,ocf=m.cfo||'';
+  const BI=sectorPE(m.sector)||0,gIn=m.gr!=null?m.gr:(isN(azs[t])?azs[t]*2:null),epsIn=m.eps==null?null:m.eps,deIn=m.de!=null?m.de:(fin[t]&&isN(fin[t].de)?fin[t].de:null),roeIn=m.roe!=null?m.roe:(fin[t]&&isN(fin[t].roe)?fin[t].roe:null),nplIn=m.npl==null?null:m.npl,ocf=m.cfo||'';
   const fvman=m.fvman>0?m.fvman:0,BJ=fvman>0?fvman:(epsIn!=null&&epsIn>0&&BI>0?epsIn*BI:0);
   const BM=gIn==null?null:(gIn>=P.gHi?100:gIn>=P.gMid?70:gIn>=0?40:0);
   const BN=(epsIn==null||D<=0)?null:(epsIn<=0?0:BI<=0?null:(D/epsIn<=P.peA*BI?100:D/epsIn<=P.peB*BI?70:D/epsIn<=P.peC*BI?40:0));
   const BO=bank?(roeIn==null?null:(roeIn>=P.roeHi?100:roeIn>=P.roeMid?70:roeIn>=P.roeLo?40:0)):(deIn==null?null:(deIn<=P.deA?100:deIn<=P.deB?75:deIn<=P.deC?40:0));
   const BP=bank?(nplIn==null?null:(nplIn<=P.nplA?100:nplIn<=P.nplB?70:nplIn<=P.nplC?40:0)):(ocf=='قوي'?100:ocf=='ضعيف'?40:ocf=='سالب'?0:null);
   const bm=[BM,BN,BO,BP].filter(isN),BQ=bm.length,BR=BQ>=2?bm.reduce((a,b)=>a+b,0)/BQ:null,BS=BQ<2?'بانتظار الإدخال':BR>=P.finStrong?'قوي':BR>=P.finMid?'متوسط':'ضعيف';
-  const X=m.avgvol>0?m.avgvol:0,BT=(X>0&&D>0)?X*D:0,BU=BT>0?(BT>=P.liqA?100:BT>=P.liqB?70:BT>=P.liqC?40:0):null;
+  const X=m.avgvol>0?m.avgvol:(((ST[t]||{}).tc||{}).avgv>0?ST[t].tc.avgv:0),BT=(X>0&&D>0)?X*D:0,BU=BT>0?(BT>=P.liqA?100:BT>=P.liqB?70:BT>=P.liqC?40:0):null;
   const wsum=P.wFin*(BQ>=2)+P.wTrend*(trS!=null)+P.wLiq*(BU!=null);
   const BV=D<=0?null:(wsum==0?null:(P.wFin*(BR||0)*(BQ>=2)+P.wTrend*(trS||0)+P.wLiq*(BU||0))/wsum);
   const BW=BV==null?'بانتظار الإدخال':BV>=P.strStrong?'قوي':BV>=P.strMid?'متوسط':'ضعيف';
@@ -661,7 +661,6 @@ function issuesList(){const out=[],rc=getRC(),P=CF.P;
   if(x.est)add('y','الربحية تقديرية: '+x.est);
   const e=extOv(t);if(!isN(e[0])&&!isN(e[1]))add('y','لا يوجد مصدر خارجي للقيمة العادلة');
   if(!isN(x.val&&x.val.L))add('r','لا توجد قيمة عادلة');
-  if(x.lv&&x.lv.AR!=1)add('r','مستويات الدعم والمقاومة غير مكتملة');
   {const I=(S.inp||{})[t]||{},sec=(META[t]||{}).sector;if(!I.finDate)add('y','تاريخ القوائم المالية غير مُدخل');if(!I.epsPeriod)add('y','فترة ربحية السهم غير مُدخلة');if(sec&&!(S.sectPEd||{})[sec])add('y','تاريخ مكرر القطاع ('+sec+') غير مُدخل')}
   if(x.blocked)(x.blk||[]).forEach(b=>add('r','القرار موقوف: '+b))});
  return out.sort((a,b)=>(a.sev=='r'?0:1)-(b.sev=='r'?0:1))}
@@ -675,14 +674,14 @@ function DataPage(t,back){t=(t||RAW[0][0]).toUpperCase();if(!META[t]&&!RAW.find(
  const tbl=`<div style="overflow-x:auto"><table style="min-width:420px"><tr><th>البند (مليون ج.م)</th>${yrs.map(o=>`<th>${FLAB[o]}</th>`).join('')}</tr>${rows.map(([r,n])=>`<tr><td style="font-size:11.5px">${n}</td>${yrs.map(o=>`<td>${inp(r,o)}</td>`).join('')}</tr>`).join('')}</table></div>`;
  const q=`<div class="grid2">${[12,13,14,15].map(o=>`<div><label>صافي ربح ${FLAB[o]}</label>${inp(120,o)}</div>`).join('')}</div>`;
  const fl=(k,l,ph)=>`<div><label>${l}</label><input type="number" step="any" data-k="${k}" placeholder="${ph==null?'':ph}" value="${I[k]!=null&&I[k]!==''?I[k]:''}" style="direction:ltr"></div>`;
- const e=I.ext||[],mo=META0x(t),cur=extOv(t);
+ const e=I.ext||[],mo=META0x(t),cur=extOv(t),X_=getRC()[t],lvA=(X_&&X_.lv)||{},fA=X_&&X_.fin||{},gAuto=(()=>{const q=(window.__azs||{})[t];return isN(q)?+(q*2).toFixed(3):''})(),dAuto=isN(fA.de)?+fA.de.toFixed(2):'',rAuto=isN(fA.roe)?+fA.roe.toFixed(3):'',avA=((ST[t]||{}).tc||{}).avgv?Math.round(ST[t].tc.avgv):'';
  return `<div class="hd" style="padding-bottom:20px">${back}<div class="t">إدخال البيانات</div></div>
  <div class="card up"><label>السهم</label><select id="ds">${RAW.map(r=>`<option${r[0]==t?' selected':''}>${r[0]}</option>`).join('')}</select><div class="mut" style="margin-top:6px">${m.sector||''} ${bank?'· بنك':''}. الخانة الفاضية تعني استخدام القيمة المسجلة (تظهر باهتة). كل ما تحفظه بيتحسب منه القرار فورًا.</div><div class="mut">${issuesList().filter(i=>i.t==t).map(i=>'• '+i.msg).join('<br>')||'لا توجد مشاكل بيانات لهذا السهم.'}</div></div>
  <div class="card"><div class="h">القوائم المالية السنوية</div>${tbl}</div>
  <div class="card"><div class="h">أرباح الأرباع الأخيرة</div><div class="mut" style="margin-bottom:6px">تُستخدم لاكتشاف انهيار الربع الأخير.</div>${q}</div>
  <div class="card"><div class="h">تواريخ وفترات</div><label>تاريخ القوائم المالية</label><input type="date" data-k="finDate" value="${I.finDate||''}"><label>فترة ربحية السهم (مثال: آخر 12 شهر حتى Q3-2026)</label><input type="text" data-k="epsPeriod" value="${I.epsPeriod||''}"><label>تاريخ مكرر القطاع</label><input type="date" id="dspd" value="${(S.sectPEd||{})[m.sector]||''}"></div>
- <div class="card"><div class="h">الربحية والقيمة العادلة</div><div class="grid2">${fl('eps','ربحية السهم آخر 12 شهر',mo.eps==null?epsOv(t):mo.eps)}${fl('gr','نمو الأرباح المتوقع (كسر عشري)',mo.gr)}${fl('fvman','قيمة عادلة يدوية',mo.fvman)}<div><label>مصدر خارجي 1</label><input type="number" step="any" data-ext="0" placeholder="${cur[0]==null?'':cur[0]}" value="${e[0]!=null?e[0]:''}" style="direction:ltr"></div><div><label>مصدر خارجي 2</label><input type="number" step="any" data-ext="1" placeholder="${cur[1]==null?'':cur[1]}" value="${e[1]!=null?e[1]:''}" style="direction:ltr"></div>${fl('ownPE','مكرر السهم التاريخي (x)',null)}${fl('de','دين/ملكية',mo.de)}${fl('roe','العائد على الملكية',mo.roe)}${fl('npl','القروض المتعثرة',mo.npl)}</div></div>
- <div class="card"><div class="h">المستويات والسيولة</div><div class="grid2">${fl('piv','الدعم المحوري',mo.piv)}${fl('sup','الدعم',mo.sup)}${fl('res','المقاومة',mo.res)}${fl('ma200','متوسط 200 يوم',mo.ma200)}${fl('avgvol','متوسط حجم التداول',mo.avgvol)}${fl('cap','سقف السهم (كسر عشري)',mo.cap)}</div><label>علم مخاطر (نص)</label><input type="text" data-k="risk" value="${I.risk||''}" placeholder="${mo.risk||''}"><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="dneg" ${I.neg?'checked':''}> إيقاف القرار لهذا السهم</label><input type="text" id="dnw" placeholder="سبب الإيقاف" value="${I.negwhy||''}"></div>
+ <div class="card"><div class="h">الربحية والقيمة العادلة</div><div class="grid2">${fl('eps','ربحية السهم آخر 12 شهر',mo.eps==null?epsOv(t):mo.eps)}${fl('gr','نمو الأرباح (اختياري: يُحسب من القوائم)',gAuto)}${fl('fvman','قيمة عادلة يدوية',mo.fvman)}<div><label>مصدر خارجي 1</label><input type="number" step="any" data-ext="0" placeholder="${cur[0]==null?'':cur[0]}" value="${e[0]!=null?e[0]:''}" style="direction:ltr"></div><div><label>مصدر خارجي 2</label><input type="number" step="any" data-ext="1" placeholder="${cur[1]==null?'':cur[1]}" value="${e[1]!=null?e[1]:''}" style="direction:ltr"></div>${fl('ownPE','مكرر السهم التاريخي (x)',null)}${fl('de','دين/ملكية (اختياري: يُحسب من القوائم)',dAuto)}${fl('roe','العائد على الملكية (اختياري: يُحسب من القوائم)',rAuto)}${fl('npl','القروض المتعثرة (بنك)',mo.npl)}</div></div>
+ <div class="card"><div class="h">تعديلات يدوية اختيارية</div><div class="mut" style="margin-bottom:8px">الدعم والمقاومة ومتوسط الحجم بتتحسب تلقائيًا من تاريخ الأسعار. لا تكتب هنا إلا لو عاوز تفرض رقم بنفسك. <b>اتركه فارغًا للحساب التلقائي</b> (الرقم الباهت هو القيمة المستخدمة حاليًا، ومصدرها: ${(getRC()[t]&&getRC()[t].lv&&getRC()[t].lv.lvSrc)||'—'}).</div><div class="grid2">${fl('piv','الدعم المحوري (اختياري)',lvA.AN)}${fl('sup','الدعم (اختياري)',lvA.AO)}${fl('res','المقاومة (اختياري)',lvA.AP)}${fl('avgvol','متوسط حجم التداول (اختياري)',avA)}${fl('cap','سقف السهم من المحفظة (كسر عشري)',mo.cap)}</div><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-ck="autoLv" ${I.autoLv?'checked':''}> تجاهل المستويات اليدوية المستوردة واستخدم الحساب التلقائي</label><label>علم مخاطر (نص)</label><input type="text" data-k="risk" value="${I.risk||''}" placeholder="${mo.risk||''}"><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="dneg" ${I.neg?'checked':''}> إيقاف القرار لهذا السهم</label><input type="text" id="dnw" placeholder="سبب الإيقاف" value="${I.negwhy||''}"></div>
  <div class="card"><div class="h">مكرر القطاع (${m.sector||''})</div><div class="grid2"><div><label>مكرر القطاع (x)</label><input type="number" step="any" id="dspe" placeholder="${sectorPE(m.sector)||''}" value="${(S.sectPEo||{})[m.sector]!=null?S.sectPEo[m.sector]:''}" style="direction:ltr"></div></div></div>
  <button id="dsave">حفظ</button> <button id="dclr" style="background:#eef2f8;color:#334">مسح إدخالاتي لهذا السهم</button><div id="dmsg" class="mut" style="margin-top:8px"></div>${tabs('more')}`}
 function META0x(t){return (window.META0||META)[t]||{}}
@@ -692,6 +691,7 @@ function wireData(t){t=(t||RAW[0][0]).toUpperCase();const ds=$('#ds');if(!ds)ret
   document.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;if(i.value===''){return}I[k]=i.type=='number'?+i.value:i.value});
   document.querySelectorAll('[data-ext]').forEach(i=>{if(i.value!==''&&!isNaN(+i.value))I.ext[+i.dataset.ext]=+i.value});
   if(I.ext[0]==null&&I.ext[1]==null)delete I.ext;
+  I.autoLv=document.querySelector('[data-ck=autoLv]').checked?1:0;
   if($('#dneg').checked){I.neg='نعم';I.negwhy=$('#dnw').value||'إيقاف يدوي'}else{I.neg=null;I.negwhy=null}
   const sec=(META[t]||{}).sector;S.sectPEo=S.sectPEo||{};if(sec){S.sectPEd=S.sectPEd||{};if($('#dspd').value)S.sectPEd[sec]=$('#dspd').value;else delete S.sectPEd[sec]}
   if(sec){if($('#dspe').value!==''&&!isNaN(+$('#dspe').value))S.sectPEo[sec]=+$('#dspe').value;else delete S.sectPEo[sec]}
