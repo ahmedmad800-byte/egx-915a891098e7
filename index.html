@@ -464,7 +464,23 @@ function monthRows(ps){if(!ps.ok)return [];const rows=[],by={};ps.days.forEach((
   rows.push({m,name:MON[+m.slice(5)-1]+' '+m.slice(0,4),start,end,fl,pl:end-start-fl,twr:(g-1)*100,idx:im})});return rows}
 /* اختبار الضغط: خسارة السهم = قيمته × بيتا الهبوط × نسبة هبوط السوق */
 function stressLv(){const a=String((S.settings||{}).stressLv||'5,10,20,30').split(/[ ,،]+/).map(Number).filter(x=>x>0&&x<=100);return a.length?a:[5,10,20,30]}
-function stress(pc){let loss=0;owned().forEach(t=>{const p=position(t);loss+=p.mv*ST[t].beta*pc/100});const T=totals();return {loss,pctOfPortfolio:loss/T.total*100}}
+const BETAC={};
+function betaH(t){const key=t+'|'+((S.hist[t]||[]).length)+'|'+EGXD.idx.EGX100.length;if(BETAC[key])return BETAC[key];
+ const dts=EGXD.dates.slice(),ix=EGXD.idx.EGX100,im={};dts.forEach((d,i)=>im[d]=ix[i]);Object.keys((S.idxH||{}).EGX100||{}).forEach(d=>{im[d]=S.idxH.EGX100[d]});
+ const h=(S.hist[t]||[]).filter(x=>im[x.d]>0&&x.c>0).slice(-251);const rs=[],rm=[];
+ for(let i=1;i<h.length;i++){rs.push(h[i].c/h[i-1].c-1);rm.push(im[h[i].d]/im[h[i-1].d]-1)}
+ const reg=(a,b)=>{const n=a.length;if(n<30)return null;const ma=a.reduce((x,y)=>x+y,0)/n,mb=b.reduce((x,y)=>x+y,0)/n;let c=0,v=0;for(let i=0;i<n;i++){c+=(a[i]-ma)*(b[i]-mb);v+=(b[i]-mb)**2}return v>0?c/v:null};
+ const all=reg(rs,rm),dn=[],dm=[];rm.forEach((m,i)=>{if(m<0){dn.push(rs[i]);dm.push(m)}});const down=reg(dn,dm);
+ const r={all,down,n:rs.length,dn:dn.length,used:isN(down)?down:(isN(all)?all:null),src:isN(down)?'بيتا الهبوط':(isN(all)?'بيتا عامة':null)};BETAC[key]=r;return r}
+function stressDetail(){const lv=stressLv(),pc=lv.includes(10)?10:lv[0],st=stress(pc),rows=st.rows.slice().sort((a,b)=>b.loss-a.loss),rk=st.rows.slice().sort((a,b)=>b.risk-a.risk);
+ const nob=st.rows.filter(r=>r.beta==null).map(r=>r.t);
+ return `<div class="card"><div class="h">سيناريو هبوط السوق ${L('-'+pc+'%')}: من أين تأتي الخسارة</div><div class="mut" style="margin-bottom:6px">الخسارة المتوقعة لكل سهم = قيمته × بيتا الهبوط التاريخية × نسبة الهبوط. البيتا محسوبة من إغلاقات السهم ومؤشر EGX100 آخر 250 جلسة، في الأيام التي نزل فيها المؤشر فقط (وبيتا عامة لو أيام الهبوط أقل من 30).</div>
+ <table><tr><th>السهم</th><th>القيمة</th><th>البيتا</th><th>الخسارة</th><th>حصته</th></tr>${rows.map(r=>`<tr><td><b>${r.t}</b></td><td>${L(fmt(r.mv,0))}</td><td>${r.beta==null?'—':L(fmt(r.beta,2))}<div class="mut" style="font-size:10px">${r.src||'لا تاريخ كافٍ'}</div></td><td class="r">${L('-'+fmt(r.loss,0))}</td><td>${L(fmt(r.share*100,0)+'%')}</td></tr>`).join('')}</table>
+ <div class="mut" style="margin-top:6px">أكثر مساهمة في الخسارة: <b>${rows.filter(r=>r.loss>0).slice(0,3).map(r=>r.t+' ('+fmt(r.share*100,0)+'%)').join('، ')||'—'}</b></div>
+ <div class="mut">الأكثر تأثيرًا على المخاطر (وزن في المحفظة × بيتا): <b>${rk.filter(r=>r.risk>0).slice(0,3).map(r=>r.t+' ('+fmt(r.risk,2)+')').join('، ')||'—'}</b></div>
+ ${nob.length?'<div class="mut">بدون بيتا (تاريخ غير كافٍ) واحتُسبت صفرًا: '+nob.join('، ')+'</div>':''}<div class="mut">إجمالي الخسارة ${L('-'+fmt(st.loss,0)+' ج.م')} (${L('-'+fmt(st.pctOfPortfolio,1)+'%')} من المحفظة)</div></div>`}
+function stress(pc){let loss=0;const rows=[];const T=totals();owned().forEach(t=>{const p=position(t),b=betaH(t),bt=b.used!=null?b.used:null,l=bt!=null?p.mv*Math.max(bt,0)*pc/100:0;loss+=l;rows.push({t,mv:p.mv,beta:bt,src:b.src,loss:l,w:p.mv/T.total,atr:ST[t].atr})});
+ rows.forEach(r=>{r.share=loss>0?r.loss/loss:0;r.risk=r.w*(r.beta||0)});return {loss,pctOfPortfolio:loss/T.total*100,rows}}
 /* الدرجة والإشارة */
 const score=s=>s.total!=null?Math.round(s.total):Math.round(.3*s.tech+.3*s.fin+.2*s.pa+.2*s.safe);
 function syncST(){const R=getRC();RAW.forEach(r=>{const t=r[0],s=ST[t],x=R[t];if(!x)return;
@@ -513,15 +529,38 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  return {sig,conf,clbl:x.conf,why,risk,ct,x}}
 /* قواعد لم يحددها أحمد: اقتراحات */
 // 1) البديل (التبديل): من أضعف سهم مملوك (مالي وفني) إلى أفضل سهم غير مملوك بدرجة أعلى منه بـ 15 نقطة على الأقل ولا توجد إشارة معلقة
-function switchPair(){const o=owned(),rc=getRC(),P=CF.P;if(!o.length)return null;
+function swapEval(){const o=owned(),rc=getRC(),P=CF.P;if(!o.length)return null;
  const cand=o.filter(t=>rc[t]&&!rc[t].blocked&&isN(rc[t].J));if(!cand.length)return null;
- const w=cand.sort((a,b)=>rc[a].J-rc[b].J)[0],p=position(w),sellable=p.sellable||0;if(sellable<=0)return null;
+ const w=cand.sort((a,b)=>rc[a].J-rc[b].J)[0],p=position(w),sellable=p.sellable||0;
  const alts=RAW.map(r=>r[0]).filter(t=>!o.includes(t)&&rc[t]&&!rc[t].blocked&&isN(rc[t].J)).sort((a,b)=>rc[b].J-rc[a].J);if(!alts.length)return null;
  const y=alts[0],aj=sellable*px(w),gap=rc[y].J-rc[w].J,upA=isN(rc[y].target)&&px(y)>0?rc[y].target/px(y)-1:null,upW=isN(rc[w].target)&&px(w)>0?rc[w].target/px(w)-1:0;
- if(upA==null)return null;const net=upA-upW-(P.feeE+P.feeSE+(P.feeFix+P.feeFixS)/Math.max(aj,1));
- const capY=(META[y]||{}).cap,tot=totals().total;
- if(gap<P.swGap||net<P.swMin||(isN(capY)&&aj/Math.max(tot,1)>capY))return null;
- return {from:ST[w],to:ST[y],gap,net,amt:aj}}
+ const sc=sellCosts(aj),bc=buyCosts(Math.max(0,aj-sc.comm-sc.stamp)),costs=sc.comm+sc.stamp+bc.comm+bc.stamp,costPct=aj>0?costs/aj:1;
+ const net=upA==null?null:upA-upW-costPct,capY=(META[y]||{}).cap,tot=totals().total;
+ const stW=stopFor(w).v,stA=rc[y].plan&&isN(rc[y].plan.stop)?rc[y].plan.stop:null,rkW=stW>0?px(w)/stW-1:null,rkA=stA>0?px(y)/stA-1:null;
+ const sec={};owned().forEach(t=>{const k=ST[t].sector;sec[k]=(sec[k]||0)+position(t).mv});const sw_=ST[w].sector,sy_=ST[y].sector;
+ const wBef={},wAft={};[sw_,sy_].forEach(k=>{wBef[k]=(sec[k]||0)/tot;wAft[k]=((sec[k]||0)-(k==sw_?aj:0)+(k==sy_?aj-costs:0))/tot});
+ const yAfter=(aj-costs)/Math.max(tot,1),why=[];
+ if(sellable<=0)why.push('كل أسهم '+w+' مقفولة للبيع');
+ if(gap<P.swGap)why.push('فرق الدرجة '+fmt(gap,0)+' أقل من الحد '+P.swGap);
+ if(upA==null)why.push('لا هدف للبديل');
+ else if(net<P.swMin)why.push('الفائدة الصافية '+fmt(net*100,1)+'% أقل من الحد '+fmt(P.swMin*100,1)+'% بعد التكاليف');
+ if(rc[y].conf=='منخفضة')why.push('الثقة في بيانات البديل منخفضة');
+ if(isN(capY)&&yAfter>capY)why.push('البديل يتجاوز سقف السهم '+fmt(capY*100,0)+'%');
+ if(rkA!=null&&rkW!=null&&rkA>rkW*1.5&&rkA>.08)why.push('مخاطرة البديل (وقفه '+fmt(rkA*100,1)+'% تحت السعر) أعلى بكثير من الحالي');
+ return {ok:!why.length,why,from:ST[w],to:ST[y],gap,net,upA,upW,amt:aj,costs,costPct,sc,bc,stW,stA,rkW,rkA,cW:rc[w].conf,cY:rc[y].conf,sw_,sy_,wBef,wAft,yAfter,sellable}}
+function switchPair(){const e=swapEval();return e&&e.ok?e:null}
+function swapCard(e){if(!e)return '<div class="mut">لا توجد أسهم مملوكة قابلة للمقارنة</div>';const f=(v,d=1)=>v==null?'—':L(fmt(v*100,d)+'%');
+ const r=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+ return `<div class="row"><div class="grow"><b>${e.ok?'اقتراح تبديل':'لا يوجد تبديل مبرَّر'}</b>: من ${e.from.tk} (أضعف مملوك) إلى ${e.to.tk} (أفضل بديل)${e.ok?'':'<div class="mut">'+e.why.join(' · ')+'</div>'}</div></div>
+ <table style="margin-top:4px"><tr><th></th><th>${e.from.tk} (الحالي)</th><th>${e.to.tk} (البديل)</th></tr>
+ ${r('الدرجة الكلية',L(fmt(getRC()[e.from.tk].J,0)),L(fmt(getRC()[e.to.tk].J,0)))}
+ ${r('العائد المتوقع للهدف',f(e.upW),f(e.upA))}
+ ${r('المخاطرة (السعر فوق الوقف)',f(e.rkW),f(e.rkA))}
+ ${r('الوقف',e.stW?L(fmt(e.stW)):'—',e.stA?L(fmt(e.stA)):'—')}
+ ${r('الثقة في البيانات',e.cW,e.cY)}
+ ${r('وزن القطاع ('+e.sw_+' ← '+e.sy_+')',L(fmt(e.wBef[e.sw_]*100,0)+'% ← '+fmt(e.wAft[e.sw_]*100,0)+'%'),e.sw_==e.sy_?'لا تغيّر':L(fmt(e.wBef[e.sy_]*100,0)+'% ← '+fmt(e.wAft[e.sy_]*100,0)+'%'))}
+ </table>
+ <div class="mut" style="margin-top:6px">قيمة التبديل ${L(fmt(e.amt,0))} ج.م · تكاليف البيع والشراء والدمغة ${L(fmt(e.costs,0))} ج.م (${L(fmt(e.costPct*100,2)+'%')}) · لا ضريبة أرباح رأسمالية في الإعدادات · الفائدة الصافية بعد التكاليف: <b>${f(e.net)}</b> · وزن البديل بعد التبديل ${L(fmt(e.yAfter*100,1)+'%')} من المحفظة</div>`}
 // 2) الوقف المتحرك للسهم المملوك: يبدأ تحت الدعم بـ 0.5 ATR، فإذا ربح 5% يصعد لمتوسط التكلفة، وإذا ربح 10% يصعد لسعر الربح 5%
 const STOP_ATR=1;
 function lastHL(tk,k){const h=(S.hist[tk]||[]).filter(x=>isN(x.l));const n=h.length,sw=[];k=k||3;
@@ -601,7 +640,7 @@ function Home(){
  const tiles=[grp('buy','أفضل فرصة شراء',buys.slice(0,1),buys),grp('sw','أسهم التبديل',sw?[sw.to.tk]:[],sw),grp('red','أسهم التخفيف',red),grp('rf','أسهم التعزيز',reinf),grp('ns','قرب دعم',nSup),grp('nr','قرب مقاومة',nRes),grp('nf','قرب قيمة عادلة',nFv)];
  const RED=['red','nr','nf'];const T=(g,i)=>`<div class="tile" data-t="${g.id}"><span class="n" style="color:${g.list.length?(RED.includes(g.id)?'#d64545':rankCol(0,1)):'#9aa5ba'}">${g.list.length}</span><div class="tt">${g.title}</div><div class="mut">${g.id=='sw'&&sw?`${sw.from.tk} ← ${sw.to.tk}`:g.list.slice(0,2).join('، ')||'لا يوجد'}</div></div>`;
  const detail=g=>{let h='';
-  if(g.id=='sw'){h=sw?`<div class="row"><div class="grow">من ${badge(sw.from.tk)} <b>${sw.from.tk}</b> (أضعف سهم مملوك) إلى ${badge(sw.to.tk)} <b>${sw.to.tk}</b><div class="mut">درجة ${score(sw.from)}% ← ${score(sw.to)}% ${PROP}</div></div></div>`:'<div class="mut">لا يوجد بديل أقوى بفارق كافٍ</div>'}
+  if(g.id=='sw'){h=swapCard(swapEval());if(0)h=sw?`<div class="row"><div class="grow">من ${badge(sw.from.tk)} <b>${sw.from.tk}</b> (أضعف سهم مملوك) إلى ${badge(sw.to.tk)} <b>${sw.to.tk}</b><div class="mut">درجة ${score(sw.from)}% ← ${score(sw.to)}% ${PROP}</div></div></div>`:'<div class="mut">لا يوجد بديل أقوى بفارق كافٍ</div>'}
   else h=g.list.length?g.list.map((t,i)=>`<a class="row sk" href="#/stock/${t}/overview">${badge(t)}<b style="width:48px;margin-inline-start:6px;color:${RED.includes(g.id)?'#d64545':rankCol(i,g.list.length)}">${t}</b><div class="grow">${bar(score(ST[t]),8)}<div class="mut">${sg[t].why[0]||''}</div></div>${chip(sg[t].sig)}</a>`).join(''):'<div class="mut">لا يوجد حاليًا</div>';return h};
  window.__tiles=tiles;window.__detail=detail;
  const ranked=all.map(t=>({t,c:ST[t].chg})).sort((a,b)=>b.c-a.c),up=ranked.filter(x=>x.c>0).slice(0,3),dn=ranked.filter(x=>x.c<0).slice(-3).reverse();
@@ -779,6 +818,7 @@ function More(sub,c){const back=`<a class="back" href="#/more">‹ المزيد<
  if(sub=='reports'){const T=totals(),by={};owned().forEach(t=>{const p=position(t);by[ST[t].sector]=(by[ST[t].sector]||0)+p.mv});const ps=perfSeries();
   return hd+`<div class="card"><div class="h">ملخص الأداء</div><div class="grid2"><div class="box"><span class="mut">العائد الحقيقي منذ البداية</span><b>${L(pct(ps.twr.slice(-1)[0],2))}</b></div><div class="box"><span class="mut">ربح الأسهم غير المحقق</span><b>${L(plp(T.pl,T.cost>0?T.pl/T.cost*100:0))}</b></div></div></div>
   <div class="card"><div class="h">اختبار الضغط</div>${stressLv().map(x=>{const s=stress(x);return `<div class="row"><div class="grow">السوق ${L('-'+x+'%')}</div><div class="r">${L('-'+fmt(s.loss,0)+' ج.م')}</div><div class="mut" style="width:56px;text-align:left">${L('-'+fmt(s.pctOfPortfolio,1)+'%')}</div></div>`}).join('')}</div>
+  ${stressDetail()}
   <div class="card"><div class="h">توزيع القطاعات</div>${Object.entries(by).map(([k,v])=>`<div style="margin:6px 0"><div class="mut">${k} ${L(fmt(v/T.mv*100,0)+'%')} (الحد ${L(cfg().capSector+'%')})</div>${wbar(v/T.mv*100/cfg().capSector*100,fmt(v/T.mv*100,0)+'% / '+cfg().capSector+'%')}</div>`).join('')}</div>${tabs('more')}`}
  if(sub=='backup')return hd+`<div class="card"><div class="h">نسخة احتياطية JSON</div><div class="mut" style="margin-bottom:10px">بياناتك (الصفقات والكاش والإعدادات) محفوظة على هذا الجهاز فقط. صدّر نسخة بشكل دوري.</div><button id="exp">تصدير JSON</button><label style="margin-top:14px">استيراد نسخة</label><input id="imp" type="file" accept="application/json"><div id="msg" class="mut" style="margin-top:6px"></div><hr style="margin:14px 0;border:0;border-top:1px solid #eef1f6"><button class="sec2" id="rst">إعادة ضبط البيانات التجريبية</button></div>${tabs('more')}`;
  if(sub=='settings'){const c=cfg(),f=(k,t,u)=>`<div class="row"><div class="grow">${t}</div><div style="width:110px"><input type="number" step="0.001" data-s="${k}" value="${c[k]}"></div><span class="mut" style="width:22px">${u}</span></div>`;
