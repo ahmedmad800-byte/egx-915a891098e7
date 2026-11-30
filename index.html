@@ -52,7 +52,7 @@ const pct=(n,d=1)=>(n>0?'+':'')+fmt(n,d)+'%';
 const L=t=>`<span class="l">${t}</span>`;
 const clr=v=>v<30?'#d64545':v<50?'#e8b923':v<70?'#2f7fd8':'#2aa05a';
 const bar=(v,h=10,lab=true)=>`<div class="bw"><div class="bt" style="height:${h}px"><i style="width:${Math.max(2,Math.min(100,v))}%;background:${clr(v)};height:${h}px"></i></div>${lab?`<b style="color:${clr(v)}">${Math.round(v)}%${v>100?'+':''}</b>`:''}</div>`;
-const SIG={'شراء':'#2aa05a','تعزيز':'#2f7fd8','احتفاظ':'#e8b923','انتظار':'#e8b923','تقليل':'#e8862b','بيع':'#d64545','معلق: راجع البيانات':'#8a94a8'};
+const SIG={'شراء':'#2aa05a','تعزيز':'#1f9d9a','احتفاظ':'#2f7fd8','انتظار':'#e8b923','تقليل':'#e8862b','بيع':'#d64545','معلق: راجع البيانات':'#8a94a8'};
 const chip=s=>`<span class="chip" style="background:${SIG[s]||'#7a8699'}">${s}</span>`;
 const DEMO='<span class="dem">قيد الإضافة</span>';
 const EST='<span class="est">تقدير</span>';
@@ -676,9 +676,7 @@ function issuesList(){const out=[],rc=getRC(),P=CF.P;
   if(!isN(x.val&&x.val.L)&&f&&f.ok){const bank=META[t].type=='بنك';E(bank?'القيمة الدفترية للسهم أو العائد على الملكية ناقص':'ربحية السهم (EPS) ناقصة أو غير موجبة',bank?'fin_26_0':'k_eps')}
   if(x.blocked)(x.blk||[]).forEach(b=>{if(/مالي|أسعار|تاريخ/.test(b))return;E(b,'k_neg')});
   if(x.est)W('ربحية تقديرية: '+x.est+' (أدخل الرقم المنشور)','k_eps');
-  const e=extOv(t);if(!isN(e[0])&&!isN(e[1]))W('لا يوجد مصدر خارجي للقيمة العادلة (اختياري)','ext_0');
-  {const I=(S.inp||{})[t]||{},sec=(META[t]||{}).sector;if(!I.finDate)W('تاريخ القوائم المالية','finDate');if(!I.epsPeriod)W('فترة ربحية السهم','epsPeriod');if(sec&&!(S.sectPEd||{})[sec])W('تاريخ مكرر القطاع','sectPE')}
-  if(g.ess.length||g.warn.length)out.push(g)});
+    if(g.ess.length||g.warn.length)out.push(g)});
  return out.sort((a,b)=>(b.ess.length>0)-(a.ess.length>0)||(b.ess.length+b.warn.length)-(a.ess.length+a.warn.length))}
 const issHref=(t,i)=>i.href||`#/more/data/${t}${i.key?'/'+i.key:''}`;
 const ISS=(g)=>`<div style="padding:9px 0;border-bottom:1px solid #eef1f6"><div style="display:flex;gap:8px;align-items:center"><b style="color:${g.ess.length?'#d64545':'#e8b923'}">${g.ess.length?'×':'!'}</b><b>${g.t}</b><span class="mut">${(META[g.t]||{}).name||''}</span></div>${g.ess.length?`<div class="mut" style="margin:4px 0 2px">ناقص أساسي:</div>`+g.ess.map(i=>`<a href="${issHref(g.t,i)}" style="display:block;padding:3px 0;color:#c0392b;text-decoration:none">• ${i.label} ‹</a>`).join(''):''}${g.warn.length?`<div class="mut" style="margin:4px 0 2px">تنبيهات:</div>`+g.warn.map(i=>`<a href="${issHref(g.t,i)}" style="display:block;padding:3px 0;color:#7a5d00;text-decoration:none">• ${i.label} ‹</a>`).join(''):''}</div>`;
@@ -723,12 +721,12 @@ function growthText(t){const r=o=>finCell(t,120,o),n0=x=>x==null?0:x;const f=v=>
  if(n0(r(3))>0&&n0(r(5))>0){const g=(Math.pow(r(5)/r(3),1/2)-1)*100;return {g,txt:`النمو = معدل النمو السنوي المركب لصافي الربح من 2023 (${f(r(3))} م) إلى 2025 (${f(r(5))} م) على سنتين = ${fmt(g,1)}%. (2022 غير متاحة أو سالبة.) نصفه فقط يدخل في التقييم.`}}
  return {g:null,txt:'لا يمكن حساب النمو: صافي ربح 2022 أو 2023 مع 2025 غير مسجل أو غير موجب. أدخله من صفحة إدخال البيانات.'}}
 function finInfo(t){const I=(S.inp||{})[t]||{},m=META[t]||{},gt=growthText(t),sec=m.sector||'',sd=(S.sectPEd||{})[sec],spe=sectorPE(sec);
- let der='';for(const o of [15,14,13,12]){if(finCell(t,120,o)!=null){der='آخر ربع مسجل: '+FLAB[o];break}}if(!der&&finCell(t,120,5)!=null)der='سنوي 2025';
+ let der='',derP='';for(const o of [15,14,13,12]){if(finCell(t,120,o)!=null){der='آخر ربع مسجل: '+FLAB[o];derP='آخر 12 شهر حتى '+FLAB[o];break}}if(!der&&finCell(t,120,5)!=null){der='سنوي 2025';derP='سنوي 2025'}
  const need='<span class="r">غير مسجل</span>',lnk=` <a href="#/more/data/${t}">أدخل</a>`;
  const row=(a,b)=>`<div class="row"><div class="grow">${a}</div><div style="text-align:left;max-width:60%">${b}</div></div>`;
  return `<div class="card"><div class="h"><span>مصدر البيانات والحساب</span></div>
- ${row('تاريخ القوائم المالية',I.finDate?L(I.finDate)+(der?' <span class="mut">('+der+')</span>':''):(der?der+' <span class="mut">(التاريخ غير مُدخل)</span>':need)+lnk)}
- ${row('فترة ربحية السهم (EPS)',I.epsPeriod?I.epsPeriod:need+lnk)}
+ ${row('تاريخ القوائم المالية',I.finDate?L(I.finDate)+(der?' <span class="mut">('+der+')</span>':''):(der?der+' <span class="mut">(تلقائي)</span>':need+lnk))}
+ ${row('فترة ربحية السهم (EPS)',I.epsPeriod?I.epsPeriod:(derP?derP+' <span class="mut">(تلقائي)</span>':need+lnk))}
 </div>`}
 function finBars(tk){const yrs=[1,2,3,4,5,6].filter(o=>finCell(tk,120,o)!=null||finCell(tk,137,o)!=null);if(!yrs.length)return '<div class="mut">لا توجد بيانات مالية مسجلة لهذا السهم. <a href="#/more/data/'+tk+'">أضفها من هنا</a></div>';
  const d=yrs.map(o=>({y:FLAB[o],r:finCell(tk,137,o),n:finCell(tk,120,o)})),vals=d.flatMap(x=>[x.r,x.n]).filter(isN),mx=Math.max(1,...vals.map(Math.abs)),W=320,H=170,base=H/2+8,sc=(H/2-26)/mx,bw=Math.min(22,(W/d.length-14)/2),bank=d.every(x=>x.r==null);
@@ -784,8 +782,8 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  return head+`<div class="card" style="margin-top:12px"><div class="h"><span>الإيرادات والأرباح</span></div>${finBars(tk)}</div>
  ${finInfo(tk)}
  <div class="card"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">متحفظة · أساسية · متفائلة، والعلامة هي السعر الحالي. ${price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'}</div></div>
- <div class="card"><div class="grid2"><div class="box"><span class="mut">ربحية السهم (EPS) ${s.est?EST:''}</span><b>${L(fmt(s.eps))}</b></div><div class="box"><span class="mut">معدل النمو المتوقع</span><b class="${s.gr>0?'g':'r'}">${L(fmt(s.gr,0)+'%')}</b><a href="#/more/data/${tk}/k_gr" style="display:block;margin-top:2px">ادخل</a></div></div><div class="mut" style="margin-top:6px">${growthText(tk).txt}</div>${s.est?'<div class="mut" style="margin-top:6px">الربحية محسوبة بعد الدمج بتقدير وليست رقمًا منشورًا</div>':''}</div>
- <div class="card"><div class="grid2"><div class="box"><span class="mut">مكرر السهم</span><b>${L(fmt(pe,1)+'x')}</b></div><div class="box"><span class="mut">مكرر القطاع (${s.sector})</span><b>${L(fmt(s.spe,1)+'x')}</b> <a href="#/more/data/${tk}/dspe">ادخل القيمة</a><span class="mut" style="display:block">${((S.sectPEd||{})[s.sector])?'بتاريخ '+L((S.sectPEd||{})[s.sector]):'التاريخ غير مُدخل'} <a href="#/more/data/${tk}/sectPE">ادخل التاريخ</a></span></div></div><div class="mut" style="margin-top:6px">${pe<s.spe?'السهم أرخص من قطاعه':'السهم أغلى من قطاعه'}</div></div>
+ <div class="card"><div class="grid2"><div class="box"><span class="mut">ربحية السهم (EPS) ${s.est?EST:''}</span><b>${L(fmt(s.eps))}</b></div><div class="box"><span class="mut">معدل النمو المتوقع</span><b class="${s.gr>0?'g':'r'}">${L(fmt(s.gr,0)+'%')}</b></div></div><div class="mut" style="margin-top:6px">${growthText(tk).txt}</div>${s.est?'<div class="mut" style="margin-top:6px">الربحية محسوبة بعد الدمج بتقدير وليست رقمًا منشورًا</div>':''}</div>
+ <div class="card"><div class="grid2"><div class="box"><span class="mut">مكرر السهم</span><b>${L(fmt(pe,1)+'x')}</b></div><div class="box"><span class="mut">مكرر القطاع (${s.sector})</span><b>${L(fmt(s.spe,1)+'x')}</b>${((S.sectPEd||{})[s.sector])?'<span class="mut" style="display:block">بتاريخ '+L((S.sectPEd||{})[s.sector])+'</span>':''}</div></div><div class="mut" style="margin-top:6px">${pe<s.spe?'السهم أرخص من قطاعه':'السهم أغلى من قطاعه'}</div></div>
  <div class="card"><div class="h">التوزيعات النقدية</div><div class="row"><div class="grow">العائد الجاري</div><b>${L(fmt(s.dy,1)+'%')}</b></div><div class="mut">الضريبة على التوزيعات ${L(cfg().divTax+'%')} من الإعدادات. تاريخ آخر توزيع غير مربوط بعد.</div></div>${tabs('an')}`}
 
 function planCard(tk,price,own){const x=getRC()[tk],pl=x&&x.plan,s=ST[tk];if(!pl)return '<div class="card"><div class="h">خطة التداول</div><div class="mut">لا تتوفر 400 جلسة كافية لحساب الدعم والمقاومة</div></div>';
