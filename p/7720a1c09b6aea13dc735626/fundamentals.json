@@ -261,17 +261,7 @@
     "note": "before minority interest as filed; check against Mubasher before using",
     "src": "https://numbstr.com/disclosures/55ef5035-1f7e-462b-ba2b-af505cf16295 (EGX disclosure, 15 Nov 2026)"
    },
-   "gap_note": "FCF now computed from Investing.com OCF and capex (see capex_investing), cross-checked.",
-   "capex_investing": {
-    "fiscal_year_end": "2025-06-30",
-    "ocf_m_egp": 1059.96,
-    "capex_m_egp": -371.23,
-    "fcf_calc_m_egp": 688.73,
-    "confidence": "high",
-    "check": "Net income 1,488.5m matches the reported 1.49bn standalone FY2024/25.",
-    "src": "https://ca.investing.com/equities/alx-mineral-oi-cash-flow",
-    "net_income_m_egp": 1488.52
-   }
+   "gap_note": "No capex line obtained from allowed sources. Interest expense is tiny against EBIT."
   },
   "ARCC": {
    "kind": "nonbank",
@@ -386,7 +376,7 @@
     "comparison_net_profit_egp": 1805133550,
     "src": "https://numbstr.com/disclosures/323ef362-2c14-42e2-9af8-42e69d472f0c (EGX disclosure, 15 Nov 2026)"
    },
-   "gap_note": "Annual FY2025 OCF and capex already in periods (Mubasher) and match Investing.com. No quarterly TTM available anywhere free (Mubasher skips quarters, Investing shows annual only)."
+   "gap_note": "Annual FY2025 OCF and capex are in periods (from Mubasher). No quarterly TTM from allowed sources: Mubasher skips quarters or has no quarterly view."
   },
   "CPCI": {
    "kind": "nonbank",
@@ -482,29 +472,7 @@
     "comparison_net_profit_egp": 143676308,
     "src": "https://numbstr.com/disclosures/eb4f9b03-f7b3-4347-8aae-0947f333e455 (EGX disclosure, 16 Nov 2026)"
    },
-   "gap_note": "FCF now computed from Investing.com OCF and capex (see capex_investing), cross-checked.",
-   "capex_investing": {
-    "fy2025_jun": {
-     "fiscal_year_end": "2025-06-30",
-     "ocf_m_egp": 378.72,
-     "capex_m_egp": -139.47,
-     "fcf_calc_m_egp": 239.25,
-     "confidence": "high",
-     "check": "OCF, investing CF and net income match askborsa and stockanalysis (379m, -118m, 443.7m).",
-     "src": "https://www.investing.com/equities/cairo-pharmac.-cash-flow",
-     "net_income_m_egp": 443.72
-    },
-    "fy2024_jun": {
-     "fiscal_year_end": "2024-06-30",
-     "ocf_m_egp": 262.89,
-     "capex_m_egp": -216.24,
-     "fcf_calc_m_egp": 46.65,
-     "confidence": "high",
-     "check": "Matches Almal's FY2024 profit of 246.1m. Askborsa's 51m for FY2024 looks wrong.",
-     "src": "https://www.investing.com/equities/cairo-pharmac.-cash-flow",
-     "net_income_m_egp": 246.11
-    }
-   }
+   "gap_note": "No capex line from allowed sources. FCF proxy = OCF + investing cash flow (fy2025_disclosure.fcf_proxy_m_egp; TTM in quarterly)."
   },
   "EFID": {
    "kind": "nonbank",
@@ -578,17 +546,7 @@
     "ocf_plus_investing_cf_ttm": -719.99
    },
    "quarterly_note": "complete",
-   "gap_note": "FCF now computed from Investing.com OCF and capex (see capex_investing), cross-checked.",
-   "capex_investing": {
-    "fiscal_year_end": "2025-12-31",
-    "ocf_m_egp": 4311.42,
-    "capex_m_egp": -1020.2,
-    "fcf_calc_m_egp": 3291.22,
-    "confidence": "high",
-    "check": "OCF equals the sum of the four 2025 quarters on Mubasher (4,311.42).",
-    "src": "https://au.investing.com/equities/edita-food-industries-cash-flow",
-    "net_income_m_egp": 2749.57
-   }
+   "gap_note": "No capex line on Mubasher or EGX summaries. FCF proxy = OCF + investing cash flow (quarterly.ocf_plus_investing_cf_ttm)."
   },
   "EFIH": {
    "kind": "nonbank",
@@ -772,9 +730,11 @@
     "src": [
      "https://sa.investing.com/equities/egypt-aluminum-income-statement",
      "https://www.investing.com/equities/egypt-aluminum-cash-flow"
-    ]
+    ],
+    "not_for_use": true,
+    "status": "Investing.com source, not approved by Ahmed. Do not use in the app until he agrees."
    },
-   "gap_note": "EBITDA now sourced from Investing.com (public page); see ebitda_investing."
+   "gap_note": "EBITDA: company does not publish it in allowed sources; EBIT is the proxy. An Investing.com figure sits in ebitda_investing marked not_for_use."
   },
   "ETEL": {
    "kind": "nonbank",
@@ -1078,7 +1038,7 @@
     "net_debt_latest": 2179.28
    },
    "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing)",
-   "gap_note": "Annual FY2025 OCF and capex already in periods (Mubasher) and match Investing.com. No quarterly TTM available anywhere free (Mubasher skips quarters, Investing shows annual only)."
+   "gap_note": "Annual FY2025 OCF and capex are in periods (from Mubasher). No quarterly TTM from allowed sources: Mubasher skips quarters or has no quarterly view."
   },
   "MCQE": {
    "kind": "nonbank",
@@ -1133,7 +1093,7 @@
     "net_debt_latest": -2368.78
    },
    "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing); FY2025 not derivable from quarters",
-   "gap_note": "Annual FY2025 OCF and capex already in periods (Mubasher) and match Investing.com. No quarterly TTM available anywhere free (Mubasher skips quarters, Investing shows annual only)."
+   "gap_note": "Annual FY2025 OCF and capex are in periods (from Mubasher). No quarterly TTM from allowed sources: Mubasher skips quarters or has no quarterly view."
   },
   "MFPC": {
    "kind": "nonbank",
@@ -1300,17 +1260,7 @@
     "comparison_net_profit_egp": 6732274,
     "src": "https://numbstr.com/disclosures/97ecba4e-93e5-4db4-a0e0-329333e2a87c (EGX disclosure, 22 Nov 2026)"
    },
-   "gap_note": "FCF now computed from Investing.com OCF and capex (see capex_investing), cross-checked.",
-   "capex_investing": {
-    "fiscal_year_end": "2025-06-30",
-    "ocf_m_egp": -18.86,
-    "capex_m_egp": -22.96,
-    "fcf_calc_m_egp": -41.82,
-    "confidence": "high",
-    "check": "OCF and net income match askborsa (-18.86m, 64.18m).",
-    "src": "https://www.investing.com/equities/n.cairo-fl-mil-cash-flow",
-    "net_income_m_egp": 64.18
-   }
+   "gap_note": "No capex line from allowed sources. FCF proxy = OCF + investing cash flow (fy2025_disclosure.fcf_proxy_m_egp)."
   },
   "MPCI": {
    "kind": "nonbank",
@@ -1368,28 +1318,7 @@
     "net_debt_latest": -538.36
    },
    "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing)",
-   "gap_note": "FCF now computed from Investing.com OCF and capex (see capex_investing), cross-checked.",
-   "capex_investing": {
-    "fy2025_jun": {
-     "fiscal_year_end": "2025-06-30",
-     "ocf_m_egp": 86.89,
-     "capex_m_egp": -21.23,
-     "fcf_calc_m_egp": 65.66,
-     "confidence": "high",
-     "check": "OCF matches the Mubasher 2025 quarterly sum (86.88).",
-     "src": "https://www.investing.com/equities/memphis-pharmaceuticals-cash-flow"
-    },
-    "fy2026_jun": {
-     "fiscal_year_end": "2026-06-30",
-     "ocf_m_egp": 220.28,
-     "capex_m_egp": -34.89,
-     "fcf_calc_m_egp": 185.39,
-     "confidence": "high",
-     "check": "Fiscal year ends 30 June.",
-     "src": "https://www.investing.com/equities/memphis-pharmaceuticals-cash-flow",
-     "net_income_m_egp": 479.96
-    }
-   }
+   "gap_note": "No capex line from allowed sources. FCF proxy = OCF + investing cash flow."
   },
   "MTIE": {
    "kind": "nonbank",
@@ -1524,7 +1453,7 @@
     "net_debt_latest": 2314.37
    },
    "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing); FY2025 not derivable from quarters",
-   "gap_note": "Annual FY2025 OCF and capex already in periods (Mubasher) and match Investing.com. No quarterly TTM available anywhere free (Mubasher skips quarters, Investing shows annual only)."
+   "gap_note": "Annual FY2025 OCF and capex are in periods (from Mubasher). No quarterly TTM from allowed sources: Mubasher skips quarters or has no quarterly view."
   },
   "ORAS": {
    "kind": "nonbank",
@@ -1768,14 +1697,16 @@
     "ocf_plus_investing_cf_ttm": 590.17
    },
    "quarterly_note": "complete",
-   "gap_note": "Capex from Investing.com (public page), medium confidence; see capex_investing.",
+   "gap_note": "No capex line from allowed sources. FCF proxy = OCF + investing cash flow. An Investing.com figure sits in capex_investing marked not_for_use.",
    "capex_investing": {
     "fy2025_capex_m_egp": -1553.12,
     "fy2025_ocf_investing_m_egp": 2839.23,
     "fcf_calc_m_egp": 1286.11,
     "confidence": "medium-high",
     "note": "Investing.com page packs the capex row with other cells; the five values -417.27, -531.08, -774.98, -1,153.94, -1,553.12 are read as capex 2021 to 2025. Investing's OCF (2,839) differs from Mubasher's (2,669). Treat FCF as indicative. Same row layout verified on seven other pages (LCSW's 2025 capex equals its investing cash flow; EFID/CPCI/MILS/AMOC OCF and net income match other sources).",
-    "src": "https://in.investing.com/equities/cairo-poultry-cash-flow"
+    "src": "https://in.investing.com/equities/cairo-poultry-cash-flow",
+    "not_for_use": true,
+    "status": "Investing.com source, not approved by Ahmed. Do not use in the app until he agrees."
    }
   },
   "RACC": {
@@ -2179,5 +2110,5 @@
    "quarterly_note": "complete"
   }
  },
- "sources_tried_note": "Tried: Mubasher (annual, quarterly, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news and data pages (zawya, askborsa, stockanalysis, technotime), and public Investing.com cash-flow and income pages (used after Ahmed's consent). Left as proxy or null: TTM for AMOC, MILS, MCQE, OLFI, LCSW, MPCI (quarters missing at source); FAIT TTM NIM (Q1 2026 missing); CPCI/MILS/AMOC/MPCI interest cover (no interest expense reported); CPCI/MILS net debt (Mubasher balance sheet not aligned)."
+ "sources_tried_note": "Used: Mubasher (annual, quarterly, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), and news/data pages (zawya, askborsa, stockanalysis, technotime). Investing.com: two fields (EGAL EBITDA, POUL capex) are marked not_for_use pending Ahmed's consent. Left as proxy or null: TTM for AMOC, MILS, MCQE, OLFI, LCSW, MPCI (quarters missing at source); FAIT TTM NIM (Q1 2026 missing); capex for POUL, EFID, MPCI, CPCI, MILS, AMOC (FCF proxy used); interest cover for CPCI/MILS/AMOC/MPCI (no interest expense reported); CPCI/MILS net debt (Mubasher balance sheet not aligned)."
 }
