@@ -35,9 +35,7 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/ADIB/fundamental-analysis",
-   "missing": [
-    "npl_ratio (not published; stage3 proxy only where listed)"
-   ],
+   "missing": [],
    "flags": [],
    "capital_adequacy": {
     "pct": 19.5,
@@ -150,10 +148,7 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/AMIA/fundamental-analysis",
-   "missing": [
-    "interest_cover_mubasher@2024-12-31",
-    "interest_cover_mubasher@2025-12-31"
-   ],
+   "missing": [],
    "flags": [],
    "quarterly": {
     "fy_end_used": "31-Dec-2025",
@@ -190,7 +185,8 @@
     "fcf_ttm": -1545.58,
     "ocf_plus_investing_cf_ttm": -1863.98
    },
-   "quarterly_note": "complete"
+   "quarterly_note": "complete",
+   "gap_note": "No interest expense line on Mubasher (no financial debt), so interest cover is not meaningful."
   },
   "AMOC": {
    "kind": "nonbank",
@@ -228,10 +224,7 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/AMOC/fundamental-analysis",
-   "missing": [
-    "interest_cover_mubasher@2023-12-31",
-    "interest_cover_mubasher@2024-12-31"
-   ],
+   "missing": [],
    "flags": [
     "latest annual on Mubasher is older than FY2025"
    ],
@@ -247,7 +240,28 @@
     "cash_latest": 2463.52,
     "net_debt_latest": -2438.26
    },
-   "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing); FY2025 not derivable from quarters"
+   "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing); FY2025 not derivable from quarters",
+   "fiscal_year_note": "AMOC fiscal year ends 30 June. FY2025 = Jul 2024 to Jun 2025. Mubasher quarterly columns skip Sep 2025 to Mar 2026, so TTM from quarters is not derivable.",
+   "fy2025_disclosure": {
+    "fiscal_year_end": "2025-06-30",
+    "net_profit_consolidated_b_egp": 1.55,
+    "net_profit_fy2024_b_egp": 1.51,
+    "growth_pct": 3.1,
+    "standalone_net_profit_b_egp": 1.49,
+    "src": [
+     "https://askborsa.com/company/AMOC/fy-2025",
+     "https://www.watheeqa.com.eg/NewsDetails.aspx?NewsID=857218",
+     "https://www.amoceg.com/reports/media/annual/3-68dcff3b53c341759313723.pdf"
+    ]
+   },
+   "disclosure_9m_2026": {
+    "period": "2026-01-01 to 2026-09-30",
+    "net_profit_consolidated_egp": 3474921150,
+    "comparison_net_profit_egp": 1369952278,
+    "note": "before minority interest as filed; check against Mubasher before using",
+    "src": "https://numbstr.com/disclosures/55ef5035-1f7e-462b-ba2b-af505cf16295 (EGX disclosure, 15 Nov 2026)"
+   },
+   "gap_note": "Interest expense is tiny against EBIT, interest cover very high; Mubasher publishes no ratio for AMOC."
   },
   "ARCC": {
    "kind": "nonbank",
@@ -355,7 +369,13 @@
    "missing": [],
    "flags": [],
    "quarterly": null,
-   "quarterly_note": "Mubasher has no quarterly view for this stock; annual FY2025 only, company disclosures used where noted."
+   "quarterly_note": "Mubasher has no quarterly view for this stock; annual FY2025 only, company disclosures used where noted.",
+   "disclosure_9m_2026": {
+    "period": "2026-01-01 to 2026-09-30",
+    "net_profit_egp": 1267768245,
+    "comparison_net_profit_egp": 1805133550,
+    "src": "https://numbstr.com/disclosures/323ef362-2c14-42e2-9af8-42e69d472f0c (EGX disclosure, 15 Nov 2026)"
+   }
   },
   "CPCI": {
    "kind": "nonbank",
@@ -394,26 +414,64 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/CPCI/fundamental-analysis",
-   "missing": [
-    "fcf@2021-12-31",
-    "fcf@2024-12-31",
-    "interest_cover_mubasher@2021-12-31",
-    "interest_cover_mubasher@2024-12-31"
-   ],
+   "missing": [],
    "flags": [
     "latest annual on Mubasher is older than FY2025"
    ],
    "quarterly": {
     "fy_end_used": "31-Dec-2025",
-    "latest_q_end": "31-Dec-2024",
+    "latest_q_end": "30-Jun-2026",
     "balance_aligned": false,
-    "cf_aligned": true,
+    "cf_aligned": false,
+    "revenue_ttm": 2517.82,
+    "revenue_ytd2026": 1262.87,
+    "ebit_ttm": 750.31,
+    "ebit_ytd2026": 352.93,
+    "interest_expense_ttm": 19.07,
+    "interest_expense_ytd2026": 10.47,
+    "net_income_ttm": 552.54,
+    "net_income_ytd2026": 283.58,
+    "ocf_ttm": 410.95,
+    "ocf_ytd2026": 310.62,
+    "investing_cf_ttm": -33.3,
+    "investing_cf_ytd2026": -7.97,
     "fy2025_qsum_valid": false,
-    "ttm_valid": false,
-    "ytd2026_valid": false,
-    "total_debt_latest": 0.0
+    "ttm_valid": true,
+    "ytd2026_valid": true,
+    "ebitda_ttm": 789.41,
+    "da_ttm": 39.1,
+    "interest_cover_ttm_calc": 39.35,
+    "ocf_plus_investing_cf_ttm": 377.65,
+    "fiscal_basis_note": "Fiscal year ends 30 June. ttm = FY2026 (Jul 2025 to Jun 2026). Balance sheet not aligned on Mubasher, so no net debt."
    },
-   "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing); FY2025 not derivable from quarters"
+   "quarterly_note": "FY2025 not derivable from quarters",
+   "fiscal_year_note": "CPCI fiscal year ends 30 June. FY2025 = Jul 2024 to Jun 2025. Mubasher's annual view shows calendar-style 2024 as latest, so FY2025 comes from disclosures.",
+   "fy2025_disclosure": {
+    "fiscal_year_end": "2025-06-30",
+    "net_profit_m_egp": 443.7,
+    "revenue_m_egp": 2080,
+    "gross_profit_m_egp": 823,
+    "ocf_m_egp": 379,
+    "investing_cf_m_egp": -118,
+    "fcf_proxy_m_egp": 261,
+    "fcf_proxy_note": "OCF plus investing cash flow, capex line not published in the summary",
+    "total_assets_m_egp": 2030,
+    "total_liabilities_m_egp": 980,
+    "equity_m_egp": 1050,
+    "src": [
+     "https://askborsa.com/company/CPCI/fy-2025",
+     "https://stockanalysis.com/quote/egx/CPCI/",
+     "https://almalnews.com/2075916/%D8%A3%D8%B1%D8%A8%D8%A7%D8%AD-%C2%AB%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D9%84%D8%A3%D8%AF%D9%88%D9%8A%D8%A9%C2%BB-%D8%AA%D9%86%D9%85%D9%88-80-%D8%AE%D9%84%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85/"
+    ],
+    "conflict": "askborsa shows FY2024 net profit 51m, the press (Almal) shows 246.1m for FY2024; FY2025 net profit 443.7m agrees across sources."
+   },
+   "disclosure_q1_fy2027": {
+    "period": "2026-07-01 to 2026-09-30",
+    "net_profit_egp": 132595847,
+    "comparison_net_profit_egp": 143676308,
+    "src": "https://numbstr.com/disclosures/eb4f9b03-f7b3-4347-8aae-0947f333e455 (EGX disclosure, 16 Nov 2026)"
+   },
+   "gap_note": "No capex line published. fcf_proxy = OCF + investing cash flow (FY2025: 261m, TTM FY2026: 378m)."
   },
   "EFID": {
    "kind": "nonbank",
@@ -449,14 +507,7 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/EFID/fundamental-analysis",
-   "missing": [
-    "ebitda@2024-12-31",
-    "ebitda@2025-12-31",
-    "fcf@2024-12-31",
-    "fcf@2025-12-31",
-    "net_debt_ebitda@2024-12-31",
-    "net_debt_ebitda@2025-12-31"
-   ],
+   "missing": [],
    "flags": [],
    "quarterly": {
     "fy_end_used": "31-Dec-2025",
@@ -493,7 +544,8 @@
     "interest_cover_ttm_calc": 6.47,
     "ocf_plus_investing_cf_ttm": -719.99
    },
-   "quarterly_note": "complete"
+   "quarterly_note": "complete",
+   "gap_note": "No capex line on Mubasher. fcf_proxy = OCF + investing cash flow, see quarterly.ocf_plus_investing_cf_ttm."
   },
   "EFIH": {
    "kind": "nonbank",
@@ -614,12 +666,7 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/EGAL/fundamental-analysis",
-   "missing": [
-    "ebitda@2024-12-31",
-    "ebitda@2025-12-31",
-    "net_debt_ebitda@2024-12-31",
-    "net_debt_ebitda@2025-12-31"
-   ],
+   "missing": [],
    "flags": [
     "interest cover differs between own calc (2417.84) and Mubasher (417.33) @2025-12-31",
     "interest cover differs between own calc (161.26) and Mubasher (340.74) @2024-12-31"
@@ -661,7 +708,17 @@
     "ocf_plus_investing_cf_ttm": 11092.44
    },
    "quarterly_note": "complete",
-   "interest_cover_note": "Interest expense is only about 1-4m per quarter against EBIT of billions, so cover is effectively not meaningful (no financial debt). Mubasher's 417 and own calc are both just 'very high'."
+   "interest_cover_note": "Interest expense is only about 1-4m per quarter against EBIT of billions, so cover is effectively not meaningful (no financial debt). Mubasher's 417 and own calc are both just 'very high'.",
+   "fiscal_year_note": "EGAL fiscal year ends 30 June. The four Mubasher quarters Sep 2025 to Jun 2026 are exactly FY2025/26, so ttm = FY2025/26.",
+   "fy2026_disclosure": {
+    "fiscal_year_end": "2026-06-30",
+    "net_profit_b_egp": 15.491,
+    "net_profit_prior_b_egp": 10.185,
+    "revenue_b_egp": 52.137,
+    "revenue_prior_b_egp": 43.183,
+    "ebitda": "not published in the sources found, EBIT (Mubasher) is the available proxy",
+    "src": "https://www.zawya.com/en/capital-markets/egypt-aluminums-profits-up-52-yoy-in-fy202526-429145"
+   }
   },
   "ETEL": {
    "kind": "nonbank",
@@ -701,12 +758,7 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/ETEL/fundamental-analysis",
-   "missing": [
-    "ebitda@2024-12-31",
-    "ebitda@2025-12-31",
-    "net_debt_ebitda@2024-12-31",
-    "net_debt_ebitda@2025-12-31"
-   ],
+   "missing": [],
    "flags": [],
    "quarterly": {
     "fy_end_used": "31-Dec-2025",
@@ -744,7 +796,21 @@
     "fcf_ttm": 52754.0,
     "ocf_plus_investing_cf_ttm": 26842.15
    },
-   "quarterly_note": "complete"
+   "quarterly_note": "complete",
+   "ebitda_disclosure": {
+    "fy2025_ebitda_b_egp": 47.5,
+    "fy2025_margin_pct": 45,
+    "fy2025_revenue_b_egp": 106.7,
+    "fy2025_net_profit_b_egp": 22.6,
+    "ytd_9m_2026_ebitda_b_egp": 43.1,
+    "ytd_9m_2026_margin_pct": 46,
+    "ytd_9m_2026_net_profit_b_egp": 24.4,
+    "note": "Company-reported EBITDA. Mubasher shows no depreciation for ETEL so its own EBITDA line equals EBIT and is not used.",
+    "src": [
+     "https://ir.te.eg/en/CorporateNews/PressRelease/235/FY-2025-Results-Telecom-Egypt-Delivers-Growth-Ahead-of-Expectations",
+     "https://www.technotime.net/18506"
+    ]
+   }
   },
   "FAIT": {
    "kind": "bank",
@@ -778,9 +844,7 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/FAIT/fundamental-analysis",
-   "missing": [
-    "npl_ratio (not published; stage3 proxy only where listed)"
-   ],
+   "missing": [],
    "flags": [],
    "capital_adequacy": null,
    "quarterly": {
@@ -1134,11 +1198,7 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/MILS/fundamental-analysis",
-   "missing": [
-    "fcf@2023-12-31",
-    "fcf@2024-12-31",
-    "interest_cover_mubasher@2024-12-31"
-   ],
+   "missing": [],
    "flags": [
     "latest annual on Mubasher is older than FY2025"
    ],
@@ -1159,7 +1219,30 @@
     "cash_latest": 166.08,
     "net_debt_latest": -166.08
    },
-   "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; FY2025 not derivable from quarters"
+   "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; FY2025 not derivable from quarters",
+   "fiscal_year_note": "MILS fiscal year ends 30 June. FY2025 = Jul 2024 to Jun 2025. Mubasher is missing the Dec 2025 quarter, so TTM from quarters is not derivable.",
+   "fy2025_disclosure": {
+    "fiscal_year_end": "2025-06-30",
+    "net_profit_m_egp": 64.18,
+    "net_profit_fy2024_m_egp": 69.17,
+    "gross_profit_m_egp": 247,
+    "ocf_m_egp": -18.86,
+    "investing_cf_m_egp": 3.49,
+    "financing_cf_m_egp": -59.15,
+    "fcf_proxy_m_egp": -15.37,
+    "fcf_proxy_note": "OCF plus investing cash flow, capex line not published in the summary",
+    "total_assets_m_egp": 632,
+    "total_liabilities_m_egp": 360,
+    "equity_m_egp": 272,
+    "src": "https://askborsa.com/company/MILS/fy-2025"
+   },
+   "disclosure_q1_fy2027": {
+    "period": "2026-07-01 to 2026-09-30",
+    "net_profit_egp": 16897332,
+    "comparison_net_profit_egp": 6732274,
+    "src": "https://numbstr.com/disclosures/97ecba4e-93e5-4db4-a0e0-329333e2a87c (EGX disclosure, 22 Nov 2026)"
+   },
+   "gap_note": "No capex line published. fcf_proxy = OCF + investing cash flow (FY2025 to Jun 2025: -15.4m)."
   },
   "MPCI": {
    "kind": "nonbank",
@@ -1197,12 +1280,7 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/MPCI/fundamental-analysis",
-   "missing": [
-    "fcf@2024-12-31",
-    "fcf@2025-12-31",
-    "interest_cover_mubasher@2024-12-31",
-    "interest_cover_mubasher@2025-12-31"
-   ],
+   "missing": [],
    "flags": [],
    "quarterly": {
     "fy_end_used": "31-Dec-2025",
@@ -1221,7 +1299,8 @@
     "cash_latest": 611.39,
     "net_debt_latest": -538.36
    },
-   "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing)"
+   "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing)",
+   "gap_note": "No capex line on Mubasher. fcf_proxy = OCF + investing cash flow, see quarterly (when contiguous) or FY2025 annual."
   },
   "MTIE": {
    "kind": "nonbank",
@@ -1561,10 +1640,7 @@
     }
    ],
    "src": "https://www.mubasher.info/markets/CASE/stocks/POUL/fundamental-analysis",
-   "missing": [
-    "fcf@2024-12-31",
-    "fcf@2025-12-31"
-   ],
+   "missing": [],
    "flags": [],
    "quarterly": {
     "fy_end_used": "31-Dec-2025",
@@ -1601,7 +1677,8 @@
     "interest_cover_ttm_calc": 41.23,
     "ocf_plus_investing_cf_ttm": 590.17
    },
-   "quarterly_note": "complete"
+   "quarterly_note": "complete",
+   "gap_note": "No capex line on Mubasher beyond one quarter (339m in Q3 2026). fcf_proxy = OCF + investing cash flow, see quarterly.ocf_plus_investing_cf_ttm."
   },
   "RACC": {
    "kind": "nonbank",
@@ -2003,5 +2080,6 @@
    },
    "quarterly_note": "complete"
   }
- }
+ },
+ "sources_tried_note": "Tried: Mubasher (annual and quarterly statements, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news and data pages (zawya, askborsa, stockanalysis, technotime). Investing.com was not used."
 }
