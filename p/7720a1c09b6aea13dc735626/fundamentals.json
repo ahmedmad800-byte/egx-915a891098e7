@@ -718,7 +718,20 @@
     "revenue_prior_b_egp": 43.183,
     "ebitda": "not published in the sources found, EBIT (Mubasher) is the available proxy",
     "src": "https://www.zawya.com/en/capital-markets/egypt-aluminums-profits-up-52-yoy-in-fy202526-429145"
-   }
+   },
+   "ebitda_investing": {
+    "fy2025_26_ebitda_m_egp": 20132.33,
+    "fy2024_25_ebitda_m_egp": 13278.93,
+    "fy2025_26_ebit_m_egp": 19370.45,
+    "fy2025_26_depreciation_m_egp": 761.88,
+    "net_income_fy2025_26_m_egp": 15491.23,
+    "note": "EBITDA = EBIT 19,370 + D&A 762. Cross-check: net income 15,491 matches Zawya's 15.491bn and EBIT + D&A reproduces EBITDA. Investing.com shows revenue 53,137m, Zawya 52,137m: one is a typo, not used.",
+    "src": [
+     "https://sa.investing.com/equities/egypt-aluminum-income-statement",
+     "https://www.investing.com/equities/egypt-aluminum-cash-flow"
+    ]
+   },
+   "gap_note": "EBITDA now sourced from Investing.com (public page); see ebitda_investing."
   },
   "ETEL": {
    "kind": "nonbank",
@@ -1678,7 +1691,15 @@
     "ocf_plus_investing_cf_ttm": 590.17
    },
    "quarterly_note": "complete",
-   "gap_note": "No capex line on Mubasher beyond one quarter (339m in Q3 2026). fcf_proxy = OCF + investing cash flow, see quarterly.ocf_plus_investing_cf_ttm."
+   "gap_note": "Capex from Investing.com (public page), medium confidence; see capex_investing.",
+   "capex_investing": {
+    "fy2025_capex_m_egp": -1553.12,
+    "fy2025_ocf_investing_m_egp": 2839.23,
+    "fcf_calc_m_egp": 1286.11,
+    "confidence": "medium",
+    "note": "Investing.com page packs the capex row with other cells; the five values -417.27, -531.08, -774.98, -1,153.94, -1,553.12 are read as capex 2021 to 2025. Investing's OCF (2,839) differs from Mubasher's (2,669). Treat FCF as indicative.",
+    "src": "https://in.investing.com/equities/cairo-poultry-cash-flow"
+   }
   },
   "RACC": {
    "kind": "nonbank",
@@ -2081,5 +2102,5 @@
    "quarterly_note": "complete"
   }
  },
- "sources_tried_note": "Tried: Mubasher (annual and quarterly statements, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news and data pages (zawya, askborsa, stockanalysis, technotime). Investing.com was not used."
+ "sources_tried_note": "Tried: Mubasher (annual and quarterly statements, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news and data pages (zawya, askborsa, stockanalysis, technotime). Investing.com was not used. Investing.com public pages were used after Ahmed's consent for EGAL EBITDA and POUL capex; other stocks' pages were not read (time)."
 }
