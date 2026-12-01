@@ -2177,8 +2177,7 @@
     "ocf_plus_investing_cf_ttm": 203.98
    },
    "quarterly_note": "complete"
-  },
-  "sources_tried_note": "Tried: Mubasher (annual, quarterly, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news and data pages (zawya, askborsa, stockanalysis, technotime), and public Investing.com cash-flow and income pages (used after Ahmed's consent). Left as proxy or null: TTM for AMOC, MILS, MCQE, OLFI, LCSW, MPCI (quarters missing at source); FAIT TTM NIM (Q1 2026 missing); CPCI/MILS/AMOC/MPCI interest cover (no interest expense reported); CPCI/MILS net debt (Mubasher balance sheet not aligned)."
+  }
  },
- "sources_tried_note": "Tried: Mubasher (annual and quarterly statements, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news and data pages (zawya, askborsa, stockanalysis, technotime). Investing.com was not used. Investing.com public pages were used after Ahmed's consent for EGAL EBITDA and POUL capex; other stocks' pages were not read (time)."
+ "sources_tried_note": "Tried: Mubasher (annual, quarterly, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news and data pages (zawya, askborsa, stockanalysis, technotime), and public Investing.com cash-flow and income pages (used after Ahmed's consent). Left as proxy or null: TTM for AMOC, MILS, MCQE, OLFI, LCSW, MPCI (quarters missing at source); FAIT TTM NIM (Q1 2026 missing); CPCI/MILS/AMOC/MPCI interest cover (no interest expense reported); CPCI/MILS net debt (Mubasher balance sheet not aligned)."
 }
