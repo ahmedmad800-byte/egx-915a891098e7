@@ -1005,10 +1005,31 @@ function evWhy(tk,p){const t0=TODAY.getTime(),all=EGXD.ev.concat(S.evx||[],EXTEV
   if(dvE&&dd>=0&&dd<=7){fx.push('توزيع خلال '+dd+' يوم: <b>يمنع الشراء والتعزيز</b> حتى بعد التاريخ');any=true}
   if(!any)fx.push('<b>لا يؤثر على التقييم</b> أو على قرار الشراء');
   return R('◆',col,'<b>الحدث:</b> '+e[1]+' ('+DMY(e[2])+') '+(e[9]=='official'?'· رسمي':'· صحفي')+'<br><span class="mut">الاتجاه: <b>'+dl+'</b>'+(evDir(e)[1]?' <b>(تقديري)</b>':'')+' (رأي المحلل، ليس جزءًا من الدرجة)'+(evDir(e)[2]?'<br>الأساس: '+evDir(e)[2]:'')+'</span><br><span class="mut">'+fx.join(' · ')+'</span>')}).join('')}
+function low126(tk){const h=(S.hist[tk]||[]).slice(-126);let lo=null;h.forEach(x=>{const v=x.l>0?x.l:x.c;if(isN(v)&&v>0&&(lo==null||v<lo))lo=v});return lo}
+function waveAge(){const a=EGXD.idx.EGX30,n=a.length;let age=0,up=null;for(let i=n-1;i>=150;i--){let s=0,c=0;for(let j=i-149;j<=i;j++)if(isN(a[j])){s+=a[j];c++}if(c<140)break;const v=a[i];if(!isN(v))break;const u=v>=s/c;if(up===null)up=u;if(u!==up)break;age++}return {age,up}}
+function mktEdge(){return ['EGX30','EGX70','EGX100'].some(k=>{const a=EGXD.idx[k],n=a.length;if(n<151)return false;let s=0,c=0;for(let j=n-150;j<n;j++)if(isN(a[j])){s+=a[j];c++}if(!c)return false;const p=a[n-1];return isN(p)&&Math.abs(p/(s/c)-1)<0.02})}
+function extCard(tk){const m=marketState();if(m.state=='هابط')return '';const pr=S.prices[tk],lo=low126(tk);if(!pr||!lo||lo<=0)return '';const ext=pr/lo-1;if(ext<0.35)return '';
+ const b=ext>=1?4:ext>=0.75?3:ext>=0.5?2:1;const K=[0,13.3,15.1,17.7,21.0][b];const wa=waveAge();const mst=m.state=='صاعد'?'صاعد':'هادئ';
+ let h='<div class="card" style="border:1px solid var(--am)"><div class="h"><span>تحذير الامتداد السعري</span><span class="mut">دراسة داخلية</span></div><div style="line-height:1.8">';
+ h+='مستوى الامتداد السعري: <b>'+fmt(ext*100,0)+'%</b> فوق أدنى 126 جلسة — <b class="r">تحذير مرتفع</b><br>';
+ h+='حالة السوق: <b>'+mst+'</b> · عمر الموجة: <b>'+wa.age+'</b> جلسة<br>';
+ h+='تاريخياً في هذه الحالة: نحو <b>'+K+'%</b> من الأسهم التي وصلت هنا هبطت 25% أو أكثر خلال 3 أشهر (مقابل نحو 10% للأسهم غير الممتدة). العينة الفعّالة محدودة — الثقة متوسطة.';
+ if(wa.up&&wa.age<43)h+='<br>الموجة حديثة — التحذير أضعف تاريخياً في بدايات الموجات.';
+ h+='<br><b>هذا تحذير مخاطر عند الشراء أو الإضافة — لا يمنع الشراء تلقائياً، ولا يعني بيع سهم مملوك.</b>';
+ h+='<br>ما يخفف التحذير: تصحيح سعري أو تغير حالة السوق.';
+ h+='<div class="mut" style="font-size:10.5px;margin-top:4px">عينة منحازة للناجين (27 سهماً)، أسعار بلا توزيعات، فعّال 75–511.</div></div></div>';
+ return h}
 function whyCard(tk,sg,p){const x=sg.x;if(!x)return '';const c=x.cq,P=CF.P,W=sg.why.slice(),sc=x.J!=null?Math.round(x.J):'—',sell=(sg.sig=='تقليل'||sg.sig=='بيع'),rk=sg.risk||'';
  const R=(k,col,t)=>`<div class="wr"><b class="${col}">${k}</b><div class="grow">${t}</div></div>`;
  const ch=[];if(p){if(sg.sig!='بيع')ch.push('بيع إذا كسر السعر '+fmt(x.lv.AN)+' وانخفضت الدرجة تحت '+P.recSell);if(sg.sig!='تقليل')ch.push('تقليل إذا هبطت الدرجة تحت '+P.recReduce+' أو تجاوز الوزن سقفه أو بلغ الربح '+Math.round(P.recPartial*100)+'% مع سعر فوق القيمة العادلة أو اتجاه هابط')}
  else ch.push(sg.sig=='شراء'?'يتراجع تأهل الدخول إذا نزلت الدرجة تحت '+P.recBuy+' أو خرج السعر من منطقة الدخول':'يصبح مؤهلًا للدخول إذا بلغت الدرجة '+P.recBuy+' (الآن '+sc+') ودخل السعر منطقة الدخول '+(x.plan&&x.plan.reinf?fmt(x.plan.reinf):'')+' والبيانات المالية مكتملة');
+ const _lo=low126(tk),_pr=S.prices[tk],_r1=ST[tk]&&ST[tk].r1;
+ if(_lo&&_pr&&_pr/_lo-1>=0.35)ch.push('يخف تحذير الامتداد إذا هبط تحت 35% (تصحيح إلى ≈ '+fmt(_lo*1.35)+')');
+ if(_r1&&_pr&&_pr<=_r1&&_pr>=_r1*0.97)ch.push('تأكيد اختراق المقاومة '+fmt(_r1)+' بإغلاق فوقها');
+ if(mktEdge())ch.push('تغير حالة السوق (المؤشر قرب متوسطه المتحرك)');
+ const _er=(typeof EXTEV!=='undefined'?EXTEV:[]).find(e=>e[0]==tk&&e[1]=='نتائج'&&evDays(e)>=0);
+ if(_er)ch.push('صدور نتائج قادمة '+DMY(_er[2]));
+ if(ch.length>3)ch.length=3;
  const rest=W.slice(1).map(w=>{if(/^فني \d/.test(w))return '';if(/^(عائق|القرار موقوف)/.test(w))return R('✗','r',w);if(/^تنبيه/.test(w))return R('⚠','am',w);return sell?R('⚠','am',w):R('✓','g',w)}).join('');
  const isState=/^(احتفاظ|راقب|لا تدخل|دخول|تعزيز|بانتظار|جني|مراجعة|ينتظر|انتظر)/.test(rk);
  return `<div class="card why"><div class="h">لماذا هذا القرار؟</div><div style="font-weight:700;line-height:1.7">${W[0]||''}</div>${(()=>{if(!p)return '';const T0=totals(),w=position(tk).mv/T0.total*100,cp=cfg().capStock||30;return `<div class="row" style="border:0;padding:6px 0"><div class="grow">وزن السهم في المحفظة</div><b class="${w>cp?'r':''}">${L(fmt(w,1)+'%')}</b><span class="mut" style="margin-inline-start:6px">السقف ${L(cp+'%')}</span></div>`})()}${R('✓','g','<b>أقوى ميزة:</b> '+((sg.pos&&sg.pos[0])||'لا ميزة واضحة'))}${R('✗','r','<b>أكبر عيب:</b> '+((sg.neg&&sg.neg[0])||'لا عيب واضح'))}${rest}${evWhy(tk,p)}${rk?R('⚠',isState&&!/ممنوع/.test(rk)?'am':'r','<b>'+(isState?'حالة التنفيذ:':'أهم خطر:')+'</b> '+rk):''}${R('↻','am','<b>ما الذي يغيّر القرار:</b> '+ch.join('. '))}</div>`}
@@ -1042,7 +1063,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  const rc0=getRC()[tk]||{},fx=rc0.fin;
  if(tab=='fin'||tab=='val'||tab=='tech'||tab=='ev'){}else tab='overview';
  if(tab=='overview'){const nb=v=>isN(v)?`<div class="grow">${bar(v,9)}</div>`:'<div class="grow mut">—</div>';const scoresCard=`<div class="card"><div class="h">درجات السهم</div>${[['مالي',s.fin],['فني',s.tech],['جاذبية السعر',s.pa],['أمان',s.safe]].map(([n,v])=>`<div class="row" style="border:0;padding:3px 0"><div style="width:88px">${n}</div>${nb(v)}</div>`).join('')}</div>`;
-  return head+whyCard(tk,sg,p)+scoresCard+planCard(tk,price,!!p,'exec')+tabs('an')};
+  return head+whyCard(tk,sg,p)+extCard(tk)+scoresCard+planCard(tk,price,!!p,'exec')+tabs('an')};
  if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${L(Math.round(fx.score)+'%')}</b></div><div class="grid2"><div class="box"><span class="mut">اكتمال البنود</span><b>${L(fx.nR+' من '+fx.nT)}</b></div><div class="box"><span class="mut">اكتمال الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}</div>`:'';
   return head+fcard+finTab(tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){const v=rc0.val,L0=v&&isN(v.L)?v.L:s.fv.b,mos=(L0-price)/L0*100,pe=price/s.eps;
