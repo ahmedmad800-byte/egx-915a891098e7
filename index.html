@@ -980,17 +980,26 @@ function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const rest=G.slice(1).map(([t,ks])=>{const h=tbl(ks);return h?`<div class="card"><div class="h"><span>${t}</span></div>${h}</div>`:''}).join('');
  return prof+rest+`<div class="card"><div class="mut">داخل الدرجة المالية (وزن إضافي 20%): ${e.length?e.map(z=>z.n+' '+L(z.show)).join('، '):'لا شيء (بنود ناقصة أو غير ذات معنى)'}. غير المتوفر يُهمل ولا يُحتسب صفرًا. ≈ تعني بديلًا تقريبيًا.</div>${M.notes.map(n=>`<div class="mut" style="margin-top:6px">⚠ ${n}</div>`).join('')}<div class="mut" style="margin-top:6px">الأرقام بمليون جنيه من القوائم السنوية والربع سنوية في مباشر وحسابات داخلية.</div></div>`}
 
+function evDir(e){const k=e[0]+'|'+e[2],o=e[9]&&typeof e[9]=='object'?e[9]:null;
+ const M={'ETEL|2026-11-12':['pos',1,'أرباح 9 أشهر +88%؛ حركة السعر بعدها نحو +7% أعلى من المؤشر على جلستين، حالة واحدة'],'VLMRA|2026-11-12':['neg',1,'أرباح 9 أشهر −19.86%؛ حركة السعر بعدها نحو −2.6% عن المؤشر على جلستين، حالة واحدة']};
+ if(M[k])return M[k];
+ if(e[10])return [e[10],e[10]=='pos'||e[10]=='neg'?1:0,e[10]=='pos'?'متوسط 25 خبر دمج واستحواذ: +2.3% على جلستين ثم −1.8%، عينة صغيرة وغير نظيفة':''];
+ if(o){const t=o.type;if(t=='agm')return ['neu',0,'قياس 58 خبر جمعية عمومية: متوسط +0.27% (وسيط −0.07%)، لا أثر قابل للقياس'];
+  if(t=='dividend')return ['neu',0,'قياس 149 خبر توزيع: متوسط +0.02%، لا أثر قابل للقياس'];
+  if(t=='bonus')return ['neu',1,'6 أخبار فقط؛ الانخفاض المقاس غالبًا تعديل آلي للسعر وليس خبرًا سلبيًا'];
+  if(t=='other')return ['neu',1,'جدول أعمال فقط، لا نتيجة ولا قياس']}
+ return [null,0,'']}
 function evWhy(tk,p){const t0=TODAY.getTime(),all=EGXD.ev.concat(S.evx||[],EXTEV).filter(e=>e[0]==tk&&e[2]&&pd(e[2]).getTime()>=t0-30*864e5&&pd(e[2]).getTime()<=t0+60*864e5).sort((a,b)=>a[2]<b[2]?-1:1);
  const R=(k,col,t)=>`<div class="wr"><b class="${col}">${k}</b><div class="grow">${t}</div></div>`;
  if(!all.length)return R('◆','am','<b>الأحداث:</b> لا أحداث مؤثرة مسجلة (آخر 30 يوم وقادم 60 يوم). لا يؤثر على التقييم.');
- return all.map(e=>{const un=e[7]==1,mgE=/دمج|استحواذ|اندماج/.test(e[1]||''),dvE=(e[1]=='كوبون'||e[1]=='توزيع نقدي'),d=pd(e[2]),dd=Math.round((d.getTime()-t0)/864e5),dir=e[10],
+ return all.map(e=>{const un=e[7]==1,mgE=/دمج|استحواذ|اندماج/.test(e[1]||''),dvE=(e[1]=='كوبون'||e[1]=='توزيع نقدي'),d=pd(e[2]),dd=Math.round((d.getTime()-t0)/864e5),dir=evDir(e)[0],
   dl=dir=='pos'?'إيجابي':dir=='neg'?'سلبي':dir=='neu'?'محايد':'غير مصنف',col=dir=='pos'?'g':dir=='neg'?'r':'am';
   const fx=['الأثر على الدرجة الكلية: <b>0</b> (الأحداث لا تدخل في الدرجة)'];let any=false;
   if(un){fx.push('الثقة: <b>−10</b> نقاط طالما الحدث غير مؤكد');any=true}
   if(mgE){const until=new Date(d.getTime()+30*864e5);if(un||until.getTime()>=t0){fx.push(p?'قاعدة الدمج تمنع الشراء الجديد '+(un?'طالما غير مؤكد':'حتى '+DMY(iso(until)))+'، ولا تمس السهم المملوك':'قاعدة الدمج: <b>تمنع الشراء الجديد</b> '+(un?'طالما غير مؤكد':'حتى '+DMY(iso(until))));any=true}}
   if(dvE&&dd>=0&&dd<=7){fx.push('توزيع خلال '+dd+' يوم: <b>يمنع الشراء والتعزيز</b> حتى بعد التاريخ');any=true}
   if(!any)fx.push('<b>لا يؤثر على التقييم</b> أو على قرار الشراء');
-  return R('◆',col,'<b>الحدث:</b> '+e[1]+' ('+DMY(e[2])+') '+(e[9]=='official'?'· رسمي':'· صحفي')+'<br><span class="mut">الاتجاه: <b>'+dl+'</b> (رأي المحلل، ليس جزءًا من الدرجة)</span><br><span class="mut">'+fx.join(' · ')+'</span>')}).join('')}
+  return R('◆',col,'<b>الحدث:</b> '+e[1]+' ('+DMY(e[2])+') '+(e[9]=='official'?'· رسمي':'· صحفي')+'<br><span class="mut">الاتجاه: <b>'+dl+'</b>'+(evDir(e)[1]?' <b>(تقديري)</b>':'')+' (رأي المحلل، ليس جزءًا من الدرجة)'+(evDir(e)[2]?'<br>الأساس: '+evDir(e)[2]:'')+'</span><br><span class="mut">'+fx.join(' · ')+'</span>')}).join('')}
 function whyCard(tk,sg,p){const x=sg.x;if(!x)return '';const c=x.cq,P=CF.P,W=sg.why.slice(),sc=x.J!=null?Math.round(x.J):'—',sell=(sg.sig=='تقليل'||sg.sig=='بيع'),rk=sg.risk||'';
  const R=(k,col,t)=>`<div class="wr"><b class="${col}">${k}</b><div class="grow">${t}</div></div>`;
  const ch=[];if(p){if(sg.sig!='بيع')ch.push('بيع إذا كسر السعر '+fmt(x.lv.AN)+' وانخفضت الدرجة تحت '+P.recSell);if(sg.sig!='تقليل')ch.push('تقليل إذا هبطت الدرجة تحت '+P.recReduce+' أو تجاوز الوزن سقفه أو بلغ الربح '+Math.round(P.recPartial*100)+'% مع سعر فوق القيمة العادلة أو اتجاه هابط')}
