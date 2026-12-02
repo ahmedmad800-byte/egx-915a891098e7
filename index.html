@@ -528,7 +528,7 @@ function applyHist(){RCdirty++;RAW.forEach(r=>{const t=r[0];if(!S.hist[t]||S.his
  const cal=calDates(),i1=EGXD.idx.EGX100,n1=i1.length,idx100=[i1[n1-1],i1[n1-1-TP.rsw]];
  Object.entries(S.hist).forEach(([t,a0])=>{const a=withLive(t,a0),s=ST[t];if(!s)return;const r=histInd(a);if(!r)return;s.hi=r;s.rsi=r.rsi;s.atr=r.atr;s.vol=r.vol;s.tr=r.tr;s.sup=r.sup;s.r1=r.r1;s.r2=Math.max(r.r2,r.r1*1.001);s.chg=r.chg;S.prices[t]=r.last;
   const m=META[t]||{};if(m.sup>0&&m.res>0&&m.piv>0&&m.res>m.sup&&m.sup>m.piv){s.sup=m.sup;s.r1=m.res;s.r2=Math.max(r.r2,m.res*1.001);s.piv=m.piv;s.lvSrc='يدوية (أدخلتها أنت)'}else s.lvSrc='تلقائية';
-  const calT=(LIVE&&!(LIVE.s[t]>0))?cal.filter(d=>d<=a0[a0.length-1].d):cal,tc=techCalc(a,calT,idx100);s.tc=tc;if(tc){s.rsi=tc.rsi;s.atr=tc.atrp*100;s.vol=tc.vr==null?r.vol:tc.vr;s.tr=[tc.F>tc.e1?1:tc.F<tc.e1?-1:0,tc.e1>tc.e2?1:-1,tc.e2>tc.e3?1:-1];if(tc.ok)s.tech=tc.score;s.techOK=tc.ok}})}
+  const calT=cal.filter(d=>d<=a[a.length-1].d),tc=techCalc(a,calT,idx100);s.tc=tc;if(tc){s.rsi=tc.rsi;s.atr=tc.atrp*100;s.vol=tc.vr==null?r.vol:tc.vr;s.tr=[tc.F>tc.e1?1:tc.F<tc.e1?-1:0,tc.e1>tc.e2?1:-1,tc.e2>tc.e3?1:-1];if(tc.ok)s.tech=tc.score;s.techOK=tc.ok}})}
 applyHist();
 function applyIdxH(){if(!EGXD.idx0)EGXD.idx0=JSON.parse(JSON.stringify(EGXD.idx));const last=EGXD.dates[EGXD.dates.length-1];['EGX30','EGX70','EGX100'].forEach(k=>{const h=(S.idxH||{})[k]||{};EGXD.idx[k]=EGXD.idx0[k].concat(Object.keys(h).filter(d=>d>last).sort().map(d=>h[d]));});IDX=mkIDX()}
 function mkIDX(){return ['EGX30','EGX70','EGX100'].map(k=>{const a=EGXD.idx[k],n=a.length,c=a[n-1],w=a.slice(-200),sm=w.reduce((x,y)=>x+y,0)/w.length;return [k,c,(c/a[n-2]-1)*100,c>sm?1:0]})}
