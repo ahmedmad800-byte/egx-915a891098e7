@@ -1021,7 +1021,7 @@ function mktBreadth(){const a=EGXD.idx.EGX30,n=a.length;const w=a.slice(-150).fi
 const MKTW={d:'2026-12-02',n:165,a:62,pct:37.6,nApp:30,rows:[
  ['صاعد (أي اتساع)',69,[10.2,12.0,29],[12.1,9.7,22],1284],
  ['هابط واتساعه واسع أو وسط',8,[5.3,14.0,41],[0.6,12.7,37],147],
- ['هابط واتساعه ضيق (ضعيف)',16,[6.3,15.0,39],[3.2,14.0,38],287]]};
+ ['هابط واتساعه ضيق (ضعيف)',20,[0.8,18.9,42],[1.6,14.4,37],1227]]};
 function mktStrip(){const a=EGXD.idx.EGX30,n=a.length,w=a.slice(-150).filter(isN);if(w.length<140)return '';const sm=w.reduce((x,y)=>x+y,0)/w.length,dist=a[n-1]/sm-1,down=dist<0,pctv=MKTW.pct,weak=down&&pctv<=40,cur=down?(pctv<=40?2:1):0;
  let k=0,t=0;RAW.forEach(r=>{const h=(S.hist[r[0]]||[]).filter(z=>z.c>0);if(h.length>=50){t++;const m=h.slice(-50).reduce((x,z)=>x+z.c,0)/50;if(h[h.length-1].c>m)k++}});
  const col=weak?'var(--r)':'var(--bl)',T=(l,v)=>`<div class="box"><span class="mut">${l}</span><b>${v}</b></div>`;
@@ -1030,10 +1030,10 @@ function mktStrip(){const a=EGXD.idx.EGX30,n=a.length,w=a.slice(-150).filter(isN
  const rows=MKTW.rows.filter((_,i)=>i===cur).map(r=>{const bg='background:var(--tam)';return `<tr style="${bg}"><td colspan="4" style="font-size:11.5px;padding-top:7px"><b>${r[0]}</b> <span class="mut" style="font-size:10px">${L(r[1]+'%')} من الأيام</span></td></tr><tr style="${bg}"><td class="mut" style="font-size:10.5px">السوق</td>${cell(r[2][0])}${cell(r[2][1])}${cell(r[2][2])}</tr><tr style="${bg}"><td class="mut" style="font-size:10.5px">أسهمنا</td>${cell(r[3][0])}${cell(r[3][1])}${cell(r[3][2])}</tr>`}).join('');
  return `<div class="card" style="border:1px solid ${col}"><div class="h"><span>اتساع السوق: <b style="color:${col}">${weak?'ضعيف':(down?'هابط واتساعه مقبول':'صاعد')}</b></span><span class="mut">كل السوق · دراسة داخلية</span></div>
  <div class="grid2">${T('المؤشر EGX30 مقابل متوسط 150 يوم',(down?'تحت':'فوق')+' بـ '+L(fmt(Math.abs(dist)*100,1)+'%'))}${T('الأسهم فوق متوسط 50 يوم (كل السوق)',L(fmt(pctv,0)+'%')+' <span class="mut" style="font-weight:400">('+L(MKTW.a)+' من '+L(MKTW.n)+' سهم سائل، حتى '+L(DMY(MKTW.d))+') · حد الضعف '+L('40%')+'</span>')}${T('أسهمنا فوق متوسط 50 يوم',L(k+' من '+t))}${T('حالة الشرط','هابط + ضيق = '+(weak?'متحقق':'غير متحقق'))}</div>
- <div class="mut" style="margin:8px 0 4px;font-size:11px">اللي حصل تاريخيًا في الحالة الحالية (2019 حتى 2026، 63 جلسة بعد اليوم):</div>
+ <div class="mut" style="margin:8px 0 4px;font-size:11px">اللي حصل تاريخيًا في الحالة الحالية (2003 حتى 2026، 63 جلسة بعد اليوم):</div>
  <table style="font-size:11.5px"><tr>${hd.map(h=>`<th style="font-size:10.5px">${h}</th>`).join('')}</tr>${rows}</table>
- <div style="margin-top:6px">${weak?'الخلاصة: في الحالة الضعيفة أسهم السوق بتعمل أسوأ نزول '+L('15%')+' في المتوسط مقابل '+L('12%')+' في الصاعد، وبتنزل 15% أو أكتر في '+L('39%')+' من الحالات مقابل '+L('29%')+'. أسهمنا مشيت مع نفس الاتجاه: '+L('38%')+' مقابل '+L('22%')+'. والمؤشر نفسه متوسط عائده '+L('1.4%')+' في 3 شهور مقابل '+L('11%')+' في الصاعد.':'الشرط غير متحقق حاليًا.'}</div>
- <div class="mut" style="font-size:10.5px;margin-top:4px">الدراسة على إجمالي ${L('210')} سهم، من ${L('2019')} إلى ${L('2026')}.</div></div>`}
+ <div style="margin-top:6px">${weak?'الخلاصة: قبل 2019 كانت الحالة الضعيفة بتسبق نزول فعلًا: متوسط عائد أسهم السوق كان سالب '+L('4.5%')+' في 3 شهور، وأسوأ نزول '+L('22%')+'، ونزلة '+L('15%')+' أو أكتر في '+L('56')+' من كل 100 حالة.<br>أسهمنا مشيت مع نفس الاتجاه: سالب '+L('3.0%')+'، ونزلة '+L('15%')+' أو أكتر في '+L('49')+' من كل 100.<br>من 2019 الحالة اتغيرت: متوسط العائد بقى موجب '+L('8.5%')+'، وأسوأ نزول '+L('14%')+'، والنزلة '+L('15%')+' أو أكتر في '+L('26')+' من كل 100. يعني التحذير كان شغال قبل 2019 وضعف بعده.':'الشرط غير متحقق حاليًا.'}</div>
+ <div class="mut" style="font-size:10.5px;margin-top:4px">الدراسة على إجمالي ${L('210')} سهم، من ${L('2003')} إلى ${L('2026')}.</div></div>`}
 function failBrk(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0),n=h.length;if(n<135)return null;for(let i=n-6;i>=n-26;i--){const c=h[i].c;let mx=0;for(let j=i-125;j<=i;j++)if(h[j].c>mx)mx=h[j].c;if(c<mx-1e-9)continue;let mn=1e9;for(let j=i+1;j<=i+5;j++)if(h[j].c<mn)mn=h[j].c;if(mn<=c*0.96)return {d:h[i].d,drop:mn/c-1}}return null}
 function failBadge(tk){const f=failBrk(tk);return f?' <span class="est" title="كسر فاشل: كسر أعلى سعر في 6 شهور ثم نزل 4% أو أكتر خلال 5 جلسات">كسر فاشل</span>':''}
 function failNote(tk){const f=failBrk(tk);if(!f)return '';const T=(l,v)=>`<div class="box"><span class="mut">${l}</span><b>${v}</b></div>`;
