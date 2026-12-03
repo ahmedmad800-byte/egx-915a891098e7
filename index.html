@@ -760,8 +760,20 @@ function candles(tk,n){const hh=S.hist[tk];if(hh&&hh.length>=20){const m=hh.slic
 const PATSHOW=['تقاطع ذهبي','مستطيل (كسر لأعلى)','قاع مزدوج','رأس وكتفين','قمة مزدوجة','تقاطع الموت'];
 function patAt(tk,a){if(typeof PAT=='undefined'||!PAT.list)return [];return PAT.list.filter(p=>p.tk==tk&&PATSHOW.includes(p.name)&&a.some(z=>z.d==p.td))}
 function patSvg(ps,a,y,bw,pl,W,pr){let o='',k=0;const ix=d=>a.findIndex(z=>z.d==d),X=i=>pl+bw*(i+.5),col='#7a5cc7';
- ps.forEach(p=>{p.segs.forEach(s=>{let i1=ix(s[0]),i2=ix(s[2]),v1=s[1],v2=s[3];if(i2<0)return;if(i1<0){const f=(0-i1)/(i2-i1||1);if(i2<=0)return;v1=v1+(v2-v1)*f;i1=0}o+=`<line x1="${X(i1)}" y1="${y(v1)}" x2="${X(i2)}" y2="${y(v2)}" stroke="${col}" stroke-width="1.4" stroke-dasharray="5 3"/>`});
-  p.pts.forEach(q=>{const i=ix(q[0]);if(i>=0)o+=`<circle cx="${X(i)}" cy="${y(q[1])}" r="2.6" fill="${col}"/>`});
+ const PARTS={'رأس وكتفين':['كتف أيسر','','رأس','','كتف أيمن'],'قمة مزدوجة':['قمة 1','قمة 2'],'قاع مزدوج':['قاع 1','قاع 2']};
+ const SEGN={'رأس وكتفين':'خط العنق','قمة مزدوجة':'القاع','قاع مزدوج':'القمة','مثلث صاعد':'خط المقاومة','مثلث هابط':'خط الدعم'};
+ const T=(x,yy,t,fs)=>`<text x="${x}" y="${yy}" text-anchor="middle" font-size="${fs||7.5}" font-weight="700" fill="${col}" stroke="#fff" stroke-width="2.5" paint-order="stroke" style="direction:rtl;unicode-bidi:isolate">${t}</text>`;
+ ps.forEach((p,pi)=>{
+  p.segs.forEach((s,si)=>{let i1=ix(s[0]),i2=ix(s[2]),v1=s[1],v2=s[3];if(i2<0)return;if(i1<0){const f=(0-i1)/(i2-i1||1);if(i2<=0)return;v1=v1+(v2-v1)*f;i1=0}
+   o+=`<line x1="${X(i1)}" y1="${y(v1)}" x2="${X(i2)}" y2="${y(v2)}" stroke="${col}" stroke-width="1.4" stroke-dasharray="5 3"/>`;
+   let sn=SEGN[p.name];if(!sn&&p.segs.length==2)sn=((p.segs[0][1]>=p.segs[1][1])===(si==0))?'خط المقاومة':'خط الدعم';
+   if(sn)o+=T(Math.min(X(i2)+14,W-pr-12),y(v2)-3+pi*7,sn,7)});
+  const pp=p.pts.map(q=>[ix(q[0]),q[1]]).filter(z=>z[0]>=0);
+  if(pp.length>1)o+=`<polyline points="${pp.map(z=>X(z[0])+','+y(z[1])).join(' ')}" fill="none" stroke="${col}" stroke-width="1.8"/>`;
+  const parts=PARTS[p.name]||[];
+  p.pts.forEach((q,qi)=>{const i=ix(q[0]);if(i<0)return;o+=`<circle cx="${X(i)}" cy="${y(q[1])}" r="2.6" fill="${col}"/>`;
+   const nm=parts[qi];if(nm){const pk=p.pts.length<2?true:(qi==0?(q[1]>=p.pts[1][1]):(qi==p.pts.length-1?(q[1]>=p.pts[qi-1][1]):(q[1]>=p.pts[qi-1][1]&&q[1]>=p.pts[qi+1][1])));o+=T(X(i),y(q[1])+(pk?-6-pi*7:11+pi*7),nm)}});
+  if(p.pts.length==1){const i=ix(p.pts[0][0]);if(i>=0)o+=T(X(i),y(p.pts[0][1])+(p.dir=='bull'?15:-9),p.name,7)}
   const t=ix(p.td);if(t>=0){const ar=p.dir=='bull'?'▲ صاعد':'▼ هابط',ty=11+k*12;o+=`<circle cx="${X(t)}" cy="${y(a[t].c)}" r="5.5" fill="${col}"/><text x="${X(t)}" y="${y(a[t].c)+3}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">${k+1}</text><text x="${W-4}" y="${ty}" text-anchor="start" font-size="9.5" font-weight="700" fill="${col}" style="direction:rtl;unicode-bidi:isolate">${k+1}) ${p.name} · متوقع ${ar}</text>`;k++}});return o}
 function patNote(ps){if(!ps.length)return '';return `<div class="mut" style="margin-top:6px;border-top:1px dashed var(--line);padding-top:6px">${ps.map(p=>`<div>نموذج <b>${p.name}</b> (إشارة ${DMY(p.td)}): المفروض يكون <b>${p.dir=='bull'?'صاعد':'هابط'}</b></div>`).join('')}<div style="margin-top:4px"><b>مفيش ميزة تنبؤية مقاسة:</b> قسنا النماذج دي على ${L(String(PAT.n))} إشارة في 210 سهم من 2019 لـ2026 وحصلت نتيجتها زي الأيام العشوائية. للعرض بس، ومش داخلة في الدرجة أو المستويات أو القرار.</div></div>`}
 function chartSvg(tk,n){const a=candles(tk,n),s=ST[tk],W=360,H=210,pl=6,pr=62,pt=8+12*Math.min(5,patAt(tk,a).length),pb=8;const _q=getRC()[tk],_ld=(_q&&_q.plan&&_q.plan.lad)||{S:[],R:[]},sup0=_ld.S[0]?_ld.S[0].lv:s.sup,res0=_ld.R[0]?_ld.R[0].lv:s.r1;let mn=Math.min(...a.map(x=>x.l),sup0)*0.995,mx=Math.max(...a.map(x=>x.h),res0)*1.005;
