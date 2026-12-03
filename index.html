@@ -1015,7 +1015,7 @@ function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const prof=`<div class="card"><div class="h"><span>الربحية والنمو</span></div>${finBars(tk)}<div class="grid2" style="margin-top:8px"><div class="box"><span class="mut">ربحية السهم (EPS) ${s0.est?EST:''}</span><b>${L(fmt(s0.eps))}</b></div><div class="box"><span class="mut">النمو التاريخي للأرباح (مركب سنوي)</span><b class="${s0.gr>0?'g':'r'}">${L(fmt(s0.gr,0)+'%')}</b></div></div><div class="mut" style="margin-top:6px">${gt.txt}</div><div class="mut">رقم تاريخي محسوب من القوائم وليس توقعًا مستقبليًا، ويتأثر بالتضخم والبنود الاستثنائية.${s0.est?' الربحية محسوبة بعد الدمج بتقدير وليست رقمًا منشورًا.':''}</div>${M.has?tbl(G[0][1]):''}</div>`;
  if(!M.has)return prof;
  const rest=G.slice(1).map(([t,ks])=>{const h=tbl(ks);return h?`<div class="card"><div class="h"><span>${t}</span></div>${h}</div>`:''}).join('');
- return prof+rest+`<div class="card"><div class="mut">داخل الدرجة المالية (وزن إضافي 20%): ${e.length?e.map(z=>z.n+' '+L(z.show)).join('، '):'لا شيء (بنود ناقصة أو غير ذات معنى)'}. غير المتوفر يُهمل ولا يُحتسب صفرًا. ≈ تعني بديلًا تقريبيًا.</div>${M.notes.map(n=>`<div class="mut" style="margin-top:6px">⚠ ${n}</div>`).join('')}<div class="mut" style="margin-top:6px">الأرقام بمليون جنيه من القوائم السنوية والربع سنوية في مباشر وحسابات داخلية.</div></div>`}
+ return prof+rest;}
 
 function evDir(e){const k=e[0]+'|'+e[2],o=e[9]&&typeof e[9]=='object'?e[9]:null;
  const M={'ETEL|2026-11-12':['pos',1,'أرباح 9 أشهر +88%؛ حركة السعر بعدها نحو +7% أعلى من المؤشر على جلستين، حالة واحدة'],'VLMRA|2026-11-12':['neg',1,'أرباح 9 أشهر −19.86%؛ حركة السعر بعدها نحو −2.6% عن المؤشر على جلستين، حالة واحدة']};
