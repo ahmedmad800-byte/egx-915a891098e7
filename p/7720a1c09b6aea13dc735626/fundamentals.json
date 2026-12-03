@@ -2435,7 +2435,73 @@
     "fiscal_basis_note": "TTM is the published TTM column (period ending 2026-09-30), not a quarterly rebuild."
    },
    "quarterly_note": "TTM from the published TTM column; no separate quarterly file used"
+  },
+  "SAUD": {
+   "kind": "bank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "interest_income": 22470.06,
+     "interest_expense": 14990.6,
+     "nii": 7479.46,
+     "earning_assets_approx": 146049.38,
+     "nim_approx_pct": 5.12,
+     "cost_to_income_pct": 27.42,
+     "roe_pct": 25.6,
+     "end": "2025-12-31",
+     "months": 12,
+     "gross_loans": 65825.15,
+     "loan_loss_allowance": null
+    },
+    {
+     "interest_income": 18904.3,
+     "interest_expense": 12912.98,
+     "nii": 5991.32,
+     "earning_assets_approx": 127771.91,
+     "nim_approx_pct": 4.69,
+     "cost_to_income_pct": 30.42,
+     "roe_pct": 23.94,
+     "end": "2024-12-31",
+     "months": 12,
+     "gross_loans": 52370.44,
+     "loan_loss_allowance": null
+    }
+   ],
+   "src": "Al Baraka consolidated statements: FY2025 annual (https://www.albaraka.com.eg/media/5rjhua42/albaraka_consolidated_financial-statement_dec-25_arabic.pdf) and 9M2026 interim (https://www.albaraka.com.eg/media/2gdmj5rb/condensedconsolidatedinterimfinancialstatementsat30september2026ar.pdf)",
+   "missing": [
+    "loan_loss_allowance",
+    "capital_adequacy",
+    "stage3"
+   ],
+   "flags": [
+    "gross_loans هنا صافي تمويل العملاء بعد خسائر الائتمان المتوقعة، لأن جدول المخصصات في القوائم صورة غير قابلة للاستخراج؛ لذلك نسبة المخصصات إلى القروض فارغة.",
+    "التكلفة إلى الدخل = (مصروفات إدارية + مصروفات تشغيل أخرى) / (صافي دخل العائد + صافي الأتعاب + توزيعات + متاجرة + استثمارات)، باستثناء مخصص خسائر الائتمان.",
+    "NIM على أصول نهاية السنة لا على المتوسط. ROE على حقوق ملكية نهاية السنة.",
+    "لا يوجد جدول كفاية رأس مال أو المرحلة الثالثة قابل للاستخراج في قوائم 2025 أو 9 أشهر 2026.",
+    "لا تعتمد التكلفة إلى الدخل TTM: تفصيل بند المصروفات الإدارية في العمود المقارن (9 أشهر 2025) لا يتسق مع رقم السنة الكاملة (فارق الربع الرابع 54 مليون فقط)، بينما الربح قبل الضريبة وصافي الربح يتسقان تمامًا. الرقم المعروض في التطبيق هو FY2025."
+   ],
+   "capital_adequacy": null,
+   "quarterly": {
+    "fy_end_used": "31-Dec-2025",
+    "latest_q_end": "30-Sep-2026",
+    "balance_aligned": true,
+    "cf_aligned": true,
+    "ttm_valid": true,
+    "nii_fy2025_qsum": 7479.46,
+    "pretax_fy2025_qsum": 5644.84,
+    "net_income_fy2025_qsum": 4003.26,
+    "nii_ttm": 6739.51,
+    "pretax_ttm": 5453.12,
+    "net_income_ttm": 4005.13,
+    "ecl_ttm": 713.61,
+    "earning_assets_latest": 161707.08,
+    "gross_loans_latest": 75847.36,
+    "loan_loss_allowance_latest": null,
+    "nim_ttm_pct": 4.38
+   },
+   "quarterly_note": "complete (FY2025 annual minus 9M2025 plus 9M2026)",
+   "asset_quality": null
   }
  },
- "sources_tried_note": "Used: Mubasher (annual, quarterly, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news/data pages (zawya, askborsa, stockanalysis, technotime), and public Investing.com cash-flow and income pages (allowed by Ahmed on 1 Dec 11:55 as an exception until the data is complete; each field names its source). Still proxy or null: TTM for AMOC, MILS, MCQE, OLFI, LCSW, MPCI (quarters missing at Mubasher, Investing shows annual only); FAIT TTM NIM (Q1 2026 missing); interest cover for CPCI/MILS/AMOC/MPCI (no interest expense reported); CPCI/MILS net debt (balance sheet not aligned on Mubasher); OLFI capex conflict."
+ "sources_tried_note": "Used: Mubasher (annual, quarterly, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news/data pages (zawya, askborsa, stockanalysis, technotime), and public Investing.com cash-flow and income pages (allowed by Ahmed on 1 Dec 11:55 as an exception until the data is complete; each field names its source). Still proxy or null: TTM for AMOC, MILS, MCQE, OLFI, LCSW, MPCI (quarters missing at Mubasher, Investing shows annual only); FAIT TTM NIM (Q1 2026 missing); interest cover for CPCI/MILS/AMOC/MPCI (no interest expense reported); CPCI/MILS net debt (balance sheet not aligned on Mubasher); OLFI capex conflict. | Added 2026-12-03: SAUD bank block from Al Baraka own consolidated statements (FY2025, FY2024, 9M2026); cost-to-income 27.4% FY2025 vs 30.4% FY2024, TTM 22.2%."
 }
