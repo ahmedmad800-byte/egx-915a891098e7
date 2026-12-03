@@ -683,7 +683,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
   for(let i=why.length-1;i>=0;i--){const w=why[i];if(/^الدرجة الكلية \d+ (أعلى من|أقل من حد الشراء|فوق حد الشراء)/.test(w)||/^عائق: /.test(w)||w=='السعر داخل منطقة الدخول الآن')why.splice(i,1)}}
  if(!x.blocked&&p&&sig=='احتفاظ'){const prof=x.pl!=null&&x.pl>=P.recPartial;one=(prof&&!x.trim2)?'الربح فوق '+Math.round(P.recPartial*100)+'% لكن السعر تحت القيمة العادلة والاتجاه سليم':(/ممنوع/.test(x.FO||'')?'الدرجة '+f1(J)+' فوق حد التقليل، والتعزيز ممنوع الآن':'الدرجة '+f1(J)+' فوق حد التقليل ولا شروط تعزيز');why.length=0}
  if(!x.blocked&&x.conf=='منخفضة')one+=' (الثقة منخفضة: '+x.cq.pts.slice(0,2).join('، ')+')';
- if(!x.blocked&&p&&x.g&&x.g[6]===0)why.push('تنبيه: السعر أقل من آخر شراء بـ '+Math.round((1-D0/x.lv.lastPx)*100)+'% بس، والحد المطلوب '+Math.round(x.lv.stepE*100)+'% — تنبيه مش مانع');
+ if(!x.blocked&&p&&x.g&&x.g[6]===0){const _dr=(1-D0/x.lv.lastPx)*100;why.push('تنبيه: '+(_dr>0?'السعر أقل من آخر شراء بـ '+Math.round(_dr)+'% بس':'السعر لسه فوق آخر شراء بـ '+Math.round(-_dr)+'%')+'، والحد المطلوب '+Math.round(x.lv.stepE*100)+'% — تنبيه مش مانع')}
  why.unshift(one);
  why.push(`فني ${f1(x.F)} · مالي ${f1(x.G)} · جاذبية السعر ${f1(x.H)} · أمان ${f1(x.I)} → إجمالي ${f1(J)}`);
  if(x.est)why.push('تنبيه: يعتمد على مدخل تقديري ('+x.est+')');
