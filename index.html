@@ -756,7 +756,8 @@ const fvScale=(s,price)=>{const {c,b,o}=s.fv,lo=Math.min(c,price)*0.97,hi=Math.m
 function candles(tk,n){const hh=S.hist[tk];if(hh&&hh.length>=20){const m=hh.slice(-n);return m.map((x,i)=>({d:x.d,o:i?m[i-1].c:(hh.length>m.length?hh[hh.length-m.length-1].c:x.c),c:x.c,h:x.h==null?x.c:x.h,l:x.l==null?x.c:x.l,co:x.co}))}const s=ST[tk],R=rng(tk.charCodeAt(0)*131+tk.charCodeAt(1));let arr=[],p=s.price;
  for(let i=0;i<n;i++){const o=p,ch=(R()-0.48)*s.atr/100*1.2,c=o*(1+ch),h=Math.max(o,c)*(1+R()*s.atr/100*0.5),l=Math.min(o,c)*(1-R()*s.atr/100*0.5);arr.unshift({o:c,c:o,h:Math.max(h,o,c),l:Math.min(l,o,c)});p=c}
  const k=s.price/arr[arr.length-1].c;arr.forEach(x=>{x.o*=k;x.c*=k;x.h*=k;x.l*=k});return arr}
-function patAt(tk,a){if(typeof PAT=='undefined'||!PAT.list)return [];return PAT.list.filter(p=>p.tk==tk&&a.some(z=>z.d==p.td))}
+const PATSHOW=['تقاطع ذهبي','مستطيل (كسر لأعلى)','قاع مزدوج','رأس وكتفين','قمة مزدوجة','تقاطع الموت'];
+function patAt(tk,a){if(typeof PAT=='undefined'||!PAT.list)return [];return PAT.list.filter(p=>p.tk==tk&&PATSHOW.includes(p.name)&&a.some(z=>z.d==p.td))}
 function patSvg(ps,a,y,bw,pl,W,pr){let o='',k=0;const ix=d=>a.findIndex(z=>z.d==d),X=i=>pl+bw*(i+.5),col='#7a5cc7';
  ps.forEach(p=>{p.segs.forEach(s=>{let i1=ix(s[0]),i2=ix(s[2]),v1=s[1],v2=s[3];if(i2<0)return;if(i1<0){const f=(0-i1)/(i2-i1||1);if(i2<=0)return;v1=v1+(v2-v1)*f;i1=0}o+=`<line x1="${X(i1)}" y1="${y(v1)}" x2="${X(i2)}" y2="${y(v2)}" stroke="${col}" stroke-width="1.4" stroke-dasharray="5 3"/>`});
   p.pts.forEach(q=>{const i=ix(q[0]);if(i>=0)o+=`<circle cx="${X(i)}" cy="${y(q[1])}" r="2.6" fill="${col}"/>`});
