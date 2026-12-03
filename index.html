@@ -424,7 +424,7 @@ function calcAll(){
   const AN=Qm>0?Qm:(isN(lo42)?lo42:0),AO=Rm>0?Rm:(isN(lo42)&&isN(hi42)?lo42+P.autoSup*(hi42-lo42):0),AP=Sm>0?Sm:(isN(hi42)?hi42:0);
   const AR=(AN>0&&AO>AN&&AP>AO)?1:0,lvSrc=AR==0?'ناقصة':(Qm>0&&Rm>0&&Sm>0)?'يدوية':(Qm==0&&Rm==0&&Sm==0)?'تلقائية':'مختلطة';
   const word=tc?tc.word:null,trS={'صاعد قوي':100,'صاعد':75,'محايد':50,'هابط':25,'هابط قوي':0}[word],dn=(mk.down==1||word=='هابط قوي')?1:0;
-  const stepE=P.step*(dn?P.mStep:1),rrE=P.minRR+(dn?P.mRR:0),BB=portTotal>0?Lmv/portTotal:0,BC=secVal[m.sector]||0,BD=portTotal>0?BC/portTotal:0;
+  const stepE=P.step*(dn?P.mStep:1),rrE=P.minRR,BB=portTotal>0?Lmv/portTotal:0,BC=secVal[m.sector]||0,BD=portTotal>0?BC/portTotal:0;
   const RR=(AR==1&&D>AN&&AP>D)?(AP-D)/(D-AN):0;
   const netPL=Q>0?((Q*D-(P.feeFixS+P.feeSE*Q*D))-K)/K:null;
   const BI=sectorPE(m.sector)||0,gIn=m.gr!=null?m.gr:(isN(azs[t])?azs[t]*2:null),epsIn=(m.eps!=null?m.eps:(epsOv(t)!=null?epsOv(t):numStr(finRaw(t,15,0)))),deIn=m.de!=null?m.de:(fin[t]&&isN(fin[t].de)?fin[t].de:null),roeIn=m.roe!=null?m.roe:(fin[t]&&isN(fin[t].roe)?fin[t].roe:null),nplIn=m.npl==null?null:m.npl,ocf=m.cfo||'';
@@ -659,7 +659,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
   }else{
    if(sig=='شراء')why.push(`الدرجة الكلية ${f1(J)} أعلى من ${P.recBuy} وكل شروط الدخول مستوفاة`);
    else if(J<P.recBuy)why.push(`الدرجة الكلية ${f1(J)} أقل من حد الشراء ${P.recBuy}`);else why.push(`الدرجة الكلية ${f1(J)} فوق حد الشراء ${P.recBuy} لكن شروط الدخول لم تكتمل بعد`)}
-  const names={1:'السعر تحت الدعم المحوري',2:'جودة السهم لا تكفي (مخاطر/مالية/سيولة)',3:'السعر بعيد عن منطقة الدعم',4:'السعر فوق القيمة العادلة المرجّحة',5:'العائد مقابل المخاطرة '+(isN(r.RR)?r.RR.toFixed(2):'غير متاح')+' أقل من الحد المطلوب '+r.rrE.toFixed(1)+' ('+P.minRR+' أساسي + '+P.mRR+' إضافي عند هبوط السوق أو اتجاه هابط قوي)',6:'السعر لم ينزل عن آخر شراء بالنسبة المطلوبة',7:'وصل الحد الأقصى لعدد الدفعات',8:'وصل السقف الأقصى للسهم في المحفظة',9:'وصل السقف الأقصى للقطاع',10:(r.CO<P.minTrade?'الكاش المتاح أقل من الحد الأدنى للصفقة ('+P.minTrade+' ج.م)':(r.Q>0?'حجم التعزيز المقترح أقل من الحد الأدنى للصفقة ('+P.minTrade+' ج.م)':'حجم الشراء المقترح أقل من الحد الأدنى للصفقة ('+P.minTrade+' ج.م)')),11:'توزيع نقدي قريب',12:'حجم الدخول أقل من الحد الأدنى للصفقة'};
+  const names={1:'السعر تحت الدعم المحوري',2:'جودة السهم لا تكفي (مخاطر/مالية/سيولة)',3:'السعر بعيد عن منطقة الدعم',4:'السعر فوق القيمة العادلة المرجّحة',5:'العائد مقابل المخاطرة '+(isN(r.RR)?r.RR.toFixed(2):'غير متاح')+' أقل من الحد المطلوب '+r.rrE.toFixed(1),6:'السعر لم ينزل عن آخر شراء بالنسبة المطلوبة',7:'وصل الحد الأقصى لعدد الدفعات',8:'وصل السقف الأقصى للسهم في المحفظة',9:'وصل السقف الأقصى للقطاع',10:(r.CO<P.minTrade?'الكاش المتاح أقل من الحد الأدنى للصفقة ('+P.minTrade+' ج.م)':(r.Q>0?'حجم التعزيز المقترح أقل من الحد الأدنى للصفقة ('+P.minTrade+' ج.م)':'حجم الشراء المقترح أقل من الحد الأدنى للصفقة ('+P.minTrade+' ج.م)')),11:'توزيع نقدي قريب',12:'حجم الدخول أقل من الحد الأدنى للصفقة'};
   const fails=Object.keys(names).filter(i=>g[i]===0&&!(i==6&&r.Q>0));if(x.fin&&x.fin.part&&!p&&J>=P.recBuy&&x.GA=='شراء الآن')why.push('عائق: القوائم المالية جزئية ('+x.fin.comp+'%)، لا شراء قبل اكتمالها');
   if(fails.length&&(sig=='انتظار'||sig=='احتفاظ'||x.GA=='أمر معلق'))fails.slice(0,3).forEach(i=>why.push('عائق: '+names[i]));
   if(sig=='شراء'&&x.GA)why.push(x.GA=='شراء الآن'?'السعر داخل منطقة الدخول الآن':'ينتظر السعر منطقة الدخول');
