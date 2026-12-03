@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-03",
  "unit": "million EGP unless stated",
- "source_note": "Mubasher annual and quarterly statements (values in million EGP, own calculations marked calc/approx). ttm = sum of the last 4 contiguous reported quarters; ytd2026 = 2026 quarters to the latest quarter; fy2025_qsum = sum of the 4 calendar-2025 quarters (cross-checked to the annual figure). Windows are only filled when Mubasher shows all contiguous quarters; otherwise the value is null and quarterly_note says why. Bank capital and asset quality are from the banks' own financial statements.",
+ "source_note": "Mubasher annual and quarterly statements (values in million EGP, own calculations marked calc/approx). ttm = sum of the last 4 contiguous reported quarters; ytd2026 = 2026 quarters to the latest quarter; fy2025_qsum = sum of the 4 calendar-2025 quarters (cross-checked to the annual figure). Windows are only filled when Mubasher shows all contiguous quarters; otherwise the value is null and quarterly_note says why. Bank capital and asset quality are from the banks' own financial statements. | Added 2026-12-03: PHDC, CLHO, CIRA, ISPH from stockanalysis.com annual statements and its published TTM column (revenue, total assets and equity cross-checked to the app statement figures and match); interest expense is not a separate line there, so interest cover is not computed for these four.",
  "s": {
   "ADIB": {
    "kind": "bank",
@@ -2179,6 +2179,262 @@
     "ocf_plus_investing_cf_ttm": 203.98
    },
    "quarterly_note": "complete"
+  },
+  "PHDC": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 1424.0,
+     "capex": 973.04,
+     "fcf": 450.96000000000004,
+     "ebit": 8120.0,
+     "ebitda": 8504.53,
+     "total_debt": 33553.0,
+     "cash": 19154.0,
+     "net_debt": 14399.0,
+     "net_debt_ebitda": 1.69
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 4855.0,
+     "capex": 715.95,
+     "fcf": 4139.05,
+     "ebit": 5611.0,
+     "ebitda": 5881.11,
+     "total_debt": 19929.0,
+     "cash": 12689.0,
+     "net_debt": 7240.0,
+     "net_debt_ebitda": 1.23
+    }
+   ],
+   "src": "https://stockanalysis.com/quote/egx/PHDC/financials/ + /balance-sheet/ + /cash-flow-statement/",
+   "missing": [],
+   "flags": [
+    "source: stockanalysis.com (aggregated statements), not Mubasher; revenue, total assets and equity cross-checked against the app's own statement figures and match",
+    "interest expense is not a separate line at this source, so interest cover is not computed"
+   ],
+   "quarterly": {
+    "fy_end_used": "2025-12-31",
+    "latest_q_end": "2026-06-30",
+    "balance_aligned": true,
+    "cf_aligned": true,
+    "revenue_ttm": 40118.0,
+    "ebit_ttm": 7661.0,
+    "net_income_ttm": 4038.0,
+    "ocf_ttm": 2429.0,
+    "capex_ttm": 967.15,
+    "fcf_ttm": 1461.85,
+    "ebitda_ttm": 8180.5,
+    "da_ttm": 519.5,
+    "total_debt_latest": 35275.0,
+    "cash_latest": 21000.0,
+    "net_debt_latest": 14275.0,
+    "net_debt_ebitda_ttm": 1.75,
+    "investing_cf_ttm": -4655.0,
+    "ocf_plus_investing_cf_ttm": -2226.0,
+    "ttm_valid": true,
+    "ytm_note": "",
+    "ytd2026_valid": false,
+    "fy2025_qsum_valid": false,
+    "fiscal_basis_note": "TTM is the published TTM column (period ending 2026-06-30), not a quarterly rebuild."
+   },
+   "quarterly_note": "TTM from the published TTM column; no separate quarterly file used"
+  },
+  "CLHO": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": 1892.0,
+     "capex": 2650.0,
+     "fcf": -758.0,
+     "ebit": 1490.0,
+     "ebitda": 1742.74,
+     "total_debt": 3703.0,
+     "cash": 547.54,
+     "net_debt": 3155.46,
+     "net_debt_ebitda": 1.81
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": 1500.0,
+     "capex": 2704.0,
+     "fcf": -1204.0,
+     "ebit": 1157.0,
+     "ebitda": 1394.24,
+     "total_debt": 2458.0,
+     "cash": 473.22,
+     "net_debt": 1984.78,
+     "net_debt_ebitda": 1.42
+    }
+   ],
+   "src": "https://stockanalysis.com/quote/egx/CLHO/financials/ + /balance-sheet/ + /cash-flow-statement/",
+   "missing": [],
+   "flags": [
+    "source: stockanalysis.com (aggregated statements), not Mubasher; revenue, total assets and equity cross-checked against the app's own statement figures and match",
+    "interest expense is not a separate line at this source, so interest cover is not computed"
+   ],
+   "quarterly": {
+    "fy_end_used": "2025-12-31",
+    "latest_q_end": "2026-06-30",
+    "balance_aligned": true,
+    "cf_aligned": true,
+    "revenue_ttm": 8154.0,
+    "ebit_ttm": 1336.0,
+    "net_income_ttm": 489.52,
+    "ocf_ttm": 1993.0,
+    "capex_ttm": 2207.0,
+    "fcf_ttm": -214.0,
+    "ebitda_ttm": 1724.94,
+    "da_ttm": 388.94,
+    "total_debt_latest": 3977.0,
+    "cash_latest": 448.6,
+    "net_debt_latest": 3528.4,
+    "net_debt_ebitda_ttm": 2.05,
+    "investing_cf_ttm": -2160.0,
+    "ocf_plus_investing_cf_ttm": -167.0,
+    "ttm_valid": true,
+    "ytm_note": "",
+    "ytd2026_valid": false,
+    "fy2025_qsum_valid": false,
+    "fiscal_basis_note": "TTM is the published TTM column (period ending 2026-06-30), not a quarterly rebuild."
+   },
+   "quarterly_note": "TTM from the published TTM column; no separate quarterly file used"
+  },
+  "CIRA": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2026-08-31",
+     "months": 12,
+     "ocf": 1476.0,
+     "capex": 725.97,
+     "fcf": 750.03,
+     "ebit": 2286.0,
+     "ebitda": 2571.46,
+     "total_debt": 4144.0,
+     "cash": 927.63,
+     "net_debt": 3216.37,
+     "net_debt_ebitda": 1.25
+    },
+    {
+     "end": "2025-08-31",
+     "months": 12,
+     "ocf": 1251.0,
+     "capex": 905.39,
+     "fcf": 345.61,
+     "ebit": 1556.0,
+     "ebitda": 1830.81,
+     "total_debt": 3690.0,
+     "cash": 910.26,
+     "net_debt": 2779.74,
+     "net_debt_ebitda": 1.52
+    }
+   ],
+   "src": "https://stockanalysis.com/quote/egx/CIRA/financials/ + /balance-sheet/ + /cash-flow-statement/",
+   "missing": [],
+   "flags": [
+    "source: stockanalysis.com (aggregated statements), not Mubasher; revenue, total assets and equity cross-checked against the app's own statement figures and match",
+    "interest expense is not a separate line at this source, so interest cover is not computed"
+   ],
+   "quarterly": {
+    "fy_end_used": "2026-08-31",
+    "latest_q_end": "2026-08-31",
+    "balance_aligned": true,
+    "cf_aligned": true,
+    "revenue_ttm": 5796.0,
+    "ebit_ttm": 2286.0,
+    "net_income_ttm": 1123.0,
+    "ocf_ttm": 2174.0,
+    "capex_ttm": 430.35,
+    "fcf_ttm": 1743.65,
+    "ebitda_ttm": 2621.65,
+    "da_ttm": 335.65,
+    "total_debt_latest": 4278.0,
+    "cash_latest": 1373.0,
+    "net_debt_latest": 2905.0,
+    "net_debt_ebitda_ttm": 1.11,
+    "investing_cf_ttm": -737.27,
+    "ocf_plus_investing_cf_ttm": 1436.73,
+    "ttm_valid": true,
+    "ytm_note": "",
+    "ytd2026_valid": false,
+    "fy2025_qsum_valid": false,
+    "fiscal_basis_note": "TTM is the published TTM column (period ending 2026-08-31), not a quarterly rebuild."
+   },
+   "quarterly_note": "TTM from the published TTM column; no separate quarterly file used"
+  },
+  "ISPH": {
+   "kind": "nonbank",
+   "unit": "million EGP",
+   "periods": [
+    {
+     "end": "2025-12-31",
+     "months": 12,
+     "ocf": -71.06,
+     "capex": 734.6,
+     "fcf": -805.6600000000001,
+     "ebit": 3542.0,
+     "ebitda": 3861.77,
+     "total_debt": 26672.0,
+     "cash": 975.19,
+     "net_debt": 25696.81,
+     "net_debt_ebitda": 6.65
+    },
+    {
+     "end": "2024-12-31",
+     "months": 12,
+     "ocf": -926.58,
+     "capex": 260.05,
+     "fcf": -1186.63,
+     "ebit": 2258.0,
+     "ebitda": 2500.2,
+     "total_debt": 20195.0,
+     "cash": 835.86,
+     "net_debt": 19359.14,
+     "net_debt_ebitda": 7.74
+    }
+   ],
+   "src": "https://stockanalysis.com/quote/egx/ISPH/financials/ + /balance-sheet/ + /cash-flow-statement/",
+   "missing": [],
+   "flags": [
+    "source: stockanalysis.com (aggregated statements), not Mubasher; revenue, total assets and equity cross-checked against the app's own statement figures and match",
+    "interest expense is not a separate line at this source, so interest cover is not computed"
+   ],
+   "quarterly": {
+    "fy_end_used": "2025-12-31",
+    "latest_q_end": "2026-09-30",
+    "balance_aligned": true,
+    "cf_aligned": true,
+    "revenue_ttm": 89267.0,
+    "ebit_ttm": 3455.0,
+    "net_income_ttm": 972.79,
+    "ocf_ttm": 979.55,
+    "capex_ttm": 1279.0,
+    "fcf_ttm": -299.45000000000005,
+    "ebitda_ttm": 3832.3,
+    "da_ttm": 377.3,
+    "total_debt_latest": 29207.0,
+    "cash_latest": 1112.0,
+    "net_debt_latest": 28095.0,
+    "net_debt_ebitda_ttm": 7.33,
+    "investing_cf_ttm": -1302.0,
+    "ocf_plus_investing_cf_ttm": -322.45000000000005,
+    "ttm_valid": true,
+    "ytm_note": "",
+    "ytd2026_valid": false,
+    "fy2025_qsum_valid": false,
+    "fiscal_basis_note": "TTM is the published TTM column (period ending 2026-09-30), not a quarterly rebuild."
+   },
+   "quarterly_note": "TTM from the published TTM column; no separate quarterly file used"
   }
  },
  "sources_tried_note": "Used: Mubasher (annual, quarterly, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news/data pages (zawya, askborsa, stockanalysis, technotime), and public Investing.com cash-flow and income pages (allowed by Ahmed on 1 Dec 11:55 as an exception until the data is complete; each field names its source). Still proxy or null: TTM for AMOC, MILS, MCQE, OLFI, LCSW, MPCI (quarters missing at Mubasher, Investing shows annual only); FAIT TTM NIM (Q1 2026 missing); interest cover for CPCI/MILS/AMOC/MPCI (no interest expense reported); CPCI/MILS net debt (balance sheet not aligned on Mubasher); OLFI capex conflict."
