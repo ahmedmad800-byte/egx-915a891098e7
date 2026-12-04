@@ -68,7 +68,16 @@ details.card.posd{padding:0}details.card.posd>summary{list-style:none;cursor:poi
 .ptgl{font-size:10px;padding:1px 8px;border:1px solid var(--line);border-radius:10px;background:none;color:#7a5cc7;cursor:pointer;margin-inline-start:6px;font-family:inherit}.pleg{margin-bottom:2px}.pleg-row{display:flex;justify-content:space-between;align-items:center;padding:1px 0;font-size:11px}
 </style></head><body>
 <div id="app"></div>
-<script src="data.js"></script>
+<script src="data.js?v=36"></script>
+<script>(function(){var done=0;function clean(){var p=[];try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).catch(function(){})}
+window.__egxHeal=function(){clean().then(function(){location.replace(location.pathname+'?r='+Date.now())})};
+function show(msg){if(done)return;done=1;var d=document.createElement('div');d.id='egxrec';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f6f4ef;color:#16253b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:15px sans-serif;direction:rtl';d.innerHTML='<div style="font-size:17px;font-weight:700">'+msg+'</div><button onclick="__egxHeal()" style="padding:12px 22px;border-radius:12px;border:0;background:#0f8b8d;color:#fff;font-size:15px">إعادة التحميل</button>';(document.body||document.documentElement).appendChild(d)}
+window.__egxShow=show;
+if(typeof EGXD==='undefined'){var t=0;try{t=+sessionStorage.getItem('egx_heal')||0}catch(e){}
+ if(t<1){try{sessionStorage.setItem('egx_heal','1')}catch(e){}__egxHeal()}else{show('التحديث لم يكتمل. اضغط لإعادة التحميل')}}
+else{try{sessionStorage.removeItem('egx_heal')}catch(e){}
+ setTimeout(function(){var b=document.body;if(b&&b.innerText.replace(/\s/g,'').length<150)show('الصفحة لم تُحمّل كاملة. اضغط لإعادة التحميل')},9000)}
+window.addEventListener('error',function(ev){setTimeout(function(){var b=document.body;if(b&&b.innerText.replace(/\s/g,'').length<150)show('حصل خطأ أثناء التحميل. اضغط لإعادة التحميل')},1500)})})()</script>
 <script>
 /* تصحيحات بيانات مؤكدة: EFIH منحة 0.5 سهم لكل سهم (5 لكل 10) يوم 26/05/2025 ، وBONY أسعار قبل القيد (21/07/2025) ليست أسعار تداول */
 (function(){const D=EGXD;D.pxadj=D.pxadj||[];if(!D.ce.some(e=>e.t=='EFIH'&&e.k>0&&e.d=='2025-05-26'))D.pxadj.push({t:'EFIH',d:'2025-05-26',k:1.5,cpn:null,txt:'منحة أسهم 5 لكل 10'});
