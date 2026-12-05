@@ -124,6 +124,22 @@ const save=()=>{try{RCdirty++}catch(e){}
  try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);SAVELAST=j;if(SAVEFAIL){SAVEFAIL=0}saveWarn();return true}
  catch(e){SAVEFAIL++;try{const p=SAVELAST?JSON.parse(SAVELAST):null;if(p){if(p.stopHist)S.stopHist=p.stopHist;if(p.stops)S.stops=p.stops;if(p.corpActions)S.corpActions=p.corpActions}}catch(_){}
   saveWarn();return false}};
+/* ====== هجرة 2026-12-05: سحب افتتاحات خلاصة مباشر ======
+   القيم اللي دخلت لجلستي 12-01 و12-02 و12-03 (ومنها نسخة S.ohlc) كانت إغلاق الجلسة السابقة، مش افتتاحًا حقيقيًا.
+   نُبعدها عن العرض (o=null وeo=1 فتصير الشمعة تقديرية والقراءة «فتح —») ونحفظ القيمة في ox للأرشيف.
+   لا نمسّ صفًا كتبه أحمد بنفسه من نموذج الجلسة أو لصق التاريخ، ولا أي جزء آخر من الحالة. تعمل مرة واحدة. */
+const WD_OPEN={'2026-12-01':1,'2026-12-02':1,'2026-12-03':1};
+function withdrawFeedOpens(){
+ S.mig=S.mig||{};if(S.mig.openWithdraw1)return 0;let ch=0;
+ const r4=v=>Math.round(v*1e4)/1e4;
+ Object.keys(S.hist||{}).forEach(t=>{const a=S.hist[t]||[],q=(S.ohlc||{})[t];
+  const qTyped=!!(q&&q.d&&q.h!=null&&q.v!=null);
+  a.forEach(x=>{if(!WD_OPEN[x.d]||!(x.o>0))return;
+   if(qTyped&&q.d==x.d&&q.h==x.h&&q.v==x.v)return;         // صف أُدخل يدويًا: لا يُلمس
+   x.ox=r4(x.o);x.o=null;x.eo=1;ch++});
+  if(q&&WD_OPEN[q.d]&&q.o>0&&!(q.h!=null&&q.v!=null)){q.ox=r4(q.o);q.o=null;ch++}});
+ S.mig.openWithdraw1=1;if(ch)save();return ch}
+try{withdrawFeedOpens()}catch(e){}
 function saveWarn(){let b=document.getElementById('savewarn');if(!SAVEFAIL){if(b)b.remove();return}
  if(!b){b=document.createElement('div');b.id='savewarn';b.style.cssText='position:fixed;left:8px;right:8px;bottom:64px;z-index:9999;background:#d64545;color:#fff;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.6;box-shadow:0 4px 16px #0003';
  b.innerHTML='<b>تعذر الحفظ في المتصفح.</b> آخر نسخة محفوظة من سجل الوقف لم تتغير، وأي تعديل جديد غير محفوظ. السبب غالبًا مساحة ممتلئة أو وضع تصفح خاص. لا تعتمد على أي تعديل حتى يزول التحذير.';document.body.appendChild(b)}}
