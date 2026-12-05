@@ -1100,7 +1100,7 @@ function gauge(sg,sc,w0){const cx=110,cy=108,r=80,pt=(a,rr)=>[cx+rr*Math.cos(a*M
  let segs='';for(let i=0;i<4;i++)segs+=arc(180-i*45-(i?1.5:0),180-(i+1)*45,cols[i]);
  let nd='';if(!pend){const a=180-needlePos(sg,sc)*1.8,[x1,y1]=pt(a,r-16),[x2,y2]=pt(a,r+13);nd=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="var(--ink)"/>`}
  const w=w0||(pend?'معلق':sigL(sg.sig)),c=w0?(SIXC[w0]||SIG[sg.sig]||'var(--mut)'):(SIG[sg.sig]||'var(--mut)');
- return `<div style="text-align:center;margin-top:0"><svg viewBox="0 8 220 117" width="175" style="direction:ltr;max-width:100%">${segs}${nd}<text x="110" y="100" text-anchor="middle" font-size="${w.length>6?20:28}" font-weight="700" fill="${c}">${w}</text></svg><div class="mut" style="font-size:10.5px;margin-top:-2px">حد الشراء ${CF.P.recBuy} / تقليل ${CF.P.recReduce} / بيع ${CF.P.recSell} ${sg.sig=='معلق: راجع البيانات'?EST:''}</div><div style="padding:0 4px">${bar(sg.conf,9)}</div><div class="mut" style="font-size:10.5px;margin-top:3px"><b>${sg.clbl?'الثقة في البيانات: '+sg.clbl:''}</b><br>${(sg.ct||'').replace(/^الثقة في البيانات: [^.]*\.\s*/,'')} ${PROP}</div></div>`}
+ return `<div style="text-align:center;margin-top:0"><svg viewBox="0 8 220 117" width="175" style="direction:ltr;max-width:100%">${segs}${nd}<text x="110" y="100" text-anchor="middle" font-size="${w.length>6?20:28}" font-weight="700" fill="${c}">${w}</text></svg>${sg.sig=='معلق: راجع البيانات'?`<div class="mut" style="font-size:10.5px;margin-top:-2px">${EST}</div>`:''}<div style="padding:0 4px">${bar(sg.conf,9)}</div><div class="mut" style="font-size:10.5px;margin-top:3px"><b>${sg.clbl?'الثقة في البيانات: '+sg.clbl:''}</b><br>${(sg.ct||'').replace(/^الثقة في البيانات: [^.]*\.\s*/,'')} ${PROP}</div></div>`}
 /* ====== الصفحات ====== */
 function marketStatus(){const m=marketState(),w=mktWord(m);return [w,w=='صاعد'?'g':w=='هابط'?'r':'b']}
 const EVENTS=[ // تواريخ نسبية للتجربة
@@ -1562,7 +1562,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.l
  </details></div>`}
 function changeConds(tk){const x=getRC()[tk],p=position(tk),P=CF.P,ch=[];
  if(p&&x){ch.push('بيع إذا هبطت الدرجة الكلية تحت '+P.recSell);ch.push('تقليل إذا هبطت تحت '+P.recReduce+' أو تجاوز الوزن سقفه')}
- else if(x){ch.push(x.dec==='شراء'?'يتراجع التأهل إذا نزلت الدرجة تحت '+P.recBuy:'يصبح مؤهلًا إذا بلغت الدرجة '+P.recBuy+' (الآن '+(x.J!=null?Math.round(x.J):'—')+')')}
+ else if(x){ch.push(x.dec==='شراء'?'يتراجع التأهل إذا نزلت الدرجة تحت '+P.recBuy:'يصبح مؤهلًا إذا بلغت الدرجة '+P.recBuy)}
  if(p){const z=stopStatus(tk);if(z&&z.stop!=null)ch.push('الوقف الفعّال '+fmt(z.stop)+': أي إغلاق تحته يفتح مراجعة إلزامية')}
  return ch.slice(0,3)}
 function decHead(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x)return '';
@@ -1585,6 +1585,31 @@ function decHead(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x)
  <div style="margin-top:10px;font-weight:700">لماذا؟</div>${R2.map((r,i)=>`<div class="row" style="border:0;padding:3px 0"><b class="mut" style="font-size:12px">${i+1}</b><div class="grow" style="font-size:13px;line-height:1.6">${r}</div></div>`).join('')}
  <div class="row" style="border:0;padding:6px 0;margin-top:6px"><div class="grow"><b>ماذا تفعل الآن؟</b><div class="mut" style="font-size:12.5px">${act}</div></div></div>
  <div class="row" style="border:0;padding:3px 0"><div class="grow"><b>ما الذي يغيّر القرار؟</b><div class="mut" style="font-size:12px;line-height:1.6">${ch.join(' · ')||'لا شرط قريب معلن'}</div></div></div>${(()=>{const ti=tgtInfo(tk);if(!isN(ti.t))return '';return `<div class="row" style="border:0;padding:3px 0"><div class="grow"><b>الهدف والأفق</b><div class="mut" style="font-size:12px;line-height:1.6">الهدف ${fmt(ti.t)} · ${ti.basis} · الأفق سنة استثمار، والخروج المبكر مسموح عند بلوغ الهدف أو تغيّر الشروط.</div></div></div>`})()}</div>`}
+function scoreCard(tk){const x=getRC()[tk];if(!x||!isN(x.J))return '';
+ const W=[['فني',x.F,CF.wt[0]],['مالي',x.G,CF.wt[1]],['جاذبية السعر',x.H,CF.wt[2]],['أمان',x.I,CF.wt[3]]];
+ const av=W.filter(w=>isN(w[1])),den=av.reduce((a,w)=>a+w[2],0)||1;
+ const rows=av.map(([n,v,w])=>({n,v,w,c:w*v/den}));
+ const miss=W.filter(w=>!isN(w[1])).map(w=>w[0]);
+ const drag=rows.filter(r=>r.v<50).sort((a,b)=>(50-b.v)*b.w-(50-a.v)*a.w).slice(0,2);
+ const J=x.J,PB=CF.P.recBuy,PR=CF.P.recReduce,mk=Math.max(0,Math.min(100,J));
+ const zoneTxt=J>=PB?'الدرجة أعلى من حد الشراء.':J>=PR?'الدرجة بين حد التقليل وحد الشراء.':'الدرجة تحت حد التقليل.';
+ const tbl=`<table style="margin-top:8px"><tr><th>المكوّن</th><th>درجته من 100</th><th>الوزن</th><th>المساهمة</th></tr>${rows.map(r=>`<tr><td>${r.n}</td><td>${L(fmt(r.v,0))}</td><td>${L(r.w+'%')}</td><td>${L(fmt(r.c,1))} نقطة</td></tr>`).join('')}</table>`;
+ const zoneBar=`<div dir="ltr" style="position:relative;height:12px;margin:16px 0 0;border-radius:6px;background:var(--line)">
+ <div style="position:absolute;left:0;top:0;height:12px;width:30%;background:var(--r);border-radius:6px 0 0 6px"></div>
+ <div style="position:absolute;left:30%;top:0;height:12px;width:15%;background:var(--or)"></div>
+ <div style="position:absolute;left:45%;top:0;height:12px;width:20%;background:var(--am)"></div>
+ <div style="position:absolute;left:65%;top:0;height:12px;width:35%;background:var(--g);border-radius:0 6px 6px 0"></div>
+ <div style="position:absolute;left:calc(${mk}% - 3px);top:-6px;width:6px;height:24px;background:var(--ink);border-radius:3px;box-shadow:0 0 0 2px var(--card,#fff)"></div></div>
+ <div dir="ltr" style="position:relative;height:32px;font-size:10px;color:var(--mut);margin-top:3px">
+ <span style="position:absolute;left:30%;transform:translateX(-50%);text-align:center;line-height:1.4">30<br>بيع</span>
+ <span style="position:absolute;left:45%;transform:translateX(-50%);text-align:center;line-height:1.4">45<br>تقليل</span>
+ <span style="position:absolute;left:65%;transform:translateX(-50%);text-align:center;line-height:1.4">65<br>شراء</span></div>`;
+ return `<div class="card" style="margin-top:12px"><div class="h">الدرجة من مكوّناتها</div>
+ <div class="mut" style="font-size:11px;line-height:1.6">الدرجة المركبة متوسط مرجّح للمكوّنات بأوزانها، ثم تُقارن بحدود القرار.</div>
+ ${tbl}
+ <div class="mut" style="font-size:11px;line-height:1.6;margin-top:6px">${drag.length?'أكبر ما خفض الدرجة: '+drag.map(r=>r.n).join(' ثم ')+(drag.length>1?' — درجاتهم تحت المنتصف، ووزنهم يدخل الناتج مباشرة.':' — درجته تحت المنتصف، ووزنه يدخل الناتج مباشرة.'):'كل المكوّنات عند المنتصف أو أعلى، فمفيش مكوّن واحد شايل الدرجة لوحده.'}${miss.length?' · مكوّنات ناقصة: '+miss.join('، ')+'، والدرجة محسوبة من المتاح.':''}</div>
+ ${zoneBar}
+ <div class="mut" style="font-size:11px;line-height:1.6">${zoneTxt} العلامة السوداء على الشريط مكان الدرجة.${(()=>{try{return decSix(tk).t=='مراجعة'?' القرار الحالي «مراجعة» سببه كسر الوقف، مش الدرجة.':''}catch(e){return ''}})()}</div></div>`}
 function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x)return '';
  const d=decSix(tk),W=(sg.why||[]).slice(),R=[];
  const strip=t=>String(t||'').replace(/[،,]?\s*(?:ف)?التوصية\s+(?:شراء|تعزيز|احتفاظ|انتظار|مراجعة|تقليل|بيع)\s*/g,'').replace(/\s*·\s*$/,'').trim();
@@ -1605,12 +1630,11 @@ function supConCard(tk){const sg=signalOf(tk);if(!sg||!sg.x)return '';const dq=(
  <div style="font-weight:700;font-size:12.5px;margin:8px 0 2px">يعارض القرار</div>${L1(sg.neg,'r','✗')}${dq!=null?`<div class="mut" style="font-size:11px;margin-top:6px">اكتمال بيانات السهم ${dq}%</div>`:''}</div>`}
 function detailsCard(tk){const sg=signalOf(tk),p=position(tk),price=px(tk),s=ST[tk];
  const nb=v=>isN(v)?`<div class="grow">${bar(v,9)}</div>`:'<div class="grow mut">—</div>';
- const sc=`<div class="card"><div class="h">درجات السهم</div>${[['مالي',s.fin],['فني',s.tech],['جاذبية السعر',s.pa],['أمان',s.safe]].map(([n,v])=>`<div class="row" style="border:0;padding:3px 0"><div style="width:88px">${n}</div>${nb(v)}</div>`).join('')}</div>`;
- return `<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;padding:10px 0">التفاصيل الكاملة (الميزان · المراجعة · الأسباب · الخطة · جودة البيانات · الدرجات)</summary>${rrCard(tk)}${reviewCard(tk)}${failNote(tk)}${whyCard(tk,sg,p)}${extCard(tk)}${planCard(tk,price,!!p,'exec')}${tqCard(tk)}${sc}</details>`}
+ return `<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;padding:10px 0">التفاصيل الكاملة (الميزان · المراجعة · الأسباب · الخطة · جودة البيانات)</summary>${rrCard(tk)}${reviewCard(tk)}${failNote(tk)}${whyCard(tk,sg,p)}${extCard(tk)}${planCard(tk,price,!!p,'exec')}${tqCard(tk)}</details>`}
 function whyCard(tk,sg,p){const x=sg.x;if(!x)return '';const c=x.cq,P=CF.P,W=sg.why.slice(),sc=x.J!=null?Math.round(x.J):'—',sell=(sg.sig=='تقليل'||sg.sig=='بيع'),rk=sg.risk||'';
  const R=(k,col,t)=>`<div class="wr"><b class="${col}">${k}</b><div class="grow">${t}</div></div>`;
  const ch=[];if(p){if(sg.sig!='بيع')ch.push('بيع إذا كسر السعر '+fmt(x.lv.AN)+' وانخفضت الدرجة تحت '+P.recSell);if(sg.sig!='تقليل')ch.push('تقليل إذا هبطت الدرجة تحت '+P.recReduce+' أو تجاوز الوزن سقفه أو بلغ الربح '+Math.round(P.recPartial*100)+'% مع سعر فوق القيمة العادلة أو اتجاه هابط')}
- else ch.push(sg.sig=='شراء'?'يتراجع تأهل الدخول إذا نزلت الدرجة تحت '+P.recBuy+' أو خرج السعر من منطقة الدخول':'يصبح مؤهلًا للدخول إذا بلغت الدرجة '+P.recBuy+' (الآن '+sc+') ودخل السعر منطقة الدخول '+(x.plan&&x.plan.reinf?fmt(x.plan.reinf):'')+' والبيانات المالية مكتملة');
+ else ch.push(sg.sig=='شراء'?'يتراجع تأهل الدخول إذا نزلت الدرجة تحت '+P.recBuy+' أو خرج السعر من منطقة الدخول':'يصبح مؤهلًا للدخول إذا بلغت الدرجة '+P.recBuy+' ودخل السعر منطقة الدخول '+(x.plan&&x.plan.reinf?fmt(x.plan.reinf):'')+' والبيانات المالية مكتملة');
  const _lo=low126(tk),_pr=S.prices[tk],_r1=ST[tk]&&ST[tk].r1;
  if(_lo&&_pr&&_pr/_lo-1>=0.35)ch.push('يخف تحذير الامتداد إذا هبط تحت 35% (تصحيح إلى ≈ '+fmt(_lo*1.35)+')');
  if(_r1&&_pr&&_pr<=_r1&&_pr>=_r1*0.97)ch.push('تأكيد اختراق المقاومة '+fmt(_r1)+' بإغلاق فوقها');
@@ -1658,7 +1682,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   return head+fcard+finTab(tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){const v=rc0.val,L0=v&&isN(v.L)?v.L:s.fv.b,mos=(L0-price)/L0*100,pe=price/s.eps;
   const sc3=[['متحفظة',s.fv.c],['أساسية',s.fv.b],['متفائلة',s.fv.o]];
-  return head+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">${price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'}</div></div>
+  return head+scoreCard(tk)+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">${price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'}</div></div>
   <div class="card"><div class="h">هامش الأمان وسيناريوهات السعر</div><div class="row" style="border:0"><div class="grow">هامش الأمان عن القيمة المعتمدة ${L(fmt(L0))}</div><b class="${mos>=0?'g':'r'}">${L(pct(mos,1))}</b></div><table><tr><th>السيناريو</th><th>القيمة العادلة</th><th>الفرق عن السعر الحالي</th></tr>${sc3.map(([n,vv])=>{const d=(vv/price-1)*100;return `<tr><td>${n}</td><td>${L(fmt(vv))}</td><td class="${d>=0?'g':'r'}">${L(pct(d,1))}</td></tr>`}).join('')}</table></div>
   ${valComp(tk)}
   <div class="card"><div class="h">المكررات والمقارنة</div><div class="grid2"><div class="box"><span class="mut">مكرر السهم</span><b>${L(fmt(pe,1)+'x')}</b></div><div class="box"><span class="mut">مكرر القطاع (${s.sector})</span><b>${L(fmt(s.spe,1)+'x')}</b>${((S.sectPEd||{})[s.sector])?'<span class="mut" style="display:block">بتاريخ '+L((S.sectPEd||{})[s.sector])+'</span>':''}</div></div><div class="mut" style="margin-top:6px">${pe<s.spe?'السهم أرخص من قطاعه':'السهم أغلى من قطاعه'}. قد يجتمع «أرخص من قطاعه» مع «السعر فوق القيمة العادلة» لأن النموذج يراعي نمو الشركة وجودتها لا متوسط القطاع وحده.</div><div class="mut">المقارنة مع مكرر السهم تاريخيًا: لا مكرر تاريخي مسجل بعد، فلا نعرض رقمًا.</div></div>${tabs('an')}`}
