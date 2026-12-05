@@ -1205,7 +1205,7 @@ function Portfolio(tab){const T=totals(),ps=perfSeries(),PF=pfBreak();tab=['pos'
  const sorted=owned().map(t=>({p:position(t),s:ST[t],sg:signalOf(t)})).sort((a,b)=>score(b.s)-score(a.s));
  return head+` ${distCard(T)}${contribCard(T)}<div class="card"><div class="h">المحفظة مقابل EGX100 (الاثنان من 100)</div>${rebChart(ps)}</div><div class="card"><div class="h"><span>أداء المحفظة</span></div>${ps.ok?`<div class="${ps.twr.slice(-1)[0]>=0?'g':'r'}" style="font-size:20px">${L(pct(ps.twr.slice(-1)[0],2))} <span class="mut" style="font-size:12px">العائد الحقيقي منذ ${L(DMY(ps.days[0]))} (الإيداع ليس ربحًا)</span></div>`:''}${perfChart(ps)}
  ${monthRows(ps).length?`<table style="margin-top:8px"><tr><th>الشهر</th><th>البداية</th><th>الصافي المضاف</th><th>النهاية</th><th>الربح/الخسارة</th><th>العائد</th><th>EGX30</th></tr>${monthRows(ps).map(r=>`<tr><td>${r.name}</td><td>${L(fmt(r.start,0))}</td><td>${L(fmt(r.fl,0))}</td><td>${L(fmt(r.end,0))}</td><td class="${r.pl>=0?'g':'r'}">${L((r.pl>=0?'+':'')+fmt(r.pl,0))}</td><td class="${r.twr>=0?'g':'r'}">${L(pct(r.twr,2))}</td><td>${r.idx==null?'—':L(pct(r.idx,2))}</td></tr>`).join('')}</table><div class="mut" style="margin-top:4px">أداء المؤشر من إغلاقاته الفعلية في نفس الفترة، وإن لم تتوفر بياناته يظهر «—». عائد المحفظة يشمل التوزيعات النقدية بينما EGX30 مؤشر سعري لا يشملها، فالمقارنة ليست متماثلة تمامًا.</div>`:''}</div>
- ${tabs('pf')}`}
+  ${benchCard(ps)}${tabs('pf')}`}
 
 /* ===== المرحلة 1: اتساق، اكتمال، توزيع، ترتيب ===== */
 function chk(){const R=getRC(),T=totals(),o=[],add=(g,n,ok,d)=>o.push({g,n,ok,d:d||''}),P=CF.P,cap=(cfg().capStock||30)/100;
@@ -1237,6 +1237,26 @@ const dcomp=t=>{const x=getRC()[t];return x&&x.cq?x.cq.comp:null};
 const SORTS=[['tot','الدرجة الكلية'],['fin','المالي'],['tech','الفني'],['pa','جاذبية السعر'],['rr','عائد/مخاطرة'],['near','الأقرب للدخول'],['dq','جودة البيانات']];
 function sortKey(t,k){const s=ST[t],x=getRC()[t];switch(k){case 'fin':return s.fin;case 'tech':return s.tech;case 'pa':return s.pa;case 'rr':return x&&isN(x.lv.RR)?x.lv.RR:-1;case 'near':{const e=x&&x.plan&&x.plan.reinf;return e>0?-Math.abs(px(t)/e-1):-9}case 'dq':return x&&x.cq?x.cq.comp:-1;default:return score(s)}}
 function idx100At(d){const h=(S.idxH||{}).EGX100||{};if(h[d])return h[d];const i=EGXD.dates.indexOf(d);return i>=0&&isN(EGXD.idx.EGX100[i])?EGXD.idx.EGX100[i]:null}
+const SHARIA_H=[{d:'2026-12-03',v:6108.62}];
+const CERT0={rate:20.5,date:'2026-11-20'};
+function certCfg(){const c=(S.settings||{}).cert;return (c&&isN(+c.rate)&&+c.rate>0)?{rate:+c.rate,date:c.date||CERT0.date,own:true}:{rate:CERT0.rate,date:CERT0.date,own:false}}
+function editCert(){const c=certCfg();const v=prompt('سعر عائد شهادة البنك السنوي % (المعلن حالياً '+c.rate+'% بتاريخ '+c.date+')',String(c.rate));if(v==null)return;const r=+String(v).replace(/[^0-9.]/g,'');if(!(r>0&&r<40)){alert('سعر غير منطقي');return}
+ S.settings=S.settings||{};S.settings.cert={rate:r,date:iso(TODAY)};save();render()}
+function benchCard(ps){
+ if(!ps.ok)return '';
+ const d0=ps.days[0],d1=ps.days[ps.days.length-1];
+ const cal=Math.max(0,Math.round((pd(d1)-pd(d0))/86400000));
+ const c=certCfg(),certR=c.rate*cal/365;
+ const s0=SHARIA_H[0],s1=SHARIA_H[SHARIA_H.length-1],shR=SHARIA_H.length>1?(s1.v/s0.v-1)*100:null;
+ const port=ps.twr[ps.twr.length-1];
+ const cls=x=>x>0?'g':(x<0?'r':'');
+ const line=(t,v,sub)=>`<div class="row" style="align-items:flex-start"><div><div>${t}</div><div class="mut" style="font-size:10.5px">${sub}</div></div><b class="${isN(v)?cls(v):''}">${isN(v)?(v>0?'+':'')+v.toFixed(2)+'%':'—'}</b></div>`;
+ return `<div class="card"><div class="h"><span>المحفظة مقابل البدائل</span><span class="mut" style="font-size:10.5px">للعرض فقط</span></div>`
+  +line('محفظتك بعد التكاليف',port,`من ${d0} إلى ${d1} — ${cal} يوم`)
+  +line(`شهادة بنك ${c.rate}% سنوي`,certR,`سعر معلن بتاريخ ${c.date}${c.own?' (عدّلته أنت)':' — <a href="#" onclick="editCert();return false">تعديل</a>'}`)
+  +line('مؤشر الشريعة EGX33',shR,SHARIA_H.length>1?`من ${s0.v.toLocaleString('en-US')} (${s0.d}) إلى ${s1.v.toLocaleString('en-US')} (${s1.d})`:`أول مستوى مسجل ${s1.v.toLocaleString('en-US')} في ${s1.d} — العائد يظهر بعد تسجيل مستوى ثانٍ`)
+  +`<div class="mut" style="font-size:10.5px;margin-top:6px">لا يدخل أي من هذه الأرقام في قرار أو وزن أو حد. مصدر مستوى المؤشر: مباشر (بيانات البورصة المصرية)، يُسجَّل مستوى واحد كل يوم تداول.</div></div>`;
+}
 function rebChart(ps){if(!ps.ok)return '';const W=360,H=150,pl=34,pr=8,pt=10,pb=22,A=ps.twr.map(v=>100+v),B=ps.days.map(d=>{const v=idx100At(d);return v}),b0=B.find(isN),Bn=B.map(v=>isN(v)&&b0?v/b0*100:null),vals=A.concat(Bn.filter(isN)),mn=Math.min(...vals)-1,mx=Math.max(...vals)+1,x=i=>pl+(W-pl-pr)*i/Math.max(1,A.length-1),y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb);
  let g='';for(let k=0;k<=3;k++){const v=mn+(mx-mn)*k/3;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-4}" y="${y(v)+3}" font-size="9" text-anchor="end" fill="var(--mut)">${fmt(v,0)}</text>`}
  const pa=A.map((v,i)=>x(i)+','+y(v)).join(' '),pts=Bn.map((v,i)=>isN(v)?[x(i),y(v)]:null).filter(Boolean),pb2=pts.map(p=>p.join(',')).join(' ');
