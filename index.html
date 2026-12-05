@@ -108,7 +108,7 @@ const DEFAULTS=()=>({
  settings:{commFixed:3.63,commPct:0.13,stampBuy:0.05,stampSell:0.05,stampSame:0.025,divTax:5,lockSessions:2,reinforcePct:5,partialPct:10,capStock:35,capSector:40,holidays:[]},
  lots:[],
  cash:[],
- prices:{},nextId:1});;
+ prices:{},nextId:1});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.lots)S=DEFAULTS();
 const save=()=>{try{RCdirty++}catch(e){}localStorage.setItem(KEY,JSON.stringify(S))};
@@ -199,16 +199,20 @@ function techCalc(a,cal,idx100){ // a: [{d,c,h,l,v}] معدّلة؛ cal: تقو�
  const C=[],H=[],L_=[],V=[];w.forEach(d=>{const x=m[d];if(x&&x.c>0){C.push(x.c);H.push(x.h>0?x.h:x.co?null:x.c);L_.push(x.l>0?x.l:x.co?null:x.c);V.push(x.co?0:(x.v||0))}else{C.push(null);H.push(null);L_.push(null);V.push(0)}});
  const al=k=>2/(k+1),A1=al(TP.e1),A2=al(TP.e2),A3=al(TP.e3),AF=al(TP.mf),AS=al(TP.ms),AG=al(TP.mg);
  const E1=[],E2=[],E3=[],EF=[],ES=[],MC=[],SG=[],G=[],Lo=[],AT=[],OB=[];
+ let lastC=null;
  for(let k=0;k<n;k++){const c=C[k];
-  const ema=(arr,al)=>c==null?null:(k==0||arr[k-1]==null?c:arr[k-1]+al*(c-arr[k-1]));
+  const carry=a=>k>0?a[k-1]:null;
+  if(c==null){E1[k]=carry(E1);E2[k]=carry(E2);E3[k]=carry(E3);EF[k]=carry(EF);ES[k]=carry(ES);MC[k]=carry(MC);SG[k]=carry(SG);G[k]=carry(G);Lo[k]=carry(Lo);AT[k]=carry(AT);OB[k]=carry(OB);continue}
+  const ema=(arr,al)=>(arr[k-1]==null?c:arr[k-1]+al*(c-arr[k-1]));
   E1[k]=ema(E1,A1);E2[k]=ema(E2,A2);E3[k]=ema(E3,A3);EF[k]=ema(EF,AF);ES[k]=ema(ES,AS);
   MC[k]=(EF[k]==null||ES[k]==null)?null:EF[k]-ES[k];
-  SG[k]=MC[k]==null?null:(k==0||SG[k-1]==null?MC[k]:SG[k-1]+AG*(MC[k]-SG[k-1]));
-  if(k==0){G[k]=null;Lo[k]=null;AT[k]=(H[k]==null||L_[k]==null)?null:H[k]-L_[k];OB[k]=0;continue}
-  const pc=C[k-1];
-  if(c==null||pc==null){G[k]=null;Lo[k]=null}else{const up=Math.max(c-pc,0),dn=Math.max(pc-c,0);G[k]=G[k-1]==null?up:G[k-1]+(up-G[k-1])/TP.rsi;Lo[k]=Lo[k-1]==null?dn:Lo[k-1]+(dn-Lo[k-1])/TP.rsi}
-  if(c!=null&&pc!=null&&H[k]==null&&L_[k]==null&&AT[k-1]!=null)AT[k]=AT[k-1];else if(H[k]==null||L_[k]==null||pc==null)AT[k]=null;else{const tr=Math.max(H[k]-L_[k],Math.abs(H[k]-pc),Math.abs(L_[k]-pc));AT[k]=AT[k-1]==null?tr:AT[k-1]+(tr-AT[k-1])/TP.atr}
-  OB[k]=(c==null||pc==null)?null:(OB[k-1]||0)+Math.sign(c-pc)*V[k]}
+  SG[k]=MC[k]==null?null:(SG[k-1]==null?MC[k]:SG[k-1]+AG*(MC[k]-SG[k-1]));
+  const pc=lastC;
+  if(pc==null){G[k]=null;Lo[k]=null}else{const up=Math.max(c-pc,0),dn=Math.max(pc-c,0);G[k]=G[k-1]==null?up:G[k-1]+(up-G[k-1])/TP.rsi;Lo[k]=Lo[k-1]==null?dn:Lo[k-1]+(dn-Lo[k-1])/TP.rsi}
+  if(H[k]==null||L_[k]==null||pc==null){AT[k]=AT[k-1]==null?null:AT[k-1]}
+  else{const tr=Math.max(H[k]-L_[k],Math.abs(H[k]-pc),Math.abs(L_[k]-pc));AT[k]=AT[k-1]==null?tr:AT[k-1]+(tr-AT[k-1])/TP.atr}
+  OB[k]=(OB[k-1]||0)+(pc==null?0:Math.sign(c-pc)*(V[k]||0));
+  lastC=c}
  const e=n-1,F=C[e];if(F==null)return null;
  const cnt=C.filter(x=>x!=null).length,rsi=Lo[e]==null?null:(Lo[e]==0?100:100-100/(1+G[e]/Lo[e]));
  const e1=E1[e],e2=E2[e],e3=E3[e];
@@ -565,20 +569,7 @@ function position(tk){const ls=S.lots.filter(l=>l.tk==tk&&l.rem>0);if(!ls.length
   fx=cfg().commPct/100+cfg().stampSell/100,dvL=dvE.filter(c=>c.date>last.date).reduce((a,c)=>a+c.amt,0);
  return {tk,q,cost,div:dv,divDates:dvE.map(c=>c.date),costNet:costN,avgNet:costN/q,plNet:mv-costN,plNetPct:costN>0?(mv-costN)/costN*100:0,beNet:costN/q,beNetSell:(costN+cfg().commFixed)/(q*(1-fx)),avg:cost/q,mv,pl:mv-cost,plPct:(mv-cost)/cost*100,net:mv-sc.comm-sc.stamp-cost,sellable:sq,lotsN:ls.length,lastDate:last.date,lastPrice:last.price,lastPxNet:last.price-dvL/q,be,lots:ls,nextUnlock:ls.filter(l=>!lotSellable(l)).map(l=>sellableFrom(l.date)).sort((a,b)=>a-b)[0]||null}}
 const owned=()=>[...new Set(S.lots.filter(l=>l.rem>0).map(l=>l.tk))];
-(function brokerSync(){const BRK={POUL:[100,1014.77],ADIB:[75,3571.25],MFPC:[35,1415.26],JUFO:[100,2370.15]},D0=DEFAULTS();
- const diff=(lots,t)=>{let q=0,c0=0;lots.filter(l=>l.tk==t&&l.rem>0).forEach(l=>{q+=l.rem;c0+=l.rem*lotCost(l)});
-  if(q===BRK[t][0]&&Math.abs(c0-BRK[t][1])<=0.005)return null;
-  return {tk:t,oldQ:q,newQ:BRK[t][0],oldCost:+c0.toFixed(2),newCost:BRK[t][1],oldAvg:q>0?+(c0/q).toFixed(4):0,newAvg:+(BRK[t][1]/BRK[t][0]).toFixed(4),cause:q!==BRK[t][0]?'units':'fees'}};
- if(!S.brokerSync1){
-  const bak=JSON.stringify(S.lots),diffs=[];
-  Object.keys(BRK).forEach(t=>{const d=diff(S.lots,t);if(d){S.lots=S.lots.filter(l=>l.tk!=t).concat(D0.lots.filter(l=>l.tk==t).map(l=>Object.assign({},l,{id:S.nextId++})));diffs.push(d)}});
-  if(!(S.cash||[]).some(c=>c.type=='توزيعات'&&c.tk=='POUL'&&c.date=='2026-11-18')){S.cash.push({date:'2026-11-18',type:'توزيعات',amt:180.5,tk:'POUL'});diffs.push({tk:'POUL',kind:'div',amt:180.5,date:'2026-11-18'})}
-  S.brokerSync1={at:iso(TODAY),diffs};if(diffs.length){S.lotsBackup=bak;S.brokerNotice=1}
- }else if(!S.brokerSync1.diffs){ // مزامنة قديمة اشتغلت من غير تسجيل الفروق: نركّبها من النسخة الاحتياطية
-  const diffs=[];if(S.lotsBackup){const old=JSON.parse(S.lotsBackup);Object.keys(BRK).forEach(t=>{const d=diff(old,t);if(d)diffs.push(d)})}
-  if((S.brokerSync1.changed||[]).includes('POUL-div'))diffs.push({tk:'POUL',kind:'div',amt:180.5,date:'2026-11-18'});
-  S.brokerSync1.diffs=diffs;if(diffs.length)S.brokerNotice=1}
- try{save()}catch(e){}})();
+/* brokerSync migration removed: it carried real position data */
 const brokerNoticeCard=()=>{const b=S.brokerSync1;if(!S.brokerNotice||!b||!(b.diffs||[]).length)return '';
  const NM={POUL:'القاهرة للدواجن',ADIB:'مصرف أبوظبي الإسلامي',MFPC:'موبكو',JUFO:'جهينة'};
  const rows=b.diffs.map(d=>d.kind=='div'
