@@ -811,6 +811,25 @@ function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:fa
   return Object.assign(r,{state:'confirmed',label:'كسر مؤكد بالإغلاق',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+r.gapPct.toFixed(1)+'%. التنفيذ الفعلي بسعر السوق وليس عند الوقف'+(closedMkt?' (السوق مغلق الآن)':'')+(r.sellable<r.q?'. '+why.join('. '):'')})}
  r.reason=why;return Object.assign(r,{state:'intraday',label:'كسر لحظي غير مؤكد',detail:'السعر اللحظي '+live.toFixed(2)+' تحت الوقف '+sp.toFixed(2)+' والإغلاق المؤكد '+close.toFixed(2)+' ما زال فوقه. لا يُحسب كسراً حتى الإغلاق'})}
 function stopAlertTxt(tk){const z=stopStatus(tk);return z.state==='none'?'':(z.label+': '+z.detail)}
+
+// ---- تعريف واحد للوقف و R:R ----
+// الأصلي: وقف الخطة من الدعم المؤكد (planCalc). لو عندك سهم: أول وقف سُجل في السجل المؤرخ (يُعرض تاريخه).
+// المتحرك: يُحسب من آخر قاع صاعد ويُرفع فقط (أعلى من المحسوب ومن آخر وقف مسجل). لا وجود له بدون مركز.
+// الفعّال: المتحرك لو عندك سهم وإلا الأصلي. كل التنبيهات وكسر الوقف وحساب المخاطرة تستخدم الفعّال فقط.
+// R:R = (الهدف - السعر) ÷ (السعر - الفعّال). R:R البوابة داخل المحرك (الهدف - السعر) ÷ (السعر - الدعم المحوري) قاعدة دخول منفصلة ولم تتغير.
+function stopSet(tk){const x=getRC()[tk],pl=x&&x.plan,p=position(tk),price=px(tk);if(!pl&&!p)return null;
+ const h=stopHist(tk).filter(e=>isN(e.v)),first=h.length?h[0]:null;
+ const orig=p?(first?{v:first.v,d:first.d,src:first.ev==='seed'?'منقول من الحفظ القديم':'أول وقف مسجل'}:(pl&&isN(pl.stop)?{v:pl.stop,d:null,src:'وقف الخطة'}:null)):(pl&&isN(pl.stop)?{v:pl.stop,d:null,src:'وقف الخطة من الدعم المؤكد'}:(pl&&pl.unc?{v:pl.unc.stop,d:null,src:'مؤقت غير مؤكد'}:null));
+ const trail=p?stopFor(tk):null,eff=p?trail.v:(orig?orig.v:null),tgt=pl&&isN(pl.res)?pl.res:null;
+ const rr=(isN(eff)&&isN(tgt)&&price>eff&&tgt>price)?(tgt-price)/(price-eff):null,
+  rrNote=!isN(eff)||!isN(tgt)?'غير متاح':(price<=eff?'السعر عند الوقف أو تحته':(tgt<=price?'السعر فوق الهدف':null));
+ return {original:orig,trailing:trail?trail.v:null,trailTxt:trail?trail.txt:null,effective:eff,target:tgt,price,rr,rrNote,gateRR:x&&isN(x.lv.RR)?x.lv.RR:null,owned:!!p}}
+function stopSetRow(tk,row,f){const z=stopSet(tk);if(!z||!isN(z.effective))return '';
+ const o=z.original?f(z.original.v)+' ('+z.original.src+(z.original.d&&z.original.d!=='legacy'?' '+z.original.d:'')+')':'غير متاح';
+ const body='الأصلي: '+o+' · '+(z.owned?'المتحرك: '+f(z.trailing):'لا يوجد متحرك بدون مركز')+' · <b>الفعّال: '+f(z.effective)+'</b>'+
+  '<div class="mut" style="font-weight:400">R:R = (الهدف '+(isN(z.target)?f(z.target):'غير متاح')+' - السعر '+f(z.price)+') ÷ (السعر - الفعّال) = <b>'+(z.rr!=null?z.rr.toFixed(2):z.rrNote)+'</b>'+(z.gateRR!=null?' · R:R البوابة (قاعدة الدخول، مقاسة للدعم المحوري): '+z.gateRR.toFixed(2):'')+'</div>'+
+  '<div class="mut" style="font-weight:400">الفعّال هو الوحيد المستخدم في التنبيهات وكسر الوقف. المتحرك هو الأصلي بعد رفعه فقط لأعلى.</div>';
+ return row('تعريفات الوقف (الفعّال)',f(z.effective),body,'var(--r)')}
 function commitStops(){if(typeof LIVE!=='undefined'&&LIVE)return 0;let n=0;const d=calDates().slice(-1)[0];S.stopHist=S.stopHist||{};
  Object.keys(ST).forEach(tk=>{const h=S.stopHist[tk]=S.stopHist[tk]||[],c=stopCalc(tk),old=storedStop(tk);
   if(c.owned){if(!h.length&&isN((S.stops||{})[tk])){h.push({d:'legacy',v:S.stops[tk],txt:'منقول من الحفظ القديم',ev:'seed'});n++}
@@ -1275,9 +1294,10 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
  const row=(n,v,sub,c)=>`<div class="row"><div class="grow"><b>${n}</b><div class="mut">${sub}</div></div><div style="text-align:left"><b style="color:${c}">${v}</b></div></div>`;
  let h='',ht='';
  if(pl.sup!=null){h+=row(own?'سعر التعزيز':'منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01'+((own&&(()=>{const q=stopFor(tk).v;return q>=pl.reinf?' · <b class="r">غير صالح: أدنى من وقف الخسارة المتحرك '+fmt(q)+'</b>':''})())||''),'var(--bl)');
-  if(own){const t=stopFor(tk);h+=row('وقف الخسارة المتحرك',f(t.v)+'<div class="mut" style="font-weight:400">'+pc(t.v)+'</div>',t.txt+' · يتحرك لأعلى فقط'+(t.v>=pl.reinf?' · <b class="r">الوقف أعلى من سعر التعزيز: التعزيز ملغى حتى يتحدث الدعم</b>':'')+(()=>{const z=stopStatus(tk);return z.state==='none'?'':' · <b class="r">'+z.label+'</b>: '+z.detail})(),'var(--r)')}else h+=row('وقف الخسارة',f(pl.stop),'الدعم المعتمد '+f(pl.sup)+' ('+pl.supN+' ارتداد) · '+pl.supSrc,'var(--r)')}
- else if(pl.unc){h+=row((own?'سعر التعزيز':'منطقة الاهتمام')+' <span class="est">غير مؤكد</span>',f(pl.unc.reinf),'أقرب دعم محتمل '+f(pl.unc.lv)+' ('+pl.unc.n+' ارتداد)','var(--bl)');h+=row('وقف مؤقت <span class="est">غير مؤكد</span>',f(pl.unc.stop),'لا دعم مؤكد (ارتدادان على الأقل)','var(--r)')}
+  if(own){const t=stopFor(tk);h+=row('وقف الخسارة المتحرك',f(t.v)+'<div class="mut" style="font-weight:400">'+pc(t.v)+'</div>',t.txt+' · يتحرك لأعلى فقط'+(t.v>=pl.reinf?' · <b class="r">الوقف أعلى من سعر التعزيز: التعزيز ملغى حتى يتحدث الدعم</b>':'')+(()=>{const z=stopStatus(tk);return z.state==='none'?'':' · <b class="r">'+z.label+'</b>: '+z.detail})(),'var(--r)');h+=stopSetRow(tk,row,f)}else{h+=row('وقف الخسارة',f(pl.stop),'الدعم المعتمد '+f(pl.sup)+' ('+pl.supN+' ارتداد) · '+pl.supSrc,'var(--r)');h+=stopSetRow(tk,row,f)}}
+ else if(pl.unc){h+=row((own?'سعر التعزيز':'منطقة الاهتمام')+' <span class="est">غير مؤكد</span>',f(pl.unc.reinf),'أقرب دعم محتمل '+f(pl.unc.lv)+' ('+pl.unc.n+' ارتداد)','var(--bl)');if(!own)h+=row('وقف مؤقت <span class="est">غير مؤكد</span>',f(pl.unc.stop),'لا دعم مؤكد (ارتدادان على الأقل)','var(--r)')}
  else h+=row('الدعم','لا يوجد','لا دعم مؤكد ولا مرشح تحت السعر','#888');
+ if(pl.sup==null){if(own){const t=stopFor(tk);h+=row('وقف الخسارة المتحرك',f(t.v)+'<div class="mut" style="font-weight:400">'+pc(t.v)+'</div>',t.txt+' · يتحرك لأعلى فقط'+(()=>{const z=stopStatus(tk);return z.state==='none'?'':' · <b class="r">'+z.label+'</b>: '+z.detail})(),'var(--r)')}h+=stopSetRow(tk,row,f)}
  if(pl.res!=null){const dist=pl.res/price-1,xa=atrp?' = '+fmt(dist/atrp,1)+'× ATR يومي':'';
   h+=row('المستهدف الفني'+(pl.weak?' <span class="est">ضعيف</span>':''),f(pl.res)+'<div class="mut" style="font-weight:400">'+pc(pl.res)+'</div>',(pl.weak?pl.resSrc:'مقاومة مؤكدة: '+pl.resSrc+' ('+pl.resN+' ارتداد)')+'<br>المسافة +'+Math.round(dist*100)+'%'+xa,'var(--g)');
   ht+=`<div class="mut" style="margin-top:6px">المدة المتوقعة (تقديرية من التاريخ): ${pl.dur?pl.dur.txt:'غير متاح'}</div>`}
