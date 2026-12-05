@@ -1090,12 +1090,19 @@ function switchVerdict(t){const o=owned(),rc=getRC(),P=CF.P;
  const y=alts[0],gap=rc[y].J-me.J;
  if(gap<P.swGap)return {txt:'مفيش بديل أحسن دلوقتي: أعلى بديل '+y+' أعلى بـ '+fmt(gap,0)+' نقطة فقط، والحد '+P.swGap,ok:false};
  const upA=isN(rc[y].target)&&px(y)>0?rc[y].target/px(y)-1:null,upT=isN(me.target)&&px(t)>0?me.target/px(t)-1:null;
+ const stT=stopFor(t).v,stA=rc[y].plan&&isN(rc[y].plan.stop)?rc[y].plan.stop:null;
+ const rkT=stT>0?px(t)/stT-1:null,rkA=stA>0?px(y)/stA-1:null;
+ if(rkT!=null&&rkA!=null&&rkA>rkT+0.10){const dT=(px(t)-stT)/px(t)*100,dA=(px(y)-stA)/px(y)*100;return {txt:'في بديل أعلى درجة ('+y+') بس وقفه أبعد: '+fmt(Math.abs(dA),1)+'% '+(dA>=0?'تحت':'فوق')+' السعر، والحالي '+fmt(Math.abs(dT),1)+'% '+(dT>=0?'تحت':'فوق')+' السعر، فالمخاطرة أعلى',ok:false}}
+ const tot0=totals().total,sec0={};owned().forEach(x2=>{const k=ST[x2].sector;sec0[k]=(sec0[k]||0)+position(x2).mv});
+ const mySec=ST[t].sector,alSec=ST[y].sector,sellAll=position(t).mv;
+ const alSecAfter=((sec0[alSec]||0)+sellAll)/Math.max(tot0,1)*100;
+ if(alSec!==mySec&&alSecAfter>cfg().capSector)return {txt:'في بديل أعلى درجة ('+y+') بس التحويل يرفع وزن قطاع '+alSec+' إلى '+fmt(alSecAfter,0)+'% فوق سقفه '+cfg().capSector+'%',ok:false};
  if(upA==null||upT==null)return {txt:'في بديل أعلى درجة ('+y+') بس المقارنة مش مكتملة: مفيش هدف محسوب',ok:null};
  const p0=position(t),sellable=p0.sellable||0;if(sellable<=0)return {txt:'في بديل أعلى درجة ('+y+') بس كل أسهم '+t+' مقفولة للبيع',ok:null};
  const aj=sellable*px(t),sc=sellCosts(aj),bc=buyCosts(Math.max(0,aj-sc.comm-sc.stamp)),costPct=aj>0?(sc.comm+sc.stamp+bc.comm+bc.stamp)/aj:1;
  const net=upA-upT-costPct;
  if(net<=0)return {txt:'في بديل أعلى درجة ('+y+') بس الفرق مش بيغطي التكاليف بعد البيع والشراء',ok:false};
- return {txt:'بديل أحسن: '+y+' — درجة أعلى بـ '+fmt(gap,0)+' نقطة، وفائدة صافية '+fmt(net*100,1)+'% بعد التكاليف',ok:true,to:y};
+ return {txt:'بديل أعلى درجة: '+y+' — أعلى بـ '+fmt(gap,0)+' نقطة، وفرق جهد الهدف (مش عائد متوقع) '+fmt(net*100,1)+'% بعد التكاليف',ok:true,to:y};
 }
 function homeDecCard(){const o=owned(),all=RAW.map(r=>r[0]);
  const rank={'مراجعة':0,'بيع':1,'تقليل':2,'شراء':3,'تعزيز':4};
@@ -1413,6 +1420,84 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
  else {t='مراجعة';cls='am';sub=an}
  if(p&&t!=='مراجعة'){const tt=TGT(tk);if(isN(tt)&&px(tk)>=tt){t='تقليل';cls='r';sub='بلغ الهدف '+fmt(tt)+' — خروج مبكر مسموح'}}
  return {t,cls,sub,an,owned:!!p}}
+/* ===== شروط التعزيز والأمان: كل شرط يُعرض متحقق / غير متحقق / غير معروف ===== */
+const RGATE={};
+const RTH={fin:55,safeFin:50,mos:null,rr:null,swGap:null};
+function _st(x){return x?'met':null}
+function evNear30(tk){const now=TODAY.getTime();return (EXTEV||[]).some(e=>e[0]==tk&&e[2]&&Math.abs((pd(e[2])-now)/864e5)<=30&&e[9]&&e[9].type&&['earnings','merger','capital_increase'].includes(e[9].type))}
+function _excess(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0);if(h.length<25)return null;const a=EGXD.idx.EGX30,n=a.length;if(n<25)return null;
+ const sr=h[h.length-1].c/h[h.length-21].c-1,ir=a[n-1]/a[n-21]-1;return sr-ir}
+function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,conds:[],failed:['بيانات السهم غير متاحة']};
+ const P=CF.P,pr=px(tk),c=[],thr=RTH;
+ const push=(k,name,state,note)=>c.push({k,name,state,note});
+ // 1) الشركة قوية ماليًا وبدون تدهور
+ let st1='unknown',n1='القوائم المالية غير مكتملة';
+ if(x.fin&&x.fin.ok&&!x.fin.part){const fs=x.fin.score;st1=(isN(fs)&&fs>=thr.fin&&x.lv.flag!=='نعم')?'met':'failed';n1='الدرجة المالية '+Math.round(fs)+' من 100'+(x.lv.flag==='نعم'?' · علم خطر جوهري':'')}
+ else if(x.fin&&x.fin.ok&&x.fin.part){n1='القوائم جزئية ('+x.fin.comp+'% من الأوزان) — مش كفاية للحكم'}
+ push('f','الشركة قوية ماليًا وبدون تدهور',st1,n1);
+ // 2) السعر بقى أكثر جاذبية مقابل القيمة العادلة
+ let st2='unknown',n2='مفيش قيمة عادلة محسوبة';
+ if(isN(x.val&&x.val.L)&&pr>0){const mos=x.val.L/pr-1,mf=CF.P.mos;st2=mos>=mf?'met':'failed';n2='السعر أقل من القيمة العادلة بـ '+fmt(mos*100,1)+'% (الحد '+fmt(mf*100,0)+'%)'}
+ push('v','السعر أصبح أكثر جاذبية مقابل القيمة العادلة',st2,n2);
+ // 3) سبب النزول مفهوم ومش مشكلة خاصة بالشركة
+ let st3='unknown',n3='مش واضح من البيانات لو النزول على السهم ولا على السوق';
+ if(x.lv.flag==='نعم'){st3='failed';n3='في علم خطر جوهري على الشركة'}
+ else if(evNear30(tk)){st3='failed';n3='في حدث جوهري على الشركة في آخر 30 يوم'}
+ else{const ex=_excess(tk);if(ex!=null){if(ex>=-0.05){st3='met';n3='نزل مع السوق تقريبًا (فرق '+fmt(ex*100,1)+' نقطة عن المؤشر)'}else{st3='failed';n3='نزل أضعف من المؤشر بـ '+fmt(Math.abs(ex)*100,1)+' نقطة — نزول خاص بالسهم'}}}
+ push('r','سبب النزول مفهوم ومش مشكلة خاصة بالشركة',st3,n3);
+ // 4) العائد/المخاطرة مناسب بعد التعزيز
+ let st4='unknown',n4='مفيش مستوى هدف أو وقف محسوب';
+ const rr=isN(x.RRnet)?x.RRnet:(x.lv&&isN(x.lv.RR)?x.lv.RR:null);
+ if(rr!=null){const fl=CF.P.minRR;st4=rr>=fl?'met':'failed';n4='العائد/المخاطرة '+fmt(rr,2)+' (الحد '+fl+')'}
+ push('rr','توازن العائد/المخاطرة مناسب بعد التعزيز',st4,n4);
+ // 5) حجم المركز ومخاطر المحفظة تسمح بالإضافة
+ let st5='unknown',n5='بيانات الكاش أو الوزن غير متاحة';
+ const p0=position(tk),cap=cfg().capStock,secCap=cfg().capSector,co=x.lv&&isN(x.lv.CO)?x.lv.CO:null;
+ if(p0&&co!=null){const add=Math.min(co,Math.max(0,(cap/100)*totals().total-p0.mv));const wAft=(p0.mv+add)/Math.max(totals().total,1)*100;
+  const secW=(()=>{const sec={};owned().forEach(t=>{sec[ST[t].sector]=(sec[ST[t].sector]||0)+position(t).mv});return ((sec[ST[tk].sector]||0)+add)/Math.max(totals().total,1)*100})();
+  if(add<CF.P.minTrade){st5='failed';n5='المتاح للإضافة '+fmt(add)+' ج.م أقل من الحد الأدنى '+fmt(CF.P.minTrade)}
+  else if(wAft>cap){st5='failed';n5='الوزن بعد الإضافة '+fmt(wAft,1)+'% يتجاوز سقف السهم '+cap+'%'}
+  else if(secW>secCap){st5='failed';n5='وزن القطاع بعد الإضافة '+fmt(secW,1)+'% يتجاوز سقفه '+secCap+'%'}
+  else{st5='met';n5='المتاح '+fmt(add)+' ج.م · الوزن بعد الإضافة '+fmt(wAft,1)+'% (السقف '+cap+'%)'}}
+ push('size','حجم المركز ومخاطر المحفظة تسمح بالإضافة',st5,n5);
+ // 6) التعزيز أفضل من فرصة تانية أو من الكاش
+ let st6='unknown',n6='مفيش درجات محسوبة للأسهم التانية';
+ const others=RAW.map(r=>r[0]).filter(t=>!owned().includes(t)&&getRC()[t]&&!getRC()[t].blocked&&isN(getRC()[t].J));
+ if(isN(x.J)&&others.length){const best=others.sort((a,b)=>getRC()[b].J-getRC()[a].J)[0],bj=getRC()[best].J;
+  if(bj-x.J>=P.swGap){st6='failed';n6='في بديل أعلى بفارق '+fmt(bj-x.J,0)+' نقطة ('+best+') — أولى بالكاش'}
+  else{st6='met';n6='أعلى بديل ('+best+') أعلى بـ '+fmt(Math.max(0,bj-x.J),0)+' نقطة فقط، أقل من حد التبديل '+P.swGap}}
+ push('alt','التعزيز أفضل من فرصة تانية أو من الكاش',st6,n6);
+ const failed=c.filter(z=>z.state==='failed').map(z=>z.name),unk=c.filter(z=>z.state==='unknown').map(z=>z.name);
+ return {ok:c.every(z=>z.state==='met'),conds:c,failed,unknown:unk.length>0,unk};
+}
+function safetyConds(tk){const x=getRC()[tk];if(!x)return {conds:[],ok:false};
+ const P=CF.P,c=[],push=(k,name,state,note)=>c.push({k,name,state,note});
+ const fin=x.fin&&x.fin.ok&&!x.fin.part&&isN(x.fin.score)&&x.fin.score>=RTH.safeFin&&x.lv.flag!=='نعم';
+ push('s1','المركز المالي سليم ومفيش تدهور في الأساسيات',(x.fin&&x.fin.ok)?(fin?'met':'failed'):'unknown',(x.fin&&x.fin.ok)?('الدرجة المالية '+Math.round(x.fin.score)+(x.lv.flag==='نعم'?' · علم خطر جوهري':'')):'القوائم المالية ناقصة');
+ const noEv=!evNear30(tk)&&x.lv.flag!=='نعم';
+ push('s2','مفيش أحداث أو مخاطر جوهرية تهدد الاستثمار',noEv?'met':'failed',noEv?'مفيش حدث جوهري مسجل في آخر 30 يوم':'في حدث أو علم خطر مسجل');
+ const p0=position(tk),tot=Math.max(totals().total,1);
+ if(p0){const w=p0.mv/tot*100,cap=cfg().capStock;push('s3','حجم المركز مش بيعرض المحفظة لخسارة غير مقبولة',w<=cap?'met':'failed','وزن المركز '+fmt(w,1)+'% من المحفظة (السقف '+cap+'%)')}
+ else push('s3','حجم المركز مش بيعرض المحفظة لخسارة غير مقبولة','unknown','السهم مش مملوك');
+ if(p0){const sec={};owned().forEach(t=>{sec[ST[t].sector]=(sec[ST[t].sector]||0)+position(t).mv});const sw=(sec[ST[tk].sector]||0)/tot*100;
+  push('s4','تركيز السهم والقطاع والمحفظة تحت السيطرة',(p0.mv/tot*100<=cfg().capStock&&sw<=cfg().capSector)?'met':'failed','وزن القطاع '+fmt(sw,1)+'% (السقف '+cfg().capSector+'%)')}
+ else push('s4','تركيز السهم والقطاع والمحفظة تحت السيطرة','unknown','السهم مش مملوك');
+ const rr=isN(x.RRnet)?x.RRnet:(x.lv&&isN(x.lv.RR)?x.lv.RR:null);
+ push('s5','العائد المحتمل لسه بيسوّي المخاطرة',rr==null?'unknown':(rr>=CF.P.minRR?'met':'failed'),rr==null?'مفيش عائد/مخاطرة محسوب':'العائد/المخاطرة '+fmt(rr,2)+' (الحد '+CF.P.minRR+')');
+ const fresh=!(x.blocked)&&(x.priceAge==null||x.priceAge<=P.priceLag);
+ push('s6','البيانات كافية وحديثة',fresh?'met':'failed',fresh?'البيانات مكتملة وحديثة':((x.blk||[]).join('، ')||'في نقص في البيانات'));
+ return {conds:c,ok:c.every(z=>z.state==='met')};
+}
+function gateRow(z){const col=z.state==='met'?'var(--g)':z.state==='failed'?'var(--r)':'var(--am)';const lab=z.state==='met'?'متحقق':z.state==='failed'?'غير متحقق':'غير معروف';
+ return `<div class="row" style="align-items:flex-start;border:0;padding:4px 0"><span class="chip" style="background:${col};color:#fff;font-size:10px;min-width:52px;text-align:center">${lab}</span><div class="grow"><div style="font-size:12px">${z.name}</div><div class="mut" style="font-size:10.5px">${z.note||''}</div></div></div>`}
+function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.length&&!sf.conds.length)return '';
+ return `<div class="card" id="gatesCard"><div class="h"><span>شروط التعزيز</span><span class="mut" style="font-size:10.5px">الستة كلها لازم تتحقق</span></div>
+ ${rg.conds.map(gateRow).join('')}
+ ${rg.ok?'<div class="mut" style="font-size:11px;margin-top:4px">الستة متحققة: التعزيز مسموح، وعلى دفعات.</div>':`<div class="mut" style="font-size:11px;margin-top:4px">التعزيز مش مكتمل${rg.failed.length?' — غير متحقق: '+rg.failed.join('، '):''}${rg.unk&&rg.unk.length?' · غير معروف: '+rg.unk.join('، '):''}. النزول ٥٪ تحت متوسط التكلفة لوحده مش سبب كافي.</div>`}
+ <details style="margin-top:8px"><summary class="mut" style="font-size:11.5px;cursor:pointer">شروط الأمان في السهم</summary>
+ <div style="margin-top:6px">${sf.conds.map(gateRow).join('')}</div>
+ <div class="mut" style="font-size:11px;margin-top:6px">الأمان مش معناه إن السعر مش هينزل؛ معناه إن المخاطرة مقبولة ومفهومة بالنسبة للعائد المحتمل. والهدف بيتُراجع لو النتائج أو التقييم أو ظروف الشركة اتغيرت.</div>
+ </details></div>`}
 function changeConds(tk){const x=getRC()[tk],p=position(tk),P=CF.P,ch=[];
  if(p&&x){ch.push('بيع إذا هبطت الدرجة الكلية تحت '+P.recSell);ch.push('تقليل إذا هبطت تحت '+P.recReduce+' أو تجاوز الوزن سقفه')}
  else if(x){ch.push(x.dec==='شراء'?'يتراجع التأهل إذا نزلت الدرجة تحت '+P.recBuy:'يصبح مؤهلًا إذا بلغت الدرجة '+P.recBuy+' (الآن '+(x.J!=null?Math.round(x.J):'—')+')')}
