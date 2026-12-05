@@ -1059,12 +1059,13 @@ const vbar=v=>{const c=v>=100?'var(--g)':v>=80?'var(--bl)':v>=50?'var(--am)':'va
 const POS={'شراء':.1,'تعزيز':.25,'احتفاظ':.42,'انتظار':.55,'تقليل':.75,'بيع':.92};
 function needlePos(sg,sc){const f=sg.conf/100,g=sg.sig;
  if(g=='شراء'||g=='تعزيز')return 75+25*f;if(g=='احتفاظ'||g=='انتظار')return 50+25*Math.max(0,Math.min(1,(sc-40)/30));if(g=='تقليل')return 50-25*f;return 25-25*f}
-function gauge(sg,sc){const cx=110,cy=108,r=80,pt=(a,rr)=>[cx+rr*Math.cos(a*Math.PI/180),cy-rr*Math.sin(a*Math.PI/180)];
+const SIXC={'شراء':'var(--g)','تعزيز':'var(--g)','احتفاظ':'var(--bl)','انتظار':'var(--mut)','مراجعة':'var(--am)','تقليل':'var(--r)','بيع':'var(--r)'};
+function gauge(sg,sc,w0){const cx=110,cy=108,r=80,pt=(a,rr)=>[cx+rr*Math.cos(a*Math.PI/180),cy-rr*Math.sin(a*Math.PI/180)];
  const arc=(a1,a2,c)=>{const [x1,y1]=pt(a1,r),[x2,y2]=pt(a2,r);return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${c}" stroke-width="16"/>`};
  const pend=sg.sig=='معلق: راجع البيانات',cols=pend?['var(--line)','var(--line)','var(--line)','var(--line)']:['var(--r)','var(--or)','var(--am)','var(--g)'];
  let segs='';for(let i=0;i<4;i++)segs+=arc(180-i*45-(i?1.5:0),180-(i+1)*45,cols[i]);
  let nd='';if(!pend){const a=180-needlePos(sg,sc)*1.8,[x1,y1]=pt(a,r-16),[x2,y2]=pt(a,r+13);nd=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="var(--ink)"/>`}
- const w=pend?'معلق':sigL(sg.sig),c=SIG[sg.sig]||'var(--mut)';
+ const w=w0||(pend?'معلق':sigL(sg.sig)),c=w0?(SIXC[w0]||SIG[sg.sig]||'var(--mut)'):(SIG[sg.sig]||'var(--mut)');
  return `<div style="text-align:center;margin-top:0"><svg viewBox="0 8 220 117" width="175" style="direction:ltr;max-width:100%">${segs}${nd}<text x="110" y="100" text-anchor="middle" font-size="${w.length>6?20:28}" font-weight="700" fill="${c}">${w}</text></svg><div class="mut" style="font-size:10.5px;margin-top:-2px">الدرجة الكلية ${sg.conf}% · حد الشراء ${CF.P.recBuy} / تقليل ${CF.P.recReduce} / بيع ${CF.P.recSell} ${sg.sig=='معلق: راجع البيانات'?EST:''}</div><div style="padding:0 4px">${bar(sg.conf,9)}</div><div class="mut" style="font-size:10.5px;margin-top:3px"><b>${sg.clbl?'الثقة في البيانات: '+sg.clbl:''}</b><br>${(sg.ct||'').replace(/^الثقة في البيانات: [^.]*\.\s*/,'')} ${PROP}</div></div>`}
 /* ====== الصفحات ====== */
 function marketStatus(){const m=marketState(),w=mktWord(m);return [w,w=='صاعد'?'g':w=='هابط'?'r':'b']}
@@ -1348,7 +1349,8 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
  else if(an==='احتفاظ'){t='احتفاظ';cls='n'}
  else if(an==='تقليل'){t='تقليل';cls='r'}
  else if(an==='بيع'){t='بيع';cls='r'}
- else {t='مراجعة';cls='am';sub='لا شراء الآن · التقييم: '+(an==='انتظار'?'انتظار':an)}
+ else if(an==='انتظار'){t='انتظار';cls='n';sub='لا شراء الآن'}
+ else {t='مراجعة';cls='am';sub=an}
  return {t,cls,sub,an,owned:!!p}}
 function changeConds(tk){const x=getRC()[tk],p=position(tk),P=CF.P,ch=[];
  if(p&&x){ch.push('بيع إذا هبطت الدرجة الكلية تحت '+P.recSell);ch.push('تقليل إذا هبطت تحت '+P.recReduce+' أو تجاوز الوزن سقفه')}
@@ -1362,7 +1364,7 @@ function decHead(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x)
  if(R.length<3&&W[1]&&!/^فني \d/.test(W[1]))R.push(W[1]);
  const ch=changeConds(tk),col=d.cls==='g'?'var(--g)':d.cls==='r'?'var(--r)':d.cls==='am'?'var(--am)':'var(--ink)';
  const act=p?(d.t==='مراجعة'?'راجع البنود الستة (المراجعة الإلزامية) وقرر: احتفاظ أو تقليل.':d.t==='بيع'?'البيع قرارك بعد المراجعة؛ التطبيق لا ينفّذ بيعًا.':d.t==='تقليل'?'قلّل جزءًا من المركز كما في الخطة.':d.t==='تعزيز'?'التعزيز مسموح بالحجم المحسوب في الخطة.':'لا تفعل شيئًا الآن؛ احتفظ بالمركز.'):(d.t==='شراء'?'الدخول مسموح بشروط الخطة (الحجم والسعر).':'لا تفعل شيئًا الآن؛ لا شراء قبل اكتمال الشروط.');
- return `<div class="card" style="margin-top:12px;border:2px solid ${col}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px">القرار الحالي</span><span style="background:${col};color:#fff;border-radius:10px;padding:4px 14px;font-weight:700;font-size:19px">${d.t}</span></div>
+ return `<div class="card" id="decHead" style="margin-top:12px;border:2px solid ${col}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px">القرار الحالي</span><span style="background:${col};color:#fff;border-radius:10px;padding:4px 14px;font-weight:700;font-size:19px">${d.t}</span></div>
  ${d.sub?`<div class="mut" style="font-size:11px;margin-top:4px;text-align:end">${d.sub}</div>`:''}
  <div style="margin-top:10px;font-weight:700">لماذا؟</div>${R.map((r,i)=>`<div class="row" style="border:0;padding:3px 0"><b class="mut" style="font-size:12px">${i+1}</b><div class="grow" style="font-size:13px;line-height:1.6">${r}</div></div>`).join('')}
  <div class="row" style="border:0;padding:6px 0;margin-top:6px"><div class="grow"><b>ماذا تفعل الآن؟</b><div class="mut" style="font-size:12.5px">${act}</div></div></div>
@@ -1415,7 +1417,7 @@ ${tabs('st')}`}
 function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(!s)return `<div class="hd"><div class="t">تحليل السهم</div></div><div class="card">لم أجد هذا السهم. جرّب البحث من الأعلى.</div>${tabs('an')}`;
  const p=position(tk),sg=signalOf(tk),price=px(tk),sc=score(s);
- const ncard=`<div class="card" style="margin-top:12px"><div style="display:flex;gap:6px;align-items:flex-start;justify-content:space-between"><div style="min-width:0;flex:1"><div class="row" style="border:0;padding:0">${badge(tk)}<div class="grow"><div style="font-size:17px;font-weight:700;line-height:1.35">${s.name}</div><div class="mut">${L(tk)} · ${s.sector}${p?' · مملوك':''}${failBadge(tk)}</div></div></div><div style="margin-top:6px"><div style="font-size:30px;font-weight:700;line-height:1.2">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-weight:400">عن آخر جلسة</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div style="flex:none;width:176px">${gauge(sg,sc)}<div class="mut" style="font-size:10px;text-align:center;margin-top:2px">التقييم التحليلي</div><div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div>${execBanner(tk)}</div>`;
+ const ncard=`<div class="card" style="margin-top:12px"><div style="display:flex;gap:6px;align-items:flex-start;justify-content:space-between"><div style="min-width:0;flex:1"><div class="row" style="border:0;padding:0">${badge(tk)}<div class="grow"><div style="font-size:17px;font-weight:700;line-height:1.35">${s.name}</div><div class="mut">${L(tk)} · ${s.sector}${p?' · مملوك':''}${failBadge(tk)}</div></div></div><div style="margin-top:6px"><div style="font-size:30px;font-weight:700;line-height:1.2">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-weight:400">عن آخر جلسة</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div style="flex:none;width:176px">${gauge(sg,sc,decSix(tk).t)}<div class="mut" style="font-size:10px;text-align:center;margin-top:2px">القرار الحالي</div><div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div>${execBanner(tk)}</div>`;
  const head=`<div class="hd" style="padding-bottom:20px"><a class="back" href="#/stocks">‹ الأسهم</a><div style="margin-top:6px"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" style="background:#17355f;border-color:#2a4a7c;color:#fff"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div></div>`+ncard+seg([['overview','القرار'],['fin','المالي'],['val','التقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),tab);
 
  const rc0=getRC()[tk]||{},fx=rc0.fin;
