@@ -1053,7 +1053,7 @@ function wireChart(tk,n){const a=candles(tk,n),svg=$('#ch');if(!svg)return;const
  const tip=$('#tip'),cx=$('#cx');
  const show=i=>{i=Math.max(0,Math.min(a.length-1,i));const k=a[i];if(cx){const x=pl+bw*(i+.5);cx.setAttribute('x1',x);cx.setAttribute('x2',x);cx.setAttribute('visibility','visible')}
   const m=mk.filter(z=>z[0]==k.d).map(z=>z[1]).join(' · ');
-  if(tip)tip.innerHTML=[(k.d?DMY(k.d):'—'),(k.co?'إغلاق فقط':''),(m?'<span style="color:#7a5cc7;font-weight:700">'+m+'</span>':''),'أعلى '+fmt(k.h),'أدنى '+fmt(k.l),'إغلاق <b>'+fmt(k.c)+'</b>'].filter(Boolean).map(x=>'<span style="white-space:nowrap">'+x+'</span>').join('<span style="margin:0 5px;opacity:.55">·</span>')};
+  if(tip)tip.innerHTML=[(k.d?DMY(k.d):'—'),(k.co?'إغلاق فقط':''),(m?'<span style="color:#7a5cc7;font-weight:700">'+m+'</span>':''),'أعلى '+fmt(k.h),'أدنى '+fmt(k.l),'إغلاق <b>'+fmt(k.c)+'</b>'].filter(Boolean).map((x,i,ar)=>'<span style="white-space:nowrap">'+x+(i<ar.length-1?'&nbsp;·&nbsp;':'')+'</span>').join('')};
  const at=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX!=null?e.clientX:(e.touches&&e.touches[0]?e.touches[0].clientX:r.left+r.width/2)),u=(px-r.left)/r.width*W;return Math.floor((u-pl)/bw)};
  show(a.length-1);
  if(window.PointerEvent){svg.addEventListener('pointerdown',e=>{try{svg.setPointerCapture(e.pointerId)}catch(_){}show(at(e))});svg.addEventListener('pointermove',e=>show(at(e)))}
