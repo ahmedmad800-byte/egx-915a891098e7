@@ -1114,7 +1114,7 @@ function execBlock(tk,sg,p){const x=sg.x;if(!x)return '';const price=px(tk),last
  const ch=[];if(p){if(x.dec!='بيع')ch.push('بيع إذا كسر السعر الدعم المحوري '+fmt(x.lv.AN)+' وانخفضت الدرجة تحت '+P.recSell);if(x.dec!='تقليل')ch.push('تقليل إذا هبطت الدرجة تحت '+P.recReduce+'، أو تجاوز الوزن سقفه، أو بلغ الربح '+Math.round(P.recPartial*100)+'% مع سعر فوق القيمة العادلة أو اتجاه هابط')}
  else{ch.push(x.dec=='شراء'?'يتراجع تأهل الدخول إذا نزلت الدرجة تحت '+P.recBuy+' أو خرج السعر من منطقة الدخول':'يصبح مؤهلًا للدخول إذا بلغت الدرجة '+P.recBuy+' (الآن '+Math.round(x.J||0)+') ودخل السعر منطقة الدخول '+(x.plan&&x.plan.reinf?fmt(x.plan.reinf):'')+' والبيانات المالية مكتملة')}
  const sc=(x.J!=null)?Math.round(x.J):'—';
- return `<div class="card"><div class="h">القرار التنفيذي</div><div class="grid2"><div class="box"><span class="mut">السعر${lastD?' · '+DMY(lastD.d):''}</span><b>${L(fmt(price))}</b></div><div class="box"><span class="mut">${p?'التقييم التحليلي':'القرار'}</span>${chip(sg.sig)}</div>${p?`<div class="box"><span class="mut">الإجراء التنفيذي</span>${actChip(tk)}</div>`:''}<div class="box"><span class="mut">الدرجة الكلية</span><b>${L(sc+'%')}</b></div><div class="box"><span class="mut">الثقة</span><b>${x.conf}</b></div><div class="box"><span class="mut">اكتمال البيانات</span><b>${L(c.comp+'%')}</b>${x.fin&&x.fin.part?'<div class="mut" style="font-size:10px">مالي جزئي '+x.fin.nR+' من '+x.fin.nT+' بنود</div>':''}</div></div>
+ return `<div class="card"><div class="h">القرار التنفيذي</div><div class="grid2"><div class="box"><span class="mut">السعر${lastD?' · '+DMY(lastD.d):''}</span><b>${L(fmt(price))}</b></div><div class="box"><span class="mut">${p?'التقييم التحليلي':'القرار'}</span>${chip(sg.sig)}</div>${p?`<div class="box"><span class="mut">الإجراء التنفيذي</span>${actChip(tk)}</div>`:''}<div class="box"><span class="mut">الدرجة الكلية</span><b>${L(sc+'%')}</b></div><div class="box"><span class="mut">الثقة</span><b>${tqConf(tk,x.conf)}</b>${tqConf(tk,x.conf)!==x.conf?`<div class="mut" style="font-size:10px">بعد خصم جودة التداول (${tradeQuality(tk).cls}) · بيانات: ${x.conf}</div>`:''}</div><div class="box"><span class="mut">اكتمال البيانات</span><b>${L(c.comp+'%')}</b>${x.fin&&x.fin.part?'<div class="mut" style="font-size:10px">مالي جزئي '+x.fin.nR+' من '+x.fin.nT+' بنود</div>':''}</div></div>
  <div class="row"><b class="g">+</b><div class="grow"><b>أقوى ميزة:</b> ${(sg.pos&&sg.pos[0])||'لا ميزة واضحة'}</div></div><div class="row"><b class="r">−</b><div class="grow"><b>أكبر عيب:</b> ${(sg.neg&&sg.neg[0])||'لا عيب واضح'}</div></div><div class="row"><b class="r">!</b><div class="grow"><b>أهم خطر:</b> ${sg.risk||'—'}</div></div><div class="row"><b>↻</b><div class="grow"><b>ما الذي يغيّر القرار:</b> ${ch.join('. ')||'—'}</div></div></div>`}
 function attnList(){const o=owned(),T=totals(),cap=(cfg().capStock||30),a=[],R=getRC();
  o.forEach(t=>{const p=position(t),w=p.mv/T.total*100,sp=stopFor(t).v,pr=px(t);if(w>cap)a.push({t,h:`<b>${t}</b> وزنه ${fmt(w,1)}% فوق السقف ${cap}%`});{const z=stopAlertTxt(t);if(z)a.push({t,h:`<b>${t}</b> ${z}`})}const x=R[t];if(x&&x.fin&&x.fin.part)a.push({t,h:`<b>${t}</b> الدرجة المالية جزئية (${x.fin.comp}%) والثقة أقل`});const lv=(x&&x.val&&x.val.liqv)||0;if(lv>0){const de=p.mv/lv;if(de>5)a.push({t,h:`<b>${t}</b> مركزه يعادل ${L(fmt(de,1))} يوم تداول: الخروج الكامل قد يحتاج عدة جلسات`})}});return a}
@@ -1257,7 +1257,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  const rc0=getRC()[tk]||{},fx=rc0.fin;
  if(tab=='fin'||tab=='val'||tab=='tech'||tab=='ev'){}else tab='overview';
  if(tab=='overview'){const nb=v=>isN(v)?`<div class="grow">${bar(v,9)}</div>`:'<div class="grow mut">—</div>';const scoresCard=`<div class="card"><div class="h">درجات السهم</div>${[['مالي',s.fin],['فني',s.tech],['جاذبية السعر',s.pa],['أمان',s.safe]].map(([n,v])=>`<div class="row" style="border:0;padding:3px 0"><div style="width:88px">${n}</div>${nb(v)}</div>`).join('')}</div>`;
-  return head+failNote(tk)+whyCard(tk,sg,p)+extCard(tk)+scoresCard+planCard(tk,price,!!p,'exec')+tabs('an')};
+  return head+failNote(tk)+whyCard(tk,sg,p)+extCard(tk)+scoresCard+planCard(tk,price,!!p,'exec')+tqCard(tk)+tabs('an')};
  if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${L(Math.round(fx.score)+'%')}</b></div><div class="grid2"><div class="box"><span class="mut">اكتمال البنود</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">اكتمال الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}</div>`:'';
   return head+fcard+finTab(tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){const v=rc0.val,L0=v&&isN(v.L)?v.L:s.fv.b,mos=(L0-price)/L0*100,pe=price/s.eps;
@@ -1314,6 +1314,33 @@ function pivotLv(tk,side,mode){const x=getRC()[tk],ser=x&&x.tc&&x.tc.ser;if(!ser
  sw.sort((a,b)=>a-b);const cs=[];sw.forEach(v=>{if(!cs.length||v>cs[cs.length-1]*1.015)cs.push(v)});
  let best=null;cs.forEach(lv=>{const n=bounces(ser,lv,CF.lvl.full,side=='l'?'l':'h');if(n<(mode=='first'?1:CF.lvl.minT))return;if(mode=='first'){if(!best||Math.abs(lv-D)<Math.abs(best.lv-D))best={lv,n}}else if(!best||n>best.n||(n==best.n&&Math.abs(lv-D)<Math.abs(best.lv-D)))best={lv,n}});
  PVC[key]=best;return best}
+// ---- جودة التداول لكل سهم (عرض فقط: تخفض الثقة المعروضة ولا تستبعد السهم ولا تغيّر أي قاعدة) ----
+// القاعدة مسجلة مسبقًا في p2/TRADING_QUALITY_PREREG.md قبل التشغيل.
+var _tqC={},_tqAny=null,_tqAnyK='';
+function tqAnyBar(){const cal=calDates(),k=cal.length+'|'+(cal[cal.length-1]||'')+'|'+TODAY.getTime();if(_tqAny&&_tqAnyK===k)return _tqAny;const m={};Object.values(S.hist).forEach(a=>a.forEach(x=>{m[x.d]=1}));_tqAny=m;_tqAnyK=k;return m}
+function tradeQuality(tk){const cal=calDates(),h=S.hist[tk]||[],key=tk+'|'+cal.length+'|'+(cal[cal.length-1]||'')+'|'+h.length+'|'+(h.length?h[h.length-1].d:'')+'|'+TODAY.getTime();if(_tqC[key])return _tqC[key];
+ const any=tqAnyBar(),bars={};h.forEach(x=>{bars[x.d]=x});
+ const den=cal.filter(d=>any[d]);
+ const traded=den.map(d=>{const b=bars[d];return !!(b&&!(((b.v===0||b.v==null))&&!b.co))});
+ const cnt=n=>{const w=traded.slice(-n);return {n:w.filter(Boolean).length,d:Math.min(n,den.length)}};
+ const c20=cnt(20),c60=cnt(60),c200=cnt(200);
+ let run=0,longest=0;traded.slice(-200).forEach(t=>{if(t){run=0}else{run++;if(run>longest)longest=run}});
+ const lastD=h.length?h[h.length-1].d:null;let age=null;if(lastD){const i=den.indexOf(lastD);age=i<0?null:den.length-1-i}
+ let cls,why;
+ if(den.length<200){cls='غير كافية';why='تاريخ السوق المتاح '+den.length+' جلسة فقط (أقل من 200)'}
+ else if(c200.n<100||c60.n<30){cls='غير كافية';why='تداول '+c200.n+' جلسة من 200 و'+c60.n+' من 60'}
+ else if(c20.n>=18&&c60.n>=54){cls='منتظمة';why='تداول '+c20.n+' جلسة من 20 و'+c60.n+' من 60'}
+ else{cls='متقطعة';why='تداول '+c20.n+' جلسة من 20 و'+c60.n+' من 60'}
+ const o={cls,why,n20:c20.n,d20:c20.d,n60:c60.n,d60:c60.d,n200:c200.n,d200:c200.d,longest,lastD,age,den:den.length};
+ _tqC[key]=o;return o}
+function tqConf(tk,c){const q=tradeQuality(tk);if(q.cls=='منتظمة')return c;if(q.cls=='متقطعة')return c=='عالية'?'متوسطة':c;return 'منخفضة'}
+function tqCard(tk){const q=tradeQuality(tk),c=q.cls=='منتظمة'?'var(--g)':q.cls=='متقطعة'?'var(--am)':'var(--r)';
+ return `<div class="card"><div class="h">جودة التداول <span class="chip" style="background:${c};color:#fff">${q.cls}</span></div>
+ <div class="mut">جلسات فيها تداول فعلي: ${q.n20} من ${q.d20} (آخر 20 جلسة) · ${q.n60} من ${q.d60} (60 جلسة) · ${q.n200} من ${q.d200} (200 جلسة).</div>
+ <div class="mut">أطول فترة بلا تداول خلال آخر 200 جلسة: ${q.longest} جلسة.</div>
+ <div class="mut">آخر إغلاق فعلي: ${q.lastD?DMY(q.lastD):'غير متاح'}${q.age!=null?' · عمره '+q.age+' جلسة':''}.</div>
+ <div class="mut">${q.why}. الجلسات التي لا توجد فيها بيانات للسوق كله مستبعدة من المقام.</div>
+ <div class="mut">جودة التداول تخفض الثقة المعروضة فقط: لا تغيّر الدرجة ولا أي قاعدة، ولا تستبعد السهم من التحليل.</div></div>`}
 function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&&x.plan,s=ST[tk];if(!pl)return mode=='tech'?'':'<div class="card"><div class="h">مستويات إرشادية</div><div class="mut">لا تتوفر 400 جلسة كافية لحساب الدعم والمقاومة</div></div>';
  const f=v=>L(fmt(v)),pc=v=>L(pct((v-price)/price*100,1)),atrp=s.atr?s.atr/100:null;
  const row=(n,v,sub,c)=>`<div class="row"><div class="grow"><b>${n}</b><div class="mut">${sub}</div></div><div style="text-align:left"><b style="color:${c}">${v}</b></div></div>`;
