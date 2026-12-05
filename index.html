@@ -39,10 +39,10 @@ button{font:inherit;border:0;border-radius:12px;padding:9px 16px;background:var(
 .mk{position:absolute;top:-8px;bottom:-8px;width:4px;border:1px solid #fff;border-radius:3px}
 .note{font-size:11px;color:var(--mut);margin:6px 14px}
 svg text{font-family:inherit}
-.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 14px 0}.sc{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px;box-shadow:var(--sh);display:block;text-decoration:none;color:inherit;min-width:0;overflow:hidden;overflow-wrap:anywhere}.sc.own{border-top:3px solid var(--acc)}
-.sc .sct{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}.sc .sct b{font-size:14px}.sc .sct .mut{font-size:10.5px;line-height:1.3;max-height:2.6em;overflow:hidden}
-.sc .scp{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:6px;flex-wrap:wrap;min-width:0}.sc .scp .chip{font-size:11px;padding:1px 10px}.sc .scp b{font-size:16px}
-.scd{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}.scd .r3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:10.5px;color:var(--mut);padding:2px 0}.scd .r3 span{display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap}.scd .r3 b{color:var(--ink);font-size:12px;margin:0}.ownp{display:inline-block;white-space:nowrap;font-size:9.5px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:0 5px;margin-inline-start:4px}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 8px 0}.sc{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:8px;box-shadow:var(--sh);display:block;text-decoration:none;color:inherit;min-width:0;overflow:hidden;overflow-wrap:anywhere}.sc.own{border-top:3px solid var(--acc)}
+.sc .sct{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}.sc .sct b{font-size:13px}.sc .sct .mut{font-size:9.5px;line-height:1.25;max-height:2.5em;overflow:hidden;min-width:0}
+.sc .scp{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:4px;flex-wrap:wrap;min-width:0}.sc .scp .chip{font-size:10px;padding:1px 7px}.sc .scp b{font-size:15px}
+.scd{border-top:1px solid var(--line);margin-top:6px;padding-top:5px}.scd .r3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;font-size:9.5px;color:var(--mut);padding:1px 0;gap:0 2px}.scd .r3 span{display:flex;flex-direction:column;align-items:center;gap:0;white-space:nowrap;min-width:0}.scd .r3 b{color:var(--ink);font-size:12px;margin:0;line-height:1.35}.ownp{display:inline-block;white-space:nowrap;font-size:9.5px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:0 5px;margin-inline-start:4px}
 .why{background:var(--why);border:1.5px solid var(--whyb)}.wr{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}.wr:last-child{border:0}.wr>b{width:18px;text-align:center;font-size:15px;line-height:1.5}.wm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 6px}.wm span{background:var(--card);border-radius:10px;padding:5px 6px;text-align:center;font-size:11px;color:var(--mut)}.wm b{display:block;color:var(--ink);font-size:14px}
 .hpin{position:sticky;top:0;z-index:8;background:var(--bg);padding-bottom:4px}.hpin .card{margin:8px 14px 0;padding:10px}.hpin .seg{margin-top:8px}
 .dn{display:flex;gap:14px;align-items:center}.dn svg{flex:none}.lg{flex:1;min-width:0}.lg .row{padding:4px 0;gap:6px;border:0}.dot{width:10px;height:10px;border-radius:3px;flex:none}
@@ -71,7 +71,6 @@ html,body{max-width:100%;overflow-x:hidden}
 .card,.box,.row{min-width:0}
 img,svg,canvas{max-width:100%}
 table{max-width:100%}
-@media (max-width:400px){.sgrid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
 </style></head><body>
 <div id="app"></div>
 <script src="data.js?v=36"></script>
@@ -1380,26 +1379,28 @@ const MKTW={d:'2026-12-02',n:165,a:62,pct:37.6,nApp:30,rows:[
  ['هابط واتساعه واسع أو وسط',8,[5.3,14.0,41],[0.6,12.7,37],147],
  ['هابط واتساعه ضيق (ضعيف)',20,[0.8,18.9,42],[1.6,14.4,37],1227]]};
 function mktStrip(){const a=EGXD.idx.EGX30,n=a.length,w=a.slice(-150).filter(isN);if(w.length<140)return '';const sm=w.reduce((x,y)=>x+y,0)/w.length,dist=a[n-1]/sm-1,down=dist<0,pctv=MKTW.pct,weak=down&&pctv<=40,cur=down?(pctv<=40?2:1):0;
- let k=0,t=0;RAW.forEach(r=>{const h=(S.hist[r[0]]||[]).filter(z=>z.c>0);if(h.length>=50){t++;const m=h.slice(-50).reduce((x,z)=>x+z.c,0)/50;if(h[h.length-1].c>m)k++}});
+ let lb=null,k=0,t=0;RAW.forEach(r=>{const h0=S.hist[r[0]]||[],l0=h0.length?h0[h0.length-1].d:null;if(l0&&(!lb||l0>lb))lb=l0;const h=h0.filter(z=>z.c>0);if(h.length>=50){t++;const m=h.slice(-50).reduce((x,z)=>x+z.c,0)/50;if(h[h.length-1].c>m)k++}});
  const col=weak?'var(--r)':'var(--bl)',T=(l,v)=>`<div class="box"><span class="mut">${l}</span><b>${v}</b></div>`;
  const hd=['','عائد 3 شهور','أسوأ نزول','نزلوا 15%+'];
  const cell=v=>`<td style="text-align:center">${L(v+'%')}</td>`;
  const rows=MKTW.rows.filter((_,i)=>i===cur).map(r=>{const bg='background:var(--tam)';return `<tr style="${bg}"><td colspan="4" style="font-size:11.5px;padding-top:7px"><b>${r[0]}</b> <span class="mut" style="font-size:10px">${L(r[1]+'%')} من الأيام</span></td></tr><tr style="${bg}"><td class="mut" style="font-size:10.5px">السوق</td>${cell(r[2][0])}${cell(r[2][1])}${cell(r[2][2])}</tr><tr style="${bg}"><td class="mut" style="font-size:10.5px">أسهمنا</td>${cell(r[3][0])}${cell(r[3][1])}${cell(r[3][2])}</tr>`}).join('');
  const state=weak?'ضعيف':(down?'هابط واتساعه مقبول':'صاعد');
- return `<div class="card" style="border:1px solid ${col}"><div class="h"><span>اتساع السوق: <b style="color:${col}">${state}</b></span><span class="mut" style="font-size:10.5px">كل السوق</span></div>
+ return `<div class="card" style="border:1px solid ${col}"><div class="h"><span>اتساع السوق: <b style="color:${col}">${state}</b></span><span class="mut" style="font-size:10.5px">حالة المؤشر: كل السوق</span></div>
  <div style="font-size:12px;line-height:1.7">المؤشر ${down?'تحت':'فوق'} متوسط 150 يوم بـ <b>${L(fmt(Math.abs(dist)*100,1)+'%')}</b></div>
- <div style="font-size:12px;line-height:1.7"><b>${L(fmt(pctv,0)+'%')}</b> من السوق فوق متوسط 50 يوم</div>
+ <div style="font-size:12px;line-height:1.7"><b>${L(MKTW.a)}</b> من <b>${L(MKTW.n)}</b> سهم سائل فوق متوسط 50 يوم = <b>${L(fmt(pctv,1)+'%')}</b> <span class="mut">(كل السوق حتى ${L(DMY(MKTW.d))})</span></div>
  <div style="font-size:12px;line-height:1.7">الشرط (هابط + ضيق) ${weak?'<b class="r">متحقق</b>':'غير متحقق'}</div>
  <div style="font-size:12px;line-height:1.7;margin-top:6px">${weak?'الخلاصة: الأسهم نزلت 15% أو أكتر في '+L('56')+' من كل 100 يوم ضعيف قبل 2019، و'+L('26')+' من كل 100 يوم ضعيف من 2019.':'الشرط غير متحقق حاليًا.'}</div>
  ${(()=>{const cnt={u:0,f:0,d:0},sm={};RAW.forEach(r=>{const t=r[0],c=ST[t]&&isN(ST[t].chg)?ST[t].chg:null;if(c==null)return;if(c>0.05)cnt.u++;else if(c<-0.05)cnt.d++;else cnt.f++;const k=ST[t].sector;(sm[k]=sm[k]||[]).push(c)});
   const tot=cnt.u+cnt.f+cnt.d||1,secs=Object.entries(sm).filter(([k,v])=>v.length>=2).map(([k,v])=>({k,avg:v.reduce((a,b)=>a+b,0)/v.length,n:v.length})).sort((a,b)=>b.avg-a.avg);
   const top=secs.slice(0,3),bot=secs.slice(-3).reverse(),bar=(w,c)=>`<i style="width:${Math.max(2,w)}%;background:${c};height:9px;display:block"></i>`;
-  return `<div style="display:flex;gap:2px;border-radius:6px;overflow:hidden;margin-top:8px">${bar(cnt.u/tot*100,'var(--g)')}${bar(cnt.f/tot*100,'var(--mut)')}${bar(cnt.d/tot*100,'var(--r)')}</div>
+  return `<div style="font-size:11.5px;font-weight:700;margin-top:10px">أسهمك المتابَعة: ${L(cnt.u+cnt.f+cnt.d)} سهماً${lb?' · جلسة '+L(DMY(lb)):''}</div>
+  <div style="display:flex;gap:2px;border-radius:6px;overflow:hidden;margin-top:5px">${bar(cnt.u/tot*100,'var(--g)')}${bar(cnt.f/tot*100,'var(--mut)')}${bar(cnt.d/tot*100,'var(--r)')}</div>
   <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:3px"><span class="g">صعد ${L(cnt.u)}</span><span class="mut">ثابت ${L(cnt.f)}</span><span class="r">نزل ${L(cnt.d)}</span></div>
-  <div class="grid2" style="margin-top:8px">${secs.length?`<div class="box"><span class="mut">أقوى قطاع</span><b class="g">${top[0].k} ${L(pct(top[0].avg))}</b><div class="mut" style="font-size:10px">${L(top[0].n)} سهم</div></div><div class="box"><span class="mut">أضعف قطاع</span><b class="r">${secs[secs.length-1].k} ${L(pct(secs[secs.length-1].avg))}</b><div class="mut" style="font-size:10px">${L(secs[secs.length-1].n)} سهم</div></div>`:'<div class="mut">لا توجد بيانات قطاعات كافية</div>'}</div>
+  <div class="mut" style="font-size:10.5px;margin-top:4px">الشريط والأرقام دي على أسهمك الـ${L(cnt.u+cnt.f+cnt.d)} بس. عدد الصاعدين والهابطين على البورصة كلها مش متاح للتطبيق.</div>
+  <div class="grid2" style="margin-top:8px">${secs.length?`<div class="box"><span class="mut">أقوى قطاع (من أسهمك)</span><b class="g">${top[0].k} ${L(pct(top[0].avg))}</b><div class="mut" style="font-size:10px">${L(top[0].n)} سهم</div></div><div class="box"><span class="mut">أضعف قطاع (من أسهمك)</span><b class="r">${secs[secs.length-1].k} ${L(pct(secs[secs.length-1].avg))}</b><div class="mut" style="font-size:10px">${L(secs[secs.length-1].n)} سهم</div></div>`:'<div class="mut">لا توجد بيانات قطاعات كافية</div>'}</div>
   <details style="margin-top:6px"><summary class="mut" style="font-size:11.5px;cursor:pointer">أقوى وأضعف القطاعات</summary><div style="margin-top:5px">${top.map(x=>`<div class="row" style="border:0;padding:2px 0"><div class="grow">${x.k} <span class="mut">(${L(x.n)} سهم)</span></div><b class="g">${L(pct(x.avg))}</b></div>`).join('')}<div class="mut" style="font-size:10.5px;margin:4px 0">—</div>${bot.map(x=>`<div class="row" style="border:0;padding:2px 0"><div class="grow">${x.k} <span class="mut">(${L(x.n)} سهم)</span></div><b class="r">${L(pct(x.avg))}</b></div>`).join('')}</div></details>`})()}
  <details style="margin-top:8px"><summary class="mut" style="font-size:11.5px;cursor:pointer">الأرقام والدراسة</summary>
- <div class="grid2" style="margin-top:6px">${T('المؤشر EGX30 مقابل متوسط 150 يوم',(down?'تحت':'فوق')+' بـ '+L(fmt(Math.abs(dist)*100,1)+'%'))}${T('الأسهم فوق متوسط 50 يوم (كل السوق)',L(fmt(pctv,0)+'%')+' <span class="mut" style="font-weight:400">('+L(MKTW.a)+' من '+L(MKTW.n)+' سهم سائل، حتى '+L(DMY(MKTW.d))+') · حد الضعف '+L('40%')+'</span>')}${T('فوق متوسط 50 يوم','<span dir="rtl" style="unicode-bidi:isolate">'+k+' من '+t+'</span>')}${T('حالة الشرط','هابط + ضيق = '+(weak?'متحقق':'غير متحقق'))}</div>
+ <div class="grid2" style="margin-top:6px">${T('المؤشر EGX30 مقابل متوسط 150 يوم',(down?'تحت':'فوق')+' بـ '+L(fmt(Math.abs(dist)*100,1)+'%'))}${T('الأسهم فوق متوسط 50 يوم (كل السوق)',L(fmt(pctv,0)+'%')+' <span class="mut" style="font-weight:400">('+L(MKTW.a)+' من '+L(MKTW.n)+' سهم سائل، حتى '+L(DMY(MKTW.d))+') · حد الضعف '+L('40%')+'</span>')}${T('فوق متوسط 50 يوم (أسهمك)','<span dir="rtl" style="unicode-bidi:isolate">'+k+' من '+t+'</span>')}${T('حالة الشرط','هابط + ضيق = '+(weak?'متحقق':'غير متحقق'))}</div>
  <div class="mut" style="margin:8px 0 4px;font-size:11px">اللي حصل تاريخيًا في الحالة الحالية (2003 حتى 2026، 63 جلسة بعد اليوم):</div>
  <table style="font-size:11.5px"><tr>${hd.map(h=>`<th style="font-size:10.5px">${h}</th>`).join('')}</tr>${rows}</table>
  
