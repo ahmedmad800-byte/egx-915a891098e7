@@ -1801,9 +1801,9 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
  const ld=x.lad;if(ld&&ld.tot>0){h+=`<div class="h" style="margin-top:10px">سلم تدريجي إرشادي للكاش</div>`+[0,1,2].filter(i=>ld.amt[i]>0).map(i=>`<div class="row"><div class="grow">شريحة ${i+1} عند ${f(ld.px[i])}</div><b>${L(fmt(ld.amt[i],0))} ج.م</b></div>`).join('')+`<div class="mut">حجم الدخول المسموح ${L(fmt(ld.cap,0))} ج.م · الأسهم الآن: ${ld.sh||0}</div>`}
  else h+=`<div class="mut" style="margin-top:6px">سلم تدريجي إرشادي: لا مبلغ متاح الآن (${x.FO})</div>`;
  if(mode=='tech'){const PS=pivotLv(tk,'l'),PR=pivotLv(tk,'h'),RF=pivotLv(tk,'h','first'),SF=pl.first;
-  const li=(n,lv,sub,col)=>{const t=timeTo(tk,lv);return `<div class="row"><div class="grow"><b>${n}</b><div class="mut">${sub}</div><div class="mut">${n}: المدة المتوقعة ${t?t.txt:'غير متاح'}</div></div><div style="text-align:left;flex:none;white-space:nowrap"><b style="color:${col}">${f(lv)}</b><div class="mut">${pc(lv)}</div></div></div>`},no=(n,t)=>`<div class="row"><div class="grow"><b>${n}</b><div class="mut">${t}</div></div></div>`;
+  const li=(n,lv,sub,col)=>{const t=timeTo(tk,lv);return `<div class="row"><div class="grow"><b>${n}</b><div class="mut">${sub}</div><div class="mut">المدة المتوقعة ${t?t.txt:'غير متاح'}</div></div><div style="text-align:left;flex:none;white-space:nowrap"><b style="color:${col}">${f(lv)}</b><div class="mut">${pc(lv)}</div></div></div>`},no=(n,t)=>`<div class="row"><div class="grow"><b>${n}</b><div class="mut">${t}</div></div></div>`;
   let r='';const LD=pl.lad||{S:[],R:[]},ORD=['الأول','الثاني','الثالث'],ORR=['الأولى','الثانية'];
-  LD.S.slice().sort((x,y)=>x.lv-y.lv).forEach((z,i)=>{r+=li('الدعم '+ORD[i],z.lv,z.flip?`مقاومة اتخطاها السعر وثبت فوقها ${z.flip} جلسات فبقت دعم (${z.n} رفض قبل كده)`:`${z.n} ارتداد · آخر لمسة من ${z.age} جلسة`,'var(--r)')});
+  LD.S.slice().sort((x,y)=>y.lv-x.lv).forEach((z,i)=>{r+=li('الدعم '+ORD[i],z.lv,z.flip?`مقاومة اتخطاها السعر وثبت فوقها ${z.flip} جلسات فبقت دعم (${z.n} رفض قبل كده)`:`${z.n} ارتداد · آخر لمسة من ${z.age} جلسة`,'var(--r)')});
   if(!LD.S.length)r+=no('الدعم','لا يوجد دعم حديث قريب (خلال سنتين وبمسافة معقولة)');
   LD.R.forEach((z,i)=>{r+=li('المقاومة '+ORR[i],z.lv,`${z.n} رفض سعري · آخر لمسة من ${z.age} جلسة`,'var(--or)')});
   if(!LD.R.length)r+=no('المقاومة','لا مقاومة حديثة قريبة فوق السعر');
