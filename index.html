@@ -194,6 +194,43 @@ function parseDay(txt){const known=new Set(RAW.map(r=>r[0])),IDM={EGX30:'EGX30',
 /* ====== المحرك الفني: منقول من الشيت (سلاسل فنية + المحرك الفني) ====== */
 const TP={e1:20,e2:50,e3:200,rsi:14,mf:12,ms:26,mg:9,atr:14,roc:20,vol:20,vols:5,sr:60,obv:20,N:400,rsw:125,WT:{t:30,m:25,f:15,s:20,r:10},TW:[.4,.3,.15,.15],MW:[.6,.25,.15],FW:[.55,.45],pos:.7,brk:1,minS:220,rocRef:.1,vr:1,rsMax:8,rsScale:.5392,rsiOS:30,rsiMid:50,rsiOB:70,rsiHot:80,zE:.2,zH:.6,zG:1,zW:.5};
 const rnd4=x=>Math.round(x*1e4)/1e4;
+// ===== تقويم جلسات EGX (مصدر معلن) =====
+// الحالات منفصلة: weekend (جمعة/سبت) | holiday (إجازة معلنة من EGX) | suspended (تعليق استثنائي معلن) | session (جلسة تداول).
+// داخل الجلسة: bar (يوجد سعر) | stock_no_bar (السوق فيه أسعار والسهم بلا سعر: لم يتداول أو فجوة بيانات للسهم، غير محسوم) | market_data_missing (جلسة بلا أي سعر لأي سهم: فجوة بيانات).
+// لا يُستنتج أي يوم إجازة من غياب البيانات. السنوات غير المغطاة في cov تبقى فارغة.
+const EGX_CAL=(()=>{
+ const R=(a,b)=>{const o=[],d=new Date(a+'T00:00:00Z'),e=new Date(b+'T00:00:00Z');for(;d<=e;d.setUTCDate(d.getUTCDate()+1))o.push(d.toISOString().slice(0,10));return o};
+ const SRC={
+  egx26:'https://egx.com.eg/en/Trading_calendar.aspx (EGX Trading Calendar، قائمة إجازات 2026 الرسمية، وفيها الأيام البديلة)',
+  fit25:'https://mondovisione.com/media-and-resources/news/egx-eid-el-fitr-al-mubarak-holidays-for-2025-2025327/ (إعلان EGX 27/03/2025) + https://www.vetogate.com/5380939 (أول يوم تداول 3 أبريل 2025)',
+  eas25:'https://www.vetogate.com/5392997 و https://www.mubasher.info/news/4433687 (إعلان EGX 17/04/2025: 20 و21 و24 أبريل و1 مايو)',
+  adh25:'https://en.amwalalghad.com/egx-announces-eid-el-adha-holiday/ (إعلان EGX 03/06/2025: 5 إلى 9 يونيو)',
+  hij25:'https://www.zawya.com/en/economy/north-africa/egypt-egx-to-halt-business-on-june-26th-july-3rd-jimjolvu (26 يونيو و3 يوليو 2025)',
+  jul25:'https://mondovisione.com/media-and-resources/news/23rd-of-july-revolution-holiday-at-egx-2025722/ (الخميس 24 يوليو بدل الأربعاء 23)',
+  mol25:'https://www.alnaharegypt.com/1137714 (الخميس 4 سبتمبر 2025 المولد النبوي)',
+  oct25:'https://mondovisione.com/media-and-resources/news/6th-of-october-armed-force-day-holiday-for-2025-at-egx-2025106/ (الخميس 9 أكتوبر بدل الاثنين 6)',
+  ramses:'https://www.reuters.com/ar/business/52HSFT6VUROQTLNSNQOY2AZGIY-2025-07-08/ (تعليق التداول 8 يوليو 2025 بعد حريق سنترال رمسيس)'
+ };
+ const H=[], add=(src,name,ds)=>ds.forEach(d=>H.push({d,name,src}));
+ add('fit25','عيد الفطر 2025',R('2025-03-30','2025-04-02'));
+ add('eas25','عيد القيامة 2025',['2025-04-20']);add('eas25','شم النسيم 2025',['2025-04-21']);add('eas25','عيد تحرير سيناء 2025 (يوم 24 بدل 25)',['2025-04-24']);add('eas25','عيد العمال 2025',['2025-05-01']);
+ add('adh25','عيد الأضحى 2025',R('2025-06-05','2025-06-09'));
+ add('hij25','رأس السنة الهجرية 2025',['2025-06-26']);add('hij25','30 يونيو 2025 (بديل الخميس)',['2025-07-03']);
+ add('jul25','ثورة 23 يوليو 2025 (بديل الخميس)',['2025-07-24']);add('mol25','المولد النبوي 2025',['2025-09-04']);add('oct25','عيد القوات المسلحة 2025 (بديل الخميس)',['2025-10-09']);
+ add('egx26','إجازة البنوك',['2026-01-01']);add('egx26','عيد الميلاد الشرقي',['2026-01-07']);add('egx26','25 يناير (بديل الخميس 29)',['2026-01-29']);
+ add('egx26','عيد الفطر 2026',R('2026-03-19','2026-03-23'));add('egx26','عيد القيامة وشم النسيم 2026',['2026-04-12','2026-04-13']);add('egx26','عيد تحرير سيناء 2026 (سبت)',['2026-04-25']);
+ add('egx26','عيد العمال (بديل الخميس 7 مايو)',['2026-05-07']);add('egx26','عيد الأضحى 2026',R('2026-05-26','2026-05-31'));
+ add('egx26','رأس السنة الهجرية (بديل الخميس 18 يونيو)',['2026-06-18']);add('egx26','30 يونيو (بديل الخميس 2 يوليو)',['2026-07-02']);add('egx26','ثورة 23 يوليو 2026',['2026-07-23']);
+ add('egx26','المولد النبوي (بديل الخميس 27 أغسطس)',['2026-08-27']);add('egx26','عيد القوات المسلحة (بديل الخميس 8 أكتوبر)',['2026-10-08']);
+ const SU=[{d:'2025-07-08',name:'تعليق التداول: حريق سنترال رمسيس',src:'ramses'}];
+ const hm={},sm={};H.forEach(x=>hm[x.d]=x);SU.forEach(x=>sm[x.d]=x);
+ // cov: تغطية قائمة الإجازات الرسمية لكل سنة. 2025: من 2025-02-19 (بداية التاريخ) فقط، 2026: قائمة EGX كاملة.
+ const cov={'2025':{from:'2025-02-19',to:'2025-12-31',note:'من إعلانات EGX المنقولة في الأخبار، لا يوجد جدول 2025 على موقع EGX الآن'},'2026':{from:'2026-01-01',to:'2026-12-31',note:'من صفحة EGX الرسمية، ولا يوجد بعد 8 أكتوبر 2026 إجازات معلنة'}};
+ const dow=d=>new Date(d+'T00:00:00Z').getUTCDay();
+ const kind=d=>{const w=dow(d);if(w===5||w===6)return {k:'weekend'};if(sm[d])return {k:'suspended',name:sm[d].name,src:SRC[sm[d].src]};if(hm[d])return {k:'holiday',name:hm[d].name,src:SRC[hm[d].src]};return {k:'session'}};
+ return {SRC,H,SU,cov,kind,isClosed:d=>kind(d).k!=='session',isSession:d=>kind(d).k==='session'};
+})();
+
 function techCalc(a,cal,idx100){ // a: [{d,c,h,l,v}] معدّلة؛ cal: تقويم الجلسات
  const N=TP.N,w=cal.slice(-N),n=w.length;if(n<N)return null;const m={};a.forEach(x=>m[x.d]=x);
  const C=[],H=[],L_=[],V=[];w.forEach(d=>{const x=m[d];if(x&&x.c>0){C.push(x.c);H.push(x.h>0?x.h:x.co?null:x.c);L_.push(x.l>0?x.l:x.co?null:x.c);V.push(x.co?0:(x.v||0))}else{C.push(null);H.push(null);L_.push(null);V.push(0)}});
@@ -527,7 +564,14 @@ function calcAll(){
 let RC=null,RCkey='',RCdirty=0;
 function getRC(){const k=RCdirty+'|'+JSON.stringify(S.inp||{}).length+JSON.stringify(S.settings.eng||{})+(S.evx||[]).length+JSON.stringify(S.sectPEo||{}).length+'|'+S.lots.map(l=>l.id+':'+l.rem).join(',')+'|'+S.cash.length+'|'+(S.sells||[]).length+'|'+TODAY.getTime();if(RC&&k==RCkey)return RC;RC=calcAll();RCkey=k;return RC}
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
-function calDates(){const m=new Set(EGXD.dates);if(LIVE)m.add(LIVE.d);Object.values(S.hist).forEach(a=>a.forEach(x=>m.add(x.d)));return [...m].sort()}
+function userHol(){try{return S.settings.holidays||[]}catch(e){return []}}
+function barDates(){const m=new Set(EGXD.dates);if(LIVE)m.add(LIVE.d);Object.values(S.hist).forEach(a=>a.forEach(x=>m.add(x.d)));return [...m].sort()}
+// جلسات التداول = كل يوم أحد-خميس من أول تاريخ إلى آخر تاريخ بيانات، دون إجازات EGX المعلنة أو التعليقات المعلنة أو إجازات يضيفها المستخدم. اليوم بلا بيانات لا يُحذف: يبقى جلسة بحالة نقص بيانات.
+let _calK='',_cal=null;
+function calDates(){const b=barDates(),k=b.length+'|'+b[0]+'|'+b[b.length-1]+'|'+userHol().join(',');if(_cal&&k===_calK)return _cal;const o=[],d=new Date(b[0]+'T00:00:00Z'),e=new Date(b[b.length-1]+'T00:00:00Z');for(;d<=e;d.setUTCDate(d.getUTCDate()+1)){const x=d.toISOString().slice(0,10);if(EGX_CAL.isSession(x)&&!userHol().includes(x))o.push(x)}_calK=k;_cal=o;return o}
+function barsOnClosedDays(){const o={};Object.entries(S.hist).forEach(([t,a])=>a.forEach(x=>{if(!EGX_CAL.isSession(x.d)||userHol().includes(x.d)){(o[x.d]=o[x.d]||[]).push(t)}}));return o}
+function sessionAudit(){const cal=calDates(),cnt={},tot=Object.keys(S.hist).length;Object.values(S.hist).forEach(a=>a.forEach(x=>{cnt[x.d]=(cnt[x.d]||0)+1}));const mdm=cal.filter(d=>!cnt[d]),partial=cal.filter(d=>cnt[d]&&cnt[d]<tot).map(d=>[d,tot-cnt[d]]);return {sessions:cal.length,market_data_missing:mdm,stock_no_bar_total:partial.reduce((a,x)=>a+x[1],0),bars_on_closed_days:barsOnClosedDays()}}
+function stockDayState(t,d){const k=EGX_CAL.kind(d);if(k.k!=='session'||userHol().includes(d))return {state:k.k==='session'?'holiday':k.k,name:k.name};const a=S.hist[t]||[],x=a.find(y=>y.d===d);if(x)return {state:(x.v===0&&!x.co)?'bar_no_volume':'bar'};const any=Object.values(S.hist).some(h=>h.some(y=>y.d===d));return {state:any?'stock_no_bar':'market_data_missing'}}
 var EXTEV=[];var LIVE=null;function withLive(t,a){if(!LIVE||!(LIVE.s[t]>0))return a;const l=a[a.length-1];if(l&&l.d>=LIVE.d)return a;return a.concat([{d:LIVE.d,c:LIVE.s[t],h:null,l:null,v:null,co:1,live:1}])}
 function liveBadge(){let b=document.getElementById('livebadge');if(!LIVE){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='livebadge';b.style.cssText='position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:50;background:var(--tam);color:var(--amt);border:1px solid #e6c65c;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:700;pointer-events:none';document.body.appendChild(b)}b.textContent='سعر لحظي '+LIVE.t.slice(11,16)+' · لا يُحفظ'}
 const EVMAP={dividend:'توزيع نقدي',earnings:'نتائج',capital_increase:'زيادة رأس مال',split:'تجزئة',bonus:'أسهم مجانية',agm:'جمعية عمومية',merger:'دمج',other:'أخرى'};
@@ -555,7 +599,7 @@ const px=tk=>S.prices[tk]??ST[tk].price;
 const cfg=()=>S.settings;
 function buyCosts(gross){const c=cfg();return {comm:c.commFixed+gross*c.commPct/100,stamp:gross*c.stampBuy/100}}
 function sellCosts(gross){const c=cfg();return {comm:c.commFixed+gross*c.commPct/100,stamp:gross*c.stampSell/100}}
-const isHoliday=d=>cfg().holidays.includes(iso(d));
+const isHoliday=d=>cfg().holidays.includes(iso(d))||(EGX_CAL.kind(iso(d)).k==='holiday'||EGX_CAL.kind(iso(d)).k==='suspended');
 const isTrading=d=>d.getDay()<=4&&!isHoliday(d);
 function addSessions(date,n){let d=new Date(date),k=0;while(k<n){d.setDate(d.getDate()+1);if(isTrading(d))k++}return d}
 function sellableFrom(date){return addSessions(pd(date),cfg().lockSessions+1)} // جلستان كاملتان بعد الشراء، البيع في الثالثة
