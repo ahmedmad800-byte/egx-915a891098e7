@@ -1333,12 +1333,13 @@ function tradeQuality(tk){const cal=calDates(),h=S.hist[tk]||[],key=tk+'|'+cal.l
  else{cls='متقطعة';why='تداول '+c20.n+' جلسة من 20 و'+c60.n+' من 60'}
  const o={cls,why,n20:c20.n,d20:c20.d,n60:c60.n,d60:c60.d,n200:c200.n,d200:c200.d,longest,lastD,age,den:den.length};
  _tqC[key]=o;return o}
+function arSess(n){return n===0?'0 جلسة':n===1?'جلسة واحدة':n===2?'جلستان':n+' جلسات'}
 function tqConf(tk,c){const q=tradeQuality(tk);if(q.cls=='منتظمة')return c;if(q.cls=='متقطعة')return c=='عالية'?'متوسطة':c;return 'منخفضة'}
 function tqCard(tk){const q=tradeQuality(tk),c=q.cls=='منتظمة'?'var(--g)':q.cls=='متقطعة'?'var(--am)':'var(--r)';
  return `<div class="card"><div class="h">جودة التداول <span class="chip" style="background:${c};color:#fff">${q.cls}</span></div>
  <div class="mut">جلسات فيها تداول فعلي: ${q.n20} من ${q.d20} (آخر 20 جلسة) · ${q.n60} من ${q.d60} (60 جلسة) · ${q.n200} من ${q.d200} (200 جلسة).</div>
- <div class="mut">أطول فترة بلا تداول خلال آخر 200 جلسة: ${q.longest} جلسة.</div>
- <div class="mut">آخر إغلاق فعلي: ${q.lastD?DMY(q.lastD):'غير متاح'}${q.age!=null?' · عمره '+q.age+' جلسة':''}.</div>
+ <div class="mut">أطول فترة بلا تداول خلال آخر 200 جلسة: ${arSess(q.longest)}.</div>
+ <div class="mut">آخر إغلاق فعلي: ${q.lastD?DMY(q.lastD):'غير متاح'}${q.age!=null?' · عمره '+arSess(q.age):''}.</div>
  <div class="mut">${q.why}. الجلسات التي لا توجد فيها بيانات للسوق كله مستبعدة من المقام.</div>
  <div class="mut">جودة التداول تخفض الثقة المعروضة فقط: لا تغيّر الدرجة ولا أي قاعدة، ولا تستبعد السهم من التحليل.</div></div>`}
 function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&&x.plan,s=ST[tk];if(!pl)return mode=='tech'?'':'<div class="card"><div class="h">مستويات إرشادية</div><div class="mut">لا تتوفر 400 جلسة كافية لحساب الدعم والمقاومة</div></div>';
