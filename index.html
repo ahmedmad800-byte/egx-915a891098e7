@@ -1105,7 +1105,7 @@ function homeDecCard(){const o=owned(),all=RAW.map(r=>r[0]);
   return {t,d,why,own:o.includes(t)}}).filter(Boolean).sort((a,b)=>rank[a.d.t]-rank[b.d.t]||a.t.localeCompare(b.t));
  const warns=(typeof attnList==='function')?attnList():[];
  const col=c=>c==='g'?'var(--g)':c==='r'?'var(--r)':c==='am'?'var(--am)':'var(--bl)';
- return `<div class="card" id="homeDec"><div class="h"><span>المطلوب منك اليوم</span><span class="chip" style="background:${rows.length?'var(--bl)':'var(--g)'};color:#fff">${rows.length?rows.length+' بند':'لا شيء'}</span></div>
+ return `<div class="card" id="homeDec"><div class="h"><span>المطلوب منك اليوم</span><span class="chip" style="background:${rows.length?'var(--bl)':'var(--g)'};color:#fff">${rows.length?(rows.length>=3&&rows.length<=10?rows.length+' بنود':rows.length+' بند'):'لا شيء'}</span></div>
  ${rows.length?rows.map(r=>{const sw=r.own?switchVerdict(r.t):null;return `<a class="row sk" href="#/stock/${r.t}/overview"><span class="chip" style="background:${col(r.d.cls)};color:#fff;min-width:58px;text-align:center">${r.d.t}</span><b style="width:46px;margin-inline-start:6px;color:var(--ink)">${r.t}</b><div class="grow mut" style="font-size:12px">${r.why}${sw&&sw.txt?`<div style="font-size:11px;margin-top:2px;color:${sw.ok===true?'var(--g)':'var(--mut)'}">${sw.ok===true?'⇄ ':''}${sw.txt}</div>`:''}</div></a>`}).join(''):'<div class="mut">لا شيء مطلوب اليوم. الانتظار قرار سليم.</div>'}
  ${warns.length?`<div class="mut" style="font-size:11px;margin-top:6px">تنبيهات مجمّعة: ${warns.length} بند في صفحة الأسهم</div>`:''}</div>`}
 function Home(tab){tab=tab||'today';
