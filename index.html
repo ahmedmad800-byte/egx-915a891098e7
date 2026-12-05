@@ -528,7 +528,7 @@ function calcAll(){
   const F=tc&&tc.ok?tc.score:null,G=f.ok?f.score:null,H=v.O,I=v.Y;
   const cnt=[F,G,I].filter(isN).length,J=cnt<3?null:(CF.wt[0]*F+CF.wt[1]*G+CF.wt[3]*I+(isN(H)?CF.wt[2]*H:0))/(CF.wt[0]+CF.wt[1]+CF.wt[3]+(isN(H)?CF.wt[2]:0));
   const lastPxDate=S.hist[t].slice(-1)[0].d,lastTrade=(()=>{let d=new Date(TODAY);while(!(d.getDay()<=4&&!isHoliday(d)))d.setDate(d.getDate()-1);return d})();
-  const priceAge=Math.max(0,workdays(pd(calDates().slice(-1)[0]),lastTrade)-1);
+  const priceAge=Math.max(0,workdays(pd(barDates().slice(-1)[0]),lastTrade)-1);
   const blk=[];if(v.Z!=1)blk.push('بيانات ناقصة ('+(!(tc&&tc.ok)?'فني ':'')+(!f.ok?'مالي ':'')+(v.L==null?'قيمة عادلة':'')+')');if(priceAge>P.priceLag)blk.push('أسعار قديمة');if(r.flag=='نعم')blk.push('علم خطر جوهري');if(isN(I)&&I<P.riskFloor)blk.push('مخاطر استثنائية');
   const blocked=blk.length>0;
   const ev=evs.filter(e=>e[0]==t&&e[7]==1).length>0;
@@ -539,8 +539,9 @@ function calcAll(){
   const FX=(m.sector&&r.AR==1&&D>0&&g[1]!==0&&g[2]!==0&&g[7]!==0&&g[8]!==0&&g[9]!==0&&g[11]!==0&&g[12]!==0&&v.Z==1&&isN(J)&&J>=P.recBuy)?1:0;
   const GA=FX?((g[3]===1&&g[4]!==0&&g[5]===1&&g[6]===1)?'شراء الآن':'أمر معلق'):'';
   const AV=(CF.manualOn==1&&v.AN)?1:0;
-  if(blocked)dec='معلق: راجع البيانات';
-  else if(r.Q>0){if(J<P.recSell&&D<r.AN)dec='بيع';else if(J<P.recReduce||(isN(r.netPL)&&(D/r.J-1)>=P.recPartial&&trim2)||r.BB>(r.V>0?r.V:P.stockCap))dec='تقليل';else if(r.J>0&&D<=r.J*(1-P.boost)&&FO.slice(0,5)=='تعزيز'&&!(isN(storedStop(t))&&storedStop(t)>=Math.min(D,r.AO*1.01)))dec='تعزيز';else dec='احتفاظ'}
+  // إدارة المركز منفصلة عن بوابة الدخول: نقص أو قدم البيانات يمنع الدخول والتعزيز فقط، ولا يخفي بيع/تقليل/احتفاظ لسهم مملوك طالما الدرجة المركبة محسوبة.
+  if(blocked&&(r.Q<=0||!isN(J)))dec='معلق: راجع البيانات';
+  else if(r.Q>0){if(J<P.recSell&&D<r.AN)dec='بيع';else if(J<P.recReduce||(isN(r.netPL)&&(D/r.J-1)>=P.recPartial&&trim2)||r.BB>(r.V>0?r.V:P.stockCap))dec='تقليل';else if(r.J>0&&D<=r.J*(1-P.boost)&&FO.slice(0,5)=='تعزيز'&&!(isN(storedStop(t))&&storedStop(t)>=Math.min(D,r.AO*1.01))&&!blocked)dec='تعزيز';else dec='احتفاظ'}
   else dec=(J>=P.recBuy&&GA=='شراء الآن'&&AV!=1&&!mg&&!f.part)?'شراء':'انتظار';
   const cq=(()=>{let q=0;const pts=[];if(f.ok){q+=f.part?Math.round(25*f.comp/100)-3:25;if(f.part)pts.push('القوائم المالية جزئية ('+f.comp+'% من الأوزان) والدرجة المالية محسوبة من المتاح')}else pts.push('القوائم المالية ناقصة');
    if(priceAge<=P.priceLag){q+=20}else pts.push('الأسعار قديمة');
@@ -556,7 +557,7 @@ function calcAll(){
   const pl=(r.Q>0&&r.J>0)?D/r.J-1:null;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
   const plan=planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
-  out[t]={t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:r.AO,GA,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg};
+  out[t]={posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:r.AO,GA,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg};
  });
  out._mk=mk;out._portTotal=portTotal;return out;
 }
@@ -697,8 +698,10 @@ function syncST(){const R=getRC();RAW.forEach(r=>{const t=r[0],s=ST[t],x=R[t];if
 function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {sig:'معلق: راجع البيانات',conf:0,why:['سهم مضاف يدويًا: لا توجد له بيانات كافية'],risk:'',ct:''};
  const P=CF.P,sig=x.dec,conf=Math.round(isN(x.J)?x.J:0),r=x.lv,g=x.g,why=[],f1=v=>v==null?'غير متاح':Math.round(v),fm=v=>fmt(v,2);
  const J=x.J,D=px(tk),pl=x.plan;
- if(x.blocked){x.blk.forEach(b=>why.push('القرار موقوف: '+b))}
+ if(p){const z=stopStatus(tk);if(z.state!=='none'&&z.state!=='approaching')why.push('وقف الخسارة: '+z.label+'. '+z.detail)}
+ if(x.blocked&&!x.posBlocked){x.blk.forEach(b=>why.push('القرار موقوف: '+b))}
  else{
+  if(x.posBlocked)x.posBlocked.forEach(b=>why.push('تنبيه بيانات: '+b+' (قرار المركز محسوب، والدخول والتعزيز موقوفان)'));
   if(p){
    if(sig=='بيع')why.push(`الدرجة الكلية ${f1(J)} أقل من ${P.recSell} والسعر كسر الدعم المحوري ${fm(r.AN)}`);
    else if(sig=='تقليل')why.push(J<P.recReduce?`الدرجة الكلية ${f1(J)} أقل من ${P.recReduce}`:(isN(r.netPL)&&(D/r.J-1)>=P.recPartial&&x.trim2?`الربح الصافي تجاوز ${Math.round(P.recPartial*100)}% من التكلفة و${x.trim2why}`:`وزن السهم ${fmt(r.BB*100,1)}% من المحفظة أعلى من سقفه ${Math.round((r.V>0?r.V:P.stockCap)*100)}%`));
@@ -945,7 +948,7 @@ function Home(tab){tab=tab||'today';
   const decC=`<div class="card"><div class="h">قرارات المحفظة</div>${o.length?(need.length?need.map(t=>`<a class="row sk" href="#/stock/${t}/overview">${badge(t)}<b style="width:48px;margin-inline-start:6px;color:var(--ink)">${t}</b><div class="grow mut">${(sg[t].why[0]||'').slice(0,80)}</div>${chip(sg[t].sig)}</a>`).join(''):'<div class="mut">لا قرار مطلوب الآن</div>'):'<div class="mut">لا أسهم مملوكة</div>'}${warns.length?`<div class="h r" style="font-size:13px;margin-top:8px">انتبه</div>`+warns.map(w=>`<a class="row sk" href="#/stock/${w.t}/overview"><b class="r">!</b><div class="grow">${w.h}</div></a>`).join(''):''}</div>`;
   const movC=`<div class="card"><div class="h">حركة الأسهم <span class="mut">غير المملوكة</span></div><div class="grid2"><div><div class="h r" style="font-size:13px">الأكثر انخفاضًا</div>${mv(dn)}</div><div><div class="h g" style="font-size:13px">الأكثر ارتفاعًا</div>${mv(up)}</div></div></div>`;
   const evC=`${evAlerts()}<div class="card"><div class="h"><span>الأحداث القادمة</span><a href="#/more/events" class="mut">إضافة ‹</a></div>${ev}</div>`;
-  const is=issuesList(),nr=is.filter(x=>x.ess.length).length,dEnd=DMY(calDates().slice(-1)[0]);
+  const is=issuesList(),nr=is.filter(x=>x.ess.length).length,dEnd=DMY(barDates().slice(-1)[0]);
   const critCard=`<div class="card"><div class="h">كيف نحسب حالة السوق</div><div>حالة السوق: <b class="${m[1]}">${m[0]}</b> <span class="mut">(EGX30: ${mst.pts[0]}/2 · EGX70: ${mst.pts[1]}/2 · EGX100: ${mst.pts[2]}/2 → المجموع ${mst.tot}/6)</span><div class="mut" style="font-size:10.5px;margin-top:2px">كل مؤشر يأخذ نقطة إذا كان فوق متوسط 200 جلسة ونقطة إذا كان عائد آخر 125 جلسة موجبًا. المجموع 5 فأكثر صاعد، 2 فأقل هابط، وبينهما عرضي لو التلاتة ماشيين في نطاق، ومتضارب لو بعضهم صاعد وبعضهم هابط.</div></div></div>`;
   const dataC=`<div class="card cmp1"><div class="row tg" data-tg="dd"><b class="g">✓</b><div class="grow">البيانات: الأسعار حتى <b>${L(dEnd)}</b> · ${is.length?nr+' أسهم ناقصة · '+(is.length-nr)+' تنبيهات':'سليمة'}</div><span class="mut">‹</span></div><div id="dd" hidden style="margin-top:6px">${is.slice(0,3).map(ISS).join('')}${is.length>3?`<a href="#/more/issues" class="mut" style="display:block;padding-top:8px">عرض كل الأسهم (${is.length})</a>`:''}${critCard.replace('<div class="card">','<div>')}</div></div>`;
   const bk=(()=>{const d=S.lastExport,age=d?Math.round((new Date(iso(TODAY))-pd(d))/864e5):null;return (d==null||age>14)?`<a class="plain" href="#/more/backup" style="display:block">نسخة احتياطية: ${d==null?'لم تُصدَّر بعد':'آخر تصدير من '+age+' يوم'} · اضغط للتصدير</a>`:''})();
