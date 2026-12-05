@@ -1084,8 +1084,16 @@ function chk(){const R=getRC(),T=totals(),o=[],add=(g,n,ok,d)=>o.push({g,n,ok,d:
  add('السيناريوهات','الخسارة المتوقعة أقل من قيمة الأسهم',a10.loss<=T.mv+1e-6);
  const part=RAW.map(r=>r[0]).filter(t=>R[t]&&R[t].fin&&R[t].fin.part);add('المالي','الدرجة المالية الجزئية فيها '+part.length+' سهم (اكتمال ≥ الحد الأدنى للبنود)',part.every(t=>R[t].fin.ok&&R[t].fin.comp>=50));
  return o}
+function anomalyCard(){const a=sessionAudit(),mdm=a.market_data_missing,cd=Object.keys(a.bars_on_closed_days);
+ return `<div class="card"><div class="h">سجل شذوذ البيانات</div>
+ <div class="mut">جلسات سوق بلا أي بيانات لأي سهم (${mdm.length}): ${mdm.length?mdm.map(d=>DMY(d)).join(' · '):'لا يوجد'}.</div>
+ ${mdm.length?'<div class="mut" style="font-size:11px">تُعامَل كبيانات سوق ناقصة: لا تُحسب غياب تداول على أي سهم، ولا تدخل في بناء المؤشرات ولا في مقام جودة التداول.</div>':''}
+ <div class="mut">أشرطة مسجلة في أيام إغلاق رسمي (${cd.length}): ${cd.length?cd.map(d=>DMY(d)+' ('+a.bars_on_closed_days[d].length+' سهم: '+a.bars_on_closed_days[d].join(', ')+')').join(' · '):'لا يوجد'}.</div>
+ ${cd.length?'<div class="mut" style="font-size:11px">هذه الأشرطة مستبعدة من المؤشرات ومن جلسات التداول، ومحفوظة هنا للسجل.</div>':''}
+ <div class="mut" style="font-size:11px">أساس التحقق: تقويم تداول البورصة المصرية (egx.com.eg/en/Trading_calendar.aspx) وجدول الأسعار المصدر. الحالة الموثقة 09/10/2025 كانت أشرطة منسوخة من الجلسة السابقة لأسهم ADIB وEGAL وBONY في يوم عطلة رسمية، فاستُبعدت.</div>
+ <div class="mut" style="font-size:11px">إجمالي جلسات السوق المحسوبة: ${a.sessions} · حالات سهم بلا شريط في جلسة قائمة: ${a.stock_no_bar_total}.</div></div>`}
 function ChecksPage(hd){const o=chk(),f=o.filter(x=>!x.ok),gs={};o.forEach(x=>(gs[x.g]=gs[x.g]||[]).push(x));
- return hd+`<div class="card up"><div class="h"><span>نتيجة الفحوصات</span><b class="${f.length?'r':'g'}">${L(o.length-f.length+' / '+o.length)}</b></div><div class="mut">تُحسب آليًا مع كل فتح للتطبيق ولا تحتاج منك إدخال شيء. البند الأحمر معناه حالة غير متسقة تم شرحها أو معالجتها في التطبيق.</div></div>`+Object.keys(gs).map(g=>`<div class="card"><div class="h">${g}</div>${gs[g].map(x=>`<div class="row"><b class="${x.ok?'g':'r'}">${x.ok?'✓':'!'}</b><div class="grow">${x.n}${!x.ok&&x.d?'<div class="mut">'+x.d+'</div>':''}</div></div>`).join('')}</div>`).join('')+tabs('more')}
+ return hd+`<div class="card up"><div class="h"><span>نتيجة الفحوصات</span><b class="${f.length?'r':'g'}">${L(o.length-f.length+' / '+o.length)}</b></div><div class="mut">تُحسب آليًا مع كل فتح للتطبيق ولا تحتاج منك إدخال شيء. البند الأحمر معناه حالة غير متسقة تم شرحها أو معالجتها في التطبيق.</div></div>`+Object.keys(gs).map(g=>`<div class="card"><div class="h">${g}</div>${gs[g].map(x=>`<div class="row"><b class="${x.ok?'g':'r'}">${x.ok?'✓':'!'}</b><div class="grow">${x.n}${!x.ok&&x.d?'<div class="mut">'+x.d+'</div>':''}</div></div>`).join('')}</div>`).join('')+anomalyCard()+tabs('more')}
 const dcomp=t=>{const x=getRC()[t];return x&&x.cq?x.cq.comp:null};
 const SORTS=[['tot','الدرجة الكلية'],['fin','المالي'],['tech','الفني'],['pa','جاذبية السعر'],['rr','عائد/مخاطرة'],['near','الأقرب للدخول'],['dq','جودة البيانات']];
 function sortKey(t,k){const s=ST[t],x=getRC()[t];switch(k){case 'fin':return s.fin;case 'tech':return s.tech;case 'pa':return s.pa;case 'rr':return x&&isN(x.lv.RR)?x.lv.RR:-1;case 'near':{const e=x&&x.plan&&x.plan.reinf;return e>0?-Math.abs(px(t)/e-1):-9}case 'dq':return x&&x.cq?x.cq.comp:-1;default:return score(s)}}
