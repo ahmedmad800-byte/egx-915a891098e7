@@ -808,7 +808,7 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk),atr=s.price*s.atr/10
 function stopFor(tk){const c=stopCalc(tk);let st=c.v,txt=c.txt;if(c.owned){const old=storedStop(tk);if(isN(old)&&old>st){st=old;txt='الوقف المحفوظ (لا يتحرك لأسفل): '+old.toFixed(2)}}return {v:st,txt}}
 
 // ---- كسر الوقف كإجراء مستقل (لا يغيّر القرار ولا أي وزن) ----
-// none | approaching (فوق الوقف بأقل من 3%) | intraday (السعر اللحظي تحت الوقف والإغلاق المؤكد فوقه) | confirmed (إغلاق مؤكد عند الوقف أو تحته) | blocked (خروج مطلوب والتنفيذ متعذر)
+// none | approaching (فوق الوقف بأقل من 3%) | intraday (السعر اللحظي تحت الوقف والإغلاق المؤكد فوقه) | confirmed (إغلاق مؤكد عند الوقف أو تحته) | blocked (كسر مؤكد والتنفيذ متعذر)
 // لا يُفترض أبداً أن البيع تم عند الوقف: يُعرض الإغلاق الفعلي والفجوة عن الوقف.
 function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:false};
  const sp=stopFor(tk).v,h=(S.hist[tk]||[]),lb=h.length?h[h.length-1]:null,close=lb&&lb.c>0?lb.c:null,cd=lb?lb.d:null,live=(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?LIVE.s[tk]:null;
@@ -821,7 +821,7 @@ function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:fa
  const why=[];if(r.sellable<=0)why.push('كل الأسهم مقفولة للبيع (التسوية)'+(r.nextUnlock?' حتى '+r.nextUnlock:''));else if(r.sellable<r.q)why.push('المتاح للبيع '+r.sellable+' من '+r.q+' سهم فقط (التسوية)');
  if(stk==='stock_no_bar'||stk==='market_data_missing')why.push('لا يوجد سعر لآخر جلسة '+lastS+', تعذّر التأكد من إمكانية التنفيذ');
  const impossible=r.sellable<=0||stk==='stock_no_bar'||stk==='market_data_missing';
- if(confirmed){r.reason=why;if(impossible)return Object.assign(r,{state:'blocked',label:'خروج مطلوب - التنفيذ متعذر',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+r.gapPct.toFixed(1)+'%. '+why.join('. ')+'. لا يُفترض أن البيع تم عند الوقف.'});
+ if(confirmed){r.reason=why;if(impossible)return Object.assign(r,{state:'blocked',label:'كسر مؤكد بالإغلاق - التنفيذ متعذر',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+r.gapPct.toFixed(1)+'%. '+why.join('. ')+'. لا يُفترض أن البيع تم عند الوقف.'});
   return Object.assign(r,{state:'confirmed',label:'كسر مؤكد بالإغلاق',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+(close-sp).toFixed(2)+' ج.م للسهم ('+r.gapPct.toFixed(1)+'%). القابل للبيع '+r.sellable+' من '+r.q+' سهم. سعر التنفيذ قد يختلف عن الوقف وسيكون بالسعر المتاح في السوق'+(closedMkt?' (السوق مغلق الآن)':'')+(r.sellable<r.q?'. '+why.join('. '):'')})}
  r.reason=why;return Object.assign(r,{state:'intraday',label:'كسر لحظي غير مؤكد',detail:'السعر اللحظي '+live.toFixed(2)+' تحت الوقف '+sp.toFixed(2)+' والإغلاق المؤكد '+close.toFixed(2)+' ما زال فوقه. لا يُحسب كسراً حتى الإغلاق'})}
 function stopAlertTxt(tk){const z=stopStatus(tk);return z.state==='none'?'':(z.label+': '+z.detail)}
@@ -850,18 +850,22 @@ function stopSetRow(tk,row,f){const z=stopSet(tk);if(!z||!isN(z.effective))retur
  return row('تعريفات الوقف (الفعّال)',f(z.effective),body,'var(--r)')}
 
 // ---- الإجراء التنفيذي للمركز المملوك (منفصل عن التقييم التحليلي) ----
-// التقييم التحليلي = x.dec (الدرجة والتحليل، لا يتغير بسبب الوقف). الإجراء التنفيذي: كسر مؤكد بالإغلاق => خروج مطلوب مهما كانت الدرجة؛ لو التنفيذ متعذر => لا نعود لاحتفاظ.
+// التقييم التحليلي = x.dec (الدرجة والتحليل، لا يتغير بسبب الوقف). الإجراء التنفيذي: كسر مؤكد بالإغلاق => تنبيه ومراجعة إلزامية مهما كانت الدرجة (قرار أحمد 5 ديسمبر 2:57 م)؛ لو التنفيذ متعذر تُعرض المراجعة مع سبب التعذر، ولا يصدر أمر بيع آلي.
 function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null;const z=stopStatus(tk),an=x.dec,stale=!!(x.posBlocked&&x.posBlocked.some(b=>/قديمة/.test(b)));
  const base={analytic:an,stop:z.stop,close:z.close,closeDate:z.closeDate,sellable:z.sellable,q:z.q,state:z.state};
  const lastBar=(S.hist[tk]||[]).slice(-1)[0],age=lastBar?Math.max(0,workdays(pd(lastBar.d),(()=>{let d=new Date(TODAY);while(!isTrading(d))d.setDate(d.getDate()-1);return d})())-1):null;base.closeAge=age;
- if(z.state==='blocked')return Object.assign(base,{act:'خروج مطلوب - التنفيذ متعذر',cls:'bad',detail:z.detail});
- if(z.state==='confirmed')return Object.assign(base,{act:'خروج مطلوب',cls:'bad',detail:z.detail});
+ if(z.state==='blocked')return Object.assign(base,{act:'مراجعة إلزامية (التنفيذ متعذر)',cls:'warn',detail:z.detail+' · القرار قرارك بعد المراجعة، ولا يصدر التطبيق أمر بيع تلقائي.'});
+ if(z.state==='confirmed')return Object.assign(base,{act:'تنبيه: كسر مؤكد بالإغلاق + مراجعة إلزامية',cls:'warn',detail:z.detail+' · الكسر تنبيه ومراجعة، وليس أمر بيع آلي. الحماية الآن من حدود المخاطر أدناه.'});
  if(stale)return Object.assign(base,{act:'لا قرار تنفيذ جديد (أسعار قديمة)',cls:'warn',detail:'آخر إغلاق فعلي '+(z.close!=null?z.close.toFixed(2):'غير متاح')+' بتاريخ '+(z.closeDate||'غير متاح')+' (عمره '+age+' جلسة). آخر وقف فعال '+(z.stop!=null?z.stop.toFixed(2):'غير متاح')+'. المخاطر والتنبيهات المعروفة ظاهرة.'});
  const map={'بيع':'بيع','تقليل':'تقليل','تعزيز':'تعزيز','احتفاظ':'احتفاظ'};
- return Object.assign(base,{act:map[an]||'مراجعة المركز: بيانات ناقصة',cls:z.state==='intraday'?'warn':'ok',detail:z.state==='intraday'?z.detail:''})}
+ if(z.state==='intraday')return Object.assign(base,{act:'تنبيه: كسر داخل الجلسة (غير مؤكد) + مراجعة',cls:'warn',detail:z.detail+' · لم يتأكد بالإغلاق، فالمراجعة مطلوبة بدون قرار آلي.'});
+ return Object.assign(base,{act:map[an]||'مراجعة المركز: بيانات ناقصة',cls:'ok',detail:''})}
 function actChip(tk){const e=execAction(tk);if(!e||(e.act===e.analytic&&e.cls==='ok'))return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';return `<span class="chip" style="background:${c};color:#fff;margin-inline-start:4px" title="الإجراء التنفيذي">${e.act}</span>`}
 function execBanner(tk){const e=execAction(tk);if(!e)return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';
- return `<div style="margin-top:10px;border:2px solid ${c};border-radius:12px;padding:10px"><div style="font-weight:700;color:${c};font-size:15px">الإجراء التنفيذي: ${e.act}</div>${e.detail?`<div style="font-size:12px;margin-top:4px">${e.detail}</div>`:''}<div class="mut" style="font-size:11px;margin-top:4px">التقييم التحليلي (الدرجة والتحليل): ${e.analytic}، لم يتغير بسبب الوقف.${e.cls==='ok'?' الوقف الفعال '+e.stop.toFixed(2)+'، آخر إغلاق '+(e.close!=null?e.close.toFixed(2):'غير متاح')+' ('+(e.closeDate||'')+').':''}</div></div>`}
+ const P=CF.P,tot=totals().total,rk=riskOf(tk),w=position(tk);
+ return `<div style="margin-top:10px;border:2px solid ${c};border-radius:12px;padding:10px"><div style="font-weight:700;color:${c};font-size:15px">الإجراء التنفيذي: ${e.act}</div>${e.detail?`<div style="font-size:12px;margin-top:4px">${e.detail}</div>`:''}
+ <div class="mut" style="font-size:11px;margin-top:6px">الحماية الآن من حدود المخاطر: أقصى خسارة للمركز ${fmt(P.rPerStock*100,1)}% من المحفظة · أقصى وزن للسهم ${Math.round(P.stockCap*100)}% · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%. هذا المركز: مخاطرته ${rk&&rk.riskPct!=null?fmt(rk.riskPct*100,2)+'%':'غير متاحة'} ووزنه ${tot>0?fmt(w.mv/tot*100,1)+'%':'—'}.</div>
+ <div class="mut" style="font-size:11px;margin-top:4px">التقييم التحليلي (الدرجة والتحليل): ${e.analytic}، لم يتغير بسبب الوقف.${e.cls==='ok'?' الوقف الفعال '+e.stop.toFixed(2)+'، آخر إغلاق '+(e.close!=null?e.close.toFixed(2):'غير متاح')+' ('+(e.closeDate||'')+').':''}</div></div>`}
 function addCorpAction(){const tk=(document.getElementById('ca_tk')||{}).value,d=(document.getElementById('ca_d')||{}).value,k=(document.getElementById('ca_k')||{}).value,v=parseFloat((document.getElementById('ca_v')||{}).value);
  if(!tk||!d||!isFinite(v)||v<=0){alert('أكمل السهم والتاريخ والقيمة (قيمة أكبر من صفر)');return}
  if(k!='dividend'&&v<=0.0001){alert('النسبة لازم تكون أكبر من صفر');return}
@@ -879,6 +883,36 @@ function applyCorpActions(){const A=S.corpActions||[];const done={};if(!A.length
   if(dup){a.applied=1;return}
   h.push({d:a.date,v,txt,ev:'adjust',from:last.v});a.applied=1;done[a.tk]=1});
  return done}
+// ---- حدود المخاطر: الحماية الفعلية بعد أن صار كسر الوقف تنبيهًا ومراجعة ----
+function riskOf(tk){const x=getRC()[tk],p=position(tk);if(!p||!x||!x.lv)return null;const T=totals(),tot=T.total,CH=x.lv.CH||0,rk=tot>0?CH/tot:null,w=tot>0?p.mv/tot:null;
+ const sec=ST[tk].sector,sv=owned().reduce((a,t)=>a+(ST[t].sector==sec?position(t).mv:0),0),sPct=tot>0?sv/tot:null;
+ const P=CF.P,br=[];if(rk!=null&&rk>P.rPerStock)br.push('خسارة المركز المحتملة '+fmt(rk*100,2)+'% من المحفظة فوق الحد '+fmt(P.rPerStock*100,1)+'%');
+ if(w!=null&&w>P.stockCap)br.push('وزن السهم '+fmt(w*100,1)+'% فوق السقف '+Math.round(P.stockCap*100)+'%');
+ if(sPct!=null&&sPct>P.secCap)br.push('وزن القطاع '+fmt(sPct*100,1)+'% فوق السقف '+Math.round(P.secCap*100)+'%');
+ return {riskPct:rk,wPct:w,sPct,breach:br,stop:x.stop||x.lv.TSe||null}}
+function limitsCard(){const o=owned(),P=CF.P;if(!o.length)return '';const rows=o.map(t=>[t,riskOf(t)]).filter(r=>r[1]);
+ const bad=rows.filter(r=>r[1].breach.length);
+ return `<div class="card"><div class="h">حدود المخاطر (إلزامية) <span class="chip" style="background:${bad.length?'var(--r)':'var(--g)'};color:#fff">${bad.length?'تجاوز في '+bad.length:'داخل الحدود'}</span></div>
+ <div class="mut">بعد أن أصبح كسر الوقف تنبيهًا ومراجعة، هذه هي الحماية الفعلية: أقصى خسارة للمركز ${fmt(P.rPerStock*100,1)}% من المحفظة · إجمالي مخاطرة المحفظة ${Math.round(P.rTotal*100)}% · أقصى وزن للسهم ${Math.round(P.stockCap*100)}% · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%.</div>
+ ${rows.map(([t,r])=>`<div class="row"><div class="grow"><b>${t}</b>${r.breach.length?'<div class="mut r">'+r.breach.join(' · ')+'</div>':'<div class="mut">داخل الحدود</div>'}</div><div style="text-align:left"><b class="${r.breach.length?'r':'g'}">${r.riskPct!=null?fmt(r.riskPct*100,2)+'%':'—'}</b><div class="mut" style="font-size:10px">خسارة محتملة · وزن ${r.wPct!=null?fmt(r.wPct*100,1)+'%':'—'} · قطاع ${r.sPct!=null?fmt(r.sPct*100,1)+'%':'—'}</div></div></div>`).join('')}
+ <div class="mut" style="font-size:11px;margin-top:6px">حدود المخاطر تُعرض وتُنبه، ولا تنفذ بيعًا. تجاوزها يعني مراجعة إلزامية للمركز.</div></div>`}
+// ---- المراجعة الإلزامية عند التنبيه أو الكسر المؤكد ----
+const REVIEW_Q=['هل الكسر داخل الجلسة أم مؤكد بالإغلاق؟','هل السبب للسوق كله أم خاص بالسهم؟','هل تغيرت الأساسيات؟','هل القيمة العادلة ما زالت تدعم الاحتفاظ؟','هل حجم المركز يسمح بالانتظار؟','هل فيه خطر يستدعي تقليل جزء حتى لو الشركة كويسة؟'];
+function revState(tk){S.review=S.review||{};return S.review[tk]||{d:null,q:[0,0,0,0,0,0]}}
+function revTgl(tk,i){const r=revState(tk);r.q[i]=r.q[i]?0:1;r.d=iso(TODAY);S.review[tk]=r;save();route()}
+function holdVsSwitch(tk){const rc=getRC(),p=position(tk);if(!p)return null;const o=owned(),alts=RAW.map(r=>r[0]).filter(t=>!o.includes(t)&&rc[t]&&!rc[t].blocked&&isN(rc[t].J)).sort((a,b)=>rc[b].J-rc[a].J);
+ const y=alts[0];const upW=isN(rc[tk].target)&&px(tk)>0?rc[tk].target/px(tk)-1:null;if(!y)return {upW,upA:null,net:null,costPct:null,to:null};
+ const sellable=p.sellable||0,aj=sellable*px(tk),sc=sellCosts(aj),bc=buyCosts(Math.max(0,aj-sc.comm-sc.stamp)),costs=sc.comm+sc.stamp+bc.comm+bc.stamp,costPct=aj>0?costs/aj:1;
+ const upA=isN(rc[y].target)&&px(y)>0?rc[y].target/px(y)-1:null;
+ return {upW,upA,net:upA==null?null:upA-upW-costPct,costPct,to:y,sellable,aj,costs}}
+function reviewCard(tk){const e=execAction(tk);if(!e||e.cls!=='warn')return '';const r=revState(tk),done=r.q.filter(Boolean).length,h=holdVsSwitch(tk),f=v=>v==null?'—':fmt(v*100,1)+'%';
+ return `<div class="card" style="border:1px solid var(--am)"><div class="h">المراجعة الإلزامية <span class="chip" style="background:${done==6?'var(--g)':'var(--am)'};color:#fff">${done} من 6</span></div>
+ <div class="mut">الكسر تنبيه، والقرار قرارك. البنود الستة تُسجل بتاريخها مع المركز.</div>
+ ${REVIEW_Q.map((q,i)=>`<div style="display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)"><input id="rv_${tk}_${i}" type="checkbox" ${r.q[i]?'checked':''} onchange="revTgl('${tk}',${i})" style="width:18px;height:18px;min-width:18px;flex:0 0 18px;margin:2px 0 0"><label for="rv_${tk}_${i}" style="flex:1 1 0;min-width:0;width:auto;font-size:13px;line-height:1.6;color:var(--ink);text-align:right">${q}</label></div>`).join('')}
+ <div class="mut" style="margin-top:6px">آخر تحديث: ${r.d?DMY(r.d):'لم تُسجل بعد'}.</div>
+ <div class="h" style="font-size:13px;margin-top:10px">الاحتفاظ مقابل التبديل (بعد تكاليف الخروج والدخول)</div>
+ ${h?`<div class="mut">العائد المتوقع من الاحتفاظ حتى الهدف: ${f(h.upW)} · من التبديل إلى ${h.to||'—'} حتى هدفه: ${f(h.upA)} · تكاليف التبديل ${h.costPct!=null?fmt(h.costPct*100,2)+'%':'—'} · صافي فرق التبديل: <b class="${h.net!=null&&h.net>0?'g':'r'}">${h.net!=null?(h.net>0?'+':'')+f(h.net):'—'}</b></div>`:'<div class="mut">لا مركز مملوك.</div>'}
+ <div class="mut" style="font-size:11px;margin-top:4px">التبديل لا يُنفذ تلقائيًا: الرقم أعلاه مقارنة، والقرار لك.</div></div>`}
 function commitStops(){if(typeof LIVE!=='undefined'&&LIVE)return 0;const d=calDates().slice(-1)[0];S.stopHist=S.stopHist||{};
  const adj=applyCorpActions();let n=0;
  Object.keys(ST).forEach(tk=>{const h=S.stopHist[tk]=S.stopHist[tk]||[],c=stopCalc(tk),old=storedStop(tk);
@@ -1082,7 +1116,7 @@ function Portfolio(tab){const T=totals(),ps=perfSeries(),PF=pfBreak();tab=['pos'
  const head=`<div class="hd" style="padding-bottom:18px"><div class="s">محفظتي الاستثمارية</div></div><div class="card" style="margin-top:12px"><div class="mut">إجمالي المحفظة</div><div style="font-size:26px;font-weight:700">${L(fmt(T.total))} <span style="font-size:14px">ج.م</span></div></div>
  <div class="pf3"><div class="k">ربح/خسارة غير محققة (بعد التوزيعات)<b class="${plc}">${L((T.plEff>=0?'+':'')+fmt(T.plEff))} ج.م</b><span class="pc ${plc}">${L(pct(plPct,1))}</span></div><div class="k">ربح/خسارة محققة<b class="${PF.real>=0?'g':'r'}">${L((PF.real>=0?'+':'')+fmt(PF.real))} ج.م</b></div><div class="k">توزيعات نقدية (مشمولة في الربح)<b class="g">${L('+'+fmt(PF.div))} ج.م</b></div></div>
  <div class="plain">العمولات والدمغة: <b>${L(fmt(PF.fees))} ج.م</b> (تشمل الدمغة على الشراء والبيع)</div>`+seg([['overview','نظرة عامة','#/portfolio/overview'],['pos','موقفي','#/portfolio/pos'],['risk','المخاطر والضغط','#/portfolio/risk']],tab);
- if(tab=='risk')return head+riskCard(T)+scenCard(T)+tabs('pf');
+ if(tab=='risk')return head+limitsCard()+riskCard(T)+scenCard(T)+tabs('pf');
  if(tab=='pos'){const rows=owned().map(t=>position(t)).sort((a,b)=>score(ST[b.tk])-score(ST[a.tk]));
   return head+`<div class="card"><div class="mut">قيمة الأسهم الحالية</div><div style="font-size:22px;font-weight:700">${L(fmt(T.mv))} <span style="font-size:13px">ج.م</span></div></div>`+rows.map(p=>`<details class="card posd"><summary><div class="h" style="margin:0"><a class="sk" href="#/stock/${p.tk}/overview" style="display:flex;align-items:center;gap:8px">${badge(p.tk)}<b style="font-size:15px">${p.tk}</b> <span class="mut">${ST[p.tk].name}</span></a>${(()=>{const g=signalOf(p.tk).sig;return chip(g=='معلق: راجع البيانات'?'معلق':g)+actChip(p.tk)})()}<span class="posd-chev">▾</span></div><div class="row" style="border:0;padding:8px 0 0;justify-content:space-between"><div>السعر الحالي <b>${L(fmt(px(p.tk)))}</b></div><span class="${p.plNet>=0?'g':'r'}">${plHTML(p,0)}</span></div></summary><div class="posx">
    <div class="grid2"><div class="box"><span class="mut">عدد الأسهم</span><b>${L(fmt(p.q,0))}</b></div><div class="box"><span class="mut">متوسط التكلفة (شامل العمولة والدمغة)</span><b>${L(fmt(p.avg))}</b></div>
@@ -1292,7 +1326,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  const rc0=getRC()[tk]||{},fx=rc0.fin;
  if(tab=='fin'||tab=='val'||tab=='tech'||tab=='ev'){}else tab='overview';
  if(tab=='overview'){const nb=v=>isN(v)?`<div class="grow">${bar(v,9)}</div>`:'<div class="grow mut">—</div>';const scoresCard=`<div class="card"><div class="h">درجات السهم</div>${[['مالي',s.fin],['فني',s.tech],['جاذبية السعر',s.pa],['أمان',s.safe]].map(([n,v])=>`<div class="row" style="border:0;padding:3px 0"><div style="width:88px">${n}</div>${nb(v)}</div>`).join('')}</div>`;
-  return head+failNote(tk)+whyCard(tk,sg,p)+extCard(tk)+scoresCard+planCard(tk,price,!!p,'exec')+tqCard(tk)+tabs('an')};
+  return head+reviewCard(tk)+failNote(tk)+whyCard(tk,sg,p)+extCard(tk)+scoresCard+planCard(tk,price,!!p,'exec')+tqCard(tk)+tabs('an')};
  if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${L(Math.round(fx.score)+'%')}</b></div><div class="grid2"><div class="box"><span class="mut">اكتمال البنود</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">اكتمال الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}</div>`:'';
   return head+fcard+finTab(tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){const v=rc0.val,L0=v&&isN(v.L)?v.L:s.fv.b,mos=(L0-price)/L0*100,pe=price/s.eps;
