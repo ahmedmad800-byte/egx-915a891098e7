@@ -111,7 +111,14 @@ const DEFAULTS=()=>({
  prices:{},nextId:1});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.lots)S=DEFAULTS();
-const save=()=>{try{RCdirty++}catch(e){}localStorage.setItem(KEY,JSON.stringify(S))};
+var SAVEFAIL=0,SAVELAST=null;
+const save=()=>{try{RCdirty++}catch(e){}
+ try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);SAVELAST=j;if(SAVEFAIL){SAVEFAIL=0}saveWarn();return true}
+ catch(e){SAVEFAIL++;try{const p=SAVELAST?JSON.parse(SAVELAST):null;if(p){if(p.stopHist)S.stopHist=p.stopHist;if(p.stops)S.stops=p.stops;if(p.corpActions)S.corpActions=p.corpActions}}catch(_){}
+  saveWarn();return false}};
+function saveWarn(){let b=document.getElementById('savewarn');if(!SAVEFAIL){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='savewarn';b.style.cssText='position:fixed;left:8px;right:8px;bottom:64px;z-index:9999;background:#d64545;color:#fff;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.6;box-shadow:0 4px 16px #0003';
+ b.innerHTML='<b>تعذر الحفظ في المتصفح.</b> آخر نسخة محفوظة من سجل الوقف لم تتغير، وأي تعديل جديد غير محفوظ. السبب غالبًا مساحة ممتلئة أو وضع تصفح خاص. لا تعتمد على أي تعديل حتى يزول التحذير.';document.body.appendChild(b)}}
 /* ====== بيانات الأسهم (تجريبية) ====== */
 // tk,name,sector,price,chg%,fvC,fvB,fvO,tech,fin,pa,safe,owned-flag via lots,trend[s,m,l],rsi,volRatio,atr%,eps,growth,secPE,divY,beta,supp,res1,res2,estEPS
 const RAW=[
@@ -855,10 +862,24 @@ function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null
 function actChip(tk){const e=execAction(tk);if(!e||(e.act===e.analytic&&e.cls==='ok'))return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';return `<span class="chip" style="background:${c};color:#fff;margin-inline-start:4px" title="الإجراء التنفيذي">${e.act}</span>`}
 function execBanner(tk){const e=execAction(tk);if(!e)return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';
  return `<div style="margin-top:10px;border:2px solid ${c};border-radius:12px;padding:10px"><div style="font-weight:700;color:${c};font-size:15px">الإجراء التنفيذي: ${e.act}</div>${e.detail?`<div style="font-size:12px;margin-top:4px">${e.detail}</div>`:''}<div class="mut" style="font-size:11px;margin-top:4px">التقييم التحليلي (الدرجة والتحليل): ${e.analytic}، لم يتغير بسبب الوقف.${e.cls==='ok'?' الوقف الفعال '+e.stop.toFixed(2)+'، آخر إغلاق '+(e.close!=null?e.close.toFixed(2):'غير متاح')+' ('+(e.closeDate||'')+').':''}</div></div>`}
-function commitStops(){if(typeof LIVE!=='undefined'&&LIVE)return 0;let n=0;const d=calDates().slice(-1)[0];S.stopHist=S.stopHist||{};
+function applyCorpActions(){const A=S.corpActions||[];const done={};if(!A.length)return done;
+ A.forEach(a=>{if(a.applied)return;const h=stopHist(a.tk);if(!h.length)return;const last=h[h.length-1];if(!isN(last.v))return;
+  const dup=h.some(z=>z.ev==='adjust'&&z.d===a.date&&Math.abs((z.from||0)-last.v)<1e-9);
+  let v=null,txt='';
+  if(a.kind=='split'&&a.ratio>0){v=last.v/a.ratio;txt='تجزئة/تعديل رأس مال 1:'+a.ratio+' في '+DMY(a.date)+' (نفس المخاطرة الاقتصادية)'}
+  else if(a.kind=='bonus'&&a.ratio>0){v=last.v/(1+a.ratio);txt='أسهم مجانية '+Math.round(a.ratio*100)+'% في '+DMY(a.date)+' (نفس المخاطرة الاقتصادية)'}
+  else if(a.kind=='dividend'&&a.amount>0){v=last.v-a.amount;txt='توزيع نقدي '+fmt(a.amount)+' في '+DMY(a.date)+' (نفس المخاطرة الاقتصادية)'}
+  if(!isN(v)||v<=0)return;
+  if(dup){a.applied=1;return}
+  h.push({d:a.date,v,txt,ev:'adjust',from:last.v});a.applied=1;done[a.tk]=1});
+ return done}
+function commitStops(){if(typeof LIVE!=='undefined'&&LIVE)return 0;const d=calDates().slice(-1)[0];S.stopHist=S.stopHist||{};
+ const adj=applyCorpActions();let n=0;
  Object.keys(ST).forEach(tk=>{const h=S.stopHist[tk]=S.stopHist[tk]||[],c=stopCalc(tk),old=storedStop(tk);
   if(c.owned){if(!h.length&&isN((S.stops||{})[tk])){h.push({d:'legacy',v:S.stops[tk],txt:'منقول من الحفظ القديم',ev:'seed'});n++}
-   const cur=storedStop(tk);if(!isN(cur)||c.v>cur+1e-9){h.push({d,v:c.v,txt:c.txt,ev:isN(cur)?'raise':'open'});n++}}
+   const cur=storedStop(tk),lastEv=h.length?h[h.length-1].ev:'';
+   const adjPending=lastEv==='adjust'&&isN(cur)&&c.v>cur*1.05;
+   if(!adj[tk]&&!adjPending&&(!isN(cur)||c.v>cur+1e-9)){h.push({d,v:c.v,txt:c.txt,ev:isN(cur)?'raise':'open'});n++}}
   else if(h.length&&h[h.length-1].v!=null){h.push({d,v:null,txt:'المركز مغلق',ev:'closed'});n++}
   if(!h.length)delete S.stopHist[tk]});
  if(n){delete S.stops;save()}return n}
