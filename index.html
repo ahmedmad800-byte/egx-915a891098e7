@@ -479,7 +479,10 @@ function calcAll(){
   const AR=(AN>0&&AO>AN&&AP>AO)?1:0,lvSrc=AR==0?'ناقصة':(Qm>0&&Rm>0&&Sm>0)?'يدوية':(Qm==0&&Rm==0&&Sm==0)?'تلقائية':'مختلطة';
   const word=tc?tc.word:null,trS={'صاعد قوي':100,'صاعد':75,'محايد':50,'هابط':25,'هابط قوي':0}[word],dn=(mk.down==1||word=='هابط قوي')?1:0;
   const stepE=P.step*(dn?P.mStep:1),rrE=P.minRR,BB=portTotal>0?Lmv/portTotal:0,BC=secVal[m.sector]||0,BD=portTotal>0?BC/portTotal:0;
-  const RR=(AR==1&&D>AN&&AP>D)?(AP-D)/(D-AN):0;
+  const plan0=(tc&&D>0)?planCalc(t,D,AN,AO,AP,hi42,tc):null,TS=(plan0&&isN(plan0.stop)&&plan0.stop>0)?plan0.stop:null;
+  // وقف الصفقة الفعلي: للمركز المملوك الوقف الفعال (المتحرك)، ولغير المملوك وقف الخطة. الدعم المحوري AN مستوى منفصل ولا يحل محل الوقف.
+  const TSe=p?(()=>{let v=null;try{v=stopCalc(t,plan0).v}catch(e){}const so=storedStop(t);return isN(so)&&(!isN(v)||so>v)?so:v})():TS;
+  const RR=(AR==1&&TS!=null&&D>TS&&AP>D)?(AP-D)/(D-TS):0,RRnet=(AR==1&&TS!=null&&D>TS&&AP>D)?((AP-D)-D*(P.feeE+P.feeSE))/((D-TS)+D*(P.feeE+P.feeSE)):0;
   const netPL=Q>0?((Q*D-(P.feeFixS+P.feeSE*Q*D))-K)/K:null;
   const BI=sectorPE(m.sector)||0,gIn=m.gr!=null?m.gr:(isN(azs[t])?azs[t]*2:null),epsIn=(m.eps!=null?m.eps:(epsOv(t)!=null?epsOv(t):numStr(finRaw(t,15,0)))),deIn=m.de!=null?m.de:(fin[t]&&isN(fin[t].de)?fin[t].de:null),roeIn=m.roe!=null?m.roe:(fin[t]&&isN(fin[t].roe)?fin[t].roe:null),nplIn=m.npl==null?null:m.npl,ocf=m.cfo||'';
   const fvman=m.fvman>0?m.fvman:0,BJ=fvman>0?fvman:(bank&&v&&isN(v.L)&&v.L>0?v.L:(epsIn!=null&&epsIn>0&&BI>0?epsIn*BI:0));
@@ -496,17 +499,17 @@ function calcAll(){
   const CD=(()=>{let b=0;evs.forEach(e=>{if(e[0]==t&&(e[1]=='كوبون'||e[1]=='توزيع نقدي')&&e[2]&&pd(e[2])>=TODAY){const x=pd(e[2]).getTime();if(!b||x<b)b=x}});return b})();
   // سلم الدخول
   const V=m.cap>0?m.cap:0,CL=V>0?V*portTotal:0,CM=Math.max(0,CL-Lmv),CN=Math.max(0,P.secCap*portTotal-BC),CO=Math.max(0,cashFree-P.reserve*portTotal);
-  const CH=(Q>0&&AR==1)?Q*Math.max(0,D-AN)+P.feeFixS+P.feeSE*Q*AN:0;totRisk+=CH;
-  rows[t]={t,bank,Q,J,K,Lmv,Mn,lastPx,AN,AO,AP,AR,lvSrc,word,trS,dn,stepE,rrE,BB,BC,BD,RR,netPL,BJ,BI,BQ,BR,BS,BV,BW,flag,posUse:AU,CD,V,CM,CN,CO,CH,D,hi42,lo42,Mkt:mk};
+  const CH=(Q>0&&TSe!=null)?Q*Math.max(0,D-TSe)+P.feeFixS+P.feeSE*Q*TSe:0;totRisk+=CH;
+  rows[t]={t,TS,TSe,plan0,RRnet,bank,Q,J,K,Lmv,Mn,lastPx,AN,AO,AP,AR,lvSrc,word,trS,dn,stepE,rrE,BB,BC,BD,RR,netPL,BJ,BI,BQ,BR,BS,BV,BW,flag,posUse:AU,CD,V,CM,CN,CO,CH,D,hi42,lo42,Mkt:mk};
  });
  const CK=Math.max(0,P.rTotal*portTotal-totRisk);
  tk.forEach(t=>{const r=rows[t],v=val[t],f=fin[t],s=ST[t],tc=s.tc,D=r.D,m=META[t];
-  const CJ=Math.max(0,P.rPerStock*portTotal-r.CH),Prr=r.AR==1?(r.AP+r.rrE*r.AN)/(1+r.rrE):0,CQ=(r.Q>0&&r.Mn>0&&r.lastPx>0)?r.lastPx*(1-r.stepE):1e6;
+  const CJ=Math.max(0,P.rPerStock*portTotal-r.CH),Prr=(r.AR==1&&r.TS!=null)?(r.AP+r.rrE*r.TS)/(1+r.rrE):0,CQ=(r.Q>0&&r.Mn>0&&r.lastPx>0)?r.lastPx*(1-r.stepE):1e6;
   const CR=r.AR==1?Math.max(0,Math.min(r.AO*(1+P.zone),Prr,D,CQ)):0,CS=r.AR==1?Math.max(0,Math.min(r.AO,Prr,D,CQ)):0,CT=r.AR==1?Math.max(0,Math.min((r.AO+r.AN)/2,Prr,D,CQ)):0;
-  const CU=r.AR==1?Math.max(CS-r.AN,0):0,CV=CU>0?Math.min(CJ,CK)/CU*CS:0;
+  const CU=(r.AR==1&&r.TS!=null)?Math.max(CS-r.TS,0):0,CV=CU>0?Math.min(CJ,CK)/CU*CS:0;
   const CC=(r.dn?P.mSize:1)*((r.BJ>0&&D>r.BJ*(1-P.mos))?P.entrySmall:1)*(r.BW=='متوسط'?P.midSize:1);
   const CW=Math.min(r.CM,r.CN,CV)*CC;
-  const ok1=r.AR==1&&CR>r.AN,ok2=r.AR==1&&CS>r.AN,ok3=r.AR==1&&CT>r.AN;
+  const ok1=r.AR==1&&r.TS!=null&&CR>r.TS,ok2=r.AR==1&&r.TS!=null&&CS>r.TS,ok3=r.AR==1&&r.TS!=null&&CT>r.TS;
   const small=CW<P.ladder*P.minTrade,DA=small?CW:P.r1*CW,DB=small?0:P.r2*CW,DC=small?0:P.r3*CW;
   const DD=Math.min(DA,r.CO),DE=Math.min(DB,Math.max(0,r.CO-DD)),DF=Math.min(DC,Math.max(0,r.CO-DD-DE));
   const nsh=(amt,px)=>Math.floor((amt-P.feeFix)/(px*(1+P.feeE)));
@@ -514,7 +517,7 @@ function calcAll(){
   const f3=DM,f2=DJ+((DM==0&&DJ>0)?DN:0),f1=DG+((DM==0&&DJ==0&&DG>0)?DN:0),DR=f1+f2+f3;
   const EC=f1>0?f1:f2>0?f2:f3,ED=(EC>0&&D>0)?(()=>{const k=Math.floor((EC-P.feeFix)/(D*(1+P.feeE)));return (k*D<P.minTrade&&(k+1)*D*(1+P.feeE)+P.feeFix<=Math.min(r.CO,CW))?k+1:k})():0;
   const EL=r.Q>0?(r.netPL>=P.t1?1:0):0,EM=(r.Q>0&&r.AR==1)?((D>=r.AP*(1-P.zone)&&r.netPL>0)?1:0):0,EN=r.Q>0?Math.floor(r.Q*P.trim):0,EO=EN*D,EP=(EN>0&&EO>=P.minTrade)?1:0;
-  const g=[];g[1]=r.AR==0?2:(D>=r.AN?1:0);g[2]=r.flag=='نعم'?0:(r.BQ<2?2:(r.BW=='ضعيف'?0:1));g[3]=r.AR==0?2:(D<=r.AO*(1+P.zone)?1:0);g[4]=r.BJ<=0?2:(D>r.BJ?0:1);g[5]=r.AR==0?2:(r.RR>=r.rrE?1:0);
+  const g=[];g[1]=r.AR==0?2:(D>=r.AN?1:0);g[2]=r.flag=='نعم'?0:(r.BQ<2?2:(r.BW=='ضعيف'?0:1));g[3]=r.AR==0?2:(D<=r.AO*(1+P.zone)?1:0);g[4]=r.BJ<=0?2:(D>r.BJ?0:1);g[5]=(r.AR==0||r.TS==null)?2:(r.RR>=r.rrE?1:0);
   g[6]=(r.Q<=0||r.Mn==0||r.lastPx<=0)?1:(((r.lastPx-D)/r.lastPx>=r.stepE)?1:0);g[7]=r.Q<=0?1:(r.Mn<P.maxTr?1:0);g[8]=r.V<=0?2:(r.CM>=P.minTrade?1:0);g[9]=r.CN>=P.minTrade?1:0;
   g[10]=r.V<=0?2:(r.CO<P.minTrade?0:(CW<P.minTrade?1:(DR>0?1:0)));g[11]=(r.CD>0&&(r.CD-TODAY.getTime())/864e5<=P.divDays)?0:1;g[12]=r.V<=0?2:(r.AR==0?2:(CV>=P.minTrade?1:0));
   const nPass=g.filter(x=>x===1).length,nFail=g.filter(x=>x===0).length,nPend=g.filter(x=>x===2).length;
@@ -556,8 +559,8 @@ function calcAll(){
 
   const pl=(r.Q>0&&r.J>0)?D/r.J-1:null;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
-  const plan=planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
-  out[t]={posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:r.AO,GA,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg};
+  const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
+  out[t]={posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,GA,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg};
  });
  out._mk=mk;out._portTotal=portTotal;return out;
 }
@@ -790,7 +793,7 @@ function lastHL(tk,k){const h=(S.hist[tk]||[]).filter(x=>isN(x.l));const n=h.len
 // stopCalc/stopFor لا تكتبان شيئاً (لا S ولا localStorage). السجل S.stopHist[tk]=[{d,v,txt,ev}] يُكتب فقط في commitStops() عند حدث صريح (تحميل بيانات جديدة أو تسجيل شراء/بيع).
 function stopHist(tk){return ((S.stopHist||{})[tk])||[]}
 function storedStop(tk){const h=stopHist(tk);if(h.length){const l=h[h.length-1];return isN(l.v)?l.v:null}const lg=(S.stops||{})[tk];return isN(lg)?lg:null}
-function stopCalc(tk){const s=ST[tk],p=position(tk),atr=s.price*s.atr/100;let st=s.sup-0.5*atr,txt='تحت الدعم الرئيسي بنصف ATR';{const q=getRC()[tk],pp=q&&q.plan;if(pp&&isN(pp.stop)){st=pp.stop;txt='تحت الدعم المعتمد (لا يوجد قاع صاعد مؤكد)'}}
+function stopCalc(tk,planArg){const s=ST[tk],p=position(tk),atr=s.price*s.atr/100;let st=s.sup-0.5*atr,txt='تحت الدعم الرئيسي بنصف ATR';{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);if(pp&&isN(pp.stop)){st=pp.stop;txt='تحت الدعم المعتمد (لا يوجد قاع صاعد مؤكد)'}}
  const hl=lastHL(tk);if(hl){st=hl.l-STOP_ATR*atr;txt='تحت آخر قاع صاعد مؤكد ('+hl.l.toFixed(2)+' بتاريخ '+DMY(hl.d)+') بمسافة '+STOP_ATR+' ATR'}
  if(p){if(p.plNetPct>=10){if(p.avgNet*1.05>st){st=p.avgNet*1.05;txt='عند ربح 5% مضمون'}}else if(p.plNetPct>=5){if(p.beNetSell>st){st=p.beNetSell;txt='عند سعر التعادل'}}}
  return {v:st,txt,owned:!!p}}
