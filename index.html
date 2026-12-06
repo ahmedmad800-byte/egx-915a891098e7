@@ -27,6 +27,7 @@ body{font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;font-size:13px;
 .box{background:var(--card2);border-radius:12px;padding:8px 10px}.box .mut{display:block}
 .secpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:6px;margin-top:8px}.secpair>.box{min-width:0;overflow:hidden;padding:7px 6px;text-align:center}.secpair summary .mut{white-space:nowrap;font-size:11px}.secpair>.box:not(details){display:flex;flex-direction:column;justify-content:center}.secpair .snote{font-size:9.5px;line-height:1.4;white-space:normal;margin-top:3px;color:var(--mut)}.secpair{align-items:start}.secpair .cv{display:inline-block;font-size:9px;transition:transform .15s;margin-inline-start:4px}.secpair details[open] .cv{transform:rotate(180deg)}
 .shero{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}.shero .shname,.shero .shprice,.shero .shgauge{min-width:0}.shero .shn{font-size:17px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}.shero .shp{font-size:30px;font-weight:700;line-height:1.15}.shero .shgauge{display:flex;flex-direction:column;align-items:center}.shero .shgauge svg{width:min(220px,100%);height:auto}.secpair summary{list-style:none;cursor:pointer;display:block}.secpair summary::-webkit-details-marker{display:none}.secpair .secn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.25;word-break:break-word}.secpair .secv{display:block;white-space:nowrap;font-size:12.5px;font-weight:700;margin-top:2px}.secpair .sechd{font-size:11px;font-weight:700;line-height:1.25;min-height:27.5px;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.secpair .seccv{font-size:12.5px;font-weight:700;margin-top:1px}.srow{display:flex;align-items:baseline;justify-content:space-between;gap:6px;white-space:nowrap;min-width:0;margin-top:3px}.srow .nm{flex:none;font-size:11px;font-weight:700}.srow .nm2{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;color:var(--mut)}.secpair .rrow{background:var(--card2);border-radius:10px;padding:5px 7px;min-width:0;overflow:hidden}.secpair .rrow>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:4px;white-space:nowrap;min-width:0}.secpair .rrow>summary::-webkit-details-marker{display:none}.secpair .rrow .rnm{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:700}.secpair .sc1{grid-column:1}.secpair .sc2{grid-column:2}.srow2{margin-top:6px;min-width:0}.srow2 .l1{display:flex;justify-content:space-between;gap:6px;align-items:baseline;min-width:0}.srow2 .l1 .nm{flex:none;font-size:11px;font-weight:700}.srow2 .l1 .ch{flex:none;white-space:nowrap;font-size:11px;font-weight:700}.srow2 .l2{margin-top:1px;font-size:10.5px;line-height:1.35;color:var(--mut);white-space:normal;word-break:break-word}.secpair .secdiv{display:flex;justify-content:space-between;gap:8px;padding-top:5px;border-top:1px solid var(--line);font-size:10px;color:var(--mut)}.srow .ch{flex:none;font-size:11px;font-weight:700}
+.mstate{margin:6px 0 2px}.mstate .mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mstate .mcell{background:var(--card2);border-radius:8px;padding:5px 6px;text-align:center;min-width:0}.mstate .ml{display:block;font-size:10px;color:var(--mut)}.mstate .mcell b{display:block;font-size:11.5px;margin-top:1px}.mstate .msd{display:block;font-size:9px;color:var(--mut);margin-top:1px}
 .idx{border-radius:12px;padding:8px;text-align:center}
 .tile{border-radius:12px;padding:8px 10px;background:var(--card2);border:1px solid var(--soft);cursor:pointer;min-height:58px}.tile.open{border-color:var(--bl);background:var(--tbl)}
 .tile .n{font-size:17px;font-weight:700;float:left}.tile .tt{font-weight:700;font-size:12.5px}
@@ -1492,6 +1493,44 @@ window.MK=null;async function loadMkt(){try{const r=await fetch('p/7720a1c09b6ae
 function mkData(){const M=window.MK;if(!M||!M.rows||!M.rows.length)return null;const rows=M.rows.map(a=>({tk:a[0],nm:a[1],sec:a[2],cl:a[3],ch:a[4],cap:a[5]})),g={};rows.forEach(r=>{if(r.sec)(g[r.sec]=g[r.sec]||[]).push(r.ch)});const secs=Object.entries(g).filter(([k,v])=>v.length>=2).map(([k,v])=>({k,n:v.length,avg:v.reduce((x,y)=>x+y,0)/v.length})).sort((a,b)=>b.avg-a.avg);const lead={};Object.values(rows.reduce((o,r)=>{if(r.sec&&isN(r.cap))(o[r.sec]=o[r.sec]||[]).push(r);return o},{})).forEach(v=>{v.sort((a,b)=>b.cap-a.cap);const top=v[0];if(!top)return;lead[top.sec]=v.filter((r,i)=>i<2&&r.cap>=top.cap*0.9).map(r=>r.tk)});
 return {rows,secs,asof:M.asof,n:M.n,caps:M.caps||0,lead}}
 function mktLeader(tk){const D=mkData();if(!D)return {ok:false,why:'مفيش ملف سوق'};const rr=D.rows.find(x=>x.tk===tk);if(rr&&rr.sec&&D.lead[rr.sec])return {ok:D.lead[rr.sec].includes(tk),sc:{k:rr.sec},cap:rr.cap,ch:rr.ch,lead:D.lead[rr.sec]};const r=D.rows.find(x=>x.tk===tk);if(!r||!r.sec)return {ok:false,why:'السهم مش في ملف السوق'};const sc=D.secs.find(x=>x.k===r.sec);if(!sc)return {ok:false,why:'قطاعه أقل من سهمين'};if(!(sc.avg>0))return {ok:false,why:'القطاع نازل',sc,ch:r.ch};const ex=r.ch-sc.avg;if(!(ex>0))return {ok:false,why:'مش هو اللي بيرفع القطاع',sc,ch:r.ch,ex};return {ok:true,sc,ch:r.ch,ex,asof:D.asof}}
+const MKT_SNAP={d:'2026-12-06',s:{'30':-0.19,'70':-0.86,'100':-0.66},src:'EGX indices page'};  // لقطة البورصة للجلسة الأخيرة (تغيّر٪ لكل مؤشر)
+function mktStateCalc(arr,h,band,useR,useM){if(!arr||arr.length<h+2)return {cls:null};
+ const n=arr.length,last=arr[n-1],first=arr[n-1-h];
+ if(!(last>0&&first>0))return {cls:null};
+ const net=(last/first-1)*100;
+ let path=0;for(let i=n-h;i<=n-1;i++){const a=arr[i],b=arr[i-1];if(a>0&&b>0)path+=Math.abs(a/b-1)*100}
+ const ratio=(useR&&Math.abs(net)>1e-9)?path/Math.abs(net):null;
+ const ma=k=>{const w=arr.slice(-k).filter(x=>x>0);return w.length?w.reduce((x,y)=>x+y,0)/w.length:null};
+ const m20=ma(20),m50=ma(50);
+ let cls;
+ if(Math.abs(net)<band)cls='عرضي';
+ else{const up=net>0,direct=!useR||(ratio!=null&&ratio<=3),aligned=!useM||(m20!=null&&m50!=null&&(up?(last>m20&&m20>m50):(last<m20&&m20<m50)));
+  cls=(direct&&aligned)?(up?'صاعد صريح':'هابط صريح'):(up?'متضارب صاعد':'متضارب هابط')}
+ return {net,path,ratio,m20,m50,last,cls}}
+function mktState3(){
+ const idx=[['30',EGXD.idx.EGX30],['70',EGXD.idx.EGX70],['100',EGXD.idx.EGX100]];
+ const hs=[{lab:'يومي',h:1,band:0.3,r:false,m:false},{lab:'أسبوعي',h:5,band:1.5,r:true,m:false},{lab:'60 جلسة',h:60,band:5,r:true,m:true}];
+ const agg=per=>{const c=per.map(p=>p.cls);if(c.some(x=>!x))return null;
+  if(c.every(x=>x==='صاعد صريح'))return 'صاعد';
+  if(c.every(x=>x==='هابط صريح'))return 'هابط';
+  if(c.every(x=>x==='عرضي'))return 'عرضي';
+  const up=c.filter(x=>x==='صاعد صريح'||x==='متضارب صاعد').length;
+  const dn=c.filter(x=>x==='هابط صريح'||x==='متضارب هابط').length;
+  if(up>=2)return 'متضارب صاعد';
+  if(dn>=2)return 'متضارب هابط';
+  return 'متضارب عرضي'};
+ return hs.map(x=>{const per=idx.map(([nm,a])=>{
+  if(x.h===1&&MKT_SNAP&&MKT_SNAP.s&&isN(MKT_SNAP.s[nm])){const v=MKT_SNAP.s[nm];const cls=Math.abs(v)<x.band?'عرضي':(v>0?'صاعد صريح':'هابط صريح');return {nm,net:v,ratio:null,cls}}
+  return Object.assign({nm},mktStateCalc(a,x.h,x.band,x.r,x.m))});return {lab:x.lab,per,state:agg(per)}})}
+function mktStateCards(){
+ if(typeof EGXD==='undefined'||!EGXD.idx)return '';
+ const r=mktState3();if(!r||r.some(x=>!x.state))return '';
+ const col=s=>s.indexOf('صاعد')>=0?'g':(s.indexOf('هابط')>=0?'r':'am');
+ const serAsOf=(EGXD.dates&&EGXD.dates.length)?EGXD.dates[EGXD.dates.length-1]:null;
+ const stale=!!(serAsOf&&MKT_SNAP&&MKT_SNAP.d&&serAsOf<MKT_SNAP.d);
+ const cells=r.map((x,i)=>`<div class="mcell"><span class="ml">${L(x.lab)}</span><b class="${col(x.state)}">${L(x.state)}</b>${(i>0&&stale)?`<span class="msd">${L('حتى '+DMY(serAsOf))}</span>`:''}</div>`).join('');
+ return `<div class="mstate"><div class="mrow">${cells}</div></div>`}
+
 function mktStrip(){const a=EGXD.idx.EGX30,n=a.length,w=a.slice(-150).filter(isN);if(w.length<140)return '';const sm=w.reduce((x,y)=>x+y,0)/w.length,dist=a[n-1]/sm-1,down=dist<0,pctv=MKTW.pct,weak=down&&pctv<=40,cur=down?(pctv<=40?2:1):0;
  let lb=null,k=0,t=0;RAW.forEach(r=>{const h0=S.hist[r[0]]||[],l0=h0.length?h0[h0.length-1].d:null;if(l0&&(!lb||l0>lb))lb=l0;const h=h0.filter(z=>z.c>0);if(h.length>=50){t++;const m=h.slice(-50).reduce((x,z)=>x+z.c,0)/50;if(h[h.length-1].c>m)k++}});
  const col=weak?'var(--r)':'var(--bl)',T=(l,v)=>`<div class="box"><span class="mut">${l}</span><b>${v}</b></div>`;
@@ -1500,6 +1539,7 @@ function mktStrip(){const a=EGXD.idx.EGX30,n=a.length,w=a.slice(-150).filter(isN
  const rows=MKTW.rows.filter((_,i)=>i===cur).map(r=>{const bg='background:var(--tam)';return `<tr style="${bg}"><td colspan="4" style="font-size:11.5px;padding-top:7px"><b>${r[0]}</b> <span class="mut" style="font-size:10px">${L(r[1]+'%')} من الأيام</span></td></tr><tr style="${bg}"><td class="mut" style="font-size:10.5px">السوق</td>${cell(r[2][0])}${cell(r[2][1])}${cell(r[2][2])}</tr><tr style="${bg}"><td class="mut" style="font-size:10.5px">أسهمنا</td>${cell(r[3][0])}${cell(r[3][1])}${cell(r[3][2])}</tr>`}).join('');
  const state=weak?'ضعيف':(down?'هابط واتساعه مقبول':'صاعد');
  return `<div class="card" style="border:1px solid ${col}"><div class="h"><span>اتساع السوق: <b style="color:${col}">${state}</b></span><span class="mut" style="font-size:10.5px">حالة المؤشر: كل السوق</span></div>
+ ${mktStateCards()}
  <div style="font-size:12px;line-height:1.7">المؤشر ${down?'تحت':'فوق'} متوسط 150 يوم بـ <b>${L(fmt(Math.abs(dist)*100,1)+'%')}</b></div>
  <div style="font-size:12px;line-height:1.7"><b>${L(MKTW.a)}</b> من <b>${L(MKTW.n)}</b> سهم سائل فوق متوسط 50 يوم = <b>${L(fmt(pctv,1)+'%')}</b> <span class="mut">(كل السوق حتى ${L(DMY(MKTW.d))})</span></div>
  <div style="font-size:12px;line-height:1.7">الشرط (هابط + ضيق) ${weak?'<b class="r">متحقق</b>':'غير متحقق'}</div>
@@ -1593,7 +1633,18 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
 const RGATE={};
 const RTH={fin:55,safeFin:50,mos:null,rr:null,swGap:null};
 function _st(x){return x?'met':null}
-function evNear30(tk){const now=TODAY.getTime();return (EXTEV||[]).some(e=>e[0]==tk&&e[2]&&Math.abs((pd(e[2])-now)/864e5)<=30&&e[9]&&e[9].type&&['earnings','merger','capital_increase'].includes(e[9].type))}
+function evNear30(tk){const now=TODAY.getTime();return (EXTEV||[]).some(e=>{if(e[0]!==tk||!e[2]||!e[9]||!e[9].type)return false;const dd=(pd(e[2])-now)/864e5;return dd<=0&&dd>=-30&&['merger','capital_increase'].includes(e[9].type)})}
+function priorRun(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0),n=h.length;if(n<30)return null;
+ const w=h.slice(-60);let hi=-1,k=-1;for(let i=0;i<w.length;i++){if(w[i].c>hi){hi=w[i].c;k=i}}
+ if(!(hi>0)||k<0)return null;const end=n-60+k,beg=Math.max(0,end-120);
+ let lo=null;for(let i=beg;i<end;i++){const c=h[i].c;if(c>0&&(lo==null||c<lo))lo=c}
+ const last=h[n-1].c;if(!(last>0))return null;
+ const R=(lo!=null&&lo>0)?(hi/lo-1)*100:null,D=(hi-last)/hi*100;
+ return {R,D,high:hi,low:lo,last}}
+function earnDeteriorated(tk){const now=TODAY.getTime();const has=(EXTEV||[]).some(e=>{if(e[0]!==tk||!e[2]||!e[9]||e[9].type!=='earnings')return false;const dd=(pd(e[2])-now)/864e5;return dd<=0&&dd>=-30});
+ if(!has)return false;const F=window.FUND&&window.FUND.s&&window.FUND.s[tk],Q=F&&F.quarterly;
+ if(Q&&isN(Q.net_income_ttm)&&isN(Q.net_income_fy2025_qsum)&&Q.net_income_fy2025_qsum>0)return (Q.net_income_ttm/Q.net_income_fy2025_qsum-1)<-0.10;
+ return false}
 function _excess(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0);if(h.length<25)return null;const a=EGXD.idx.EGX30,n=a.length;if(n<25)return null;
  const sr=h[h.length-1].c/h[h.length-21].c-1,ir=a[n-1]/a[n-21]-1;return sr-ir}
 function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,conds:[],failed:['بيانات السهم غير متاحة']};
@@ -1612,7 +1663,12 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
  let st3='unknown',n3='مش واضح من البيانات لو النزول على السهم ولا على السوق';
  if(x.lv.flag==='نعم'){st3='failed';n3='في علم خطر جوهري على الشركة'}
  else if(evNear30(tk)){st3='failed';n3='في حدث جوهري على الشركة في آخر 30 يوم'}
- else{const ex=_excess(tk);if(ex!=null){if(ex>=-0.05){st3='met';n3='نزل مع السوق تقريبًا (فرق '+fmt(ex*100,1)+' نقطة عن المؤشر)'}else{st3='failed';n3='نزل أضعف من المؤشر بـ '+fmt(Math.abs(ex)*100,1)+' نقطة — نزول خاص بالسهم'}}}
+ else if(earnDeteriorated(tk)){st3='failed';n3='نتائج آخر 30 يوم أظهرت تدهور في الأرباح'}
+ else{const ex=_excess(tk),ru=priorRun(tk);
+  const rTxt=ru&&ru.R!=null?(' · صعود سابق '+fmt(ru.R,1)+'% ونزول من القمة '+fmt(ru.D,1)+'%'):'';
+  if(ru&&ru.R!=null&&ru.R>=15&&ru.D<=0.5*ru.R){st3='met';n3='تصحيح بعد صعود: صعد '+fmt(ru.R,1)+'% قبل النزول، ونزل '+fmt(ru.D,1)+'% من أعلى سعر'}
+  else if(ex!=null){if(ex>=-0.05){st3='met';n3='نزل مع السوق تقريبًا (فرق '+fmt(ex*100,1)+' نقطة عن المؤشر)'+rTxt}else{st3='failed';n3='نزل أضعف من المؤشر بـ '+fmt(Math.abs(ex)*100,1)+' نقطة — نزول خاص بالسهم'+rTxt}}
+  else if(rTxt){n3='مش واضح من البيانات لو النزول على السهم ولا على السوق'+rTxt}}
  push('r','سبب النزول مفهوم ومش مشكلة خاصة بالشركة',st3,n3);
  // 4) العائد/المخاطرة مناسب بعد التعزيز
  let st4='unknown',n4='مفيش مستوى هدف أو وقف محسوب';
@@ -1643,7 +1699,7 @@ function safetyConds(tk){const x=getRC()[tk];if(!x)return {conds:[],ok:false};
  const P=CF.P,c=[],push=(k,name,state,note)=>c.push({k,name,state,note});
  const fin=x.fin&&x.fin.ok&&!x.fin.part&&isN(x.fin.score)&&x.fin.score>=RTH.safeFin&&x.lv.flag!=='نعم';
  push('s1','المركز المالي سليم ومفيش تدهور في الأساسيات',(x.fin&&x.fin.ok)?(fin?'met':'failed'):'unknown',(x.fin&&x.fin.ok)?('الدرجة المالية '+Math.round(x.fin.score)+(x.lv.flag==='نعم'?' · علم خطر جوهري':'')):'القوائم المالية ناقصة');
- const noEv=!evNear30(tk)&&x.lv.flag!=='نعم';
+ const noEv=!evNear30(tk)&&!earnDeteriorated(tk)&&x.lv.flag!=='نعم';
  push('s2','مفيش أحداث أو مخاطر جوهرية تهدد الاستثمار',noEv?'met':'failed',noEv?'مفيش حدث جوهري مسجل في آخر 30 يوم':'في حدث أو علم خطر مسجل');
  const p0=position(tk),tot=Math.max(totals().total,1);
  if(p0){const w=p0.mv/tot*100,cap=cfg().capStock;push('s3','حجم المركز مش بيعرض المحفظة لخسارة غير مقبولة',w<=cap?'met':'failed','وزن المركز '+fmt(w,1)+'% من المحفظة (السقف '+cap+'%)')}
