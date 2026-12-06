@@ -1527,6 +1527,7 @@ function SourcesPage(hd){
  const idx=`<div class="card"><div class="h"><span>أرقام المؤشرات (EGX30 / EGX70 / EGX100)</span><span class="chip" style="background:${cur?'var(--soft)':'var(--tam)'};color:${cur?'var(--ink)':'var(--am)'}">${cur?'محدثة':'متأخرة'}</span></div>
   <div class="row"><div class="grow">الأساسي: إغلاقات المؤشرات من ملف الأسعار</div><b><bdi dir="ltr">${L(serAsOf?DMY(serAsOf):'—')}</bdi></b></div>
   <div class="row"><div class="grow">آخر جلسة في تقويم السوق</div><b><bdi dir="ltr">${L(lastSes?DMY(lastSes):'—')}</bdi></b></div>
+  ${(typeof EGXD!=='undefined'&&EGXD.idxSrc&&Object.keys(EGXD.idxSrc).length)?Object.keys(EGXD.idxSrc).map(k=>`<div class="row"><div class="grow">جلسة ${L(DMY(k))} مسجّلة من تقارير إغلاق، مش من ملف الأسعار</div><span class="chip" style="background:var(--soft);color:var(--ink)">${L('يدوي موثّق')}</span></div><div class="mut">${L(EGXD.idxSrc[k])}</div>`).join(''):''}
   <div class="mut">${cur?'السلسلة واصلة لآخر جلسة، ومفيش رقم قديم معروض من غير تاريخ.':'السلسلة متأخرة، والكروت بتعرض آخر إغلاق عندها ومكتوب تاريخه جنبه.'}</div>
   <div class="mut">لو ملف الأسعار مش متاح خالص، الكروت بترجع لآخر قيمة معروفة (لقطة البورصة) وبتكتب تاريخها. مفيش رقم قديم بيتعرض كأنه النهارده.</div></div>`;
  const rows=names.map(n=>{const e=L0[n],bad=!!(e&&e.fail);
