@@ -379,7 +379,8 @@
    "pay": null,
    "amount": null,
    "note": "خفض إمدادات الغاز لمصانع موبكو 33% مستمر، وسعر الغاز المورد +50% حتى 31 ديسمبر 2026 (إفصاح رسمي، لا تمديد مؤكد)",
-   "src": "https://foudalens.com/disclosures/MFPC.CA/other/2026-11-08_297166_1.pdf"
+   "src": "https://foudalens.com/disclosures/MFPC.CA/other/2026-11-08_297166_1.pdf",
+   "off": true
   },
   {
    "t": "MFPC",
@@ -389,7 +390,8 @@
    "pay": null,
    "amount": null,
    "note": "تعديل أسعار الغاز المورد لموبكو مؤقتاً حتى 31 ديسمبر 2026",
-   "src": "https://foudalens.com/disclosures/MFPC.CA/other/2026-11-18_298164_1.pdf"
+   "src": "https://foudalens.com/disclosures/MFPC.CA/other/2026-11-18_298164_1.pdf",
+   "off": true
   }
  ]
 }
