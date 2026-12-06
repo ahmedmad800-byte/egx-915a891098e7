@@ -1817,15 +1817,19 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
  const f=v=>L(fmt(v)),pc=v=>L(pct((v-price)/price*100,1)),atrp=s.atr?s.atr/100:null;
  const row=(n,v,sub,c)=>`<div class="row"><div class="grow"><b>${n}</b><div class="mut">${sub}</div></div><div style="text-align:left"><b style="color:${c}">${v}</b></div></div>`;
  let h='',ht='';
+ const zs0=stopStatus(tk),breach=!!own&&(zs0.state==='confirmed'||zs0.state==='intraday'||zs0.state==='blocked');
+ if(breach){h+=row('الوقف مكسور',f(zs0.stop),'السعر '+f(price)+' تحت الوقف الفعّال · مفيش تعزيز ولا سعر دخول ولا هدف لحد ما يتحدث الدعم · راجع المركز','var(--r)');h+=stopSetRow(tk,row,f,stopFor(tk).txt,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
+ else{
  if(pl.sup!=null){h+=row(own?'سعر التعزيز':'منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01 · <b style="color:'+gCol((price-pl.reinf)/price<=0.03?'good':(price-pl.reinf)/price<=0.08?'warn':null)+'">'+((price-pl.reinf)/price<=0.03?'السعر قريب منه':(price-pl.reinf)/price<=0.08?'بعيد شوية':'بعيد')+'</b>'+((own&&(()=>{const q=stopFor(tk).v;return q>=pl.reinf?' · <b class="r">غير صالح: أدنى من وقف الخسارة المتحرك '+fmt(q)+'</b>':''})())||''),'var(--bl)');
-  if(own){const t=stopFor(tk);h+=stopSetRow(tk,row,f,t.txt,pl.reinf)}else{h+=row('وقف الخسارة',f(pl.stop),'الدعم المعتمد '+f(pl.sup)+' ('+pl.supN+' ارتداد) · '+pl.supSrc,'var(--r)');h+=stopSetRow(tk,row,f,null,pl.reinf)}}
+  if(own){const t=stopFor(tk);h+=stopSetRow(tk,row,f,t.txt,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}else{h+=row('وقف الخسارة',f(pl.stop),'الدعم المعتمد '+f(pl.sup)+' ('+pl.supN+' ارتداد) · '+pl.supSrc,'var(--r)');h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}}
  else if(pl.unc){h+=row((own?'سعر التعزيز':'منطقة الاهتمام')+' <span class="est">غير مؤكد</span>',f(pl.unc.reinf),'أقرب دعم محتمل '+f(pl.unc.lv)+' ('+pl.unc.n+' ارتداد)','var(--bl)');if(!own)h+=row('وقف مؤقت <span class="est">غير مؤكد</span>',f(pl.unc.stop),'لا دعم مؤكد (ارتدادان على الأقل)','var(--r)')}
  else h+=row('الدعم','لا يوجد','لا دعم مؤكد ولا مرشح تحت السعر','var(--neu)');
- if(pl.sup==null){if(own){const t=stopFor(tk);h+=stopSetRow(tk,row,f,t.txt,pl.reinf)}else h+=stopSetRow(tk,row,f,null,pl.reinf)}
+ if(pl.sup==null){if(own){const t=stopFor(tk);h+=stopSetRow(tk,row,f,t.txt,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}else h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
  if(pl.res!=null){const dist=pl.res/price-1,xa=atrp?' = '+fmt(dist/atrp,1)+'× ATR يومي':'';
   h+=row('المستهدف الفني'+(pl.weak?' <span class="est">ضعيف</span>':''),f(pl.res)+'<div class="mut" style="font-weight:400">'+pc(pl.res)+'</div>',(pl.weak?pl.resSrc:'مقاومة مؤكدة: '+pl.resSrc+' ('+pl.resN+' ارتداد)')+'<br>المسافة +'+Math.round(dist*100)+'%'+xa+' · <b style="color:'+gCol(gradeOf(dist,0.10,0.05))+'">'+(dist>=0.10?'مساحة كافية':dist>=0.05?'مساحة محدودة':'مساحة ضيقة')+'</b>',gCol(gradeOf(dist,0.10,0.05)));
   ht+=`<div class="mut" style="margin-top:6px">المدة المتوقعة (تقديرية من التاريخ): ${pl.dur?pl.dur.txt:'غير متاح'}</div>`}
  else h+=row('المستهدف الفني','لا يوجد','لا مقاومة مؤكدة','var(--neu)');
+ }
  if(!own){const TSx=x&&x.lv&&isN(x.lv.TS)?x.lv.TS:null,RRx=x&&x.lv&&isN(x.lv.RR)?x.lv.RR:null,RRn=x&&isN(x.lv.RRnet)?x.lv.RRnet:null,rEx=x&&x.lv&&isN(x.lv.rrE)?x.lv.rrE:CF.P.minRR;
   h+=row('العائد مقابل المخاطرة (بوابة الدخول)',RRx==null?'غير متاح':fmt(RRx,2)+(RRn!=null&&RRx>0?'<div class="mut" style="font-weight:400">بعد التكاليف '+fmt(RRn,2)+'</div>':''),
    RRx==null?'لا وقف صفقة مؤكد، فلا يمكن حساب العائد مقابل المخاطرة (البوابة معلقة)':('(المستهدف '+f(pl.res)+' − السعر '+f(price)+') ÷ (السعر '+f(price)+' − وقف الصفقة '+f(TSx)+') · الحد المطلوب '+fmt(rEx,1)+' · قبل التكاليف · <b style="color:'+(RRx>=rEx?CL.good:CL.bad)+'">'+(RRx>=rEx?'مستوفي':'تحت الحد')+'</b>'),
