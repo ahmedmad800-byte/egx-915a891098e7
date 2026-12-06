@@ -1493,23 +1493,16 @@ function mktStrip(){const a=EGXD.idx.EGX30,n=a.length,w=a.slice(-150).filter(isN
   const top=secs.slice(0,3),bot=secs.slice(-3).reverse(),bar=(w,c)=>`<i style="width:${Math.max(2,w)}%;background:${c};height:9px;display:block"></i>`;
 const uni=new Set(RAW.map(r=>r[0]));
   const secTop=(k,dir)=>{
-   const v=secAll.filter(r=>r.sec===k),caps=v.filter(r=>isN(r.cap)&&isN(r.ch)),cs=caps.reduce((a,b)=>a+b.cap,0),useCap=cs>0;
-   const base=useCap?caps:v.filter(r=>isN(r.ch)),bn=base.length||1,S=secOf(k);
-   const ctr=r=>useCap?(r.cap/cs)*r.ch:(1/bn)*r.ch;
-   const rows=base.filter(r=>dir=='up'?r.ch>0:r.ch<0).map(r=>({tk:r.tk,nm:r.nm,ch:r.ch,ctr:ctr(r)}));
-   if(!rows.length)return '<div class="snote">مفيش سهم في القطاع ده اتحرك '+(dir=='up'?'لأعلى':'لتحت')+' النهارده</div>';
-   rows.sort((a,b)=>dir=='up'?b.ctr-a.ctr:a.ctr-b.ctr);
-   const top=rows.slice(0,3),shown=top.reduce((a,x)=>a+r2(x.ctr),0),restN=base.length-top.length,rest=r2(S.disp-shown),miss=top.filter(x=>!uni.has(x.tk)).length;
+   const v=secAll.filter(r=>r.sec===k&&isN(r.ch));
+   if(!v.length)return '<div class="snote">مفيش تغيّر مسجّل لأسهم القطاع ده النهارده</div>';
+   v.sort((a,b)=>dir=='up'?b.ch-a.ch:a.ch-b.ch);
+   const top=v.slice(0,3),miss=top.filter(x=>!uni.has(x.tk)).length;
    const body=top.map(x=>{const inu=uni.has(x.tk),ld=(MD&&MD.lead[k]||[]).includes(x.tk)?'<span class="ownp">قائد</span>':'';
-    const ctrTxt=`<b class="${x.ctr>=0?'g':'r'}" style="font-size:10.5px">${L(Math.abs(r2(x.ctr))<0.005?'0.00':((r2(x.ctr)>0?'+':'')+fmt(r2(x.ctr),2)))}</b>`;
-    const chg=`<b class="${x.ch>=0?'g':'r'}" style="font-size:10px">${L(pct(x.ch))}</b>`;
-    const inner=`<div class="grow" style="min-width:0"><b style="font-size:11.5px">${L(x.tk)}</b>${ld}${inu?'':'<span class="mut" style="font-size:9px"> · مش في الـ'+L('32')+'</span>'}<div class="mut" style="font-size:9.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${L(x.nm||'')}</div></div><div style="text-align:end;white-space:nowrap"><div class="mut" style="font-size:9.5px">مساهمة ${ctrTxt}</div><div>${chg}</div></div>`;
+    const chg=`<b class="${x.ch>=0?'g':'r'}" style="font-size:12px">${L(pct(x.ch))}</b>`;
+    const inner=`<div class="grow" style="min-width:0"><b style="font-size:11.5px">${L(x.tk)}</b>${ld}${inu?'':'<span class="mut" style="font-size:9px"> · مش في الـ'+L('32')+'</span>'}<div class="mut" style="font-size:9.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${L(x.nm||'')}</div></div><div style="text-align:end;white-space:nowrap">${chg}</div>`;
     return inu?`<a href="#/stock/${x.tk}/overview" style="display:flex;gap:5px;align-items:center;padding:3px 0;text-decoration:none;color:inherit">${inner}</a>`:`<div style="display:flex;gap:5px;align-items:center;padding:3px 0">${inner}</div>`}).join('');
-   const restTxt=Math.abs(rest)<0.005?'0.00':((rest>0?'+':'')+fmt(rest,2));
-   const remLine=restN>0?`<div class="snote">باقي ${L(restN)} سهم: ${L(restTxt)}</div>`:'';
-   const fewer=(top.length<3&&restN==0)?`<div class="snote">${L(top.length)} بس من أسهم القطاع اتحركوا ${dir=='up'?'لأعلى':'لتحت'} النهارده، مش ${L('3')}.</div>`:'';
-   const note=(miss?`<div class="snote">الأسهم اللي مش في الـ${L('32')} بنعرضها من ملف السوق (سعر اليوم والقيمة السوقية) بس من غير شارت ولا قرار.</div>`:'')+`<div class="snote">المساهمة = وزن السهم في القطاع × تغيّره النهارده (نقطة مئوية)</div>`;
-   return body+remLine+fewer+note};
+   const note=miss?`<div class="snote">الأسهم اللي مش في الـ${L('32')} بنعرضها من ملف السوق (سعر اليوم والقيمة السوقية) بس من غير شارت ولا قرار.</div>`:'';
+   return body+note};
   const secRow=(x,c)=>`<details style="border-bottom:1px solid var(--line);padding:2px 0"><summary style="cursor:pointer;font-size:12px">${x.k} <span class="mut">(${L(x.n)} سهم)</span> <b class="${c}">${p2(x.disp)}</b></summary><div style="padding:2px 0 4px">${secTop(x.k,x.avg>=0?'up':'dn')}</div></details>`;
     return `<div style="font-size:11.5px;font-weight:700;margin-top:10px">${MD?'كل السوق: '+L(MD.n)+' سهماً · جلسة '+L(DMY(MD.asof)):'أسهمك المتابَعة: '+L(cnt.u+cnt.f+cnt.d)+' سهماً'+(lb?' · جلسة '+L(DMY(lb)):'')}</div>
   <div style="display:flex;gap:2px;border-radius:6px;overflow:hidden;margin-top:5px">${bar(cnt.u/tot*100,'var(--g)')}${bar(cnt.f/tot*100,'var(--mut)')}${bar(cnt.d/tot*100,'var(--r)')}</div>
