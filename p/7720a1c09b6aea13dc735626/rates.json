@@ -1,0 +1,35 @@
+{
+ "asof": "2026-12-06",
+ "cert": {
+  "bank": "بنك مصر",
+  "name": "القمة 3 سنوات",
+  "rate": 18.75,
+  "rateQ": 18.85,
+  "asof": "2026-12-02",
+  "src": "المصري اليوم",
+  "url": "https://www.almasryalyoum.com/news/details/4426425"
+ },
+ "tbill": {
+  "days": 91,
+  "rate": 25.13,
+  "net": 20.1,
+  "auction": "2026-12-06",
+  "src": "البنك المركزي المصري",
+  "url": "https://www.cbe.org.eg/en/auctions/egp-t-bills",
+  "all": {
+   "91": 25.13,
+   "182": 25.693,
+   "273": 26.235,
+   "364": 26.361
+  },
+  "tax": 20
+ },
+ "corridor": {
+  "od": 20.0,
+  "ol": 21.0,
+  "main": 20.5,
+  "effective": "2026-11-01",
+  "src": "البنك المركزي المصري",
+  "url": "https://www.cbe.org.eg/en/economic-research/statistics/overnight-deposit-and-lending-rate"
+ }
+}
