@@ -686,14 +686,19 @@ function applyHist(){RCdirty++;RAW.forEach(r=>{const t=r[0];if(!S.hist[t]||S.his
  Object.entries(S.hist).forEach(([t,a0])=>{const a=withLive(t,a0),s=ST[t];if(!s)return;const r=histInd(a);if(!r)return;s.hi=r;s.rsi=r.rsi;s.atr=r.atr;s.vol=r.vol;s.tr=r.tr;s.sup=r.sup;s.r1=r.r1;s.r2=Math.max(r.r2,r.r1*1.001);s.chg=r.chg;S.prices[t]=r.last;
   const m=META[t]||{};if(m.sup>0&&m.res>0&&m.piv>0&&m.res>m.sup&&m.sup>m.piv){s.sup=m.sup;s.r1=m.res;s.r2=Math.max(r.r2,m.res*1.001);s.piv=m.piv;s.lvSrc='يدوية (أدخلتها أنت)'}else s.lvSrc='تلقائية';
   const calT=cal.filter(d=>d<=a[a.length-1].d),tc=techCalc(a,calT,idx100);s.tc=tc;if(tc){s.rsi=tc.rsi;s.atr=tc.atrp*100;s.vol=tc.vr==null?r.vol:tc.vr;s.tr=[tc.F>tc.e1?1:tc.F<tc.e1?-1:0,tc.e1>tc.e2?1:-1,tc.e2>tc.e3?1:-1];if(tc.ok)s.tech=tc.score;s.techOK=tc.ok}});fillOpens()}
-window.OPENS=null;
-function fillOpens(){const OP=window.OPENS,D=EGXD.dates,im={};for(let i=0;i<D.length;i++)im[D[i]]=i;let ch=0;
- Object.keys(S.hist||{}).forEach(t=>{const X=EGXD.px[t],a=S.hist[t]||[];a.forEach(x=>{if(x.o>0)return;const hv=x.h,lv=x.l;if(!(hv>0&&lv>0))return;let o=null;const d0=OP&&OP[x.d]&&OP[x.d][t];if(d0&&d0.o>0)o=+d0.o;
-  if(!(o>0)&&X&&X.o){const i=im[x.d];if(i!=null&&X.o[i]>0&&X.c[i]>0)o=rnd4(X.o[i]*(x.c/X.c[i]))}
+window.OPENS=null;window.OPENS_SRC='mubasher first print';
+// Open من opens.json: مسموح بس من مسار prints، وبس لو المصدر أول طبعة من مباشر، ومش عليه علامة حجر q.
+// أي يوم مش موجود في prints = مفيش افتتاح. ممنوع الاستنتاج أو استخدام إغلاق الجلسة السابقة.
+function openFromPrints(P,d,t){if(!P||!P[d])return null;const e=P[d][t];if(!e||e.q)return null;if(String(e.src||'')!==window.OPENS_SRC)return null;const o=+e.o;return (o>0&&isFinite(o))?o:null}
+function fillOpens(){const D=EGXD.dates,im={};for(let i=0;i<D.length;i++)im[D[i]]=i;let ch=0;
+ Object.keys(S.hist||{}).forEach(t=>{const X=EGXD.px[t],a=S.hist[t]||[];a.forEach(x=>{if(x.o>0)return;const hv=x.h,lv=x.l;if(!(hv>0&&lv>0))return;let o=null;const d0=openFromPrints(window.OPENS,x.d,t);if(d0>0)o=d0;
+  // مسار data.js: يُستخدم بس لو إغلاق اليوم في التطبيق مساوي بالظبط لإغلاق data.js (يعني الافتتاح افتتاح حقيقي مسجّل، مش مستنتج).
+  // لو الإغلاقين مختلفين مفيش افتتاح خالص - ممنوع القياس أو الاستنتاج.
+  if(!(o>0)&&X&&X.o){const i=im[x.d];if(i!=null&&X.o[i]>0&&X.c[i]>0&&Math.abs(x.c-X.c[i])<=1e-9)o=rnd4(X.o[i])}
   if(o>0&&o>=lv-1e-9&&o<=hv+1e-9){x.o=rnd4(o);ch++}});
   const L0=a[a.length-1],q=S.ohlc&&S.ohlc[t];if(L0&&q&&q.d==L0.d&&!(q.o>0)&&L0.o>0){q.o=L0.o;ch++}});
  if(ch){RCdirty++;save()}return ch}
-async function loadOpens(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/opens.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();window.OPENS=j.days||{};if(fillOpens()){applyHist();applyIdxH();try{readyCommit()}catch(e){}route()}}catch(e){}}
+async function loadOpens(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/opens.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();window.OPENS=j.prints||{};if(fillOpens()){applyHist();applyIdxH();try{readyCommit()}catch(e){}route()}}catch(e){}}
 applyHist();
 function applyIdxH(){if(!EGXD.idx0)EGXD.idx0=JSON.parse(JSON.stringify(EGXD.idx));const last=EGXD.dates[EGXD.dates.length-1];const add=Object.keys((S.idxH||{}).EGX30||{}).filter(d=>d>last).sort();['EGX30','EGX70','EGX100'].forEach(k=>{const h=(S.idxH||{})[k]||{};EGXD.idx[k]=EGXD.idx0[k].concat(add.filter(d=>h[d]>0).map(d=>h[d]));});EGXD.idxAsOf=add.length?add[add.length-1]:last;IDX=mkIDX()}
 function mkIDX(){return ['EGX30','EGX70','EGX100'].map(k=>{const a=EGXD.idx[k],n=a.length,c=a[n-1],w=a.slice(-200),sm=w.reduce((x,y)=>x+y,0)/w.length;return [k,c,(c/a[n-2]-1)*100,c>sm?1:0]})}
