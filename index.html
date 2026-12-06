@@ -1425,18 +1425,22 @@ function benchCard(ps){
  const row=(t,x,sub)=>`<div class="row" style="align-items:flex-start"><div class="grow"><div>${t}</div><div class="mut" style="font-size:10.5px">${sub}</div></div>${num(x)}</div>`;
  let h='';
  if(R){const cR=R.cert.rate*cal/365,tR=R.tbill.net*cal/365;
-  h+=row(`شهادة ${R.cert.bank} «${R.cert.name}» — ${L(fmt(R.cert.rate,2)+'%')} سنوي (توزيع شهري)`,cR,`معلن ${DMY(R.cert.asof)} · الفارق ${L(fmt(port-cR,2))} نقطة`);
-  h+=row(`أذون خزانة ${R.tbill.days} يوم — ${L(fmt(R.tbill.net,2)+'%')} بعد الضريبة (${L(fmt(R.tbill.rate,2)+'%')} قبلها)`,tR,`مزاد ${DMY(R.tbill.auction)} · الفارق ${L(fmt(port-tR,2))} نقطة`);
+  h+=row(`شهادة ${R.cert.bank} «${R.cert.name}» — ${L(fmt(R.cert.rate,2)+'%')} سنوي (توزيع شهري)`,cR,
+    `نفس الـ${L(cal)} يوم بسعر النهارده، نسبة بسيطة ${L(cal)}/365 — تقدير مش عائد متحقق · معلن ${DMY(R.cert.asof)} · الفارق ${L(fmt(port-cR,2))} نقطة`);
+  h+=row(`أذون خزانة ${R.tbill.days} يوم — ${L(fmt(R.tbill.net,2)+'%')} بعد الضريبة (${L(fmt(R.tbill.rate,2)+'%')} قبلها)`,tR,
+    `نفس الحساب بسعر مزاد ${DMY(R.tbill.auction)} — تقدير مش عائد متحقق · الفارق ${L(fmt(port-tR,2))} نقطة`);
  }else h+='<div class="mut">ملف أسعار الفائدة مش متاح، ومفيش رقم بديل بيتكتب بالإيد.</div>';
  const lz=owned().map(t=>position(t)).sort((a,b)=>a.plNet-b.plNet).slice(0,3),lzS=lz.reduce((a,p)=>a+p.plNet,0),pw=lz.find(p=>p.div>0);
  const dec=lz.length?`<div class="mut" style="font-size:11px;margin-top:8px">أكبر 3 خسائر بعد التوزيعات — بالجنيه</div>${lz.map(p=>`<div class="row" style="padding:5px 0"><div class="grow" style="font-size:12px"><b>${p.tk}</b></div><b class="r" style="font-size:12px">${L(fmt(p.plNet,2))}</b></div>`).join('')}
   <div class="mut" style="font-size:11px">${pw?`${pw.tk} نزل سعره ${L(fmt(Math.abs(pw.plPct),1)+'%')}، والتوزيعات المستلمة ${L(fmt(pw.div,2)+' ج.م')} رجّعته لخسارة ${L(fmt(Math.abs(pw.plNetPct),1)+'%')}. `:''}التلاتة مع بعض بيفسروا ${L(fmt(lzS/T.plEff*100,0)+'%')} من خسارة ${L(fmt(Math.abs(T.plEff),2)+' ج.م')} · والكاش ${L(fmt(T.cash/T.total*100,1)+'%')} من رأس المال من غير عائد.</div>`:'';
  const src=R?`<div class="mut" style="font-size:10px;margin-top:6px">المصادر: ${R.tbill.src} (مزاد ${DMY(R.tbill.auction)}) · ${R.cert.bank} عبر ${R.cert.src} (${DMY(R.cert.asof)}) · كوريدور البنك المركزي ${fmt(R.corridor.od,2)}/${fmt(R.corridor.ol,2)}% من ${DMY(R.corridor.effective)}. كل رقم جنبه تاريخه، ومفيش رقم مكتوب بالإيد.</div>`:'';
- return `<div class="card"><div class="h"><span>المحفظة مقابل البدائل</span><span class="mut" style="font-size:10.5px">للعرض فقط</span></div>
-  <div class="mut" style="font-size:10.5px">نفس المدة من ${DMY(d0)} إلى ${DMY(d1)} — ${cal} يوم، من غير حساب على أساس سنوي.</div>
-  ${row('محفظتك بعد التكاليف',port,'العائد الحقيقي بدون الإيداعات')}
+ return `<div class="card"><div class="h"><span>محفظتك مقابل أسعار الفايدة الحالية</span><span class="mut" style="font-size:10.5px">تقدير</span></div>
+  <div class="mut" style="font-size:10.5px">الأرقام اللي تحت مش عائد كان ممكن تكسبه. هي أسعار الفايدة المنشورة النهارده، محسوبة على نفس المدة من ${DMY(d0)} إلى ${DMY(d1)} (${L(cal)} يوم) كنسبة بسيطة ${L(cal)}/365، ومفيش حساب على أساس سنوي.</div>
+  ${row('محفظتك بعد التكاليف',port,`العائد الحقيقي بدون الإيداعات، من ${DMY(d0)}`)}
   ${h}${dec}
-  <div class="mut" style="font-size:10px;margin-top:6px">مفيش رقم من دول بيدخل في قرار أو وزن أو حد.</div>${src}</div>`;
+  <div class="mut" style="font-size:11px;margin-top:6px">البنود مش متماثلة: شهادة 3 سنين وأذون 91 يوم، مقابل نافذة أسهم ${L(cal)} يوم. القفل ومدة الخروج مختلفين تمامًا، والمقارنة توضيحية بس.</div>
+  <div class="mut" style="font-size:10px">سعر الشهادة من إعلان منشور بتاريخ ${R?DMY(R.cert.asof):'—'}، مش من صفحة بنك مصر نفسها: مفيش تحقق مباشر من البنك.</div>
+  <div class="mut" style="font-size:10px;margin-top:4px">مفيش رقم من دول بيدخل في قرار أو وزن أو حد.</div>${src}</div>`;
 }
 function DivCyclePage(hd){
  const D=window.DIVS;
