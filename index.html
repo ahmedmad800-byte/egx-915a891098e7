@@ -897,7 +897,10 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk),atr=s.price*s.atr/10
  const hl=lastHL(tk);if(hl){st=hl.l-STOP_ATR*atr;txt='تحت آخر قاع صاعد مؤكد ('+hl.l.toFixed(2)+' بتاريخ '+DMY(hl.d)+') بمسافة '+STOP_ATR+' ATR'}
  if(p){if(p.plNetPct>=10){if(p.avgNet*1.05>st){st=p.avgNet*1.05;txt='عند ربح 5% مضمون'}}else if(p.plNetPct>=5){if(p.beNetSell>st){st=p.beNetSell;txt='عند سعر التعادل'}}}
  return {v:st,txt,owned:!!p}}
-function stopFor(tk){const c=stopCalc(tk);let st=c.v,txt=c.txt;if(c.owned){const old=storedStop(tk);if(isN(old)&&old>st){st=old;txt='الوقف المحفوظ (لا يتحرك لأسفل): '+old.toFixed(2)}}return {v:st,txt}}
+function stopFor(tk){const c=stopCalc(tk);let st=c.v,txt=c.txt;if(c.owned){const old=storedStop(tk),price=px(tk);
+  // القاعدة: المتحرك يبدأ من الوقف الأصلي ولا يرتفع إلا من قاع مؤكد تحت السوق. أي مستوى فوق السوق لا يرفعه.
+  if(isN(st)&&price>0&&st>=price&&isN(old)&&old<price){st=old;txt='الوقف المحفوظ (لا يتحرك لأسفل): '+old.toFixed(2)}
+  if(isN(old)&&old>st){st=old;txt='الوقف المحفوظ (لا يتحرك لأسفل): '+old.toFixed(2)}}return {v:st,txt}}
 
 // ---- كسر الوقف كإجراء مستقل (لا يغيّر القرار ولا أي وزن) ----
 // none | approaching (فوق الوقف بأقل من 3%) | intraday (السعر اللحظي تحت الوقف والإغلاق المؤكد فوقه) | confirmed (إغلاق مؤكد عند الوقف أو تحته) | blocked (كسر مؤكد والتنفيذ متعذر)
@@ -926,7 +929,7 @@ function stopAlertTxt(tk){const z=stopStatus(tk);return z.state==='none'?'':(z.l
 function stopSet(tk){const x=getRC()[tk],pl=x&&x.plan,p=position(tk),price=px(tk);if(!pl&&!p)return null;
  const h=stopHist(tk).filter(e=>isN(e.v)),first=h.length?h[0]:null;
  const orig=p?(first?{v:first.v,d:first.d,src:first.ev==='seed'?'منقول من الحفظ القديم':'أول وقف مسجل'}:(pl&&isN(pl.stop)?{v:pl.stop,d:null,src:'وقف الخطة'}:null)):(pl&&isN(pl.stop)?{v:pl.stop,d:null,src:'وقف الخطة من الدعم المؤكد'}:(pl&&pl.unc?{v:pl.unc.stop,d:null,src:'مؤقت غير مؤكد'}:null));
- const trail=p?stopFor(tk):null,eff=p?trail.v:(orig?orig.v:null),tgt=pl&&isN(pl.res)?pl.res:null;
+ const trail=p?stopFor(tk):null,eff=p?Math.max(isN(trail&&trail.v)?trail.v:(orig?orig.v:0),isN(orig&&orig.v)?orig.v:0)||null:(orig?orig.v:null),tgt=pl&&isN(pl.res)?pl.res:null;
  const rr=(isN(eff)&&isN(tgt)&&price>eff&&tgt>price)?(tgt-price)/(price-eff):null,
   rrNote=!isN(eff)||!isN(tgt)?'غير متاح':(price<=eff?'السعر عند الوقف أو تحته':(tgt<=price?'السعر فوق الهدف':null));
  const cst=price*(CF.P.feeE+CF.P.feeSE),rrNet=(isN(eff)&&isN(tgt)&&price>eff&&tgt>price)?((tgt-price)-cst)/((price-eff)+cst):null;
@@ -939,7 +942,8 @@ function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.e
  const cur=z.rr!=null?f(z.rr)+(z.rrNet!=null?' · '+z.rrNet.toFixed(2)+' بعد التكاليف':''):'غير محسوب (السعر عند الوقف أو تحته)';
  const gate=isN(z.gateRR)?z.gateRR.toFixed(2):'غير متاح';
  let body=(differ?('الأصلي '+f(o)+(tr!=null?' · المتحرك '+f(tr):'')+'<div class="mut" style="font-weight:400">'):'<div class="mut" style="font-weight:400">')+role+'</div>';
- if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي '+cur+' · بوابة الدخول '+gate+' (البوابة على سعر اليوم ووقف الصفقة قبل الشراء)'+(isN(reinfPx)&&z.effective>=reinfPx?' · الوقف أعلى من سعر التعزيز فالتعزيز ملغى':'')+'</div>';
+ const p0=position(tk),lot0=p0&&p0.lots&&p0.lots.length?p0.lots[0]:null,rr0=lot0&&isN(lot0.rr0)?lot0.rr0.toFixed(2):null,st0=lot0&&isN(lot0.stop0)?f(lot0.stop0):null;
+ if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي (بالوقف الفعّال) '+cur+' · R:R عند الشراء '+(rr0!=null?'(مجمّد على الوقف الأصلي '+st0+') '+rr0:'غير مسجل — الصفقة قبل تسجيله')+'</div>';+(isN(reinfPx)&&z.effective>=reinfPx?' · الوقف أعلى من سعر التعزيز فالتعزيز ملغى':'')+'</div>';
  return row('الوقف الفعّال',f(z.effective),body,'var(--r)')}
 
 // ---- الإجراء التنفيذي للمركز المملوك (منفصل عن التقييم التحليلي) ----
@@ -954,10 +958,15 @@ function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null
  if(z.state==='intraday')return Object.assign(base,{act:'تنبيه: كسر داخل الجلسة (غير مؤكد) + مراجعة',cls:'warn',detail:z.detail+' · لم يتأكد بالإغلاق، فالمراجعة مطلوبة بدون قرار آلي.'});
  return Object.assign(base,{act:map[an]||'مراجعة المركز: بيانات ناقصة',cls:'ok',detail:''})}
 function actChip(tk){const e=execAction(tk);if(!e||(e.act===e.analytic&&e.cls==='ok'))return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';return `<span class="chip" style="background:${c};color:#fff;margin-inline-start:4px" title="الإجراء التنفيذي">${e.act}</span>`}
+function breakClassTxt(tk){const z=stopStatus(tk);if(!z.owned||z.state==='none'||z.state==='approaching')return '';
+ const liveAvail=(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0);
+ if(z.state==='confirmed'||z.state==='blocked')return 'التصنيف: كسر مؤكد بالإغلاق — الإغلاق '+z.close.toFixed(2)+' عند الوقف الفعّال '+z.stop.toFixed(2)+' أو تحته'+(liveAvail?'':' · بيانات لحظية غير متاحة، فالتصنيف على الإغلاق فقط');
+ if(z.state==='intraday')return 'التصنيف: كسر لحظي — السعر اللحظي '+z.live.toFixed(2)+' تحت الوقف '+z.stop.toFixed(2)+' والإغلاق الأخير '+z.close.toFixed(2)+' فوقه';
+ return ''}
 function execBanner(tk){const e=execAction(tk);if(!e)return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';
  const P=CF.P,tot=totals().total,rk=riskOf(tk),w=position(tk);
  return `<div style="margin-top:10px;border:2px solid ${c};border-radius:12px;padding:10px"><div style="font-weight:700;color:${c};font-size:15px">التنفيذ</div>${e.detail?`<div style="font-size:12px;margin-top:4px">${e.detail}</div>`:''}
- <div class="mut" style="font-size:11px;margin-top:6px">الحماية الآن من حدود المخاطر: أقصى خسارة للمركز ${fmt(P.rPerStock*100,1)}% من المحفظة · أقصى وزن للسهم ${Math.round(P.stockCap*100)}% · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%. هذا المركز: مخاطرته ${rk&&rk.riskPct!=null?fmt(rk.riskPct*100,2)+'%':'غير متاحة'} ووزنه ${tot>0?fmt(w.mv/tot*100,1)+'%':'—'}.</div>
+ ${breakClassTxt(tk)?`<div class="mut" style="font-size:11.5px;margin-top:4px"><b>${breakClassTxt(tk)}</b></div>`:''}<div class="mut" style="font-size:11px;margin-top:6px">الحماية الآن من حدود المخاطر: أقصى خسارة للمركز ${fmt(P.rPerStock*100,1)}% من المحفظة · أقصى وزن للسهم ${Math.round(P.stockCap*100)}% · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%. هذا المركز: مخاطرته ${rk&&rk.riskPct!=null?fmt(rk.riskPct*100,2)+'%':'غير متاحة'} ووزنه ${tot>0?fmt(w.mv/tot*100,1)+'%':'—'}.</div>
 </div>`}
 function addCorpAction(){const tk=(document.getElementById('ca_tk')||{}).value,d=(document.getElementById('ca_d')||{}).value,k=(document.getElementById('ca_k')||{}).value,v=parseFloat((document.getElementById('ca_v')||{}).value);
  if(!tk||!d||!isFinite(v)||v<=0){alert('أكمل السهم والتاريخ والقيمة (قيمة أكبر من صفر)');return}
@@ -1070,7 +1079,8 @@ function commitStops(){if(typeof LIVE!=='undefined'&&LIVE)return 0;const d=calDa
   if(c.owned){if(!h.length&&isN((S.stops||{})[tk])){h.push({d:'legacy',v:S.stops[tk],txt:'منقول من الحفظ القديم',ev:'seed'});n++}
    const cur=storedStop(tk),lastEv=h.length?h[h.length-1].ev:'';
    const adjPending=lastEv==='adjust'&&isN(cur)&&c.v>cur*1.05;
-   if(!adj[tk]&&!adjPending&&(!isN(cur)||c.v>cur+1e-9)){h.push({d,v:c.v,txt:c.txt,ev:isN(cur)?'raise':'open'});n++}}
+   const belowMkt=!(px(tk)>0)||c.v<px(tk);
+   if(!adj[tk]&&!adjPending&&belowMkt&&(!isN(cur)||c.v>cur+1e-9)){h.push({d,v:c.v,txt:c.txt,ev:isN(cur)?'raise':'open'});n++}}
   else if(h.length&&h[h.length-1].v!=null){h.push({d,v:null,txt:'المركز مغلق',ev:'closed'});n++}
   if(!h.length)delete S.stopHist[tk]});
  if(n){delete S.stops;save()}return n}
@@ -2026,7 +2036,9 @@ function wire(a,b,c){
   const row=[t,n,sc,pr,0,pr*.9,pr,pr*1.15,50,50,50,50,[0,0,0],50,1,2.5,1,10,10,0,1,pr*.92,pr*1.07,pr*1.14,1];S.extra.push(row);save();RAW.push(row);ST[t]=mkST(row);m.innerHTML='<b class="g">اتضاف '+t+'.</b> كمل بياناته من كارت البيانات المالية.';route()};
  document.querySelectorAll('[data-del]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=a.dataset.del;S.extra=S.extra.filter(r=>r[0]!=t);delete S.over[t];save();location.reload()});
  if($('#svt'))$('#svt').onclick=()=>{const tk=$('#tk').value,ty=$('#ty').value,qty=+$('#qty').value,prc=+$('#prc').value,dt=$('#dt').value;if(!qty||!prc){m.textContent='اكتب الكمية والسعر';return}
-  if(ty=='شراء'){const fee=+($('#fee')?$('#fee').value:0);S.lots.push(Object.assign({id:S.nextId++,tk,date:dt,qty,price:prc,rem:qty},fee>0?{fee}:{}));save();m.innerHTML='<b class="g">تم تسجيل الدفعة.</b> يُحسب قفلها من تاريخ الشراء.'}
+  if(ty=='شراء'){const fee=+($('#fee')?$('#fee').value:0);const z0=(typeof stopSet=='function')?stopSet(tk):null,x0=getRC()[tk];
+   const stop0=z0&&isN(z0.effective)?z0.effective:null,tgt0=z0&&isN(z0.target)?z0.target:null,rr0=(stop0!=null&&tgt0!=null&&prc>stop0)?(tgt0-prc)/(prc-stop0):null;
+   S.lots.push(Object.assign({id:S.nextId++,tk,date:dt,qty,price:prc,rem:qty},fee>0?{fee}:{}),{stop0,rr0});save();m.innerHTML='<b class="g">تم تسجيل الدفعة.</b> يُحسب قفلها من تاريخ الشراء.'}
   else{const ls=S.lots.filter(l=>l.tk==tk&&l.rem>0).sort((x,y)=>x.date.localeCompare(y.date));let need=qty;const avail=ls.filter(lotSellable).reduce((s,l)=>s+l.rem,0);
    if(avail<qty){m.innerHTML=`<b class="r">مرفوض:</b> المتاح للبيع ${avail} سهم فقط (باقي الدفعات مقفولة).`;return}
    let cost=0;for(const l of ls){if(!need)break;if(!lotSellable(l))continue;const t=Math.min(need,l.rem);l.rem-=t;need-=t;cost+=t*lotCost(l)}
