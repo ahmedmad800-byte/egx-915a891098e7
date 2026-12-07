@@ -1147,12 +1147,14 @@ function autoRebaseStops(){
  if(Object.keys(flags).length)S.caFlags=Object.assign({},S.caFlags,flags);
  return {applied,flags,reb};
 }
-function commitStops(){if(typeof LIVE!=='undefined'&&LIVE)return 0;const d=calDates().slice(-1)[0];S.stopHist=S.stopHist||{};
+function commitStops(){if(typeof LIVE!=='undefined'&&LIVE)return 0;const d=calDates().slice(-1)[0],_bl=barDates(),_td=[TODAY.getFullYear(),String(TODAY.getMonth()+1).padStart(2,'0'),String(TODAY.getDate()).padStart(2,'0')].join('-'),_cal=calDates(),_lc=_cal.filter(x=>x<_td).slice(-1)[0]||_cal.slice(-1)[0],_sync=!!(_lc&&_bl.length&&_bl[_bl.length-1]>=_lc);S.stopHist=S.stopHist||{};
  const rb=autoRebaseStops();let n=rb.applied;
  const adj=applyCorpActions();
  Object.keys(ST).forEach(tk=>{const h=S.stopHist[tk]=S.stopHist[tk]||[],c=stopCalc(tk),old=storedStop(tk);
   if(c.owned){if(!h.length&&isN((S.stops||{})[tk])){h.push({d:'legacy',v:S.stops[tk],txt:'منقول من الحفظ القديم',ev:'seed'});n++}
    const cur=storedStop(tk),lastEv=h.length?h[h.length-1].ev:'';
+   if(h.length===1&&h[0].ev==='open'&&h[0].d===d&&isN(c.v)&&Math.abs(c.v-h[0].v)>1e-9){h[0]={d,v:c.v,txt:c.txt,ev:'open'};n++;return}
+   if(!_sync)return;
    const adjPending=lastEv==='adjust'&&isN(cur)&&c.v>cur*1.05;
    const belowMkt=!(px(tk)>0)||c.v<px(tk);
    if(!adj[tk]&&!rb.reb[tk]&&!adjPending&&belowMkt&&(!isN(cur)||c.v>cur+1e-9)){h.push({d,v:c.v,txt:c.txt,ev:isN(cur)?'raise':'open'});n++}}
