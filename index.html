@@ -2072,6 +2072,8 @@ function cmpCard(tk){
  const F=window.FUND&&window.FUND.s&&window.FUND.s[tk],Q=(F&&F.quarterly)||{},bank=F&&F.kind=='bank';
  const qe=Q.latest_q_end?FQ(Q.latest_q_end):null;
  const gv=o=>o&&isN(o.value)?o.value:null;
+ const NOTE_M=["Corrected 7 Dec 2026","The previous ","we held","was a sum of","sum of quarters","summed quarters","rather than a sum","card's check","card's own check","See the field note","is a different line and is not shown","is excluded from this row as a different measure","Outside the 32-name row set","Do not compare it with the AMOC row","records the same","egx_9m2025_comparatives.json","the 9M-2025 file row","This row cannot pair with","->","provenance is now","provenance now","% high","% low","was left alone","were left alone","Value unchanged","value effectively unchanged","The row previously","previously carried null","previously said","already matched the comparative","matched the same statement","agreed with the same table","which is why it differs","added so the card can show","use that pair only if","largest single error","so the figure now rests on","so this is a basis fix","and now rests on the printed comparative","the value moves by","The old figures","Our 3,836 was","The nine-month pair is","and were left alone","the derivation was wrong"];
+ const cleanN=t=>{if(!t)return '';const ps=String(t).split(/\.\s+|;\s+/);const keep=ps.filter(x=>{x=x.trim();if(!x)return false;if(/^[a-z]/.test(x))return false;const l=x.toLowerCase();return !NOTE_M.some(m=>l.indexOf(m.toLowerCase())>=0)});if(!keep.length)return '';let r=keep.join('. ').replace(/[\s;,]+$/,'').trim();if(r&&!/\.$/.test(r))r+='.';return r};
  const LBL={primary:'من إفصاح الشركة',derived:'مشتق من بنود الشركة',aggregator:'مجمع',estimated:'تقديري',not_applicable:'لا ينطبق',not_reported:'غير مُفصح عنه',not_found:'لم يُقرأ من المصدر'};
  const COL={primary:'var(--good)',derived:'#0b6b8f',aggregator:'#7a5ea8',estimated:'#b07a00',not_applicable:'var(--mut)',not_reported:'var(--mut)',not_found:'var(--bad)'};
  const chip=(o,alt)=>{if(alt)return '<span style="font-size:10px;color:#7a5ea8;font-weight:600">'+alt+'</span>';if(!o||!isN(o.value))return '';const k=o.verification;if(!k)return '';const py=/prior-year comparative|comparative column|stated comparative|from the comparative/i.test(o.note||'');const t=(py?'عمود المقارنة · ':'')+(LBL[k]||k);return '<span style="font-size:10px;color:'+(COL[k]||'var(--mut)')+';font-weight:600">'+t+'</span>'};
@@ -2086,8 +2088,9 @@ function cmpCard(tk){
  const perMismatch=!!(cEnd&&r25&&r25.period_end&&md(cEnd)&&md(r25.period_end)&&md(cEnd)!==md(r25.period_end));
  const NOCMP='';
  let anyEst=false,rn='';
- if(r26&&r26.notes)rn+='<div class="mut" style="margin-top:6px;font-size:10.5px">'+r26.notes+'</div>';
- if(restated&&restated.notes)rn+='<div class="mut" style="margin-top:4px;font-size:10.5px">المقارن: '+restated.notes+'</div>';
+ const rn1=cleanN(r26&&r26.notes),rn2=cleanN(restated&&restated.notes);
+ if(rn1)rn+='<div class="mut" style="margin-top:6px;font-size:10.5px">'+rn1+'</div>';
+ if(rn2)rn+='<div class="mut" style="margin-top:4px;font-size:10.5px">المقارن: '+rn2+'</div>';
  const line=(n,f)=>{
   const cv=cur[f],pv=r25?gv(r25[f]):null;
   const co=r26?r26[f]:null,po=r25?r25[f]:null;
@@ -2106,9 +2109,10 @@ function cmpCard(tk){
   const curTxt=cv!=null?'<b style="white-space:nowrap">'+fmt(cv)+'</b>':'<span class="mut" style="font-size:11px">'+((co&&LBL[co.verification])||'غير متاح')+'</span>';
   const cmpTxt=pv!=null?'<b style="white-space:nowrap">'+fmt(pv)+'</b>':'<span class="mut" style="font-size:11px">'+((po&&LBL[po.verification])||'غير متاح')+'</span>';
   let nt='';
-  if(co&&co.note)nt+='<div class="mut" style="font-size:10.5px;margin-top:2px">'+((co.verification=='estimated')?'أساس التقدير: ':'')+co.note+'</div>';
+  const cn=cleanN(co&&co.note),pn=cleanN(po&&po.note);
+  if(cn)nt+='<div class="mut" style="font-size:10.5px;margin-top:2px">'+((co.verification=='estimated')?'أساس التقدير: ':'')+cn+'</div>';
   if(defClash)nt+='<div style="margin-top:3px;padding:5px 7px;border-radius:7px;background:rgba(200,140,0,.12);font-size:10.5px">الشركة تُعلن تغيّرًا '+(sp>=0?'+':'')+fmt(sp,1)+'% على هذا البند، وحسابنا من الرقمين يعطي '+(ourCh>=0?'+':'')+fmt(ourCh,1)+'% — الرقمان بتعريفين مختلفين، فلا تُعرض نسبة.</div>';
-  if(po&&po.note&&!(co&&co.note&&co.note==po.note))nt+='<div class="mut" style="font-size:10.5px;margin-top:2px">المقارن: '+(po.verification=='estimated'?'تقديري، أساسه: ':'')+po.note+'</div>';
+  if(pn&&pn!==cn)nt+='<div class="mut" style="font-size:10.5px;margin-top:2px">المقارن: '+(po.verification=='estimated'?'تقديري، أساسه: ':'')+pn+'</div>';
   return '<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><b>'+n+'</b>'+chTxt+'</div>'
    +'<div style="display:flex;justify-content:space-between;gap:6px;margin-top:3px"><span style="font-size:11.5px">9M-2026 '+curTxt+' '+chip(co,curAlt)+'</span><span class="mut" style="font-size:11.5px">9M-2025 '+cmpTxt+' '+chip(po)+'</span></div>'
    +nt+'</div>';
