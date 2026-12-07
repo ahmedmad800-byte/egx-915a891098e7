@@ -1,0 +1,1450 @@
+{
+  "meta": {
+    "title": "EGX 9M-2026 comparatives for the financials card",
+    "generated": "2026-12-07",
+    "scope": "32 names: the four holdings (ADIB, JUFO, MFPC, POUL) plus the 32-name Sharia-screened watchlist; holdings are inside the watchlist. Same names, same field names and same meta block as egx_9m2025_comparatives.json so the two files pair row for row.",
+    "period_definition": "9M-2026 = the nine-month period the company has actually reported for the current cycle, taken from the disclosure itself. Calendar-year filers: 1 Jan - 30 Sep 2026. June-year filers (CPCI, EGAL, MILS, MPCI): 1 Jul 2025 - 31 Mar 2026, the nine months of FY2025/26. CIRA (August year-end): 1 Sep 2025 - 31 May 2026. AMOC's 15 Nov 2026 consolidated disclosure states its period as 1 Jan - 30 Sep 2026, which does not fit the June year-end used for it in the 9M-2025 file; the row carries the disclosed period and flags the mismatch. period_start/period_end give the exact window used.",
+    "units": "EGP millions unless currency is USD (ORAS, VLMRA).",
+    "verification_levels": {
+      "primary": "read from the company's own disclosure (financial statements or earnings release)",
+      "derived": "computed from primary lines or a disclosed growth rate (banks' total operating income, gross profit from a stated margin)",
+      "aggregator": "a third-party summary of the disclosure (EGX disclosure summary, AskBorsa, Arab Finance/Zawya, NIBRA, RAYL) where the company's own filing could not be read in free machine-readable form; the comparative-period figure was checked against the 9M-2025 file wherever the source carried it",
+      "estimated": "figure is incomplete or derived from a reported percentage; see estimate_basis",
+      "not_found": "the company has published a current-period disclosure, but this line could not be read from it or from any free machine-readable source (the statement page is a scanned image); no value was invented"
+    },
+    "field_rules": "revenue = total revenue / operating revenue as reported (banks: total operating income). gross_profit = reported gross profit; null where the company does not report one (banks, contractors) or where it could not be read. operating_profit = reported operating profit/EBIT where disclosed, otherwise null: EGX releases usually report EBITDA instead, and EBITDA is not substituted. net_income_attributable = net profit attributable to shareholders where disclosed.",
+    "null_policy": "null with a verification of not_applicable / not_reported / not_found means the metric does not exist, is not disclosed, or could not be read for that company; no value was invented and no quarter was summed to fill a gap.",
+    "sources_note": "Free sources only. No personal or portfolio data was sent anywhere. source_date is the disclosure date where known, otherwise the date printed on the company document or its PDF creation date.",
+    "extra_rows": "One row beyond the 32 names: AMOC 9M-2025 restated (1 Jan - 30 Sep 2025), net profit only. It is taken from the prior-year comparative column of AMOC's 15 Nov 2026 consolidated disclosure, not from a filed nine-month statement, because the company moved to a December year-end and no filing covers that window. Use it only to pair against AMOC's 9M-2026 row; it does not pair with the AMOC row in egx_9m2025_comparatives.json, which covers 1 Jul 2024 - 31 Mar 2025 under the old June year-end."
+  },
+  "rows": [
+    {
+      "ticker": "ADIB",
+      "name_en": "Abu Dhabi Islamic Bank - Egypt",
+      "name_ar": "مصرف أبوظبي الإسلامي - مصر",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 22032.188,
+        "source_url": "https://www.adib.eg/media/102269/ADIBConsalidatedQ32026-English.pdf",
+        "source_name": "ADIB Egypt - condensed interim consolidated FS, 30 Sep 2026 (income statement, OCR of p.4)",
+        "source_date": "2026-11-01",
+        "verification": "derived",
+        "note": "Bank: revenue = total operating income = net income from funds 18,833.557 + net fees 2,397.220 + dividends 5.257 + net trading 796.154 (EGP mn)."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_applicable",
+        "note": "Bank: no gross profit line in the income statement."
+      },
+      "operating_profit": {
+        "value": 16517.828,
+        "source_url": "https://www.adib.eg/media/102269/ADIBConsalidatedQ32026-English.pdf",
+        "source_name": "ADIB Egypt FS 30 Sep 2026 (OCR)",
+        "source_date": "2026-11-01",
+        "verification": "primary",
+        "note": "Profit before tax."
+      },
+      "net_income_attributable": {
+        "value": 11570.794,
+        "source_url": "https://www.adib.eg/media/102269/ADIBConsalidatedQ32026-English.pdf",
+        "source_name": "ADIB Egypt FS 30 Sep 2026 (OCR)",
+        "source_date": "2026-11-01",
+        "verification": "primary",
+        "note": "Net profit attributable to shareholders; total net profit 11,597.694."
+      },
+      "net_income_total": 11597.694,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "AMIA",
+      "name_en": "Arab Moltaqa Investments",
+      "name_ar": "الملتقى العربي للاستثمارات",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 381.96,
+        "source_url": "https://www.mubasher.info/news/21589544/",
+        "source_name": "Mubasher report of the EGX statement, 26 Nov 2026 (consolidated)",
+        "source_date": "2026-11-26",
+        "verification": "aggregator",
+        "note": "Consolidated revenue 381.96, +19.57%; the same report gives net profit 664.31, matching the 664.3 below."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Same filing: gross profit not readable; no free machine-readable source carried it."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Same filing: no operating profit line readable."
+      },
+      "net_income_attributable": {
+        "value": 664.3,
+        "source_url": "https://raylcharts.com/results",
+        "source_name": "RAYL results log (EGX disclosure summary), 26 Nov 2026 entry",
+        "source_date": "2026-11-26",
+        "verification": "aggregator",
+        "note": "Consolidated net profit 664.3 vs 271.7 in 9M-2025; the comparative matches the 9M-2025 file exactly. Standalone net was 928.0."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "AMOC",
+      "name_en": "Alexandria Mineral Oils Company",
+      "name_ar": "الإسكندرية للزيوت المعدنية",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 6,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 43100,
+        "source_url": "https://www.arabfinance.com/en/news/newdetails/amoc-consolidated-sales-hit-egp-43-billion-in-nine-months",
+        "source_name": "Arab Finance: AMOC consolidated sales EGP 43.1B in 9 months",
+        "source_date": "2026-11-15",
+        "verification": "aggregator",
+        "note": "Consolidated sales 43.1bn."
+      },
+      "gross_profit": {
+        "value": 5640,
+        "source_url": "https://askborsa.com/en/company/AMOC/q3-2026",
+        "source_name": "AskBorsa summary of the 9M-2026 disclosure",
+        "source_date": "2026-11-15",
+        "verification": "aggregator",
+        "note": "Gross profit 5.64bn vs 1.86bn in 9M-2025."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "No operating profit line in the disclosure summary; the filing is a scanned image."
+      },
+      "net_income_attributable": {
+        "value": 3474.921,
+        "source_url": "https://6ix.com/news/alexandria-mineral-oils-company-amocca-reports-its-financial-results-consolidated-for-the-period-from-01012026-to-30092026",
+        "source_name": "EGX disclosure summary via 6ix, 15 Nov 2026",
+        "source_date": "2026-11-15",
+        "verification": "aggregator",
+        "note": "Net profit 3,474,921,150 vs 1,369,952,278; the disclosure states minority rights are taken into account."
+      },
+      "net_income_total": 3474.921,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": "Fiscal year changed: AMOC's last June-year filing was FY2024/25 (ended 30 Jun 2025). It then reported a Jul-Sep 2025 quarter and moved to calendar periods (Jan-Mar, Jan-Jun, Jan-Sep 2026), so no Jul 2025 - Mar 2026 nine-month statement exists. This row cannot pair with the 9M-2025 row's 1 Jul 2024 - 31 Mar 2025 window; that row would have to be restated to 1 Jan - 30 Sep 2025 (net 1.37bn) to pair."
+    },
+    {
+      "ticker": "ARCC",
+      "name_en": "Arabian Cement Company",
+      "name_ar": "العربية للأسمنت",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 9740,
+        "source_url": "https://www.nibranews.com/en/economy-en/295/",
+        "source_name": "NIBRA News 9M results round-up, 13 Nov 2026",
+        "source_date": "2026-11-13",
+        "verification": "aggregator",
+        "note": "Sales 9.74bn vs 8.8bn."
+      },
+      "gross_profit": {
+        "value": 3680,
+        "source_url": "https://askborsa.com/en/company/ARCC/q3-2026",
+        "source_name": "AskBorsa summary of the 9M-2026 disclosure",
+        "source_date": "2026-11-12",
+        "verification": "aggregator",
+        "note": "Gross profit 3.68bn vs 3.07bn."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "No operating profit line in the disclosure summary; the filing is a scanned image."
+      },
+      "net_income_attributable": {
+        "value": 3030,
+        "source_url": "https://www.nibranews.com/en/economy-en/295/",
+        "source_name": "NIBRA News 9M results round-up, 13 Nov 2026",
+        "source_date": "2026-11-13",
+        "verification": "aggregator",
+        "note": "Net profit 3.03bn, +20.3%; AskBorsa shows 3.04bn for the same period."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "BONY",
+      "name_en": "Bonyan for Development and Trade",
+      "name_ar": "بنيان للتنمية والتجارة",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 878.2,
+        "source_url": "https://bonyanegypt.com/files/Bonyan%20Earnings%20Release%20-%209M%202026%20-%20English%20-%2011112026.pdf",
+        "source_name": "Bonyan 9M 2026 earnings release (summary table)",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Total revenues 878.2 vs 598.1 in 9M-2025 (this release prints the prior year column first)."
+      },
+      "gross_profit": {
+        "value": 562.7,
+        "source_url": "https://bonyanegypt.com/files/Bonyan%20Earnings%20Release%20-%209M%202026%20-%20English%20-%2011112026.pdf",
+        "source_name": "Bonyan 9M 2026 earnings release",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Gross profit 562.7 vs 462.1."
+      },
+      "operating_profit": {
+        "value": 1808.3,
+        "source_url": "https://bonyanegypt.com/files/Bonyan%20Earnings%20Release%20-%209M%202026%20-%20English%20-%2011112026.pdf",
+        "source_name": "Bonyan 9M 2026 earnings release",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "EBIT 1,808.3 vs 2,553.2; the fall comes from the fair-value gain line, not operations."
+      },
+      "net_income_attributable": {
+        "value": 1267.8,
+        "source_url": "https://bonyanegypt.com/files/Bonyan%20Earnings%20Release%20-%209M%202026%20-%20English%20-%2011112026.pdf",
+        "source_name": "Bonyan 9M 2026 earnings release",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Net income 1,267.8 vs 1,805.1."
+      },
+      "net_income_total": 1267.8,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "CPCI",
+      "name_en": "Cairo Pharmaceuticals",
+      "name_ar": "القاهرة للأدوية والصناعات الكيماوية",
+      "period_label": "9M-2026",
+      "period_start": "2025-07-01",
+      "period_end": "2026-03-31",
+      "fiscal_year_end_month": 6,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 1830,
+        "source_url": "https://www.mubasher.info/news/4614329/",
+        "source_name": "Mubasher report of the EGX statement, 17 May 2026",
+        "source_date": "2026-05-17",
+        "verification": "aggregator",
+        "note": "Revenue 1.83bn, +20.62%, vs 1.52bn in the same nine months of FY2024/25; the comparative matches the 9M-2025 file."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Same filing: gross profit not readable."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Same filing: operating profit not readable."
+      },
+      "net_income_attributable": {
+        "value": 412.81,
+        "source_url": "https://numbstr.com/market/CPCI/results",
+        "source_name": "Numbstr, EGX disclosure record for 1 Jul 2025 - 31 Mar 2026",
+        "source_date": "2026-05-17",
+        "verification": "aggregator",
+        "note": "Net profit 412.81 vs 352.04; the comparative matches the 9M-2025 file exactly."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "EFID",
+      "name_en": "Edita Food Industries",
+      "name_ar": "إيديتا للصناعات الغذائية",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 19549.9,
+        "source_url": "https://irfiles.technologyverse.com/efid/Edita-3Q2026-Earnings-Release-E-v2.pdf",
+        "source_name": "Edita 3Q2026 earnings release, summary income statement",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Revenue 19,549.9 vs 14,740.6."
+      },
+      "gross_profit": {
+        "value": 6550.1,
+        "source_url": "https://irfiles.technologyverse.com/efid/Edita-3Q2026-Earnings-Release-E-v2.pdf",
+        "source_name": "Edita 3Q2026 earnings release",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Gross profit 6,550.1; margin 33.5%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (3,641.7), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 2437.9,
+        "source_url": "https://irfiles.technologyverse.com/efid/Edita-3Q2026-Earnings-Release-E-v2.pdf",
+        "source_name": "Edita 3Q2026 earnings release",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Net profit 2,437.9 vs 1,582.9."
+      },
+      "net_income_total": 2437.9,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "EFIH",
+      "name_en": "E-Finance for Digital and Financial Investments",
+      "name_ar": "إي فاينانس للاستثمارات المالية والرقمية",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 6283.3,
+        "source_url": "https://foudalens.com/disclosures/EFIH.CA/financial_statement/2026-11-12_297576_1.pdf",
+        "source_name": "eFinance 9M2026 earnings release (consolidated summary table)",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Total consolidated revenues 6,283.3 vs 4,966.1."
+      },
+      "gross_profit": {
+        "value": 3625.4,
+        "source_url": "https://foudalens.com/disclosures/EFIH.CA/financial_statement/2026-11-12_297576_1.pdf",
+        "source_name": "eFinance 9M2026 earnings release",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Gross profit 3,625.4; margin 57.7%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (3,186.8), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 2593.4,
+        "source_url": "https://foudalens.com/disclosures/EFIH.CA/financial_statement/2026-11-12_297576_1.pdf",
+        "source_name": "eFinance 9M2026 earnings release",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Net profit after NCI 2,593.4 vs 1,829.7; adjusted net profit 2,939.9 adds back ESOP expense."
+      },
+      "net_income_total": 2593.4,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "EGAL",
+      "name_en": "Egypt Aluminium",
+      "name_ar": "مصر للألومنيوم",
+      "period_label": "9M-2026",
+      "period_start": "2025-07-01",
+      "period_end": "2026-03-31",
+      "fiscal_year_end_month": 6,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 36730,
+        "source_url": "https://english.mubasher.info/markets/EGX/stocks/EGAL/news/",
+        "source_name": "Mubasher: Egypt Aluminum 9M-25/26 results",
+        "source_date": "2026-05-04",
+        "verification": "aggregator",
+        "note": "Sales 36.73bn, +14.56%."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Gross profit not carried by the sources found; the filing is a scanned image."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Operating profit not carried by the sources found."
+      },
+      "net_income_attributable": {
+        "value": 10440,
+        "source_url": "https://english.mubasher.info/markets/EGX/stocks/EGAL/news/",
+        "source_name": "Mubasher: Egypt Aluminum 9M-25/26 results",
+        "source_date": "2026-05-04",
+        "verification": "aggregator",
+        "note": "Net profit after tax 10.44bn, +6% vs 9.89bn; AskBorsa shows 10.45bn."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "ETEL",
+      "name_en": "Telecom Egypt",
+      "name_ar": "المصرية للاتصالات",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 93600,
+        "source_url": "https://ir.te.eg/ar/CorporateNews/PressRelease/10248/",
+        "source_name": "Telecom Egypt 9M 2026 press release (Arabic), key indicators",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Consolidated revenue EGP 93.6bn, +19%."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (43.1bn) and margins, not gross profit."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (43.1bn, +24%), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 24400,
+        "source_url": "https://ir.te.eg/ar/CorporateNews/PressRelease/10248/",
+        "source_name": "Telecom Egypt 9M 2026 press release",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Net profit after tax EGP 24.4bn, +44%, margin 26%; the release does not split out the NCI share."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "FAIT",
+      "name_en": "Faisal Islamic Bank of Egypt",
+      "name_ar": "بنك فيصل الإسلامي المصري",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Bank: total operating income not readable from the consolidated filing (scanned image); no free machine-readable source carried it."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_applicable",
+        "note": "Bank: no gross profit line."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Bank: profit before tax not readable from a free machine-readable source."
+      },
+      "net_income_attributable": {
+        "value": 7500,
+        "source_url": "https://numbstr.com/market/FAIT/results",
+        "source_name": "Numbstr, EGX disclosure record for 1 Jan - 30 Sep 2026 (standalone)",
+        "source_date": "2026-11-26",
+        "verification": "aggregator",
+        "note": "Standalone net profit 7.50bn vs 2.47bn (+203.5%). Standalone is the basis of the 9M-2025 file row (2,474), so this pairs with it. The consolidated figure is 8.30bn against a 2.72bn comparative; use that pair only if the 2025 row is restated to consolidated."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "JUFO",
+      "name_en": "Juhayna Food Industries",
+      "name_ar": "جهينة للصناعات الغذائية",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 27660,
+        "source_url": "https://www.arabianaisles.com/p/juhayna-s-nine-month-profit-rises-60-to-egp-2-03b-as-sales-climb-25",
+        "source_name": "Arabian Aisles: Juhayna 9M 2026 results",
+        "source_date": "2026-11-12",
+        "verification": "aggregator",
+        "note": "Net sales 27.66bn vs 22.14bn (+25%)."
+      },
+      "gross_profit": {
+        "value": 6650,
+        "source_url": "https://www.arabianaisles.com/p/juhayna-s-nine-month-profit-rises-60-to-egp-2-03b-as-sales-climb-25",
+        "source_name": "Arabian Aisles: Juhayna 9M 2026 results",
+        "source_date": "2026-11-12",
+        "verification": "aggregator",
+        "note": "Gross profit 6.65bn vs 4.82bn; AskBorsa shows the same 6.65bn."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Operating profit not carried by the sources found; the filing is a scanned image."
+      },
+      "net_income_attributable": {
+        "value": 2030,
+        "source_url": "https://www.arabianaisles.com/p/juhayna-s-nine-month-profit-rises-60-to-egp-2-03b-as-sales-climb-25",
+        "source_name": "Arabian Aisles: Juhayna 9M 2026 results",
+        "source_date": "2026-11-12",
+        "verification": "aggregator",
+        "note": "Consolidated net profit 2.03bn vs 1.27bn; the comparative matches the 9M-2025 file."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "LCSW",
+      "name_en": "Lecico Egypt",
+      "name_ar": "ليسيكو مصر",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 6972.748,
+        "source_url": "https://dashboard.lecicoegypt.com/public/new-is/public/uploads/reports/attachments/3q-2026-results-financial-statements-11152026113322.pdf",
+        "source_name": "Lecico Egypt condensed consolidated interim FS, 30 Sep 2026",
+        "source_date": "2026-11-15",
+        "verification": "primary",
+        "note": "Net sales 6,972.748 vs 5,742.557."
+      },
+      "gross_profit": {
+        "value": 1410.583,
+        "source_url": "https://dashboard.lecicoegypt.com/public/new-is/public/uploads/reports/attachments/3q-2026-results-financial-statements-11152026113322.pdf",
+        "source_name": "Lecico FS 30 Sep 2026",
+        "source_date": "2026-11-15",
+        "verification": "primary",
+        "note": "Gross profit 1,410.583 vs 1,404.933."
+      },
+      "operating_profit": {
+        "value": 650.812,
+        "source_url": "https://dashboard.lecicoegypt.com/public/new-is/public/uploads/reports/attachments/3q-2026-results-financial-statements-11152026113322.pdf",
+        "source_name": "Lecico FS 30 Sep 2026",
+        "source_date": "2026-11-15",
+        "verification": "primary",
+        "note": "Profit from operating activities 650.812 vs 688.781."
+      },
+      "net_income_attributable": {
+        "value": 242.612,
+        "source_url": "https://dashboard.lecicoegypt.com/public/new-is/public/uploads/reports/attachments/3q-2026-results-financial-statements-11152026113322.pdf",
+        "source_name": "Lecico FS 30 Sep 2026",
+        "source_date": "2026-11-15",
+        "verification": "primary",
+        "note": "Attributable to shareholders of the holding company 242.612; NCI 8.753."
+      },
+      "net_income_total": 251.364,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "MFPC",
+      "name_en": "Misr Fertilizers Production (MOPCO)",
+      "name_ar": "مصر لإنتاج الأسمدة - موبكو",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 27390,
+        "source_url": "https://egyptoil-gas.com/news/mopco-posts-56-rise-in-net-profit-in-9m-of-2026/",
+        "source_name": "Egypt Oil & Gas: MOPCO 9M 2026 results, 15 Nov 2026",
+        "source_date": "2026-11-15",
+        "verification": "aggregator",
+        "note": "Sales 27.39bn, +47%."
+      },
+      "gross_profit": {
+        "value": 14200,
+        "source_url": "https://egyptoil-gas.com/news/mopco-posts-56-rise-in-net-profit-in-9m-of-2026/",
+        "source_name": "Egypt Oil & Gas: MOPCO 9M 2026 results",
+        "source_date": "2026-11-15",
+        "verification": "aggregator",
+        "note": "Gross profit 14.20bn, +50%."
+      },
+      "operating_profit": {
+        "value": 12480,
+        "source_url": "https://egyptoil-gas.com/news/mopco-posts-56-rise-in-net-profit-in-9m-of-2026/",
+        "source_name": "Egypt Oil & Gas: MOPCO 9M 2026 results",
+        "source_date": "2026-11-15",
+        "verification": "aggregator",
+        "note": "Operating profit 12.48bn, +41%."
+      },
+      "net_income_attributable": {
+        "value": 12140,
+        "source_url": "https://egyptoil-gas.com/news/mopco-posts-56-rise-in-net-profit-in-9m-of-2026/",
+        "source_name": "Egypt Oil & Gas: MOPCO 9M 2026 results",
+        "source_date": "2026-11-15",
+        "verification": "aggregator",
+        "note": "Net profit after tax 12.14bn, +56%."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "MILS",
+      "name_en": "North Cairo Mills",
+      "name_ar": "مطاحن ومخابز شمال القاهرة",
+      "period_label": "9M-2026",
+      "period_start": "2025-07-01",
+      "period_end": "2026-03-31",
+      "fiscal_year_end_month": 6,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 861.18,
+        "source_url": "https://www.mubasher.info/news/4605559/",
+        "source_name": "Mubasher report of the EGX statement, 3 May 2026",
+        "source_date": "2026-05-03",
+        "verification": "aggregator",
+        "note": "Sales 861.18 vs 902.24 in the same nine months of FY2024/25; the comparative matches the 9M-2025 file exactly."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Same filing: gross profit not readable."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Same filing: operating profit not readable."
+      },
+      "net_income_attributable": {
+        "value": 33.923,
+        "source_url": "https://english.mubasher.info/news/4611401/North-Cairo-Mills-MILS-CA-Reports-Its-Financial-Results-for-The-Period-From-01-07-2025-to-31-03-2026/",
+        "source_name": "EGX disclosure summary via Mubasher, period 1 Jul 2025 - 31 Mar 2026",
+        "source_date": "2026-05-12",
+        "verification": "aggregator",
+        "note": "Net profit 33,922,976 vs 38,171,136; the comparative matches the 9M-2025 file."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "MTIE",
+      "name_en": "MM Group for Industry and International Trade",
+      "name_ar": "إم إم جروب للصناعة والتجارة",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 19356,
+        "source_url": "https://foudalens.com/disclosures/MTIE.CA/financial_statement/2026-11-16_298016_2.pdf",
+        "source_name": "MM Group 9M2026 earnings release, consolidated summary",
+        "source_date": "2026-11-16",
+        "verification": "primary",
+        "note": "Total revenue 19,356 vs 16,749."
+      },
+      "gross_profit": {
+        "value": 1816,
+        "source_url": "https://foudalens.com/disclosures/MTIE.CA/financial_statement/2026-11-16_298016_2.pdf",
+        "source_name": "MM Group 9M2026 earnings release",
+        "source_date": "2026-11-16",
+        "verification": "primary",
+        "note": "Gross profit 1,816 vs 1,759; margin 9.4%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (1,185), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 1079,
+        "source_url": "https://foudalens.com/disclosures/MTIE.CA/financial_statement/2026-11-16_298016_2.pdf",
+        "source_name": "MM Group 9M2026 earnings release",
+        "source_date": "2026-11-16",
+        "verification": "primary",
+        "note": "Net profit 1,079 vs 1,036."
+      },
+      "net_income_total": 1079,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "OLFI",
+      "name_en": "Obour Land for Food Industries",
+      "name_ar": "عبور لاند للصناعات الغذائية",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 10011.476,
+        "source_url": "https://foudalens.com/disclosures/OLFI.CA/other/2026-11-08_346816_n1abc55469e.pdf",
+        "source_name": "Obour Land 9M 2026 earnings release, income statement",
+        "source_date": "2026-11-08",
+        "verification": "primary",
+        "note": "Revenues 10,011.476 vs 8,204.003."
+      },
+      "gross_profit": {
+        "value": 2556.703,
+        "source_url": "https://foudalens.com/disclosures/OLFI.CA/other/2026-11-08_346816_n1abc55469e.pdf",
+        "source_name": "Obour Land 9M 2026 earnings release",
+        "source_date": "2026-11-08",
+        "verification": "primary",
+        "note": "Gross profit 2,556.703; margin 25.5%."
+      },
+      "operating_profit": {
+        "value": 1589.773,
+        "source_url": "https://foudalens.com/disclosures/OLFI.CA/other/2026-11-08_346816_n1abc55469e.pdf",
+        "source_name": "Obour Land 9M 2026 earnings release",
+        "source_date": "2026-11-08",
+        "verification": "primary",
+        "note": "EBIT 1,589.773 vs 1,027.933."
+      },
+      "net_income_attributable": {
+        "value": 770.975,
+        "source_url": "https://foudalens.com/disclosures/OLFI.CA/other/2026-11-08_346816_n1abc55469e.pdf",
+        "source_name": "Obour Land 9M 2026 earnings release",
+        "source_date": "2026-11-08",
+        "verification": "primary",
+        "note": "Net profit 770.975 vs 661.025; no NCI shown, so total = attributable."
+      },
+      "net_income_total": 770.975,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "ORAS",
+      "name_en": "Orascom Construction PLC",
+      "name_ar": "أوراسكوم كونستراكشون",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "USD",
+      "unit": "millions",
+      "revenue": {
+        "value": 4782.2,
+        "source_url": "https://orascom.com/wp-content/uploads/Q3-2026-Results-Press-Release.pdf",
+        "source_name": "Orascom Construction Q3 2026 results press release",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "USD: revenue 4,782.2mn in 9M 2026."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Contractor: no gross profit line disclosed."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (USD 333.1mn), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 218.0,
+        "source_url": "https://orascom.com/wp-content/uploads/Q3-2026-Results-Press-Release.pdf",
+        "source_name": "Orascom Construction Q3 2026 results press release",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "USD: net profit attributable to shareholders 218.0mn."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "ORWE",
+      "name_en": "Oriental Weavers",
+      "name_ar": "النساجون الشرقيون",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 21380,
+        "source_url": "https://shore.africa/2026/11/17/oriental-weavers-9m-profit-nears-50m/",
+        "source_name": "Shore Africa: Oriental Weavers 9M results, 17 Nov 2026",
+        "source_date": "2026-11-17",
+        "verification": "aggregator",
+        "note": "Net sales 21.38bn vs 19.46bn (+9.8%); the comparative matches the 9M-2025 file."
+      },
+      "gross_profit": {
+        "value": 2840,
+        "source_url": "https://askborsa.com/en/company/ORWE/q3-2026",
+        "source_name": "AskBorsa summary of the 9M-2026 disclosure",
+        "source_date": "2026-11-16",
+        "verification": "aggregator",
+        "note": "Gross profit 2.84bn vs 2.34bn."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Operating profit not carried by the sources found; the filing is a scanned image."
+      },
+      "net_income_attributable": {
+        "value": 2710,
+        "source_url": "https://askborsa.com/en/company/ORWE/q3-2026",
+        "source_name": "AskBorsa summary of the 9M-2026 disclosure",
+        "source_date": "2026-11-16",
+        "verification": "aggregator",
+        "note": "Net profit 2.71bn vs 1.76bn; the comparative matches the 9M-2025 file. Shore Africa reported 2.64bn against 1.66bn, a different comparative."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "POUL",
+      "name_en": "Cairo Poultry Company",
+      "name_ar": "القاهرة للدواجن",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 12105,
+        "source_url": "https://foudalens.com/disclosures/POUL.CA/financial_statement/2026-11-12_297436_3.pdf",
+        "source_name": "Cairo Poultry 9M26 earnings release",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Revenues 12,105, +1.1%."
+      },
+      "gross_profit": {
+        "value": 2339,
+        "source_url": "https://foudalens.com/disclosures/POUL.CA/financial_statement/2026-11-12_297436_3.pdf",
+        "source_name": "Cairo Poultry 9M26 earnings release",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Gross profit 2,339, -36.1%; GPM 19.3%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (1,310), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 1440,
+        "source_url": "https://foudalens.com/disclosures/POUL.CA/financial_statement/2026-11-12_297436_3.pdf",
+        "source_name": "Cairo Poultry 9M26 earnings release",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Net profit 1,440, -39.1%."
+      },
+      "net_income_total": 1440,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "MCQE",
+      "name_en": "Misr Cement - Qena",
+      "name_ar": "مصر للأسمنت - قنا",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 7900,
+        "source_url": "https://www.nibranews.com/en/economy-en/295/",
+        "source_name": "NIBRA News 9M results round-up, 13 Nov 2026",
+        "source_date": "2026-11-13",
+        "verification": "aggregator",
+        "note": "Sales 7.90bn vs 6.76bn."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Gross profit not carried by the sources found; the filing is a scanned image."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Operating profit not carried by the sources found."
+      },
+      "net_income_attributable": {
+        "value": 2290,
+        "source_url": "https://www.nibranews.com/en/economy-en/295/",
+        "source_name": "NIBRA News 9M results round-up, 13 Nov 2026",
+        "source_date": "2026-11-13",
+        "verification": "aggregator",
+        "note": "Profit 2.29bn, +34%."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "MPCI",
+      "name_en": "Memphis Pharmaceuticals",
+      "name_ar": "ممفيس للأدوية",
+      "period_label": "9M-2026",
+      "period_start": "2025-07-01",
+      "period_end": "2026-03-31",
+      "fiscal_year_end_month": 6,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 1390,
+        "source_url": "https://www.alnaharegypt.com/1176157",
+        "source_name": "Al-Nahar report of the EGX statement, May 2026",
+        "source_date": "2026-05-03",
+        "verification": "aggregator",
+        "note": "Revenue 1.39bn vs 1.09bn in the same nine months of FY2024/25; the comparative matches the 9M-2025 file."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Same filing: gross profit not readable."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Same filing: operating profit not readable."
+      },
+      "net_income_attributable": {
+        "value": 389,
+        "source_url": "https://askborsa.com/en/company/MPCI/q3-2026",
+        "source_name": "AskBorsa summary of the 9M FY2025/26 disclosure",
+        "source_date": "2026-05-24",
+        "verification": "aggregator",
+        "note": "Net profit 389 vs 376; the comparative matches the 9M-2025 file."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "PHDC",
+      "name_en": "Palm Hills Developments",
+      "name_ar": "بالم هيلز للتعمير",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 31796,
+        "source_url": "https://foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_2.pdf",
+        "source_name": "Palm Hills 9M 2026 business results release (Arabic), financial indicators table",
+        "source_date": "2026-11-16",
+        "verification": "primary",
+        "note": "Revenue 31,796 vs 25,549."
+      },
+      "gross_profit": {
+        "value": 11158,
+        "source_url": "https://foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_2.pdf",
+        "source_name": "Palm Hills 9M 2026 release",
+        "source_date": "2026-11-16",
+        "verification": "primary",
+        "note": "Gross profit 11,158; margin 35.1%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (6,943), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 3374,
+        "source_url": "https://foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_2.pdf",
+        "source_name": "Palm Hills 9M 2026 release",
+        "source_date": "2026-11-16",
+        "verification": "primary",
+        "note": "Net profit after tax and minority 3,374.105 vs 3,542.107; profit before tax and minority 5,141."
+      },
+      "net_income_total": 3374,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "RACC",
+      "name_en": "Raya Customer Experience",
+      "name_ar": "راية لخدمات مراكز الاتصالات",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 2601.419,
+        "source_url": "https://foudalens.com/disclosures/RACC.CA/other/2026-11-11_346998_n9d9726a8ba.pdf",
+        "source_name": "Raya Customer Experience 9M 2026 earnings release",
+        "source_date": "2026-11-10",
+        "verification": "primary",
+        "note": "Revenue 2,601.419 vs 2,046.322."
+      },
+      "gross_profit": {
+        "value": 1114.077,
+        "source_url": "https://foudalens.com/disclosures/RACC.CA/other/2026-11-11_346998_n9d9726a8ba.pdf",
+        "source_name": "Raya CX 9M 2026 earnings release",
+        "source_date": "2026-11-10",
+        "verification": "primary",
+        "note": "Gross profit 1,114.077; margin 42.8%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (618.278), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 253.187,
+        "source_url": "https://foudalens.com/disclosures/RACC.CA/other/2026-11-11_346998_n9d9726a8ba.pdf",
+        "source_name": "Raya CX 9M 2026 earnings release",
+        "source_date": "2026-11-10",
+        "verification": "primary",
+        "note": "Net profit 253.187 vs 223.421."
+      },
+      "net_income_total": 253.187,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "RMDA",
+      "name_en": "Tenth of Ramadan Pharmaceutical (Rameda)",
+      "name_ar": "العاشر من رمضان للصناعات الدوائية (راميدا)",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 1150,
+        "source_url": "https://ramedapharma-ir.com/wp-content/uploads/2026/11/Rameda-3Q-9M-ER.pdf",
+        "source_name": "Rameda 3Q/9M26 earnings release",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Revenues EGP 1,150mn in 9M26."
+      },
+      "gross_profit": {
+        "value": 576,
+        "source_url": "https://ramedapharma-ir.com/wp-content/uploads/2026/11/Rameda-3Q-9M-ER.pdf",
+        "source_name": "Rameda 3Q/9M26 earnings release",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Gross profit 576, +12%, margin 50.1%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA and gross profit, not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 340.404,
+        "source_url": "https://foudalens.com/disclosures/RMDA.CA/other/2026-11-11_346993_n5d34b4659a.pdf",
+        "source_name": "Rameda consolidated interim FS, 30 Sep 2026 (statement of comprehensive income)",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Attributable to shareholders of the parent 340.404; NCI -4.709; total 335.695."
+      },
+      "net_income_total": 335.695,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "SWDY",
+      "name_en": "Elsewedy Electric",
+      "name_ar": "السويدي إلكتريك",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 263033,
+        "source_url": "https://irfiles.technologyverse.com/swdy2/Elsewedy-Electric-ER-3Q2026-E-.pdf",
+        "source_name": "Elsewedy Electric 9M 2026 earnings release, consolidated highlights",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Revenues EGP 263,033mn, +31.7%."
+      },
+      "gross_profit": {
+        "value": 40768,
+        "source_url": "https://irfiles.technologyverse.com/swdy2/Elsewedy-Electric-ER-3Q2026-E-.pdf",
+        "source_name": "Elsewedy Electric 9M 2026 earnings release",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Gross profit EGP 40,768mn, +35.9%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (27,118), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 15296,
+        "source_url": "https://irfiles.technologyverse.com/swdy2/Elsewedy-Electric-ER-3Q2026-E-.pdf",
+        "source_name": "Elsewedy Electric 9M 2026 earnings release",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Net profit after minority EGP 15,296mn, +20.7%."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "TMGH",
+      "name_en": "Talaat Moustafa Group Holding",
+      "name_ar": "مجموعة طلعت مصطفى القابضة",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 47553.2,
+        "source_url": "https://talaatmoustafa.com/Upload/TMG%20Holding%209M26%20ER%20-%20EN%20-%20vF.pdf",
+        "source_name": "TMG Holding 9M 2026 earnings release, summary income statement",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Revenues 47,553.2 vs 38,316.6."
+      },
+      "gross_profit": {
+        "value": 14500.9,
+        "source_url": "https://talaatmoustafa.com/Upload/TMG%20Holding%209M26%20ER%20-%20EN%20-%20vF.pdf",
+        "source_name": "TMG Holding 9M 2026 earnings release",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Gross profit 14,500.9; margin 30.5%."
+      },
+      "operating_profit": {
+        "value": 19609.0,
+        "source_url": "https://talaatmoustafa.com/Upload/TMG%20Holding%209M26%20ER%20-%20EN%20-%20vF.pdf",
+        "source_name": "TMG Holding 9M 2026 earnings release",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Operating profit 19,609.0; margin 41.2%."
+      },
+      "net_income_attributable": {
+        "value": 15007.8,
+        "source_url": "https://talaatmoustafa.com/Upload/TMG%20Holding%209M26%20ER%20-%20EN%20-%20vF.pdf",
+        "source_name": "TMG Holding 9M 2026 earnings release",
+        "source_date": "2026-11-12",
+        "verification": "primary",
+        "note": "Net profit 15,007.8 vs 12,632.2."
+      },
+      "net_income_total": 15007.8,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "VLMRA",
+      "name_en": "Valmore Holding (ex Egypt Kuwait Holding)",
+      "name_ar": "فالمور القابضة (المصرية الكويتية سابقاً)",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "USD",
+      "unit": "millions",
+      "revenue": {
+        "value": 568,
+        "source_url": "https://irfiles.technologyverse.com/ekh/VLMR-ER-3Q26-vf.pdf",
+        "source_name": "Valmore 9M 2026 earnings release, group highlights",
+        "source_date": "2026-11-15",
+        "verification": "primary",
+        "note": "USD: revenues 568mn, +9.51%."
+      },
+      "gross_profit": {
+        "value": 182,
+        "source_url": "https://irfiles.technologyverse.com/ekh/VLMR-ER-3Q26-vf.pdf",
+        "source_name": "Valmore 9M 2026 earnings release",
+        "source_date": "2026-11-15",
+        "verification": "primary",
+        "note": "USD: group gross profit 182mn, +2.30%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports EBITDA (USD 218mn), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 88.4,
+        "source_url": "https://irfiles.technologyverse.com/ekh/VLMR-ER-3Q26-vf.pdf",
+        "source_name": "Valmore 9M 2026 earnings release",
+        "source_date": "2026-11-15",
+        "verification": "primary",
+        "note": "USD: attributable net profit 88.4mn; group net profit 109mn."
+      },
+      "net_income_total": 109,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "SAUD",
+      "name_en": "Al Baraka Bank - Egypt",
+      "name_ar": "بنك البركة - مصر",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 7423.443,
+        "source_url": "https://www.albaraka.com.eg/media/2gdmj5rb/condensedconsolidatedinterimfinancialstatementsat30september2026ar.pdf",
+        "source_name": "Al Baraka Bank Egypt condensed consolidated interim FS, 30 Sep 2026 (income statement)",
+        "source_date": "2026-11-17",
+        "verification": "derived",
+        "note": "Bank: revenue = total operating income = net income from yield 6,262.277 + net fees 886.343 + dividends 34.534 + net trading 196.869 + financial-investment gains 43.420."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_applicable",
+        "note": "Bank: no gross profit line in the income statement."
+      },
+      "operating_profit": {
+        "value": 4335.105,
+        "source_url": "https://www.albaraka.com.eg/media/2gdmj5rb/condensedconsolidatedinterimfinancialstatementsat30september2026ar.pdf",
+        "source_name": "Al Baraka Bank Egypt FS 30 Sep 2026",
+        "source_date": "2026-11-17",
+        "verification": "primary",
+        "note": "Profit before tax 4,335.105 vs 4,143.386."
+      },
+      "net_income_attributable": {
+        "value": 2948.879,
+        "source_url": "https://www.albaraka.com.eg/media/2gdmj5rb/condensedconsolidatedinterimfinancialstatementsat30september2026ar.pdf",
+        "source_name": "Al Baraka Bank Egypt FS 30 Sep 2026",
+        "source_date": "2026-11-17",
+        "verification": "primary",
+        "note": "Attributable to shareholders 2,948.879; NCI 25; total 2,948.904."
+      },
+      "net_income_total": 2948.904,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "CLHO",
+      "name_en": "Cleopatra Hospitals Group",
+      "name_ar": "مجموعة مستشفيات كليوباترا",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 6998,
+        "source_url": "https://alsaudiday.com/en/news/6354",
+        "source_name": "Al-Saudi Day: Cleopatra Hospitals 9M 2026 disclosure report, 7 Dec 2026",
+        "source_date": "2026-12-07",
+        "verification": "derived",
+        "note": "Revenue derived from the disclosed growth rate: 5,320 x 1.3155 = 6,998; the report states 'about EGP 7 billion'. The filing itself is a scanned image."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Gross profit not carried by the sources found; the filing is a scanned image."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Operating profit not carried by the sources found."
+      },
+      "net_income_attributable": {
+        "value": 647.8,
+        "source_url": "https://alsaudiday.com/en/news/6354",
+        "source_name": "Al-Saudi Day: Cleopatra Hospitals 9M 2026 disclosure report",
+        "source_date": "2026-12-07",
+        "verification": "aggregator",
+        "note": "Consolidated net profit 647.80 vs 838.92; the comparative matches the 9M-2025 file."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "CIRA",
+      "name_en": "CIRA Education",
+      "name_ar": "سيرا للتعليم",
+      "period_label": "9M-2026",
+      "period_start": "2025-09-01",
+      "period_end": "2026-05-31",
+      "fiscal_year_end_month": 8,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 4505.4,
+        "source_url": "https://irfiles.technologyverse.com/cira/CIRA-Earnings-9M26-E-vf.pdf",
+        "source_name": "CIRA 9M 2025/2026 earnings release, summary income statement",
+        "source_date": "2026-07-20",
+        "verification": "primary",
+        "note": "Revenues 4,505.4 vs 3,326.2."
+      },
+      "gross_profit": {
+        "value": 2860.6,
+        "source_url": "https://irfiles.technologyverse.com/cira/CIRA-Earnings-9M26-E-vf.pdf",
+        "source_name": "CIRA 9M 2025/2026 earnings release",
+        "source_date": "2026-07-20",
+        "verification": "primary",
+        "note": "Gross profit 2,860.6; margin 63.5%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_reported",
+        "note": "Release reports normalised EBITDA (2,403.1), not operating profit."
+      },
+      "net_income_attributable": {
+        "value": 1183.5,
+        "source_url": "https://irfiles.technologyverse.com/cira/CIRA-Earnings-9M26-E-vf.pdf",
+        "source_name": "CIRA 9M 2025/2026 earnings release",
+        "source_date": "2026-07-20",
+        "verification": "primary",
+        "note": "Normalised net profit 1,183.5 vs 620.8; the release does not show the unadjusted reported net profit. Excludes construction revenue and costs of new developments."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "ISPH",
+      "name_en": "Ibnsina Pharma",
+      "name_ar": "ابن سينا فارما",
+      "period_label": "9M-2026",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "fiscal_year_end_month": 12,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": 68063,
+        "source_url": "https://www.zawya.com/en/capital-markets/egypt-ibnsina-pharma-records-50-yoy-consolidated-profit-surge-in-9-months-2278068",
+        "source_name": "Zawya/Arab Finance: Ibnsina Pharma 9M 2026 results",
+        "source_date": "2026-11-16",
+        "verification": "aggregator",
+        "note": "Net sales 68.063bn vs 55.394bn; the comparative matches the 9M-2025 file. The company's own release quotes gross revenues of 70.9bn, a different line."
+      },
+      "gross_profit": {
+        "value": 5300,
+        "source_url": "https://www.sigma-cap.com/main/news_page_exact?newsId=46178957&newsType=MIST",
+        "source_name": "Ibnsina Pharma 9M26 consolidated results release (via Sigma Capital), 17 Nov 2026",
+        "source_date": "2026-11-17",
+        "verification": "aggregator",
+        "note": "Gross profit 5.3bn, +11.9%, margin 7.79%."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Operating profit not carried by the sources found; the statement pages are scanned images."
+      },
+      "net_income_attributable": {
+        "value": 908.835,
+        "source_url": "https://www.zawya.com/en/capital-markets/egypt-ibnsina-pharma-records-50-yoy-consolidated-profit-surge-in-9-months-2278068",
+        "source_name": "Zawya/Arab Finance: Ibnsina Pharma 9M 2026 results",
+        "source_date": "2026-11-16",
+        "verification": "aggregator",
+        "note": "Consolidated net profit attributable to the holding company 908.835 vs 605.843; the company release rounds to 909."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": null
+    },
+    {
+      "ticker": "AMOC",
+      "name_en": "Alexandria Mineral Oils Company",
+      "name_ar": "الإسكندرية للزيوت المعدنية",
+      "period_label": "9M-2025 restated (comparative in the 15 Nov 2026 filing)",
+      "period_start": "2025-01-01",
+      "period_end": "2025-09-30",
+      "fiscal_year_end_month": 6,
+      "currency": "EGP",
+      "unit": "millions",
+      "revenue": {
+        "value": null,
+        "verification": "not_found",
+        "note": "The comparative column of the 15 Nov 2026 disclosure prints net profit only; revenue for 1 Jan - 30 Sep 2025 is not in any free readable source (the Nov 2025 filing is a scanned image)."
+      },
+      "gross_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Not printed in the comparative column; no free readable source for 1 Jan - 30 Sep 2025 gross profit."
+      },
+      "operating_profit": {
+        "value": null,
+        "verification": "not_found",
+        "note": "Not printed in the comparative column; AMOC's filings report EBITDA rather than operating profit."
+      },
+      "net_income_attributable": {
+        "value": 1369.952,
+        "source_url": "https://6ix.com/news/alexandria-mineral-oils-company-amocca-reports-its-financial-results-consolidated-for-the-period-from-01012026-to-30092026",
+        "source_name": "EGX disclosure summary via 6ix, 15 Nov 2026 (prior-year comparative column)",
+        "source_date": "2026-11-15",
+        "verification": "aggregator",
+        "note": "Restated from the comparative, not from a filed nine-month statement: 1,369,952,278 is the prior-year comparative printed in the 1 Jan - 30 Sep 2026 consolidated disclosure, and that disclosure states minority rights are taken into account. Numbstr records the same 1.37B as the comparison for the 9M-2026 row (+153.7%)."
+      },
+      "net_income_total": null,
+      "estimated": false,
+      "estimate_basis": null,
+      "notes": "Restated 2025 side of the AMOC pair, added so the card can show a like-for-like change: 3,474.921 vs 1,369.952 = +153.7%. Outside the 32-name row set. Do not compare it with the AMOC row in egx_9m2025_comparatives.json, which is 1 Jul 2024 - 31 Mar 2025 (net 1.10bn) under the old June year-end."
+    }
+  ]
+}
