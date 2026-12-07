@@ -1003,7 +1003,7 @@ function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.e
 
 // ---- الإجراء التنفيذي للمركز المملوك (منفصل عن التقييم التحليلي) ----
 // التقييم التحليلي = x.dec (الدرجة والتحليل، لا يتغير بسبب الوقف). الإجراء التنفيذي: كسر مؤكد بالإغلاق => تنبيه ومراجعة إلزامية مهما كانت الدرجة (قرار أحمد 5 ديسمبر 2:57 م)؛ لو التنفيذ متعذر تُعرض المراجعة مع سبب التعذر، ولا يصدر أمر بيع آلي.
-const BREAK_FUND='الكسر السعري لوحده مش سبب بيع: يبقى كسر حقيقي لو الأرباح نزلت، أو التوزيع اتخفض، أو الدين اتضاعف.';
+const BREAK_FUND='الكسر لوحده مش سبب بيع · يبقى حقيقي لو الأرباح نزلت أو التوزيع اتخفض أو الدين اتضاعف';
 function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null;const z=stopStatus(tk),an=x.dec,stale=!!(x.posBlocked&&x.posBlocked.some(b=>/قديمة/.test(b)));
  const base={analytic:an,stop:z.stop,close:z.close,closeDate:z.closeDate,sellable:z.sellable,q:z.q,state:z.state};
  const lastBar=(S.hist[tk]||[]).slice(-1)[0],age=lastBar?Math.max(0,workdays(pd(lastBar.d),(()=>{let d=new Date(TODAY);while(!isTrading(d))d.setDate(d.getDate()-1);return d})())-1):null;base.closeAge=age;
@@ -1945,9 +1945,9 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.l
  <div class="mut" style="font-size:11px;margin-top:6px">الأمان مش معناه إن السعر مش هينزل؛ معناه إن المخاطرة مقبولة ومفهومة بالنسبة للعائد المحتمل. والهدف بيتُراجع لو النتائج أو التقييم أو ظروف الشركة اتغيرت.</div>
  </details></div>`}
 function changeConds(tk){const x=getRC()[tk],p=position(tk),P=CF.P,ch=[];
- if(p&&x){ch.push('بيع إذا هبطت الدرجة الكلية تحت '+P.recSell);ch.push('تقليل إذا هبطت تحت '+P.recReduce+' أو تجاوز الوزن سقفه')}
+ if(p&&x){ch.push('بيع تحت '+P.recSell);ch.push('تقليل تحت '+P.recReduce+' أو فوق السقف')}
  else if(x){ch.push(x.dec==='شراء'?'يتراجع التأهل إذا نزلت الدرجة تحت '+P.recBuy:'يصبح مؤهلًا إذا بلغت الدرجة '+P.recBuy)}
- if(p){const z=stopStatus(tk);if(z&&z.stop!=null)ch.push('الوقف الفعّال '+fmt(z.stop)+((()=>{const c0=stopCalc(tk),ss=c0.supp;return ss?' (دعم '+ss.touches+' لمسة، آخر لمسة '+DMY(ss.lastDate)+')':''})())+': أي إغلاق تحته يفتح مراجعة إلزامية، والكسر لوحده مش سبب بيع')}
+ if(p){const z=stopStatus(tk);if(z&&z.stop!=null)ch.push('وقف '+fmt(z.stop)+((()=>{const c0=stopCalc(tk),ss=c0.supp;return ss?' · '+ss.touches+' لمسة · '+DMY(ss.lastDate).slice(0,5):''})())+' · الإغلاق تحته مراجعة')}
  return ch.slice(0,3)}
 function scoreCard(tk){const x=getRC()[tk];if(!x||!isN(x.J))return '';
  const W=[['فني',x.F,CF.wt[0]],['مالي',x.G,CF.wt[1]],['جاذبية السعر',x.H,CF.wt[2]],['أمان',x.I,CF.wt[3]]];
