@@ -960,7 +960,7 @@ function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.e
  const gate=isN(z.gateRR)?z.gateRR.toFixed(2):'غير متاح';
  let body=(differ?('الأصلي '+f(o)+(tr!=null?' · المتحرك '+f(tr):'')+'<div class="mut" style="font-weight:400">'):'<div class="mut" style="font-weight:400">')+role+'</div>';
  const p0=position(tk),lot0=p0&&p0.lots&&p0.lots.length?p0.lots[0]:null,rr0=lot0&&isN(lot0.rr0)?lot0.rr0.toFixed(2):null,st0=lot0&&isN(lot0.stop0)?f(lot0.stop0):null;
- if(z.owned){const _cn=(isN(reinfPx)&&z.effective>=reinfPx)?' · الوقف أعلى من سعر التعزيز فالتعزيز ملغى':'';body+='<div class="mut" style="font-weight:400">R:R الحالي (بالوقف الفعّال) '+cur+' · R:R عند الشراء '+(rr0!=null?'(مجمّد على الوقف الأصلي '+st0+') '+rr0:'غير مسجل — الصفقة قبل تسجيله')+_cn+'</div>'}
+ if(z.owned){body+='<div class="mut" style="font-weight:400">R:R الحالي (بالوقف الفعّال) '+cur+' · R:R عند الشراء '+(rr0!=null?'(مجمّد على الوقف الأصلي '+st0+') '+rr0:'غير مسجل — الصفقة قبل تسجيله')+'</div>'}
  return row('الوقف الفعّال',f(z.effective),body,'var(--r)')}
 
 // ---- الإجراء التنفيذي للمركز المملوك (منفصل عن التقييم التحليلي) ----
