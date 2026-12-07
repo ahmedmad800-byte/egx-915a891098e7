@@ -960,7 +960,7 @@ function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.e
  const gate=isN(z.gateRR)?z.gateRR.toFixed(2):'غير متاح';
  let body=(differ?('الأصلي '+f(o)+(tr!=null?' · المتحرك '+f(tr):'')+'<div class="mut" style="font-weight:400">'):'<div class="mut" style="font-weight:400">')+role+'</div>';
  const p0=position(tk),lot0=p0&&p0.lots&&p0.lots.length?p0.lots[0]:null,rr0=lot0&&isN(lot0.rr0)?lot0.rr0.toFixed(2):null,st0=lot0&&isN(lot0.stop0)?f(lot0.stop0):null;
- if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي (بالوقف الفعّال) '+cur+' · R:R عند الشراء '+(rr0!=null?'(مجمّد على الوقف الأصلي '+st0+') '+rr0:'غير مسجل — الصفقة قبل تسجيله')+'</div>';+(isN(reinfPx)&&z.effective>=reinfPx?' · الوقف أعلى من سعر التعزيز فالتعزيز ملغى':'')+'</div>';
+ if(z.owned){const _cn=(isN(reinfPx)&&z.effective>=reinfPx)?' · الوقف أعلى من سعر التعزيز فالتعزيز ملغى':'';body+='<div class="mut" style="font-weight:400">R:R الحالي (بالوقف الفعّال) '+cur+' · R:R عند الشراء '+(rr0!=null?'(مجمّد على الوقف الأصلي '+st0+') '+rr0:'غير مسجل — الصفقة قبل تسجيله')+_cn+'</div>'}
  return row('الوقف الفعّال',f(z.effective),body,'var(--r)')}
 
 // ---- الإجراء التنفيذي للمركز المملوك (منفصل عن التقييم التحليلي) ----
@@ -2063,7 +2063,9 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
  const zs0=stopStatus(tk),breach=!!own&&(zs0.state==='confirmed'||zs0.state==='intraday'||zs0.state==='blocked');
  if(breach){h+=row('الوقف مكسور',f(zs0.stop),'السعر '+f(price)+' تحت الوقف الفعّال · مفيش تعزيز ولا سعر دخول ولا هدف لحد ما يتحدث الدعم · راجع المركز','var(--r)');h+=stopSetRow(tk,row,f,stopFor(tk).txt,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
  else{
- if(pl.sup!=null){h+=row(own?'سعر التعزيز':'منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01 · <b style="color:'+gCol((price-pl.reinf)/price<=0.03?'good':(price-pl.reinf)/price<=0.08?'warn':null)+'">'+((price-pl.reinf)/price<=0.03?'السعر قريب منه':(price-pl.reinf)/price<=0.08?'بعيد شوية':'بعيد')+'</b>'+((own&&(()=>{const q=stopFor(tk).v;return q>=pl.reinf?' · <b class="r">غير صالح: أدنى من وقف الخسارة المتحرك '+fmt(q)+'</b>':''})())||''),'var(--bl)');
+ if(pl.sup!=null){const _q=own?stopFor(tk).v:null,_bad=own&&isN(_q)&&isN(pl.reinf)&&_q>=pl.reinf;
+  if(_bad)h+=row('سعر التعزيز','<b style="color:var(--neu)">لا يوجد سعر تعزيز صالح</b>','المستوى المحسوب من الدعم واقع عند وقف الخسارة المتحرك '+f(_q)+' أو تحته، فمش صالح للتنفيذ ومش معروض كسعر · التعزيز بيتفتح لما الوقف يبعد أو السعر ينزل','var(--neu)');
+  else h+=row(own?'سعر التعزيز':'منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01 · <b style="color:'+gCol((price-pl.reinf)/price<=0.03?'good':(price-pl.reinf)/price<=0.08?'warn':null)+'">'+((price-pl.reinf)/price<=0.03?'السعر قريب منه':(price-pl.reinf)/price<=0.08?'بعيد شوية':'بعيد')+'</b>','var(--bl)');
   if(own){const t=stopFor(tk);h+=stopSetRow(tk,row,f,t.txt,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}else{h+=row('وقف الخسارة',f(pl.stop),'الدعم المعتمد '+f(pl.sup)+' ('+pl.supN+' ارتداد) · '+pl.supSrc,'var(--r)');h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}}
  else if(pl.unc){h+=row((own?'سعر التعزيز':'منطقة الاهتمام')+' <span class="est">غير مؤكد</span>',f(pl.unc.reinf),'أقرب دعم محتمل '+f(pl.unc.lv)+' ('+pl.unc.n+' ارتداد)','var(--bl)');if(!own)h+=row('مستوى تحت دعم غير مؤكد <span class="est">مش وقف</span>',f(pl.unc.stop),'دعم محتمل '+f(pl.unc.lv)+' ('+pl.unc.n+' ارتداد) · مفيش دعم مؤكد (ارتدادان على الأقل) · الرقم ده مش وقف فعّال ومش بيفتح كسر وقف: مفيش مركز في السهم فمفيش وقف شغّال','var(--bl)')}
  else h+=row('الدعم','لا يوجد','لا دعم مؤكد ولا مرشح تحت السعر','var(--neu)');
