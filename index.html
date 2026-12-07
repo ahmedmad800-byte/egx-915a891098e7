@@ -1940,11 +1940,11 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.l
    const a=(band?okT:noT)+' — '+(dd!=null?'السعر '+L(fmt(dd,1)+'%')+' تحت متوسط التكلفة بعد التوزيعات (المطلوب '+L(fmt(CF.P.boost*100,0)+'%')+')':'مفيش متوسط تكلفة مسجل');
    const b=(rv.ok?okT:noT)+' — '+(rv.ok?'الإغلاق '+L(fmt(rv.close))+' فوق آخر قمة هابطة '+L(fmt(rv.lh))+(rv.lhDate?' بتاريخ '+DMY(rv.lhDate):''):(rv.lh!=null?'الإغلاق '+L(fmt(rv.close))+' لسه تحت آخر قمة هابطة '+L(fmt(rv.lh))+(rv.lhDate?' بتاريخ '+DMY(rv.lhDate):''):rv.note));
    const gr=revGrowthLatest(tk),gok=!!(gr&&gr.v>0);
-   const c3=(gok?okT:(gr?'<b style="color:var(--am)">غير متحقق</b>':'<b style="color:var(--mut)">غير متاح</b>'))+' — '+(gr?'نمو الإيرادات '+L(fmt(gr.v*100,1)+'%')+' ('+gr.lab+')':'مفيش إفصاح ربع سنوي كافي');
+   const c3=(gok?okT:(gr?'<b style="color:var(--am)">غير متحقق</b>':'<b style="color:var(--mut)">غير متاح</b>'))+' — '+(gr?'نمو الإيرادات '+L(fmt(gr.v*100,2)+'%')+' ('+gr.lab+')':'مفيش إفصاح ربع سنوي كافي');
    const missList=[];if(!band)missList.push('السعر لسه مش تحت المتوسط بـ '+L(fmt(CF.P.boost*100,0)+'%'));if(!rv.ok)missList.push('مفيش إغلاق مؤكد فوق آخر قمة هابطة');if(!gok)missList.push(gr?'نمو الإيرادات مش موجب':'نمو الإيرادات غير متاح');
    const miss=missList.length?('الناقص دلوقتي: '+missList.join(' · ')):'التلاتة متحققين';
    return '<div style="margin:2px 0 8px;padding:8px;border:1px solid var(--line);border-radius:8px">'
-    +'<div class="mut" style="font-size:11px;margin-bottom:4px">شرطا التعزيز لازم يتحققوا الاتنين مع بعض، والسعر لوحده مش كفاية:</div>'
+    +'<div class="mut" style="font-size:11px;margin-bottom:4px">التعزيز محتاج تلات شروط مع بعض، والسعر لوحده مش كفاية:</div>'
     +'<div style="font-size:11.5px;margin-top:2px">١. '+a+'</div>'
     +'<div style="font-size:11.5px;margin-top:2px">٢. '+b+'</div>'
     +'<div style="font-size:11.5px;margin-top:2px">٣. '+c3+'</div>'
