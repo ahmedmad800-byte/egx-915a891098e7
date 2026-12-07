@@ -1539,7 +1539,7 @@ function attnCard(){const o=owned(),T=totals(),cap=(cfg().capStock||30),a=[],R=g
 
 /* ===== بيانات مالية إضافية (fundamentals.json) ===== */
 window.FUND=null;
-async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fundamentals.json',{cache:'no-store'});if(!r.ok)return;window.FUND=await r.json();RC=null;RCkey='';route()}catch(e){}}
+async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fundamentals.json',{cache:'no-store'});if(!r.ok)return;window.FUND=await r.json();try{const r2=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2025.json',{cache:'no-store'});if(r2.ok)window.CMP9M=await r2.json()}catch(e2){}RC=null;RCkey='';route()}catch(e){}}
 function fundCard(tk){return finTab(tk)}
 function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const fm=(v,f)=>!FNUM(v)?'—':f=='m'?(Math.abs(v)>=1000?L(fmt(v/1000,1)+' مليار'):L(fmt(v,0)+' مليون')):f=='x'?L(fmt(v,2)+'×'):L(fmt(v,1)+'%');
@@ -1975,7 +1975,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   const headTop=_i>0?head.slice(0,_i):head,headSeg=_i>0?head.slice(_i):'';
   return headTop+headSeg+decBlock(tk)+execBanner(tk)+gatesCard(tk)+detailsCard(tk)+tabs('an')};
  if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${L(Math.round(fx.score)+'%')}</b></div><div class="grid2"><div class="box"><span class="mut">اكتمال البنود</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">اكتمال الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}</div>`:'';
-  return head+fcard+finTab(tk)+finInfo(tk)+tabs('an')}
+  return head+cmpCard(tk)+fcard+finTab(tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){const v=rc0.val,L0=v&&isN(v.L)?v.L:s.fv.b,mos=(L0-price)/L0*100,pe=price/s.eps;
   const sc3=[['متحفظة',s.fv.c],['أساسية',s.fv.b],['متفائلة',s.fv.o]];
   return head+scoreCard(tk)+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">${price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'}</div></div>
@@ -2059,6 +2059,50 @@ function tqCard(tk){const q=tradeQuality(tk),c=q.cls=='منتظمة'?'var(--g)':
  <div class="mut">آخر إغلاق فعلي: ${q.lastD?DMY(q.lastD):'غير متاح'}${q.age!=null?' · عمره '+arSess(q.age):''}.</div>
  <div class="mut">${q.why}. الجلسات التي لا توجد فيها بيانات للسوق كله مستبعدة من المقام.</div>
  <div class="mut">جودة التداول تخفض الثقة المعروضة فقط: لا تغيّر الدرجة ولا أي قاعدة، ولا تستبعد السهم من التحليل.</div></div>`}
+
+const CMPV={primary:'من إفصاح الشركة',derived:'مشتق من بنود الشركة',aggregator:'مجمع (StockAnalysis)',estimated:'تقديري',not_applicable:'لا ينطبق',not_reported:'غير مفصح عنه'};
+const CMPCOL={primary:'var(--good)',derived:'var(--bl)',aggregator:'var(--am)',estimated:'var(--am)',not_applicable:'var(--neu)',not_reported:'var(--neu)'};
+function cmpCard(tk){
+ const C=window.CMP9M,row=C&&C.rows?(C.rows||[]).find(r=>r.ticker==tk):null;if(!row)return '';
+ const F=window.FUND&&window.FUND.s&&window.FUND.s[tk],Q=(F&&F.quarterly)||{},bank=F&&F.kind=='bank';
+ const bankNoRev=bank&&!isN(Q.revenue_ytd2026);
+ const curRev=isN(Q.revenue_ytd2026)?Q.revenue_ytd2026:null;
+ const curOp=isN(Q.ebit_ytd2026)?Q.ebit_ytd2026:(bank&&isN(Q.pretax_ytd2026)?Q.pretax_ytd2026:null),curNet=isN(Q.net_income_ytd2026)?Q.net_income_ytd2026:null;
+ const qe=Q.latest_q_end?FQ(Q.latest_q_end):null;
+ const md=x=>{const a=/(\d{1,2})[- ]([A-Za-z]{3})[- ](\d{4})/.exec(x||'');if(a){const M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(a[2].toLowerCase())+1;return M?a[1]+'-'+M:null}const b=/(\d{4})-(\d{2})-(\d{2})/.exec(x||'');return b?b[3]+'-'+b[2]:null};
+ const perMismatch=!!(Q.latest_q_end&&row.period_end&&md(Q.latest_q_end)&&md(row.period_end)&&md(Q.latest_q_end)!==md(row.period_end));
+ const num=v=>isN(v)?fmt(v):null;
+ const pctOf=(a,b)=>(isN(a)&&isN(b)&&b!==0)?(a/b-1)*100:null;
+ let anyEst=false;
+ const vb=o=>{const k=o&&o.verification;if(!k||!isN(o.value))return '';return '<span style="color:'+(CMPCOL[k]||'var(--mut)')+';font-weight:600">المقارن: '+CMPV[k]+'</span>'};
+ const line=(n,curVal,cmpObj,curWhy,notePre)=>{
+  const cv=cmpObj&&isN(cmpObj.value)?cmpObj.value:null,ch=perMismatch?null:pctOf(curVal,cv);
+  const est=cmpObj&&cmpObj.verification=='estimated';if(est)anyEst=true;
+  const curTxt=isN(curVal)?'<b style="white-space:nowrap">'+fmt(curVal)+'</b>':'<span class="mut">'+curWhy+'</span>';
+  const cmpTxt=cv!=null?'<b style="white-space:nowrap">'+fmt(cv)+'</b>':'<span class="mut">'+((cmpObj&&CMPV[cmpObj.verification])||'غير متاح')+'</span>';
+  const chTxt=ch!=null?'<b style="white-space:nowrap;color:'+(est?'var(--mut)':(ch>=0?'var(--good)':'var(--bad)'))+'">'+(ch>=0?'+':'')+fmt(ch,1)+'%'+(est?'*':'')+'</b>':'<span class="mut">'+(perMismatch?'فترة مختلفة':'—')+'</span>';
+  return '<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:6px"><b>'+n+'</b><span style="font-size:11px" class="mut">'+vb(cmpObj)+'</span></div>'
+   +'<div style="display:flex;justify-content:space-between;gap:6px;margin-top:3px"><span class="mut" style="font-size:11.5px">9M-2026 (مجمع)'+(qe?' حتى '+qe:'')+' '+curTxt+'</span><span class="mut" style="font-size:11.5px">9M-2025 '+cmpTxt+'</span><span style="font-size:11.5px">'+chTxt+'</span></div>'
+   +(cmpObj&&cmpObj.note?'<div class="mut" style="font-size:10.5px;margin-top:2px">'+(notePre||'')+(cmpObj.verification=='estimated'?'أساس التقدير: ':'')+cmpObj.note+'</div>':'')
+   +'</div>';
+ };
+ let h='';
+ h+=line('الإيرادات',curRev,row.revenue,bankNoRev?'لا بند إيرادات للبنك':'غير متاح من المصدر الحالي',bankNoRev?'تعريف مختلف: البنك لا يُفصح عن إيرادات بالمعنى التشغيلي، والمقارن هو إجمالي الدخل التشغيلي. ':'');
+ h+=line('إجمالي الربح',null,row.gross_profit,'غير متاح من المصدر الحالي');
+ h+=line('الربح التشغيلي',curOp,row.operating_profit,'غير متاح من المصدر الحالي');
+ h+=line('صافي الربح المنسوب للمساهمين',curNet,row.net_income_attributable,'غير متاح من المصدر الحالي');
+ let notes='';
+ if(row.estimated&&row.estimate_basis)notes+='<div class="mut" style="margin-top:6px">تقديري: '+row.estimate_basis+'</div>';
+ if(row.notes)notes+='<div class="mut" style="margin-top:4px">'+row.notes+'</div>';
+ return '<div class="card" style="margin-top:12px"><div class="h"><span>الأداء المالي · 9M-2026 مقابل 9M-2025</span></div>'
+  +'<div class="mut" style="margin-bottom:4px">'+(perMismatch?'المقارنة: '+row.period_start+' إلى '+row.period_end+' (فترة الشركة السابقة). الفترة الحالية من مجاميع ربعية تنتهي '+Q.latest_q_end+'.':'فترتان بنفس الطول من نفس الشركة: '+row.period_start+' إلى '+row.period_end+' للسنة السابقة، مقابل الفترة الحالية من مجاميع ربعية.')+' الأرقام بالمليون '+row.currency+'.</div>'
+  +(perMismatch?'<div style="margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">تنبيه: مدة الفترتين مختلفة، فلا تُحسب نسب تغيير. الرقمان معروضان كما هما من المصدر.</div>':'')
+  +h
+  +'<div class="mut" style="margin-top:8px;font-size:10.5px">العمود الحالي (مجمع) = مجموع الأرباع المنشورة من Mubasher، وليس إفصاح الشركة. العمود المقارن بمستوى تحققه الموضح بجوار كل بند. لا يُقارن ربع سنة بسنة كاملة، ولا تُستبدل فترة بأخرى، والفترتان بنفس الطول.</div>'
+  +(anyEst?'<div class="mut" style="margin-top:4px;font-size:10.5px">* التغيير المحسوب على رقم مقارن تقديري غير مكتمل لا يُقرأ كنمو حقيقي.</div>':'')
+  +notes+'</div>';
+}
+
 function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&&x.plan,s=ST[tk];if(!pl)return mode=='tech'?'':'<div class="card"><div class="h">مستويات إرشادية</div><div class="mut">لا تتوفر 400 جلسة كافية لحساب الدعم والمقاومة</div></div>';
  const f=v=>L(fmt(v)),pc=v=>L(pct((v-price)/price*100,1)),atrp=s.atr?s.atr/100:null;
  const row=(n,v,sub,c)=>`<div class="row"><div class="grow"><b>${n}</b><div class="mut">${sub}</div></div><div style="text-align:left"><b style="color:${c}">${v}</b></div></div>`;
