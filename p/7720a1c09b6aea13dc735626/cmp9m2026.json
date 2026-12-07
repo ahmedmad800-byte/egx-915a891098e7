@@ -1067,25 +1067,28 @@
       "currency": "EGP",
       "unit": "millions",
       "revenue": {
-        "value": 1150,
-        "source_url": "https://ramedapharma-ir.com/wp-content/uploads/2026/11/Rameda-3Q-9M-ER.pdf",
-        "source_name": "Rameda 3Q/9M26 earnings release",
+        "value": 3270.552,
+        "source_url": "https://foudalens.com/disclosures/RMDA.CA/other/2026-11-11_346993_n5d34b4659a.pdf",
+        "source_name": "Rameda consolidated interim FS, 30 Sep 2026, statement of profit or loss (p.5)",
         "source_date": "2026-11-11",
         "verification": "primary",
-        "note": "Revenues EGP 1,150mn in 9M26."
+        "note": "Revenues 3,270,551,608 for the nine months. Corrected 7 Dec 2026: the row previously carried 1,150, which is the three-month figure (1,149,750,640)."
       },
       "gross_profit": {
-        "value": 576,
-        "source_url": "https://ramedapharma-ir.com/wp-content/uploads/2026/11/Rameda-3Q-9M-ER.pdf",
-        "source_name": "Rameda 3Q/9M26 earnings release",
+        "value": 1651.451,
+        "source_url": "https://foudalens.com/disclosures/RMDA.CA/other/2026-11-11_346993_n5d34b4659a.pdf",
+        "source_name": "Rameda consolidated interim FS, 30 Sep 2026, statement of profit or loss (p.5)",
         "source_date": "2026-11-11",
         "verification": "primary",
-        "note": "Gross profit 576, +12%, margin 50.1%."
+        "note": "Gross profit 1,651,451,152 vs 1,389,151,311 in 9M2025, +18.9%. Corrected 7 Dec 2026: the previous 576 was the three-month gross profit, and the release's +12% is the Q3 change, not the nine-month one."
       },
       "operating_profit": {
-        "value": null,
-        "verification": "not_reported",
-        "note": "Release reports EBITDA and gross profit, not operating profit."
+        "value": 856.583,
+        "source_url": "https://foudalens.com/disclosures/RMDA.CA/other/2026-11-11_346993_n5d34b4659a.pdf",
+        "source_name": "Rameda consolidated interim FS, 30 Sep 2026, statement of profit or loss (p.5)",
+        "source_date": "2026-11-11",
+        "verification": "primary",
+        "note": "Operating profit 856,583,202 vs 770,691,432 in 9M2025. The statement does carry an operating profit line, so the previous null was wrong."
       },
       "net_income_attributable": {
         "value": 340.404,
@@ -1098,7 +1101,7 @@
       "net_income_total": 335.695,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": "Corrected 7 Dec 2026: revenue, gross profit and operating profit were three-month figures taken from the earnings release and are now the nine-month figures from the consolidated statement of profit or loss. The nine-month pair is revenue 3,270.552 vs 2,963.702, gross 1,651.451 vs 1,389.151, operating 856.583 vs 770.691."
     },
     {
       "ticker": "SWDY",
@@ -1210,17 +1213,20 @@
         "note": "USD: revenues 568mn, +9.51%."
       },
       "gross_profit": {
-        "value": 182,
+        "value": 182.436,
         "source_url": "https://irfiles.technologyverse.com/ekh/VLMR-ER-3Q26-vf.pdf",
-        "source_name": "Valmore 9M 2026 earnings release",
+        "source_name": "Valmore 9M 2026 earnings release, consolidated income statement",
         "source_date": "2026-11-15",
         "verification": "primary",
-        "note": "USD: group gross profit 182mn, +2.30%."
+        "note": "USD: group gross profit 182.436mn vs 178.332mn, +2.30%."
       },
       "operating_profit": {
-        "value": null,
-        "verification": "not_reported",
-        "note": "Release reports EBITDA (USD 218mn), not operating profit."
+        "value": 182.004,
+        "source_url": "https://irfiles.technologyverse.com/ekh/VLMR-ER-3Q26-vf.pdf",
+        "source_name": "Valmore 9M 2026 earnings release, consolidated income statement",
+        "source_date": "2026-11-15",
+        "verification": "primary",
+        "note": "USD: operating income 182.004mn vs 204.960mn in 9M2025 (-11.2%). The release does carry an operating income line; EBITDA was USD 218mn."
       },
       "net_income_attributable": {
         "value": 88.4,
@@ -1424,9 +1430,12 @@
         "note": "The comparative column of the 15 Nov 2026 disclosure prints net profit only; revenue for 1 Jan - 30 Sep 2025 is not in any free readable source (the Nov 2025 filing is a scanned image)."
       },
       "gross_profit": {
-        "value": null,
-        "verification": "not_found",
-        "note": "Not printed in the comparative column; no free readable source for 1 Jan - 30 Sep 2025 gross profit."
+        "value": 1860,
+        "source_url": "https://askborsa.com/en/company/AMOC/q3-2026",
+        "source_name": "AskBorsa summary of the 9M-2026 disclosure (prior-year comparative column)",
+        "source_date": "2026-11-15",
+        "verification": "aggregator",
+        "note": "Taken from the stated comparative, not from a filed statement: the disclosure's gross profit of 5.64bn is shown against 1.86bn for the same nine months of 2025 (+203.4%), which is the Jan - Sep 2025 window, not the old July - March one. Rounded to two decimals at source."
       },
       "operating_profit": {
         "value": null,
@@ -1444,7 +1453,7 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Restated 2025 side of the AMOC pair, added so the card can show a like-for-like change: 3,474.921 vs 1,369.952 = +153.7%. Outside the 32-name row set. Do not compare it with the AMOC row in egx_9m2025_comparatives.json, which is 1 Jul 2024 - 31 Mar 2025 (net 1.10bn) under the old June year-end."
+      "notes": "Restated 2025 side of the AMOC pair, added so the card can show a like-for-like change: net 3,474.921 vs 1,369.952 = +153.7%, gross 5,640 vs 1,860 = +203.4%. Outside the 32-name row set. Do not compare it with the AMOC row in egx_9m2025_comparatives.json, which is 1 Jul 2024 - 31 Mar 2025 (net 1.10bn) under the old June year-end."
     }
   ]
 }

@@ -2074,7 +2074,7 @@ function cmpCard(tk){
  const gv=o=>o&&isN(o.value)?o.value:null;
  const LBL={primary:'من إفصاح الشركة',derived:'مشتق من بنود الشركة',aggregator:'مجمع',estimated:'تقديري',not_applicable:'لا ينطبق',not_reported:'غير مُفصح عنه',not_found:'لم يُقرأ من المصدر'};
  const COL={primary:'var(--good)',derived:'#0b6b8f',aggregator:'#7a5ea8',estimated:'#b07a00',not_applicable:'var(--mut)',not_reported:'var(--mut)',not_found:'var(--bad)'};
- const chip=(o,alt)=>{if(alt)return '<span style="font-size:10px;color:#7a5ea8;font-weight:600">'+alt+'</span>';if(!o||!isN(o.value))return '';const k=o.verification;if(!k)return '';return '<span style="font-size:10px;color:'+(COL[k]||'var(--mut)')+';font-weight:600">'+(LBL[k]||k)+'</span>'};
+ const chip=(o,alt)=>{if(alt)return '<span style="font-size:10px;color:#7a5ea8;font-weight:600">'+alt+'</span>';if(!o||!isN(o.value))return '';const k=o.verification;if(!k)return '';const py=/prior-year comparative|comparative column|stated comparative|from the comparative/i.test(o.note||'');const t=(py?'عمود المقارنة · ':'')+(LBL[k]||k);return '<span style="font-size:10px;color:'+(COL[k]||'var(--mut)')+';font-weight:600">'+t+'</span>'};
  const md=x=>{const a=/(\d{1,2})[- ]([A-Za-z]{3})[- ](\d{4})/.exec(x||'');if(a){const M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(a[2].toLowerCase())+1;return M?('0'+a[1]).slice(-2)+'-'+('0'+M).slice(-2):null}const b=/(\d{4})-(\d{2})-(\d{2})/.exec(x||'');return b?b[3]+'-'+b[2]:null};
  let cur={revenue:gv(r26&&r26.revenue),gross_profit:gv(r26&&r26.gross_profit),operating_profit:gv(r26&&r26.operating_profit),net_income_attributable:gv(r26&&r26.net_income_attributable)};
  let curAlt='';
@@ -2091,7 +2091,7 @@ function cmpCard(tk){
  const line=(n,f)=>{
   const cv=cur[f],pv=r25?gv(r25[f]):null;
   const co=r26?r26[f]:null,po=r25?r25[f]:null;
-  if(cv==null&&pv==null)return '';
+  if(cv==null)return '';
   const est=(co&&co.verification=='estimated')||(po&&po.verification=='estimated');if(est)anyEst=true;
   let ch=(cv!=null&&pv!=null&&!perMismatch&&!NOCMP&&pv!==0)?(cv/pv-1)*100:null;
   const sp=(()=>{const m=co&&co.note?/([+-]\d+(?:\.\d+)?)\s*%/.exec(co.note):null;return m?parseFloat(m[1]):null})();
@@ -2130,6 +2130,7 @@ function cmpCard(tk){
   +h+rn
   +(NOCMP?'<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">'+NOCMP+'</div>':'')
   +(anyEst?'<div class="mut" style="margin-top:4px;font-size:10.5px">* رقم تقديري، أساسه مذكور أسفل البند، ولا يُقرأ التغيير المبني عليه كنمو حقيقي.</div>':'')
+  +(()=>{const ns=((C26&&C26.rows)||[]).filter(r=>!/restated/i.test(r.period_label||''));if(!ns.length)return '';const nOp=ns.filter(r=>!isN((r.operating_profit||{}).value)).length,nGp=ns.filter(r=>!isN((r.gross_profit||{}).value)).length;return '<div class="mut" style="margin-top:6px;font-size:10.5px">الصفوف التي لا قيمة لها في الجانب الحالي لا تُعرض أصلًا. الربح التشغيلي غير مُفصح عنه في '+nOp+' من '+ns.length+' اسمًا لأن إفصاحات البورصة تنشر EBITDA وليس الربح التشغيلي، وإجمالي الربح في '+nGp+' لأن البنك أو المقاول لا ينشر بندًا له أو لأن الإفصاح صورة ممسوحة لا تُقرأ. لا يُستبدل أي بند بتقدير ولا بمجاميع أرباع.</div>'})()
   +'<div class="mut" style="margin-top:8px;font-size:10.5px">العمودان من إفصاحات الشركة حيث توفّرت، وما لم يُقرأ من المصدر مذكور بسببه ولا يُقدّر ولا يُملأ من الأرباع. لا يُقارن ربع سنة بسنة كاملة، ولا تُستبدل فترة بأخرى.'+(perMismatch?' والفترتان مختلفتان كما هو موضح أعلاه.':'')+'</div>'
   +'</div>';
 }
