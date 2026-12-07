@@ -2211,7 +2211,7 @@ function btStockCard(tk){const T=window.BTR;if(!T)return '';const q=T.s&&T.s[tk]
 function More(sub,c){const back=`<a class="back" href="#/more">‹ المزيد</a>`;
  if(sub=='data')return DataPage(c,back);
  if(!sub)return `<div class="hd"><div class="t">المزيد</div><div class="s">الأدوات الإدارية والتحليلية</div></div><div class="card up menu">${MOREITEMS.map(i=>`<a href="#/more/${i[0]}"><div class="grow"><b>${i[1]}</b><div class="mut">${i[2]}</div></div><span class="mut">‹</span></a>`).join('')}</div><div class="note">النسخة الثانية · بياناتك ومخزنة على جهازك فقط · الأسهم المقدّرة عليها علامة «تقدير»</div>${tabs('more')}`;
- const it=MOREITEMS.find(i=>i[0]==sub),hd=`<div class="hd" style="padding-bottom:20px">${back}<div class="t">${it[1]}</div></div>`;
+ const it=MOREITEMS.find(i=>i[0]==sub);if(!it)return More('');const hd=`<div class="hd" style="padding-bottom:20px">${back}<div class="t">${it[1]}</div></div>`;
  if(sub=='issues')return IssuesPage(back);
  if(sub=='checks')return ChecksPage(hd);
  if(sub=='sources')return SourcesPage(hd);
