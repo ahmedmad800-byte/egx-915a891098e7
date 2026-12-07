@@ -2069,7 +2069,7 @@ function cmpCard(tk){
  const curRev=isN(Q.revenue_ytd2026)?Q.revenue_ytd2026:null;
  const curOp=isN(Q.ebit_ytd2026)?Q.ebit_ytd2026:(bank&&isN(Q.pretax_ytd2026)?Q.pretax_ytd2026:null),curNet=isN(Q.net_income_ytd2026)?Q.net_income_ytd2026:null;
  const qe=Q.latest_q_end?FQ(Q.latest_q_end):null;
- const md=x=>{const a=/(\d{1,2})[- ]([A-Za-z]{3})[- ](\d{4})/.exec(x||'');if(a){const M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(a[2].toLowerCase())+1;return M?a[1]+'-'+M:null}const b=/(\d{4})-(\d{2})-(\d{2})/.exec(x||'');return b?b[3]+'-'+b[2]:null};
+ const md=x=>{const a=/(\d{1,2})[- ]([A-Za-z]{3})[- ](\d{4})/.exec(x||'');if(a){const M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(a[2].toLowerCase())+1;return M?('0'+a[1]).slice(-2)+'-'+('0'+M).slice(-2):null}const b=/(\d{4})-(\d{2})-(\d{2})/.exec(x||'');return b?b[3]+'-'+b[2]:null};
  const perMismatch=!!(Q.latest_q_end&&row.period_end&&md(Q.latest_q_end)&&md(row.period_end)&&md(Q.latest_q_end)!==md(row.period_end));
  const num=v=>isN(v)?fmt(v):null;
  const pctOf=(a,b)=>(isN(a)&&isN(b)&&b!==0)?(a/b-1)*100:null;
@@ -2098,7 +2098,7 @@ function cmpCard(tk){
   +'<div class="mut" style="margin-bottom:4px">'+(perMismatch?'المقارنة: '+row.period_start+' إلى '+row.period_end+' (فترة الشركة السابقة). الفترة الحالية من مجاميع ربعية تنتهي '+Q.latest_q_end+'.':'فترتان بنفس الطول من نفس الشركة: '+row.period_start+' إلى '+row.period_end+' للسنة السابقة، مقابل الفترة الحالية من مجاميع ربعية.')+' الأرقام بالمليون '+row.currency+'.</div>'
   +(perMismatch?'<div style="margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">تنبيه: مدة الفترتين مختلفة، فلا تُحسب نسب تغيير. الرقمان معروضان كما هما من المصدر.</div>':'')
   +h
-  +'<div class="mut" style="margin-top:8px;font-size:10.5px">العمود الحالي (مجمع) = مجموع الأرباع المنشورة من Mubasher، وليس إفصاح الشركة. العمود المقارن بمستوى تحققه الموضح بجوار كل بند. لا يُقارن ربع سنة بسنة كاملة، ولا تُستبدل فترة بأخرى، والفترتان بنفس الطول.</div>'
+  +'<div class="mut" style="margin-top:8px;font-size:10.5px">العمود الحالي (مجمع) = مجموع الأرباع المنشورة من Mubasher، وليس إفصاح الشركة. العمود المقارن بمستوى تحققه الموضح بجوار كل بند. لا يُقارن ربع سنة بسنة كاملة، ولا تُستبدل فترة بأخرى.'+(perMismatch?' والفترتان مختلفتان في المدة كما هو موضح أعلاه.':' والفترتان بنفس الطول.')+'</div>'
   +(anyEst?'<div class="mut" style="margin-top:4px;font-size:10.5px">* التغيير المحسوب على رقم مقارن تقديري غير مكتمل لا يُقرأ كنمو حقيقي.</div>':'')
   +notes+'</div>';
 }
