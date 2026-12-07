@@ -1527,9 +1527,10 @@ function benchCard(ps){
  const behind=ow.filter(x=>isN(x.pct)&&x.pct<x.hur).length;
  return '<div class="card"><div class="h"><span>محفظتك مقابل العائد البديل</span><span class="mut" style="font-size:10.5px">'+L(cal)+' يوم</span></div>'
   +'<div style="text-align:center;margin:2px 0 10px"><div class="'+cls(port)+'" style="font-size:31px;font-weight:700;line-height:1.1">'+L(sg(port))+'</div><div class="mut" style="font-size:11px">بعد التكاليف، من '+DMY(d0)+'</div></div>'
+  +'<div class="mut" style="font-size:10px;margin:2px 0 0;text-align:start">العائد لنفس المدة · الفارق بالنقاط في الطرف</div>'
   +h
   +(ows?'<div class="mut" style="font-size:11px;margin:10px 0 2px">أسهمك، نفس الفترة</div>'+ows:'')
-  +(ow.length?'<div class="mut" style="font-size:10.5px;margin-top:6px">'+L(behind+' من '+ow.length)+' تحت البديل</div>':'')
+  +(ow.length?'<div class="mut" style="font-size:10.5px;margin-top:6px">'+L(String(behind))+' من '+L(String(ow.length))+' تحت البديل</div>':'')
   +'</div>';
 }
 
