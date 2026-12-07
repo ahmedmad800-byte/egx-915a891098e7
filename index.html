@@ -1496,61 +1496,43 @@ function capPlanCard(){
  if(!(tot>0))return '';
  const rt=v=>2*cf.commFixed+v*(2*cf.commPct+cf.stampBuy+cf.stampSell)/100;
  const floorN=min>0?Math.max(1,Math.floor(tot/min)):0;
- const perN=n=>{const per=tot/n;return '<div class="row" style="padding:4px 0"><div class="grow" style="font-size:12px">'+n+' أسهم</div><div style="font-size:12px">'+L(fmt(per,0))+' ج.م للمركز</div><div class="mut" style="font-size:11px;margin-right:8px">تكلفة الدورة '+L(fmt(rt(per)/per*100,2))+'%</div></div>'};
- const edit=(k,l,v)=>'<div class="row" style="padding:5px 0"><div class="grow" style="font-size:12px">'+l+'</div><b style="font-size:12px">'+L(fmt(v,0))+' ج.م</b><button class="btn" style="margin-right:6px;padding:2px 8px;font-size:11px" onclick="editCap(&quot;'+k+'&quot;)">تعديل</button></div>';
- const ns=[3,4,6,8];if(floorN&&ns.indexOf(floorN)<0)ns.push(floorN);
- return '<div class="card"><div class="h"><span>خطة رأس المال</span><span class="mut" style="font-size:10.5px">الأرقام قابلة للتعديل</span></div>'
-  +'<div class="mut" style="font-size:11px;margin-bottom:4px">النقد اللي بتخطط عليه من مكان واحد: الادخار السحابي عند الوسيط + النقد في المحفظة، والمتاح للشراء هو مجموعهما.</div>'
-  +edit('sav','الادخار السحابي في حساب الوسيط',c.sav)
-  +edit('wal','النقد في محفظة الوسيط',c.wal)
-  +edit('mon','الإضافة الشهرية',c.mon)
-  +'<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><div class="grow"><b>المتاح للشراء الآن</b></div><b>'+L(fmt(tot,0))+' ج.م</b></div>'
-  +'<div class="mut" style="font-size:11px;margin-top:4px">الحد الأدنى للمركز من نموذج التكاليف ('+L(fmt(cf.commFixed,2))+' ج.م ثابت لكل جانب + '+L(fmt(cf.commPct,2))+'% عمولة + دمغة): <b>'+L(fmt(min,0))+' ج.م</b>. أقل من كده التكلفة الثابتة تاكل أكثر من 0.7% من الصفقة.</div>'
-  +'<div class="mut" style="font-size:11px;margin-top:6px">لو '+L(fmt(tot,0))+' اتقسمت على:</div>'
-  +ns.map(perN).join('')
-  +'<div class="mut" style="font-size:11px;margin-top:6px">الحد الميكانيكي '+floorN+' اسمًا، وكل مركز عنده '+L(fmt(tot/Math.max(1,floorN),0))+' ج.م وتكلفة الدورة '+L(fmt(rt(tot/Math.max(1,floorN))/(tot/Math.max(1,floorN))*100,2))+'%. التكلفة هي اللي بتحدد العدد، مش المبلغ.</div>'
-  +'<div class="mut" style="font-size:10.5px;margin-top:4px">بالإضافة الشهرية '+L(fmt(c.mon,0))+' ج.م: مركز جديد بحجم '+L(fmt(tot/4,0))+' ج.م (عند 4 أسهم) '+(function(){const m=(tot/4)/Math.max(1,c.mon);return m<1.05?'كل شهر تقريبًا':(m<1.95?'كل شهرين تقريبًا':'كل '+L(fmt(m,1))+' شهر')})()+'.</div>'
-  +cashNote(c.wal)
+ const edit=(k,l,v)=>'<div class="row" style="padding:4px 0"><div class="grow" style="font-size:12.5px">'+l+'</div><b style="font-size:13px">'+L(fmt(v,0))+'</b><button class="btn" style="margin-inline-start:6px;padding:1px 7px;font-size:11px" onclick="editCap(&quot;'+k+'&quot;)">تعديل</button></div>';
+ const ns=[3,4,6];if(floorN&&ns.indexOf(floorN)<0)ns.push(floorN);
+ const rows=ns.map(n=>{const per=tot/n;return '<div class="row" style="padding:2px 0"><div class="grow" style="font-size:12.5px">'+n+' أسهم</div><b style="font-size:13px">'+L(fmt(per,0))+'</b><div class="mut" style="font-size:10.5px;min-width:54px;text-align:end">'+L(fmt(rt(per)/per*100,2)+'%')+'</div></div>'}).join('');
+ const cb=cashBalance(),dd=c.wal-cb;
+ return '<div class="card"><div class="h"><span>خطة رأس المال</span><span class="mut" style="font-size:10.5px">قابل للتعديل</span></div>'
+  +'<div style="text-align:center;margin:2px 0 10px"><div style="font-size:31px;font-weight:700;line-height:1.1">'+L(fmt(tot,0))+'</div><div class="mut" style="font-size:11px">متاح للشراء الآن</div></div>'
+  +edit('sav','ادخار سحابي',c.sav)+edit('wal','نقد المحفظة',c.wal)+edit('mon','إضافة شهرية',c.mon)
+  +'<div class="mut" style="font-size:11px;margin:8px 0 2px">أقل مركز '+L(fmt(min,0))+' ج.م · التكلفة في آخر عمود</div>'
+  +rows
+  +(Math.abs(dd)>=1?'<div class="mut" style="font-size:10.5px;margin-top:6px;color:var(--r)">رصيد المحفظة المسجل '+L(fmt(cb,2))+' · فرق '+L(fmt(Math.abs(dd),0))+'</div>':'')
   +'</div>';
 }
+
 function benchCard(ps){
  if(!ps.ok)return '';
- const R=ratesSrc();
- const d0=ps.days[0],d1=ps.days[ps.days.length-1];
+ const R=ratesSrc(),d0=ps.days[0],d1=ps.days[ps.days.length-1];
  const cal=Math.max(1,Math.round((pd(d1)-pd(d0))/86400000));
- const port=ps.twr[ps.twr.length-1],T=totals();
+ const port=ps.twr[ps.twr.length-1];
  const cls=x=>x>0?'g':(x<0?'r':'');
- const num=x=>isN(x)?`<b class="${cls(x)}">${L((x>0?'+':'')+fmt(x,2)+'%')}</b>`:'<b>—</b>';
- const row=(t,x,sub)=>`<div class="row" style="align-items:flex-start"><div class="grow"><div>${t}</div><div class="mut" style="font-size:10.5px">${sub}</div></div>${num(x)}</div>`;
+ const sg=x=>(x>0?'+':'')+fmt(x,2)+'%';
+ const hrow=(nm,rate,val)=>'<div class="row" style="padding:3px 0"><div class="grow" style="font-size:12.5px">'+nm+'</div><div class="mut" style="font-size:11.5px;margin-inline-end:6px">'+L(fmt(rate,2)+'%')+'</div><b class="'+cls(val)+'" style="font-size:13px">'+L(sg(val))+'</b><div class="mut" style="font-size:11px;min-width:52px;text-align:end">'+L(fmt(port-val,1))+'</div></div>';
  let h='';
- if(R){const cR=R.cert.rate*cal/365,tR=R.tbill.net*cal/365;
-  h+=row(`شهادة ${R.cert.bank} «${R.cert.name}» — ${L(fmt(R.cert.rate,2)+'%')} سنوي (توزيع شهري)`,cR,
-    `نفس الـ${L(cal)} يوم بسعر النهارده، نسبة بسيطة ${L(cal)}/365 — تقدير مش عائد متحقق · معلن ${DMY(R.cert.asof)} · الفارق ${L(fmt(port-cR,2))} نقطة`);
-  h+=row(`أذون خزانة ${R.tbill.days} يوم — ${L(fmt(R.tbill.net,2)+'%')} بعد الضريبة (${L(fmt(R.tbill.rate,2)+'%')} قبلها)`,tR,
-    `نفس الحساب بسعر مزاد ${DMY(R.tbill.auction)} — تقدير مش عائد متحقق · الفارق ${L(fmt(port-tR,2))} نقطة`);
- }else h+='<div class="mut">ملف أسعار الفائدة مش متاح، ومفيش رقم بديل بيتكتب بالإيد.</div>';
- let clb='';
- const CL=R&&R.cloud,clk='sharia',clRate=CL&&CL.rates?CL.rates[clk]:null;
- if(isN(clRate)&&clRate>0){const cR2=clRate*cal/365;
-  h+=row('ادخار سحابي متوافق مع الشريعة — '+L(fmt(clRate,2)+'%')+' سنوي',cR2,'العائد البديل اللي تقدر تنفذه من غير أي مجهود · نفس الـ'+L(cal)+' يوم من '+DMY(d0)+' وبسعر النهارده · الفارق '+L(fmt(port-cR2,2))+' نقطة');
-  const ow=owned().map(t=>{const p=position(t);const ds=(S.lots||[]).filter(l=>l.tk==t&&l.date).map(l=>l.date).sort();const dh=ds[0]||d0;const dys=Math.max(1,Math.round((pd(d1)-pd(dh))/86400000));const hur=clRate*dys/365;return {t,pct:p.plNetPct,hur,dys}});
-  const behind=ow.filter(x=>isN(x.pct)&&x.pct<x.hur).sort((a,b)=>(a.pct-a.hur)-(b.pct-b.hur));
-  clb='<div class="mut" style="font-size:11px;margin-top:4px">'+behind.length+' من '+ow.length+' أسهم عائدها الصافي بعد التكاليف أقل من الادخار السحابي على نفس المدة من أول شراء فيه: '+(behind.length?behind.map(x=>'<b>'+x.t+'</b> '+L(fmt(x.pct,1))+'% مقابل '+L(fmt(x.hur,1))+'%').join(' · '):'مفيش')+'</div>'
-   +'<div class="mut" style="font-size:10px;margin-top:4px">المقارنة لكل سهم من تاريخ أول شراء فيه وبنفس عدد الأيام، والفايدة بسيطة بعدد أيام كل سهم ÷ 365. الادخار السحابي مش أصل سعره بيتحرك، فالمقارنة على العائد بس، والفرق مش نصيحة بيع.</div>';
- }
- const lz=owned().map(t=>position(t)).sort((a,b)=>a.plNet-b.plNet).slice(0,3),lzS=lz.reduce((a,p)=>a+p.plNet,0),pw=lz.find(p=>p.div>0);
- const dec=lz.length?`<div class="mut" style="font-size:11px;margin-top:8px">أكبر 3 خسائر بعد التوزيعات — بالجنيه</div>${lz.map(p=>`<div class="row" style="padding:5px 0"><div class="grow" style="font-size:12px"><b>${p.tk}</b></div><b class="r" style="font-size:12px">${L(fmt(p.plNet,2))}</b></div>`).join('')}
-  <div class="mut" style="font-size:11px">${pw?`${pw.tk} نزل سعره ${L(fmt(Math.abs(pw.plPct),1)+'%')}، والتوزيعات المستلمة ${L(fmt(pw.div,2)+' ج.م')} رجّعته لخسارة ${L(fmt(Math.abs(pw.plNetPct),1)+'%')}. `:''}التلاتة مع بعض بيفسروا ${L(fmt(lzS/T.plEff*100,0)+'%')} من خسارة ${L(fmt(Math.abs(T.plEff),2)+' ج.م')} · والكاش ${L(fmt(T.cash/T.total*100,1)+'%')} من رأس المال من غير عائد.</div>`:'';
- const src=R?`<div class="mut" style="font-size:10px;margin-top:6px">المصادر: ${R.tbill.src} (مزاد ${DMY(R.tbill.auction)}) · ${R.cert.bank} عبر ${R.cert.src} (${DMY(R.cert.asof)}) · كوريدور البنك المركزي ${fmt(R.corridor.od,2)}/${fmt(R.corridor.ol,2)}% من ${DMY(R.corridor.effective)}. كل رقم جنبه تاريخه، ومفيش رقم مكتوب بالإيد.</div>`:'';
- return `<div class="card"><div class="h"><span>محفظتك مقابل أسعار الفايدة الحالية</span><span class="mut" style="font-size:10.5px">تقدير</span></div>
-  <div class="mut" style="font-size:10.5px">الأرقام اللي تحت مش عائد كان ممكن تكسبه. هي أسعار الفايدة المنشورة النهارده وسعر الادخار السحابي المتوافق مع الشريعة، محسوبة على نفس المدة من ${DMY(d0)} إلى ${DMY(d1)} (${L(cal)} يوم) كنسبة بسيطة ${L(cal)}/365، ومفيش حساب على أساس سنوي.</div>
-  ${row('محفظتك بعد التكاليف',port,`العائد الحقيقي بدون الإيداعات، من ${DMY(d0)}`)}
-  ${h}${clb}${dec}
-  <div class="mut" style="font-size:11px;margin-top:6px">البنود مش متماثلة: شهادة 3 سنين وأذون 91 يوم، مقابل نافذة أسهم ${L(cal)} يوم. القفل ومدة الخروج مختلفين تمامًا، والمقارنة توضيحية بس.</div>
-  <div class="mut" style="font-size:10px">سعر الشهادة من إعلان منشور بتاريخ ${R?DMY(R.cert.asof):'—'}، مش من صفحة بنك مصر نفسها: مفيش تحقق مباشر من البنك.</div>
-  ${(CL&&CL.rates)?`<div class="mut" style="font-size:10px;margin-top:4px">سعر الادخار السحابي المتوافق مع الشريعة ${fmt((CL.rates||{}).sharia,2)}% من أرقامك إنت بتاريخ ${DMY(CL.asof)}، مش من إعلان منشور متحقق.</div>`:''}
-  <div class="mut" style="font-size:10px;margin-top:4px">مفيش رقم من دول بيدخل في قرار أو وزن أو حد.</div>${src}</div>`;
+ if(R){h+=hrow('شهادة',R.cert.rate,R.cert.rate*cal/365);h+=hrow('أذون '+R.tbill.days+' يوم',R.tbill.net,R.tbill.net*cal/365)}
+ const CL=R&&R.cloud,clRate=CL&&CL.rates?CL.rates.sharia:null;
+ if(isN(clRate)&&clRate>0)h+=hrow('ادخار سحابي شرعي',clRate,clRate*cal/365);
+ let ow=[];
+ if(isN(clRate)&&clRate>0){ow=owned().map(t=>{const pp=position(t);const ds=(S.lots||[]).filter(l=>l.tk==t&&l.date).map(l=>l.date).sort();const dh=ds[0]||d0;const dys=Math.max(1,Math.round((pd(d1)-pd(dh))/86400000));return {t,pct:pp.plNetPct,hur:clRate*dys/365}}).sort((a,b)=>a.pct-b.pct)}
+ const ows=ow.map(x=>'<div class="row" style="padding:2px 0"><div class="grow" style="font-size:12.5px">'+x.t+'</div><b class="'+cls(x.pct)+'" style="font-size:13px">'+L((x.pct>0?'+':'')+fmt(x.pct,1)+'%')+'</b><div class="mut" style="font-size:10.5px;min-width:62px;text-align:end">'+L('مقابل '+fmt(x.hur,1)+'%')+'</div></div>').join('');
+ const behind=ow.filter(x=>isN(x.pct)&&x.pct<x.hur).length;
+ return '<div class="card"><div class="h"><span>محفظتك مقابل العائد البديل</span><span class="mut" style="font-size:10.5px">'+L(cal)+' يوم</span></div>'
+  +'<div style="text-align:center;margin:2px 0 10px"><div class="'+cls(port)+'" style="font-size:31px;font-weight:700;line-height:1.1">'+L(sg(port))+'</div><div class="mut" style="font-size:11px">بعد التكاليف، من '+DMY(d0)+'</div></div>'
+  +h
+  +(ows?'<div class="mut" style="font-size:11px;margin:10px 0 2px">أسهمك، نفس الفترة</div>'+ows:'')
+  +(ow.length?'<div class="mut" style="font-size:10.5px;margin-top:6px">'+L(behind+' من '+ow.length)+' تحت البديل</div>':'')
+  +'</div>';
 }
+
 function DivCyclePage(hd){
  const D=window.DIVS;
  if(!D)return hd+`<div class="card up"><div class="mut">ملف التوزيعات مش متحمّل دلوقتي. الأرقام كلها من تاريخ فعلي، ومفيش تقدير بيتكتب مكانها.</div></div>${tabs('more')}`;
