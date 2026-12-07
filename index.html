@@ -92,6 +92,11 @@ window.addEventListener('error',function(ev){setTimeout(function(){var b=documen
 /* تصحيحات بيانات مؤكدة: EFIH منحة 0.5 سهم لكل سهم (5 لكل 10) يوم 26/05/2025 ، وBONY أسعار قبل القيد (21/07/2025) ليست أسعار تداول */
 (function(){const D=EGXD;D.pxadj=D.pxadj||[];if(!D.ce.some(e=>e.t=='EFIH'&&e.k>0&&e.d=='2025-05-26'))D.pxadj.push({t:'EFIH',d:'2025-05-26',k:1.5,cpn:null,txt:'منحة أسهم 5 لكل 10'});
 D.pxadj.push({t:'ADIB',d:'2025-11-10',k:1.1413,cpn:null,txt:'حقوق اكتتاب 1 لكل 4 (تقريبي: سعر الاكتتاب 10.1)'});
+/* ممنوع تضيف منحتي JUFO (0.25 سهم مجاني لكل سهم في 28/10/2025 و28/07/2026) هنا ولا في ce.
+   السلسلة السعرية جاية من المصدر معدّلة بالكامل عليهم: سعرنا ÷ سعر التداول الفعلي = 0.64 قبل 28/10/2025،
+   و0.80 من 28/10/2025 لـ27/07/2026، و1.00 من 28/07/2026. إضافتهم كمعامل تعني تعديل مزدوج:
+   baseHist هيقسم الأسعار القديمة على 1.25 تاني، وautoRebaseStops هيعدّل الوقف المحفوظ بالغلط.
+   06/11/2025 و06/08/2026 هما تواريخ قيد الأسهم الجديدة، مش تواريخ الاستحقاق. */
 const i0=D.dates.indexOf('2025-07-21'),X=D.px.BONY;if(i0>0&&X)for(let i=0;i<i0;i++){X.c[i]=0;X.h[i]=0;X.l[i]=0;if(X.v)X.v[i]=0}})();
 'use strict';
 /* ====== أدوات ====== */
@@ -324,6 +329,7 @@ function techCalc(a,cal,idx100){ // a: [{d,c,h,l,v}] معدّلة؛ cal: تقو�
  const ok=cnt>=TP.minS&&rsi!=null;
  return {ser:{C,H,L:L_},avgv:sv,ok,cnt,e3ok:cnt>=TP.e3,F,e1,e2,e3,word,rsi,macd,sig,atr,atrp,obvd,vr,roc,W,X,brk,pos,pT,pM,pF,pS,pR,sum,retS,retM,rsAdj,score:ok?Math.max(0,Math.min(100,sum+rsAdj)):null};
 }
+/* JUFO: منحتا 28/10/2025 و28/07/2026 ممنوع إضافتهما هنا — السلسلة معدّلة أصلاً في المصدر (شوف التحذير عند pxadj). */
 function ceLn(t){const D=EGXD,out=[];D.ce.concat(D.pxadj||[]).filter(e=>e.t==t).forEach(e=>{let ln=0;if(e.cpn>0){let P=null;for(let i=D.dates.length-1;i>=0;i--)if(D.dates[i]<e.d&&D.px[t].c[i]>0){P=D.px[t].c[i];break}ln=P?Math.log(P/(P-e.cpn)):0}else if(e.k>0)ln=Math.log(e.k);out.push({d:e.d,ln})});return out}
 function baseHist(t){const D=EGXD,X=D.px[t],ev=ceLn(t),out=[];
  for(let i=0;i<D.dates.length;i++){if(!(X.c[i]>0))continue;const R=Math.exp(ev.reduce((s,e)=>s+(e.d>D.dates[i]?e.ln:0),0));
@@ -1219,6 +1225,7 @@ function caNote(){const A=Object.entries(S.caApplied||{}).filter(([k,v])=>v&&v.b
  return `<div style="margin-top:10px">${A.length?`<div class="mut" style="font-size:11px">تعديل تلقائي على الوقف المحفوظ من مصدر البيانات (بيتطبّق مرة واحدة لكل حدث):</div>${A.map(([k,v])=>`<div class="mut" style="font-size:11px" dir="rtl"><b>${L(v.tk)}</b> · ${v.kind=='dividend'?'توزيع نقدي':'تجزئة/أسهم مجانية'} ${L(DMY(v.d))} · الوقف من ${L(fmt(v.before))} لـ${L(fmt(v.after))}</div>`).join('')}`:''}${F.length?`<div class="mut" style="font-size:11px;color:var(--r)">تعديلات في المصدر لم تُطبَّق على الوقف: ${L(F.map(([k,v])=>v).join(' · '))}</div>`:''}</div>`}
 // ---- إعادة تأسيس الوقف المحفوظ على تعديلات رأس المال من نفس مصدر البيانات اللي بيعدّل التاريخ ----
 // كل حدث بيتطبّق مرة واحدة، ومتسجّل بمفتاح ثابت، والحدث اللي قبل تاريخ الوقف المحفوظ بيتخطى لأنه منعكس في السلسلة المعدّلة أصلاً.
+/* JUFO: منحتاه ممنوع تدخل هنا كمان — ده المسار اللي بيعدّل الوقف المحفوظ، والسلسلة معدّلة أصلاً. */
 function caEvents(tk){if(typeof EGXD==='undefined'||!EGXD)return [];return (EGXD.ce||[]).concat(EGXD.pxadj||[]).filter(e=>e&&e.t===tk).map(e=>({d:e.d,cpn:e.cpn,k:e.k,txt:e.txt||''}))}
 function caKey(tk,e){return tk+'|'+(e.d||'nodate')+'|'+(isN(e.cpn)?'d'+e.cpn:(isN(e.k)?'k'+e.k:'x'))}
 function autoRebaseStops(){
