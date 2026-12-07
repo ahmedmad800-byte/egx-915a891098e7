@@ -1505,7 +1505,7 @@ function capPlanCard(){
   +edit('sav','ادخار سحابي',c.sav)+edit('wal','نقد المحفظة',c.wal)+edit('mon','إضافة شهرية',c.mon)
   +'<div class="mut" style="font-size:11px;margin:8px 0 2px">أقل مركز '+L(fmt(min,0))+' ج.م · التكلفة في آخر عمود</div>'
   +rows
-  +(Math.abs(dd)>=0.005?'<div class="mut" style="font-size:10.5px;margin-top:6px;color:var(--r)">'+L('رصيد المحفظة')+' <bdi dir="ltr">'+fmt(cb,2)+'</bdi>'+L(' · فرق ')+'<bdi dir="ltr">'+fmt(Math.abs(dd),2)+'</bdi>'+'</div>':'')
+  +(Math.abs(dd)>=0.005?'<div class="mut" style="font-size:10.5px;margin-top:6px;color:var(--r)">'+L('رصيد المحفظة')+' <bdi dir="ltr">'+fmt(cb,2)+'</bdi>'+'<span style="margin:0 8px">·</span>'+L('فرق')+' <bdi dir="ltr">'+fmt(Math.abs(dd),2)+'</bdi>'+'</div>':'')
   +'</div>';
 }
 
