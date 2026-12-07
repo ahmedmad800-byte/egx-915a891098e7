@@ -1118,14 +1118,44 @@ function rrCard(tk){const rl=rrLv();const a=rrAxis(tk);if(!a)return '';const h=r
  ${a.lossEGP!=null?`<div class="row"><div class="grow">أثر الهبوط على المركز والمحفظة<div class="mut">لو وصل السعر لمستوى الخروج: ${fmt(a.lossEGP)} ج.م · ${a.lossPctPos!=null?fmt(a.lossPctPos*100,1)+'% من قيمة المركز':'—'} · ${a.lossPctPort!=null?fmt(a.lossPctPort*100,2)+'% من المحفظة':'—'}</div></div><div style="text-align:left"><b class="r">-${fmt(a.lossEGP)}</b></div></div>`:''}
  <div class="mut" style="font-size:11px;margin-top:6px">حالات الميزان (الحدود مؤقتة): مناسب (النسبة ≥ ${n(rl.f)}) · يتدهور (بين ${n(rl.w)} و${n(rl.f)}) · غير مقبول (أقل من ${n(rl.w)}).</div>
  <div class="mut" style="font-size:11px">أثره على القرار: ${effect}</div></div>`}
+function caNote(){const A=Object.entries(S.caApplied||{}).filter(([k,v])=>v&&v.before!=null),F=Object.entries(S.caFlags||{});
+ if(!A.length&&!F.length)return '';
+ return `<div style="margin-top:10px">${A.length?`<div class="mut" style="font-size:11px">تعديل تلقائي على الوقف المحفوظ من مصدر البيانات (بيتطبّق مرة واحدة لكل حدث):</div>${A.map(([k,v])=>`<div class="mut" style="font-size:11px" dir="rtl"><b>${L(v.tk)}</b> · ${v.kind=='dividend'?'توزيع نقدي':'تجزئة/أسهم مجانية'} ${L(DMY(v.d))} · الوقف من ${L(fmt(v.before))} لـ${L(fmt(v.after))}</div>`).join('')}`:''}${F.length?`<div class="mut" style="font-size:11px;color:var(--r)">تعديلات في المصدر لم تُطبَّق على الوقف: ${L(F.map(([k,v])=>v).join(' · '))}</div>`:''}</div>`}
+// ---- إعادة تأسيس الوقف المحفوظ على تعديلات رأس المال من نفس مصدر البيانات اللي بيعدّل التاريخ ----
+// كل حدث بيتطبّق مرة واحدة، ومتسجّل بمفتاح ثابت، والحدث اللي قبل تاريخ الوقف المحفوظ بيتخطى لأنه منعكس في السلسلة المعدّلة أصلاً.
+function caEvents(tk){if(typeof EGXD==='undefined'||!EGXD)return [];return (EGXD.ce||[]).concat(EGXD.pxadj||[]).filter(e=>e&&e.t===tk).map(e=>({d:e.d,cpn:e.cpn,k:e.k,txt:e.txt||''}))}
+function caKey(tk,e){return tk+'|'+(e.d||'nodate')+'|'+(isN(e.cpn)?'d'+e.cpn:(isN(e.k)?'k'+e.k:'x'))}
+function autoRebaseStops(){
+ const flags={},reb={};let applied=0;
+ S.caApplied=S.caApplied||{};S.caFlags=S.caFlags||{};
+ Object.keys(S.stopHist||{}).forEach(tk=>{
+  const h=S.stopHist[tk];if(!h||!h.length)return;
+  let last=h[h.length-1];if(!isN(last.v))return;
+  caEvents(tk).slice().sort((a,b)=>(a.d||'')<(b.d||'')?-1:1).forEach(e=>{
+   const key=caKey(tk,e);
+   if(S.caApplied[key])return;
+   if(!/^\d{4}-\d\d-\d\d$/.test(e.d||'')){flags[key]='تعديل بدون تاريخ في المصدر — لم يُطبَّق على الوقف';return}
+   if(last.d&&e.d<=last.d){S.caApplied[key]='pre-stop';return}
+   let v=null,txt='';
+   if(isN(e.cpn)&&e.cpn>0){v=last.v-e.cpn;txt='تعديل تلقائي: توزيع نقدي '+fmt(e.cpn)+' في '+DMY(e.d)}
+   else if(isN(e.k)&&e.k>0){v=last.v/e.k;txt='تعديل تلقائي: تجزئة/أسهم مجانية ÷'+fmt(e.k,4)+' في '+DMY(e.d)}
+   if(!isN(v)||v<=0){flags[key]='تعديل غير صالح — لم يُطبَّق على الوقف';return}
+   h.push({d:e.d,v:rnd4(v),txt,ev:'adjust',from:last.v,ca:key});
+   S.caApplied[key]={tk,d:e.d,kind:isN(e.cpn)?'dividend':'split',before:last.v,after:rnd4(v)};
+   last=h[h.length-1];reb[tk]=1;applied++});
+ });
+ if(Object.keys(flags).length)S.caFlags=Object.assign({},S.caFlags,flags);
+ return {applied,flags,reb};
+}
 function commitStops(){if(typeof LIVE!=='undefined'&&LIVE)return 0;const d=calDates().slice(-1)[0];S.stopHist=S.stopHist||{};
- const adj=applyCorpActions();let n=0;
+ const rb=autoRebaseStops();let n=rb.applied;
+ const adj=applyCorpActions();
  Object.keys(ST).forEach(tk=>{const h=S.stopHist[tk]=S.stopHist[tk]||[],c=stopCalc(tk),old=storedStop(tk);
   if(c.owned){if(!h.length&&isN((S.stops||{})[tk])){h.push({d:'legacy',v:S.stops[tk],txt:'منقول من الحفظ القديم',ev:'seed'});n++}
    const cur=storedStop(tk),lastEv=h.length?h[h.length-1].ev:'';
    const adjPending=lastEv==='adjust'&&isN(cur)&&c.v>cur*1.05;
    const belowMkt=!(px(tk)>0)||c.v<px(tk);
-   if(!adj[tk]&&!adjPending&&belowMkt&&(!isN(cur)||c.v>cur+1e-9)){h.push({d,v:c.v,txt:c.txt,ev:isN(cur)?'raise':'open'});n++}}
+   if(!adj[tk]&&!rb.reb[tk]&&!adjPending&&belowMkt&&(!isN(cur)||c.v>cur+1e-9)){h.push({d,v:c.v,txt:c.txt,ev:isN(cur)?'raise':'open'});n++}}
   else if(h.length&&h[h.length-1].v!=null){h.push({d,v:null,txt:'المركز مغلق',ev:'closed'});n++}
   if(!h.length)delete S.stopHist[tk]});
  if(n){delete S.stops;save()}return n}
@@ -2189,11 +2219,11 @@ function More(sub,c){const back=`<a class="back" href="#/more">‹ المزيد<
   <div class="card"><div class="h">لصق جدول اليوم (كل الأسهم)</div><div class="mut" style="margin-bottom:6px">انسخ جدول الأسعار من مباشر والصقه هنا. الموقع بيدور على رمز كل سهم في السطر، ويقرأ الأرقام بالترتيب: آخر سعر، الافتتاح، الأعلى، الأدنى، الحجم ${PROP}. هيعرضلك اللي فهمه قبل الحفظ.</div><label>تاريخ الجلسة</label><input id="dd" type="date" value="${iso(TODAY)}"><textarea id="dt" rows="6" style="width:100%;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px;font:13px monospace"></textarea><button id="dr" style="margin-top:6px">قراءة الجدول</button><div id="dp" style="margin-top:8px"></div></div>
   <div class="card"><div class="h">تاريخ الأسعار (للفني)</div><div class="mut" style="margin-bottom:6px">اختار السهم والصق الجدول: كل سطر (التاريخ، الإغلاق، الأعلى، الأدنى، الحجم) — أو (التاريخ، الفتح، الإغلاق، الأعلى، الأدنى، الحجم) لو عندك الافتتاح. الترتيب بين الأقدم والأحدث مش مهم. الموقع بيحسب منه RSI والتذبذب والدعم والمقاومة والاتجاهات وحجم التداول، ويحتاج 20 جلسة على الأقل (والأفضل 60 فأكتر).</div><select id="hs">${RAW.map(r=>`<option>${r[0]}</option>`).join('')}</select><textarea id="ht" rows="6" placeholder="2026-11-26	50.2	50.9	49.8	1250000" style="width:100%;direction:ltr;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px;font:13px monospace"></textarea><div class="grid2" style="margin-top:6px"><button id="svh">حفظ التاريخ</button><button id="dlh" style="background:#fff;color:var(--r);border:1px solid var(--r)">حذف تاريخ السهم</button></div><div id="hmsg" class="mut" style="margin-top:6px"></div></div>
   <div class="card"><div class="h">تعديلات رأس المال (تجزئة / أسهم مجانية / توزيع نقدي)</div>
-   <div class="mut" style="margin-bottom:6px">لا يوجد اكتشاف آلي لهذه الأحداث: لو حصلت تجزئة أو أسهم مجانية أو توزيع نقدي، سجّلها هنا فيتعدل وقف الخسارة بنفس المخاطرة الاقتصادية ويُسجل التعديل بتاريخه وسببه. لا تُعدّل كمياتك أو تكلفتك تلقائيًا.</div>
+   <div class="mut" style="margin-bottom:6px">تعديلات رأس المال بتتطبّق تلقائيًا على الوقف المحفوظ من مصدر البيانات (توزيع نقدي = خصم المبلغ، تجزئة أو أسهم مجانية = قسمة على النسبة)، مرة واحدة لكل حدث ومتسجّلة بتاريخها. التسجيل اليدوي هنا للتعديلات اللي المصدر مش شايفها، وبيتطبّق مرة واحدة كمان. كمياتك أو تكلفتك مش بتتعدل تلقائيًا.</div>
    <div class="grid2"><div><label>السهم</label><select id="ca_tk">${Object.keys(ST).map(t=>`<option>${t}</option>`).join('')}</select></div><div><label>التاريخ</label><input id="ca_d" type="date"></div></div>
    <div class="grid2"><div><label>النوع</label><select id="ca_k"><option value="split">تجزئة / تعديل رأس مال</option><option value="bonus">أسهم مجانية</option><option value="dividend">توزيع نقدي</option></select></div><div><label>القيمة</label><input id="ca_v" type="number" step="0.01" placeholder="2 = سهمان مقابل سهم · 0.5 = مجانية 50% · 1.5 = توزيع 1.5 ج.م"></div></div>
    <button class="btn" onclick="addCorpAction()">تسجيل التعديل</button>
-   ${(S.corpActions||[]).length?'<div style="margin-top:8px">'+(S.corpActions||[]).map((a,i)=>`<div class="row"><div class="grow"><b>${a.tk}</b> ${a.kind=='split'?'تجزئة':a.kind=='bonus'?'أسهم مجانية':'توزيع نقدي'} ${a.ratio||a.amount} · ${/^\d{4}-\d{2}-\d{2}$/.test(a.date)?DMY(a.date):a.date}${a.applied?' <span class="chip" style="background:var(--g);color:#fff">مطبَّق</span>':' <span class="chip" style="background:var(--am);color:#fff">غير مطبَّق</span>'}</div><button class="btn" style="padding:2px 10px" onclick="delCorp(${i})">حذف</button></div>`).join('')+'</div>':'<div class="mut" style="margin-top:8px">لا تعديلات مسجلة.</div>'}
+   ${(S.corpActions||[]).length?'<div style="margin-top:8px">'+(S.corpActions||[]).map((a,i)=>`<div class="row"><div class="grow"><b>${a.tk}</b> ${a.kind=='split'?'تجزئة':a.kind=='bonus'?'أسهم مجانية':'توزيع نقدي'} ${a.ratio||a.amount} · ${/^\d{4}-\d{2}-\d{2}$/.test(a.date)?DMY(a.date):a.date}${a.applied?' <span class="chip" style="background:var(--g);color:#fff">مطبَّق</span>':' <span class="chip" style="background:var(--am);color:#fff">غير مطبَّق</span>'}</div><button class="btn" style="padding:2px 10px" onclick="delCorp(${i})">حذف</button></div>`).join('')+'</div>':'<div class="mut" style="margin-top:8px">لا تعديلات مسجلة.</div>'}${caNote()}
   </div>
   <div class="card"><div class="h">إضافة سهم جديد</div><div class="grid2"><div><label>الرمز</label><input id="nt" placeholder="مثال: ABUK" style="direction:ltr;text-transform:uppercase"></div><div><label>السعر الحالي</label><input id="np" type="number" step="0.01"></div></div><label>اسم الشركة</label><input id="nn"><label>القطاع</label><input id="ns" placeholder="مثال: بنوك"><button id="sva" style="margin-top:10px">إضافة للقائمة</button><div id="amsg" class="mut" style="margin-top:6px">السهم الجديد بيدخل كـ "معلق" لحد ما تكتب بياناته المالية، ودرجاته الفنية بتبدأ محايدة ${EST}.</div>${S.extra.length?`<div class="mut" style="margin-top:8px">أسهم أضفتها: ${S.extra.map(r=>`<b>${r[0]}</b> <a href="#" data-del="${r[0]}" class="r">حذف</a>`).join(' · ')}</div>`:''}</div>
   <div class="card"><div class="h">صفقة جديدة</div><label>السهم</label><select id="tk">${RAW.map(r=>`<option>${r[0]}</option>`).join('')}</select><label>النوع</label><select id="ty"><option>شراء</option><option>بيع</option></select><div class="grid2"><div><label>الكمية</label><input id="qty" type="number"></div><div><label>السعر</label><input id="prc" type="number" step="0.01"></div></div><label>العمولة والدمغة الفعلية إجمالاً (اختياري، من إيصال الوسيط)</label><input id="fee" type="number" step="any"><label>التاريخ</label><input id="dt" type="date" value="${iso(TODAY)}"><button id="svt" style="margin-top:10px">تسجيل الصفقة</button><div id="msg" class="mut" style="margin-top:6px"></div></div>
