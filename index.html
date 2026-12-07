@@ -586,8 +586,9 @@ function calcAll(){
   // إدارة المركز منفصلة عن بوابة الدخول: نقص أو قدم البيانات يمنع الدخول والتعزيز فقط، ولا يخفي بيع/تقليل/احتفاظ لسهم مملوك طالما الدرجة المركبة محسوبة.
   if(blocked&&(r.Q<=0||!isN(J)))dec='معلق: راجع البيانات';
   else if(r.Q>0){if(J<P.recSell&&D<r.AN)dec='بيع';else if(J<P.recReduce||(isN(r.netPL)&&(D/r.J-1)>=P.recPartial&&trim2)||r.BB>(r.V>0?r.V:P.stockCap))dec='تقليل';else if((()=>{const p0=position(t);if(!p0||!isN(p0.avg)||!(p0.avg>0)||blocked)return false;
-    const band=D<=p0.avg*(1-P.boost),rv=revGate(t);r.rein={band,rev:!!rv.ok,dd:(1-D/p0.avg)*100,lh:rv.lh,lhDate:rv.lhDate,close:rv.close,note:rv.note};
-    return band&&rv.ok})())dec='تعزيز';else dec='احتفاظ'}
+    const band=D<=p0.avg*(1-P.boost),rv=revGate(t),gr=revGrowthLatest(t);
+    r.rein={band,rev:!!rv.ok,dd:(1-D/p0.avg)*100,lh:rv.lh,lhDate:rv.lhDate,close:rv.close,note:rv.note,gr:gr?gr.v:null,grLab:gr?gr.lab:null};
+    return band&&rv.ok&&!!(gr&&gr.v>0)})())dec='تعزيز';else dec='احتفاظ'}
   else dec=(J>=P.recBuy&&GA=='شراء الآن'&&AV!=1&&!mg&&!evNeg&&!f.part)?'شراء':'انتظار';
   const cq=(()=>{let q=0;const pts=[];if(f.ok){q+=f.part?Math.round(25*f.comp/100)-3:25;if(f.part)pts.push('القوائم المالية جزئية ('+f.comp+'% من الأوزان) والدرجة المالية محسوبة من المتاح')}else pts.push('القوائم المالية ناقصة');
    if(priceAge<=P.priceLag){q+=20}else pts.push('الأسعار قديمة');
@@ -829,7 +830,8 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
     else if(pk&&pk.t!==tk)why.push(`التقييم التحليلي: تعزيز — السعر ${fm(D)} أقل من متوسط التكلفة ${fm(r.J)} بـ ${dd0}% والستة متحققة. التنفيذ: التعزيز المقترح الآن ${pk.t}، والسهم ده يتعاد حسابه بعده`);
     else why.push(`التقييم التحليلي: تعزيز — السعر ${fm(D)} أقل من متوسط التكلفة ${fm(r.J)} بـ ${dd0}% والستة شروط متحققة`)}
    else{why.push(`الدرجة الكلية ${f1(J)} أعلى من حد التقليل ${P.recReduce}`);if(isN(r.netPL)&&x.pl!=null&&x.pl>=P.recPartial&&!x.trim2)why.push(`الربح تجاوز ${Math.round(P.recPartial*100)}% لكن السعر تحت القيمة العادلة والاتجاه سليم، فلا تخفيف الآن`);if(isFinite(x.pl))why.push(`الربح/الخسارة ${fmt(x.pl*100,1)}% من التكلفة، لم تصل لحد جني الربح ${Math.round(P.recPartial*100)}% ولا لحد التعزيز (نزول ${Math.round(P.boost*100)}% تحت المتوسط)`);
-    const g=x.rein;if(g&&g.band&&!g.rev)why.push(`التعزيز: الشرط الأول متحقق (السعر أقل من متوسط التكلفة بعد التوزيعات بـ ${fmt(g.dd,1)}%)، والشرط التاني مش متحقق: ${g.lh!=null?'الإغلاق '+(g.close!=null?fmt(g.close):'—')+' لسه تحت آخر قمة هابطة '+fmt(g.lh)+(g.lhDate?' بتاريخ '+DMY(g.lhDate):''):g.note} — لازم إغلاق فوقها قبل أي تعزيز`);
+    const g=x.rein;if(g&&g.band&&!(g.gr>0))why.push(`التعزيز: الشرط الثالث مش متحقق — نمو الإيرادات ${g.gr!=null?fmt(g.gr*100,1)+'% ('+g.grLab+')':'غير متاح من آخر إفصاح'}، والمطلوب إنه يفضل موجب`);
+    if(g&&g.band&&!g.rev)why.push(`التعزيز: الشرط الأول متحقق (السعر أقل من متوسط التكلفة بعد التوزيعات بـ ${fmt(g.dd,1)}%)، والشرط التاني مش متحقق: ${g.lh!=null?'الإغلاق '+(g.close!=null?fmt(g.close):'—')+' لسه تحت آخر قمة هابطة '+fmt(g.lh)+(g.lhDate?' بتاريخ '+DMY(g.lhDate):''):g.note} — لازم إغلاق فوقها قبل أي تعزيز`);
     if(g&&!g.band&&g.rev)why.push(`التعزيز: الشرط التاني متحقق (الإغلاق فوق آخر قمة هابطة ${fmt(g.lh)}${g.lhDate?' بتاريخ '+DMY(g.lhDate):''})، والشرط الأول مش متحقق: السعر لسه مش أقل من متوسط التكلفة بـ ${Math.round(P.boost*100)}%`)}
   }else{
    if(sig=='شراء')why.push(`الدرجة الكلية ${f1(J)} أعلى من ${P.recBuy} وكل شروط الدخول مستوفاة`);
@@ -918,6 +920,11 @@ function revGate(tk){const h=(S.hist[tk]||[]),lb=h.length?h[h.length-1]:null,clo
  if(!(close>0))return {ok:false,close:null,lh:null,lhDate:null,note:'مفيش إغلاق مسجل'};
  if(!lh)return {ok:false,close,lh:null,lhDate:null,note:'مفيش قمة هابطة مؤكدة في السلسلة المعدلة'};
  return {ok:close>lh.h,close,lh:lh.h,lhDate:lh.d,note:''}}
+function revGrowthLatest(tk){const b=(typeof EGXD!=='undefined'&&EGXD&&EGXD.fin&&EGXD.fin.blocks)?EGXD.fin.blocks[tk]:null;if(!b)return null;
+ const r=b[136]||[],yoy=(a,c)=>isN(a)&&isN(c)&&c>0?a/c-1:null;
+ const pairs=[[15,11,'الربع الثالث 2026 مقابل الربع الثالث 2025'],[14,10,'الربع الثاني 2026 مقابل 2025'],[13,9,'الربع الأول 2026 مقابل 2025']];
+ for(const [a,c,lab] of pairs){const g=yoy(r[a],r[c]);if(g!=null)return {v:g,lab}}
+ return null}
 // ---- وقف الخسارة: دالة نقية + سجل مؤرخ ----
 // stopCalc/stopFor لا تكتبان شيئاً (لا S ولا localStorage). السجل S.stopHist[tk]=[{d,v,txt,ev}] يُكتب فقط في commitStops() عند حدث صريح (تحميل بيانات جديدة أو تسجيل شراء/بيع).
 function stopHist(tk){return ((S.stopHist||{})[tk])||[]}
@@ -1932,11 +1939,15 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.l
    const okT='<b style="color:var(--g)">متحقق</b>',noT='<b style="color:var(--am)">غير متحقق</b>';
    const a=(band?okT:noT)+' — '+(dd!=null?'السعر '+L(fmt(dd,1)+'%')+' تحت متوسط التكلفة بعد التوزيعات (المطلوب '+L(fmt(CF.P.boost*100,0)+'%')+')':'مفيش متوسط تكلفة مسجل');
    const b=(rv.ok?okT:noT)+' — '+(rv.ok?'الإغلاق '+L(fmt(rv.close))+' فوق آخر قمة هابطة '+L(fmt(rv.lh))+(rv.lhDate?' بتاريخ '+DMY(rv.lhDate):''):(rv.lh!=null?'الإغلاق '+L(fmt(rv.close))+' لسه تحت آخر قمة هابطة '+L(fmt(rv.lh))+(rv.lhDate?' بتاريخ '+DMY(rv.lhDate):''):rv.note));
-   const miss=!band&&!rv.ok?'الاتنين ناقصين':(!band?'الشرط الأول ناقص: السعر لسه مش تحت المتوسط بـ '+L(fmt(CF.P.boost*100,0)+'%'):'الشرط التاني ناقص: مفيش إغلاق مؤكد فوق آخر قمة هابطة');
+   const gr=revGrowthLatest(tk),gok=!!(gr&&gr.v>0);
+   const c3=(gok?okT:(gr?'<b style="color:var(--am)">غير متحقق</b>':'<b style="color:var(--mut)">غير متاح</b>'))+' — '+(gr?'نمو الإيرادات '+L(fmt(gr.v*100,1)+'%')+' ('+gr.lab+')':'مفيش إفصاح ربع سنوي كافي');
+   const missList=[];if(!band)missList.push('السعر لسه مش تحت المتوسط بـ '+L(fmt(CF.P.boost*100,0)+'%'));if(!rv.ok)missList.push('مفيش إغلاق مؤكد فوق آخر قمة هابطة');if(!gok)missList.push(gr?'نمو الإيرادات مش موجب':'نمو الإيرادات غير متاح');
+   const miss=missList.length?('الناقص دلوقتي: '+missList.join(' · ')):'التلاتة متحققين';
    return '<div style="margin:2px 0 8px;padding:8px;border:1px solid var(--line);border-radius:8px">'
     +'<div class="mut" style="font-size:11px;margin-bottom:4px">شرطا التعزيز لازم يتحققوا الاتنين مع بعض، والسعر لوحده مش كفاية:</div>'
     +'<div style="font-size:11.5px;margin-top:2px">١. '+a+'</div>'
     +'<div style="font-size:11.5px;margin-top:2px">٢. '+b+'</div>'
+    +'<div style="font-size:11.5px;margin-top:2px">٣. '+c3+'</div>'
     +'<div class="mut" style="font-size:11px;margin-top:5px">'+miss+'.</div></div>'})()}
  ${rg.conds.map(gateRow).join('')}
  ${rg.ok?(()=>{const pk=reinfPick(),x0=getRC()[tk],r0=x0&&x0.lv;if(pk&&pk.t===tk&&r0){const sh=Math.floor(pk.amt/pk.px),nq=r0.Q+sh,na=nq>0?(r0.Q*r0.J+sh*pk.px)/nq:pk.px;
