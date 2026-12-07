@@ -933,20 +933,22 @@ function revGrowthLatest(tk){const b=(typeof EGXD!=='undefined'&&EGXD&&EGXD.fin&
 // stopCalc/stopFor لا تكتبان شيئاً (لا S ولا localStorage). السجل S.stopHist[tk]=[{d,v,txt,ev}] يُكتب فقط في commitStops() عند حدث صريح (تحميل بيانات جديدة أو تسجيل شراء/بيع).
 function stopHist(tk){return ((S.stopHist||{})[tk])||[]}
 function storedStop(tk){const h=stopHist(tk);if(h.length){const l=h[h.length-1];return isN(l.v)?l.v:null}const lg=(S.stops||{})[tk];return isN(lg)?lg:null}
-const SUP_STOP={win:63,cluster:0.015,minTouch:2,recent:20,swingK:3};
-function supportStop(tk){const W=SUP_STOP,h=(S.hist[tk]||[]).filter(x=>isN(x.l)&&isN(x.h));if(h.length<12)return null;
- const win=h.slice(-W.win),n=win.length,sw=[],k=W.swingK;
- for(let i=k;i<n-k;i++){let ok=true;for(let j=i-k;j<=i+k;j++)if(j!=i&&win[j].l<win[i].l){ok=false;break}if(ok)sw.push({d:win[i].d,l:win[i].l,i})}
- if(!sw.length)return null;
+const SUP_STOP={windows:[63,126],cluster:0.015,minTouch:2,recent:20,swingK:3};
+function supScan(tk,win){const W=SUP_STOP,h=(S.hist[tk]||[]).filter(x=>isN(x.l)&&isN(x.h));const N=h.length;if(N<12)return [];
+ const w=h.slice(-Math.min(win,N)),n=w.length,k=W.swingK,sw=[];
+ for(let i=k;i<n-k;i++){let ok=true;for(let j=i-k;j<=i+k;j++)if(j!=i&&w[j].l<w[i].l){ok=false;break}if(ok)sw.push({d:w[i].d,l:w[i].l,i})}
+ if(!sw.length)return [];
  const cl=[];sw.forEach(x=>{const t=cl.find(c=>Math.abs(x.l/c.ref-1)<=W.cluster);if(t){t.pts.push(x);t.ref=t.pts.reduce((a,y)=>a+y.l,0)/t.pts.length}else cl.push({ref:x.l,pts:[x]})});
- const q=cl.filter(c=>c.pts.length>=W.minTouch&&(n-1-c.pts[c.pts.length-1].i)<=W.recent);
- if(!q.length)return null;
- q.sort((a,b)=>b.pts.length-a.pts.length||(b.pts[b.pts.length-1].i-a.pts[a.pts.length-1].i));
- const w=q[0],last=w.pts[w.pts.length-1];
- return {level:w.ref,touches:w.pts.length,lastDate:last.d,lastIdx:last.i,win:n,dates:w.pts.map(x=>x.d),alt:q[1]?q[1].ref:null}}
+ return cl.map(c=>{const last=c.pts[c.pts.length-1];return {level:c.ref,touches:c.pts.length,lastDate:last.d,ago:n-1-last.i,win:n}})};
+function supportStop(tk){const W=SUP_STOP,out=[];
+ W.windows.forEach(win=>{supScan(tk,win).forEach(c=>{if(c.touches>=W.minTouch&&c.ago<=W.recent){c.win=win;out.push(c)}})});
+ if(!out.length)return null;
+ out.sort((a,b)=>b.touches-a.touches||a.ago-b.ago);
+ const w=out[0];
+ return {level:w.level,touches:w.touches,lastDate:w.lastDate,win:w.win,months:w.win>=126?6:3,alt:out[1]?out[1].level:null}}
 function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='';
  const ss=supportStop(tk);
- if(ss){st=ss.level;txt='دعم قوي: '+ss.touches+' لمسة في آخر '+ss.win+' جلسة، آخر لمسة '+DMY(ss.lastDate)}
+ if(ss){st=ss.level;txt='دعم '+ss.touches+' لمسة · '+ss.months+' شهور · آخر لمسة '+DMY(ss.lastDate)}
  else{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);
   if(pp&&isN(pp.stop)){st=pp.stop;txt='تحت الدعم المعتمد (مفيش مستوى دعم متكرر في آخر '+SUP_STOP.win+' جلسة)'}
   else{st=s.sup;txt='الدعم الرئيسي (مفيش مستوى دعم متكرر في آخر '+SUP_STOP.win+' جلسة)'}}
