@@ -1960,7 +1960,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.l
 function changeConds(tk){const x=getRC()[tk],p=position(tk),P=CF.P,ch=[];
  if(p&&x){ch.push('بيع إذا هبطت الدرجة الكلية تحت '+P.recSell);ch.push('تقليل إذا هبطت تحت '+P.recReduce+' أو تجاوز الوزن سقفه')}
  else if(x){ch.push(x.dec==='شراء'?'يتراجع التأهل إذا نزلت الدرجة تحت '+P.recBuy:'يصبح مؤهلًا إذا بلغت الدرجة '+P.recBuy)}
- if(p){const z=stopStatus(tk);if(z&&z.stop!=null)ch.push('الوقف الفعّال '+fmt(z.stop)+': أي إغلاق تحته يفتح مراجعة إلزامية')}
+ if(p){const z=stopStatus(tk);if(z&&z.stop!=null)ch.push('الوقف الفعّال '+fmt(z.stop)+((()=>{const c0=stopCalc(tk),ss=c0.supp;return ss?' (دعم '+ss.touches+' لمسة، آخر لمسة '+DMY(ss.lastDate)+')':''})())+': أي إغلاق تحته يفتح مراجعة إلزامية، والكسر لوحده مش سبب بيع')}
  return ch.slice(0,3)}
 function scoreCard(tk){const x=getRC()[tk];if(!x||!isN(x.J))return '';
  const W=[['فني',x.F,CF.wt[0]],['مالي',x.G,CF.wt[1]],['جاذبية السعر',x.H,CF.wt[2]],['أمان',x.I,CF.wt[3]]];
