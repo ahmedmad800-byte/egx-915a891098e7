@@ -31,5 +31,21 @@
   "effective": "2026-11-01",
   "src": "البنك المركزي المصري",
   "url": "https://www.cbe.org.eg/en/economic-research/statistics/overnight-deposit-and-lending-rate"
+ },
+ "cloud": {
+  "asof": "2026-12-07",
+  "default": "instant",
+  "rates": {
+   "instant": 17.8,
+   "monthly": 20.07,
+   "sharia": 17.03
+  },
+  "labels": {
+   "instant": "ادخار سحابي فوري",
+   "monthly": "ادخار سحابي شهري",
+   "sharia": "ادخار سحابي متوافق مع الشريعة"
+  },
+  "src": "الأرقام من العميل نفسه في 07/12/2026 — مفيش مصدر منشور متحقق، والتحقق من التطبيق مش من إعلان بنك",
+  "use": "sharia"
  }
 }
