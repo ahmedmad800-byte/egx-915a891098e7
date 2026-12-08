@@ -1117,7 +1117,7 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
  if(out.divCut===true)out.breaks.push('التوزيع اتخفض');
  if(out.debt!=null&&out.debt>=2)out.breaks.push('الدين '+fmt(out.debt,2)+'× فوق الحد 2×');
  if(out.niMat){out.niCorr=(out.niPersist===true)||out.breaks.length>0;
-  const nt='الأرباح نزلت '+fmt(Math.abs(out.ni)*100,1)+'% ('+out.niLab+')';
+  const nt='الأرباح نزلت '+fmt(Math.abs(out.ni)*100,1)+'% ('+out.niLab+')'+(out.niBasis==='reported'?' · على الربح المعلن':'');
   if(out.niCorr)out.breaks.unshift(nt);
   else out.review.push(nt+' — تدهور جوهري من غير تأكيد: مفيش مقارنة أقدم تثبت الاستمرارية، ومفيش شرط مالي تاني مكسور');}
  const revOK=out.rev!=null&&out.rev>0;
