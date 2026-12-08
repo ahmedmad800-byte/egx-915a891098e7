@@ -590,7 +590,7 @@ function calcAll(){
   const word=tc?tc.word:null,trS={'صاعد قوي':100,'صاعد':75,'محايد':50,'هابط':25,'هابط قوي':0}[word],dn=(mk.down==1||word=='هابط قوي')?1:0;
   const stepE=P.step*(dn?P.mStep:1),rrE=P.minRR,BB=portTotal>0?Lmv/portTotal:0,BC=secVal[m.sector]||0,BD=portTotal>0?BC/portTotal:0;
   const plan0=(tc&&D>0)?planCalc(t,D,AN,AO,AP,hi42,tc):null,TS=(plan0&&isN(plan0.stop)&&plan0.stop>0)?plan0.stop:null;
-  // وقف الصفقة الفعلي: للمركز المملوك الوقف الفعال (أقوى دعم في آخر 3 شهور)، ولغير المملوك وقف الخطة. الدعم المحوري AN مستوى منفصل ولا يحل محل الوقف.
+  // وقف الصفقة الفعلي: للمركز المملوك الوقف الفعال (أقوى دعم في آخر 6 شهور = 126 جلسة)، ولغير المملوك وقف الخطة. الدعم المحوري AN مستوى منفصل ولا يحل محل الوقف.
   const TSe=p?(()=>{let v=null;try{v=stopCalc(t,plan0).v}catch(e){}const so=storedStop(t);return isN(so)&&(!isN(v)||so>v)?so:v})():TS;
   const RR=(AR==1&&TS!=null&&D>TS&&AP>D)?(AP-D)/(D-TS):0,RRnet=(AR==1&&TS!=null&&D>TS&&AP>D)?((AP-D)-D*(P.feeE+P.feeSE))/((D-TS)+D*(P.feeE+P.feeSE)):0;
   const netPL=Q>0?((Q*D-(P.feeFixS+P.feeSE*Q*D))-K)/K:null;
@@ -1021,7 +1021,7 @@ function swapCard(e){if(!e)return '<div class="mut">مفيش كاش جديد و�
  </table>
  <div class="mut" style="margin-top:6px">الكاش الجديد ${L(fmt(e.cash,0))} ج.م · التكاليف واحدة في الحالتين (شراء بنفس المبلغ) فمش بتفرق في المقارنة · فرق العائد للهدف <b>${f(e.net)}</b> · وزن البديل بعد الشراء ${L(fmt(e.yAfter*100,1)+'%')} من المحفظة · مفيش بيع سهم في المقارنة دي</div>`}
 
-// 2) الوقف للسهم المملوك: أقوى دعم في آخر 3 شهور فقط (لا وقف متحرك ولا ATR). ملاحظة تاريخية: 10% يصعد لسعر الربح 5%
+// 2) الوقف للسهم المملوك: أقوى دعم في آخر 6 شهور (126 جلسة) فقط (لا وقف متحرك ولا ATR). ملاحظة تاريخية: 10% يصعد لسعر الربح 5%
 function revGrowthLatest(tk){const b=(typeof EGXD!=='undefined'&&EGXD&&EGXD.fin&&EGXD.fin.blocks)?EGXD.fin.blocks[tk]:null;if(!b)return null;
  const r=b[136]||[],yoy=(a,c)=>isN(a)&&isN(c)&&c>0?a/c-1:null;
  const pairs=[[15,11,'الربع الثالث 2026 مقابل الربع الثالث 2025'],[14,10,'الربع الثاني 2026 مقابل 2025'],[13,9,'الربع الأول 2026 مقابل 2025']];
@@ -1031,7 +1031,7 @@ function revGrowthLatest(tk){const b=(typeof EGXD!=='undefined'&&EGXD&&EGXD.fin&
 // stopCalc/stopFor لا تكتبان شيئاً (لا S ولا localStorage). السجل S.stopHist[tk]=[{d,v,txt,ev}] يُكتب فقط في commitStops() عند حدث صريح (تحميل بيانات جديدة أو تسجيل شراء/بيع).
 function stopHist(tk){return ((S.stopHist||{})[tk])||[]}
 function storedStop(tk){const h=stopHist(tk);if(h.length){const l=h[h.length-1];return isN(l.v)?l.v:null}const lg=(S.stops||{})[tk];return isN(lg)?lg:null}
-const SUP_STOP={windows:[63,126],cluster:0.015,minTouch:2,recent:20,swingK:3};
+const SUP_STOP={windows:[126],cluster:0.015,minTouch:2,recent:20,swingK:3};
 function supScan(tk,win){const W=SUP_STOP,h=(S.hist[tk]||[]).filter(x=>isN(x.l)&&isN(x.h));const N=h.length;if(N<12)return [];
  const w=h.slice(-Math.min(win,N)),n=w.length,k=W.swingK,sw=[];
  for(let i=k;i<n-k;i++){let ok=true;for(let j=i-k;j<=i+k;j++)if(j!=i&&w[j].l<w[i].l){ok=false;break}if(ok)sw.push({d:w[i].d,l:w[i].l,i})}
@@ -1049,7 +1049,7 @@ function supportStop(tk){const W=SUP_STOP,out=[];
  if(!out.length)return null;
  out.sort((a,b)=>b.touches-a.touches||a.ago-b.ago);
  const w=out[0];
- return {level:w.level,touches:w.touches,lastDate:w.lastDate,win:w.win,months:w.win>=126?6:3,alt:out[1]?out[1].level:null}}
+ return {level:w.level,touches:w.touches,lastDate:w.lastDate,win:w.win,months:6,alt:out[1]?out[1].level:null}}
 /* ===== منطقة التعزيز (قواعد أحمد، 8 ديسمبر 2026) =====
    ١) المنطقة تفتح لما السعر ينزل 5% أو أكتر تحت متوسط التكلفة بعد التوزيعات، بشرط سلامة الوضع المالي
       ومفيش دليل على تدهور الشركة.
@@ -1170,7 +1170,7 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',p
    if(lo){st=lo.c;txt='دعم مؤقت '+DMY(lo.d);prov=true;provD=lo.d}
    else{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);if(pp&&isN(pp.stop)){st=pp.stop;txt='دعم مؤقت (من الخطة)'}else{st=s.sup;txt='دعم مؤقت (من الحفظ)'}}}
  return {v:st,txt,owned:!!p,supp:ss,prov,provD}}
-// القاعدة (أحمد، 8 ديسمبر 2026): الوقف = أقوى دعم في آخر 3 شهور. مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
+// القاعدة (أحمد، 8 ديسمبر 2026): الوقف = أقوى دعم في آخر 6 شهور (126 جلسة، قرار 11:03). مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
 function stopFor(tk){const c=stopCalc(tk);return {v:c.v,txt:c.txt}}
 
 // ---- كسر الوقف كإجراء مستقل (لا يغيّر القرار ولا أي وزن) ----
@@ -1193,7 +1193,7 @@ function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:fa
 function stopAlertTxt(tk){const z=stopStatus(tk);return z.state==='none'?'':(z.label+': '+z.detail)}
 
 // ---- تعريف واحد للوقف و R:R ----
-// الوقف الفعّال: أقوى دعم في آخر 3 شهور (supportStop) لو عندك سهم، وإلا وقف الخطة من الدعم المؤكد (planCalc).
+// الوقف الفعّال: أقوى دعم في آخر 6 شهور/126 جلسة (supportStop) لو عندك سهم، وإلا وقف الخطة من الدعم المؤكد (planCalc).
 // مفيش وقف متحرك ومفيش ATR في الوقف. كل التنبيهات وكسر الوقف وحساب المخاطرة تستخدم الوقف الفعّال فقط.
 // R:R = (الهدف - السعر) ÷ (السعر - الفعّال). R:R البوابة داخل المحرك (الهدف - السعر) ÷ (السعر - الدعم المحوري) قاعدة دخول منفصلة ولم تتغير.
 function stopSet(tk){const x=getRC()[tk],pl=x&&x.plan,p=position(tk),price=px(tk);if(!pl&&!p)return null;
