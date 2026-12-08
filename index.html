@@ -2028,10 +2028,10 @@ function safetyConds(tk){const x=getRC()[tk];if(!x)return {conds:[],ok:false};
  const noEv=!evNear30(tk)&&!earnDeteriorated(tk)&&x.lv.flag!=='نعم';
  push('s2','مفيش أحداث أو مخاطر جوهرية تهدد الاستثمار',noEv?'met':'failed',noEv?'مفيش حدث جوهري مسجل في آخر 30 يوم':'في حدث أو علم خطر مسجل');
  const p0=position(tk),tot=Math.max(totals().total,1);
- if(p0){const w=p0.mv/tot*100,cap=cfg().capStock;push('s3','حجم المركز مش بيعرض المحفظة لخسارة غير مقبولة',w<=cap?'met':'failed','وزن المركز '+fmt(w,1)+'% من المحفظة (السقف '+cap+'%)')}
+ if(p0){const w=p0.mv/tot*100,cap=stockCapPct(tk);push('s3','حجم المركز مش بيعرض المحفظة لخسارة غير مقبولة',w<=cap?'met':'failed','وزن المركز '+fmt(w,1)+'% من المحفظة (السقف '+cap+'%)')}
  else push('s3','حجم المركز مش بيعرض المحفظة لخسارة غير مقبولة','unknown','السهم مش مملوك');
  if(p0){const sec={};owned().forEach(t=>{sec[ST[t].sector]=(sec[ST[t].sector]||0)+position(t).mv});const sw=(sec[ST[tk].sector]||0)/tot*100;
-  push('s4','تركيز السهم والقطاع والمحفظة تحت السيطرة',(p0.mv/tot*100<=cfg().capStock&&sw<=cfg().capSector)?'met':'failed','وزن القطاع '+fmt(sw,1)+'% (السقف '+cfg().capSector+'%)')}
+  push('s4','تركيز السهم والقطاع والمحفظة تحت السيطرة',(p0.mv/tot*100<=stockCapPct(tk)&&sw<=cfg().capSector)?'met':'failed','وزن القطاع '+fmt(sw,1)+'% (السقف '+cfg().capSector+'%)')}
  else push('s4','تركيز السهم والقطاع والمحفظة تحت السيطرة','unknown','السهم مش مملوك');
  const fresh=!(x.blocked)&&(x.priceAge==null||x.priceAge<=P.priceLag);
  push('s6','البيانات كافية وحديثة',fresh?'met':'failed',fresh?'البيانات مكتملة وحديثة':((x.blk||[]).join('، ')||'في نقص في البيانات'));
