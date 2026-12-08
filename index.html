@@ -909,7 +909,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  else{
   if(x.posBlocked)x.posBlocked.forEach(b=>why.push('تنبيه بيانات: '+b+' (قرار المركز محسوب، والدخول والتعزيز موقوفان)'));
   if(p){
-   if(sig=='بيع')why.push(`الدرجة الكلية ${f1(J)} أقل من ${P.recSell} والسعر كسر الدعم المحوري ${fm(r.AN)}`);
+   if(sig=='بيع'){const fb=(()=>{try{const f0=addFund(tk);return (f0&&f0.state==='failed'&&f0.breaks&&f0.breaks.length)?f0.breaks:null}catch(e){return null}})();if(fb)why.push('البيع من شرط مالي: '+fb.join(' · '));else why.push(`الدرجة الكلية ${f1(J)} أقل من ${P.recSell} والسعر كسر الدعم المحوري ${fm(r.AN)}`)}
    else if(sig=='تقليل')why.push(J<P.recReduce?`الدرجة الكلية ${f1(J)} أقل من ${P.recReduce}`:(isN(r.netPL)&&(D/r.J-1)>=P.recPartial&&x.trim2?`الربح الصافي تجاوز ${Math.round(P.recPartial*100)}% من التكلفة و${x.trim2why}`:`وزن السهم ${fmt(r.BB*100,1)}% من المحفظة أعلى من سقفه ${Math.round((r.V>0?r.V:P.stockCap)*100)}%`));
    else if(sig=='تعزيز'){const rg0=reinfConds(tk),pk=reinfPick(),dd0=fmt((1-D/r.J)*100,1);
     if(!rg0.ok)why.push(`التقييم التحليلي: تعزيز — السعر ${fm(D)} أقل من متوسط التكلفة ${fm(r.J)} بـ ${dd0}%. التنفيذ: احتفاظ لأن ${rg0.failed&&rg0.failed[0]?rg0.failed[0]:'شرط تعزيز غير متحقق'} مش متحقق`);
@@ -931,7 +931,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
   if(sig=='شراء'&&x.GA)why.push(x.GA=='شراء الآن'?'السعر داخل منطقة الدخول الآن':'ينتظر السعر منطقة الدخول');
  }
  const D0=px(tk),pos=[],neg=[],tcx=s.tr||[0,0,0];
- if(x.G!=null){if(x.G>=70)pos.push('قوة مالية جيدة');else if(x.G<45)neg.push('المركز المالي ضعيف')}
+ const FBK=(()=>{try{const f0=addFund(tk);return (f0&&f0.state==='failed'&&f0.breaks&&f0.breaks.length)?f0.breaks:null}catch(e){return null}})();if(FBK)FBK.forEach(b=>neg.push(b));else if(x.G!=null){if(x.G>=70)pos.push('قوة مالية جيدة');else if(x.G<45)neg.push('المركز المالي ضعيف')}
  if(pl&&pl.sup!=null&&D0<=pl.sup*1.03)pos.push('السعر قريب من الدعم');else if(pl&&pl.res!=null&&D0>=pl.res*.97)neg.push('السعر قريب من المقاومة');
  if(x.val&&x.val.L!=null){const d=D0/x.val.L-1;if(d<=-.05)pos.push('السعر أقل من القيمة العادلة بـ '+fmt(-d*100,1)+'%');else if(d>=.05)neg.push('السعر أعلى من القيمة العادلة بـ '+fmt(d*100,1)+'%')}
  if(tcx[1]==1)pos.push('الاتجاه المتوسط صاعد');else if(tcx[1]==-1)neg.push('الاتجاه المتوسط الأجل ضعيف');
@@ -956,7 +956,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  if(x.est)why.push('تنبيه: يعتمد على مدخل تقديري ('+x.est+')');
  const risk=x.blocked?x.blk.join('، '):(x.val&&x.val.AN?'مصادر القيمة العادلة متباعدة، لا تعتمد على الرقم وحده':(x.FO||''));
  const gd=[],bd=[];if(isN(x.F)){if(x.F>=70)gd.push('أداء فني جيد');else if(x.F<45)bd.push('أداء فني ضعيف')}
- if(isN(x.G)){if(x.G>=70)gd.push('أداء مالي جيد');else if(x.G<45)bd.push('أداء مالي ضعيف')}
+ if(FBK){FBK.forEach(b=>bd.push(b))}else if(isN(x.G)){if(x.G>=70)gd.push('أداء مالي جيد');else if(x.G<45)bd.push('أداء مالي ضعيف')}
  if(isN(x.H)){if(x.H>=70)gd.push('سعر جذاب');else if(x.H<45)bd.push('سعر غير جذاب')}
  if(isN(x.I)){if(x.I>=70)gd.push('مخاطر منخفضة');else if(x.I<45)bd.push('مخاطر مرتفعة')}
  let why2;if(x.cq.capd)why2='القرار محدود بسبب نقص جوهري: '+(x.cq.ess.length?x.cq.ess:x.blk).join('، ');
@@ -2106,7 +2106,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.l
  <div class="mut" style="font-size:11px;margin-top:6px">الأمان مش معناه إن السعر مش هينزل؛ معناه إن المخاطرة مقبولة ومفهومة بالنسبة للعائد المحتمل. والهدف بيتُراجع لو النتائج أو التقييم أو ظروف الشركة اتغيرت.</div>
  </details></div>`}
 function changeConds(tk){const x=getRC()[tk],p=position(tk),P=CF.P,ch=[];
- if(p&&x){ch.push('بيع تحت '+P.recSell);ch.push('تقليل تحت '+P.recReduce+' أو فوق السقف')}
+ if(p&&x){ch.push('بيع لو اتكسر شرط مالي: أرباح سالبة أو توزيع أقل أو دين 2× أو أكتر');ch.push('تقليل عند الهدف '+(isN(TGT(tk))?fmt(TGT(tk)):'—')+' أو فوق سقف السهم '+Math.round((x.lv.V>0?x.lv.V:P.stockCap)*100)+'%')}
  else if(x){ch.push(x.dec==='شراء'?'يتراجع التأهل إذا نزلت الدرجة تحت '+P.recBuy:'يصبح مؤهلًا إذا بلغت الدرجة '+P.recBuy)}
  if(p){const z=stopStatus(tk);if(z&&z.stop!=null)ch.push('وقف '+fmt(z.stop)+((()=>{const c0=stopCalc(tk),ss=c0.supp;return ss?' · '+ss.touches+' لمسة · '+DMY(ss.lastDate).slice(0,5):(c0.provD?' · دعم مؤقت '+DMY(c0.provD).slice(0,5):'')})())+' · الإغلاق تحته مراجعة')}
  return ch.slice(0,3)}
@@ -2164,7 +2164,7 @@ function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x
    o+=FR('أقوى ميزة',(sg.pos&&sg.pos[0])||'لا ميزة واضحة');
    o+=FR('أكبر عيب',(sg.neg&&sg.neg[0])||'لا عيب واضح');
    o+=evDec(tk,p);
-   if(rk)o+=FR(isState?'حالة التنفيذ':'أهم خطر',rk);
+   if(rk&&d.t!=='بيع'&&d.t!=='تقليل')o+=FR(isState?'حالة التنفيذ':'أهم خطر',rk);
    return o})()}
  <div class="row" style="border:0;padding:3px 0;margin-top:4px"><div class="grow"><b>ما الذي يغيّر القرار؟</b><div class="mut" style="font-size:12px;line-height:1.6">${ch.join(' · ')||'لا شرط قريب معلن'}</div></div></div>${isN(ti.t)?`<div class="row" style="border:0;padding:3px 0"><div class="grow"><b>الهدف والأفق</b><div class="mut" style="font-size:12px;line-height:1.6">الهدف ${fmt(ti.t)} · ${ti.basis} · الأفق سنة استثمار، والخروج المبكر مسموح عند بلوغ الهدف أو تغيّر الشروط.</div></div></div>`:''}</div>`}
 function detailsCard(tk){const sg=signalOf(tk),p=position(tk),price=px(tk),s=ST[tk];
