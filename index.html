@@ -1165,7 +1165,7 @@ function addZone(tk,ctx){
 function addZoneRC(tk){const x=getRC()[tk]||{};return addZone(tk,{atr:x.tc&&x.tc.atr,target:x.target,res:x.plan&&x.plan.res,resN:x.plan&&x.plan.resN})}
 function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',prov=false,provD=null;
  const ss=supportStop(tk);
- if(ss){st=ss.level;txt='دعم '+ss.touches+' لمسة · '+ss.months+' شهور · آخر لمسة '+DMY(ss.lastDate)}
+ if(ss){const tw=ss.touches===1?'لمسة واحدة':ss.touches===2?'لمستين':(ss.touches<=10?ss.touches+' لمسات':ss.touches+' لمسة');st=ss.level;txt='دعم '+tw+' · '+ss.months+' شهور · آخر لمسة '+DMY(ss.lastDate)}
   else{const hh=(S.hist[tk]||[]).filter(x=>isN(x.c));const ww=hh.slice(-Math.min(SUP_STOP.windows[0],hh.length));let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
    if(lo){st=lo.c;txt='دعم مؤقت '+DMY(lo.d);prov=true;provD=lo.d}
    else{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);if(pp&&isN(pp.stop)){st=pp.stop;txt='دعم مؤقت (من الخطة)'}else{st=s.sup;txt='دعم مؤقت (من الحفظ)'}}}
