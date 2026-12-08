@@ -964,7 +964,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  if(isN(x.H)){if(x.H>=70)gd.push('سعر جذاب');else if(x.H<45)bd.push('سعر غير جذاب')}
  if(isN(x.I)){if(x.I>=70)gd.push('مخاطر منخفضة');else if(x.I<45)bd.push('مخاطر مرتفعة')}
  let why2;if(x.cq.capd)why2='القرار محدود بسبب نقص جوهري: '+(x.cq.ess.length?x.cq.ess:x.blk).join('، ');
- else{why2=(gd.length?'بسبب '+gd.join(' و'):'')+(bd.length?(gd.length?'، مع ':'بسبب ')+bd.join(' و'):'');if(!why2)why2='بسبب أداء متوسط في كل الجوانب';if(x.cq.comp<70&&x.cq.pts.length)why2+='، وبيانات ناقصة: '+x.cq.pts.slice(0,2).join('، ')}
+ else{const _lead=(x.dec==='بيع'&&bd.length)?[bd,gd]:[gd,bd];why2=(_lead[0].length?'بسبب '+_lead[0].join(' و'):'')+(_lead[1].length?(_lead[0].length?'، مع ':'بسبب ')+_lead[1].join(' و'):'');if(!why2)why2='بسبب أداء متوسط في كل الجوانب';if(x.cq.comp<70&&x.cq.pts.length)why2+='، وبيانات ناقصة: '+x.cq.pts.slice(0,2).join('، ')}
  const ct=`الثقة في البيانات: ${x.conf}. `+why2+'.';
  return {sig,conf,clbl:x.conf,why,risk,ct,x,pos,neg}}
 /* قواعد لم يحددها أحمد: اقتراحات */
@@ -1229,7 +1229,7 @@ function breakClassTxt(tk){const z=stopStatus(tk);if(!z.owned||z.state==='none'|
 function execBanner(tk){const e=execAction(tk);if(!e)return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';
  const P=CF.P,tot=totals().total,rk=riskOf(tk),w=position(tk);
  return `<div style="margin-top:10px;border:2px solid ${c};border-radius:12px;padding:10px"><div style="font-weight:700;color:${c};font-size:15px">التنفيذ</div>${e.detail?`<div style="font-size:12px;margin-top:4px">${e.detail}</div>`:''}
- ${breakClassTxt(tk)?`<div class="mut" style="font-size:11.5px;margin-top:4px"><b>${breakClassTxt(tk)}</b></div>`:''}<div class="mut" style="font-size:11px;margin-top:6px">الحماية الآن من حدود المخاطر: أقصى خسارة للمركز ${fmt(P.rPerStock*100,1)}% من المحفظة · أقصى وزن للسهم ${Math.round(P.stockCap*100)}% · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%. هذا المركز: مخاطرته ${rk&&rk.riskPct!=null?fmt(rk.riskPct*100,2)+'%':'غير متاحة'} ووزنه ${tot>0?fmt(w.mv/tot*100,1)+'%':'—'}.</div>
+ ${breakClassTxt(tk)?`<div class="mut" style="font-size:11.5px;margin-top:4px"><b>${breakClassTxt(tk)}</b></div>`:''}<div class="mut" style="font-size:11px;margin-top:6px">الحماية الآن من حدود المخاطر: أقصى خسارة للمركز ${fmt(P.rPerStock*100,1)}% من المحفظة · أقصى وزن للسهم ${stockCapPct(tk)}% · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%. هذا المركز: مخاطرته ${rk&&rk.riskPct!=null?fmt(rk.riskPct*100,2)+'%':'غير متاحة'} ووزنه ${tot>0?fmt(w.mv/tot*100,1)+'%':'—'}.</div>
 </div>`}
 function addCorpAction(){const tk=(document.getElementById('ca_tk')||{}).value,d=(document.getElementById('ca_d')||{}).value,k=(document.getElementById('ca_k')||{}).value,v=parseFloat((document.getElementById('ca_v')||{}).value);
  if(!tk||!d||!isFinite(v)||v<=0){alert('أكمل السهم والتاريخ والقيمة (قيمة أكبر من صفر)');return}
@@ -1676,8 +1676,9 @@ function benchCard(ps){
  const hurRate=isN(hur&&hur.ret)?hur.ret:null;
  const brow=(nm,sub,rate,extra)=>'<div class="row" style="padding:4px 0;align-items:flex-start"><div class="grow"><div style="font-size:12.5px">'+L(nm)+'</div><div class="mut" style="font-size:10.5px">'+L(sub)+'</div></div><div style="text-align:end"><b class="g" style="font-size:13px">'+L(sg(rate))+'</b>'+(extra?'<div class="mut" style="font-size:10px">'+L(extra)+'</div>':'')+'</div></div>';
  let h='';
- if(hurRate!=null)h+=brow(hur.name,'بديل صفر مجهود · عائد سنة كاملة',hurRate,'');
- if(pas&&isN(pas.ret))h+=brow(pas.name,'بديل سلبي · عائد سنة كاملة (صافي قيمة أصول)',pas.ret,isN(pas.fee)?'مصاريف '+fmt(pas.fee,2)+'%':'');
+ const _as=B.asof?(' · حتى '+DMY(B.asof)):'';
+ if(hurRate!=null)h+=brow(hur.name,'بديل صفر مجهود · عائد سنة كاملة صافي بعد المصاريف'+_as,hurRate,'');
+ if(pas&&isN(pas.ret))h+=brow(pas.name,'بديل سلبي · عائد سنة كاملة صافي بعد المصاريف'+_as,pas.ret,isN(pas.fee)?'مصاريف '+fmt(pas.fee,2)+'% مخصومة قبل العائد':'');
  let ow=[];
  if(hurRate!=null){ow=owned().map(t=>{const pp=position(t);const ds=(S.lots||[]).filter(l=>l.tk==t&&l.date).map(l=>l.date).sort();const dh=ds[0]||d0;const dys=Math.max(1,Math.round((pd(d1)-pd(dh))/86400000));return {t,pct:pp.plNetPct,hur:hurRate*dys/365}}).sort((a,b)=>a.pct-b.pct)}
  const num2=x=>'<bdi dir="ltr">'+(x>0?'+':'')+fmt(x,1)+'%</bdi>';
@@ -1689,7 +1690,7 @@ function benchCard(ps){
   +h
   +(ows?'<div class="mut" style="font-size:11px;margin:10px 0 2px">أسهمك مقابل البديل صفر مجهود، من تاريخ الشراء</div>'+ows:'')
   +(ow.length?'<div class="mut" style="font-size:10.5px;margin-top:6px">'+L(String(behind))+' من '+L(String(ow.length))+' تحت البديل صفر مجهود</div>':'')
-  +'<div class="mut" style="font-size:10px;margin-top:6px">للعرض فقط — البديلين مش داخلين في أي قرار</div>'
+  +'<div class="mut" style="font-size:10px;margin-top:6px">المصدر: سلسلة صافي قيمة أصول الصندوق المنشورة · للعرض فقط — البديلين مش داخلين في أي قرار</div>'
   +'</div>';
 }
 
@@ -2105,7 +2106,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.l
     {n:'سبب النزول',ok:rc.state==='met',h:zrow(rc.state==='met'?'متحقق':(rc.state==='failed'?'غير متحقق':'غير معروف'),stCol(rc.state||'unknown'),'4. النزول مش خاص بالشركة: '+exTxt)},
     {n:'أقوى دعم',ok:ss.state==='met',h:zrow(ss.level==null?'غير متاح':(ss.state==='met'?'متحقق':'دعم ضعيف'),ss.level==null?neu:(ss.state==='met'?met:bad),'5. أقوى دعم: '+(ss.level!=null?L(fmt(ss.level)):'—')+(sc!=null?' · '+L(sc)+'/100':''))},
     {n:'الكسر',ok:g.state!=='broken',h:zrow(g.state==='broken'?'كسر مؤكد':'لا كسر',g.state==='broken'?bad:neu,'6. الكسر: '+(ss.lo==null?'مفيش دعم محدد':('تحت '+L(fmt(brkLvl)))))},
-    {n:'سقف المركز',ok:cap.state==='met',h:zrow(cap.state==='met'?'متحقق':(cap.state==='failed'?'غير متحقق':'غير معروف'),stCol(cap.state||'unknown'),'7. سقف المركز: 35%')},
+    {n:'سقف المركز',ok:cap.state==='met',h:zrow(cap.state==='met'?'متحقق':(cap.state==='failed'?'غير متحقق':'غير معروف'),stCol(cap.state||'unknown'),'7. سقف المركز: '+stockCapPct(tk)+'%')},
     {n:'أفضل من بديل',ok:alt.state==='met',h:zrow(alt.state==='met'?'متحقق':(alt.state==='failed'?'غير متحقق':'غير معروف'),stCol(alt.state||'unknown'),'8. أفضل من بديل: '+aTxt+(aM?' (الحد '+L(fmt(CF.P.swGap,0))+')':''))}
    ];
    const rows=R.map(z=>z.h).join(''),pass=R.filter(z=>z.ok).length,tot=R.length;
