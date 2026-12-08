@@ -1646,9 +1646,9 @@ function benchCard(ps){
  const sg=x=>(x>0?'+':'')+fmt(x,2)+'%';
  const hrow=(nm,rate,val)=>'<div class="row" style="padding:3px 0"><div class="grow" style="font-size:12.5px">'+nm+'</div><div class="mut" style="font-size:11.5px;margin-inline-end:6px">'+L(fmt(rate,2)+'%')+'</div><b class="'+cls(val)+'" style="font-size:13px">'+L(sg(val))+'</b><div class="'+cls(port-val)+'" style="font-size:11px;min-width:52px;text-align:end;font-weight:600">'+'<bdi dir="ltr">'+fmt(port-val,1)+'</bdi>'+'</div></div>';
  let h='';
- if(R){h+=hrow('شهادة',R.cert.rate,R.cert.rate*cal/365);h+=hrow('أذون '+R.tbill.days+' يوم',R.tbill.net,R.tbill.net*cal/365)}
  const CL=R&&R.cloud,clRate=CL&&CL.rates?CL.rates.sharia:null;
  if(isN(clRate)&&clRate>0)h+=hrow('ادخار سحابي شرعي',clRate,clRate*cal/365);
+ if(R)h+=hrow('أذون '+R.tbill.days+' يوم',R.tbill.net,R.tbill.net*cal/365);
  let ow=[];
  if(isN(clRate)&&clRate>0){ow=owned().map(t=>{const pp=position(t);const ds=(S.lots||[]).filter(l=>l.tk==t&&l.date).map(l=>l.date).sort();const dh=ds[0]||d0;const dys=Math.max(1,Math.round((pd(d1)-pd(dh))/86400000));return {t,pct:pp.plNetPct,hur:clRate*dys/365}}).sort((a,b)=>a.pct-b.pct)}
  const num2=x=>'<bdi dir="ltr">'+(x>0?'+':'')+fmt(x,1)+'%</bdi>';
@@ -1940,7 +1940,7 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
  return {t,cls,sub,an,owned:!!p}}
 /* ===== شروط التعزيز والأمان: كل شرط يُعرض متحقق / غير متحقق / غير معروف ===== */
 const RGATE={};
-const RTH={fin:55,safeFin:50};
+
 function _st(x){return x?'met':null}
 function evNear30(tk){const now=TODAY.getTime();return (EXTEV||[]).some(e=>{if(e[0]!==tk||!e[2]||!e[9]||!e[9].type)return false;const dd=(pd(e[2])-now)/864e5;return dd<=0&&dd>=-30&&['merger','capital_increase'].includes(e[9].type)})}
 function priorRun(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0),n=h.length;if(n<30)return null;
@@ -1956,13 +1956,17 @@ function earnDeteriorated(tk){const now=TODAY.getTime();const has=(EXTEV||[]).so
  return false}
 function _excess(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0);if(h.length<25)return null;const a=EGXD.idx.EGX30,n=a.length;if(n<25)return null;
  const sr=h[h.length-1].c/h[h.length-21].c-1,ir=a[n-1]/a[n-21]-1;return sr-ir}
+function safetyFund(tk){return addFund(tk)}
 function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,conds:[],failed:['بيانات السهم غير متاحة']};
- const P=CF.P,pr=px(tk),c=[],thr=RTH;
+ const P=CF.P,pr=px(tk),c=[];
  const push=(k,name,state,note)=>c.push({k,name,state,note});
  // 1) الشركة قوية ماليًا وبدون تدهور
- let st1='unknown',n1='القوائم المالية غير مكتملة';
- if(x.fin&&x.fin.ok&&!x.fin.part){const fs=x.fin.score;st1=(isN(fs)&&fs>=thr.fin&&x.lv.flag!=='نعم')?'met':'failed';n1='الدرجة المالية '+Math.round(fs)+' من 100 على أساس 12 شهر'+(x.lv.flag==='نعم'?' · علم خطر جوهري':'')}
- else if(x.fin&&x.fin.ok&&x.fin.part){n1='القوائم جزئية ('+x.fin.comp+'% من الأوزان) — مش كفاية للحكم'}
+ const af=addFund(tk);
+ let st1='unknown',n1='مفيش إفصاح كفاية للحكم';
+ if(x.lv.flag==='نعم'){st1='failed';n1='في علم خطر جوهري على الشركة'}
+ else if(af.state==='met'){st1='met';n1='الإيرادات '+(af.rev>=0?'+':'-')+fmt(Math.abs(af.rev)*100,1)+'% · الربح '+(af.ni==null?'—':(af.ni>=0?'+':'')+fmt(af.ni*100,1)+'%')+' · التوزيع '+(af.divCut===true?'اتخفض':'مش متخفض')+' · الدين '+(af.debt==null?'—':fmt(af.debt,2)+'×')}
+ else if(af.state==='failed'){st1='failed';n1=(af.breaks&&af.breaks.length?af.breaks.join(' · '):'الإيرادات مش موجبة')}
+ else{n1='الإيرادات مش متاحة من آخر إفصاح'}
  push('f','الشركة قوية ماليًا وبدون تدهور',st1,n1);
  // 2) السعر بقى أكثر جاذبية مقابل القيمة العادلة
  let st2='unknown',n2='مفيش قيمة عادلة محسوبة';
@@ -2001,8 +2005,9 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
 }
 function safetyConds(tk){const x=getRC()[tk];if(!x)return {conds:[],ok:false};
  const P=CF.P,c=[],push=(k,name,state,note)=>c.push({k,name,state,note});
- const fin=x.fin&&x.fin.ok&&!x.fin.part&&isN(x.fin.score)&&x.fin.score>=RTH.safeFin&&x.lv.flag!=='نعم';
- push('s1','المركز المالي سليم ومفيش تدهور في الأساسيات',(x.fin&&x.fin.ok)?(fin?'met':'failed'):'unknown',(x.fin&&x.fin.ok)?('الدرجة المالية '+Math.round(x.fin.score)+(x.lv.flag==='نعم'?' · علم خطر جوهري':'')):'القوائم المالية ناقصة');
+ const af=safetyFund(tk);
+ const fin=x.lv.flag!=='نعم'&&af.state==='met';
+ push('s1','المركز المالي سليم ومفيش تدهور في الأساسيات',x.lv.flag==='نعم'?'failed':(af.state==='unknown'?'unknown':(fin?'met':'failed')),x.lv.flag==='نعم'?'في علم خطر جوهري':(af.state==='failed'&&af.breaks&&af.breaks.length?af.breaks.join(' · '):(af.state==='met'?'الإيرادات والأرباح والتوزيع والدين سليمة':'مفيش إفصاح كفاية')));
  const noEv=!evNear30(tk)&&!earnDeteriorated(tk)&&x.lv.flag!=='نعم';
  push('s2','مفيش أحداث أو مخاطر جوهرية تهدد الاستثمار',noEv?'met':'failed',noEv?'مفيش حدث جوهري مسجل في آخر 30 يوم':'في حدث أو علم خطر مسجل');
  const p0=position(tk),tot=Math.max(totals().total,1);
