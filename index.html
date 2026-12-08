@@ -2503,7 +2503,7 @@ function btStockCard(tk){const T=window.BTR;if(!T)return '';const q=T.s&&T.s[tk]
  const head=`<div class="card"><div class="h"><span>اختبار تاريخي لهذا السهم (السقف الفني)</span><span class="chip" style="background:var(--soft);color:var(--ink)">مؤشر مش دليل</span> ${badgeE('hist')}</div>`;
  if(!q)return head+`<div class="mut">تاريخ السهم أقصر من المطلوب للاختبار (محتاج حوالي سنتين على الأقل).</div></div>`;
  const eff=q.n*T.step/T.fw,A=T.all;
- return head+`<div class="mut" style="margin-bottom:6px">لو المحرك الفني اشتغل على السهم ده كل 5 جلسات من 2019 (بدون ما يشوف المستقبل): الخطة وصلت ولا لأ خلال 6 شهور. الاختبار ده على السقف الفني القديم (أعلى 42 جلسة أو مقاومة مؤكدة) مش على المستهدف المركب.</div>
+ return head+`<div class="mut" style="margin-bottom:6px">لو المحرك الفني اشتغل على السهم ده كل 5 جلسات من 2019 (بدون ما يشوف المستقبل): الخطة وصلت ولا لأ خلال 6 شهور. الاختبار ده على المستهدف الفني اللي الخطة بتستخدمه: أعلى سعر في 42 جلسة أو مقاومة مؤكدة، من غير خليط القيمة العادلة.</div>
   <div class="row"><div class="grow">عدد الحالات</div><b>${B(q.n)}</b></div>
   <div class="row"><div class="grow">المستهدف وصل قبل الوقف</div><b>${pc(q.T/q.n*100)}</b></div>
   <div class="row"><div class="grow">الوقف اتضرب الأول</div><b>${pc(q.S/q.n*100)}</b></div>
