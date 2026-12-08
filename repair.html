@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إصلاح بيانات التطبيق</title>
+<style>
+:root{--bg:#0f1216;--card:#171c22;--txt:#e8edf3;--mut:#93a1b0;--g:#3ecf8e;--r:#ff6b6b;--am:#f5b942;--bd:#25303a}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:14px;line-height:1.7}
+h1{font-size:17px;margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.mut{color:var(--mut);font-size:12px}
+.line{padding:5px 0;border-bottom:1px solid var(--bd)}
+.line:last-child{border-bottom:0}
+.bad{color:var(--am)}
+.fix{color:var(--g)}
+.err{color:var(--r);font-weight:600}
+.ok{color:var(--g);font-weight:600}
+bdi{font-variant-numeric:tabular-nums}
+a{color:#7cc4ff}
+button{font:inherit;background:#22303c;color:var(--txt);border:1px solid var(--bd);border-radius:10px;padding:9px 14px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>إصلاح بيانات التطبيق</h1>
+  <div class="mut">الصفحة دي بتقرا بياناتك المحفوظة على الجهاز، بتعمل نسخة احتياطية منها الأول، وبعدين بتصلّح البنود اللي باينة بايظة. مش بتمسح حاجة ومش بتخترع أرقام.</div>
+</div>
+<div id="out"></div>
+<script>
+(function(){
+'use strict';
+var KEY='egx_real_v1';
+var BK='egx_real_v1_backup_2026-12-08';
+var DEF={commFixed:3.63,commPct:0.13,stampBuy:0.05,stampSell:0.05,stampSame:0.025,divTax:5,lockSessions:2,reinforcePct:5,partialPct:10,capStock:35,capSector:40,holidays:[]};
+var out=document.getElementById('out');
+var fixes=0,bads=0;
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function bdi(s){return '<bdi dir="ltr">'+esc(s)+'</bdi>'}
+function card(title){var d=document.createElement('div');d.className='card';d.innerHTML='<div style="font-weight:700;margin-bottom:6px">'+title+'</div>';out.appendChild(d);return d}
+function line(box,cls,txt){var d=document.createElement('div');d.className='line '+cls;d.innerHTML=txt;box.appendChild(d);if(cls==='bad')bads++;if(cls==='fix')fixes++}
+function bad(box,t){line(box,'bad','• '+t)}
+function fix(box,t){line(box,'fix','✓ '+t)}
+function stop(msg){
+  var c=card('النتيجة');
+  line(c,'err',msg);
+  line(c,'mut','مفيش أي تغيير اتكتب في بياناتك.');
+}
+function num(x){if(typeof x==='number')return isFinite(x)?x:null;if(typeof x==='string'&&x.trim()!==''&&isFinite(Number(x)))return Number(x);return null}
+function isDateStr(x){return typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)}
+
+/* 1) قراءة الحالة زي ما هي، من غير أي لمس */
+var raw=null;
+try{raw=localStorage.getItem(KEY)}catch(e){}
+if(raw==null||raw===''){stop('مفيش بيانات محفوظة على الجهاز ده (المفتاح <bdi dir="ltr">'+KEY+'</bdi> فاضي)، فمفيش حاجة تتصلّح. التطبيق هيفتح على الافتراضي.');return}
+if(raw.length<2){stop('البيانات المحفوظة فاضية تقريبًا، مفيش حاجة تتصلّح.');return}
+
+/* 2) نسخة احتياطية قبل أي حاجة، والتحقق منها بايت ببايت */
+var bkKey=BK,i=2;
+try{
+  var existing=localStorage.getItem(bkKey);
+  while(existing!=null&&existing!==raw&&i<10){bkKey=BK+'_'+i;i++;existing=localStorage.getItem(bkKey)}
+  if(existing!==raw){
+    localStorage.setItem(bkKey,raw);
+    var back=localStorage.getItem(bkKey);
+    if(back!==raw){stop('النسخة الاحتياطية مش مقروءة زي ما اتكتبت بالظبط، فوقفت من غير أي تغيير.');return}
+  }
+}catch(e){stop('مش قادر أكتب النسخة الاحتياطية ('+esc(e&&e.message)+')، فوقفت من غير أي تغيير.');return}
+var bkc=card('النسخة الاحتياطية');
+line(bkc,'ok','اتحفظت نسخة من البيانات زي ما هي في المفتاح <bdi dir="ltr">'+bkKey+'</bdi>، واتقريت تاني وطابقت حرف بحرف ('+bdi(raw.length)+' حرف).');
+
+/* 3) قراءة البيانات */
+var S=null;
+try{S=JSON.parse(raw)}catch(e){}
+if(!S||typeof S!=='object'){stop('البيانات المحفوظة مش JSON صالح، فمش هقدر أصلّحها من غير ما أخمّن. النسخة الأصلية محفوظة في <bdi dir="ltr">'+bkKey+'</bdi>.');return}
+var before=JSON.stringify(S);
+
+/* 4) الفحص */
+var au=card('الفحص');
+if(!Array.isArray(S.lots)){stop('قائمة الدفعات مش موجودة أو مش قائمة، والتطبيق في الحالة دي بيرجع للبيانات الافتراضية. محتاج تدخل بياناتك من جديد أو تستورد نسخة، فمش هلمس حاجة.');return}
+
+var ids=0;
+S.lots.forEach(function(l,ix){
+  var tag='الدفعة #'+((l&&l.id!=null)?l.id:(ix+1))+(l&&l.tk?' ('+l.tk+')':'');
+  if(!l||typeof l!=='object'){bad(au,tag+': مش سجل صالح، التطبيق بيتخطاها دلوقتي.');return}
+  if(l.id!=null&&isFinite(Number(l.id)))ids=Math.max(ids,Number(l.id));
+  /* التاريخ: عمره ما بيتخترع */
+  if(!('date' in l)){bad(au,tag+': مفيش تاريخ شراء خالص — هيتعرض «بدون تاريخ»، ومحتاج التاريخ الحقيقي منك.')}
+  else if(l.date==null||l.date===''){bad(au,tag+': تاريخ الشراء فاضي — هيتعرض «بدون تاريخ»، ومحتاج التاريخ الحقيقي منك.')}
+  else if(!isDateStr(l.date)){bad(au,tag+': تاريخ غير صالح '+bdi(l.date)+' — هيتعرض «بدون تاريخ»، ومش هخمّن تاريخ.')}
+  /* الكمية والسعر */
+  ['qty','price'].forEach(function(k){
+    var v=l[k],n=num(v);
+    if(n==null){bad(au,tag+': '+k+' مش رقم ('+bdi(v)+')، محتاج قيمة صحيحة منك.')}
+    else if(typeof v!=='number'){l[k]=n;fix(au,tag+': '+k+' كان نص '+bdi(v)+' وبقى رقم '+bdi(n)+'.')}
+  });
+  /* المتبقي */
+  if(!('rem' in l)||l.rem==null||l.rem===''){bad(au,tag+': المتبقي من الدفعة مش مسجل، والتطبيق بيستبعدها من المراكز. مش هخمّن كام سهم باقي.')}
+  else{var r=num(l.rem);if(r==null){bad(au,tag+': المتبقي مش رقم ('+bdi(l.rem)+').')}else if(typeof l.rem!=='number'){l.rem=r;fix(au,tag+': المتبقي كان نص '+bdi(l.rem)+' وبقى رقم '+bdi(r)+'.')}}
+  /* العمولة */
+  if('fee' in l){
+    if(l.fee===''||l.fee==null){delete l.fee;fix(au,tag+': عمولة الدفعة كانت فاضية وبقت محسوبة من الإعدادات زي باقي الدفعات.')}
+    else{var f=num(l.fee);if(f==null){bad(au,tag+': العمولة مش رقم ('+bdi(l.fee)+').')}else if(typeof l.fee!=='number'){l.fee=f;fix(au,tag+': العمولة كانت نص '+bdi(l.fee)+' وبقت رقم '+bdi(f)+'.')}}
+  }
+});
+
+/* الإعدادات */
+var st=S.settings;
+if(!st||typeof st!=='object'){S.settings={};st=S.settings;fix(au,'الإعدادات كانت مش موجودة، اتحطت الافتراضية.')}
+Object.keys(DEF).forEach(function(k){
+  var dv=DEF[k],cv=st[k];
+  if(Array.isArray(dv)){if(!Array.isArray(cv)){st[k]=dv.slice();fix(au,'الإعداد '+k+' كان مش قائمة، اتحط الافتراضي.')}return}
+  if(cv==null||cv===''){st[k]=dv;fix(au,'الإعداد '+k+' كان ناقص، اتحط الافتراضي '+bdi(dv)+'.');return}
+  var n=num(cv);
+  if(n==null){bad(au,'الإعداد '+k+' مش رقم ('+bdi(cv)+')، والتطبيق بيرجّعه للافتراضي '+bdi(dv)+' لوحده عند الفتح.')}
+  else if(typeof cv!=='number'){st[k]=n;fix(au,'الإعداد '+k+' كان نص '+bdi(cv)+' وبقى رقم '+bdi(n)+'.')}
+});
+
+/* رقم الدفعة القادم */
+if(num(S.nextId)==null){var nx=ids+1;S.nextId=nx;fix(au,'رقم الدفعة القادم كان مش رقم، بقى '+bdi(nx)+'.')}
+
+/* سجل النقد */
+var cashTypes={};
+if(S.cash!=null&&!Array.isArray(S.cash)){bad(au,'سجل النقد مش قائمة، فمش هلمسه.')}
+else{(S.cash||[]).forEach(function(c,ix){
+  var tag='حركة كاش #'+(ix+1);
+  if(!c||typeof c!=='object'){bad(au,tag+': مش سجل صالح (فاضي أو مش كائن). التطبيق بيتخطاها في حساب الرصيد، ومش همسحها.');return}
+  if(c.type)cashTypes[c.type]=1;
+  if(num(c.amt)==null){bad(au,tag+(c.type?' ('+c.type+')':'')+': المبلغ مش رقم ('+bdi(c.amt)+').')}
+  if(!isDateStr(c.date)){bad(au,tag+': التاريخ مش صالح ('+bdi(c.date)+').')}
+})}
+
+/* البيع */
+if(S.sells!=null&&!Array.isArray(S.sells)){bad(au,'سجل البيع مش قائمة.')}
+else{(S.sells||[]).forEach(function(x,ix){
+  var tag='بيع #'+(ix+1)+(x&&x.tk?' ('+x.tk+')':'');
+  if(!x||typeof x!=='object'){bad(au,tag+': مش سجل صالح.');return}
+  if(num(x.net)==null){bad(au,tag+': الصافي مش رقم ('+bdi(x.net)+').')}
+  if(!isDateStr(x.date)){bad(au,tag+': التاريخ مش صالح ('+bdi(x.date)+').')}
+})}
+
+/* الوقف */
+if(S.stops!=null&&typeof S.stops!=='object'){bad(au,'الوقوف المحفوظة مش كائن.')}
+if(S.stopHist!=null&&!Array.isArray(S.stopHist)){bad(au,'سجل تعديل الوقف مش قائمة.')}
+
+var auCount=au.querySelectorAll('.line').length;
+if(!auCount){line(au,'ok','مفيش أي بند بايظ. البيانات سليمة زي ما هي.')}
+
+/* 5) الكتابة والتحقق */
+var res=card('النتيجة');
+if(fixes===0&&JSON.stringify(S)===before){
+  line(res,'ok','مفيش حاجة اتصححت، فمفيش أي تغيير اتكتب في بياناتك.');
+  line(res,'mut','الملاحظات اللي فوق محتاجة قرار منك (تاريخ شراء أو رقم ناقص)، ومش حاجة تتخمّن.');
+  boot();
+  return;
+}
+try{
+  var w=JSON.stringify(S);
+  localStorage.setItem(KEY,w);
+  var rb=localStorage.getItem(KEY);
+  if(rb!==w){line(res,'err','الكتابة مش مطابقة للمقروء، رجّع النسخة من <bdi dir="ltr">'+bkKey+'</bdi>.');return}
+  JSON.parse(rb);
+}catch(e){line(res,'err','فشلت كتابة البيانات ('+esc(e&&e.message)+'). النسخة الأصلية في <bdi dir="ltr">'+bkKey+'</bdi>.');return}
+line(res,'ok','اتصلّح '+bdi(fixes)+' بند واتكتبوا في البيانات، واتقريت تاني وطابقت.'+(bads?' و'+bdi(bads)+' بند محتاج منك قيمة صحيحة (فوق).':''));
+line(res,'mut','النسخة الأصلية قبل أي تصليح محفوظة في <bdi dir="ltr">'+bkKey+'</bdi>.');
+boot();
+
+/* 6) تأكيد إن التطبيق بيفتح */
+function boot(){
+  var c=card('فتح التطبيق');
+  line(c,'mut','بجرّب أفتح التطبيق على البيانات دي…');
+  var fr=document.createElement('iframe');
+  fr.style.cssText='position:absolute;left:-9999px;top:0;width:390px;height:900px;border:0';
+  var done=false;
+  fr.onload=function(){
+    setTimeout(function(){
+      if(done)return;done=true;
+      var ok=false,len=0;
+      try{var doc=fr.contentDocument;var app=doc&&doc.getElementById('app');len=app?(app.textContent||'').trim().length:0;ok=len>120}catch(e){}
+      if(ok){line(c,'ok','التطبيق فتح على البيانات دي وباين فيه محتوى ('+bdi(len)+' حرف).');line(c,'mut','<a href="./index.html">افتح التطبيق</a>')}
+      else{line(c,'err','التطبيق ما فتحش كامل على البيانات دي. متلمسش حاجة تانية، وبلّغني — والنسخة الأصلية محفوظة في <bdi dir="ltr">'+bkKey+'</bdi>.')}
+    },4000);
+  };
+  fr.src='./index.html?repair='+Date.now();
+  document.body.appendChild(fr);
+}
+})();
+</script>
+</body>
+</html>
