@@ -964,7 +964,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
    if(!dk.length)dk.push('شروط الدخول لم تكتمل')}
   one=(sig=='شراء'?'مؤهل للدخول':'التوصية '+sig)+' بسبب: '+dk.join(' و');
   for(let i=why.length-1;i>=0;i--){const w=why[i];if(/^الدرجة الكلية \d+ (أعلى من|أقل من حد الشراء|فوق حد الشراء)/.test(w)||/^عائق: /.test(w)||w=='السعر داخل منطقة الدخول الآن')why.splice(i,1)}}
- if(!x.blocked&&p&&sig=='احتفاظ'){const prof=x.pl!=null&&x.pl>=P.recPartial;one=(prof&&!x.trim2)?'الربح فوق '+Math.round(P.recPartial*100)+'% لكن السعر تحت القيمة العادلة والاتجاه سليم':(/ممنوع/.test(x.FO||'')?'الدرجة '+f1(J)+' فوق حد التقليل، والتعزيز ممنوع الآن':'الدرجة '+f1(J)+' فوق حد التقليل ولا شروط تعزيز');why.length=0}
+ if(!x.blocked&&p&&sig=='احتفاظ'){const prof=x.pl!=null&&x.pl>=P.recPartial;one=(prof&&!x.trim2)?'الربح فوق '+Math.round(P.recPartial*100)+'% لكن السعر تحت القيمة العادلة والاتجاه سليم':(/ممنوع/.test(x.FO||'')?'الدرجة '+f1(J)+' فوق حد التقليل، والتعزيز ممنوع الآن':'الدرجة '+f1(J)+' فوق حد التقليل، ومفيش شروط تعزيز متحققة');why.length=0}
  if(!x.blocked&&x.conf=='منخفضة')one+=' (الثقة منخفضة: '+x.cq.pts.slice(0,2).join('، ')+')';
  if(!x.blocked&&p&&x.g&&x.g[6]===0){const _dr=(1-D0/x.lv.lastPx)*100;why.push('تنبيه: '+(_dr>0?'السعر أقل من آخر شراء بـ '+Math.round(_dr)+'% بس':'السعر لسه فوق آخر شراء بـ '+Math.round(-_dr)+'%')+'، والحد المطلوب '+Math.round(x.lv.stepE*100)+'% — تنبيه مش مانع')}
  why.unshift(one);
@@ -2003,11 +2003,11 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
  const az0=addZoneRC(tk);
  let st0='unknown',n0='منطقة التعزيز مش محسوبة';
  if(az0&&!az0.na&&isN(az0.top)){const top0=az0.top,bot0=az0.bot;
-  if(az0.state==='open'){st0='met';n0='السعر '+fmt(pr)+' أقل من مستوى التعزيز '+fmt(top0)+' (٥٪ تحت متوسط التكلفة بعد التوزيعات '+fmt(az0.avg)+')'}
-  else if(az0.state==='above'){st0='failed';n0='السعر '+fmt(pr)+' لسه فوق مستوى التعزيز '+fmt(top0)+' (٥٪ تحت متوسط التكلفة بعد التوزيعات '+fmt(az0.avg)+')'}
+  if(az0.state==='open'){st0='met';n0='السعر '+fmt(pr)+' أقل من مستوى التعزيز '+fmt(top0)+' ('+Math.round(P.boost*100)+'% تحت متوسط التكلفة بعد التوزيعات '+fmt(az0.avg)+')'}
+  else if(az0.state==='above'){st0='failed';n0='السعر '+fmt(pr)+' لسه فوق مستوى التعزيز '+fmt(top0)+' ('+Math.round(P.boost*100)+'% تحت متوسط التكلفة بعد التوزيعات '+fmt(az0.avg)+')'}
   else if(az0.state==='review'){st0='failed';n0='السعر عند الدعم القوي'+(bot0!=null?' '+fmt(bot0):'')+' — التعزيز وقف والمراجعة مطلوبة'}
   else{st0='failed';n0='كسر مؤكد تحت منطقة التعزيز'}}
- push('px','السعر ٥٪ تحت متوسط التكلفة بعد التوزيعات',st0,n0);
+ push('px','السعر '+Math.round(P.boost*100)+'% تحت متوسط التكلفة بعد التوزيعات',st0,n0);
  // 1) الشركة قوية ماليًا وبدون تدهور
  const af=addFund(tk);
  let st1='unknown',n1='مفيش إفصاح كفاية للحكم';
@@ -2463,7 +2463,8 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
  if(own){const az=addZoneRC(tk),t=stopFor(tk);
   if(az&&!az.na&&isN(az.top)){const _top=az.top,_bot=az.bot,_st=az.state,_lbl=_st==='open'?'المنطقة مفتوحة دلوقتي':_st==='above'?'السعر فوق المنطقة':_st==='broken'?'كسر مؤكد تحت المنطقة':_bot==null?'السعر تحت مستوى التعزيز ومفيش دعم قوي محدده كسقف للمنطقة':'السعر عند الدعم القوي — التعزيز متوقف والمراجعة مطلوبة',_c=_st==='open'?'var(--g)':_st==='above'?'var(--neu)':'var(--am)';
    const _bt=(_bot!=null&&_bot<_top)?_bot:null;
-   h+=row('سعر التعزيز',f(_top)+'<div class="mut" style="font-weight:400">'+pc(_top)+'</div>','٥٪ تحت متوسط التكلفة بعد التوزيعات '+f(az.avg)+' · '+(_bt!=null?('المنطقة نازلة لحد الدعم القوي '+f(_bt)):('الدعم القوي '+f(t.v)+' تحت المستوى'))+' · <b style="color:'+_c+'">'+_lbl+'</b>','var(--bl)')}
+   const _vAvg=((_top/az.avg-1)*100).toFixed(1)+'% عن المتوسط';
+   h+=row('سعر التعزيز',f(_top)+'<div class="mut" style="font-weight:400">'+_vAvg+'</div>',Math.round(CF.P.boost*100)+'% تحت متوسط التكلفة بعد التوزيعات '+f(az.avg)+' · '+(_bt!=null?('المنطقة نازلة لحد الدعم القوي '+f(_bt)):('الدعم القوي '+f(t.v)+' تحت المستوى'))+' · <b style="color:'+_c+'">'+_lbl+'</b>','var(--bl)')}
   else h+=row('سعر التعزيز','<b style="color:var(--neu)">لا يوجد سعر تعزيز صالح</b>',((az&&az.failed&&az.failed[0])||'منطقة التعزيز مش متاحة')+' · نفس قاعدة القرار، مفيش رقم منفصل هنا','var(--neu)');
   h+=stopSetRow(tk,row,f,t.txt,null)}
  else if(pl.sup!=null){h+=row('منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01 · <b style="color:'+gCol((price-pl.reinf)/price<=0.03?'good':(price-pl.reinf)/price<=0.08?'warn':null)+'">'+((price-pl.reinf)/price<=0.03?'السعر قريب منه':(price-pl.reinf)/price<=0.08?'بعيد شوية':'بعيد')+'</b>','var(--bl)');
