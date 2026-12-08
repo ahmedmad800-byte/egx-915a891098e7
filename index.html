@@ -2732,7 +2732,7 @@ function dlSnap(tk){
  const p=position(tk),x=(getRC()||{})[tk]||{},pr=px(tk);
  let sig=null,st=null,T=null,cash=0;
  try{sig=signalOf(tk)}catch(e){}
- try{const z=stopStatus(tk);if(z&&z.state!=='none')st={state:z.state,label:z.label||'',sp:isN(z.stop)?z.stop:null,close:isN(z.close)?z.close:null,gap:isN(z.gapPct)?+z.gapPct.toFixed(1):null}}catch(e){}
+ try{const z=stopStatus(tk);if(z&&z.owned){const k=(z.state&&z.state!=='none')?z.state:'ok';st={state:k,label:(k!=='ok'&&z.label)?z.label:'سليم',sp:isN(z.stop)?z.stop:null,close:isN(z.close)?z.close:null,gap:isN(z.gapPct)?+z.gapPct.toFixed(1):null}}}catch(e){}
  try{T=totals()}catch(e){}
  try{cash=cashBalance()}catch(e){}
  return {app:{dec:x.dec||null,sig:sig?sig.sig:null,conf:sig?sig.conf:null,one:(sig&&sig.why&&sig.why[0])?String(sig.why[0]).slice(0,260):''},
