@@ -25,7 +25,7 @@ button{font:inherit;background:#22303c;color:var(--txt);border:1px solid var(--b
 <body>
 <div class="card">
   <h1>إصلاح بيانات التطبيق</h1>
-  <div class="mut">الصفحة دي بتقرا بياناتك المحفوظة على الجهاز، بتعمل نسخة احتياطية منها الأول، وبعدين بتصلّح البنود اللي باينة بايظة. مش بتمسح حاجة ومش بتخترع أرقام.</div>
+  <div class="mut">الصفحة دي بتقرا بياناتك المحفوظة على الجهاز، بتعمل نسخة احتياطية منها الأول، وبعدين بتصلّح البنود اللي باينة بايظة. مش بتمسح حاجة ومش بتخترع أرقام. تاريخ واحد معروف منك (شراء MFPC النهاردة) بيتحط بس على الدفعة اللي بتطابقه في الكمية والسعر؛ أي تاريخ تاني بيفضل «بدون تاريخ» ويتكتب في القائمة.</div>
 </div>
 <div id="out"></div>
 <script>
@@ -50,6 +50,17 @@ function stop(msg){
 }
 function num(x){if(typeof x==='number')return isFinite(x)?x:null;if(typeof x==='string'&&x.trim()!==''&&isFinite(Number(x)))return Number(x);return null}
 function isDateStr(x){return typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)}
+/* التواريخ المعروفة من صاحب البيانات نفسه. بتتحط بس لو الدفعة طابقتها بالكمية والسعر بالظبط،
+   عشان تاريخ ما يتحطش على دفعة تانية بالغلط. أي تاريخ مش هنا بيفضل «بدون تاريخ». */
+var KNOWN=[{tk:'MFPC',qty:50,price:37.15,date:'2026-12-08',note:'الشراء اللي سجّلته النهاردة، 50 سهم على 37.15'}];
+function knownDate(l){
+  for(var i=0;i<KNOWN.length;i++){var k=KNOWN[i];
+    if(String(l.tk||'').toUpperCase()!==k.tk)continue;
+    var q=num(l.qty),p=num(l.price);
+    if(q===k.qty&&p!=null&&Math.abs(p-k.price)<0.005)return k;
+  }
+  return null;
+}
 
 /* 1) قراءة الحالة زي ما هي، من غير أي لمس */
 var raw=null;
@@ -87,9 +98,13 @@ S.lots.forEach(function(l,ix){
   if(!l||typeof l!=='object'){bad(au,tag+': مش سجل صالح، التطبيق بيتخطاها دلوقتي.');return}
   if(l.id!=null&&isFinite(Number(l.id)))ids=Math.max(ids,Number(l.id));
   /* التاريخ: عمره ما بيتخترع */
-  if(!('date' in l)){bad(au,tag+': مفيش تاريخ شراء خالص — هيتعرض «بدون تاريخ»، ومحتاج التاريخ الحقيقي منك.')}
-  else if(l.date==null||l.date===''){bad(au,tag+': تاريخ الشراء فاضي — هيتعرض «بدون تاريخ»، ومحتاج التاريخ الحقيقي منك.')}
-  else if(!isDateStr(l.date)){bad(au,tag+': تاريخ غير صالح '+bdi(l.date)+' — هيتعرض «بدون تاريخ»، ومش هخمّن تاريخ.')}
+  if(!(('date' in l)&&isDateStr(l.date))){
+    var kn=knownDate(l);
+    if(kn){var was=(('date' in l)&&l.date)?bdi(l.date):'فاضي';l.date=kn.date;fix(au,tag+': تاريخ الشراء كان '+was+' وبقى '+bdi(kn.date)+' — '+kn.note+'.')}
+    else if(!('date' in l)){bad(au,tag+': مفيش تاريخ شراء خالص — هيتعرض «بدون تاريخ»، ومحتاج التاريخ الحقيقي منك.')}
+    else if(l.date==null||l.date===''){bad(au,tag+': تاريخ الشراء فاضي — هيتعرض «بدون تاريخ»، ومحتاج التاريخ الحقيقي منك.')}
+    else{bad(au,tag+': تاريخ غير صالح '+bdi(l.date)+' — هيتعرض «بدون تاريخ»، ومش هخمّن تاريخ.')}
+  }
   /* الكمية والسعر */
   ['qty','price'].forEach(function(k){
     var v=l[k],n=num(v);
