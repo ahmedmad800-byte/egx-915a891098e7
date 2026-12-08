@@ -2002,7 +2002,7 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
  push('r','سبب النزول مفهوم ومش مشكلة خاصة بالشركة',st3,n3);
  // 4) حجم المركز ومخاطر المحفظة تسمح بالإضافة
  let st5='unknown',n5='بيانات الكاش أو الوزن غير متاحة';
- const p0=position(tk),cap=cfg().capStock,secCap=cfg().capSector,co=x.lv&&isN(x.lv.CO)?x.lv.CO:null;
+ const p0=position(tk),cap=stockCapPct(tk),secCap=cfg().capSector,co=x.lv&&isN(x.lv.CO)?x.lv.CO:null;
  if(p0&&co!=null){const add=Math.min(co,Math.max(0,(cap/100)*totals().total-p0.mv));const wAft=(p0.mv+add)/Math.max(totals().total,1)*100;
   const secW=(()=>{const sec={};owned().forEach(t=>{sec[ST[t].sector]=(sec[ST[t].sector]||0)+position(t).mv});return ((sec[ST[tk].sector]||0)+add)/Math.max(totals().total,1)*100})();
   if(add<CF.P.minTrade){st5='failed';n5='المتاح للإضافة '+fmt(add)+' ج.م أقل من الحد الأدنى '+fmt(CF.P.minTrade)}
