@@ -129,7 +129,7 @@ const TODAY=new Date(new Date().getFullYear(),new Date().getMonth(),new Date().g
 /* ====== الحالة المحلية ====== */
 const KEY='egx_real_v1';
 const DEFAULTS=()=>({
- settings:{commFixed:5,commPct:0.13,stampBuy:0,minFeePct:0.7,stampSell:0,stampSame:0.025,divTax:5,lockSessions:2,reinforcePct:5,partialPct:10,capStock:35,capSector:40,holidays:[]},
+ settings:{commFixed:5,commPct:0.13,stampBuy:0,minFeePct:0.7,stampSell:0,stampSame:0,divTax:5,lockSessions:2,reinforcePct:5,partialPct:10,capStock:35,capSector:40,holidays:[]},
  lots:[],
  cash:[],
  prices:{},nextId:1});
@@ -807,7 +807,7 @@ function mkIDX(){return ['EGX30','EGX70','EGX100'].map(k=>{const a=EGXD.idx[k],n
 let IDX=mkIDX();
 const px=tk=>(S.prices[tk]??ST[tk].price);
 /* ====== حسابات (مطابقة لمنطق الشيت: دفعات، قفل بيع، تكاليف من الإعدادات) ====== */
-const cfg=()=>{const c=S.settings;if(c){if(c.minFeePct==null)c.minFeePct=0.7;if(c.feeModel!==2){if(c.feeModel==null){c.commFixed=5;c.stampBuy=0;c.stampSell=0;}c.feeModel=2;try{save()}catch(e){}}}return c};
+const cfg=()=>{const c=S.settings;if(c){if(c.minFeePct==null)c.minFeePct=0.7;if(c.feeModel!==2){if(c.feeModel==null){c.commFixed=5;c.stampBuy=0;c.stampSell=0;c.stampSame=0;}c.feeModel=2;try{save()}catch(e){}}}return c};
 // سقف السهم اللي بيتطبّق فعلاً: سقف السهم من بياناته لو موجود، وإلا السقف العام من الإعدادات.
 function stockCapPct(tk){const m=(typeof META!=='undefined'&&META[tk])||{};const c=+m.cap;return c>0?Math.round(c*100):(cfg().capStock||30)}
 function buyCosts(gross){const c=cfg();return {comm:c.commFixed+gross*c.commPct/100,stamp:gross*c.stampBuy/100}}
@@ -2680,7 +2680,7 @@ function More(sub,c){const back=`<a class="back" href="#/more">‹ المزيد<
   <div class="card"><div class="h">توزيع القطاعات</div>${Object.entries(by).map(([k,v])=>`<div style="margin:6px 0"><div class="mut">${k} ${L(fmt(v/T.mv*100,0)+'%')} (الحد ${L(cfg().capSector+'%')})</div>${wbar(v/T.mv*100/cfg().capSector*100,fmt(v/T.mv*100,0)+'% / '+cfg().capSector+'%')}</div>`).join('')}</div>${tabs('more')}`}
  if(sub=='backup')return hd+`<div class="card"><div class="h">نسخة احتياطية JSON</div><div class="mut" style="margin-bottom:10px">بياناتك (الصفقات والكاش والإعدادات) محفوظة على هذا الجهاز فقط. صدّر نسخة بشكل دوري.</div><button id="exp">تصدير JSON</button><label style="margin-top:14px">استيراد نسخة</label><input id="imp" type="file" accept="application/json"><div id="msg" class="mut" style="margin-top:6px"></div><hr style="margin:14px 0;border:0;border-top:1px solid var(--line)"><button class="sec2" id="rst">إعادة ضبط البيانات التجريبية</button></div>${tabs('more')}`;
  if(sub=='settings'){const c=cfg(),f=(k,t,u)=>`<div class="row"><div class="grow">${t}</div><div style="width:110px"><input type="number" step="0.001" data-s="${k}" value="${c[k]}"></div><span class="mut" style="width:22px">${u}</span></div>`;
-  return hd+`<div class="card"><div class="h">التكاليف</div>${f('commFixed','عمولة ثابتة','ج.م')}${f('commPct','عمولة نسبية','%')}${f('minFeePct','أقل تكلفة مقبولة (العمولة ÷ قيمة الصفقة)','%')}${f('stampBuy','دمغة الشراء','%')}${f('stampSell','دمغة البيع','%')}${f('stampSame','دمغة نفس الجلسة (لكل جانب)','%')}${f('divTax','ضريبة التوزيعات','%')}<div class="mut">كل النسب تدخل في متوسط التكلفة وسعر التعادل وصافي الربح. تاريخ سريان القانون 153: 29/7/2026.</div></div>
+  return hd+`<div class="card"><div class="h">التكاليف</div>${f('commFixed','عمولة ثابتة','ج.م')}${f('commPct','عمولة نسبية','%')}${f('minFeePct','أقل تكلفة مقبولة (العمولة ÷ قيمة الصفقة)','%')}${f('stampBuy','دمغة الشراء','%')}${f('stampSell','دمغة البيع','%')}${f('stampSame','دمغة نفس الجلسة (لكل جانب)','%')}${f('divTax','ضريبة التوزيعات','%')}<div class="mut" style="line-height:1.6">نموذج التكلفة: <b>5.00 ج.م لكل صفقة + 0.13%</b> من قيمة الصفقة، <b>وبدون دمغة</b>. الأرقام دي من شاشات وسيطك نفسها (8 ديسمبر 2026)، ولسه ما اتأكدتش من كشف تنفيذ.</div><div class="mut">كل النسب تدخل في متوسط التكلفة وسعر التعادل وصافي الربح.</div></div>
   <div class="card"><div class="h">القواعد والسقوف</div>${f('lockSessions','قفل البيع (جلسات كاملة)','جلسة')}${f('reinforcePct','التعزيز تحت آخر شراء','%')}${f('partialPct','حد جني الربح الجزئي','%')}${f('capStock','سقف السهم الواحد','%')}${f('capSector','سقف القطاع','%')}</div>
   <div class="card"><div class="h">الإجازات (يتخطاها حساب الجلسات)</div><div class="mut">${cfg().holidays.map(DMY).join('، ')||'لا توجد إجازات مسجلة'}</div><div class="grid2" style="margin-top:6px">${DATEIN('hd')}<button id="addh">إضافة</button></div></div>
   <div class="card"><div class="h">خيارات التقييم</div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-sb="blendOn" ${c.blendOn!=0?'checked':''}> دمج المصادر الخارجية في القيمة العادلة</label><label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" data-sb="manualOn" ${c.manualOn!=0?'checked':''}> اعتماد القيمة العادلة اليدوية عند وجودها</label></div>
