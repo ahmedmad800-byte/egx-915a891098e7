@@ -1151,7 +1151,8 @@ function debtPair(ps){
  if(!b)return {ratio:null,note:'مفيش قراءة لنمو الدين: أحدث فترة '+DMY(a.end)+' ومفيش فترة بنفس المدة قبلها بسنة بالظبط'};
  if(!isN(a.total_debt)||!isN(b.total_debt))return {ratio:null,note:'الدين مش رقم في إحدى الفترتين ('+DMY(a.end)+' / '+DMY(b.end)+')'};
  if(!(b.total_debt>0))return {ratio:null,note:'مفيش دين في فترة المقارنة '+DMY(b.end)+' — مفيش نسبة تتقارن'};
- return {ratio:a.total_debt/b.total_debt,lab:DMY(a.end)+' مقابل '+DMY(b.end),
+ const age=Math.round((pd(iso(TODAY))-da)/864e5);
+ return {ratio:a.total_debt/b.total_debt,lab:DMY(a.end)+' مقابل '+DMY(b.end),stale:age>365,age:age,
   note:'نمو الدين: '+fmt(a.total_debt,0)+' مليون مقابل '+fmt(b.total_debt,0)+' مليون ('+DMY(a.end)+' مقابل '+DMY(b.end)+')'};
 }
 function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:null,divNote:'',debt:null,debtNote:'',breaks:[]};
@@ -1172,7 +1173,7 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
  const F=window.FUND&&window.FUND.s&&window.FUND.s[tk],ps=F&&F.periods?F.periods:null;
  if(F&&F.kind==='bank')out.debtNote='البنوك مش بيتقاس عليها الدين';
  else{const dpF=debtPair(ps);
-  if(dpF.ratio!=null){out.debt=dpF.ratio;out.debtLab=dpF.lab;out.debtNote=dpF.note}
+  if(dpF.ratio!=null){out.debt=dpF.ratio;out.debtLab=dpF.lab;out.debtNote=dpF.note;out.debtStale=!!dpF.stale}
   else out.debtNote=dpF.note||'مفيش رقمين دين للمقارنة';}
  // شرط الأرباح: انخفاض أقل من 15% مش كسر. 15% أو أكتر تدهور جوهري لازم يتأكد باستمرارية المقارنة السابقة أو بكسر شرط مالي تاني.
  out.niMat=(out.ni!=null&&out.ni<=-0.15);
@@ -1181,7 +1182,9 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
  out.review=[];
  out.niBasis='reported';
  if(out.divCut===true)out.breaks.push('التوزيع اتخفض');
- if(out.debt!=null&&out.debt>=2)out.breaks.push('الدين اتضاعف '+fmt(out.debt,2)+'× ('+out.debtLab+')');
+ if(out.debt!=null&&out.debt>=2){const dt2='الدين اتضاعف '+fmt(out.debt,2)+'× ('+out.debtLab+')';
+  if(out.debtStale)out.review.push(dt2+' — أحدث فترة أقدم من سنة، ملاحظة مش كسر');
+  else out.breaks.push(dt2);}
  if(out.niMat){out.niCorr=(out.niPersist===true)||out.breaks.length>0;
   const nt='الأرباح نزلت '+fmt(Math.abs(out.ni)*100,1)+'% ('+out.niLab+')'+(out.niBasis==='reported'?' · على الربح المعلن':'');
   if(out.niCorr)out.breaks.unshift(nt);
@@ -2197,7 +2200,9 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
    const fShort=[];
    (F.breaks||[]).forEach(b=>{if(/الدين/.test(b))fShort.push('الدين اتضاعف '+fmt(F.debt,2)+'× ('+F.debtLab+')');else if(/الأرباح/.test(b))fShort.push('الأرباح '+(F.ni>=0?'+':'-')+pc(F.ni)+' (الحد -15%)');else fShort.push(b)});
    if(F.rev!=null&&F.rev<=0)fShort.push('الإيرادات '+(F.rev>=0?'+':'-')+pc(F.rev)+' (لازم موجب)');
-   if(F.review&&F.review.length)fShort.push('الأرباح '+(F.ni>=0?'+':'-')+pc(Math.abs(F.ni))+' — تدهور جوهري من غير تأكيد (مراجعة)');
+   if(F.review&&F.review.length){
+  if(F.review.some(r=>/الدين/.test(r)))fShort.push('الدين اتضاعف '+fmt(F.debt,2)+'× ('+F.debtLab+') — مقارنة قديمة، ملاحظة');
+  if(F.review.some(r=>!/الدين/.test(r)))fShort.push('الأرباح '+(F.ni>=0?'+':'-')+pc(Math.abs(F.ni))+' — تدهور جوهري من غير تأكيد (مراجعة)');}
    const fTxt=fShort.join(' · ');
    const R=[
     {n:'السعر تحت المتوسط',ok:g.state!=='above',h:zrow(g.state!=='above'?'متحقق':'غير متحقق',g.state!=='above'?met:bad,'1. السعر تحت المتوسط: '+L(fmt(dTop,2)+'%')+' (الحد '+L(fmt(CF.P.boost*100,0)+'%')+')')},
@@ -2494,7 +2499,7 @@ function cmpCard(tk){
  const stg=x=>x===true?'<b style="color:var(--g)">متحقق</b>':x===false?'<b style="color:var(--am)">غير متحقق</b>':'<b class="mut">غير متاح</b>';
  const grow=(t,v,per,cond,ok)=>'<div style="padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="grow"><div style="font-size:12px"><b>'+t+'</b></div><div class="mut" style="font-size:10.5px">'+per+'</div><div class="mut" style="font-size:10.5px">'+cond+'</div></div><div style="text-align:left;min-width:92px"><div style="font-size:12.5px">'+L(v)+'</div><div style="font-size:10.5px">'+stg(ok)+'</div></div></div>';
  h+=grow('التوزيع',(Ff.divCut===true?'اتخفض':(Ff.divCut===false?'مش متخفض':'—')),(Ff.divNote||'مفيش سجل كوبونات'),'الشرط مش متخفض',(Ff.divCut==null?null:!Ff.divCut));
- h+=grow('نمو الدين',(Ff.debt!=null?fmt(Ff.debt,2)+'×':'—'),(Ff.debtNote||'آخر ميزانية سنوية'),'الشرط: أقل من 2× بين سنتين متتاليتين',(Ff.debt==null?null:Ff.debt<2));
+ h+=grow('نمو الدين',(Ff.debt!=null?fmt(Ff.debt,2)+'×':'—'),(Ff.debtNote||'آخر ميزانية سنوية'),(Ff.debtStale?'مقارنة أقدم من سنة — ملاحظة مش كسر':'الشرط: أقل من 2× بين سنتين متتاليتين'),(Ff.debt==null||Ff.debtStale?null:Ff.debt<2));
  h+=grow('الدرجة المالية',(fsc!=null?fsc+'/100':'—'),'12 شهر','الشرط 55 أو أكتر',(fsc==null?null:fsc>=55));
  if(!h)return '';
  const ps=(r26&&r26.period_start)||'',pe=(r26&&r26.period_end)||'';
