@@ -1166,13 +1166,13 @@ function addZone(tk,ctx){
   minor,failed};
 }
 function addZoneRC(tk){const x=getRC()[tk]||{};return addZone(tk,{atr:x.tc&&x.tc.atr,target:x.target,res:x.plan&&x.plan.res,resN:x.plan&&x.plan.resN})}
-function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',prov=false,provD=null;
+function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',prov=false,provD=null,fb=false;
  const ss=supportStop(tk);
  if(ss){const tw=ss.touches===1?'لمسة واحدة':ss.touches===2?'لمستين':(ss.touches<=10?ss.touches+' لمسات':ss.touches+' لمسة');st=ss.level;txt='دعم '+tw+' · '+ss.months+' شهور · آخر لمسة '+DMY(ss.lastDate)}
   else{const hh=(S.hist[tk]||[]).filter(x=>isN(x.c));const ww=hh.slice(-Math.min(SUP_STOP.windows[0],hh.length));let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
-   if(lo){st=lo.c;txt='دعم مؤقت '+DMY(lo.d);prov=true;provD=lo.d}
-   else{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);if(pp&&isN(pp.stop)){st=pp.stop;txt='دعم مؤقت (من الخطة)'}else{st=s.sup;txt='دعم مؤقت (من الحفظ)'}}}
- return {v:st,txt,owned:!!p,supp:ss,prov,provD}}
+   if(lo){st=lo.c;txt='وقف احتياطي · أدنى إغلاق في 126 جلسة';prov=true;provD=lo.d;fb=true}
+   else{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);if(pp&&isN(pp.stop)){st=pp.stop;txt='وقف احتياطي (من الخطة)';fb=true}else{st=s.sup;txt='وقف احتياطي (من الحفظ)';fb=true}}}
+ return {v:st,txt,owned:!!p,supp:ss,prov,provD,fb}}
 // القاعدة (أحمد، 8 ديسمبر 2026): الوقف = أقوى دعم في آخر 6 شهور (126 جلسة، قرار 11:03). مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
 function stopFor(tk){const c=stopCalc(tk);return {v:c.v,txt:c.txt}}
 
@@ -2185,7 +2185,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
 function changeConds(tk){const x=getRC()[tk],p=position(tk),P=CF.P,ch=[];
  if(p&&x){ch.push('بيع لو اتكسر شرط مالي مؤكد: أرباح نزلت 15% أو أكتر (متأكدة بدين أو توزيع أو استمرار) أو توزيع أقل أو دين 2× أو أكتر');ch.push('تقليل عند الهدف '+(isN(TGT(tk))?fmt(TGT(tk)):'—')+' أو فوق سقف السهم '+Math.round((x.lv.V>0?x.lv.V:P.stockCap)*100)+'%')}
  else if(x){ch.push(x.dec==='شراء'?'يتراجع التأهل إذا نزلت الدرجة تحت '+P.recBuy:'يصبح مؤهلًا إذا بلغت الدرجة '+P.recBuy)}
- if(p){const z=stopStatus(tk);if(z&&z.stop!=null)ch.push('وقف '+fmt(z.stop)+((()=>{const c0=stopCalc(tk),ss=c0.supp;return ss?' · '+ss.touches+' لمسة · '+DMY(ss.lastDate).slice(0,5):(c0.provD?' · دعم مؤقت '+DMY(c0.provD).slice(0,5):'')})())+' · الإغلاق تحته مراجعة')}
+ if(p){const z=stopStatus(tk);if(z&&z.stop!=null)ch.push('وقف '+fmt(z.stop)+((()=>{const c0=stopCalc(tk),ss=c0.supp;return ss?' · '+ss.touches+' لمسة · '+DMY(ss.lastDate).slice(0,5):(c0.fb?' · وقف احتياطي':'')})())+' · الإغلاق تحته مراجعة')}
  return ch.slice(0,3)}
 function scoreCard(tk){const x=getRC()[tk];if(!x||!isN(x.J))return '';
  const W=[['فني',x.F,CF.wt[0]],['مالي',x.G,CF.wt[1]],['جاذبية السعر',x.H,CF.wt[2]],['أمان',x.I,CF.wt[3]]];
@@ -2474,7 +2474,7 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
   else h+=row('سعر التعزيز','<b style="color:var(--neu)">لا يوجد سعر تعزيز صالح</b>',((az&&az.failed&&az.failed[0])||'منطقة التعزيز مش متاحة')+' · نفس قاعدة القرار، مفيش رقم منفصل هنا','var(--neu)');
   h+=stopSetRow(tk,row,f,t.txt,null)}
  else if(pl.sup!=null){h+=row('منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01 · <b style="color:'+gCol((price-pl.reinf)/price<=0.03?'good':(price-pl.reinf)/price<=0.08?'warn':null)+'">'+((price-pl.reinf)/price<=0.03?'السعر قريب منه':(price-pl.reinf)/price<=0.08?'بعيد شوية':'بعيد')+'</b>','var(--bl)');
-  h+=row('وقف الخسارة',f(pl.stop),'الدعم المعتمد '+f(pl.sup)+' ('+pl.supN+' ارتداد) · '+pl.supSrc,'var(--r)');h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
+  const _adopt=isN(pl.stop)&&isN(pl.sup)&&Math.abs(pl.stop-pl.sup)<=pl.sup*0.0005;h+=row('وقف الخسارة',f(pl.stop),(_adopt?'الدعم المعتمد ':'دعم تحت السعر ')+f(pl.sup)+' ('+pl.supN+' ارتداد) · '+pl.supSrc+(_adopt?'':' · مش الوقف المعتمد'),'var(--r)');h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
  else if(pl.unc){h+=row((own?'سعر التعزيز':'منطقة الاهتمام')+' <span class="est">غير مؤكد</span>',f(pl.unc.reinf),'أقرب دعم محتمل '+f(pl.unc.lv)+' ('+pl.unc.n+' ارتداد)','var(--bl)');if(!own)h+=row('مستوى تحت دعم غير مؤكد <span class="est">مش وقف</span>',f(pl.unc.stop),'دعم محتمل '+f(pl.unc.lv)+' ('+pl.unc.n+' ارتداد) · مفيش دعم مؤكد (ارتدادان على الأقل) · الرقم ده مش وقف فعّال ومش بيفتح كسر وقف: مفيش مركز في السهم فمفيش وقف شغّال','var(--bl)')}
  else h+=row('الدعم','لا يوجد','لا دعم مؤكد ولا مرشح تحت السعر','var(--neu)');
  if(pl.sup==null&&!own){h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
