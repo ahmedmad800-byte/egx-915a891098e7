@@ -114,10 +114,10 @@ S.lots.forEach(function(l,ix){
   /* التاريخ: عمره ما بيتخترع */
   if(!(('date' in l)&&isDateStr(l.date))){
     var kn=knownDate(l);
-    if(kn){var was=(('date' in l)&&l.date)?bdi(l.date):'فاضي';l.date=kn.date;fix(au,tag+': تاريخ الشراء كان '+was+' وبقى '+bdi(kn.date)+' — '+kn.note+'.')}
-    else if(!('date' in l)){bad(au,tag+': مفيش تاريخ شراء خالص — هيتعرض «بدون تاريخ»، ومحتاج التاريخ الحقيقي منك.')}
-    else if(l.date==null||l.date===''){bad(au,tag+': تاريخ الشراء فاضي — هيتعرض «بدون تاريخ»، ومحتاج التاريخ الحقيقي منك.')}
-    else{bad(au,tag+': تاريخ غير صالح '+bdi(l.date)+' — هيتعرض «بدون تاريخ»، ومش هخمّن تاريخ.')}
+    if(kn){var was=(('date' in l)&&l.date)?bdi(l.date):'فاضي';l.date=kn.date;fix(au,tag+': تاريخ الشراء كان '+was+' وبقى '+bdi(kn.date)+' · '+kn.note+'.')}
+    else if(!('date' in l)){bad(au,tag+': مفيش تاريخ شراء خالص · هيتعرض «بدون تاريخ»، ومحتاج التاريخ الحقيقي منك.')}
+    else if(l.date==null||l.date===''){bad(au,tag+': تاريخ الشراء فاضي · هيتعرض «بدون تاريخ»، ومحتاج التاريخ الحقيقي منك.')}
+    else{bad(au,tag+': تاريخ غير صالح '+bdi(l.date)+' · هيتعرض «بدون تاريخ»، ومش هخمّن تاريخ.')}
   }
   /* الكمية والسعر */
   ['qty','price'].forEach(function(k){
@@ -224,14 +224,14 @@ function boot(){
       if(done)return;done=true;
       var ok=false,len=0;
       try{var doc=fr.contentDocument;var app=doc&&doc.getElementById('app');len=app?(app.textContent||'').trim().length:0;ok=len>120}catch(e){}
-      if(!ok){line(c,'err','التطبيق ما فتحش كامل على البيانات دي. متلمسش حاجة تانية، وبلّغني — والنسخة الأصلية محفوظة في <bdi dir="ltr">'+bkKey+'</bdi>.');return}
+      if(!ok){line(c,'err','التطبيق ما فتحش كامل على البيانات دي. متلمسش حاجة تانية، وبلّغني · والنسخة الأصلية محفوظة في <bdi dir="ltr">'+bkKey+'</bdi>.');return}
       line(c,'ok','التطبيق فتح على البيانات دي وباين فيه محتوى ('+bdi(len)+' حرف).');
       var txt='',cb=null,totTxt='';
       try{var doc2=fr.contentDocument;txt=doc2.body.innerText||'';
         var mm=txt.match(/إجمالي المحفظة[^\n]*\n([^\n]*)/);totTxt=mm?mm[1].trim():'';
         try{cb=fr.contentWindow.cashBalance()}catch(e){}
       }catch(e){}
-      if(/رصيد غير مقروء/.test(txt)){line(c,'err','لسه فيه بانر «رصيد غير مقروء» جوه التطبيق — يعني فيه حركة كاش بايظة كمان، مش دفعة.')}
+      if(/رصيد غير مقروء/.test(txt)){line(c,'err','لسه فيه بانر «رصيد غير مقروء» جوه التطبيق · يعني فيه حركة كاش بايظة كمان، مش دفعة.')}
       else{line(c,'ok','مفيش بانر «رصيد غير مقروء» جوه التطبيق.')}
       if(isFinite(cb)){line(c,'ok','الرصيد المحسوب جوه التطبيق: '+bdi(fmt2(cb))+' ج.م.')}
       if(totTxt){line(c,(/^[\d,.]+/.test(totTxt)?'ok':'err'),'إجمالي المحفظة جوه التطبيق: '+bdi(totTxt))}
