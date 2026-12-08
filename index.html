@@ -139,10 +139,24 @@ const save=()=>{try{RCdirty++}catch(e){}
  if(typeof S==='undefined'||!S||!Array.isArray(S.cash))return;
  const M=[{date:'2026-12-02',type:'إيداع',amt:7000,txt:'إيداع 02/12/2026'},{date:'2026-12-05',type:'سحب',amt:6000,txt:'تحويل لحساب الادخار السحابي 05/12/2026'}];
  let added=0;
- M.forEach(m=>{const ex=S.cash.some(c=>c&&c.date===m.date&&c.type===m.type&&Math.abs((+c.amt||0)-m.amt)<0.005);if(!ex){S.cash.push({date:m.date,type:m.type,amt:m.amt,txt:m.txt,ev:'mig1'});added++}});
+ const daySum=m=>{let s0=0;(S.cash||[]).forEach(c=>{if(c&&c.date===m.date&&c.type===m.type)s0+=(+c.amt||0)});return s0};
+ M.forEach(m=>{if(daySum(m)>=m.amt-0.005)return;S.cash.push({date:m.date,type:m.type,amt:m.amt,txt:m.txt,ev:'mig1'});added++});
  if(!added)return;
  save();
  try{const K='egx_src_log_v1';const L0=JSON.parse(localStorage.getItem(K)||'{}');const e=L0['cash-ledger-migration']=L0['cash-ledger-migration']||{ok:0};e.ok=(e.ok||0)+1;e.okAt=new Date().toISOString();e.note='+7,000 إيداع 02/12/2026 · -6,000 تحويل 05/12/2026';localStorage.setItem(K,JSON.stringify(L0))}catch(e){}
+ }catch(e){}})();
+
+/* ====== تصحيح 2026-12-08: الهجرة الأولى حسبت يوم 02/12/2026 كأنه مفيهوش إيداعات،
+   فزوّدت 7,000 زيادة فوق 5,000 + 2,000 المسجلين في نفس اليوم. هنا بنشيل السطر الزيادة
+   لو اليوم فيه إيداعات تانية مجموعها 7,000، وبنسيبه لو هو السجل الوحيد لليوم. */
+(function cashDup7000(){try{
+ if(typeof S==='undefined'||!S||!Array.isArray(S.cash))return;
+ const dup=(S.cash||[]).find(c=>c&&c.ev==='mig1'&&c.type==='إيداع'&&c.date==='2026-12-02'&&Math.abs((+c.amt||0)-7000)<0.005);
+ if(!dup)return;
+ const other=(S.cash||[]).reduce((a,c)=>a+((c&&c!==dup&&c.type==='إيداع'&&c.date==='2026-12-02')?(+c.amt||0):0),0);
+ if(other<7000-0.005)return;
+ S.cash=S.cash.filter(c=>c!==dup);save();
+ try{const K='egx_src_log_v1';const L0=JSON.parse(localStorage.getItem(K)||'{}');const e=L0['cash-dup-7000-fix']=L0['cash-dup-7000-fix']||{ok:0};e.ok=(e.ok||0)+1;e.okAt=new Date().toISOString();e.note='-7,000 إيداع مكرر 02/12/2026 (اليوم كان فيه 5,000 + 2,000)';localStorage.setItem(K,JSON.stringify(L0))}catch(e){}
  }catch(e){}})();
 /* ====== هجرة 2026-12-05/06: سحب افتتاحات خلاصة مباشر ======
    القيم اللي دخلت لجلستي 12-01 و12-02 و12-03 (ومنها نسخة S.ohlc) كانت إغلاق الجلسة السابقة، مش افتتاحًا حقيقيًا.
