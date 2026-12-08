@@ -828,6 +828,10 @@ function tgtInfo(tk){const s=ST[tk],x=getRC()[tk],pl=x&&x.plan,p=px(tk),atr=s&&i
 function TGT(tk){const t=tgtInfo(tk).t;return isN(t)?t:null}
 /* ===== تعديلات رأس المال على الدفعات: بتتعرض للمراجعة، ومبتتطبقش غير بتأكيد صريح ===== */
 /* نسبة الأسهم لكل سهم قديم: من بيانات الأحداث نفسها (صف الحدث في EGXD.ev) مش محسوبة بالتخمين. */
+/* ملاحظة مقصودة، ما تتصلحش بعدين: معامل السعر 3.6873 المستخدم في تعديل الوقف صح.
+   سلسلة السعر نزلت 4.0115 لأن السهم يوم استئناف التداول 27/09 افتتح 11.80 وقفل 9.53، يعني −8.0% عن مرجع
+   البورصة 10.36. الـ8% دي حركة سوق حقيقية في يوم متقلب، مش جزء من التعديل: 3.6873 × (10.36 ÷ 9.53) = 4.008.
+   وللدفعات الرقم الصح هو 2.688241358 (نصيب السهم القديم)، مش 3.6873 ولا 3.7355. */
 const CA_SHARE={'POUL|2026-09-27':{q:2.688241358,src:'بيانات الأحداث: نصيب السهم القديم 2.688241358 سهم جديد (دمج 5 شركات، الأسهم بعد الدمج 1,789,351,397)'}};
 function caPending(){
  const out=[];
@@ -836,10 +840,12 @@ function caPending(){
   evs.forEach(e=>{
    const key=tk+'|'+e.d;S.caLedger=S.caLedger||{};if(S.caLedger[key])return;
    const sh=CA_SHARE[key]||null;
+   const preH=(S.hist[tk]||[]).filter(x=>x&&x.d&&x.d<e.d&&x.c>0),refPre=preH.length?preH[preH.length-1].c:null;
    const rows=S.lots.filter(l=>l&&l.tk===tk&&l.rem>0).map(l=>{
-    const hasD=!!pd(l.date),before=hasD&&l.date<e.d,q=+l.qty||0,rem=+l.rem||0,part=rem<q;
-    return {id:l.id,date:l.date,qty:q,rem:rem,cps:lotCost(l),ok:hasD&&before&&!part,
-     why:!hasD?'الدفعة بلا تاريخ — مش هتتعدل':(!before?'الدفعة بعد تاريخ الحدث — مفيش تعديل':(part?'الدفعة مبيع جزء منها — تعديلها يدوي':'')),part:part};
+    const hasD=!!pd(l.date),before=hasD&&l.date<e.d,q=+l.qty||0,rem=+l.rem||0,part=rem<q,
+     px0=+l.price||0,preScale=(sh&&+sh.q>1)?1.8:0,already=preScale>0&&refPre>0&&px0>0&&px0<refPre*preScale;
+    return {id:l.id,date:l.date,qty:q,rem:rem,cps:lotCost(l),ok:hasD&&before&&!part&&!already,part:part,already:already,
+     why:already?'سعر الدفعة على مستوى ما بعد الحدث — مش محتاجة تعديل':(!hasD?'الدفعة بلا تاريخ — مش هتتعدل':(!before?'الدفعة بعد تاريخ الحدث — مفيش تعديل':(part?'الدفعة مبيع جزء منها — تعديلها يدوي':'')))};
    });
    out.push({tk:tk,e:e,key:key,sh:sh,rows:rows});
   });
@@ -847,7 +853,8 @@ function caPending(){
  return out;
 }
 function caLedgerCard(){
- const P=caPending();if(!P.length)return '';
+ const P=caPending().filter(x=>x.rows.some(r=>r.ok||r.part||(!pd(r.date)&&!r.already)));
+ if(!P.length)return '';
  return P.map(x=>{
   const key=x.key,id='caq_'+key.replace(/[^A-Za-z0-9]/g,'_'),qx=x.sh?x.sh.q:null;
   const tr=x.rows.map(r=>{
