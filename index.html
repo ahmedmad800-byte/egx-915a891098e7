@@ -566,7 +566,9 @@ function calcAll(){
   const x=extOv(t),AI=x[0]>0?x[0]:null,AJ=(x[1]>0&&x[1]!=(AI||0))?x[1]:null,AK=(AI!=null)+(AJ!=null);
   const AL=isN(AH)&&AK>0?(AH+(AI||0)+(AJ||0))/(1+AK):null;
   const nums=[AH,AI,AJ].filter(isN),AM=AL!=null?(Math.max(...nums)-Math.min(...nums))/AL:null,AN=AM!=null&&AM>CF.blendDiv;
-  const L=(CF.blendOn==1&&isN(AL))?AL:(isN(AT_)?AT_:AH),Mv=L!=null?L*CF.vLow:null,Nv=L!=null?L*CF.vHigh:null;
+  // القيمة العادلة المعتمدة: القيمة اليدوية لو موجودة ومفعّلة، وإلا متوسط المصادر، وإلا النموذج الداخلي. رقم واحد بس بيعتمد عليه التطبيق كله.
+  const FVM=(CF.manualOn==1&&m.fvman>0)?m.fvman:null;
+  const L=FVM!=null?FVM:((CF.blendOn==1&&isN(AL))?AL:(isN(AT_)?AT_:AH)),Mv=L!=null?L*CF.vLow:null,Nv=L!=null?L*CF.vHigh:null;
   const O=(L!=null&&price!=null)?100*clamp01((price-Nv)/(Mv-Nv)):null;
   // مخاطر
   const cl=S.hist[t].slice(-400).map(z=>z.c),mx=Math.max(...cl);
@@ -595,7 +597,8 @@ function calcAll(){
   const RR=(AR==1&&TS!=null&&D>TS&&AP>D)?(AP-D)/(D-TS):0,RRnet=(AR==1&&TS!=null&&D>TS&&AP>D)?((AP-D)-D*(P.feeE+P.feeSE))/((D-TS)+D*(P.feeE+P.feeSE)):0;
   const netPL=Q>0?((Q*D-(P.feeFixS+P.feeSE*Q*D))-K)/K:null;
   const BI=sectorPE(m.sector)||0,gIn=m.gr!=null?m.gr:(isN(azs[t])?azs[t]*2:null),epsIn=(m.eps!=null?m.eps:(epsOv(t)!=null?epsOv(t):numStr(finRaw(t,15,0)))),deIn=m.de!=null?m.de:(fin[t]&&isN(fin[t].de)?fin[t].de:null),roeIn=m.roe!=null?m.roe:(fin[t]&&isN(fin[t].roe)?fin[t].roe:null),nplIn=m.npl==null?null:m.npl,ocf=m.cfo||'';
-  const fvman=m.fvman>0?m.fvman:0,BJ=fvman>0?fvman:(bank&&v&&isN(v.L)&&v.L>0?v.L:(epsIn!=null&&epsIn>0&&BI>0?epsIn*BI:0));
+  // BJ = القيمة العادلة المعتمدة نفسها اللي الكارت بيعرضها (val[t].L). مفيش رقم تاني للبوابة.
+  const BJ=(v&&isN(v.L)&&v.L>0)?v.L:0;
   const BM=gIn==null?null:(gIn>=P.gHi?100:gIn>=P.gMid?70:gIn>=0?40:0);
   const BN=(epsIn==null||D<=0)?null:(epsIn<=0?0:BI<=0?null:(D/epsIn<=P.peA*BI?100:D/epsIn<=P.peB*BI?70:D/epsIn<=P.peC*BI?40:0));
   const BO=bank?(roeIn==null?null:(roeIn>=P.roeHi?100:roeIn>=P.roeMid?70:roeIn>=P.roeLo?40:0)):(deIn==null?null:(deIn<=P.deA?100:deIn<=P.deB?75:deIn<=P.deC?40:0));
@@ -2320,7 +2323,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   <div class="card"><div class="h">المخاطر</div>${RB('مالية',fr)}${RB('تشغيلية وجودة البيانات',op)}${RB('سوقية',mk)}</div>
   <div class="card"><div class="h">الأخبار المؤثرة</div><div class="mut">لا يوجد مصدر أخبار مربوط بالتطبيق. أي حدث مؤثر يأتي من الإفصاحات أعلاه، ولا تظهر الأخبار في تبويب القرار إلا كتحذير عند الحاجة.</div></div>${tabs('an')}`}
 }
-function valComp(tk){return (()=>{const rc=getRC()[tk],v=rc&&rc.val;if(!v||!isN(v.L))return '';const bn=(META[tk]||{}).type=='بنك',rr=[];if(isN(v.AH))rr.push(['النموذج الداخلي','<b>'+L(fmt(v.AH))+'</b> <span class="mut">('+(bn?'القيمة الدفترية × العائد على الملكية ÷ تكلفة حقوق الملكية '+(CF.coe*100)+'%':'ربحية السهم × مكرر القطاع')+(v.AG!=1?' × معامل الربع الأخير '+fmt(v.AG,2):'')+(v.AX!=1?' × معامل النمو '+fmt(v.AX,2):'')+')</span>']);if(isN(v.AI))rr.push(['مصدر خارجي 1','<b>'+L(fmt(v.AI))+'</b>']);if(isN(v.AJ))rr.push(['مصدر خارجي 2','<b>'+L(fmt(v.AJ))+'</b>']);rr.push(['القيمة المعتمدة'+(CF.blendOn==1&&isN(v.AL)?' (متوسط المصادر)':''),'<b>'+L(fmt(v.L))+'</b>']);if(isN(v.M))rr.push(['شراء جيد تحت','<b>'+L(fmt(v.M))+'</b> <span class="mut">('+(CF.vLow*100)+'% من القيمة)</span>']);if(isN(v.N))rr.push(['مرتفع فوق','<b>'+L(fmt(v.N))+'</b> <span class="mut">('+(CF.vHigh*100)+'% من القيمة)</span>']);if(isN(v.AM))rr.push(['تباعد المصادر','<b>'+fmt(v.AM*100,0)+'%</b>'+(v.AN?' <span class="r">كبير — لا تعتمد على رقم واحد</span>':'')]);return '<div class="card"><div class="h">مكونات القيمة العادلة</div>'+rr.map(x=>'<div class="row"><div class="grow">'+x[0]+'</div><div style="text-align:left;max-width:62%">'+x[1]+'</div></div>').join('')+'</div>'})()}
+function valComp(tk){return (()=>{const rc=getRC()[tk],v=rc&&rc.val;if(!v||!isN(v.L))return '';const bn=(META[tk]||{}).type=='بنك',rr=[];if(isN(v.AH))rr.push(['النموذج الداخلي','<b>'+L(fmt(v.AH))+'</b> <span class="mut">('+(bn?'القيمة الدفترية × العائد على الملكية ÷ تكلفة حقوق الملكية '+(CF.coe*100)+'%':'ربحية السهم × مكرر القطاع')+(v.AG!=1?' × معامل الربع الأخير '+fmt(v.AG,2):'')+(v.AX!=1?' × معامل النمو '+fmt(v.AX,2):'')+')</span>']);if(isN(v.AI))rr.push(['مصدر خارجي 1','<b>'+L(fmt(v.AI))+'</b>']);if(isN(v.AJ))rr.push(['مصدر خارجي 2','<b>'+L(fmt(v.AJ))+'</b>']);rr.push(['القيمة المعتمدة'+((CF.manualOn==1&&(META[tk]||{}).fvman>0)?' (يدوي)':(CF.blendOn==1&&isN(v.AL)?' (متوسط المصادر)':'')),'<b>'+L(fmt(v.L))+'</b>']);if(isN(v.M))rr.push(['شراء جيد تحت','<b>'+L(fmt(v.M))+'</b> <span class="mut">('+(CF.vLow*100)+'% من القيمة)</span>']);if(isN(v.N))rr.push(['مرتفع فوق','<b>'+L(fmt(v.N))+'</b> <span class="mut">('+(CF.vHigh*100)+'% من القيمة)</span>']);if(isN(v.AM))rr.push(['تباعد المصادر','<b>'+fmt(v.AM*100,0)+'%</b>'+(v.AN?' <span class="r">كبير — لا تعتمد على رقم واحد</span>':'')]);return '<div class="card"><div class="h">مكونات القيمة العادلة</div>'+rr.map(x=>'<div class="row"><div class="grow">'+x[0]+'</div><div style="text-align:left;max-width:62%">'+x[1]+'</div></div>').join('')+'</div>'})()}
 
 const PVC={},TTC={};
 window.H19=null;async function loadH19(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/hist2019.json');if(!r.ok)return;window.H19=await r.json();if(/\/stock\/[^/]+\/tech/.test(location.hash))route()}catch(e){}}
