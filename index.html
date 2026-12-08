@@ -104,7 +104,7 @@ const $=s=>document.querySelector(s);
 const fmt=(n,d)=>{if(n==null||isNaN(n))return '-';if(d===undefined)d=Math.abs(Number(n))<1000?3:2;return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const pct=(n,d=1)=>(n>0?'+':'')+fmt(n,d)+'%';
 const L=t=>`<span class="l">${t}</span>`;
-const DMY=d=>{const m=String(d||'').match(/^(\d{4})-(\d\d)-(\d\d)/);return m?m[3]+'/'+m[2]+'/'+m[1]:(d||'')};
+const DMY=d=>{const m=String(d||'').match(/^(\d{4})-(\d\d)-(\d\d)/);return m?m[3]+'/'+m[2]+'/'+m[1]:(d?String(d):'بدون تاريخ')};
 const clr=v=>gCol(gradeOf(v,CF.P.recBuy,CF.P.recReduce));
 const bar=(v,h=10,lab=true,col)=>`<div class="bw"><div class="bt" style="height:${h}px"><i style="width:${Math.max(2,Math.min(100,v))}%;background:${col||clr(v)};height:${h}px"></i></div>${lab?`<b style="color:${col||clr(v)}">${Math.round(v)}%${v>100?'+':''}</b>`:''}</div>`;
 const SIG={'شراء':'var(--g)','تعزيز':'var(--tl)','احتفاظ':'var(--bl)','انتظار':'var(--am)','تقليل':'var(--or)','بيع':'var(--r)','معلق: راجع البيانات':'var(--mut)'};
@@ -114,7 +114,7 @@ const badgeE=k=>{const m={hist:['مختبر تاريخيًا','var(--bl)'],fw:['
 const EST='<span class="est">تقدير</span>';
 const PROP='<span class="prop">اقتراح</span>';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const pd=s=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d);return isNaN(t.getTime())?null:t};
 // قراءة التاريخ اللي بيكتبه المستخدم: يوم/شهر/سنة (وممكن سنة-شهر-يوم). بترجّع ISO أو null لو مش صالح
 const pdmy=v=>{const s=String(v==null?'':v).trim();if(!s)return null;
  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
@@ -815,8 +815,8 @@ function sellCosts(gross){const c=cfg();return {comm:c.commFixed+gross*c.commPct
 const isHoliday=d=>cfg().holidays.includes(iso(d))||(EGX_CAL.kind(iso(d)).k==='holiday'||EGX_CAL.kind(iso(d)).k==='suspended');
 const isTrading=d=>d.getDay()<=4&&!isHoliday(d);
 function addSessions(date,n){let d=new Date(date),k=0;while(k<n){d.setDate(d.getDate()+1);if(isTrading(d))k++}return d}
-function sellableFrom(date){return addSessions(pd(date),cfg().lockSessions+1)} // جلستان كاملتان بعد الشراء، البيع في الثالثة
-const lotSellable=l=>TODAY>=sellableFrom(l.date)&&isTrading(TODAY)||TODAY>sellableFrom(l.date)||iso(TODAY)==iso(sellableFrom(l.date));
+function sellableFrom(date){const b=pd(date);return b?addSessions(b,cfg().lockSessions+1):null} // جلستان كاملتان بعد الشراء، البيع في الثالثة
+const lotSellable=l=>{const sf=sellableFrom(l.date);if(!sf)return true;return TODAY>=sf&&isTrading(TODAY)||TODAY>sf||iso(TODAY)==iso(sf)};
 function lotCost(l){const g=l.qty*l.price,b=l.fee!=null?{comm:l.fee,stamp:0}:buyCosts(g);return (g+b.comm+b.stamp)/l.qty} // تكلفة السهم شاملة العمولة والدمغة
 // هدف السهم: من تذبذبه ومقاومته، لا شريط ثابت
 function tgtInfo(tk){const s=ST[tk],x=getRC()[tk],pl=x&&x.plan,p=px(tk),atr=s&&isN(s.atr)?s.atr/100:null,res=pl&&isN(pl.res)?pl.res:null;
