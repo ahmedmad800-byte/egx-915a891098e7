@@ -1206,8 +1206,14 @@ function addZoneRC(tk){const x=getRC()[tk]||{};return addZone(tk,{atr:x.tc&&x.tc
 function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',prov=false,provD=null,fb=false;
  const ss=supportStop(tk);
  if(ss){const tw=ss.touches===1?'لمسة واحدة':ss.touches===2?'لمستين':(ss.touches<=10?ss.touches+' لمسات':ss.touches+' لمسة');st=ss.level;txt='دعم '+tw+' · '+ss.months+' شهور · آخر لمسة '+DMY(ss.lastDate)}
-  else{const hh=(S.hist[tk]||[]).filter(x=>isN(x.c));const ww=hh.slice(-Math.min(SUP_STOP.windows[0],hh.length));let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
-   if(lo){st=lo.c;txt='وقف احتياطي · أدنى إغلاق في 126 جلسة';prov=true;provD=lo.d;fb=true}
+  else{const hh=(S.hist[tk]||[]).filter(x=>isN(x.c));
+   /* الاحتياطي مبقاش أدنى إغلاق في النافذة: الرقم ده بيساوي سعر النهاردة في أي يوم السهم فيه عند أدنى إغلاق،
+      فيولّد «كسر مؤكد» بفجوة 0.0% من غير أي مستوى حقيقي. بقى أدنى قاع في الـ126 جلسة بدون آخر جلسة، ناقص نفس
+      هامش التقلب اللي قاعدة الكسر بتستخدمه (ATR14 بالسعر). */
+   const ww=hh.slice(-Math.min(SUP_STOP.windows[0],hh.length)).slice(0,-1);
+   let lo=null;ww.forEach(x=>{const l=isN(x.l)?x.l:x.c;if(l!=null&&(lo==null||l<lo.l))lo={l:l,d:x.d}});
+   const price=px(tk),atrP=(s&&s.atr>0)?s.atr:null,margin=price*(atrP!=null?atrP:1)/100;
+   if(lo){st=lo.l-margin;txt='وقف احتياطي · أدنى قاع في 126 جلسة (بدون آخر جلسة) ناقص هامش التقلب '+fmt(margin,2)+' ج.م';prov=true;provD=lo.d;fb=true}
    else{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);if(pp&&isN(pp.stop)){st=pp.stop;txt='وقف احتياطي (من الخطة)';fb=true}else{st=s.sup;txt='وقف احتياطي (من الحفظ)';fb=true}}}
  return {v:st,txt,owned:!!p,supp:ss,prov,provD,fb}}
 // القاعدة (أحمد، 8 ديسمبر 2026): الوقف = أقوى دعم في آخر 6 شهور (126 جلسة، قرار 11:03). مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
@@ -1217,12 +1223,14 @@ function stopFor(tk){const c=stopCalc(tk);return {v:c.v,txt:c.txt}}
 // none | approaching (فوق الوقف بأقل من 3%) | intraday (السعر اللحظي تحت الوقف والإغلاق المؤكد فوقه) | confirmed (إغلاق مؤكد عند الوقف أو تحته) | blocked (كسر مؤكد والتنفيذ متعذر)
 // لا يُفترض أبداً أن البيع تم عند الوقف: يُعرض الإغلاق الفعلي والفجوة عن الوقف.
 function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:false};
- const sp=stopFor(tk).v,h=(S.hist[tk]||[]),lb=h.length?h[h.length-1]:null,close=lb&&lb.c>0?lb.c:null,cd=lb?lb.d:null,live=(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?LIVE.s[tk]:null;
+ const _c0=stopCalc(tk),sp=_c0.v,fbStop=!!_c0.fb,h=(S.hist[tk]||[]),lb=h.length?h[h.length-1]:null,close=lb&&lb.c>0?lb.c:null,cd=lb?lb.d:null,live=(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?LIVE.s[tk]:null;
  const sess=calDates(),lastS=sess[sess.length-1],stale=!!(cd&&lastS&&cd<lastS),stk=lastS?stockDayState(tk,lastS).state:'bar';
  const closedMkt=!isTrading(TODAY),r={owned:true,stop:sp,close,closeDate:cd,live,q:p.q,sellable:p.sellable||0,nextUnlock:p.nextUnlock?iso(p.nextUnlock):null,stale,stockDay:stk,closedMarket:closedMkt};
  if(close==null)return Object.assign(r,{state:'none',label:'لا يوجد إغلاق مؤكد'});
  r.gapPct=(close/sp-1)*100;
- const confirmed=close<=sp,intr=!confirmed&&live!=null&&live<=sp,appr=!confirmed&&!intr&&close<=sp*1.03;
+ /* وقف احتياطي عند السعر أو فوقه مش مستوى تحت السعر، فمينفعش يطلع منه «كسر مؤكد»: لازم إغلاق تحته بصراحة */
+ const confirmed=close<=sp&&(!fbStop||sp<close),intr=!confirmed&&live!=null&&live<=sp,appr=!confirmed&&!intr&&close<=sp*1.03;
+ if(fbStop&&close<=sp&&!confirmed){return Object.assign(r,{state:'approaching',label:'الوقف الاحتياطي عند السعر — مراجعة',detail:'الوقف الاحتياطي '+sp.toFixed(2)+' عند الإغلاق '+close.toFixed(2)+' أو فوقه، فهو مش مستوى دعم تحت السعر ومش كسر مؤكد. راجع المركز، ومحتاج مستوى دعم قوي يتكوّن.'})}
  if(!confirmed&&!intr){return Object.assign(r,appr?{state:'approaching',label:'قريب من الوقف',detail:'الإغلاق '+close.toFixed(2)+' فوق الوقف '+sp.toFixed(2)+' بنسبة '+r.gapPct.toFixed(1)+'%'}:{state:'none'})}
  const why=[];if(r.sellable<=0)why.push('كل الأسهم مقفولة للبيع (التسوية)'+(r.nextUnlock?' حتى '+r.nextUnlock:''));else if(r.sellable<r.q)why.push('المتاح للبيع '+r.sellable+' من '+r.q+' سهم فقط (التسوية)');
  if(stk==='stock_no_bar'||stk==='market_data_missing')why.push('جلسة '+lastS+' لسه مش مسجلة في البيانات، فالتأكيد على الإغلاقات اللي قبلها');
