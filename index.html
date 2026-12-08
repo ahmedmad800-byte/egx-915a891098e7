@@ -2460,6 +2460,9 @@ function wireEvents(){const done=()=>{save();RC=null;RCkey='';route()};
 /* ====== سجل الإشارات: سجل حي لا يُعدّل + اختبار على تاريخ 2019 (مؤشر وليس دليلًا) ====== */
 window.BTR=null;async function loadBT(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/backtest.json');if(!r.ok)return;window.BTR=await r.json();if(/#\/more\/signals|\/tech/.test(location.hash))route()}catch(e){}}
 const SIGACT=['شراء','تعزيز','تقليل','بيع'];
+// القطع الزمني: من 8 ديسمبر 2026 بقت قواعد القرار الحالية (البيع من شرط مالي، الدرجة أقصى حاجة مراجعة، والبديل بالكاش الجديد).
+// الإشارات المسجلة قبل التاريخ ده اتولدت من محرك قديم، فبتفضل محفوظة في السجل ومش داخلة في المتوسط.
+const SIGCUT='2026-12-08';
 function logSignals(){try{const rc=getRC();S.siglog=S.siglog||[];S.sigst=S.sigst||{};const first=!S.sigdone;let add=0,ch=0;
  RAW.forEach(r=>{const t=r[0],x=rc[t];if(!x||x.blocked||!x.dec||String(x.dec).indexOf('معلق')==0)return;if(S.sigst[t]===x.dec)return;S.sigst[t]=x.dec;ch++;if(!SIGACT.includes(x.dec))return;
   const h=S.hist[t]||[],last=h.length?h[h.length-1]:null,d=last?last.d:iso(TODAY);
@@ -2474,21 +2477,23 @@ function sigEval(e){const h=(S.hist[e.tk]||[]).filter(z=>z.d>e.d),o={n:h.length}
  return o}
 function SignalsPage(hd,tab){
  const B=v=>`<bdi dir="ltr">${v}</bdi>`,pc=v=>v==null?'-':B(Math.round(v)+'%'),UN=n=>n<30?' <span class="chip" style="background:var(--mut);font-size:10px;padding:0 8px">غير مثبت</span>':'';
- const lg=S.siglog||[],ev=lg.map(e=>({e,r:sigEval(e)})),n21=ev.filter(z=>z.r.r21!=null).length,n63=ev.filter(z=>z.r.r63!=null).length;
+ const lg=S.siglog||[],evAll=lg.map(e=>({e,r:sigEval(e)}));
+ const inCut=e=>!e.seed&&String(e.at||'').slice(0,10)>=SIGCUT;
+ const ev=evAll.filter(z=>inCut(z.e)),oldN=evAll.length-ev.length,n21=ev.filter(z=>z.r.r21!=null).length,n63=ev.filter(z=>z.r.r63!=null).length;
  const decRow=dc=>{const z=ev.filter(q=>q.e.dec==dc);if(!z.length)return '';const a=z.filter(q=>q.r.r21!=null),b=z.filter(q=>q.r.r63!=null),ok=x=>x.length?x.filter(q=>q.r['ok'+(x===a?21:63)]).length/x.length*100:null,av=(x,k)=>x.length?x.reduce((s,q)=>s+q.r['r'+k],0)/x.length*100:null;
   const part=(x,k)=>x.length?`بعد ${k} جلسة: ${pc(ok(x))} في الاتجاه الصح · متوسط الحركة ${B((av(x,k)>=0?'+':'')+av(x,k).toFixed(1)+'%')} (${x.length} إشارة)${UN(x.length)}`:`بعد ${k} جلسة: لسه`;
   return `<div class="row"><div class="grow"><b>${sigL(dc)}</b> · ${z.length} إشارة<div class="mut">${part(a,21)}</div><div class="mut">${part(b,63)}</div></div></div>`};
  const stT=ev.filter(z=>z.e.est&&z.r.inTime!=null),stW=stT.filter(z=>z.r.inTime==1).length;
- const recent=ev.slice().reverse().slice(0,10).map(({e,r})=>{const st=r.r21==null?`مرّ ${r.n} من 21 جلسة`:`بعد 21 جلسة: ${(r.r21>=0?'+':'')+(r.r21*100).toFixed(1)}% ${r['ok21']?'(في الاتجاه الصح)':'(عكس الاتجاه)'}`;
-  return `<div class="row"><div class="grow"><b>${e.tk}</b> ${chip(e.dec)} <span class="mut">${B(e.d)}${e.seed?' · أول تسجيل':''}</span><div class="mut">سعر ${B(fmt(e.px))}${e.tgt?' · مستهدف '+B(fmt(e.tgt)):''}${e.stop?' · وقف '+B(fmt(e.stop)):''}${e.estTxt?' · المدة: '+e.estTxt:''}</div><div class="mut">${st}</div></div></div>`}).join('');
+ const recent=evAll.slice().reverse().slice(0,10).map(({e,r})=>{const st=r.r21==null?`مرّ ${r.n} من 21 جلسة`:`بعد 21 جلسة: ${(r.r21>=0?'+':'')+(r.r21*100).toFixed(1)}% ${r['ok21']?'(في الاتجاه الصح)':'(عكس الاتجاه)'}`;
+  return `<div class="row"><div class="grow"><b>${e.tk}</b> ${chip(e.dec)} <span class="mut">${B(e.d)}${e.seed?' · أول تسجيل':(!inCut(e)?' · قبل القطع':'')}</span><div class="mut">سعر ${B(fmt(e.px))}${e.tgt?' · مستهدف '+B(fmt(e.tgt)):''}${e.stop?' · وقف '+B(fmt(e.stop)):''}${e.estTxt?' · المدة: '+e.estTxt:''}</div><div class="mut">${st}</div></div></div>`}).join('');
  const live=`<div class="card"><div class="h"><span>السجل الحي</span><span class="chip" style="background:var(--good)">شغال</span></div>
   <div class="mut" style="margin-bottom:8px">كل إشارة (شراء، تعزيز، تقليل، بيع) بتتسجل لحظة ما تطلع بسعرها ومستهدفها ووقفها ومدتها المتوقعة، ومبتتعدلش ولا بتتمسح. بتتحفظ على الجهاز وبتتصدر مع النسخة الاحتياطية.</div>
-  <div class="row"><div class="grow">إشارات متسجلة</div><b>${B(lg.length)}</b></div><div class="row"><div class="grow">اتقيّمت بعد 21 جلسة</div><b>${B(n21)}</b></div><div class="row"><div class="grow">اتقيّمت بعد 63 جلسة</div><b>${B(n63)}</b></div>
+  <div class="row"><div class="grow">إشارات متسجلة</div><b>${B(lg.length)}</b></div><div class="row"><div class="grow">داخلة في المتوسط (من ${B(SIGCUT)} وبعدها)</div><b>${B(ev.length)}</b></div>${oldN?`<div class="mut" style="font-size:11px;margin:2px 0 4px">${B(oldN)} إشارة أقدم من ${B(SIGCUT)} محفوظة في السجل ومش داخلة في المتوسط.</div>`:''}<div class="row"><div class="grow">اتقيّمت بعد 21 جلسة</div><b>${B(n21)}</b></div><div class="row"><div class="grow">اتقيّمت بعد 63 جلسة</div><b>${B(n63)}</b></div>
   ${n21==0?'<div class="mut" style="margin-top:8px">لسه مفيش نتيجة. أول تقييم بعد 21 جلسة من أول إشارة، وتقييم 63 جلسة بعد حوالي 3 شهور. لحد ما العينة توصل 30 إشارة النتيجة بتفضل «غير مثبت».</div>':''}
   ${['شراء','تعزيز','تقليل','بيع'].map(decRow).join('')}
   ${stT.length?`<div class="row"><div class="grow">المدة المتوقعة صح (للشراء والتعزيز)<div class="mut">وصل المستهدف خلال المدة المتوقعة</div></div><div>${pc(stW/stT.length*100)} من ${B(stT.length)}${UN(stT.length)}</div></div>`:''}
   ${recent?`<div class="h" style="font-size:13px;margin-top:10px">آخر الإشارات</div>${recent}`:'<div class="mut" style="margin-top:8px">مفيش إشارات متسجلة لسه. بتتسجل أول ما البيانات تتحمل.</div>'}
-  <div class="mut" style="margin-top:8px">الإشارة «في الاتجاه الصح» يعني: بعد الشراء/التعزيز السعر زاد، وبعد التقليل/البيع السعر نزل. ده قياس مبدئي بيتحسن لما العينة تكبر. «أول تسجيل» = حالة يوم تشغيل السجل، مش لحظة صدور فعلية.</div></div>`;
+  <div class="mut" style="margin-top:8px">الإشارة «في الاتجاه الصح» يعني: بعد الشراء/التعزيز السعر زاد، وبعد التقليل/البيع السعر نزل. ده قياس مبدئي بيتحسن لما العينة تكبر. «أول تسجيل» = حالة يوم تشغيل السجل، مش لحظة صدور فعلية. المتوسط من ${B(SIGCUT)}، بداية القواعد الحالية: الإشارات الأقدم محفوظة في السجل ومش بتتحسب، عشان المتوسط مبقاش يخلط محركين.</div></div>`;
  const T=window.BTR;let bt;
  if(!T)bt=`<div class="card"><div class="h">اختبار على تاريخ 2019</div><div class="mut">جاري تحميل نتيجة الاختبار...</div></div>`;
  else{const A=T.all,tot=A.n,p=(a,b)=>b?a/b*100:null,eff=Math.round(tot*T.step/T.fw);
