@@ -669,7 +669,7 @@ function calcAll(){
 }
 
 let RC=null,RCkey='',RCdirty=0;
-function getRC(){const k=RCdirty+'|'+JSON.stringify(S.inp||{}).length+JSON.stringify(S.settings.eng||{})+(S.evx||[]).length+JSON.stringify(S.sectPEo||{}).length+'|'+S.lots.map(l=>l.id+':'+l.rem).join(',')+'|'+S.cash.length+'|'+(S.sells||[]).length+'|'+Object.values(S.stopHist||{}).reduce((a,h)=>a+h.length,0)+'|'+TODAY.getTime();if(RC&&k==RCkey)return RC;RC=calcAll();RCkey=k;return RC}
+function getRC(){const k=RCdirty+'|'+JSON.stringify(S.inp||{}).length+JSON.stringify(S.settings.eng||{})+(S.evx||[]).length+JSON.stringify(S.sectPEo||{}).length+'|'+S.lots.map(l=>l.id+':'+l.rem).join(',')+'|'+S.cash.length+'|'+(S.sells||[]).length+'|'+Object.values(S.stopHist||{}).reduce((a,h)=>a+h.length,0)+'|'+TODAY.getTime()+'|'+(window.FUND?1:0)+(window.CMP9M26?1:0)+(window.CMP9M?1:0);if(RC&&k==RCkey)return RC;RC=calcAll();RCkey=k;return RC}
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
 function userHol(){try{return S.settings.holidays||[]}catch(e){return []}}
 function barDates(){const m=new Set(EGXD.dates);if(LIVE)m.add(LIVE.d);Object.values(S.hist).forEach(a=>a.forEach(x=>m.add(x.d)));return [...m].sort()}
