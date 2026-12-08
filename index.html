@@ -827,10 +827,10 @@ function tgtInfo(tk){const s=ST[tk],x=getRC()[tk],pl=x&&x.plan,p=px(tk),atr=s&&i
  return {t,basis:'3× التذبذب اليومي ('+fmt(atr*100,1)+'%)'+(res!=null&&res>hi?' · المقاومة '+fmt(res)+' أبعد من مدى معقول':'')}}
 function TGT(tk){const t=tgtInfo(tk).t;return isN(t)?t:null}
 function position(tk){const ls=S.lots.filter(l=>l.tk==tk&&l.rem>0);if(!ls.length)return null;
- let q=0,cost=0,sq=0;ls.forEach(l=>{q+=l.rem;cost+=l.rem*lotCost(l);if(lotSellable(l))sq+=l.rem});
+ let q=0,cost=0,sq=0;ls.forEach(l=>{const r=Number(l.rem)||0;q+=r;cost+=r*lotCost(l);if(lotSellable(l))sq+=r});
  const p=px(tk),mv=q*p,sc=sellCosts(mv),last=ls.reduce((a,b)=>a.date>=b.date?a:b);
  const be=(cost+cfg().commFixed)/(q*(1-cfg().commPct/100-cfg().stampSell/100));
- const dvE=(S.cash||[]).filter(c=>c.type=='توزيعات'&&c.tk==tk&&c.date<=iso(TODAY)),dv=dvE.reduce((a,c)=>a+c.amt,0),costN=cost-dv,
+ const dvE=(S.cash||[]).filter(c=>c&&c.type=='توزيعات'&&c.tk==tk&&c.date<=iso(TODAY)),dv=dvE.reduce((a,c)=>a+c.amt,0),costN=cost-dv,
   fx=cfg().commPct/100+cfg().stampSell/100,dvL=dvE.filter(c=>c.date>last.date).reduce((a,c)=>a+c.amt,0);
  return {tk,q,cost,div:dv,divDates:dvE.map(c=>c.date),costNet:costN,avgNet:costN/q,plNet:mv-costN,plNetPct:costN>0?(mv-costN)/costN*100:0,beNet:costN/q,beNetSell:(costN+cfg().commFixed)/(q*(1-fx)),avg:cost/q,mv,pl:mv-cost,plPct:(mv-cost)/cost*100,net:mv-sc.comm-sc.stamp-cost,sellable:sq,lotsN:ls.length,lastDate:last.date,lastPrice:last.price,lastPxNet:last.price-dvL/q,be,lots:ls,nextUnlock:ls.filter(l=>!lotSellable(l)).map(l=>sellableFrom(l.date)).sort((a,b)=>a-b)[0]||null}}
 const owned=()=>[...new Set(S.lots.filter(l=>l.rem>0).map(l=>l.tk))];
@@ -843,7 +843,7 @@ const brokerNoticeCard=()=>{const b=S.brokerSync1;if(!S.brokerNotice||!b||!(b.di
  return `<div class="card" style="border:1px solid var(--am)"><div class="h"><span>مطابقة أرقام الوسيط (${L(DMY((b.at||'')))})</span></div><div class="mut" style="margin-bottom:6px">لقينا فرق بين المحفوظ على جهازك وأرقام الوسيط وصحّحناه. اللي اتغيّر بالظبط:</div>${rows}<div class="mut" style="font-size:11px;margin-top:4px">بياناتك القديمة قبل التصحيح محفوظة كاملة في نسخة احتياطية تلقائية على الجهاز.</div><button id="brokerok" class="sec2" style="margin-top:8px">فهمت</button></div>`};
 function cashRows(){
  const out=[];
- (S.cash||[]).forEach(e=>{const neg=e.type=='سحب';
+ (S.cash||[]).forEach(e=>{if(!e||typeof e!=='object')return;const neg=e.type=='سحب';
   out.push({d:e.date||'',k:1,lab:e.type+(e.txt?' — '+e.txt:''),sub:'',amt:neg?-(+e.amt||0):(+e.amt||0)})});
  (S.lots||[]).forEach(l=>{const g=l.qty*l.price,b=l.fee!=null?{comm:l.fee,stamp:0}:buyCosts(g),tot=g+b.comm+b.stamp;
   out.push({d:l.date||'',k:2,lab:'تكلفة شراء '+l.tk,sub:fmt(l.qty,0)+' سهم × '+fmt(l.price,2)+((b.comm+b.stamp)>0?' + عمولة ودمغة '+fmt(b.comm+b.stamp,2):'')+(l.rem>0?'':' · الدفعة اتقفلت بالبيع'),amt:-tot})});
@@ -868,9 +868,22 @@ function cashLedgerCard(){
   +(dif>0.005?'<div class="mut" style="font-size:11px;color:var(--r)">في فرق '+L(fmt(dif,2))+' ج.م بين السطور والرصيد المحسوب. ده مش المفروض يحصل، فبلّغني.</div>':'<div class="mut" style="font-size:11px">مطابق للنقد المسجل في التطبيق وفي خطة رأس المال.</div>')
   +'<div class="mut" style="font-size:11px;margin-top:6px">لو الرصيد مش مطابق لكشف الوسيط، سجّل الحركة الناقصة من «تحديث البيانات».</div></div>'}
 
-function cashBalance(){let c=0;S.cash.forEach(e=>{c+=e.type=='سحب'?-e.amt:e.amt});
- S.lots.forEach(l=>{const g=l.qty*l.price,b=l.fee!=null?{comm:l.fee,stamp:0}:buyCosts(g);c-=g+b.comm+b.stamp});
- (S.sells||[]).forEach(s=>{c+=s.net});return c}
+var CASHISSUES=[];
+function cashBalance(){let c=0;CASHISSUES=[];
+ const bad=(where,o,amt)=>{CASHISSUES.push({where:where,date:(o&&o.date)||'',txt:(o&&(o.txt||o.tk))||'',amt:(amt===undefined||amt===null?'':String(amt))})};
+ (S.cash||[]).forEach((e,i)=>{if(!e||typeof e!=='object'){bad('حركة كاش #'+(i+1),null,'');return}
+  if(e.amt===null||e.amt===''||e.amt===undefined){bad('حركة كاش #'+(i+1)+(e.type?' ('+e.type+')':''),e,e.amt);return}
+  const a=Number(e.amt);if(!isFinite(a)){bad('حركة كاش #'+(i+1)+(e.type?' ('+e.type+')':''),e,e.amt);return}
+  c+=(e.type=='سحب'?-a:a)});
+ (S.lots||[]).forEach(l=>{const q=Number(l.qty),p=Number(l.price);if(!isFinite(q)||!isFinite(p)){bad('دفعة #'+(l.id==null?'':l.id),l,String(l.qty)+'×'+String(l.price));return}
+  const g=q*p,b=l.fee!=null?{comm:Number(l.fee)||0,stamp:0}:buyCosts(g);c-=g+b.comm+b.stamp});
+ (S.sells||[]).forEach((x,i)=>{const n=Number(x&&x.net);if(!isFinite(n)){bad('بيع #'+(i+1),x,x&&x.net);return}c+=n});
+ return isFinite(c)?c:0}
+function cashIssuesNote(mode){if(!CASHISSUES||!CASHISSUES.length)return '';
+ const parts=CASHISSUES.map(function(x){var t=x.where;if(x.date)t+=' · '+DMY(x.date);if(x.txt)t+=' · '+x.txt;if(x.amt!=='')t+=' · '+x.amt;return t});
+ const body=parts.join(' — ');
+ if(mode==='inline')return '<span class="r"> · رصيد غير مقروء: '+body+'</span>';
+ return '<div class="r" style="font-size:11.5px;line-height:1.5;margin-top:4px">رصيد غير مقروء · حركة فيها مشكلة: '+body+' — الرصيد محسوب من غيرها</div>'}
 const totals=()=>{let mv=0,cost=0;owned().forEach(t=>{const p=position(t);mv+=p.mv;cost+=p.cost});const cash=cashBalance();let dvO=0;owned().forEach(t=>{dvO+=position(t).div});return {mv,cost,cash,total:mv+cash,pl:mv-cost,divOwned:dvO,costEff:cost-dvO,plEff:mv-cost+dvO}};
 /* منحنى الأداء الحقيقي: تُسجل حركة الصندوق ولا يُحسب الإيداع ربحًا (عائد موزون زمنيًا) */
 function rng(seed){let s=seed;return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
@@ -895,7 +908,7 @@ function rawClose(t,d){ // آخر إغلاق فعلي (غير معدّل) حتى
  return v}
 /* قيمة المحفظة الحقيقية يوميًا من دفتر العمليات والأسعار الفعلية؛ الإيداع والسحب لا يُحسبان أداءً */
 function perfSeries(){
- const ev=[...S.cash.map(e=>e.date),...S.lots.map(l=>l.date)].sort(),first=ev[0];
+ const ev=[...S.cash.filter(e=>e&&e.date).map(e=>e.date),...S.lots.filter(l=>l&&l.date).map(l=>l.date)].sort(),first=ev[0];
  const all=calDates().filter(d=>first&&d>=first&&d<=(iso(TODAY))&&pd(d).getDay()<=4);
  const lastData=Math.max(...Object.values(S.hist).map(a=>a.length?a[a.length-1].d:'').map(d=>d||'0').map(d=>+d.replace(/-/g,'')));
  const days=all.filter(d=>+d.replace(/-/g,'')<=lastData);
@@ -903,7 +916,7 @@ function perfSeries(){
  const sells=S.sells||[],tks=[...new Set(S.lots.map(l=>l.tk))];
  const V=[],flows=[],idx30=EGXD.idx.EGX30,dts=EGXD.dates;const idxAt=d=>{const h=(S.idxH||{}).EGX30;if(h&&h[d])return h[d];let k=-1;for(let i=dts.length-1;i>=0;i--){if(dts[i]<=d){k=i;break}}return k>=0?idx30[k]:null};
  let prev='';
- days.forEach((d,i)=>{let cash=0,fl=0;S.cash.forEach(e=>{if(e.date<=d)cash+=e.type=='سحب'?-e.amt:e.amt;if((e.type=='إيداع'||e.type=='سحب')&&e.date<=d&&(i==0?true:e.date>prev))fl+=e.type=='سحب'?-e.amt:e.amt});
+ days.forEach((d,i)=>{let cash=0,fl=0;S.cash.forEach(e=>{if(!e||typeof e!=='object'||!e.date)return;if(e.date<=d)cash+=e.type=='سحب'?-e.amt:e.amt;if((e.type=='إيداع'||e.type=='سحب')&&e.date<=d&&(i==0?true:e.date>prev))fl+=e.type=='سحب'?-e.amt:e.amt});
   S.lots.forEach(l=>{if(l.date<=d){const g=l.qty*l.price,b=l.fee!=null?{comm:l.fee,stamp:0}:buyCosts(g);cash-=g+b.comm+b.stamp}});
   sells.forEach(x=>{if(x.date<=d)cash+=x.net});
   let mv=0;tks.forEach(t=>{let q=0;S.lots.forEach(l=>{if(l.tk==t&&l.date<=d)q+=l.qty});sells.forEach(x=>{if(x.tk==t&&x.date<=d)q-=x.qty});if(q>0){const c=rawClose(t,d);if(c)mv+=q*c}});
@@ -1347,7 +1360,7 @@ function reviewCard(tk){const e=execAction(tk);if(!e||e.cls!=='warn')return '';c
  ${REVIEW_Q.map((q,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:flex-start"><input id="rv_${tk}_${i}" type="checkbox" ${r.q[i]?'checked':''} onchange="revTgl('${tk}',${i})" style="width:18px;height:18px;min-width:18px;flex:0 0 18px;margin:2px 0 0"><label for="rv_${tk}_${i}" style="flex:1 1 0;min-width:0;width:auto;font-size:13px;line-height:1.5;color:var(--ink);text-align:right">${L(q)}</label></div><div class="mut" style="font-size:11.5px;line-height:1.65;margin-top:4px;padding-inline-start:26px">${L(LN[i]||'مش متاح من بيانات التطبيق')}</div></div>`).join('')}
  ${r.d?'<div class="mut" style="margin-top:6px">'+L('عدّلت البنود يوم ')+DMY(r.d)+'</div>':''}
  <div class="h" style="font-size:13px;margin-top:10px">الزيادة في السهم مقابل بديل بالكاش الجديد</div>
- ${h?`<div class="mut">الكاش المتاح ${h.cash!=null?L(fmt(h.cash,0))+' ج.م':'—'} · العائد للهدف لو زوّدت: ${f(h.upW)} · لو دخل البديل ${h.to||'—'}: ${f(h.upA)} · فرق العائد للهدف: <b class="${h.net!=null&&h.net>0?'g':'r'}">${h.net!=null?(h.net>0?'+':'')+f(h.net):'—'}</b></div>`:'<div class="mut">لا مركز مملوك.</div>'}
+ ${h?`<div class="mut">الكاش المتاح ${h.cash!=null?L(fmt(h.cash,0))+' ج.م':'—'}${cashIssuesNote('inline')} · العائد للهدف لو زوّدت: ${f(h.upW)} · لو دخل البديل ${h.to||'—'}: ${f(h.upA)} · فرق العائد للهدف: <b class="${h.net!=null&&h.net>0?'g':'r'}">${h.net!=null?(h.net>0?'+':'')+f(h.net):'—'}</b></div>`:'<div class="mut">لا مركز مملوك.</div>'}
  <div class="mut" style="font-size:11px;margin-top:4px">المقارنة بالكاش الجديد بس: مفيش بيع سهم عشان درجة أعلى، والقرار لك.</div></div>`}
 function caNote(){const A=Object.entries(S.caApplied||{}).filter(([k,v])=>v&&v.before!=null),F=Object.entries(S.caFlags||{});
  if(!A.length&&!F.length)return '';
@@ -1621,11 +1634,11 @@ function finBars(tk){const yrs=[1,2,3,4,5,6].filter(o=>finCell(tk,120,o)!=null||
  const bar=(x,v,c)=>{if(!isN(v))return '';const h=Math.abs(v)*sc,y=v>=0?base-h:base;return `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(1,h)}" rx="3" fill="${c}"/><text x="${x+bw/2}" y="${v>=0?y-3:y+h+10}" font-size="8" text-anchor="middle" fill="#445">${f(v)}</text>`};
  let g='';d.forEach((x,i)=>{const cx=(i+.5)*W/d.length;g+=bar(cx-bw-1,x.n,x.n>=0?'var(--g)':'var(--r)')+bar(cx+1,x.r,'var(--bl)')+`<text x="${cx}" y="${H+6}" font-size="10" text-anchor="middle" fill="#667">${x.y}</text>`});
  return `<svg viewBox="0 0 ${W} ${H+12}" width="100%" style="direction:ltr"><line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="var(--line)"/>${g}</svg><div class="mut" style="margin-top:4px"><span style="color:var(--g)">■</span> صافي الربح · <span style="color:var(--bl)">■</span> الإيرادات · القيم بالمليون جنيه وفوق 1000 تظهر «مليار»${bank?' · البنك: الإيرادات غير مسجلة، الربح فقط':''}</div>`}
-function pfBreak(){let div=0,fees=0,real=0;(S.cash||[]).forEach(c=>{if(c.type=='توزيعات')div+=c.amt});
+function pfBreak(){let div=0,fees=0,real=0;(S.cash||[]).forEach(c=>{if(c&&c.type=='توزيعات')div+=+c.amt||0});
  S.lots.forEach(l=>{const g=l.qty*l.price,b=l.fee!=null?{comm:l.fee,stamp:0}:buyCosts(g);fees+=b.comm+b.stamp});
  (S.sells||[]).forEach(x=>{const g=x.qty*x.price;fees+=g-x.net;real+=x.pl});return {div,fees,real}}
 function Portfolio(tab){const T=totals(),ps=perfSeries(),PF=pfBreak();tab=['pos','risk'].includes(tab)?tab:'overview';const plc=T.plEff>=0?'g':'r',plPct=T.costEff>0?T.plEff/T.costEff*100:0;
- const head=`<div class="hd" style="padding-bottom:18px"><div class="s">محفظتي الاستثمارية</div></div><div class="card" style="margin-top:12px"><div class="mut">إجمالي المحفظة</div><div style="font-size:26px;font-weight:700">${L(fmt(T.total))} <span style="font-size:14px">ج.م</span></div></div>
+ const head=`<div class="hd" style="padding-bottom:18px"><div class="s">محفظتي الاستثمارية</div></div><div class="card" style="margin-top:12px"><div class="mut">إجمالي المحفظة</div><div style="font-size:26px;font-weight:700">${L(fmt(T.total))} <span style="font-size:14px">ج.م</span></div>${cashIssuesNote()}</div>
  <div class="pf3"><div class="k">ربح/خسارة غير محققة (بعد التوزيعات)<b class="${plc}">${L((T.plEff>=0?'+':'')+fmt(T.plEff))} ج.م</b><span class="pc ${plc}">${L(pct(plPct,1))}</span></div><div class="k">ربح/خسارة محققة<b class="${PF.real>=0?'g':'r'}">${L((PF.real>=0?'+':'')+fmt(PF.real))} ج.م</b></div><div class="k">توزيعات نقدية (مشمولة في الربح)<b class="g">${L('+'+fmt(PF.div))} ج.م</b></div></div>
  <div class="plain">العمولات والدمغة: <b>${L(fmt(PF.fees))} ج.م</b> (تشمل الدمغة على الشراء والبيع)</div>`+seg([['overview','نظرة عامة','#/portfolio/overview'],['pos','موقفي','#/portfolio/pos'],['risk','المخاطر والضغط','#/portfolio/risk']],tab);
  if(tab=='risk')return head+limitsCard()+reviewListCard()+riskCard(T)+scenCard(T)+tabs('pf');
