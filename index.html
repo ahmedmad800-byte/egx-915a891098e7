@@ -807,7 +807,7 @@ function mkIDX(){return ['EGX30','EGX70','EGX100'].map(k=>{const a=EGXD.idx[k],n
 let IDX=mkIDX();
 const px=tk=>(S.prices[tk]??ST[tk].price);
 /* ====== حسابات (مطابقة لمنطق الشيت: دفعات، قفل بيع، تكاليف من الإعدادات) ====== */
-const cfg=()=>{const c=S.settings;if(c){if(c.minFeePct==null)c.minFeePct=0.7;if(c.feeModel!==2){if(c.feeModel==null){c.commFixed=5;c.stampBuy=0;c.stampSell=0;c.stampSame=0;}c.feeModel=2;try{save()}catch(e){}}}return c};
+const cfg=()=>{const c=S.settings;if(c){if(c.minFeePct==null)c.minFeePct=0.7;if(c.feeModel!==2){if(c.feeModel==null){/* الدفعات المسجلة قبل تغيير نموذج التكلفة بتتجمّد بتكلفتها الفعلية: l.fee بياخد اللي اندفع وقت التسجيل بالنموذج القديم (3.63 + 0.13% + 0.05% دمغة)، فمتوسط التكلفة وربح/الخسارة ونطاق التعزيز ما بيتغيّروش. */try{(S.lots||[]).forEach(function(l){if(l&&l.fee==null&&+l.price>0&&+l.qty>0){var g=+l.qty*+l.price;l.fee=Math.round((3.63+g*0.13/100+g*0.05/100)*1e6)/1e6}})}catch(e){}c.commFixed=5;c.stampBuy=0;c.stampSell=0;c.stampSame=0;}c.feeModel=2;try{save()}catch(e){}}}return c};
 // سقف السهم اللي بيتطبّق فعلاً: سقف السهم من بياناته لو موجود، وإلا السقف العام من الإعدادات.
 function stockCapPct(tk){const m=(typeof META!=='undefined'&&META[tk])||{};const c=+m.cap;return c>0?Math.round(c*100):(cfg().capStock||30)}
 function buyCosts(gross){const c=cfg();return {comm:c.commFixed+gross*c.commPct/100,stamp:gross*c.stampBuy/100}}
