@@ -567,7 +567,6 @@ function calcAll(){
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t)>0?px(t):ST[t].price;const q=p?p.q:0;portMV+=q*d});
  const pendBuy=(S.orders||[]).filter(o=>o.side=='شراء').reduce((a,o)=>{const g=o.qty*o.price,b=buyCosts(g);return a+g+b.comm+b.stamp},0);const portTotal=portMV+cashTotal,cashFree=cashTotal-pendBuy,secVal={};
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t),q=p?p.q:0;secVal[m.sector]=(secVal[m.sector]||0)+q*d});
- let totRisk=0;
  tk.forEach(t=>{const m=META[t],s=ST[t],tc=s.tc,f=fin[t],v=val[t],bank=m.type=='بنك',p=position(t),D=px(t),h=S.hist[t].filter(z=>z.c>0),n=h.length;
   const Q=p?p.q:0,J=p?p.avgNet:0,K=Q*J,Lmv=Q*D,Mn=p?p.lotsN:0,lastPx=p?p.lastPxNet:0;
   const w=h.slice(-43,-1).map(z=>z.c),hi42=w.length>=38&&n>=43?Math.max(...w):null,lo42=w.length>=38&&n>=43?Math.min(...w):null;
@@ -596,17 +595,16 @@ function calcAll(){
   const CD=(()=>{let b=0;evs.forEach(e=>{if(e[0]==t&&(e[1]=='كوبون'||e[1]=='توزيع نقدي')&&e[2]&&pd(e[2])>=TODAY){const x=pd(e[2]).getTime();if(!b||x<b)b=x}});return b})();
   // سلم الدخول
   const V=m.cap>0?m.cap:0,CL=V>0?V*portTotal:0,CM=Math.max(0,CL-Lmv),CN=Math.max(0,P.secCap*portTotal-BC),CO=Math.max(0,cashFree-P.reserve*portTotal);
-  const CH=(Q>0&&TSe!=null)?Q*Math.max(0,D-TSe)+P.feeFixS+P.feeSE*Q*TSe:0;totRisk+=CH;
+  const CH=(Q>0&&TSe!=null)?Q*Math.max(0,D-TSe)+P.feeFixS+P.feeSE*Q*TSe:0;
   rows[t]={t,TS,TSe,plan0,RRnet,bank,Q,J,K,Lmv,Mn,lastPx,AN,AO,AP,AR,lvSrc,word,trS,dn,stepE,rrE,BB,BC,BD,RR,netPL,BJ,BI,BQ,BR,BS,BV,BW,flag,posUse:AU,CD,V,CM,CN,CO,CH,D,hi42,lo42,Mkt:mk};
  });
- const CK=Math.max(0,P.rTotal*portTotal-totRisk);
  tk.forEach(t=>{const r=rows[t],v=val[t],f=fin[t],s=ST[t],tc=s.tc,D=r.D,m=META[t];
-  const CJ=Math.max(0,P.rPerStock*portTotal-r.CH),Prr=(r.AR==1&&r.TS!=null)?(r.AP+r.rrE*r.TS)/(1+r.rrE):0,CQ=(r.Q>0&&r.Mn>0&&r.lastPx>0)?r.lastPx*(1-r.stepE):1e6;
+  const Prr=(r.AR==1&&r.TS!=null)?(r.AP+r.rrE*r.TS)/(1+r.rrE):0,CQ=(r.Q>0&&r.Mn>0&&r.lastPx>0)?r.lastPx*(1-r.stepE):1e6;
   const CR=r.AR==1?Math.max(0,Math.min(r.AO*(1+P.zone),Prr,D,CQ)):0,CS=r.AR==1?Math.max(0,Math.min(r.AO,Prr,D,CQ)):0,CT=r.AR==1?Math.max(0,Math.min((r.AO+r.AN)/2,Prr,D,CQ)):0;
-  const CU=(r.AR==1&&r.TS!=null)?Math.max(CS-r.TS,0):0,CV=CU>0?Math.min(CJ,CK)/CU*CS:0;
+  const CU=(r.AR==1&&r.TS!=null)?Math.max(CS-r.TS,0):0;
   const CC=(r.dn?P.mSize:1)*((r.BJ>0&&D>r.BJ*(1-P.mos))?P.entrySmall:1)*(r.BW=='متوسط'?P.midSize:1);
-  const CW=Math.min(r.CM,r.CN,CV)*CC;
- if(out[t])out[t].siz={CS,TS:r.TS,RR:r.RR,AP:r.AP,D:r.D,CU,CV,CJ,CK};
+  const CW=Math.min(r.CM,r.CN,r.CO)*CC;
+ if(out[t])out[t].siz={CS,TS:r.TS,RR:r.RR,AP:r.AP,D:r.D,CU};
   const ok1=r.AR==1&&r.TS!=null&&CR>r.TS,ok2=r.AR==1&&r.TS!=null&&CS>r.TS,ok3=r.AR==1&&r.TS!=null&&CT>r.TS;
   const small=CW<P.ladder*P.minTrade,DA=small?CW:P.r1*CW,DB=small?0:P.r2*CW,DC=small?0:P.r3*CW;
   const DD=Math.min(DA,r.CO),DE=Math.min(DB,Math.max(0,r.CO-DD)),DF=Math.min(DC,Math.max(0,r.CO-DD-DE));
@@ -617,7 +615,7 @@ function calcAll(){
   const EL=r.Q>0?(r.netPL>=P.t1?1:0):0,EM=(r.Q>0&&r.AR==1)?((D>=r.AP*(1-P.zone)&&r.netPL>0)?1:0):0,EN=r.Q>0?Math.floor(r.Q*P.trim):0,EO=EN*D,EP=(EN>0&&EO>=P.minTrade)?1:0;
   const g=[];g[1]=r.AR==0?2:(D>=r.AN?1:0);g[2]=r.flag=='نعم'?0:(r.BQ<2?2:(r.BW=='ضعيف'?0:1));g[3]=r.AR==0?2:(D<=r.AO*(1+P.zone)?1:0);g[4]=r.BJ<=0?2:(D>r.BJ?0:1);g[5]=(r.AR==0||r.TS==null)?2:(r.RR>=r.rrE?1:0);
   g[6]=(r.Q<=0||r.Mn==0||r.lastPx<=0)?1:(((r.lastPx-D)/r.lastPx>=r.stepE)?1:0);g[7]=r.Q<=0?1:(r.Mn<P.maxTr?1:0);g[8]=r.V<=0?2:(r.CM>=P.minTrade?1:0);g[9]=r.CN>=P.minTrade?1:0;
-  g[10]=r.V<=0?2:(r.CO<P.minTrade?0:(CW<P.minTrade?1:(DR>0?1:0)));g[11]=(r.CD>0&&(r.CD-TODAY.getTime())/864e5<=P.divDays)?0:1;g[12]=r.V<=0?2:(r.AR==0?2:(CV>=P.minTrade?1:0));
+  g[10]=r.V<=0?2:(r.CO<P.minTrade?0:(CW<P.minTrade?1:(DR>0?1:0)));g[11]=(r.CD>0&&(r.CD-TODAY.getTime())/864e5<=P.divDays)?0:1;g[12]=r.V<=0?2:(r.AR==0?2:(CW>=P.minTrade?1:0));
   const nPass=g.filter(x=>x===1).length,nFail=g.filter(x=>x===0).length,nPend=g.filter(x=>x===2).length;
   const hard=[1,2,7,8,9,10,11,12].some(i=>g[i]===0),hardCnt=[1,2,7,8,9,10,11,12].filter(i=>g[i]===0).length;
   const D0=D>0;let FO;
@@ -1229,7 +1227,7 @@ function breakClassTxt(tk){const z=stopStatus(tk);if(!z.owned||z.state==='none'|
 function execBanner(tk){const e=execAction(tk);if(!e)return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';
  const P=CF.P,tot=totals().total,rk=riskOf(tk),w=position(tk);
  return `<div style="margin-top:10px;border:2px solid ${c};border-radius:12px;padding:10px"><div style="font-weight:700;color:${c};font-size:15px">التنفيذ</div>${e.detail?`<div style="font-size:12px;margin-top:4px">${e.detail}</div>`:''}
- ${breakClassTxt(tk)?`<div class="mut" style="font-size:11.5px;margin-top:4px"><b>${breakClassTxt(tk)}</b></div>`:''}<div class="mut" style="font-size:11px;margin-top:6px">الحماية الآن من حدود المخاطر: أقصى خسارة للمركز ${fmt(P.rPerStock*100,1)}% من المحفظة · أقصى وزن للسهم ${stockCapPct(tk)}% · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%. هذا المركز: مخاطرته ${rk&&rk.riskPct!=null?fmt(rk.riskPct*100,2)+'%':'غير متاحة'} ووزنه ${tot>0?fmt(w.mv/tot*100,1)+'%':'—'}.</div>
+ ${breakClassTxt(tk)?`<div class="mut" style="font-size:11.5px;margin-top:4px"><b>${breakClassTxt(tk)}</b></div>`:''}<div class="mut" style="font-size:11px;margin-top:6px">الحماية الآن من حدود المخاطر: المخاطرة الفعلية لو الستوب اتنفذ ${(()=>{const rr=realRisk(tk);return rr?fmt(rr.risk*100,2)+'% من المحفظة (وزن '+fmt(rr.w*100,1)+'% × مسافة الستوب '+fmt(rr.dist*100,2)+'%)':'—'})()} · أقصى وزن للسهم ${stockCapPct(tk)}% · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%. هذا المركز: مخاطرته ${rk&&rk.riskPct!=null?fmt(rk.riskPct*100,2)+'%':'غير متاحة'} ووزنه ${tot>0?fmt(w.mv/tot*100,1)+'%':'—'}.</div>
 </div>`}
 function addCorpAction(){const tk=(document.getElementById('ca_tk')||{}).value,d=(document.getElementById('ca_d')||{}).value,k=(document.getElementById('ca_k')||{}).value,v=parseFloat((document.getElementById('ca_v')||{}).value);
  if(!tk||!d||!isFinite(v)||v<=0){alert('أكمل السهم والتاريخ والقيمة (قيمة أكبر من صفر)');return}
@@ -1252,16 +1250,17 @@ function applyCorpActions(list){const A=list||S.corpActions||[];const done={};if
   a.applied=1;done[a.tk]=1});
  return done}
 // ---- حدود المخاطر: الحماية الفعلية بعد أن صار كسر الوقف تنبيهًا ومراجعة ----
-function riskOf(tk){const x=getRC()[tk],p=position(tk);if(!p||!x||!x.lv)return null;const T=totals(),tot=T.total,CH=x.lv.CH||0,rk=tot>0?CH/tot:null,w=tot>0?p.mv/tot:null;
+function realRisk(tk){const p=position(tk),T=totals(),tot=T.total;if(!p||!(tot>0))return null;const pr=px(tk),z=stopStatus(tk),st=(z&&z.stop!=null)?z.stop:null;if(st==null||!(pr>0))return null;const w=p.mv/tot,d=(pr-st)/pr;return {w,dist:d,risk:w*d,stop:st,px:pr}}
+function riskOf(tk){const x=getRC()[tk],p=position(tk);if(!p||!x||!x.lv)return null;const T=totals(),tot=T.total,w=tot>0?p.mv/tot:null,rr0=realRisk(tk),rk=rr0?rr0.risk:null;
  const sec=ST[tk].sector,sv=owned().reduce((a,t)=>a+(ST[t].sector==sec?position(t).mv:0),0),sPct=tot>0?sv/tot:null;
- const P=CF.P,br=[];if(rk!=null&&rk>P.rPerStock)br.push('خسارة المركز المحتملة '+fmt(rk*100,2)+'% من المحفظة فوق الحد '+fmt(P.rPerStock*100,1)+'%');
+ const P=CF.P,br=[];
  if(w!=null&&w>P.stockCap)br.push('وزن السهم '+fmt(w*100,1)+'% فوق السقف '+Math.round(P.stockCap*100)+'%');
  if(sPct!=null&&sPct>P.secCap)br.push('وزن القطاع '+fmt(sPct*100,1)+'% فوق السقف '+Math.round(P.secCap*100)+'%');
  return {riskPct:rk,wPct:w,sPct,breach:br,stop:x.stop||x.lv.TSe||null}}
 function limitsCard(){const o=owned(),P=CF.P;if(!o.length)return '';const rows=o.map(t=>[t,riskOf(t)]).filter(r=>r[1]);
  const bad=rows.filter(r=>r[1].breach.length);
  return `<div class="card"><div class="h">حدود المخاطر (إلزامية) <span class="chip" style="background:${bad.length?'var(--r)':'var(--g)'};color:#fff">${bad.length?'تجاوز في '+bad.length:'داخل الحدود'}</span></div>
- <div class="mut">بعد أن أصبح كسر الوقف تنبيهًا ومراجعة، هذه هي الحماية الفعلية: أقصى خسارة للمركز ${fmt(P.rPerStock*100,1)}% من المحفظة · إجمالي مخاطرة المحفظة ${Math.round(P.rTotal*100)}% · أقصى وزن للسهم ${Math.round(P.stockCap*100)}% · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%.</div>
+ <div class="mut">بعد أن أصبح كسر الوقف تنبيهًا ومراجعة، هذه هي الحماية الفعلية: الحجم من سقف السهم ${Math.round(P.stockCap*100)}% وسقف القطاع ${Math.round(P.secCap*100)}% بس · المخاطرة المعروضة لكل مركز = وزنه × مسافة الستوب لو اتنفذ.</div>
  ${rows.map(([t,r])=>`<div class="row"><div class="grow"><b>${t}</b>${r.breach.length?'<div class="mut r">'+r.breach.join(' · ')+'</div>':'<div class="mut">داخل الحدود</div>'}</div><div style="text-align:left"><b class="${r.breach.length?'r':'g'}">${r.riskPct!=null?fmt(r.riskPct*100,2)+'%':'—'}</b><div class="mut" style="font-size:10px">خسارة محتملة · وزن ${r.wPct!=null?fmt(r.wPct*100,1)+'%':'—'} · قطاع ${r.sPct!=null?fmt(r.sPct*100,1)+'%':'—'}</div></div></div>`).join('')}
  <div class="mut" style="font-size:11px;margin-top:6px">حدود المخاطر تُعرض وتُنبه، ولا تنفذ بيعًا. تجاوزها يعني مراجعة إلزامية للمركز.</div></div>`}
 // ---- المراجعة الإلزامية عند التنبيه أو الكسر المؤكد ----
@@ -1447,13 +1446,14 @@ const POS={'شراء':.1,'تعزيز':.25,'احتفاظ':.42,'انتظار':.55,
 function needlePos(sg,sc){const f=sg.conf/100,g=sg.sig;
  if(g=='شراء'||g=='تعزيز')return 75+25*f;if(g=='احتفاظ'||g=='انتظار')return 50+25*Math.max(0,Math.min(1,(sc-40)/30));if(g=='تقليل')return 50-25*f;return 25-25*f}
 const SIXC={'شراء':'var(--g)','تعزيز':'var(--g)','احتفاظ':'var(--bl)','انتظار':'var(--mut)','مراجعة':'var(--am)','تقليل':'var(--r)','بيع':'var(--r)'};
-function gauge(sg,sc,w0){const cx=110,cy=108,r=80,pt=(a,rr)=>[cx+rr*Math.cos(a*Math.PI/180),cy-rr*Math.sin(a*Math.PI/180)];
+function gauge(sg,sc,w0){const dwF=(()=>{try{const F=sg&&sg.x&&sg.x.F,m=marketState();return (m.down&&isN(F)&&F>=65)?F:null}catch(e){return null}})();
+ const dwH=dwF!=null?'<div class="why" style="margin-top:6px;padding:7px 9px;border-radius:8px;font-size:11.5px;line-height:1.5;text-align:start"><b>تحذير:</b> السوق هابط (المؤشرات تحت متوسط 200 يوم وقبل مستواها بـ6 شهور) والدرجة الفنية '+fmt(dwF,0)+' — الدرجة العالية هنا إشارة تأخر مش تأهيل</div>':'';const cx=110,cy=108,r=80,pt=(a,rr)=>[cx+rr*Math.cos(a*Math.PI/180),cy-rr*Math.sin(a*Math.PI/180)];
  const arc=(a1,a2,c)=>{const [x1,y1]=pt(a1,r),[x2,y2]=pt(a2,r);return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${c}" stroke-width="16"/>`};
  const pend=sg.sig=='معلق: راجع البيانات',cols=pend?['var(--line)','var(--line)','var(--line)','var(--line)']:['var(--r)','var(--or)','var(--am)','var(--g)'];
  let segs='';for(let i=0;i<4;i++)segs+=arc(180-i*45-(i?1.5:0),180-(i+1)*45,cols[i]);
  let nd='';if(!pend){const a=180-needlePos(sg,sc)*1.8,[x1,y1]=pt(a,r-16),[x2,y2]=pt(a,r+13);nd=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="var(--ink)"/>`}
  const w=w0||(pend?'معلق':sigL(sg.sig)),c=w0?(SIXC[w0]||SIG[sg.sig]||'var(--mut)'):(SIG[sg.sig]||'var(--mut)');
- return `<div style="text-align:center;margin-top:0"><svg viewBox="0 8 220 117" width="175" style="direction:ltr;max-width:100%">${segs}${nd}<text x="110" y="100" text-anchor="middle" font-size="${w.length>6?20:28}" font-weight="700" fill="${c}">${w}</text></svg>${sg.sig=='معلق: راجع البيانات'?`<div class="mut" style="font-size:10.5px;margin-top:-2px">${EST}</div>`:''}<div style="padding:0 4px">${bar(sg.conf,9)}</div><div class="mut" style="font-size:10.5px;margin-top:3px"><b>${sg.clbl?'الثقة في البيانات: <span style="color:'+confCol(sg.clbl)+'">'+sg.clbl+'</span>':''}</b><br>${(sg.ct||'').replace(/^الثقة في البيانات: [^.]*\.\s*/,'')} ${PROP}</div></div>`}
+ return `<div style="text-align:center;margin-top:0"><svg viewBox="0 8 220 117" width="175" style="direction:ltr;max-width:100%">${segs}${nd}<text x="110" y="100" text-anchor="middle" font-size="${w.length>6?20:28}" font-weight="700" fill="${c}">${w}</text></svg>${sg.sig=='معلق: راجع البيانات'?`<div class="mut" style="font-size:10.5px;margin-top:-2px">${EST}</div>`:''}<div style="padding:0 4px">${bar(sg.conf,9)}</div><div class="mut" style="font-size:10.5px;margin-top:3px"><b>${sg.clbl?'الثقة في البيانات: <span style="color:'+confCol(sg.clbl)+'">'+sg.clbl+'</span>':''}</b><br>${(sg.ct||'').replace(/^الثقة في البيانات: [^.]*\.\s*/,'')} ${PROP}</div>${dwH}</div>`}
 /* ====== الصفحات ====== */
 function marketStatus(){const m=marketState(),w=mktWord(m);return [w,w=='صاعد'?'g':w=='هابط'?'r':'b']}
 const EVENTS=[ // تواريخ نسبية للتجربة
@@ -2496,7 +2496,10 @@ function logSignals(){try{const rc=getRC();S.siglog=S.siglog||[];S.sigst=S.sigst
   const h=S.hist[t]||[],last=h.length?h[h.length-1]:null,d=last?last.d:iso(TODAY);
   if(S.siglog.some(e=>e.tk==t&&e.dec==x.dec&&Math.abs(pd(e.d)-pd(d))<5*864e5))return;
   const pl=x.plan,q=(pl&&pl.res)?timeTo(t,pl.res):null;
-  S.siglog.push({id:t+'|'+d+'|'+x.dec,tk:t,dec:x.dec,d,at:new Date().toISOString(),px:px(t),J:isN(x.J)?Math.round(x.J):null,conf:x.conf,tgt:pl&&pl.res?+(+pl.res).toFixed(4):null,stop:pl&&pl.stop?+(+pl.stop).toFixed(4):null,est:q&&q.d?q.d:null,estTxt:q?q.txt:null,seed:first?1:0,estInp:x.est?1:0});add++});
+  const e0={id:t+'|'+d+'|'+x.dec,tk:t,dec:x.dec,d,at:new Date().toISOString(),px:px(t),J:isN(x.J)?Math.round(x.J):null,conf:x.conf,tgt:pl&&pl.res?+(+pl.res).toFixed(4):null,stop:pl&&pl.stop?+(+pl.stop).toFixed(4):null,est:q&&q.d?q.d:null,estTxt:q?q.txt:null,seed:first?1:0,estInp:x.est?1:0};
+  const rr0=(e0.tgt&&e0.stop&&e0.tgt>e0.px&&e0.px>e0.stop)?(e0.tgt-e0.px)/(e0.px-e0.stop):null,rs0=(ST[t]&&isN(ST[t].rsi))?ST[t].rsi:null;
+  if(rr0!=null&&rr0>=2&&rs0!=null&&rs0>=50){e0.note='ملاحظة (مش قاعدة): عائد/مخاطرة '+fmt(rr0,2)+' و RSI '+fmt(rs0,0);const u0=pd(d);u0.setDate(u0.getDate()+90);e0.noteUntil=iso(u0)}
+  S.siglog.push(e0);add++});
  if(first)S.sigdone=iso(TODAY);if(add||ch||first)save()}catch(e){}}
 function sigEval(e){const h=(S.hist[e.tk]||[]).filter(z=>z.d>e.d),o={n:h.length},up=e.dec=='شراء'||e.dec=='تعزيز';
  [21,63].forEach(k=>{if(h.length>=k){const ret=h[k-1].c/e.px-1;o['r'+k]=ret;o['ok'+k]=up?ret>0:ret<0}});
@@ -2513,7 +2516,7 @@ function SignalsPage(hd,tab){
   return `<div class="row"><div class="grow"><b>${sigL(dc)}</b> · ${z.length} إشارة<div class="mut">${part(a,21)}</div><div class="mut">${part(b,63)}</div></div></div>`};
  const stT=ev.filter(z=>z.e.est&&z.r.inTime!=null),stW=stT.filter(z=>z.r.inTime==1).length;
  const recent=evAll.slice().reverse().slice(0,10).map(({e,r})=>{const st=r.r21==null?`مرّ ${r.n} من 21 جلسة`:`بعد 21 جلسة: ${(r.r21>=0?'+':'')+(r.r21*100).toFixed(1)}% ${r['ok21']?'(في الاتجاه الصح)':'(عكس الاتجاه)'}`;
-  return `<div class="row"><div class="grow"><b>${e.tk}</b> ${chip(e.dec)} <span class="mut">${B(e.d)}${e.seed?' · أول تسجيل':(!inCut(e)?' · قبل القطع':'')}</span><div class="mut">سعر ${B(fmt(e.px))}${e.tgt?' · مستهدف '+B(fmt(e.tgt)):''}${e.stop?' · وقف '+B(fmt(e.stop)):''}${e.estTxt?' · المدة: '+e.estTxt:''}</div><div class="mut">${st}</div></div></div>`}).join('');
+  return `<div class="row"><div class="grow"><b>${e.tk}</b> ${chip(e.dec)} <span class="mut">${B(e.d)}${e.seed?' · أول تسجيل':(!inCut(e)?' · قبل القطع':'')}</span>${e.note&&(!e.noteUntil||iso(TODAY)<=e.noteUntil)?'<div class="mut" style="color:var(--am)">'+e.note+'</div>':''}<div class="mut">سعر ${B(fmt(e.px))}${e.tgt?' · مستهدف '+B(fmt(e.tgt)):''}${e.stop?' · وقف '+B(fmt(e.stop)):''}${e.estTxt?' · المدة: '+e.estTxt:''}</div><div class="mut">${st}</div></div></div>`}).join('');
  const live=`<div class="card"><div class="h"><span>السجل الحي</span><span class="chip" style="background:var(--good)">شغال</span></div>
   <div class="mut" style="margin-bottom:8px">كل إشارة (شراء، تعزيز، تقليل، بيع) بتتسجل لحظة ما تطلع بسعرها ومستهدفها ووقفها ومدتها المتوقعة، ومبتتعدلش ولا بتتمسح. بتتحفظ على الجهاز وبتتصدر مع النسخة الاحتياطية.</div>
   <div class="row"><div class="grow">إشارات متسجلة</div><b>${B(lg.length)}</b></div><div class="row"><div class="grow">داخلة في المتوسط (من ${B(SIGCUT)} وبعدها)</div><b>${B(ev.length)}</b></div>${oldN?`<div class="mut" style="font-size:11px;margin:2px 0 4px">${B(oldN)} إشارة أقدم من ${B(SIGCUT)} محفوظة في السجل ومش داخلة في المتوسط.</div>`:''}<div class="row"><div class="grow">اتقيّمت بعد 21 جلسة</div><b>${B(n21)}</b></div><div class="row"><div class="grow">اتقيّمت بعد 63 جلسة</div><b>${B(n63)}</b></div>
