@@ -644,8 +644,10 @@ function calcAll(){
   // إدارة المركز منفصلة عن بوابة الدخول: نقص أو قدم البيانات يمنع الدخول والتعزيز فقط، ولا يخفي بيع/تقليل/احتفاظ لسهم مملوك طالما الدرجة المركبة محسوبة.
   if(blocked&&(r.Q<=0||!isN(J)))dec='معلق: راجع البيانات';
   else if(r.Q>0){const fbrk=(()=>{try{const f=addFund(t);return !!(f.state==='failed'&&f.breaks&&f.breaks.length)}catch(e){return false}})();
+   const frev=(()=>{try{const f=addFund(t);return !!(f.state==='review'&&f.review&&f.review.length)}catch(e){return false}})();
    if(fbrk)dec='بيع';
    else if((isN(r.netPL)&&(D/r.J-1)>=P.recPartial&&trim2)||r.BB>(r.V>0?r.V:P.stockCap))dec='تقليل';
+   else if(frev)dec='مراجعة';
    else if(J<P.recReduce)dec='مراجعة';
    else if((()=>{if(blocked)return false;const az=addZone(t,{atr:tc&&tc.atr,target:(isN(v.L)?v.L:r.AP)});r.rein=az;return !!az.ok})())dec='تعزيز';else dec='احتفاظ'}
   else dec=(J>=P.recBuy&&GA=='شراء الآن'&&AV!=1&&!mg&&!evNeg&&!f.part)?'شراء':'انتظار';
@@ -1106,11 +1108,20 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
   else out.debtNote='مفيش دين في سنة المقارنة'}
  else if(F&&F.kind==='bank')out.debtNote='البنوك مش بيتقاس عليها الدين';
  else out.debtNote='مفيش رقمين دين للمقارنة';
- if(out.ni!=null&&out.ni<0)out.breaks.push('الأرباح نزلت '+fmt(Math.abs(out.ni)*100,1)+'% ('+out.niLab+')');
+ // شرط الأرباح: انخفاض أقل من 15% مش كسر. 15% أو أكتر تدهور جوهري لازم يتأكد باستمرارية المقارنة السابقة أو بكسر شرط مالي تاني.
+ out.niMat=(out.ni!=null&&out.ni<=-0.15);
+ out.niPersist=null;
+ out.niCorr=false;
+ out.review=[];
+ out.niBasis='reported';
  if(out.divCut===true)out.breaks.push('التوزيع اتخفض');
  if(out.debt!=null&&out.debt>=2)out.breaks.push('الدين '+fmt(out.debt,2)+'× فوق الحد 2×');
+ if(out.niMat){out.niCorr=(out.niPersist===true)||out.breaks.length>0;
+  const nt='الأرباح نزلت '+fmt(Math.abs(out.ni)*100,1)+'% ('+out.niLab+')';
+  if(out.niCorr)out.breaks.unshift(nt);
+  else out.review.push(nt+' — تدهور جوهري من غير تأكيد: مفيش مقارنة أقدم تثبت الاستمرارية، ومفيش شرط مالي تاني مكسور');}
  const revOK=out.rev!=null&&out.rev>0;
- out.state=revOK&&!out.breaks.length?'met':(out.rev==null?'unknown':'failed');
+ out.state=revOK&&!out.breaks.length?(out.review.length?'review':'met'):(out.rev==null?'unknown':'failed');
  return out}
 function addZone(tk,ctx){
  const p=position(tk);
@@ -2083,6 +2094,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.l
    const fShort=[];
    (F.breaks||[]).forEach(b=>{if(/الدين/.test(b))fShort.push('الدين '+fmt(F.debt,2)+'× (الحد 2×)');else if(/الأرباح/.test(b))fShort.push('الأرباح '+(F.ni>=0?'+':'-')+pc(F.ni)+' (لازم موجب)');else fShort.push(b)});
    if(F.rev!=null&&F.rev<=0)fShort.push('الإيرادات '+(F.rev>=0?'+':'-')+pc(F.rev)+' (لازم موجب)');
+   if(F.review&&F.review.length)fShort.push('الأرباح '+(F.ni>=0?'+':'-')+pc(Math.abs(F.ni))+' — تدهور جوهري من غير تأكيد (مراجعة)');
    const fTxt=fShort.join(' · ');
    const R=[
     {n:'السعر تحت المتوسط',ok:g.state!=='above',h:zrow(g.state!=='above'?'متحقق':'غير متحقق',g.state!=='above'?met:bad,'1. السعر تحت المتوسط: '+L(fmt(dTop,2)+'%')+' (الحد '+L(fmt(CF.P.boost*100,0)+'%')+')')},
