@@ -87,7 +87,7 @@ if(typeof EGXD==='undefined'){var t=0;try{t=+sessionStorage.getItem('egx_heal')|
  if(t<1){try{sessionStorage.setItem('egx_heal','1')}catch(e){}__egxHeal()}else{show('التحديث لم يكتمل. اضغط لإعادة التحميل')}}
 else{try{sessionStorage.removeItem('egx_heal')}catch(e){}
  setTimeout(function(){var b=document.body;if(b&&b.innerText.replace(/\s/g,'').length<150)show('الصفحة لم تُحمّل كاملة. اضغط لإعادة التحميل')},9000)}
-window.addEventListener('error',function(ev){setTimeout(function(){var b=document.body;if(b&&b.innerText.replace(/\s/g,'').length<150)show('حصل خطأ أثناء التحميل. اضغط لإعادة التحميل')},1500)})})()</script>
+window.addEventListener('error',function(ev){setTimeout(function(){var b=document.body;if(b&&b.innerText.replace(/\s/g,'').length<150)show('حصل خطأ أثناء التحميل. اضغط لإعادة التحميل')},1500)});window.addEventListener('unhandledrejection',function(ev){setTimeout(function(){var b=document.body;if(b&&b.innerText.replace(/\s/g,'').length<150)show('الصفحة لم تُحمّل كاملة. اضغط لإعادة التحميل')},2500)})})()</script>
 <script>
 /* تصحيحات بيانات مؤكدة: EFIH منحة 0.5 سهم لكل سهم (5 لكل 10) يوم 26/05/2025 ، وBONY أسعار قبل القيد (21/07/2025) ليست أسعار تداول */
 (function(){const D=EGXD;D.pxadj=D.pxadj||[];if(!D.ce.some(e=>e.t=='EFIH'&&e.k>0&&e.d=='2025-05-26'))D.pxadj.push({t:'EFIH',d:'2025-05-26',k:1.5,cpn:null,txt:'منحة أسهم 5 لكل 10'});
@@ -140,6 +140,19 @@ const save=()=>{try{RCdirty++}catch(e){}
  try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);SAVELAST=j;if(SAVEFAIL){SAVEFAIL=0}saveWarn();return true}
  catch(e){SAVEFAIL++;try{const p=SAVELAST?JSON.parse(SAVELAST):null;if(p){if(p.stopHist)S.stopHist=p.stopHist;if(p.stops)S.stops=p.stops;if(p.corpActions)S.corpActions=p.corpActions}}catch(_){}
   saveWarn();return false}};
+/* ====== دمج الإعدادات المحفوظة على الافتراضية ======
+   أي إعداد محفوظ من نسخة قديمة (مفتاح ناقص، أو مفتاح زيادة، أو رقم متخزن كنص، أو settings مش موجود أصلاً)
+   بيتدمج على الافتراضي بدل ما يرمي. الأرقام بتتحول لأرقام، وأي قيمة مش رقم بترجع للافتراضي.
+   الحقول اللي التطبيق بيقراها من غير حماية (زي c.eng) بقت موجودة دايماً بعد الدمج. */
+(function mergeSettings(){try{
+ const D=DEFAULTS().settings;
+ if(!S.settings||typeof S.settings!=='object')S.settings={};
+ Object.keys(D).forEach(k=>{const dv=D[k],cv=S.settings[k];
+  if(Array.isArray(dv)){if(!Array.isArray(cv))S.settings[k]=dv.slice();return}
+  if(typeof dv==='number'){if(cv==null||cv===''){S.settings[k]=dv;return}const n=Number(cv);S.settings[k]=isFinite(n)?n:dv;return}
+  if(cv==null)S.settings[k]=dv});
+ save();
+}catch(e){}})();
 /* ====== هجرة 2026-12-07: حركتان ناقصتان في سجل النقد ======
    إيداع 7,000 يوم 02/12/2026، وتحويل 6,000 يوم 05/12/2026 إلى حساب الادخار السحابي.
    التحويل حركة بين حساباته فلا يمس التكلفة ولا العائد. تعمل مرة واحدة، وتتحقق من وجود الحركة

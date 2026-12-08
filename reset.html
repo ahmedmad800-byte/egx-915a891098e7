@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إصلاح التطبيق</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#0e2340;color:#fff;margin:0;padding:26px 20px;line-height:1.9;font-size:16px}
+h1{font-size:19px;margin:0 0 14px}
+.box{background:#17355f;border:1px solid #2a4a7c;border-radius:12px;padding:14px 16px;margin-bottom:16px}
+a.go{display:inline-block;background:#2f7d4f;color:#fff;text-decoration:none;padding:11px 20px;border-radius:10px;font-weight:700}
+.mut{color:#a9bcd6;font-size:14px}
+</style></head><body>
+<h1>إصلاح التطبيق</h1>
+<div class="box" id="st">بنجهّز الإصلاح…</div>
+<div class="box mut">ده بيمسح النسخة القديمة المحفوظة من الصفحة بس. صفقاتك وكاشك وإعداداتك مش هيتلمسوا.</div>
+<a class="go" id="go" href="./index.html">افتح التطبيق</a>
+<script>
+(async function(){
+ var out=[];
+ try{
+  if('serviceWorker' in navigator){
+   var rs=await navigator.serviceWorker.getRegistrations();
+   for(var i=0;i<rs.length;i++){await rs[i].unregister()}
+   out.push(rs.length?'اتشالت نسخة الكاش ('+rs.length+')':'مفيش نسخة كاش متسجلة');
+  }else{out.push('المتصفح مش بيستخدم service worker')}
+ }catch(e){out.push('الـ service worker: '+e.message)}
+ try{
+  if(window.caches){
+   var ks=await caches.keys();
+   for(var j=0;j<ks.length;j++){await caches.delete(ks[j])}
+   out.push(ks.length?'اتمسح كاش الصفحة ('+ks.length+')':'مفيش كاش محفوظ');
+  }
+ }catch(e){out.push('الكاش: '+e.message)}
+ document.getElementById('st').textContent=out.join(' · ');
+ document.getElementById('go').style.display='inline-block';
+})();
+</script>
+</body></html>
