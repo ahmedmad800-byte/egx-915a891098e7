@@ -500,7 +500,7 @@ function ttmScore(t,bank){
  const sumQ=row=>{const cs=['Q4-25','Q1-26','Q2-26','Q3-26'].map(ix);if(cs.some(c=>c<0))return null;const vs=cs.map(c=>fq(row,c));return vs.every(v=>v!=null)?vs.reduce((a,x)=>a+x,0):null};
  const revT=isN(Q.revenue_ttm)?Q.revenue_ttm:sumQ(137);
  const niT=isN(Q.net_income_ttm)?Q.net_income_ttm:sumQ(120);
- const ocfT=isN(Q.ocf_ttm)?Q.ocf_ttm:sumQ(238);
+ const ocfT=(sumQ(238)!=null)?sumQ(238):(isN(Q.ocf_ttm)?Q.ocf_ttm:null);
  const debtT=isN(Q.total_debt_latest)?Q.total_debt_latest:finCell(t,235,5);
  const eq=finCell(t,221,5),totA=finCell(t,153,5),cl=finCell(t,194,5),ca=finCell(t,237,5);
  const g2=o=>o&&isN(o.value)?o.value:null;

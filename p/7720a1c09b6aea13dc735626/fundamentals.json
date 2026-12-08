@@ -164,7 +164,7 @@
     "net_income_ttm": 826.0,
     "net_income_ytd2026": 691.04,
     "net_income_fy2025_qsum": 406.64,
-    "ocf_ttm": -1541.63,
+    "ocf_ttm": -820.93,
     "ocf_ytd2026": -1911.26,
     "ocf_fy2025_qsum": -1811.78,
     "capex_ttm": 3.95,
@@ -182,7 +182,7 @@
     "cash_latest": 175.6,
     "net_debt_latest": -44.6,
     "net_debt_ebitda_ttm": -0.11,
-    "fcf_ttm": -1545.58,
+    "fcf_ttm": -824.88,
     "ocf_plus_investing_cf_ttm": -1863.98
    },
    "quarterly_note": "complete",
@@ -330,7 +330,7 @@
     "net_income_ttm": 4109.92,
     "net_income_ytd2026": 3036.03,
     "net_income_fy2025_qsum": 3599.68,
-    "ocf_ttm": 3986.73,
+    "ocf_ttm": 3096.7,
     "ocf_ytd2026": 2454.3,
     "ocf_fy2025_qsum": 3819.37,
     "capex_ttm": 335.74,
@@ -349,7 +349,7 @@
     "net_debt_latest": -2126.38,
     "net_debt_ebitda_ttm": -0.38,
     "interest_cover_ttm_calc": 116.79,
-    "fcf_ttm": 3650.99,
+    "fcf_ttm": 2760.96,
     "ocf_plus_investing_cf_ttm": 3055.7
    },
    "quarterly_note": "complete"
@@ -378,7 +378,9 @@
    "src": "https://www.mubasher.info/markets/CASE/stocks/BONY/fundamental-analysis",
    "missing": [],
    "flags": [],
-   "quarterly": null,
+   "quarterly": {
+    "ocf_ttm": 639.03
+   },
    "quarterly_note": "Mubasher has no quarterly view for this stock; annual FY2025 only, company disclosures used where noted.",
    "disclosure_9m_2026": {
     "period": "2026-01-01 to 2026-09-30",
@@ -442,7 +444,7 @@
     "interest_expense_ytd2026": 10.47,
     "net_income_ttm": 552.54,
     "net_income_ytd2026": 283.58,
-    "ocf_ttm": 410.95,
+    "ocf_ttm": 212.82,
     "ocf_ytd2026": 310.62,
     "investing_cf_ttm": -33.3,
     "investing_cf_ytd2026": -7.97,
@@ -915,7 +917,8 @@
     "earning_assets_latest": 281639.6,
     "earning_assets_dec25": 239233.6,
     "gross_loans_latest": 23210.9,
-    "loan_loss_allowance_latest": 4279.6
+    "loan_loss_allowance_latest": 4279.6,
+    "ocf_ttm": -1651.12
    },
    "quarterly_note": "complete",
    "asset_quality": {
@@ -997,7 +1000,7 @@
     "net_income_ttm": 2674.28,
     "net_income_ytd2026": 2035.75,
     "net_income_fy2025_qsum": 1910.1,
-    "ocf_ttm": 2700.47,
+    "ocf_ttm": 2422.95,
     "ocf_ytd2026": 1912.7,
     "ocf_fy2025_qsum": 777.59,
     "capex_ttm": 4711.01,
@@ -1015,7 +1018,7 @@
     "net_debt_latest": 7124.49,
     "net_debt_ebitda_ttm": 1.38,
     "interest_cover_ttm_calc": 3.41,
-    "fcf_ttm": -2010.54,
+    "fcf_ttm": -2288.06,
     "ocf_plus_investing_cf_ttm": 1037.75
    },
    "quarterly_note": "complete"
@@ -1076,7 +1079,8 @@
     "ytd2026_valid": false,
     "total_debt_latest": 2580.08,
     "cash_latest": 400.8,
-    "net_debt_latest": 2179.28
+    "net_debt_latest": 2179.28,
+    "ocf_ttm": -860.21
    },
    "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing)",
    "gap_note": "Investing.com annual FY2025 OCF -195.98 and capex 466.76 match Mubasher. No quarterly TTM available."
@@ -1131,7 +1135,8 @@
     "ytd2026_valid": false,
     "total_debt_latest": 254.62,
     "cash_latest": 2623.4,
-    "net_debt_latest": -2368.78
+    "net_debt_latest": -2368.78,
+    "ocf_ttm": 2374.34
    },
    "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing); FY2025 not derivable from quarters",
    "gap_note": "Investing.com annual FY2025 OCF 2,900.48 and capex 213 match Mubasher. No quarterly TTM available (Mubasher skips quarters, Investing shows annual)."
@@ -1196,7 +1201,7 @@
     "net_income_ttm": 15651.89,
     "net_income_ytd2026": 12139.84,
     "net_income_fy2025_qsum": 11296.54,
-    "ocf_ttm": 12446.94,
+    "ocf_ttm": 14311.25,
     "ocf_ytd2026": 8971.29,
     "ocf_fy2025_qsum": 9685.38,
     "capex_ttm": 4390.88,
@@ -1215,7 +1220,7 @@
     "net_debt_latest": -3161.4,
     "net_debt_ebitda_ttm": -0.17,
     "interest_cover_ttm_calc": 129.16,
-    "fcf_ttm": 8056.06,
+    "fcf_ttm": 9920.37,
     "ocf_plus_investing_cf_ttm": 10971.61
    },
    "quarterly_note": "complete",
@@ -1522,7 +1527,8 @@
     "ytd2026_valid": false,
     "total_debt_latest": 3410.26,
     "cash_latest": 1095.89,
-    "net_debt_latest": 2314.37
+    "net_debt_latest": 2314.37,
+    "ocf_ttm": 294.53
    },
    "quarterly_note": "TTM not derivable: Mubasher quarterly columns are not contiguous for the last 4 quarters; YTD 2026 not derivable from Mubasher (a quarter is missing); FY2025 not derivable from quarters",
    "gap_note": "CONFLICT on capex: Investing.com FY2025 capex 858.98 (OCF 714.73 matches Mubasher) against Mubasher's 88.55 purchase of fixed assets. Investing's figure fits investing CF of -1,501m better but is not confirmed, so FCF is not published as a single number. No quarterly TTM available."
@@ -1669,7 +1675,7 @@
     "net_income_ttm": 3161.02,
     "net_income_ytd2026": 2014.42,
     "net_income_fy2025_qsum": 2263.4,
-    "ocf_ttm": 5651.15,
+    "ocf_ttm": 3139.9,
     "ocf_ytd2026": 3409.58,
     "ocf_fy2025_qsum": 3191.17,
     "capex_ttm": 1164.62,
@@ -1688,7 +1694,7 @@
     "net_debt_latest": -1116.29,
     "net_debt_ebitda_ttm": -0.43,
     "interest_cover_ttm_calc": 4.74,
-    "fcf_ttm": 4486.53,
+    "fcf_ttm": 1975.28,
     "ocf_plus_investing_cf_ttm": 3955.08
    },
    "quarterly_note": "complete"
@@ -1750,7 +1756,7 @@
     "net_income_ttm": 1964.55,
     "net_income_ytd2026": 1439.89,
     "net_income_fy2025_qsum": 2890.07,
-    "ocf_ttm": 1174.22,
+    "ocf_ttm": 1455.5,
     "ocf_ytd2026": 363.64,
     "ocf_fy2025_qsum": 2669.37,
     "investing_cf_ttm": -584.05,
@@ -1833,7 +1839,7 @@
     "interest_expense_ytd2026": 90.91,
     "net_income_ttm": 353.67,
     "net_income_ytd2026": 253.18,
-    "ocf_ttm": 525.03,
+    "ocf_ttm": 518.25,
     "ocf_ytd2026": 409.9,
     "capex_ttm": 132.5,
     "capex_ytd2026": 83.05,
@@ -1849,7 +1855,7 @@
     "net_debt_latest": -70.01,
     "net_debt_ebitda_ttm": -0.08,
     "interest_cover_ttm_calc": 6.49,
-    "fcf_ttm": 392.53,
+    "fcf_ttm": 385.75,
     "ocf_plus_investing_cf_ttm": 505.78
    },
    "quarterly_note": "FY2025 not derivable from quarters"
@@ -1992,7 +1998,7 @@
     "net_income_ttm": 21458.13,
     "net_income_ytd2026": 16403.42,
     "net_income_fy2025_qsum": 19186.55,
-    "ocf_ttm": -84.96,
+    "ocf_ttm": 12116.26,
     "ocf_ytd2026": 5704.59,
     "ocf_fy2025_qsum": 12765.92,
     "capex_ttm": 13669.09,
@@ -2011,7 +2017,7 @@
     "net_debt_latest": 28507.92,
     "net_debt_ebitda_ttm": 0.81,
     "interest_cover_ttm_calc": 3.94,
-    "fcf_ttm": -13754.05,
+    "fcf_ttm": -1552.83,
     "ocf_plus_investing_cf_ttm": 2337.21
    },
    "quarterly_note": "complete"
