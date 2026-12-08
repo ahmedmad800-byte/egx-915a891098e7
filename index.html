@@ -1267,7 +1267,7 @@ function revLines(tk){const a=revAutoQ(tk),s=ST[tk]||{},idx=EGXD.idx.EGX30,n=idx
  return LN}
 function revVerdict(tk,q){const a=revAutoQ(tk),ov=i=>q[i]!==a.q[i],fv=a.fv,price=a.price;
  if(q[5])return {t:'تقليل جزء',cls:'r',num:fmt(a.wPct*100,1)+'%',why:ov(5)?('انت علّمت إن فيه خطر يستدعي تقليل جزء · وزن المركز '+fmt(a.wPct*100,1)+'% من المحفظة'):('وزن المركز '+fmt(a.wPct*100,1)+'% من المحفظة، والخطر يستدعي تقليل جزء')};
- if(!q[3])return {t:'تقليل',cls:'r',num:fv!=null?fmt(fv):'—',why:ov(3)?('انت شلت دعم القيمة العادلة ('+(fv!=null?fmt(fv)+' فوق السعر '+fmt(price):'—')+')، فمفيش عائد متبقٍ للاحتفاظ'):('القيمة العادلة '+(fv!=null?fmt(fv):'—')+' تحت السعر '+fmt(price)+'، مفيش عائد متبقٍ للاحتفاظ')};
+ if(!q[3])return {t:'مراجعة',cls:'am',num:fv!=null?fmt(fv):'—',why:'القيمة العادلة '+(fv!=null?fmt(fv):'—')+' تحت السعر '+fmt(price)+'، والبيع مش بيتقرر على السعر: البيع بس على كسر في الأساسيات (أرباح نازلة، توزيع اتخفض، أو دين اتضاعف). المستوى ده للمراجعة'};
  if(q[0]&&q[2])return {t:'احتفاظ بشرط',cls:'am',num:a.lo60!=null?fmt(a.lo60):'—',why:'كسر مؤكد والأساسيات نزلت، فالشرط إغلاق فوق أقل سعر 60 جلسة'};
  return {t:'احتفاظ',cls:'g',num:fv!=null?fmt(fv):'—',why:(ov(0)||ov(2))?'انت شلت الكسر أو نزول الأساسيات، فمفيش شرط معلّق، والقيمة العادلة فوق السعر':'القيمة العادلة فوق السعر والمركز صغير'}}
 function holdVsSwitch(tk){const rc=getRC(),p=position(tk);if(!p)return null;const o=owned(),alts=RAW.map(r=>r[0]).filter(t=>!o.includes(t)&&rc[t]&&!rc[t].blocked&&isN(rc[t].J)).sort((a,b)=>rc[b].J-rc[a].J);
