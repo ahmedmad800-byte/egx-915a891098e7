@@ -826,13 +826,45 @@ function tgtInfo(tk){const s=ST[tk],x=getRC()[tk],pl=x&&x.plan,p=px(tk),atr=s&&i
  const t=Math.min(hi,Math.max(lo,p*(1+3*atr)));
  return {t,basis:'3× التذبذب اليومي ('+fmt(atr*100,1)+'%)'+(res!=null&&res>hi?' · المقاومة '+fmt(res)+' أبعد من مدى معقول':'')}}
 function TGT(tk){const t=tgtInfo(tk).t;return isN(t)?t:null}
+// كوبونات من بيانات الأحداث: بتنزل من متوسط التكلفة للأسهم اللي كانت في سجلك قبل تاريخ الكوبون.
+// العدد بيجي من دفعاتك انت بس — مفيش افتراض عدد. لو السجل مش مغطي التاريخ، مفيش خصم وبيظهر السبب.
+function autoCoupons(tk){
+ const out={amt:0,items:[],un:[],man:[]};
+ const ce=((typeof EGXD!=='undefined'&&EGXD&&EGXD.ce)?EGXD.ce:[]).filter(e=>e&&e.t===tk&&isN(e.cpn)&&e.cpn>0&&pd(e.d));
+ if(!ce.length)return out;
+ const allLots=(S.lots||[]).filter(l=>l&&l.tk===tk);
+ const lots=allLots.filter(l=>pd(l.date)),noDate=allLots.filter(l=>!pd(l.date));
+ const sells=(S.sells||[]).filter(x=>x&&x.tk===tk&&pd(x.date));
+ const today=iso(TODAY);
+ ce.slice().sort((a,b)=>String(a.d).localeCompare(String(b.d))).forEach(c=>{
+  const D=c.d;
+  const man=(S.cash||[]).filter(r=>r&&r.type=='توزيعات'&&r.tk===tk&&pd(r.date)&&Math.abs((pd(r.date)-pd(D))/864e5)<=15);
+  const q=lots.filter(l=>l.date<D).reduce((a,l)=>a+(+l.qty||0),0)-sells.filter(x=>x.date<D).reduce((a,x)=>a+(+x.qty||0),0);
+  const sameDay=lots.some(l=>l.date===D)||sells.some(x=>x.date===D);
+  if(man.length){const mAmt=man.reduce((a,r)=>a+(+r.amt||0),0),calc=q>0?c.cpn*q:null;
+   out.man.push({d:D,cpn:c.cpn,amt:mAmt,calc:calc,dates:man.map(r=>r.date),mis:calc!=null&&Math.abs(mAmt-calc)>Math.max(0.5,calc*0.01)});return}
+  if(D>today)return;
+  const prior=lots.filter(l=>l.date<D);
+  if(!prior.length){out.un.push({d:D,cpn:c.cpn,why:'مفيش دفعة شراء في سجلك قبل تاريخ الكوبون'});return}
+  if(!(q>0)){out.un.push({d:D,cpn:c.cpn,why:'الكمية اللي كانت في سجلك قبل تاريخ الكوبون مبيع قبل التاريخ'});return}
+  const skip=[];
+  const later=lots.filter(l=>l.date>=D).reduce((a,l)=>a+(+l.qty||0),0);
+  if(later>0)skip.push({q:later,why:'دفعة بعد تاريخ الكوبون (مش مستحقة)'});
+  const nd=noDate.reduce((a,l)=>a+(+l.qty||0),0);
+  if(nd>0)skip.push({q:nd,why:'دفعة بلا تاريخ (الاستحقاق مش معروف)'});
+  if(sameDay&&!skip.length)skip.push({q:0,why:'في حركة في نفس يوم الكوبون — التسوية T+2، مش محسوبة'});
+  const a=c.cpn*q;out.amt+=a;out.items.push({d:D,cpn:c.cpn,q:q,amt:a,skip:skip});
+ });
+ return out;
+}
 function position(tk){const ls=S.lots.filter(l=>l.tk==tk&&l.rem>0);if(!ls.length)return null;
  let q=0,cost=0,sq=0;ls.forEach(l=>{const r=Number(l.rem)||0;q+=r;cost+=r*lotCost(l);if(lotSellable(l))sq+=r});
  const p=px(tk),mv=q*p,sc=sellCosts(mv),last=ls.reduce((a,b)=>a.date>=b.date?a:b);
  const be=(cost+cfg().commFixed)/(q*(1-cfg().commPct/100-cfg().stampSell/100));
- const dvE=(S.cash||[]).filter(c=>c&&c.type=='توزيعات'&&c.tk==tk&&c.date<=iso(TODAY)),dv=dvE.reduce((a,c)=>a+c.amt,0),costN=cost-dv,
-  fx=cfg().commPct/100+cfg().stampSell/100,dvL=dvE.filter(c=>c.date>last.date).reduce((a,c)=>a+c.amt,0);
- return {tk,q,cost,div:dv,divDates:dvE.map(c=>c.date),costNet:costN,avgNet:costN/q,plNet:mv-costN,plNetPct:costN>0?(mv-costN)/costN*100:0,beNet:costN/q,beNetSell:(costN+cfg().commFixed)/(q*(1-fx)),avg:cost/q,mv,pl:mv-cost,plPct:(mv-cost)/cost*100,net:mv-sc.comm-sc.stamp-cost,sellable:sq,lotsN:ls.length,lastDate:last.date,lastPrice:last.price,lastPxNet:last.price-dvL/q,be,lots:ls,nextUnlock:ls.filter(l=>!lotSellable(l)).map(l=>sellableFrom(l.date)).sort((a,b)=>a-b)[0]||null}}
+ const dvE=(S.cash||[]).filter(c=>c&&c.type=='توزيعات'&&c.tk==tk&&c.date<=iso(TODAY)),au=autoCoupons(tk),
+  dvM=dvE.reduce((a,c)=>a+c.amt,0),dv=dvM+au.amt,costN=cost-dv,
+  fx=cfg().commPct/100+cfg().stampSell/100,dvL=dvE.filter(c=>c.date>last.date).reduce((a,c)=>a+c.amt,0)+au.items.filter(x=>x.d>last.date).reduce((a,x)=>a+x.amt,0);
+ return {tk,q,cost,div:dv,divMan:dvM,divAuto:au.amt,divAutoItems:au.items,divUn:au.un,divManRows:au.man,divDates:dvE.map(c=>c.date),costNet:costN,avgNet:costN/q,plNet:mv-costN,plNetPct:costN>0?(mv-costN)/costN*100:0,beNet:costN/q,beNetSell:(costN+cfg().commFixed)/(q*(1-fx)),avg:cost/q,mv,pl:mv-cost,plPct:(mv-cost)/cost*100,net:mv-sc.comm-sc.stamp-cost,sellable:sq,lotsN:ls.length,lastDate:last.date,lastPrice:last.price,lastPxNet:last.price-dvL/q,be,lots:ls,nextUnlock:ls.filter(l=>!lotSellable(l)).map(l=>sellableFrom(l.date)).sort((a,b)=>a-b)[0]||null}}
 const owned=()=>[...new Set(S.lots.filter(l=>l.rem>0).map(l=>l.tk))];
 /* brokerSync migration removed: it carried real position data */
 const brokerNoticeCard=()=>{const b=S.brokerSync1;if(!S.brokerNotice||!b||!(b.diffs||[]).length)return '';
@@ -889,17 +921,27 @@ function cashIssuesNote(mode){if(!CASHISSUES||!CASHISSUES.length)return '';
 const totals=()=>{let mv=0,cost=0;owned().forEach(t=>{const p=position(t);mv+=p.mv;cost+=p.cost});const cash=cashBalance(),sav=SAVX();let dvO=0;owned().forEach(t=>{dvO+=position(t).div});return {mv,cost,cash,sav,port:mv+cash,total:mv+cash+sav,pl:mv-cost,divOwned:dvO,costEff:cost-dvO,plEff:mv-cost+dvO}};
 /* منحنى الأداء الحقيقي: تُسجل حركة الصندوق ولا يُحسب الإيداع ربحًا (عائد موزون زمنيًا) */
 function rng(seed){let s=seed;return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
-const divBlock=(p,compact)=>{if(!(p.div>0))return '';const dts=p.divDates.map(DMY).join('، '),c=p.plNet>=0?'g':'r';
- if(compact)return `<div class="mut" style="font-size:11px;line-height:1.35">على السعر فقط: ${L((p.pl>=0?'+':'')+fmt(p.pl))} ج.م (${L((p.plPct>=0?'+':'')+fmt(p.plPct,2)+'%')})</div>`;
- return `<div class="card" style="margin:8px 0 0;background:var(--bg2,transparent)"><div class="h"><span>بعد التوزيعات المستلمة</span><span class="mut">فعلي: مستلم من الوسيط</span></div>
-  <div class="row"><div class="grow">توزيعات نقدية مستلمة (${dts})</div><b class="g">+${L(fmt(p.div))} ج.م</b></div>
+const divBlock=(p,compact)=>{const un=(p.divUn&&p.divUn.length)?p.divUn:[];
+ const mis=(p.divManRows||[]).filter(m=>m.mis).map(m=>'كوبون '+L(fmt(m.cpn,2))+' ج.م/سهم بتاريخ '+L(DMY(m.d))+': المسجل في سجلك '+L(fmt(m.amt))+' ج.م والمحسوب '+L(fmt(m.calc))+' ج.م — المسجل هو المعتمد ومفيش خصم مزدوج، بس الفرق محتاج مراجعة');
+ const misHTML=mis.length?'<div class="mut" style="font-size:11px;color:var(--am);line-height:1.6;margin-top:4px">'+mis.join(' · ')+'</div>':'';
+ if(!(p.div>0)&&!un.length&&!mis.length)return '';
+ const dts=p.divDates.map(DMY).join('، '),c=p.plNet>=0?'g':'r';
+ const unHTML=un.length?'<div class="mut" style="font-size:11px;color:var(--am);line-height:1.6;margin-top:4px">'+un.map(u=>'كوبون '+L(fmt(u.cpn,2))+' ج.م/سهم بتاريخ '+L(DMY(u.d))+' مش مطبّق: '+u.why).join(' · ')+'</div>':'';
+ if(compact)return `<div class="mut" style="font-size:11px;line-height:1.35">على السعر فقط: ${L((p.pl>=0?'+':'')+fmt(p.pl))} ج.م (${L((p.plPct>=0?'+':'')+fmt(p.plPct,2)+'%')})</div>`+unHTML+misHTML;
+ const autoRows=(p.divAutoItems||[]).map(x=>{
+  const sk=(x.skip&&x.skip.length)?'<div class="mut" style="font-size:10px;line-height:1.45">مش محسوب: '+x.skip.map(k=>L(fmt(k.q,0))+' سهم — '+k.why).join(' · ')+'</div>':'';
+  return '<div class="row"><div class="grow">كوبون '+L(fmt(x.cpn,2))+' ج.م × '+L(fmt(x.q,0))+' سهم — '+L(DMY(x.d))+sk+'</div><b class="g">+'+L(fmt(x.amt))+' ج.م</b></div>'}).join('');
+ const manRow=p.divMan>0?'<div class="row"><div class="grow">توزيعات مسجلة في سجلك ('+dts+')</div><b class="g">+'+L(fmt(p.divMan))+' ج.م</b></div>':'';
+ const totRow=(p.divMan>0&&p.divAuto>0)?'<div class="row"><div class="grow">إجمالي التوزيعات المخصومة</div><b class="g">+'+L(fmt(p.div))+' ج.م</b></div>':'';
+ return `<div class="card" style="margin:8px 0 0;background:var(--bg2,transparent)"><div class="h"><span>بعد التوزيعات</span><span class="mut">سجلك + كوبونات بيانات الأحداث</span></div>
+  ${manRow}${autoRows}${totRow}
   <div class="row"><div class="grow">التكلفة الأصلية (مطابقة الوسيط)</div><b>${L(fmt(p.cost))} ج.م</b></div>
   <div class="row"><div class="grow">التكلفة الفعلية (بعد خصم التوزيعات)</div><b>${L(fmt(p.costNet))} ج.م</b></div>
   <div class="row"><div class="grow">ربح/خسارة على السعر فقط (ثانوي)</div><b class="${p.pl>=0?'g':'r'}">${L((p.pl>=0?'+':'')+fmt(p.pl))} ج.م (${L(fmt(p.plPct,2)+'%')})</b></div>
   <div class="row"><div class="grow">الربح/الخسارة الفعلي مقابل التكلفة الفعلية</div><b class="${c}">${L((p.plNet>=0?'+':'')+fmt(p.plNet))} ج.م (${L((p.plNetPct>=0?'+':'')+fmt(p.plNetPct,2)+'%')})</b></div>
   <div class="row"><div class="grow">متوسط التكلفة بعد التوزيعات = سعر التعادل (قبل تكاليف البيع)</div><b>${L(fmt(p.beNet))}</b></div>
   <div class="row"><div class="grow">سعر التعادل بعد تكاليف البيع</div><b>${L(fmt(p.beNetSell))}</b></div>
-  <div class="mut" style="font-size:11px">التوزيعات النقدية تُحسب فقط لو استلمتها فعلًا. توزيعات الأسهم المجانية (لو حصلت) تُسجَّل كدفعة بسعر صفر فتزيد العدد وتخفض المتوسط. لا يغيّر هذا أي قرار أو قفل.</div></div>`};
+  <div class="mut" style="font-size:11px">الكوبون بينزل من التكلفة لو انت مالك السهم قبل تاريخ الكوبون، والعدد من دفعاتك انت. المسجل في سجلك بياخد الأولوية ومش بيتحسب مرتين، والكوبون اللي مفيش له سجل بيتطبق من بيانات الأحداث. مش بيتضاف للنقد — النقد بيتسجل لما تستلم فعلًا. توزيعات الأسهم المجانية (لو حصلت) تُسجَّل كدفعة بسعر صفر فتزيد العدد وتخفض المتوسط. لا يغيّر هذا أي قرار أو قفل.</div>${misHTML}${unHTML}</div>`};
 const plHTML=(p,pctFirst)=>{const e=L((p.plNet>=0?'+':'')+fmt(p.plNet))+' ج.م',c=L((p.plNetPct>=0?'+':'')+fmt(p.plNetPct,2)+'%');return pctFirst?c+' ('+e+')':e+' ('+c+')'};
 const plp=(pl,pc,d)=>(pl>=0?'+':'')+fmt(pl,d==null?undefined:d)+' ج.م ('+(pc>=0?'+':'')+fmt(pc,1)+'%)';
 const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -1637,6 +1679,7 @@ function finBars(tk){const yrs=[1,2,3,4,5,6].filter(o=>finCell(tk,120,o)!=null||
  let g='';d.forEach((x,i)=>{const cx=(i+.5)*W/d.length;g+=bar(cx-bw-1,x.n,x.n>=0?'var(--g)':'var(--r)')+bar(cx+1,x.r,'var(--bl)')+`<text x="${cx}" y="${H+6}" font-size="10" text-anchor="middle" fill="#667">${x.y}</text>`});
  return `<svg viewBox="0 0 ${W} ${H+12}" width="100%" style="direction:ltr"><line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="var(--line)"/>${g}</svg><div class="mut" style="margin-top:4px"><span style="color:var(--g)">■</span> صافي الربح · <span style="color:var(--bl)">■</span> الإيرادات · القيم بالمليون جنيه وفوق 1000 تظهر «مليار»${bank?' · البنك: الإيرادات غير مسجلة، الربح فقط':''}</div>`}
 function pfBreak(){let div=0,fees=0,real=0;(S.cash||[]).forEach(c=>{if(c&&c.type=='توزيعات')div+=+c.amt||0});
+ owned().forEach(t=>{try{div+=autoCoupons(t).amt}catch(e){}});
  S.lots.forEach(l=>{const q=Number(l&&l.qty),p=Number(l&&l.price);if(!isFinite(q)||!isFinite(p))return;const g=q*p,b=l.fee!=null?{comm:l.fee,stamp:0}:buyCosts(g);const v=b.comm+b.stamp;if(isFinite(v))fees+=v});
  (S.sells||[]).forEach(x=>{if(!x||typeof x!=='object')return;const q=Number(x.qty),p=Number(x.price),n=Number(x.net),pl=Number(x.pl);if(isFinite(q)&&isFinite(p)&&isFinite(n)){const v=q*p-n;if(isFinite(v))fees+=v}if(isFinite(pl))real+=pl});return {div,fees,real}}
 function Portfolio(tab){const T=totals(),ps=perfSeries(),PF=pfBreak();tab=['pos','risk'].includes(tab)?tab:'overview';const plc=T.plEff>=0?'g':'r',plPct=T.costEff>0?T.plEff/T.costEff*100:0;
