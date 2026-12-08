@@ -172,7 +172,7 @@ function boot(){
   var c=card('فتح التطبيق');
   line(c,'mut','بجرّب أفتح التطبيق على البيانات دي…');
   var fr=document.createElement('iframe');
-  fr.style.cssText='position:absolute;left:-9999px;top:0;width:390px;height:900px;border:0';
+  fr.style.cssText='position:fixed;left:0;top:0;width:390px;height:900px;border:0;opacity:0;pointer-events:none;z-index:-1';
   var done=false;
   fr.onload=function(){
     setTimeout(function(){
