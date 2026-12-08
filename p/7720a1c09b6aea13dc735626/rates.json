@@ -1,4 +1,5 @@
 {
+ "bench": {"hurdle": {"code": "MTF", "name": "MTF — صندوق سوق النقد", "ret": 19.66}, "passive": {"code": "CMS", "name": "CMS — متتبع مؤشر EGX33 الشرعي", "ret": 37.23, "fee": 0.5}, "note": "عائد سنة كاملة (NAV)"},
  "asof": "2026-12-06",
  "cert": {
   "bank": "بنك مصر",
