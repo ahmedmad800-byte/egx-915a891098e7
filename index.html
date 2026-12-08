@@ -2074,9 +2074,15 @@ function gateRow(z){const col=stCol(z.state);const lab=z.state==='met'?'متحق
  return `<div class="row" style="align-items:flex-start;border:0;padding:4px 0"><span class="chip" style="background:${col};color:#fff;font-size:10px;min-width:52px;text-align:center">${lab}</span><div class="grow"><div style="font-size:12px">${z.name}</div><div class="mut" style="font-size:10.5px">${z.note||''}</div></div></div>`}
 // تعزيز واحد بس في المرة (قرار أحمد 6 ديسمبر): الاقتراح الوحيد هو الأعلى أولوية بين الأسهم المملوكة اللي الستة شروط متحققة عندها،
 // وبعد تنفيذه يتعاد حساب التعزيز التالي من المتوسط الجديد وباقي الشروط — مفيش خطة دفعات مسبقة.
-function reinfPick(){const out=[];owned().forEach(t=>{const rg=reinfConds(t);if(!rg||!rg.ok)return;const ga=addZoneRC(t);if(!ga||!ga.ok)return;const x=getRC()[t],r=x&&x.lv;if(!x||!r||!(x.lad&&x.lad.cap>0))return;
- const px0=px(t);if(!(px0>0))return;out.push({t,amt:x.lad.cap,px:px0,q:r.Q||0,avg:r.J||0})});
- out.sort((a,b)=>b.amt-a.amt);return out[0]||null}
+function reinfRank(){const out=[];owned().forEach(t=>{const rg=reinfConds(t);if(!rg||!rg.ok)return;const ga=addZoneRC(t);if(!ga||!ga.ok)return;const x=getRC()[t],r=x&&x.lv;if(!x||!r||!(x.lad&&x.lad.cap>0))return;
+ const px0=px(t);if(!(px0>0))return;const cs=rg.conds||[],met=cs.filter(c=>c.state==='met').length,tot=cs.length;
+ const L=(x.val&&isN(x.val.L))?x.val.L:null,mos=L?((L-px0)/L*100):null;
+ out.push({t,amt:x.lad.cap,px:px0,q:r.Q||0,avg:r.J||0,J:isN(x.J)?x.J:null,met,tot,mos})});
+ const key=o=>[isN(o.J)?o.J:-1,o.tot?o.met/o.tot:0,isN(o.mos)?o.mos:-1,o.amt];
+ out.sort((a,b)=>{const A=key(a),B=key(b);for(let i=0;i<A.length;i++){if(A[i]!==B[i])return B[i]-A[i]}return 0});
+ out.forEach((o,i)=>{o.rank=i+1;const q=[];if(isN(o.J))q.push('درجة '+fmt(o.J,0));if(o.tot)q.push(o.met+' من '+o.tot+' شروط');if(isN(o.mos))q.push('خصم '+fmt(o.mos,1)+'% عن القيمة العادلة');o.why=q.join(' · ')});
+ return out}
+function reinfPick(){return reinfRank()[0]||null}
 function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.length&&!sf.conds.length)return '';
  return `<div class="card" id="gatesCard"><div class="h"><span>شروط التعزيز</span><span class="mut" style="font-size:10.5px">قواعد 8 ديسمبر 2026</span></div>
  ${(()=>{const x0=getRC()[tk],p0=position(tk);if(!p0||!x0)return '';
@@ -2120,10 +2126,13 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);if(!rg.conds.l
     +(bL2?'<div style="font-size:13px;margin-top:3px;font-weight:600">'+bL2+'</div>':'')
     +(bL3?'<div style="font-size:11.5px;margin-top:3px;opacity:.95">'+bL3+'</div>':'')+'</div>';
    const prop=(()=>{if(!g.ok)return 'مفيش اقتراح تعزيز دلوقتي';
-    const pk=reinfPick(),r0=x0&&x0.lv;
-    if(pk&&pk.t===tk&&r0){const sh=Math.floor(pk.amt/pk.px),nq=r0.Q+sh,na=nq>0?(r0.Q*r0.J+sh*pk.px)/nq:pk.px;
-     return '<b>التعزيز المقترح '+L(fmt(sh,0))+' سهم</b> · '+L(fmt(sh*pk.px,0))+' ج.م · متوسط التكلفة بعدها '+L(fmt(na))}
-    return pk?('الاقتراح الواحد في المرة دلوقتي '+L(pk.t)+'.'):'مفيش مبلغ متاح للتعزيز دلوقتي.'})();
+    const pk=reinfRank(),r0=x0&&x0.lv,top=pk[0]||null;
+    if(pk.length>1){const sh=Math.floor(top.amt/top.px),rest=pk.slice(1).map(o=>L(o.t)+' ('+L(o.why)+')').join(' · ');
+     return '<b>الأولى بالتعزيز: '+L(top.t)+'</b> · '+L(top.why)+(top.t===tk&&r0?' · '+L(fmt(sh,0))+' سهم بـ '+L(fmt(sh*top.px,0))+' ج.م':'')
+      +(rest?'<div class="mut" style="margin-top:3px">بعده: '+rest+'</div>':'')}
+    if(top&&top.t===tk&&r0){const sh=Math.floor(top.amt/top.px),nq=r0.Q+sh,na=nq>0?(r0.Q*r0.J+sh*top.px)/nq:top.px;
+     return '<b>التعزيز المقترح '+L(fmt(sh,0))+' سهم</b> · '+L(fmt(sh*top.px,0))+' ج.م · متوسط التكلفة بعدها '+L(fmt(na))}
+    return top?('الاقتراح الواحد في المرة دلوقتي '+L(top.t)+'.'):'مفيش مبلغ متاح للتعزيز دلوقتي.'})();
    const miss=(pass+' من '+tot+' متحققة');
    return banner+rows
     +'<div class="mut" style="font-size:10.5px;margin-top:6px">أقرب مقاومة '+(g.minor?L(fmt(g.minor.level))+' (+'+L(fmt((g.minor.level/g.price-1)*100,2)+'%)'):'—')+'</div>'
