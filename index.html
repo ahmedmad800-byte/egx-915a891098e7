@@ -1229,7 +1229,7 @@ function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:fa
  if(close==null)return Object.assign(r,{state:'none',label:'لا يوجد إغلاق مؤكد'});
  r.gapPct=(close/sp-1)*100;
  /* وقف احتياطي عند السعر أو فوقه مش مستوى تحت السعر، فمينفعش يطلع منه «كسر مؤكد»: لازم إغلاق تحته بصراحة */
- const confirmed=close<=sp&&(!fbStop||sp<close),intr=!confirmed&&live!=null&&live<=sp,appr=!confirmed&&!intr&&close<=sp*1.03;
+ const confirmed=close<=sp&&(!fbStop||close<sp),intr=!confirmed&&live!=null&&live<=sp,appr=!confirmed&&!intr&&close<=sp*1.03;
  if(fbStop&&close<=sp&&!confirmed){return Object.assign(r,{state:'approaching',label:'الوقف الاحتياطي عند السعر — مراجعة',detail:'الوقف الاحتياطي '+sp.toFixed(2)+' عند الإغلاق '+close.toFixed(2)+' أو فوقه، فهو مش مستوى دعم تحت السعر ومش كسر مؤكد. راجع المركز، ومحتاج مستوى دعم قوي يتكوّن.'})}
  if(!confirmed&&!intr){return Object.assign(r,appr?{state:'approaching',label:'قريب من الوقف',detail:'الإغلاق '+close.toFixed(2)+' فوق الوقف '+sp.toFixed(2)+' بنسبة '+r.gapPct.toFixed(1)+'%'}:{state:'none'})}
  const why=[];if(r.sellable<=0)why.push('كل الأسهم مقفولة للبيع (التسوية)'+(r.nextUnlock?' حتى '+r.nextUnlock:''));else if(r.sellable<r.q)why.push('المتاح للبيع '+r.sellable+' من '+r.q+' سهم فقط (التسوية)');
