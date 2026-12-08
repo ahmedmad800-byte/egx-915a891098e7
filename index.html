@@ -643,7 +643,11 @@ function calcAll(){
   const AV=(CF.manualOn==1&&v.AN)?1:0;
   // إدارة المركز منفصلة عن بوابة الدخول: نقص أو قدم البيانات يمنع الدخول والتعزيز فقط، ولا يخفي بيع/تقليل/احتفاظ لسهم مملوك طالما الدرجة المركبة محسوبة.
   if(blocked&&(r.Q<=0||!isN(J)))dec='معلق: راجع البيانات';
-  else if(r.Q>0){if(J<P.recSell&&D<r.AN)dec='بيع';else if(J<P.recReduce||(isN(r.netPL)&&(D/r.J-1)>=P.recPartial&&trim2)||r.BB>(r.V>0?r.V:P.stockCap))dec='تقليل';   else if((()=>{if(blocked)return false;const az=addZone(t,{atr:tc&&tc.atr,target:(isN(v.L)?v.L:r.AP)});r.rein=az;return !!az.ok})())dec='تعزيز';else dec='احتفاظ'}
+  else if(r.Q>0){const fbrk=(()=>{try{const f=addFund(t);return !!(f.state==='failed'&&f.breaks&&f.breaks.length)}catch(e){return false}})();
+   if(fbrk)dec='بيع';
+   else if((isN(r.netPL)&&(D/r.J-1)>=P.recPartial&&trim2)||r.BB>(r.V>0?r.V:P.stockCap))dec='تقليل';
+   else if(J<P.recReduce)dec='مراجعة';
+   else if((()=>{if(blocked)return false;const az=addZone(t,{atr:tc&&tc.atr,target:(isN(v.L)?v.L:r.AP)});r.rein=az;return !!az.ok})())dec='تعزيز';else dec='احتفاظ'}
   else dec=(J>=P.recBuy&&GA=='شراء الآن'&&AV!=1&&!mg&&!evNeg&&!f.part)?'شراء':'انتظار';
   const cq=(()=>{let q=0;const pts=[];if(f.ok){q+=f.part?Math.round(25*f.comp/100)-3:25;if(f.part)pts.push('القوائم المالية جزئية ('+f.comp+'% من الأوزان) والدرجة المالية محسوبة من المتاح')}else pts.push('القوائم المالية ناقصة');
    if(priceAge<=P.priceLag){q+=20}else pts.push('الأسعار قديمة');
