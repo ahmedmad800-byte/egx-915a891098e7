@@ -1265,10 +1265,12 @@ function revAutoQ(tk){const s=ST[tk]||{},p=position(tk),z=stopStatus(tk),rc=getR
  let fundChanged=false,ni=null,niFy=null;
  if(Q&&isN(Q.net_income_ttm)&&isN(Q.net_income_fy2025_qsum)&&Q.net_income_fy2025_qsum>0){ni=Q.net_income_ttm;niFy=Q.net_income_fy2025_qsum;fundChanged=(ni/niFy-1)<-0.10}
  const fv=rc&&rc.val&&isN(rc.val.L)?rc.val.L:null,fvOk=!!(fv!=null&&price>0&&fv>price);
- const mv=p?p.mv:0,wPct=T.total>0?mv/T.total:0,sizeOk=wPct<0.10;
+ const capP=stockCapPct(tk),capF=capP/100;
+ const mv=p?p.mv:0,wPct=T.total>0?mv/T.total:0,sizeOk=wPct<=capF;
  const lo60=(()=>{const h=(S.hist[tk]||[]).filter(x=>x.c>0).slice(-60);return h.length?Math.min(...h.map(x=>x.l)):null})();
- const riskTrim=(!sizeOk)||(fundChanged&&lo60!=null&&price>0&&price<lo60);
- return {q:[conf?1:0,mktOk?1:0,fundChanged?1:0,fvOk?1:0,sizeOk?1:0,riskTrim?1:0],conf,mktOk,fundChanged,fvOk,sizeOk,riskTrim,sc,scN,br,fv,wPct,lo60,z,price,ni,niFy,p}}
+ let fbrk=[];try{const f0=addFund(tk);fbrk=(f0&&f0.breaks)||[]}catch(e){}
+ const riskTrim=(!sizeOk)||fbrk.length>0;
+ return {q:[conf?1:0,mktOk?1:0,fundChanged?1:0,fvOk?1:0,sizeOk?1:0,riskTrim?1:0],conf,mktOk,fundChanged,fvOk,sizeOk,riskTrim,sc,scN,br,fv,wPct,lo60,z,price,ni,niFy,p,fbrk,capP}}
 function revState(tk){S.review=S.review||{};const cur=S.review[tk];if(cur&&cur.d)return cur;return {d:null,q:revAutoQ(tk).q.slice()}}
 function revTgl(tk,i){S.review=S.review||{};const cur=S.review[tk];const q=(cur&&cur.d)?cur.q.slice():revAutoQ(tk).q.slice();q[i]=q[i]?0:1;S.review[tk]={d:iso(TODAY),q};save();route()}
 function revLines(tk){const a=revAutoQ(tk),s=ST[tk]||{},idx=EGXD.idx.EGX30,n=idx.length,ic=n>1?(idx[n-1]/idx[n-2]-1)*100:null,z=a.z,LN=[];
@@ -1277,10 +1279,10 @@ function revLines(tk){const a=revAutoQ(tk),s=ST[tk]||{},idx=EGXD.idx.EGX30,n=idx
  LN.push(a.ni!=null?('أرباح آخر 12 شهر '+fmt(a.ni,0)+' مليون مقابل '+fmt(a.niFy,0)+' في 2025 ('+fmt((a.ni/a.niFy-1)*100,0)+'%)'):'الأساسيات مش متاحة في التطبيق للسهم ده');
  LN.push(a.fv!=null?('القيمة العادلة '+fmt(a.fv)+' مقابل السعر '+fmt(a.price)+' = '+(a.fv>a.price?'+':'')+fmt((a.fv/a.price-1)*100,1)+'%'):'مفيش قيمة عادلة محسوبة');
  LN.push('المركز '+fmt(a.p?a.p.mv:0,0)+' ج.م = '+fmt(a.wPct*100,1)+'% من المحفظة، '+(a.p?(a.p.sellable||a.p.q):0)+' سهم قابل للبيع');
- LN.push(a.lo60!=null?((a.riskTrim?'أيوه':'لأ')+': '+(a.riskTrim?'وزن المركز أو نزول الأساسيات يستدعي تقليل جزء':'مفيش خسارة متبقية للوقف لأن السعر تحته')+' · أقل سعر 60 جلسة '+fmt(a.lo60)):'الخطر مش محسوب من بيانات التطبيق');
+ LN.push((a.riskTrim?'أيوه':'لأ')+': الوزن '+fmt(a.wPct*100,1)+'% من المحفظة (السقف '+a.capP+'%)'+(a.fbrk&&a.fbrk.length?' · شرط مالي مكسور: '+a.fbrk.join(' · '):' · مفيش شرط مالي مكسور')+(a.riskTrim?' — يستدعي تقليل جزء':' — مفيش خطر يستدعي تقليل جزء'));
  return LN}
 function revVerdict(tk,q){const a=revAutoQ(tk),ov=i=>q[i]!==a.q[i],fv=a.fv,price=a.price;
- if(q[5])return {t:'تقليل جزء',cls:'r',num:fmt(a.wPct*100,1)+'%',why:ov(5)?('انت علّمت إن فيه خطر يستدعي تقليل جزء · وزن المركز '+fmt(a.wPct*100,1)+'% من المحفظة'):('وزن المركز '+fmt(a.wPct*100,1)+'% من المحفظة، والخطر يستدعي تقليل جزء')};
+ if(q[5])return {t:'تقليل جزء',cls:'r',num:fmt(a.wPct*100,1)+'%',why:ov(5)?('انت علّمت إن فيه خطر يستدعي تقليل جزء · وزن المركز '+fmt(a.wPct*100,1)+'% من المحفظة'):((!a.sizeOk?('وزن المركز '+fmt(a.wPct*100,1)+'% فوق سقف السهم '+a.capP+'%'):('شرط مالي مكسور: '+(a.fbrk||[]).join(' · ')))+' — تقليل جزء')};
  if(!q[3])return {t:'مراجعة',cls:'am',num:fv!=null?fmt(fv):'—',why:'القيمة العادلة '+(fv!=null?fmt(fv):'—')+' تحت السعر '+fmt(price)+'، والبيع مش بيتقرر على السعر: البيع بس على كسر في الأساسيات (أرباح نازلة، توزيع اتخفض، أو دين اتضاعف). المستوى ده للمراجعة'};
  if(q[0]&&q[2])return {t:'احتفاظ بشرط',cls:'am',num:a.lo60!=null?fmt(a.lo60):'—',why:'كسر مؤكد والأساسيات نزلت، فالشرط إغلاق فوق أقل سعر 60 جلسة'};
  return {t:'احتفاظ',cls:'g',num:fv!=null?fmt(fv):'—',why:(ov(0)||ov(2))?'انت شلت الكسر أو نزول الأساسيات، فمفيش شرط معلّق، والقيمة العادلة فوق السعر':'القيمة العادلة فوق السعر والمركز صغير'}}
