@@ -1406,9 +1406,9 @@ function qLine(tk){
  const _h1=(_bm&&_bm.periods)?(_bm.periods['H1_26']||null):null,_h1y=(_bm&&_bm.periods)?(_bm.periods['H1_25']||null):null;
  const _ci=(_bm&&_bm.ci_compare)||null,_cd=(_bm&&_bm.ci_definition)||null;
  const bankLine=(!r.isBank)?'':('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">'+L(r.bankNote)+'</div>'
-   +(_ci?('<div class="mut" style="font-size:11.5px;margin-top:4px;line-height:1.85"><b>cost-to-income '+L(_ci.label)+': '+L(fmt(_ci.from_pct,1))+'% ← '+L(fmt(_ci.to_pct,1))+'% ('+L(_qp(_ci.delta_pts/100))+')</b>'
+   +(_ci?('<div class="mut" style="font-size:11.5px;margin-top:4px;line-height:1.85"><b>cost-to-income — 9M2025: '+L(fmt(_ci.from_pct,1))+'% · 9M2026: '+L(fmt(_ci.to_pct,1))+'% ('+L(_qp(_ci.delta_pts/100))+')</b>'
       +(_cd?('<br>التعريف: '+L(_cd)):'')
-      +((_h1&&_h1y)?('<br>النصف الأول '+L(fmt(_h1y.ci_pct_no_other,1))+'% ← '+L(fmt(_h1.ci_pct_no_other,1))+'% · الربع الثالث '+L(fmt(_ci.detail.Q3[0],1))+'% ← '+L(fmt(_ci.detail.Q3[1],1))+'% — التدهور مش شهر واحد، وبيتقلّص في الربع الأخير'):'')
+      +((_h1&&_h1y)?('<br>النصف الأول — 2025: '+L(fmt(_h1y.ci_pct_no_other,1))+'% · 2026: '+L(fmt(_h1.ci_pct_no_other,1))+'% | الربع الثالث — 2025: '+L(fmt(_ci.detail.Q3[0],1))+'% · 2026: '+L(fmt(_ci.detail.Q3[1],1))+'% — التدهور مش شهر واحد، وبيتقلّص في الربع الأخير'):'')
       +'</div>'):'')
    +((_bp&&_by)?('<div class="mut" style="font-size:11px;margin-top:2px">PPOP 9 أشهر: '+_pp(_bp.ppop)+' مقابل '+_pp(_by.ppop)+' ('+L(_qp(_bp.ppop/_by.ppop-1))+') — PPOP هنا بدون الإيرادات التشغيلية الأخرى (مش مقروءة للفترة)</div>'):'')
    +(_f25?('<div class="mut" style="font-size:11px;margin-top:2px">سنة 2025: C/I '+L(fmt(_f25.ci_pct_no_other,1))+'% (وبالإيرادات الأخرى '+L(fmt(_f25.ci_pct_incl_other,1))+'%) · PPOP '+_mm(_f25.ppop_incl_other_m)+' مع الأخرى / '+_mm(_f25.ppop_ex_other_m)+' بدونها · صافي المساهمين '+_mm(_f25.net_to_shareholders_m)+' · مخصصات '+_mm(_f25.provisions_m)+'</div>'):'')
