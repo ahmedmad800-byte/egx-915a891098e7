@@ -2023,6 +2023,9 @@ const SELL_GATE_TH=-15;
 /* قرار 9 ديسمبر: إيراد البنك = إجمالي الدخل التشغيلي (صف 93)، مش صافي دخل الفوائد (صف 99) — الرسوم والعمولات جزء من الدخل.
    صافي دخل الفوائد يظهر للسياق جانب الإجمالي. البنوك في الـ32: ADIB و FAIT (على الربع، صف 93) و SAUD (على ٩ شهور من ملف المقارنات، وماتخلطش مصدرين في نفس السهم). */
 const BANK_REV_ROW=93;
+/* الإفصاح المصري تراكمي (٣ و٦ و٩ و١٢ شهر). الربع الأول بيظهر زي ما هو، وأي ربع بعده بيتحسب بطرح تراكمي، فلازم يتعلّم على الكارت
+   إنه "مشتق من الإفصاح التراكمي" مش "ربع معلن". ٩ شهور و٦ شهور إفصاح مباشر. */
+const QLAB=p=>(p==='Q1-25'||p==='Q1-26')?'ربع معلن':'مشتق من الإفصاح التراكمي';
 const QOFF={'Q2-24':7,'Q4-24':8,'Q1-25':9,'Q2-25':10,'Q3-25':11,'Q4-25':12,'Q1-26':13,'Q2-26':14,'Q3-26':15};
 const QSEQ=['Q2-25','Q3-25','Q4-25','Q1-26','Q2-26','Q3-26'];
 function sellGateDef(){const v=S.settings&&S.settings.sellGate;return SELL_GATE_DEFS.indexOf(v)>=0?v:'yoy'}
@@ -2036,10 +2039,11 @@ function deterFlag(tk,def){def=def||sellGateDef();
  const mk=(v,rung,note)=>({def:def,state:'ok',flag:(v<=SELL_GATE_TH),rung:rung,note:note+' '+fmt(v,1)+'%',val:v});
  // 1) الربع مقابل نفس الربع السنة اللي فاتت
  const q=qNIs(tk);let last=-1;for(let i=q.length-1;i>=0;i--){if(q[i].v!=null){last=i;break}}
- if(last>=4&&q[last-4]&&q[last-4].v!=null&&q[last-4].v>0){const v=_g(q[last].v,q[last-4].v);if(v!=null)return mk(v,'Q',q[last].p+' مقابل '+q[last-4].p)}
+ if(last>=4&&q[last-4]&&q[last-4].v!=null&&q[last-4].v>0){const v=_g(q[last].v,q[last-4].v);
+  if(v!=null)return mk(v,'Q',q[last].p+' مقابل '+q[last-4].p+' · '+QLAB(q[last].p))}
  // 2) ٩ شهور مقابل ٩ شهور
  const a=_ni9('CMP9M26',tk),b=_ni9('CMP9M',tk);
- if(a.v!=null&&b.v!=null&&b.v>0){const v=_g(a.v,b.v);if(v!=null)return mk(v,'9M','9M-2026 مقابل 9M-2025')}
+ if(a.v!=null&&b.v!=null&&b.v>0){const v=_g(a.v,b.v);if(v!=null)return mk(v,'9M','9M-2026 مقابل 9M-2025 · إفصاح ٩ شهور معلن')}
  // 3) نصف سنة مقابل نصف سنة
  const h1a=[13,14].map(o=>finCell(tk,120,o)),h1b=[9,10].map(o=>finCell(tk,120,o));
  if(h1a.every(x=>x!=null)&&h1b.every(x=>x!=null)){const sa=h1a[0]+h1a[1],sb=h1b[0]+h1b[1];const v=_g(sa,sb);if(v!=null)return mk(v,'H1','نصف 2026 (Q1+Q2) مقابل نصف 2025')}
