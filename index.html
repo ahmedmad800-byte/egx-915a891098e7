@@ -1214,7 +1214,8 @@ function qRead(tk){
     التحقق بيتكتب في ملف البيانات نفسه (verified:true + المصدر)، ومش بيتخمّن من شكل الصف. */
  const ver=!!(q.verified&&(!ly||ly.verified)),verSrc=(q.verify_src||Q.verify_src||null);
  const nonrec=q.nonrecurring||null,basisBreak=q.basis_break||null;
- return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,nonrec,basisBreak,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
+ const fyEnd=(Q.fiscal_year_end_month&&Q.fiscal_year_end_month!==12)?Q.fiscal_year_end_month:null;
+ return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,nonrec,basisBreak,fyEnd,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
   revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on};
 }
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on)?r:null}catch(e){return null}}
@@ -1235,6 +1236,7 @@ function qLine(tk){
  const bbrLine=(!r.basisBreak)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">قطع في الأساس عند ',dd(r.basisBreak.at),'</b><div class="mut" style="font-size:11px;line-height:1.7">',r.basisBreak.note,'</div></div>'].join('');
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+') · التشغيلي '+L(_qp(r.opC))+' · صافي الربح '+L(_qp(r.niC))
   +tmp
+  +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.</div>'):'')
   +nrecLine+bbrLine
   +'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
@@ -2323,7 +2325,9 @@ function _p9end(tk){try{const rs=(window.CMP9M26&&window.CMP9M26.rows)||[];const
    متبقاش ضجيج). الإيرادات السالبة (مصروف) بتقلّل الربح مش بتضخّمه، فمش داخلة.
    البنوك (SAUD/ADIB/FAIT) هيكل قوائمهم مختلف: بنستخدم bank_other_income وبنقول إنها على تعريف بنكي.
    الناتج تعليم بيانات على الشرط، مش إشارة سوق. */
-const OP_DEF='تعريف مبرشر: مجمل الربح + إيرادات تشغيلية أخرى − مصروفات − إهلاك';
+/* الصياغة (تصحيح 9 ديسمبر): الرقم مش رأي موقع، ده صف الإفصاح نفسه: الدخل من العمليات التشغيلية
+   = مجمل الربح + أرباح تشغيلية أخرى − مصاريف تشغيلية أخرى − بيعية وإدارية − إهلاك. */
+const OP_DEF='تعريف الإفصاح (الدخل من العمليات التشغيلية): مجمل الربح + أرباح تشغيلية أخرى − مصاريف تشغيلية أخرى − بيعية وإدارية − إهلاك';
 function opGuard(tk){const o=(window.OOI&&window.OOI.s)?window.OOI.s[tk]:null;
  if(!o||!isN(o.value))return {known:false,hit:false,over20:false,bigMargin:false,txt:''};
  const op=o.op,rev=o.rev,val=o.value,sh=(isN(op)&&op>0)?val/op:null;
