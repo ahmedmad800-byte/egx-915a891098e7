@@ -372,6 +372,7 @@ function baseHist(t){const D=EGXD,X=D.px[t],ev=ceLn(t),out=[];
   const c=rnd4(X.c[i]/R);out.push({d:D.dates[i],o:(X.o&&X.o[i]>0)?rnd4(X.o[i]/R):null,c,h:X.h[i]>0?rnd4(X.h[i]/R):c,l:X.l[i]>0?rnd4(X.l[i]/R):c,v:(X.v[i]||0)*R})}return out}
 
 /* ====== المحركات المالية والتقييمية والتوصيات: منقولة من الشيت (المحرك المالي / التقييمي / حسابات / محرك التوصيات) ====== */
+const PR_DROP=0.15; // حد كسر الأرباح: انخفاض 15% أو أكتر في صافي الربح المنسوب كسر لوحده، من غير شرط تأكيد
 const CF={supT:{JUFO:[20.58,4],MFPC:[34.84,4],TMGH:[74.7,8],MCQE:[166.7,5],CPCI:[528.34,3],MILS:[125.61,4],MTIE:[6.22,7],OLFI:[19.75,5]},lvl:{win:126,tol:.015,minT:2,stopBuf:0,exec:.01,K:5,bounce:.03,strong:3,full:390,gap:10},fs:{C:{roe:[25,0,.2],nm:[15,0,.15],ng:[15,-.2,.25],rg:[10,0,.25],de:[15,1,0],cr:[10,.8,2],cf:[10,0,1]},B:{roe:[30,0,.25],roa:[15,0,.025],ng:[15,-.2,.25],eq:[15,.05,.12],ld:[10,1.1,.8],cor:[15,.03,.005]}},
  rk:{atr:[30,.08,.015],dd:[25,.5,0],beta:[20,1.5,.5],liq:[25,2e5,5e6]},
  sectPE:{'بنوك':5.8,'أغذية':null,'أسمدة وكيماويات':9.8,'نسيج':null,'عقارات':8.7,'أسمنت':5.3,'اتصالات وتقنية':null,'أدوية':null,'معادن وألومنيوم':null,'هندسة وإنشاءات':13.2,'صناعات كهربائية وهندسية':null,'بترول وكيماويات':null,'أخرى':9,'خدمات مالية غير مصرفية':null,'مواد بناء وخزف':8.4,'تجارة وتوزيع':12.22,'خدمات أعمال':9.3,'رعاية صحية':25.67},
@@ -1181,18 +1182,16 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
   out.debtNote='مفيش مقارنة دين صالحة: آخر سنتين مسجلين '+DMY(p0.end)+'، والسنة اللي قبلها '+DMY(p1.end)+'، مش ورا بعض'+(wv?' · '+wTxt:'');
  }
  else {out.debt=null;out.debtNote='مفيش رقمين دين للمقارنة'+(wv?' · '+wTxt:'')}
- // شرط الأرباح: انخفاض أقل من 15% مش كسر. 15% أو أكتر تدهور جوهري لازم يتأكد باستمرارية المقارنة السابقة أو بكسر شرط مالي تاني.
- out.niMat=(out.ni!=null&&out.ni<=-0.15);
+ // شرط الأرباح (قاعدة أحمد): أي واحد من التلاتة كسر لوحده — الأرباح نازلة، التوزيع اتخفض، أو الدين اتضاعف. مفيش شرط تأكيد من شرط تاني.
+ out.niMat=(out.ni!=null&&out.ni<=-PR_DROP);
  out.niPersist=null;
  out.niCorr=false;
  out.review=[];
  out.niBasis='reported';
  if(out.divCut===true)out.breaks.push('التوزيع اتخفض');
  if(out.debt!=null&&out.debt>=2)out.breaks.push('الدين '+fmt(out.debt,2)+'× فوق الحد 2× (من '+fmt(out.debtBase,0)+' إلى '+fmt(out.debtBase*out.debt,0)+' مليون)');
- if(out.niMat){out.niCorr=(out.niPersist===true)||out.breaks.length>0;
-  const nt='الأرباح نزلت '+fmt(Math.abs(out.ni)*100,1)+'% ('+out.niLab+')'+(out.niBasis==='reported'?' · على الربح المعلن':'');
-  if(out.niCorr)out.breaks.unshift(nt);
-  else out.review.push(nt+' — تدهور جوهري من غير تأكيد: مفيش مقارنة أقدم تثبت الاستمرارية، ومفيش شرط مالي تاني مكسور');}
+ if(out.niMat){out.niCorr=true;
+  out.breaks.unshift('الأرباح نزلت '+fmt(Math.abs(out.ni)*100,1)+'% ('+out.niLab+') · الحد '+fmt(PR_DROP*100,0)+'%'+(out.niBasis==='reported'?' · على الربح المعلن':''));}
  const revOK=out.rev!=null&&out.rev>0;
  out.state=revOK&&!out.breaks.length?(out.review.length?'review':'met'):(out.rev==null?'unknown':'failed');
  return out}
@@ -2465,7 +2464,7 @@ function cmpCard(tk){
  const rn1=cleanN(r26&&r26.notes),rn2=cleanN(restated&&restated.notes);
  if(rn1)rn+='<div class="mut" style="margin-top:6px;font-size:10.5px">'+rn1+'</div>';
  if(rn2)rn+='<div class="mut" style="margin-top:4px;font-size:10.5px">المقارن: '+rn2+'</div>';
- const line=(n,f,cond)=>{
+ const line=(n,f,cond,thr)=>{
   const cv=cur[f],pv=r25?gv(r25[f]):null;
   const co=r26?r26[f]:null,po=r25?r25[f]:null;
   if(cv==null)return '';
@@ -2487,15 +2486,16 @@ function cmpCard(tk){
   if(cn)nt+='<div class="mut" style="font-size:10.5px;margin-top:2px">'+((co.verification=='estimated')?'أساس التقدير: ':'')+cn+'</div>';
   if(defClash)nt+='<div style="margin-top:3px;padding:5px 7px;border-radius:7px;background:rgba(200,140,0,.12);font-size:10.5px">الشركة تُعلن تغيّرًا '+(sp>=0?'+':'')+fmt(sp,1)+'% على هذا البند، وحسابنا من الرقمين يعطي '+(ourCh>=0?'+':'')+fmt(ourCh,1)+'% — الرقمان بتعريفين مختلفين، فلا تُعرض نسبة.</div>';
   if(pn&&pn!==cn)nt+='<div class="mut" style="font-size:10.5px;margin-top:2px">المقارن: '+(po.verification=='estimated'?'تقديري، أساسه: ':'')+pn+'</div>';
+  const thrTxt=(thr!=null&&ch!=null)?'<div style="font-size:10.5px;margin-top:2px;color:'+(ch<=thr*100?'var(--bad)':'var(--mut)')+'">الحد '+fmt(thr*100,0)+'%'+(ch<=thr*100?' · التغيير '+fmt(ch,1)+'% يعني '+fmt(Math.abs(ch)-Math.abs(thr*100),1)+' نقطة تحت الحد':' · التغيير '+fmt(ch,1)+'% لسه فوق الحد')+'</div>':'';
   return '<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><b>'+n+'</b><span style="text-align:left">'+chTxt+(cond?'<div class="mut" style="font-size:10px;font-weight:400;white-space:nowrap">'+cond+'</div>':'')+'</span></div>'
    +'<div style="display:flex;justify-content:space-between;gap:6px;margin-top:3px"><span style="font-size:11.5px">9M-2026 '+curTxt+' '+chip(co,curAlt)+'</span><span class="mut" style="font-size:11.5px">9M-2025 '+cmpTxt+' '+chip(po)+'</span></div>'
-   +(nt?'<details style="margin-top:2px"><summary class="mut" style="font-size:10px;cursor:pointer">تفاصيل الإفصاح</summary>'+nt+'</details>':'')+'</div>';
+   +thrTxt+(nt?'<details style="margin-top:2px"><summary class="mut" style="font-size:10px;cursor:pointer">تفاصيل الإفصاح</summary>'+nt+'</details>':'')+'</div>';
  };
  let h='';
  h+=line('الإيرادات','revenue','الشرط موجب');
  h+=line('إجمالي الربح','gross_profit');
  h+=line('الربح التشغيلي','operating_profit');
- h+=line('صافي الربح المنسوب للمساهمين','net_income_attributable','الشرط مش سالب');
+ h+=line('صافي الربح المنسوب للمساهمين','net_income_attributable','الشرط: انخفاض أقل من 15%',PR_DROP);
  const Ff=addFund(tk),xf=getRC()[tk]||{};
  const fsc=(xf.fin&&xf.fin.ok&&isN(xf.fin.score))?Math.round(xf.fin.score):null;
  const stg=x=>x===true?'<b style="color:var(--g)">متحقق</b>':x===false?'<b style="color:var(--am)">غير متحقق</b>':'<b class="mut">غير متاح</b>';
