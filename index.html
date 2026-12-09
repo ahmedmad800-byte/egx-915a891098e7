@@ -1216,7 +1216,7 @@ function qRead(tk){
  const gpConf=q.gp_conflict||null;
  const gpChk=q.chk||{};
  const gpOk=(gpChk.gp_ok===true),gpSrc=q.gp_source||(gpOk?'same_source':null);
- const niBasis=gpChk.ni_basis||'unknown';
+ const niBasis=q.net_basis||gpChk.ni_basis||'unknown';
  /* تعريف المجمل عند مبرشر أعلى من الإفصاح في ORAS — معلّم مش خطأ (قرار 9 ديسمبر) */
  const misItems=Array.isArray(q.mismatch_items)?q.mismatch_items:null;
  const gpDefNote=(misItems&&misItems.indexOf('gross')>=0&&!gpConf)?'تعريف المجمل عند مبرشر أعلى من الإفصاح في كل الأرباع تقريبًا — معلّم مش خطأ':null;
@@ -1267,7 +1267,7 @@ function qRead(tk){
  const _qg=(window.QGATE&&window.QGATE.fiscal_year_end)?window.QGATE.fiscal_year_end[tk]:null;
  const fyEnd=(Q.fiscal_year_end_month&&Q.fiscal_year_end_month!==12)?Q.fiscal_year_end_month:null;
  const fyLvl=_qg?_qg.level:null;
- return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,nonrec,discShare,contProfit,discOn,serBad,serWhy:(Q.series_invalid&&Q.series_invalid.why)||null,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,colOk,colWhy,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
+ return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,netTotal:isN(q.net_total)?q.net_total:null,nonrec,discShare,contProfit,discOn,serBad,serWhy:(Q.series_invalid&&Q.series_invalid.why)||null,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,colOk,colWhy,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
   revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on};
 }
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on&&!r.pend)?r:null}catch(e){return null}}
@@ -1285,8 +1285,9 @@ function qLine(tk){
  if(!r.ly)return wrap('<b>آخر ربع ('+L(r.lab)+')</b>: مفيش ربع موازي في السنة اللي فاتت، فمفيش قراءة اتجاه.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');
  const fl=r.on?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب في آخر ربع (مؤقت)</span>'):'';
  const tmp=((r.stale||r.status!=='reported')?(' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">قراءة اتجاه مؤقتة</span>'):'')+((!r.verified)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">بيانات غير متحقق منها</span>'):'')+((r.pend)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">قيد التحقق — مش داخل في أي قرار</span>'):'')+((r.discOn)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">صافي الربح مدفوع بعمليات غير مستمرة</span>'):'');
+ const niTotalNote=(isN(r.netTotal)&&(r.niBasis==='owners'||r.niBasis==='attributable'))?(' <span class="mut" style="font-size:10px">(إجمالي الفترة '+fmt(r.netTotal,2)+' مليون، منها حقوق غير مسيطرة '+fmt(r.netTotal-r.ni,2)+')</span>'):'';
  const gpTag=(r.gpConf)?' <b style="color:var(--am)">(متعارض)</b>':((r.gpOk)?' <span class="mut" style="font-size:10px">(مجمل المصدر = إيراده − تكلفته ✓)</span>':' <span class="mut" style="font-size:10px">(غير متحقق: مفيش صف تكلفة عند نفس المصدر)</span>');
- const niLab=((r.niBasis==='attributable')?'صافي الربح (نصيب مساهمي الشركة الأم)':'صافي الربح (الأساس غير محدد)')+((r.discOn)?' — على الإجمالي':'');
+ const niLab=((r.niBasis==='owners'||r.niBasis==='attributable')?'صافي الربح (نصيب مساهمي الشركة الأم)':((r.niBasis==='total')?'صافي الربح (إجمالي الفترة، شامل حقوق غير مسيطرة)':'صافي الربح (الأساس غير محدد)'))+((r.discOn)?' — على الإجمالي':'');
  const gpDefLine=(!r.gpDefNote)?'':' <span class="mut" style="font-size:10px">('+r.gpDefNote+')</span>';
  const gpConfLine=(!r.gpConf)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">مجمل الربح متعارض بين مصدرين</b><div class="mut" style="font-size:11px;line-height:1.7">مبرشر ',fmt(r.gpConf.mubasher,2),' مقابل الإفصاح ',fmt(r.gpConf.disclosure,2),' — الفرق ',fmt(r.gpConf.diff,2),' مليون (',fmt(r.gpConf.diff_pct,1),'%). ',r.gpConf.why||'',' التشغيلي مطابق في المصدرين، فالقرار على التشغيل. المجمل معروض للمراجعة بس.</div></div>'].join('');
  const serLine=(!r.serBad)?'':('<div style="margin-top:6px;padding:8px;border:1px solid var(--am);border-radius:10px"><b style="color:var(--am)">سلسلة المصدر غير صالحة — مستبعدة من الفلاجات</b><div class="mut" style="font-size:11px;line-height:1.7">'+(r.serWhy||'')+'</div></div>');
@@ -1294,7 +1295,7 @@ function qLine(tk){
  const pendLine=(!r.pend)?'':('<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">أرقام الربع قيد التحقق</b><div class="mut" style="font-size:11px;line-height:1.7">'+(r.pendWhy||'')+' الأرقام دي معروضة للمراجعة، وأي قرار بيقوم عليها معلق مش متخذ.</div></div>');
  const nrecLine=(!r.nonrec)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">صافي الربح معظمه غير متكرر</b><div class="mut" style="font-size:11px;line-height:1.7">',fmt(r.nonrec.discontinued_operations,2),' مليون من ',fmt(r.nonrec.net_total,2),' مليون من العمليات غير المستمرة (بيع شركات)، والتشغيل الفعلي ',fmt(r.nonrec.operating_profit,2),' مليون بس. الرقم مش متكرر ومش مقياس للأداء.</div></div>',((r.contProfit!=null)?(' <b>النشاط المستمر '+fmt(r.contProfit,2)+' مليون، و'+fmt((r.discShare||0)*100,0)+'% من الصافي غير مستمر</b> — أي نسبة نمو أو هامش صافي فوق ده على الإجمالي مش على المستمر.'):''),''].join('');
  const bbrLine=(!r.basisBreak)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">قطع في الأساس عند ',dd(r.basisBreak.at),'</b><div class="mut" style="font-size:11px;line-height:1.7">',r.basisBreak.note,'</div></div>'].join('');
- const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine+' · التشغيلي '+L(_qp(r.opC))+' · '+L(niLab)+' '+L(_qp(r.niC))
+ const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine+' · التشغيلي '+L(_qp(r.opC))+' · '+L(niLab)+' '+L(_qp(r.niC))+niTotalNote
   +tmp
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
   +serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine
