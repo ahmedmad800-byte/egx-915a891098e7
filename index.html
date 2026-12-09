@@ -1398,11 +1398,13 @@ function rangeLine(tk){const r=rangeOf(tk);if(!r)return '';
  const own=r.own,sv=r.sector_val,b=r.band,eps=r.eps_ttm,px=r.px;
  const p2=x=>fmt(x,2);
  const ownTxt=own?`مضاعف السهم ${L(p2(b.p20))}–${L(p2(b.p80))} (الوسيط ${L(p2(b.p50))}) على ربحية آخر ١٢ شهر ${L(p2(eps))} ج.م → ${L(p2(own.low))}–${L(p2(own.high))} ج.م`:'مضاعف السهم مش متاح';
- const secTxt=sv?`وسيط القطاع من الـ32 سهم ${L(p2(sv.pe))} (${L(String(sv.n))} ${sv.n>=3&&sv.n<=10?'أسهم':'سهم'}) → ${L(p2(sv.v))} ج.م`:`مفيش مضاعف قطاع (${L(String(r.sector_n||0))} سهم في القطاع، والحد 4)`;
+ const secTxt=sv?`وسيط القطاع من الـ32 سهم ${L(p2(sv.pe))} (${L(String(sv.n))} ${sv.n>=3&&sv.n<=10?'أسهم':'سهم'}) → ${L(p2(sv.v))} ج.م`:(r.sector_excluded?`وسيط القطاع من الـ32 سهم ${L(p2(r.sector_excluded.pe))} (${L(String(r.sector_excluded.n))} أسهم) → ${L(p2(r.sector_excluded.v))} ج.م، <b>مستبعد من النطاق لأنه متباعد ${L(p2(r.sector_excluded.ratio))} مرة</b>`:`مفيش مضاعف قطاع (${L(String(r.sector_n||0))} سهم في القطاع، والحد 4)`);
  const above=(px&&r.range.high&&px>r.range.high)?` · <b style="color:var(--r)">السعر ${L(p2(px))} فوق أعلى النطاق</b>`:'';
  const below=(px&&r.range.low&&px<r.range.low)?` · <b style="color:var(--g)">السعر ${L(p2(px))} تحت أقل النطاق</b>`:'';
- const spread=(own&&sv&&sv.v>own.high*2)?' · <b>المضاعفين متباعدين أكتر من الضعف، فالنطاق عريض مش دقيق</b>':'';
- return `<div style="margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.85">تقييم المدى (${L(W)} · ${L(String(r.n_sessions))} جلسة): ${L(ownTxt)} · ${L(secTxt)}<br>النطاق: <b style="color:var(--ink)">${L(p2(r.range.low))}–${L(p2(r.range.high))} ج.م</b> · ${L(r.tag)}${r.cap==='مراجعة'?' · السقف مراجعة مش بيع':''}${above}${below}${spread}<br><span style="font-size:10.5px">عرض بس، مش بيغيّر القرار دلوقتي. مضاعف الـ5 سنين محتاج سحب تاريخ أطول.</span></div></div>`}
+ const exc=r.sector_excluded;
+ const excTxt='';
+ const wide=r.width?` · العرض ${L(p2(r.width))} مرة${r.reliable?' (تحت 1.5)':' <b>(فوق 1.5 = غير موثوق)</b>'}`:'';
+ return `<div style="margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.85">تقييم المدى (${L(W)} · ${L(String(r.n_sessions))} جلسة): ${L(ownTxt)} · ${L(secTxt)}<br>النطاق: <b style="color:var(--ink)">${L(p2(r.range.low))}–${L(p2(r.range.high))} ج.م</b> · ${L(r.tag)}${wide}${r.cap==='مراجعة'?' · السقف مراجعة مش بيع':''}${excTxt}${above}${below}<br><span style="font-size:10.5px">عرض بس، مش بيغيّر القرار دلوقتي. مضاعف الـ5 سنين محتاج سحب تاريخ أطول.</span></div></div>`}
 /* توصية المراجعة: التطبيق بيجهّز التوصية والسبب والموعد، والقرار للمستخدم.
    تصنيف «مع السوق» مش بيلغي أي قاعدة خسارة. */
 function addDays(d,n){const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
