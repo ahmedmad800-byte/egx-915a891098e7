@@ -7,6 +7,7 @@ import json, io, sys, datetime as dt
 SRC = sys.argv[1] if len(sys.argv) > 1 else '/downloads/egx_quarterly_all-430e43f1.json'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'p/7720a1c09b6aea13dc735626/periods_gate.json'
 BANKS = {'ADIB', 'SAUD', 'FAIT'}
+MIN_GROUP = 8  # أقل من كده = مقارنة ضعيفة، والسقف مراجعة مش بيع
 
 def months_between(a, b):
     da = dt.date.fromisoformat(a); db = dt.date.fromisoformat(b)
@@ -68,7 +69,9 @@ def build(name, e, force=None):
             'op_cur': op_c, 'op_prev': op_p, 'op_growth': g(op_c, op_p),
             'margin_cur': mg_c, 'margin_prev': mg_p, 'margin_chg': mg_chg,
             'bank': name in BANKS, 'weak_base': span == 3,
-            'derived_q': sum(1 for p in ps if p.get('fiscal_year') == latest_fy and p.get('status') == 'derived')}
+            'derived_q': sum(1 for p in ps if p.get('fiscal_year') == latest_fy and p.get('status') == 'derived'),
+            'window_source': 'نافذة تراكمية منشورة',
+            'cur_status': cur.get('status'), 'prior_status': prev.get('status')}
 
 def median(xs):
     xs = sorted(x for x in xs if x is not None)
@@ -92,8 +95,11 @@ def main():
         if r.get('state') == 'nomatch':
             r.update({'c1': None, 'c2': None, 'c3': None, 'c4': None, 'flag': False, 'median_n': 0}); continue
         g, med = r['growth'], r.get('median_growth')
+        n = r.get('median_n') or 0
         c1 = (g is not None and g < -10)
-        c2 = (g is not None and med is not None and (g - med) <= -10)
+        weakcmp = n < MIN_GROUP
+        c2 = None if weakcmp else (g is not None and med is not None and (g - med) <= -10)
+        r['weakcmp'] = weakcmp
         c3 = None
         if r['bank']:
             r['margin_note'] = 'لا ينطبق (بنك: مفيش مجمل ربح)'
@@ -107,13 +113,16 @@ def main():
         # الشرط الخامس: ربح تشغيلي مش مقروء أو أساس ربع واحد => مراجعة مش بيع
         if r['op_growth'] is None:
             r['state'] = 'opmiss'
+        elif r.get('weakcmp'):
+            r['state'] = 'weakcmp'
+            r['cmp_note'] = 'مقارنة ضعيفة: مجموعة %d أسهم (الحد %d) — السقف مراجعة مش بيع' % (n, MIN_GROUP)
         elif r['weak_base']:
             r['state'] = 'weakbase'
         elif c3 is None and not r['bank']:
             r['state'] = 'margmiss'
         else:
             r['state'] = 'ok'
-        r['flag'] = bool(c1 and c2 and (c3 is True) and c4 and r['state'] == 'ok')
+        r['flag'] = bool(c1 and (c2 is True) and (c3 is True) and c4 and r['state'] == 'ok')
     # نفس الحساب على أساس 9 شهور بس، للمقارنة قبل/بعد
     nine = {}
     for t, e in d.items():
