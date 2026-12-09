@@ -125,11 +125,11 @@ ok('20 undocumented net>revenue rows stay rejected (BONY, AMIA) and no window us
   const B='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/';
   const nr=JSON.parse(require('fs').readFileSync(B+'non_recurring.json','utf8'));
   const ttm=JSON.parse(require('fs').readFileSync(B+'ttm.json','utf8'));
-  const tk=nr.rejected_undocumented.map(x=>x.ticker).filter((v,i,a)=>a.indexOf(v)===i).sort().join(',');
+  const tk=nr.unverified.map(x=>x.ticker).filter((v,i,a)=>a.indexOf(v)===i).sort().join(',');
   const bony=ttm.tickers.BONY;
   /* 9 ديسمبر 2026: BONY طلعت بياناتها سليمة وبندها متكرر غير تشغيلي، فبقت مقبولة ومعلّمة —
      المرفوض بلا تفسير بقى AMIA 2019-09-30 (عمود فاسد) بس. */
-  return tk==='AMIA'&&nr.rejected_undocumented.length===1
+  return tk==='AMIA'&&nr.unverified.length===1
     &&!!nr.recurring_non_operating.tickers.BONY
     &&(!bony||bony.state==='unavailable')&&ttm.counter.current===26&&ttm.counter.stale===5&&ttm.counter.no_window===1
     &&ttm.counter.by_window_type.ttm_quarters.current.length===25

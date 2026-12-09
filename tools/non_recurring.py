@@ -79,10 +79,37 @@ RECUR = {
             '2025-H1': {'from': '2025-01-01', 'to': '2025-06-30', 'reval': 1249.59},
         },
         'quarters': {'2026-06-30': 455.11, '2025-06-30': 723.42, '2025-03-31': 526.17},
+        # تصحيح صاحب السلسلة 9 ديسمبر 2026: الرقم الأول اللي بعته (1,268 مقابل 1,268) كان غلط
+        'nine_months': {'2026': {'ni': 1267.77, 'reval': 1386.81, 'reval_share_of_pretax_pct': 81.2},
+                        '2025': {'ni': 1805.13}},
+        'recurring_ni': {'2026': {'ni_9m': 219.0, 'ni_q2': 110.0}, '2025': {'ni_9m': 94.0}},
+        'quarter_ni': {'2026-06-30': 225.53, '2025-06-30': 779.26},
+        # المقياس التشغيلي المتماثل: قبل الضريبة − أرباح التقييم، للفترتين (بيان الشركة، 9 ديسمبر 2026)
+        'core_operating': {'2026-9M': {'pretax': 1708.38, 'reval': 1386.81, 'core': 321.57},
+                           '2025-9M': {'pretax': 2340.97, 'reval': 2204.06, 'core': 136.91},
+                           'note': 'التشغيل بيتحسن +135% والرقم الكلي بينزل 29.8% — الفرق هو التقييم العقاري'},
+        'twelve_month': {'value': 3269.13,
+                         'note': 'فيها ربع 4-2025 جاب ~2,001 أغلبها تقييم — النافذة مش قابلة للمقارنة'},
+        'window_rule': 'BONY تفضل «بلا نافذة»؛ ولو ظهرت نافذة 12 شهر تظهر موسومة recurring_non_operating ومكتوب جنبها إنها مش قابلة للمقارنة.',
         'note': ('أرباح إعادة تقييم استثمارات عقارية: بند غير نقدي متكرر كل فترة. '
                  'بيتكرر فمش «استثنائي»، ومش من التشغيل فمش ربح تشغيلي.'),
     },
 }
+
+
+# نسب BONY محسوبة من أرقام البيان نفسه، مش مكتوبة باليد
+_b = RECUR['BONY']
+assert round((_b['nine_months']['2026']['ni'] / _b['nine_months']['2025']['ni'] - 1) * 100, 1) == -29.8, '9 أشهر'
+assert round((_b['quarter_ni']['2026-06-30'] / _b['quarter_ni']['2025-06-30'] - 1) * 100, 1) == -71.1, 'الربع'
+_pre = _b['nine_months']['2026']['reval'] / (_b['nine_months']['2026']['reval_share_of_pretax_pct'] / 100)
+assert _b['nine_months']['2026']['reval'] > _b['nine_months']['2026']['ni'], 'أرباح التقييم أكبر من الصافي'
+assert _pre > _b['nine_months']['2026']['ni'], 'الربح قبل الضريبة أقل من الصافي'
+assert 0 < _b['nine_months']['2026']['reval_share_of_pretax_pct'] < 100
+assert _b['twelve_month']['value'] > _b['nine_months']['2026']['ni'], 'النافذة أكبر من 9 أشهر'
+_c = _b['core_operating']
+assert round(_c['2026-9M']['pretax'] - _c['2026-9M']['reval'], 2) == _c['2026-9M']['core']
+assert round(_c['2025-9M']['pretax'] - _c['2025-9M']['reval'], 2) == _c['2025-9M']['core']
+assert round((_c['2026-9M']['core'] / _c['2025-9M']['core'] - 1) * 100, 1) == 134.9, 'التشغيل'
 
 
 def qv(p, k):
@@ -96,7 +123,7 @@ def main():
         'rule': ('صف فيه صافي ربح أكبر من الإيراد: مقبول ومعلّم non_recurring لو البنود مفسّرة من المطبوع '
                  'بند بند وبتجمّع للصافي؛ ومرفوض لو مفيش تفسير موثّق. الوسم بيتبع الصف نفسه، '
                  'والنمو اللي بيستخدمه ممنوع يتعرض كنمو تشغيلي.'),
-        'rows': {}, 'rejected_undocumented': [],
+        'rows': {}, 'unverified': [], 'contradicted': [],
     }
     for r in ROWS:
         t, pe = r['ticker'], r['period_end']
@@ -173,8 +200,8 @@ def main():
                 continue
             rev, ni = qv(p, 'revenue'), qv(p, 'net_income')
             if rev and ni and rev > 0 and ni > rev:
-                out['rejected_undocumented'].append({'ticker': t, 'period_end': pe, 'revenue': rev, 'net_income': ni})
-    out['rejected_undocumented'].sort(key=lambda x: (x['ticker'], x['period_end']))
+                out['unverified'].append({'ticker': t, 'period_end': pe, 'revenue': rev, 'net_income': ni})
+    out['unverified'].sort(key=lambda x: (x['ticker'], x['period_end']))
     # ===== البنود المتكررة غير التشغيلية =====
     rec = {'rule': ('بند متكرر مش من التشغيل (زي أرباح تقييم عقاري): الصف مقبول، والبند بيتعرض في سطره، '
                     'وأي هامش تشغيلي أو مقارنة تشغيلية تستبعد البند، وأي نسبة ربحية تتعلّم إن أغلبها من البند.'),
@@ -217,8 +244,8 @@ def main():
     json.dump(out, open(os.path.join(BASE, 'non_recurring.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     print('documented non-recurring rows:', len(out['rows']))
-    print('rejected without documentation:', len(out['rejected_undocumented']),
-          sorted({x['ticker'] for x in out['rejected_undocumented']}))
+    print('rejected without documentation:', len(out['unverified']),
+          sorted({x['ticker'] for x in out['unverified']}))
     for k, v in out['rows'].items():
         print(' ', k, '| صافي', v['ni_printed'], '| بدون', v['core_item'], '=', v['ni_ex_nonrec'])
 

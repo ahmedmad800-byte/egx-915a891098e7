@@ -832,7 +832,7 @@
   "BONY|2026-03-31",
   "BONY|2026-06-30"
  ],
- "nonrec_rejected_undocumented": [
+ "nonrec_unverified": [
   {
    "ticker": "AMIA",
    "period_end": "2019-09-30",

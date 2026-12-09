@@ -135,7 +135,7 @@
    "ni_ex_nonrec": 3282.28
   }
  },
- "rejected_undocumented": [
+ "unverified": [
   {
    "ticker": "AMIA",
    "period_end": "2019-09-30",
@@ -143,6 +143,7 @@
    "net_income": 16.01
   }
  ],
+ "contradicted": [],
  "recurring_non_operating": {
   "rule": "بند متكرر مش من التشغيل (زي أرباح تقييم عقاري): الصف مقبول، والبند بيتعرض في سطره، وأي هامش تشغيلي أو مقارنة تشغيلية تستبعد البند، وأي نسبة ربحية تتعلّم إن أغلبها من البند.",
   "tickers": {

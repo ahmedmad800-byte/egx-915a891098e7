@@ -220,7 +220,7 @@ if _undoc_pass:
 out['nonrec_rule'] = NR['rule']
 out['nonrec_documented'] = sorted(NRROWS)
 out['recurring_non_operating_documented'] = sorted(RECURROWS)
-out['nonrec_rejected_undocumented'] = NR['rejected_undocumented']
+out['nonrec_unverified'] = NR['unverified']
 # فحص: مفيش إيراد سالب ولا صفر دخل أي نافذة
 neg = []
 for t, rec in out['tickers'].items():
