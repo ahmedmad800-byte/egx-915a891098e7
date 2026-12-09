@@ -1274,6 +1274,25 @@ function coreBlk(r){
 }
 
 /* ريندرر الملاحظات: أي ملاحظة بتتكتب في M.notes لازم تظهر هنا. لو ملاحظة مش ظاهرة يبقى مالهاش لازمة. */
+/* MFPC: المجمع ربع سنوي والمستقل سنوي ⇒ السنة الكاملة ممنوعة في أي مقارنة، والبديل 9 أشهر مقابل 9 أشهر. */
+function mfpcBasisCard(tk){
+ if(tk!=='MFPC')return '';
+ const b=window.MFPCB;if(!b||!b.comparisons||!b.comparisons.length)return '';
+ const iso=t=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+t+'</bdi>';
+ const p=v=>iso((v>=0?'+':'')+fmt(v,2)+'%'), cl=v=>v>=0?'var(--g)':'var(--r)';
+ return '<div class="card" style="margin-top:10px;border:1px solid var(--am)"><div class="h"><span>مقارنة 9 أشهر مقابل 9 أشهر (فترة مش سنة)</span></div>'
+  +'<div class="mut" style="font-size:10.5px;line-height:1.75;margin-bottom:4px">'+L('MFPC بتنشر المجمع ربع سنوي والمستقل سنوي، فأي مقارنة بتخلط سنة كاملة (مستقلة) بربع (مجمع) غير صالحة.')+'</div>'
+  +b.comparisons.map(c=>'<div style="margin-top:5px"><b style="font-size:11.5px">'+numIso(c.label)+' — '+L(c.period)+'</b>'
+    +'<div class="mut" style="font-size:11px;line-height:1.9">'+L('إيراد')+' <b style="color:'+cl(c.revenue_pct)+'">'+p(c.revenue_pct)+'</b> · '
+    +L('مجمل')+' <b style="color:'+cl(c.gross_pct)+'">'+p(c.gross_pct)+'</b> · '
+    +L('تشغيلي')+' <b style="color:'+cl(c.operating_pct)+'">'+p(c.operating_pct)+'</b> · '
+    +L('صافي')+' <b style="color:'+cl(c.net_pct)+'">'+p(c.net_pct)+'</b></div></div>').join('')
+  +'<div style="margin-top:8px;padding:7px 9px;border:1px solid var(--am);border-radius:9px"><div style="font-size:11.5px;font-weight:700;color:var(--am)">'+L('التشغيل بيتدهور والرقم النهائي بيتجمّل')+'</div>'
+  +'<div class="mut" style="font-size:11px;line-height:1.8">'+numIso(b.warning)+'</div>'
+  +Object.keys(b.below_line).map(y=>'<div class="mut" style="font-size:11px;line-height:1.8">'+numIso(y+' — '+b.below_line[y].label+' '+fmt(b.below_line[y].amount_m,2)+' مليون، وتشغيلي −16.8%.')+'</div>').join('')
+  +'</div><div class="mut" style="font-size:10px;margin-top:3px">'+L(b.source)+'</div></div>';
+}
+
 function notesBlk(M,tk){
  if(!M)return '';
  const extra=[];
@@ -2549,6 +2568,7 @@ async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fu
   try{const rn=await fetch('p/7720a1c09b6aea13dc735626/non_recurring.json',{cache:'no-store'});if(rn.ok)window.NONREC=await rn.json()}catch(en){}
   try{const rh=await fetch('p/7720a1c09b6aea13dc735626/halves_window.json',{cache:'no-store'});if(rh.ok)window.HALVES=await rh.json()}catch(eh){}
   try{const rf=await fetch('p/7720a1c09b6aea13dc735626/basis_freeze.json',{cache:'no-store'});if(rf.ok)window.BASISFREEZE=await rf.json()}catch(ef){}
+  try{const rm=await fetch('p/7720a1c09b6aea13dc735626/mfpc_basis.json',{cache:'no-store'});if(rm.ok)window.MFPCB=await rm.json()}catch(em){}
   try{const rf=await fetch('p/7720a1c09b6aea13dc735626/fiscal_year_ends.json',{cache:'no-store'});if(rf.ok)window.FYE=await rf.json()}catch(ef){}
   Object.keys(_TTMC).forEach(k=>{delete _TTMC[k]});RC=null;RCkey='';route()}catch(e){}}
 function fundCard(tk){return finTab(tk)}
@@ -3379,7 +3399,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${fx.nc?L('غير قابلة للحساب'):L(Math.round(fx.score)+'%')}</b>${(()=>{const T=fx.ttm||{};let w='غير مكتمل',c='var(--mut)';if(T.rg!=null&&T.ng!=null){const B=0.05,r=T.rg>B?1:(T.rg<-B?-1:0),u=T.ng>0;if(r>0){if(u){w='نمو مستمر';c='var(--good)'}else{w='نمو بلا ربح';c='var(--warn)'}}else if(r===0){if(u){w='تحسن الهوامش';c='var(--good)'}else{w='تراجع';c='var(--bad)'}}else{if(u){w='تحسن الهوامش';c='var(--warn)'}else{w='تراجع';c='var(--bad)'}}}return '<b style="font-size:12px;color:'+c+'">'+w+'</b>'})()}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">غير مكتمل: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال البنود</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">اكتمال الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}</div>`:'';
   /* بلوك البند المتكرر/غير المتكرر بيظهر دايمًا على تاب المالي، حتى لو السهم مالوش صف 9M في cmpCard */
   const _itemsBlk='<div class="card" style="margin-top:12px"><div class="h"><span>'+L('بنود غير تشغيلية متكررة')+'</span></div>'+recLine(tk)+nrDocLine(tk)+'</div>';
-  return head+fcard+cmpCard(tk)+((recTicker(tk)||nrDocRows(tk).length)?_itemsBlk:'')+finTab(tk)+notesBlk(fundM(tk),tk)+finInfo(tk)+tabs('an')}
+  return head+fcard+cmpCard(tk)+((recTicker(tk)||nrDocRows(tk).length)?_itemsBlk:'')+finTab(tk)+mfpcBasisCard(tk)+notesBlk(fundM(tk),tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){const v=rc0.val,L0=v&&isN(v.L)?v.L:s.fv.b,mos=(L0-price)/L0*100,pe=price/s.eps;
   const sc3=[['متحفظة',s.fv.c],['أساسية',s.fv.b],['متفائلة',s.fv.o]];
   return head+scoreCard(tk)+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">${price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'}</div></div>
