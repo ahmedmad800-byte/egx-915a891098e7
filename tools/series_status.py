@@ -51,11 +51,13 @@ def anomalies(periods):
                 continue
             if v < 0:
                 out.append({'period': d, 'kind': 'impossible_number', 'revenue': round(v, 2),
-                            'year_median': round(med, 2) if med else None})
+                            'year_median': round(med, 2) if med else None, 'why': 'إيراد سالب — مستحيل حسابيًا'})
                 continue
             if med and med > 0 and (v < LOW * med or v > HIGH * med):
-                out.append({'period': d, 'kind': 'impossible_number', 'revenue': round(v, 2),
-                            'year_median': round(med, 2), 'ratio': round(v / med, 3)})
+                # شذوذ نسبي مش استحالة: يتعلّم «شاذ — محتاج تفسير» ويوقف الاستخدام، بس ميتسمّاش «مستحيل»
+                out.append({'period': d, 'kind': 'outlier', 'revenue': round(v, 2),
+                            'year_median': round(med, 2), 'ratio': round(v / med, 3),
+                            'why': 'بعيد عن وسيط سنته ' + str(round(v / med, 2)) + '× — شاذ ومحتاج تفسير'})
     return sorted(out, key=lambda x: x['period'])
 
 def main():
@@ -70,7 +72,7 @@ def main():
                'unexplained_diff': 'فرق غير مفسّر: فرق فوق 0.1 مليون من غير سبب مسمّى — لا PASS ولا FAIL',
                'internally_consistent_unverified': 'متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم',
                'unverified_incomplete': 'غير متحقق: السلسلة ناقصة أو معطوبة',
-               'corrupt_anomalous_quarter': 'سلسلة مش صالحة — ربع شاذ أو تراكمي متسمّى ربع، ومش متحققة مهما طابق السنوي'},
+               'corrupt_anomalous_quarter': 'سلسلة مش صالحة — ربع مستحيل (إيراد سالب) أو شاذ، ومش متحققة مهما طابق السنوي'},
            'sort_rule': 'الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.',
            'tickers': {}}
     rows = []

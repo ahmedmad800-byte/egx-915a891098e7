@@ -7,7 +7,7 @@
   "unexplained_diff": "فرق غير مفسّر: فرق فوق 0.1 مليون من غير سبب مسمّى — لا PASS ولا FAIL",
   "internally_consistent_unverified": "متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم",
   "unverified_incomplete": "غير متحقق: السلسلة ناقصة أو معطوبة",
-  "corrupt_anomalous_quarter": "سلسلة مش صالحة — ربع شاذ أو تراكمي متسمّى ربع، ومش متحققة مهما طابق السنوي"
+  "corrupt_anomalous_quarter": "سلسلة مش صالحة — ربع مستحيل (إيراد سالب) أو شاذ، ومش متحققة مهما طابق السنوي"
  },
  "sort_rule": "الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.",
  "tickers": {
@@ -32,17 +32,19 @@
    "anomalies": [
     {
      "period": "2019-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 13.45,
      "year_median": 190.19,
-     "ratio": 0.071
+     "ratio": 0.071,
+     "why": "بعيد عن وسيط سنته 0.07× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2026-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 55.52,
      "year_median": 453.52,
-     "ratio": 0.122
+     "ratio": 0.122,
+     "why": "بعيد عن وسيط سنته 0.12× — شاذ ومحتاج تفسير"
     }
    ]
   },
@@ -62,10 +64,11 @@
    "anomalies": [
     {
      "period": "2025-12-31",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 856.27,
      "year_median": 199.41,
-     "ratio": 4.294
+     "ratio": 4.294,
+     "why": "بعيد عن وسيط سنته 4.29× — شاذ ومحتاج تفسير"
     }
    ]
   },
@@ -75,24 +78,27 @@
    "anomalies": [
     {
      "period": "2019-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 62.29,
      "year_median": 220.74,
-     "ratio": 0.282
+     "ratio": 0.282,
+     "why": "بعيد عن وسيط سنته 0.28× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2021-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 120.32,
      "year_median": 409.41,
-     "ratio": 0.294
+     "ratio": 0.294,
+     "why": "بعيد عن وسيط سنته 0.29× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2024-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 314.5,
      "year_median": 959.36,
-     "ratio": 0.328
+     "ratio": 0.328,
+     "why": "بعيد عن وسيط سنته 0.33× — شاذ ومحتاج تفسير"
     }
    ]
   },
@@ -189,10 +195,11 @@
    "anomalies": [
     {
      "period": "2025-06-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 2079.34,
      "year_median": 653.05,
-     "ratio": 3.184
+     "ratio": 3.184,
+     "why": "بعيد عن وسيط سنته 3.18× — شاذ ومحتاج تفسير"
     }
    ]
   },
@@ -212,16 +219,18 @@
    "anomalies": [
     {
      "period": "2023-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 59980.27,
      "year_median": 6843.85,
-     "ratio": 8.764
+     "ratio": 8.764,
+     "why": "بعيد عن وسيط سنته 8.76× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2023-12-31",
      "kind": "impossible_number",
      "revenue": -46593.65,
-     "year_median": 6843.85
+     "year_median": 6843.85,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     }
    ]
   },
@@ -291,23 +300,26 @@
    "anomalies": [
     {
      "period": "2016-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 239.37,
      "year_median": 945.81,
-     "ratio": 0.253
+     "ratio": 0.253,
+     "why": "بعيد عن وسيط سنته 0.25× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2018-12-31",
      "kind": "impossible_number",
      "revenue": -834.6,
-     "year_median": 1612.25
+     "year_median": 1612.25,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2021-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 618.37,
      "year_median": 1940.74,
-     "ratio": 0.319
+     "ratio": 0.319,
+     "why": "بعيد عن وسيط سنته 0.32× — شاذ ومحتاج تفسير"
     }
    ]
   },
@@ -558,13 +570,15 @@
      "period": "2020-09-30",
      "kind": "impossible_number",
      "revenue": -1919.19,
-     "year_median": 1800.22
+     "year_median": 1800.22,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2023-12-31",
      "kind": "impossible_number",
      "revenue": -7283.22,
-     "year_median": 4078.26
+     "year_median": 4078.26,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     }
    ]
   },
@@ -574,10 +588,11 @@
    "anomalies": [
     {
      "period": "2026-03-31",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 861.18,
      "year_median": 305.73,
-     "ratio": 2.817
+     "ratio": 2.817,
+     "why": "بعيد عن وسيط سنته 2.82× — شاذ ومحتاج تفسير"
     }
    ]
   },
@@ -642,16 +657,18 @@
    "anomalies": [
     {
      "period": "2017-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 273.97,
      "year_median": 43.87,
-     "ratio": 6.245
+     "ratio": 6.245,
+     "why": "بعيد عن وسيط سنته 6.25× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2017-12-31",
      "kind": "impossible_number",
      "revenue": -91.97,
-     "year_median": 43.87
+     "year_median": 43.87,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     }
    ]
   },
@@ -745,14 +762,16 @@
      "period": "2024-09-30",
      "kind": "impossible_number",
      "revenue": -3467.92,
-     "year_median": 6235.95
+     "year_median": 6235.95,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2025-06-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 1740.91,
      "year_median": 4915.05,
-     "ratio": 0.354
+     "ratio": 0.354,
+     "why": "بعيد عن وسيط سنته 0.35× — شاذ ومحتاج تفسير"
     }
    ]
   },
@@ -791,16 +810,18 @@
    "anomalies": [
     {
      "period": "2020-03-31",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 2268.19,
      "year_median": 365.55,
-     "ratio": 6.205
+     "ratio": 6.205,
+     "why": "بعيد عن وسيط سنته 6.2× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2020-09-30",
      "kind": "impossible_number",
      "revenue": -286.94,
-     "year_median": 365.55
+     "year_median": 365.55,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     }
    ]
   },
@@ -830,10 +851,11 @@
    "anomalies": [
     {
      "period": "2021-12-31",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 6895.23,
      "year_median": 847.8,
-     "ratio": 8.133
+     "ratio": 8.133,
+     "why": "بعيد عن وسيط سنته 8.13× — شاذ ومحتاج تفسير"
     }
    ]
   },
@@ -845,14 +867,16 @@
      "period": "2025-06-30",
      "kind": "impossible_number",
      "revenue": -58892.1,
-     "year_median": 70366.47
+     "year_median": 70366.47,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2025-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 199208.24,
      "year_median": 70366.47,
-     "ratio": 2.831
+     "ratio": 2.831,
+     "why": "بعيد عن وسيط سنته 2.83× — شاذ ومحتاج تفسير"
     }
    ]
   },
@@ -869,72 +893,83 @@
      "period": "2016-06-30",
      "kind": "impossible_number",
      "revenue": -10.88,
-     "year_median": 85.11
+     "year_median": 85.11,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2020-06-30",
      "kind": "impossible_number",
      "revenue": -14.37,
-     "year_median": -3.41
+     "year_median": -3.41,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2020-09-30",
      "kind": "impossible_number",
      "revenue": -3.41,
-     "year_median": -3.41
+     "year_median": -3.41,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2021-06-30",
      "kind": "impossible_number",
      "revenue": -7.98,
-     "year_median": 101.41
+     "year_median": 101.41,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2021-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 24.17,
      "year_median": 101.41,
-     "ratio": 0.238
+     "ratio": 0.238,
+     "why": "بعيد عن وسيط سنته 0.24× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2021-12-31",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 572.68,
      "year_median": 101.41,
-     "ratio": 5.647
+     "ratio": 5.647,
+     "why": "بعيد عن وسيط سنته 5.65× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2022-09-30",
      "kind": "impossible_number",
      "revenue": -288.34,
-     "year_median": 274.56
+     "year_median": 274.56,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2022-12-31",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 792.5,
      "year_median": 274.56,
-     "ratio": 2.886
+     "ratio": 2.886,
+     "why": "بعيد عن وسيط سنته 2.89× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2024-06-30",
      "kind": "impossible_number",
      "revenue": -29.88,
-     "year_median": 106.91
+     "year_median": 106.91,
+     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2024-09-30",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 33.53,
      "year_median": 106.91,
-     "ratio": 0.314
+     "ratio": 0.314,
+     "why": "بعيد عن وسيط سنته 0.31× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2024-12-31",
-     "kind": "impossible_number",
+     "kind": "outlier",
      "revenue": 417.14,
      "year_median": 106.91,
-     "ratio": 3.902
+     "ratio": 3.902,
+     "why": "بعيد عن وسيط سنته 3.9× — شاذ ومحتاج تفسير"
     }
    ]
   }
