@@ -2333,6 +2333,28 @@ function evDec(tk,p){const t0=TODAY.getTime(),all=EGXD.ev.concat(S.evx||[],EXTEV
   if(s.others.length)im.push('مؤكد بتقرير تاني '+L(DMY(s.others[0][2])));
   return `<div class="row" style="border:0;padding:2px 0"><div class="grow" style="font-size:12px;line-height:1.6"><b>${e[1]}</b> ${L(DMY(e[2]))} · <span style="color:${dueTxt(dd)}">${dd>=0?'بعد '+dd+' يوم':Math.abs(dd)+' يوم فات'}</span> · ${dl} · ${im.length?im.join(' · '):'الأثر على الدرجة 0 · القرار مش متأثر'} <a href="#/stock/${tk}/ev" class="mut" style="font-size:11px">دراسة الحدث</a></div></div>`}).join('')}
 
+window.EVTC=null;
+async function loadEvtCal(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/events_calendar.json',{cache:'no-store'});if(!r.ok)return;window.EVTC=await r.json();route()}catch(e){}}
+function evtTypeWord(t){return {cash_dividend:'توزيع نقدي',cash_dividend_instalment:'توزيع نقدي',bonus_shares:'أسهم مجانية',ga:'جمعية',ga_ordinary:'جمعية عادية',ga_extraordinary:'جمعية غير عادية',earnings_release:'إفصاح نتائج',employee_stock_options:'خيارات موظفين'}[t]||t}
+function evtDate(r){const s=r.meeting_date||r.release_date||r.ex_date||r.entitlement_date||r.effective_date;return s?pd(s):null}
+/* قسم الأحداث على كارت السهم: أقرب حدثين قادمين + آخر توزيع. الـtentative بيتكتب "متوقع" مش "مؤكد".
+   تنبيهات فرق الجلسة داخلية ومابتظهرش للمستخدم. */
+function evtCard(tk){const all=(window.EVTC&&window.EVTC.rows)||[];const rs=all.filter(r=>r.ticker==tk);
+ if(!rs.length)return '';
+ const up=rs.map(r=>({r:r,d:evtDate(r)})).filter(x=>x.d&&x.d>=TODAY).sort((a,b)=>a.d-b.d).slice(0,2);
+ const past=rs.filter(r=>r.type==='cash_dividend'&&evtDate(r)&&evtDate(r)<TODAY).sort((a,b)=>evtDate(b)-evtDate(a))[0];
+ if(!up.length&&!past)return '';
+ let h='<div class="card" id="evtBlock"><div class="h"><span>الأحداث القادمة</span><span class="mut">تقويم</span></div>';
+ if(up.length)h+=up.map(x=>{const r=x.r,tent=r.date_confidence==='tentative';let extra='';
+   if(r.type==='cash_dividend'||r.type==='cash_dividend_instalment'){
+     const amt=(r.amount_paid!=null)?fmt(r.amount_paid,4)+' ج.م/سهم':'المبلغ مش منشور';
+     extra=amt+(r.entitlement_date?' · نهاية الحق '+DMY(r.entitlement_date):'');}
+   else if(r.type==='bonus_shares'&&r.ratio)extra=r.ratio;
+   return '<div style="padding:5px 0;border-bottom:1px solid #eee"><b>'+evtTypeWord(r.type)+'</b> <span class="mut">'+DMY(iso(x.d))+'</span>'+(tent?' <span style="background:var(--am);color:#fff;border-radius:8px;padding:1px 7px;font-size:10.5px">متوقع</span>':'')+(extra?'<div class="mut" style="font-size:11.5px">'+extra+'</div>':'')+'</div>'}).join('');
+ else h+='<div class="mut" style="font-size:11.5px">مفيش حدث قادم مسجل</div>';
+ if(past){const pay=past.payment_date?DMY(past.payment_date):'تاريخ الصرف غير متاح';
+  h+='<div style="padding-top:7px"><b>آخر توزيع</b> <span class="mut">'+(past.amount_paid!=null?fmt(past.amount_paid,4)+' ج.م/سهم':'المبلغ مش منشور')+'</span><div class="mut" style="font-size:11.5px">نهاية الحق '+(past.entitlement_date?DMY(past.entitlement_date):'—')+' · الصرف: '+pay+'</div></div>'}
+ return h+'</div>'}
 function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x)return '';
  const d=decSix(tk),W=(sg.why||[]).slice(),R=[];
  const strip=t=>String(t||'').replace(/[،,]?\s*(?:ف)?التوصية\s+(?:شراء|تعزيز|احتفاظ|انتظار|مراجعة|تقليل|بيع)\s*/g,'').replace(/\s*·\s*$/,'').trim();
@@ -2398,7 +2420,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(tab=='overview'){const nb=(v,nm)=>isN(v)?`<div class="grow">${bar(v,9,true,compColN(nm,v))}</div>`:'<div class="grow mut">—</div>';const scoresCard=`<div class="card"><div class="h">درجات السهم</div><div class="mut" style="font-size:10.5px;margin:-2px 0 4px">المالي · 12 شهر إلى 30-09-2026</div>${[['مالي',s.fin],['فني',s.tech],['جاذبية السعر',s.pa],['أمان',s.safe]].map(([n,v])=>`<div class="row" style="border:0;padding:3px 0"><div style="width:88px">${n}</div>${nb(v,n)}</div>`).join('')}</div>`;
   const _i=head.lastIndexOf('<div class="seg">');
   const headTop=_i>0?head.slice(0,_i):head,headSeg=_i>0?head.slice(_i):'';
-  return headTop+headSeg+decBlock(tk)+gatesCard(tk)+detailsCard(tk)+tabs('an')};
+  return headTop+headSeg+decBlock(tk)+evtCard(tk)+gatesCard(tk)+detailsCard(tk)+tabs('an')};
  if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${L(Math.round(fx.score)+'%')}</b>${(()=>{const T=fx.ttm||{};let w='غير مكتمل',c='var(--mut)';if(T.rg!=null&&T.ng!=null){const B=0.05,r=T.rg>B?1:(T.rg<-B?-1:0),u=T.ng>0;if(r>0){if(u){w='نمو مستمر';c='var(--good)'}else{w='نمو بلا ربح';c='var(--warn)'}}else if(r===0){if(u){w='تحسن الهوامش';c='var(--good)'}else{w='تراجع';c='var(--bad)'}}else{if(u){w='تحسن الهوامش';c='var(--warn)'}else{w='تراجع';c='var(--bad)'}}}return '<b style="font-size:12px;color:'+c+'">'+w+'</b>'})()}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">غير مكتمل: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال البنود</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">اكتمال الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}</div>`:'';
   return head+fcard+cmpCard(tk)+finTab(tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){const v=rc0.val,L0=v&&isN(v.L)?v.L:s.fv.b,mos=(L0-price)/L0*100,pe=price/s.eps;
@@ -2834,7 +2856,7 @@ async function loadPrices(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/
 async function loadLive(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/live.json',{cache:'no-store'});let n=null;if(r.ok){const j=await r.json();const d=String(j.asof||'').slice(0,10),m={};Object.entries(j.s||{}).forEach(([k,v])=>{const p=v&&typeof v=='object'?v.p:v;if(p>0)m[k]=+p});const ok=d==iso(TODAY)&&Object.keys(m).length&&!Object.values(S.hist).some(a=>a.length&&a[a.length-1].d>=d);if(ok)n={d,t:j.asof,s:m}}const ch=JSON.stringify(n)!=JSON.stringify(LIVE);LIVE=n;liveBadge();if(ch){applyHist();try{readyCommit()}catch(e){}route()}}catch(e){}}
 const _pp=loadPrices(),_pl=_pp.then(loadLive),_pf=loadFund(),_po=loadOpens();loadBT();loadMkt();
 // تاريخ 2019 (802 كيلو) مش لازم للشاشة الأولى: بيتحمّل بعد ما بيانات الشاشة تخلص عشان ما يزاحمش على الشبكة
-Promise.all([_pl,_pf,_po]).then(()=>{loadH19();setTimeout(()=>{logSignals();if(/#\/more\/signals/.test(location.hash))route()},500)});loadEvents();loadRates();loadDivs();setInterval(loadEvents,3600000);setInterval(loadLive,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
+loadEvtCal();Promise.all([_pl,_pf,_po]).then(()=>{loadH19();setTimeout(()=>{logSignals();if(/#\/more\/signals/.test(location.hash))route()},500)});loadEvents();loadRates();loadDivs();setInterval(loadEvents,3600000);setInterval(loadLive,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
