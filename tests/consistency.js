@@ -86,7 +86,7 @@ ok('9 reward/risk is "غير متاح" only where the stop sits inside half the 
  /* الهامش السالب: صف بهامش مجمل −5% في الربع و−12% في المقابل، وتشغيلي نازل 60% لازم يطلع فلاج. */
 ok('17 a negative margin still produces the flag (signed margin change, no >0 guard)',(function(){
   const gmQ=-0.05,gmL=-0.12,omQ=0.02,omL=0.05;
-  const gmC=marginChg(gmQ,gmL),omC=marginChg(omQ,omL),opC=-0.60,revC=0.02;
+  const mc=window.marginChg;if(!mc)return 'marginChg not exposed';const gmC=mc(gmQ,gmL),omC=mc(omQ,omL),opC=-0.60,revC=0.02;
   const on=revC>=0&&opC<=QF.op&&(omC!=null&&omC<=QF.margin);
   return Math.abs(gmC-0.5833)<0.01&&on===true;
 })(),'negative margin');
