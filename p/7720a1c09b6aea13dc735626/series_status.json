@@ -1,6 +1,15 @@
 {
- "at": "2026-12-09",
- "rule": "السلسلة ما تعرضش هامش ولا نمو كإنه متحقق غير لما مجموع أرباعها يطابق السنوي المطبوع في الإفصاح. التسامح = الأكبر من 0.1% من المطبوع أو 0.05 مليون.",
+ "tolerance": "0.1 مليون مطلق. مفيش تسامح نسبي.",
+ "tags": {
+  "verified": "متحقق: مجموع الأرباع = رقم سنوي مطبوع في الإفصاح",
+  "verified_with_explained_diff": "متحقق مع فرق مفسّر: الفرق ليه سبب مسمّى مكتوب",
+  "explained_diff": "فرق مفسّر فقط: كل الفروق ليها أسباب مسمّاة ومفيش مطابقة تامة",
+  "unexplained_diff": "فرق غير مفسّر: فرق فوق 0.1 مليون من غير سبب مسمّى — لا PASS ولا FAIL",
+  "internally_consistent_unverified": "متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم",
+  "unverified_incomplete": "غير متحقق: السلسلة ناقصة أو معطوبة",
+  "corrupt_anomalous_quarter": "سلسلة تالفة — ربع شاذ: ربع بإيراد سالب أو شاذ إحصائيًا، والسلسلة مش متحققة مهما طابق السنوي"
+ },
+ "sort_rule": "الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.",
  "tickers": {
   "ADIB": {
    "status": "verified",
@@ -14,27 +23,72 @@
      "state": "match",
      "reason": "basis: attributable vs total (حقوق غير مسيطرة 12.39)"
     }
-   ]
+   ],
+   "anomalies": []
   },
   "AMIA": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "corrupt_anomalous_quarter",
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2019-09-30",
+     "revenue": 13.45,
+     "year_median": 190.19,
+     "ratio": 0.071
+    },
+    {
+     "period": "2026-09-30",
+     "revenue": 55.52,
+     "year_median": 453.52,
+     "ratio": 0.122
+    }
+   ]
   },
   "AMOC": {
    "status": "unverified_incomplete",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "ARCC": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "BONY": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "corrupt_anomalous_quarter",
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2025-12-31",
+     "revenue": 856.27,
+     "year_median": 199.41,
+     "ratio": 4.294
+    }
+   ]
   },
   "CIRA": {
    "status": "unverified_incomplete",
-   "checks": []
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2019-09-30",
+     "revenue": 62.29,
+     "year_median": 220.74,
+     "ratio": 0.282
+    },
+    {
+     "period": "2021-09-30",
+     "revenue": 120.32,
+     "year_median": 409.41,
+     "ratio": 0.294
+    },
+    {
+     "period": "2024-09-30",
+     "revenue": 314.5,
+     "year_median": 959.36,
+     "ratio": 0.328
+    }
+   ]
   },
   "CLHO": {
    "status": "unexplained_diff",
@@ -120,39 +174,87 @@
      "state": "match",
      "reason": "discontinued: 2023 فيها نشاط متوقف (خسارة 4.26م)؛ المقارنة على المستمر"
     }
-   ]
+   ],
+   "anomalies": []
   },
   "CPCI": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "corrupt_anomalous_quarter",
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2025-06-30",
+     "revenue": 2079.34,
+     "year_median": 653.05,
+     "ratio": 3.184
+    }
+   ]
   },
   "EFID": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "EFIH": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "EGAL": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "corrupt_anomalous_quarter",
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2023-09-30",
+     "revenue": 59980.27,
+     "year_median": 6843.85,
+     "ratio": 8.764
+    },
+    {
+     "period": "2023-12-31",
+     "revenue": -46593.65,
+     "year_median": 6843.85,
+     "ratio": -6.808
+    }
+   ]
   },
   "ETEL": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "FAIT": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "corrupt_anomalous_quarter",
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2016-09-30",
+     "revenue": 239.37,
+     "year_median": 945.81,
+     "ratio": 0.253
+    },
+    {
+     "period": "2018-12-31",
+     "revenue": -834.6,
+     "year_median": 1612.25,
+     "ratio": -0.518
+    },
+    {
+     "period": "2021-09-30",
+     "revenue": 618.37,
+     "year_median": 1940.74,
+     "ratio": 0.319
+    }
+   ]
   },
   "ISPH": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "JUFO": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "LCSW": {
    "status": "unexplained_diff",
@@ -238,22 +340,46 @@
      "state": "match",
      "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
     }
-   ]
+   ],
+   "anomalies": []
   },
   "MCQE": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "MFPC": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "corrupt_anomalous_quarter",
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2020-09-30",
+     "revenue": -1919.19,
+     "year_median": 1800.22,
+     "ratio": -1.066
+    },
+    {
+     "period": "2023-12-31",
+     "revenue": -7283.22,
+     "year_median": 4078.26,
+     "ratio": -1.786
+    }
+   ]
   },
   "MILS": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "corrupt_anomalous_quarter",
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2026-03-31",
+     "revenue": 861.18,
+     "year_median": 305.73,
+     "ratio": 2.817
+    }
+   ]
   },
   "MPCI": {
-   "status": "unexplained_diff",
+   "status": "corrupt_anomalous_quarter",
    "checks": [
     {
      "fy": "FY2024/25",
@@ -309,10 +435,24 @@
      "state": "match",
      "reason": null
     }
+   ],
+   "anomalies": [
+    {
+     "period": "2017-09-30",
+     "revenue": 273.97,
+     "year_median": 43.87,
+     "ratio": 6.245
+    },
+    {
+     "period": "2017-12-31",
+     "revenue": -91.97,
+     "year_median": 43.87,
+     "ratio": -2.096
+    }
    ]
   },
   "MTIE": {
-   "status": "unexplained_diff",
+   "status": "corrupt_anomalous_quarter",
    "checks": [
     {
      "fy": "FY2025",
@@ -395,18 +535,34 @@
      "state": "explained",
      "reason": "basis: أرقام 2023 عندنا على الإجمالي (699.16) والمطبوع نصيب المساهمين 687.08، الفرق 12.08 حقوق غير مسيطرة"
     }
+   ],
+   "anomalies": [
+    {
+     "period": "2024-09-30",
+     "revenue": -3467.92,
+     "year_median": 6235.95,
+     "ratio": -0.556
+    },
+    {
+     "period": "2025-06-30",
+     "revenue": 1740.91,
+     "year_median": 4915.05,
+     "ratio": 0.354
+    }
    ]
   },
   "OLFI": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "ORAS": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "ORWE": {
-   "status": "unexplained_diff",
+   "status": "corrupt_anomalous_quarter",
    "checks": [
     {
      "fy": "FY2025",
@@ -426,49 +582,136 @@
      "state": "unexplained",
      "reason": null
     }
+   ],
+   "anomalies": [
+    {
+     "period": "2020-03-31",
+     "revenue": 2268.19,
+     "year_median": 365.55,
+     "ratio": 6.205
+    },
+    {
+     "period": "2020-09-30",
+     "revenue": -286.94,
+     "year_median": 365.55,
+     "ratio": -0.785
+    }
    ]
   },
   "PHDC": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "POUL": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "RACC": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "RMDA": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "SAUD": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "corrupt_anomalous_quarter",
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2021-12-31",
+     "revenue": 6895.23,
+     "year_median": 847.8,
+     "ratio": 8.133
+    }
+   ]
   },
   "SWDY": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "corrupt_anomalous_quarter",
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2025-06-30",
+     "revenue": -58892.1,
+     "year_median": 70366.47,
+     "ratio": -0.837
+    },
+    {
+     "period": "2025-09-30",
+     "revenue": 199208.24,
+     "year_median": 70366.47,
+     "ratio": 2.831
+    }
+   ]
   },
   "TMGH": {
    "status": "internally_consistent_unverified",
-   "checks": []
+   "checks": [],
+   "anomalies": []
   },
   "VLMRA": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "corrupt_anomalous_quarter",
+   "checks": [],
+   "anomalies": [
+    {
+     "period": "2016-06-30",
+     "revenue": -10.88,
+     "year_median": 85.11,
+     "ratio": -0.128
+    },
+    {
+     "period": "2021-06-30",
+     "revenue": -7.98,
+     "year_median": 101.41,
+     "ratio": -0.079
+    },
+    {
+     "period": "2021-09-30",
+     "revenue": 24.17,
+     "year_median": 101.41,
+     "ratio": 0.238
+    },
+    {
+     "period": "2021-12-31",
+     "revenue": 572.68,
+     "year_median": 101.41,
+     "ratio": 5.647
+    },
+    {
+     "period": "2022-09-30",
+     "revenue": -288.34,
+     "year_median": 274.56,
+     "ratio": -1.05
+    },
+    {
+     "period": "2022-12-31",
+     "revenue": 792.5,
+     "year_median": 274.56,
+     "ratio": 2.886
+    },
+    {
+     "period": "2024-06-30",
+     "revenue": -29.88,
+     "year_median": 106.91,
+     "ratio": -0.28
+    },
+    {
+     "period": "2024-09-30",
+     "revenue": 33.53,
+     "year_median": 106.91,
+     "ratio": 0.314
+    },
+    {
+     "period": "2024-12-31",
+     "revenue": 417.14,
+     "year_median": 106.91,
+     "ratio": 3.902
+    }
+   ]
   }
- },
- "tags": {
-  "verified": "متحقق: مجموع الأرباع = رقم سنوي مطبوع في الإفصاح",
-  "internally_consistent_unverified": "متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم — الأخطر لأنه بيبان سليم",
-  "unverified_conflict": "غير متحقق: مجموع الأرباع خالف السنوي المطبوع",
-  "unverified_incomplete": "غير متحقق ومعروف إنه ناقص/معطوب",
-  "unexplained_diff": "فرق غير مفسّر: مجموع الأرباع خالف السنوي المطبوع بفرق فوق 0.1 مليون من غير سبب مسمّى — لا PASS ولا FAIL ومش متحقق",
-  "verified_with_explained_diff": "متحقق مع فرق مفسّر: الفرق ليه سبب مسمّى مكتوب"
- },
- "sort_rule": "الحالتين التانيتين (متسق داخليًا وغير متحقق · غير متحقق) بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.",
- "tolerance": "0.1 مليون مطلق. مفيش تسامح نسبي."
+ }
 }

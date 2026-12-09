@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""يعيد بناء series_status.json من quarter_gate + quarterly_all.
+
+حالات التحقق (قرار 9 ديسمبر 2026):
+  verified · verified_with_explained_diff · explained_diff · unexplained_diff
+  internally_consistent_unverified · unverified_incomplete · corrupt_anomalous_quarter
+التسامح: 0.1 مليون مطلق، مفيش نسبي. أي فرق فوقه لازم سبب مسمّى مكتوب، وإلا «فرق غير مفسّر».
+الحارس التالت: ربع بإيراد سالب أو شاذ إحصائيًا (أقل من 40% أو أكتر من 250% من وسيط أرباع سنته)
+بيعلّم السلسلة «تالفة — ربع شاذ» وميتحسبش متحقق مهما طابق السنوي (حالة MTIE 2024).
+"""
+import json, csv, statistics, sys, os
+
+BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
+TOL = 0.1
+LOW, HIGH = 0.40, 2.50
+
+def load(n):
+    with open(os.path.join(BASE, n), encoding='utf-8') as f:
+        return json.load(f)
+
+def anomalies(periods):
+    """أرباع شاذة: إيراد سالب، أو خارج 40%-250% من وسيط أرباع نفس السنة."""
+    by_year = {}
+    for p in periods:
+        if p.get('months') != 3:
+            continue
+        v = ((p.get('key_items') or {}).get('revenue') or {}).get('value')
+        if isinstance(v, (int, float)):
+            by_year.setdefault(p['period_end'][:4], []).append((p['period_end'], v))
+    out = []
+    for y, rows in by_year.items():
+        if len(rows) < 3:
+            continue
+        med = statistics.median([v for _, v in rows])
+        if med <= 0:
+            continue
+        for d, v in rows:
+            if v < 0 or v < LOW * med or v > HIGH * med:
+                out.append({'period': d, 'revenue': round(v, 2), 'year_median': round(med, 2),
+                            'ratio': round(v / med, 3)})
+    return sorted(out, key=lambda x: x['period'])
+
+def main():
+    G = load('quarter_gate.json')
+    Q = load('quarterly_all.json')
+    pub = {k: v for k, v in G.get('published_annual', {}).items() if k != 'at'}
+    out = {'tolerance': '0.1 مليون مطلق. مفيش تسامح نسبي.',
+           'tags': {
+               'verified': 'متحقق: مجموع الأرباع = رقم سنوي مطبوع في الإفصاح',
+               'verified_with_explained_diff': 'متحقق مع فرق مفسّر: الفرق ليه سبب مسمّى مكتوب',
+               'explained_diff': 'فرق مفسّر فقط: كل الفروق ليها أسباب مسمّاة ومفيش مطابقة تامة',
+               'unexplained_diff': 'فرق غير مفسّر: فرق فوق 0.1 مليون من غير سبب مسمّى — لا PASS ولا FAIL',
+               'internally_consistent_unverified': 'متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم',
+               'unverified_incomplete': 'غير متحقق: السلسلة ناقصة أو معطوبة',
+               'corrupt_anomalous_quarter': 'سلسلة تالفة — ربع شاذ: ربع بإيراد سالب أو شاذ إحصائيًا، والسلسلة مش متحققة مهما طابق السنوي'},
+           'sort_rule': 'الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.',
+           'tickers': {}}
+    rows = []
+    for t in sorted(Q):
+        o = Q[t]
+        ps = [p for p in (o.get('periods') or []) if p and p.get('months') == 3]
+        an = anomalies(ps)
+        res = []
+        for fy in (pub.get(t) or []):
+            for k, printed in (fy.get('items') or {}).items():
+                s, ok = 0.0, True
+                for p in ps:
+                    if fy['from'] <= p['period_end'] <= fy['to']:
+                        v = ((p.get('key_items') or {}).get(k) or {}).get('value')
+                        if isinstance(v, (int, float)):
+                            s += v
+                        else:
+                            ok = False
+                if not ok:
+                    continue
+                d = round(s - printed, 2)
+                state = 'match' if abs(d) <= TOL else ('explained' if fy.get('reason') else 'unexplained')
+                res.append({'fy': fy['label'], 'item': k, 'sum': round(s, 2), 'printed': printed,
+                            'diff': d, 'state': state, 'reason': fy.get('reason') or None})
+        if o.get('series_invalid') or t in G.get('excluded', {}):
+            st = 'unverified_incomplete'
+        elif an:
+            st = 'corrupt_anomalous_quarter'
+        elif not pub.get(t):
+            st = 'internally_consistent_unverified'
+        elif any(r['state'] == 'unexplained' for r in res):
+            st = 'unexplained_diff'
+        elif any(r['state'] == 'explained' for r in res) and not any(r['state'] == 'match' for r in res):
+            st = 'explained_diff'
+        elif any(r['state'] == 'explained' for r in res):
+            st = 'verified_with_explained_diff'
+        else:
+            st = 'verified'
+        out['tickers'][t] = {'status': st, 'checks': res, 'anomalies': an}
+        for r in res:
+            rows.append([t, st, r['fy'], r['item'], r['sum'], r['printed'], r['diff'], r['state'], r['reason'] or ''])
+        for a in an:
+            rows.append([t, st, a['period'], 'revenue_anomaly', a['revenue'], a['year_median'], '', 'anomaly',
+                         'نسبة للوسيط ' + str(a['ratio'])])
+        if not res and not an:
+            rows.append([t, st, '', '', '', '', '', '', ''])
+    with open(os.path.join(BASE, 'series_status.json'), 'w', encoding='utf-8') as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    with open('/downloads/series_audit.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(['ticker', 'status', 'fy_or_period', 'item', 'sum_of_quarters', 'printed_annual', 'diff_m', 'state', 'reason'])
+        w.writerows(rows)
+    from collections import Counter
+    print(Counter(v['status'] for v in out['tickers'].values()))
+    for t, v in out['tickers'].items():
+        if v['anomalies']:
+            print('ANOMALY', t, v['status'], v['anomalies'])
+
+if __name__ == '__main__':
+    main()
