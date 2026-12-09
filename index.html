@@ -1154,12 +1154,33 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
  if(cps.length>=2){const l=cps[cps.length-1],p2=cps[cps.length-2];out.divCut=l.cpn<p2.cpn;out.divNote='آخر كوبون '+fmt(l.cpn)+' ج.م مقابل '+fmt(p2.cpn)+' ('+DMY(l.d)+' مقابل '+DMY(p2.d)+')'}
  else out.divNote='مفيش سجل كوبونات للمقارنة';
  if(cps.length){const l0=cps[cps.length-1];out.divLast='آخر كوبون '+fmt(l0.cpn)+' ج.م ('+DMY(l0.d)+')'}
- const F=window.FUND&&window.FUND.s&&window.FUND.s[tk],ps=F&&F.periods?F.periods:null;
- if(ps&&ps.length>=2&&isN(ps[0].total_debt)&&isN(ps[1].total_debt)){
-  if(ps[1].total_debt>0){out.debt=ps[0].total_debt/ps[1].total_debt;out.debtLab=DMY(ps[0].end)+' مقابل '+DMY(ps[1].end);out.debtNote='الدين '+fmt(ps[0].total_debt,0)+' مليون مقابل '+fmt(ps[1].total_debt,0)+' مليون ('+String(ps[1].end||'').slice(0,4)+')'}
-  else out.debtNote='مفيش دين في سنة المقارنة'}
- else if(F&&F.kind==='bank')out.debtNote='البنوك مش بيتقاس عليها الدين';
- else out.debtNote='مفيش رقمين دين للمقارنة';
+ const F=window.FUND&&window.FUND.s&&window.FUND.s[tk],ps=F&&F.periods?F.periods:null,Qd=(F&&F.quarterly)||{};
+ const dbIso=v=>{const t=String(v||''),a=t.match(/^(\d{4})-(\d{2})-(\d{2})/);if(a)return a[1]+'-'+a[2]+'-'+a[3];const b=t.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/);if(b){const mo={Jan:'01',Feb:'02',Mar:'03',Apr:'04',May:'05',Jun:'06',Jul:'07',Aug:'08',Sep:'09',Oct:'10',Nov:'11',Dec:'12'}[b[2]];if(mo)return b[3]+'-'+mo+'-'+('0'+b[1]).slice(-2)}return null};
+ const dbDays=v=>{const i=dbIso(v);if(!i)return null;const a=i.split('-').map(Number);return Math.round(Date.UTC(a[0],a[1]-1,a[2])/864e5)};
+ const dbPrevYear=v=>{const i=dbIso(v);if(!i)return null;const a=i.split('-').map(Number);return new Date(Date.UTC(a[0]-1,a[1]-1,a[2])).toISOString().slice(0,10)};
+ const dbPerType=(end,annEnd)=>{const a=dbIso(end),b=dbIso(annEnd);return(a&&b)?(a.slice(5)===b.slice(5)?'annual':'interim'):null};
+ const dbT=t=>t==='annual'?'سنة مالية':'مرحلي';
+ const p0=ps&&ps[0]?ps[0]:null,p1=ps&&ps.length>1?ps[1]:null;
+ const wv=FNUM(Qd.total_debt_latest)?{v:Qd.total_debt_latest,d:Qd.latest_q_end,cash:Qd.cash_latest,net:Qd.net_debt_latest,t:dbPerType(Qd.latest_q_end,p0&&p0.end)}:null;
+ const wIso=wv?dbIso(wv.d):null,wLab=wv?(wIso?(+wIso.slice(5,7))+'/'+wIso.slice(0,4):(FQ(wv.d)||DMY(wv.d))):'',wTxt=wv?('الأحدث '+fmt(wv.v,0)+' مليون · '+wLab+(wv.t?' '+dbT(wv.t):'')):'';
+ const adjEnd=p0?dbPrevYear(p0.end):null;
+ const adjacent=!!(adjEnd&&p1&&p1.end&&dbDays(p1.end)!=null&&Math.abs(dbDays(p1.end)-dbDays(adjEnd))<=5);
+ if(F&&F.kind==='bank'){out.debt=null;out.debtNote='البنوك مش بيتقاس عليها الدين'}
+ else if(wv&&FNUM(wv.net)&&wv.net<0){
+  out.debt=null;out.debtNetCash=true;
+  out.debtNote='الدين '+fmt(wv.v,0)+' مليون مقابل نقد '+fmt(wv.cash,0)+' مليون · '+wLab+' · صافي نقدي '+fmt(Math.abs(wv.net),0)+' مليون';
+ }
+ else if(p0&&p1&&FNUM(p0.total_debt)&&FNUM(p1.total_debt)&&p1.total_debt>0&&adjacent){
+  out.debt=p0.total_debt/p1.total_debt;out.debtBase=p1.total_debt;
+  out.debtLab=DMY(p0.end)+' مقابل '+DMY(p1.end);
+  out.debtNote='من '+fmt(p1.total_debt,0)+' إلى '+fmt(p0.total_debt,0)+' مليون · سنوي مقابل سنوي'+(wv&&wv.t==='interim'?' · '+wTxt+' مش داخل المقارنة':'');
+ }
+ else if(p0&&p1&&FNUM(p1.total_debt)&&p1.total_debt===0){out.debt=null;out.debtNote='مفيش دين في سنة المقارنة '+DMY(p1.end)}
+ else if(p0&&p1&&FNUM(p0.total_debt)&&FNUM(p1.total_debt)){
+  out.debt=null;
+  out.debtNote='مفيش مقارنة دين صالحة: آخر سنتين مسجلين '+DMY(p0.end)+'، والسنة اللي قبلها '+DMY(p1.end)+'، مش ورا بعض'+(wv?' · '+wTxt:'');
+ }
+ else {out.debt=null;out.debtNote='مفيش رقمين دين للمقارنة'+(wv?' · '+wTxt:'')}
  // شرط الأرباح: انخفاض أقل من 15% مش كسر. 15% أو أكتر تدهور جوهري لازم يتأكد باستمرارية المقارنة السابقة أو بكسر شرط مالي تاني.
  out.niMat=(out.ni!=null&&out.ni<=-0.15);
  out.niPersist=null;
@@ -1167,7 +1188,7 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
  out.review=[];
  out.niBasis='reported';
  if(out.divCut===true)out.breaks.push('التوزيع اتخفض');
- if(out.debt!=null&&out.debt>=2)out.breaks.push('الدين '+fmt(out.debt,2)+'× فوق الحد 2×');
+ if(out.debt!=null&&out.debt>=2)out.breaks.push('الدين '+fmt(out.debt,2)+'× فوق الحد 2× (من '+fmt(out.debtBase,0)+' إلى '+fmt(out.debtBase*out.debt,0)+' مليون)');
  if(out.niMat){out.niCorr=(out.niPersist===true)||out.breaks.length>0;
   const nt='الأرباح نزلت '+fmt(Math.abs(out.ni)*100,1)+'% ('+out.niLab+')'+(out.niBasis==='reported'?' · على الربح المعلن':'');
   if(out.niCorr)out.breaks.unshift(nt);
@@ -2059,7 +2080,7 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
  const af=addFund(tk);
  let st1='unknown',n1='مفيش إفصاح كفاية للحكم';
  if(x.lv.flag==='نعم'){st1='failed';n1='في علم خطر جوهري على الشركة'}
- else if(af.state==='met'){st1='met';n1='الإيرادات '+(af.rev>=0?'+':'-')+fmt(Math.abs(af.rev)*100,1)+'% · الربح '+(af.ni==null?'—':(af.ni>=0?'+':'')+fmt(af.ni*100,1)+'%')+' · التوزيع '+(af.divCut===true?'اتخفض':'مش متخفض')+' · الدين '+(af.debt==null?'—':fmt(af.debt,2)+'×')}
+ else if(af.state==='met'){st1='met';n1='الإيرادات '+(af.rev>=0?'+':'-')+fmt(Math.abs(af.rev)*100,1)+'% · الربح '+(af.ni==null?'—':(af.ni>=0?'+':'')+fmt(af.ni*100,1)+'%')+' · التوزيع '+(af.divCut===true?'اتخفض':'مش متخفض')+' · الدين '+(af.debtNetCash?'صافي نقدي':(af.debt==null?'—':fmt(af.debt,2)+'×'))}
  else if(af.state==='failed'){st1='failed';n1=(af.breaks&&af.breaks.length?af.breaks.join(' · '):'الإيرادات مش موجبة')}
  else{n1='الإيرادات مش متاحة من آخر إفصاح'}
  push('f','الشركة قوية ماليًا وبدون تدهور',st1,n1,n1);
@@ -2480,7 +2501,7 @@ function cmpCard(tk){
  const stg=x=>x===true?'<b style="color:var(--g)">متحقق</b>':x===false?'<b style="color:var(--am)">غير متحقق</b>':'<b class="mut">غير متاح</b>';
  const grow=(t,v,per,cond,ok)=>'<div style="padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="grow"><div style="font-size:12px"><b>'+t+'</b></div><div class="mut" style="font-size:10.5px">'+per+'</div><div class="mut" style="font-size:10.5px">'+cond+'</div></div><div style="text-align:left;min-width:92px"><div style="font-size:12.5px">'+L(v)+'</div><div style="font-size:10.5px">'+stg(ok)+'</div></div></div>';
  h+=grow('التوزيع',(Ff.divCut===true?'اتخفض':(Ff.divCut===false?'مش متخفض':'—')),(Ff.divNote||'مفيش سجل كوبونات'),'الشرط مش متخفض',(Ff.divCut==null?null:!Ff.divCut));
- h+=grow('الدين',(Ff.debt!=null?fmt(Ff.debt,2)+'×':'—'),(Ff.debtLab||'آخر ميزانية سنوية'),'الشرط أقل من 2×',(Ff.debt==null?null:Ff.debt<2));
+ h+=grow('الدين',(Ff.debtNetCash?'صافي نقدي':(Ff.debt!=null?fmt(Ff.debt,2)+'×':'—')),(Ff.debtNote||Ff.debtLab||'آخر ميزانية سنوية'),(Ff.debtNetCash?'مفيش دين صافي على الميزانية':'الشرط أقل من 2×'),(Ff.debtNetCash?true:(Ff.debt==null?null:Ff.debt<2)));
  h+=grow('الدرجة المالية',(fsc!=null?fsc+'/100':'—'),'12 شهر','الشرط 55 أو أكتر',(fsc==null?null:fsc>=55));
  if(!h)return '';
  const ps=(r26&&r26.period_start)||'',pe=(r26&&r26.period_end)||'';
