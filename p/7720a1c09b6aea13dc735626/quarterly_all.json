@@ -16866,7 +16866,8 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 682.86,
        "cumulative_before_period": 703.99,
-       "value": -21.13
+       "value": -21.13,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
@@ -16893,7 +16894,8 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -21.13,
       "cumulative_to_period": 682.86,
-      "cumulative_before_period": 703.99
+      "cumulative_before_period": 703.99,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
@@ -20397,7 +20399,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 116.86,
        "cumulative_before_period": 152.05,
-       "value": -35.19
+       "value": -35.19,
+       "cumulative_fell": true
       }
      }
     },
@@ -20424,7 +20427,8 @@
       "label": "صافى الربح",
       "value": -35.19,
       "cumulative_to_period": 116.86,
-      "cumulative_before_period": 152.05
+      "cumulative_before_period": 152.05,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -21422,7 +21426,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 219.48,
        "cumulative_before_period": 235.86,
-       "value": -16.38
+       "value": -16.38,
+       "cumulative_fell": true
       }
      }
     },
@@ -21449,7 +21454,8 @@
       "label": "صافى الربح",
       "value": -16.38,
       "cumulative_to_period": 219.48,
-      "cumulative_before_period": 235.86
+      "cumulative_before_period": 235.86,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -27537,7 +27543,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 53.52,
        "cumulative_before_period": 168.35,
-       "value": -114.83
+       "value": -114.83,
+       "cumulative_fell": true
       }
      }
     },
@@ -27564,7 +27571,8 @@
       "label": "صافى الربح",
       "value": -114.83,
       "cumulative_to_period": 53.52,
-      "cumulative_before_period": 168.35
+      "cumulative_before_period": 168.35,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -37682,13 +37690,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -245.51,
        "cumulative_before_period": 9.84,
-       "value": -255.35
+       "value": -255.35,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -161.28,
        "cumulative_before_period": 103.08,
-       "value": -264.36
+       "value": -264.36,
+       "cumulative_fell": true
       }
      }
     },
@@ -37709,13 +37719,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -255.35,
       "cumulative_to_period": -245.51,
-      "cumulative_before_period": 9.84
+      "cumulative_before_period": 9.84,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -264.36,
       "cumulative_to_period": -161.28,
-      "cumulative_before_period": 103.08
+      "cumulative_before_period": 103.08,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -37790,13 +37802,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -568.29,
        "cumulative_before_period": -245.51,
-       "value": -322.78
+       "value": -322.78,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -488.29,
        "cumulative_before_period": -161.28,
-       "value": -327.01
+       "value": -327.01,
+       "cumulative_fell": true
       }
      }
     },
@@ -37817,13 +37831,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -322.78,
       "cumulative_to_period": -568.29,
-      "cumulative_before_period": -245.51
+      "cumulative_before_period": -245.51,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -327.01,
       "cumulative_to_period": -488.29,
-      "cumulative_before_period": -161.28
+      "cumulative_before_period": -161.28,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -37981,13 +37997,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -35.49,
        "cumulative_before_period": -28.1,
-       "value": -7.39
+       "value": -7.39,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -48.24,
        "cumulative_before_period": -34.87,
-       "value": -13.37
+       "value": -13.37,
+       "cumulative_fell": true
       }
      }
     },
@@ -38008,13 +38026,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -7.39,
       "cumulative_to_period": -35.49,
-      "cumulative_before_period": -28.1
+      "cumulative_before_period": -28.1,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -13.37,
       "cumulative_to_period": -48.24,
-      "cumulative_before_period": -34.87
+      "cumulative_before_period": -34.87,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -39011,13 +39031,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 1780.65,
        "cumulative_before_period": 1877.97,
-       "value": -97.32
+       "value": -97.32,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 1330.51,
        "cumulative_before_period": 1391.2,
-       "value": -60.69
+       "value": -60.69,
+       "cumulative_fell": true
       }
      }
     },
@@ -39038,13 +39060,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -97.32,
       "cumulative_to_period": 1780.65,
-      "cumulative_before_period": 1877.97
+      "cumulative_before_period": 1877.97,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -60.69,
       "cumulative_to_period": 1330.51,
-      "cumulative_before_period": 1391.2
+      "cumulative_before_period": 1391.2,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -41588,7 +41612,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 28.93,
        "cumulative_before_period": 33.32,
-       "value": -4.39
+       "value": -4.39,
+       "cumulative_fell": true
       }
      }
     },
@@ -41615,7 +41640,8 @@
       "label": "صافى الربح",
       "value": -4.39,
       "cumulative_to_period": 28.93,
-      "cumulative_before_period": 33.32
+      "cumulative_before_period": 33.32,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -41781,7 +41807,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": -5.62,
        "cumulative_before_period": 15.91,
-       "value": -21.53
+       "value": -21.53,
+       "cumulative_fell": true
       }
      }
     },
@@ -41808,7 +41835,8 @@
       "label": "صافى الربح",
       "value": -21.53,
       "cumulative_to_period": -5.62,
-      "cumulative_before_period": 15.91
+      "cumulative_before_period": 15.91,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -41884,13 +41912,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 1.16,
        "cumulative_before_period": 42.72,
-       "value": -41.56
+       "value": -41.56,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -39.76,
        "cumulative_before_period": -5.62,
-       "value": -34.14
+       "value": -34.14,
+       "cumulative_fell": true
       }
      }
     },
@@ -41911,13 +41941,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -41.56,
       "cumulative_to_period": 1.16,
-      "cumulative_before_period": 42.72
+      "cumulative_before_period": 42.72,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -34.14,
       "cumulative_to_period": -39.76,
-      "cumulative_before_period": -5.62
+      "cumulative_before_period": -5.62,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -42077,13 +42109,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -15.61,
        "cumulative_before_period": 13.05,
-       "value": -28.66
+       "value": -28.66,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -23.28,
        "cumulative_before_period": -6.33,
-       "value": -16.95
+       "value": -16.95,
+       "cumulative_fell": true
       }
      }
     },
@@ -42104,13 +42138,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -28.66,
       "cumulative_to_period": -15.61,
-      "cumulative_before_period": 13.05
+      "cumulative_before_period": 13.05,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -16.95,
       "cumulative_to_period": -23.28,
-      "cumulative_before_period": -6.33
+      "cumulative_before_period": -6.33,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -56215,13 +56251,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 876.19,
        "cumulative_before_period": 900.65,
-       "value": -24.46
+       "value": -24.46,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 715.81,
        "cumulative_before_period": 758.33,
-       "value": -42.52
+       "value": -42.52,
+       "cumulative_fell": true
       }
      }
     },
@@ -56242,13 +56280,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -24.46,
       "cumulative_to_period": 876.19,
-      "cumulative_before_period": 900.65
+      "cumulative_before_period": 900.65,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -42.52,
       "cumulative_to_period": 715.81,
-      "cumulative_before_period": 758.33
+      "cumulative_before_period": 758.33,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -56325,13 +56365,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 660.0,
        "cumulative_before_period": 876.19,
-       "value": -216.19
+       "value": -216.19,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 570.92,
        "cumulative_before_period": 715.81,
-       "value": -144.89
+       "value": -144.89,
+       "cumulative_fell": true
       }
      }
     },
@@ -56352,13 +56394,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -216.19,
       "cumulative_to_period": 660.0,
-      "cumulative_before_period": 876.19
+      "cumulative_before_period": 876.19,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -144.89,
       "cumulative_to_period": 570.92,
-      "cumulative_before_period": 715.81
+      "cumulative_before_period": 715.81,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -56520,13 +56564,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -812.19,
        "cumulative_before_period": -507.93,
-       "value": -304.26
+       "value": -304.26,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -535.17,
        "cumulative_before_period": -277.81,
-       "value": -257.36
+       "value": -257.36,
+       "cumulative_fell": true
       }
      }
     },
@@ -56547,13 +56593,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -304.26,
       "cumulative_to_period": -812.19,
-      "cumulative_before_period": -507.93
+      "cumulative_before_period": -507.93,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -257.36,
       "cumulative_to_period": -535.17,
-      "cumulative_before_period": -277.81
+      "cumulative_before_period": -277.81,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -56630,13 +56678,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -1234.47,
        "cumulative_before_period": -812.19,
-       "value": -422.28
+       "value": -422.28,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -916.04,
        "cumulative_before_period": -535.17,
-       "value": -380.87
+       "value": -380.87,
+       "cumulative_fell": true
       }
      }
     },
@@ -56657,13 +56707,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -422.28,
       "cumulative_to_period": -1234.47,
-      "cumulative_before_period": -812.19
+      "cumulative_before_period": -812.19,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -380.87,
       "cumulative_to_period": -916.04,
-      "cumulative_before_period": -535.17
+      "cumulative_before_period": -535.17,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -56740,13 +56792,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -1824.19,
        "cumulative_before_period": -1234.47,
-       "value": -589.72
+       "value": -589.72,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -1501.01,
        "cumulative_before_period": -916.04,
-       "value": -584.97
+       "value": -584.97,
+       "cumulative_fell": true
       }
      }
     },
@@ -56767,13 +56821,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -589.72,
       "cumulative_to_period": -1824.19,
-      "cumulative_before_period": -1234.47
+      "cumulative_before_period": -1234.47,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -584.97,
       "cumulative_to_period": -1501.01,
-      "cumulative_before_period": -916.04
+      "cumulative_before_period": -916.04,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -56935,13 +56991,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -389.89,
        "cumulative_before_period": -210.54,
-       "value": -179.35
+       "value": -179.35,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -306.61,
        "cumulative_before_period": -150.97,
-       "value": -155.64
+       "value": -155.64,
+       "cumulative_fell": true
       }
      }
     },
@@ -56962,13 +57020,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -179.35,
       "cumulative_to_period": -389.89,
-      "cumulative_before_period": -210.54
+      "cumulative_before_period": -210.54,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -155.64,
       "cumulative_to_period": -306.61,
-      "cumulative_before_period": -150.97
+      "cumulative_before_period": -150.97,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -57045,13 +57105,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -417.87,
        "cumulative_before_period": -389.89,
-       "value": -27.98
+       "value": -27.98,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -312.38,
        "cumulative_before_period": -306.61,
-       "value": -5.77
+       "value": -5.77,
+       "cumulative_fell": true
       }
      }
     },
@@ -57072,13 +57134,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -27.98,
       "cumulative_to_period": -417.87,
-      "cumulative_before_period": -389.89
+      "cumulative_before_period": -389.89,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -5.77,
       "cumulative_to_period": -312.38,
-      "cumulative_before_period": -306.61
+      "cumulative_before_period": -306.61,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -57991,7 +58055,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 3691.34,
        "cumulative_before_period": 3916.71,
-       "value": -225.37
+       "value": -225.37,
+       "cumulative_fell": true
       }
      }
     },
@@ -58018,7 +58083,8 @@
       "label": "صافى الربح",
       "value": -225.37,
       "cumulative_to_period": 3691.34,
-      "cumulative_before_period": 3916.71
+      "cumulative_before_period": 3916.71,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -58163,7 +58229,7 @@
     "quarter_label_mubasher": "4Q",
     "year_label_mubasher": "2023",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -58174,13 +58240,15 @@
        "label": "الإيرادات",
        "cumulative_to_period": 13386.62,
        "cumulative_before_period": 59980.27,
-       "value": -46593.65
+       "value": null,
+       "invalid": "التراكمي نزل من 59980.27 إلى 13386.62 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 4434.57,
        "cumulative_before_period": 56053.88,
-       "value": -51619.31
+       "value": -51619.31,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
@@ -58193,9 +58261,11 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -46593.65,
+      "value": null,
       "cumulative_to_period": 13386.62,
-      "cumulative_before_period": 59980.27
+      "cumulative_before_period": 59980.27,
+      "derived_value_rejected": -46593.65,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -58207,7 +58277,8 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -51619.31,
       "cumulative_to_period": 4434.57,
-      "cumulative_before_period": 56053.88
+      "cumulative_before_period": 56053.88,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
@@ -58264,7 +58335,8 @@
      "ni_attr": 1808.28,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2023-07-01",
@@ -59663,13 +59735,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 1915.54,
        "cumulative_before_period": 2104.56,
-       "value": -189.02
+       "value": -189.02,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 2670.28,
        "cumulative_before_period": 3183.17,
-       "value": -512.89
+       "value": -512.89,
+       "cumulative_fell": true
       }
      }
     },
@@ -59690,13 +59764,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -189.02,
       "cumulative_to_period": 1915.54,
-      "cumulative_before_period": 2104.56
+      "cumulative_before_period": 2104.56,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -512.89,
       "cumulative_to_period": 2670.28,
-      "cumulative_before_period": 3183.17
+      "cumulative_before_period": 3183.17,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -60070,13 +60146,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 2121.95,
        "cumulative_before_period": 2674.42,
-       "value": -552.47
+       "value": -552.47,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 3150.4,
        "cumulative_before_period": 3546.87,
-       "value": -396.47
+       "value": -396.47,
+       "cumulative_fell": true
       }
      }
     },
@@ -60097,13 +60175,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -552.47,
       "cumulative_to_period": 2121.95,
-      "cumulative_before_period": 2674.42
+      "cumulative_before_period": 2674.42,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -396.47,
       "cumulative_to_period": 3150.4,
-      "cumulative_before_period": 3546.87
+      "cumulative_before_period": 3546.87,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -60477,13 +60557,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 3560.28,
        "cumulative_before_period": 3592.74,
-       "value": -32.46
+       "value": -32.46,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 3484.07,
        "cumulative_before_period": 3505.98,
-       "value": -21.91
+       "value": -21.91,
+       "cumulative_fell": true
       }
      }
     },
@@ -60504,13 +60586,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -32.46,
       "cumulative_to_period": 3560.28,
-      "cumulative_before_period": 3592.74
+      "cumulative_before_period": 3592.74,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -21.91,
       "cumulative_to_period": 3484.07,
-      "cumulative_before_period": 3505.98
+      "cumulative_before_period": 3505.98,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -60668,7 +60752,8 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 1148.88,
        "cumulative_before_period": 1179.03,
-       "value": -30.15
+       "value": -30.15,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
@@ -60695,7 +60780,8 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -30.15,
       "cumulative_to_period": 1148.88,
-      "cumulative_before_period": 1179.03
+      "cumulative_before_period": 1179.03,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
@@ -64770,7 +64856,7 @@
     "quarter_label_mubasher": "4Q",
     "year_label_mubasher": "2018",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -64781,7 +64867,8 @@
        "label": "تعمل إيرادات الدخل لبنك",
        "cumulative_to_period": 4255.6,
        "cumulative_before_period": 5090.2,
-       "value": -834.6
+       "value": null,
+       "invalid": "التراكمي نزل من 5090.2 إلى 4255.6 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "صافي الدخل التشغيلي",
@@ -64800,9 +64887,11 @@
     "key_items": {
      "revenue": {
       "label": "تعمل إيرادات الدخل لبنك",
-      "value": -834.6,
+      "value": null,
       "cumulative_to_period": 4255.6,
-      "cumulative_before_period": 5090.2
+      "cumulative_before_period": 5090.2,
+      "derived_value_rejected": -834.6,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": null,
@@ -64861,7 +64950,8 @@
      "ni_attr": 565.76,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2019-01-01",
@@ -67797,13 +67887,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -29.04,
        "cumulative_before_period": -18.85,
-       "value": -10.19
+       "value": -10.19,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -80.44,
        "cumulative_before_period": -41.29,
-       "value": -39.15
+       "value": -39.15,
+       "cumulative_fell": true
       }
      }
     },
@@ -67824,13 +67916,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -10.19,
       "cumulative_to_period": -29.04,
-      "cumulative_before_period": -18.85
+      "cumulative_before_period": -18.85,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -39.15,
       "cumulative_to_period": -80.44,
-      "cumulative_before_period": -41.29
+      "cumulative_before_period": -41.29,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -67903,13 +67997,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -35.36,
        "cumulative_before_period": -29.04,
-       "value": -6.32
+       "value": -6.32,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -129.57,
        "cumulative_before_period": -80.44,
-       "value": -49.13
+       "value": -49.13,
+       "cumulative_fell": true
       }
      }
     },
@@ -67930,13 +68026,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -6.32,
       "cumulative_to_period": -35.36,
-      "cumulative_before_period": -29.04
+      "cumulative_before_period": -29.04,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -49.13,
       "cumulative_to_period": -129.57,
-      "cumulative_before_period": -80.44
+      "cumulative_before_period": -80.44,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -68009,7 +68107,8 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -48.34,
        "cumulative_before_period": -35.36,
-       "value": -12.98
+       "value": -12.98,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
@@ -68036,7 +68135,8 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -12.98,
       "cumulative_to_period": -48.34,
-      "cumulative_before_period": -35.36
+      "cumulative_before_period": -35.36,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
@@ -68308,7 +68408,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 27.16,
        "cumulative_before_period": 32.34,
-       "value": -5.18
+       "value": -5.18,
+       "cumulative_fell": true
       }
      }
     },
@@ -68335,7 +68436,8 @@
       "label": "صافى الربح",
       "value": -5.18,
       "cumulative_to_period": 27.16,
-      "cumulative_before_period": 32.34
+      "cumulative_before_period": 32.34,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -68707,7 +68809,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": -21.46,
        "cumulative_before_period": 29.31,
-       "value": -50.77
+       "value": -50.77,
+       "cumulative_fell": true
       }
      }
     },
@@ -68734,7 +68837,8 @@
       "label": "صافى الربح",
       "value": -50.77,
       "cumulative_to_period": -21.46,
-      "cumulative_before_period": 29.31
+      "cumulative_before_period": 29.31,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -68807,13 +68911,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 150.66,
        "cumulative_before_period": 170.04,
-       "value": -19.38
+       "value": -19.38,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -114.33,
        "cumulative_before_period": -21.46,
-       "value": -92.87
+       "value": -92.87,
+       "cumulative_fell": true
       }
      }
     },
@@ -68834,13 +68940,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -19.38,
       "cumulative_to_period": 150.66,
-      "cumulative_before_period": 170.04
+      "cumulative_before_period": 170.04,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -92.87,
       "cumulative_to_period": -114.33,
-      "cumulative_before_period": -21.46
+      "cumulative_before_period": -21.46,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -68994,13 +69102,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 2.39,
        "cumulative_before_period": 34.44,
-       "value": -32.05
+       "value": -32.05,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -114.94,
        "cumulative_before_period": -28.06,
-       "value": -86.88
+       "value": -86.88,
+       "cumulative_fell": true
       }
      }
     },
@@ -69021,13 +69131,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -32.05,
       "cumulative_to_period": 2.39,
-      "cumulative_before_period": 34.44
+      "cumulative_before_period": 34.44,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -86.88,
       "cumulative_to_period": -114.94,
-      "cumulative_before_period": -28.06
+      "cumulative_before_period": -28.06,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -69100,13 +69212,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -31.22,
        "cumulative_before_period": 2.39,
-       "value": -33.61
+       "value": -33.61,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -203.0,
        "cumulative_before_period": -114.94,
-       "value": -88.06
+       "value": -88.06,
+       "cumulative_fell": true
       }
      }
     },
@@ -69127,13 +69241,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -33.61,
       "cumulative_to_period": -31.22,
-      "cumulative_before_period": 2.39
+      "cumulative_before_period": 2.39,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -88.06,
       "cumulative_to_period": -203.0,
-      "cumulative_before_period": -114.94
+      "cumulative_before_period": -114.94,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -69206,13 +69322,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -88.22,
        "cumulative_before_period": -31.22,
-       "value": -57.0
+       "value": -57.0,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -298.31,
        "cumulative_before_period": -203.0,
-       "value": -95.31
+       "value": -95.31,
+       "cumulative_fell": true
       }
      }
     },
@@ -69233,13 +69351,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -57.0,
       "cumulative_to_period": -88.22,
-      "cumulative_before_period": -31.22
+      "cumulative_before_period": -31.22,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -95.31,
       "cumulative_to_period": -298.31,
-      "cumulative_before_period": -203.0
+      "cumulative_before_period": -203.0,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -69393,13 +69513,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -93.29,
        "cumulative_before_period": -28.19,
-       "value": -65.1
+       "value": -65.1,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -137.07,
        "cumulative_before_period": -72.05,
-       "value": -65.02
+       "value": -65.02,
+       "cumulative_fell": true
       }
      }
     },
@@ -69420,13 +69542,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -65.1,
       "cumulative_to_period": -93.29,
-      "cumulative_before_period": -28.19
+      "cumulative_before_period": -28.19,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -65.02,
       "cumulative_to_period": -137.07,
-      "cumulative_before_period": -72.05
+      "cumulative_before_period": -72.05,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -69499,13 +69623,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -118.54,
        "cumulative_before_period": -93.29,
-       "value": -25.25
+       "value": -25.25,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -192.38,
        "cumulative_before_period": -137.07,
-       "value": -55.31
+       "value": -55.31,
+       "cumulative_fell": true
       }
      }
     },
@@ -69526,13 +69652,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -25.25,
       "cumulative_to_period": -118.54,
-      "cumulative_before_period": -93.29
+      "cumulative_before_period": -93.29,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -55.31,
       "cumulative_to_period": -192.38,
-      "cumulative_before_period": -137.07
+      "cumulative_before_period": -137.07,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -69692,7 +69820,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": -23.57,
        "cumulative_before_period": -16.75,
-       "value": -6.82
+       "value": -6.82,
+       "cumulative_fell": true
       }
      }
     },
@@ -69719,7 +69848,8 @@
       "label": "صافى الربح",
       "value": -6.82,
       "cumulative_to_period": -23.57,
-      "cumulative_before_period": -16.75
+      "cumulative_before_period": -16.75,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -69798,7 +69928,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": -32.24,
        "cumulative_before_period": -23.57,
-       "value": -8.67
+       "value": -8.67,
+       "cumulative_fell": true
       }
      }
     },
@@ -69825,7 +69956,8 @@
       "label": "صافى الربح",
       "value": -8.67,
       "cumulative_to_period": -32.24,
-      "cumulative_before_period": -23.57
+      "cumulative_before_period": -23.57,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -69904,7 +70036,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": -36.36,
        "cumulative_before_period": -32.24,
-       "value": -4.12
+       "value": -4.12,
+       "cumulative_fell": true
       }
      }
     },
@@ -69931,7 +70064,8 @@
       "label": "صافى الربح",
       "value": -4.12,
       "cumulative_to_period": -36.36,
-      "cumulative_before_period": -32.24
+      "cumulative_before_period": -32.24,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -70085,13 +70219,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 22.72,
        "cumulative_before_period": 30.58,
-       "value": -7.86
+       "value": -7.86,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -31.28,
        "cumulative_before_period": 29.28,
-       "value": -60.56
+       "value": -60.56,
+       "cumulative_fell": true
       }
      }
     },
@@ -70112,13 +70248,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -7.86,
       "cumulative_to_period": 22.72,
-      "cumulative_before_period": 30.58
+      "cumulative_before_period": 30.58,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -60.56,
       "cumulative_to_period": -31.28,
-      "cumulative_before_period": 29.28
+      "cumulative_before_period": 29.28,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -70191,13 +70329,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -67.19,
        "cumulative_before_period": 22.72,
-       "value": -89.91
+       "value": -89.91,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -40.91,
        "cumulative_before_period": -31.28,
-       "value": -9.63
+       "value": -9.63,
+       "cumulative_fell": true
       }
      }
     },
@@ -70218,13 +70358,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -89.91,
       "cumulative_to_period": -67.19,
-      "cumulative_before_period": 22.72
+      "cumulative_before_period": 22.72,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -9.63,
       "cumulative_to_period": -40.91,
-      "cumulative_before_period": -31.28
+      "cumulative_before_period": -31.28,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -72112,7 +72254,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 241.85,
        "cumulative_before_period": 438.58,
-       "value": -196.73
+       "value": -196.73,
+       "cumulative_fell": true
       }
      }
     },
@@ -72139,7 +72282,8 @@
       "label": "صافى الربح",
       "value": -196.73,
       "cumulative_to_period": 241.85,
-      "cumulative_before_period": 438.58
+      "cumulative_before_period": 438.58,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -73334,7 +73478,7 @@
     "quarter_label_mubasher": "3Q",
     "year_label_mubasher": "2020",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -73345,28 +73489,33 @@
        "label": "الإيرادات",
        "cumulative_to_period": 1840.02,
        "cumulative_before_period": 3759.21,
-       "value": -1919.19
+       "value": null,
+       "invalid": "التراكمي نزل من 3759.21 إلى 1840.02 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 774.31,
        "cumulative_before_period": 1530.65,
-       "value": -756.34
+       "value": -756.34,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 315.01,
        "cumulative_before_period": 1184.26,
-       "value": -869.25
+       "value": -869.25,
+       "cumulative_fell": true
       }
      }
     },
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -1919.19,
+      "value": null,
       "cumulative_to_period": 1840.02,
-      "cumulative_before_period": 3759.21
+      "cumulative_before_period": 3759.21,
+      "derived_value_rejected": -1919.19,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -73378,13 +73527,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -756.34,
       "cumulative_to_period": 774.31,
-      "cumulative_before_period": 1530.65
+      "cumulative_before_period": 1530.65,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -869.25,
       "cumulative_to_period": 315.01,
-      "cumulative_before_period": 1184.26
+      "cumulative_before_period": 1184.26,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -73435,7 +73586,8 @@
      "ni_attr": -869.25,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -74579,7 +74731,7 @@
     "quarter_label_mubasher": "4Q",
     "year_label_mubasher": "2023",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -74590,13 +74742,15 @@
        "label": "الإيرادات",
        "cumulative_to_period": 5959.56,
        "cumulative_before_period": 13242.78,
-       "value": -7283.22
+       "value": null,
+       "invalid": "التراكمي نزل من 13242.78 إلى 5959.56 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 2964.62,
        "cumulative_before_period": 5084.92,
-       "value": -2120.3
+       "value": -2120.3,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
@@ -74609,9 +74763,11 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -7283.22,
+      "value": null,
       "cumulative_to_period": 5959.56,
-      "cumulative_before_period": 13242.78
+      "cumulative_before_period": 13242.78,
+      "derived_value_rejected": -7283.22,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -74623,7 +74779,8 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -2120.3,
       "cumulative_to_period": 2964.62,
-      "cumulative_before_period": 5084.92
+      "cumulative_before_period": 5084.92,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
@@ -74680,7 +74837,8 @@
      "ni_attr": 750.91,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -76146,7 +76304,8 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 16.95,
        "cumulative_before_period": 29.32,
-       "value": -12.37
+       "value": -12.37,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
@@ -76173,7 +76332,8 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -12.37,
       "cumulative_to_period": 16.95,
-      "cumulative_before_period": 29.32
+      "cumulative_before_period": 29.32,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
@@ -76990,7 +77150,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 4.19,
        "cumulative_before_period": 5.63,
-       "value": -1.44
+       "value": -1.44,
+       "cumulative_fell": true
       }
      }
     },
@@ -77017,7 +77178,8 @@
       "label": "صافى الربح",
       "value": -1.44,
       "cumulative_to_period": 4.19,
-      "cumulative_before_period": 5.63
+      "cumulative_before_period": 5.63,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -77822,13 +77984,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -9.31,
        "cumulative_before_period": -1.12,
-       "value": -8.19
+       "value": -8.19,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -9.88,
        "cumulative_before_period": -1.28,
-       "value": -8.6
+       "value": -8.6,
+       "cumulative_fell": true
       }
      }
     },
@@ -77849,13 +78013,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -8.19,
       "cumulative_to_period": -9.31,
-      "cumulative_before_period": -1.12
+      "cumulative_before_period": -1.12,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -8.6,
       "cumulative_to_period": -9.88,
-      "cumulative_before_period": -1.28
+      "cumulative_before_period": -1.28,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -77933,13 +78099,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -10.75,
        "cumulative_before_period": -9.31,
-       "value": -1.44
+       "value": -1.44,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -12.32,
        "cumulative_before_period": -9.88,
-       "value": -2.44
+       "value": -2.44,
+       "cumulative_fell": true
       }
      }
     },
@@ -77960,13 +78128,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -1.44,
       "cumulative_to_period": -10.75,
-      "cumulative_before_period": -9.31
+      "cumulative_before_period": -9.31,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -2.44,
       "cumulative_to_period": -12.32,
-      "cumulative_before_period": -9.88
+      "cumulative_before_period": -9.88,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -78241,13 +78411,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -8.01,
        "cumulative_before_period": -2.14,
-       "value": -5.87
+       "value": -5.87,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -8.87,
        "cumulative_before_period": -2.47,
-       "value": -6.4
+       "value": -6.4,
+       "cumulative_fell": true
       }
      }
     },
@@ -78268,13 +78440,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -5.87,
       "cumulative_to_period": -8.01,
-      "cumulative_before_period": -2.14
+      "cumulative_before_period": -2.14,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -6.4,
       "cumulative_to_period": -8.87,
-      "cumulative_before_period": -2.47
+      "cumulative_before_period": -2.47,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -83367,7 +83541,7 @@
     "quarter_label_mubasher": "3Q",
     "year_label_mubasher": "2024",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -83378,28 +83552,33 @@
        "label": "الإيرادات",
        "cumulative_to_period": 2768.03,
        "cumulative_before_period": 6235.95,
-       "value": -3467.92
+       "value": null,
+       "invalid": "التراكمي نزل من 6235.95 إلى 2768.03 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 264.02,
        "cumulative_before_period": 557.98,
-       "value": -293.96
+       "value": -293.96,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 247.85,
        "cumulative_before_period": 493.63,
-       "value": -245.78
+       "value": -245.78,
+       "cumulative_fell": true
       }
      }
     },
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -3467.92,
+      "value": null,
       "cumulative_to_period": 2768.03,
-      "cumulative_before_period": 6235.95
+      "cumulative_before_period": 6235.95,
+      "derived_value_rejected": -3467.92,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -83411,13 +83590,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -293.96,
       "cumulative_to_period": 264.02,
-      "cumulative_before_period": 557.98
+      "cumulative_before_period": 557.98,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -245.78,
       "cumulative_to_period": 247.85,
-      "cumulative_before_period": 493.63
+      "cumulative_before_period": 493.63,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -83470,7 +83651,8 @@
      "ni_attr": -245.78,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -88619,13 +88801,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 44.0,
        "cumulative_before_period": 97.1,
-       "value": -53.1
+       "value": -53.1,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 48.7,
        "cumulative_before_period": 75.4,
-       "value": -26.7
+       "value": -26.7,
+       "cumulative_fell": true
       }
      }
     },
@@ -88646,13 +88830,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -53.1,
       "cumulative_to_period": 44.0,
-      "cumulative_before_period": 97.1
+      "cumulative_before_period": 97.1,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -26.7,
       "cumulative_to_period": 48.7,
-      "cumulative_before_period": 75.4
+      "cumulative_before_period": 75.4,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -92214,7 +92400,8 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 89.4,
        "cumulative_before_period": 123.1,
-       "value": -33.7
+       "value": -33.7,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
@@ -92244,7 +92431,8 @@
       "value": 75.5,
       "cumulative_to_period": 75.5,
       "cumulative_before_period": 0.0,
-      "source": "disclosure"
+      "source": "disclosure",
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافي الربح",
@@ -94622,7 +94810,7 @@
     "quarter_label_mubasher": "3Q",
     "year_label_mubasher": "2020",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -94633,28 +94821,33 @@
        "label": "الإيرادات",
        "cumulative_to_period": 2346.8,
        "cumulative_before_period": 2633.74,
-       "value": -286.94
+       "value": null,
+       "invalid": "التراكمي نزل من 2633.74 إلى 2346.8 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 137.16,
        "cumulative_before_period": 190.46,
-       "value": -53.3
+       "value": -53.3,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 119.98,
        "cumulative_before_period": 214.25,
-       "value": -94.27
+       "value": -94.27,
+       "cumulative_fell": true
       }
      }
     },
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -286.94,
+      "value": null,
       "cumulative_to_period": 2346.8,
-      "cumulative_before_period": 2633.74
+      "cumulative_before_period": 2633.74,
+      "derived_value_rejected": -286.94,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -94666,13 +94859,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -53.3,
       "cumulative_to_period": 137.16,
-      "cumulative_before_period": 190.46
+      "cumulative_before_period": 190.46,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -94.27,
       "cumulative_to_period": 119.98,
-      "cumulative_before_period": 214.25
+      "cumulative_before_period": 214.25,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -94721,7 +94916,8 @@
      "ni_attr": -94.27,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -97664,7 +97860,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 38.56,
        "cumulative_before_period": 50.78,
-       "value": -12.22
+       "value": -12.22,
+       "cumulative_fell": true
       }
      }
     },
@@ -97691,7 +97888,8 @@
       "label": "صافى الربح",
       "value": -12.22,
       "cumulative_to_period": 38.56,
-      "cumulative_before_period": 50.78
+      "cumulative_before_period": 50.78,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -97772,7 +97970,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": -6.97,
        "cumulative_before_period": 38.56,
-       "value": -45.53
+       "value": -45.53,
+       "cumulative_fell": true
       }
      }
     },
@@ -97799,7 +97998,8 @@
       "label": "صافى الربح",
       "value": -45.53,
       "cumulative_to_period": -6.97,
-      "cumulative_before_period": 38.56
+      "cumulative_before_period": 38.56,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -98885,7 +99085,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 40.12,
        "cumulative_before_period": 52.31,
-       "value": -12.19
+       "value": -12.19,
+       "cumulative_fell": true
       }
      }
     },
@@ -98912,7 +99113,8 @@
       "label": "صافى الربح",
       "value": -12.19,
       "cumulative_to_period": 40.12,
-      "cumulative_before_period": 52.31
+      "cumulative_before_period": 52.31,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -98993,7 +99195,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 33.86,
        "cumulative_before_period": 40.12,
-       "value": -6.26
+       "value": -6.26,
+       "cumulative_fell": true
       }
      }
     },
@@ -99020,7 +99223,8 @@
       "label": "صافى الربح",
       "value": -6.26,
       "cumulative_to_period": 33.86,
-      "cumulative_before_period": 40.12
+      "cumulative_before_period": 40.12,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -99591,7 +99795,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 53.66,
        "cumulative_before_period": 59.63,
-       "value": -5.97
+       "value": -5.97,
+       "cumulative_fell": true
       }
      }
     },
@@ -99618,7 +99823,8 @@
       "label": "صافى الربح",
       "value": -5.97,
       "cumulative_to_period": 53.66,
-      "cumulative_before_period": 59.63
+      "cumulative_before_period": 59.63,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -99998,7 +100204,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 43.74,
        "cumulative_before_period": 65.67,
-       "value": -21.93
+       "value": -21.93,
+       "cumulative_fell": true
       }
      }
     },
@@ -100025,7 +100232,8 @@
       "label": "صافى الربح",
       "value": -21.93,
       "cumulative_to_period": 43.74,
-      "cumulative_before_period": 65.67
+      "cumulative_before_period": 65.67,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -100106,7 +100314,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 14.07,
        "cumulative_before_period": 43.74,
-       "value": -29.67
+       "value": -29.67,
+       "cumulative_fell": true
       }
      }
     },
@@ -100133,7 +100342,8 @@
       "label": "صافى الربح",
       "value": -29.67,
       "cumulative_to_period": 14.07,
-      "cumulative_before_period": 43.74
+      "cumulative_before_period": 43.74,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -100405,7 +100615,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 30.44,
        "cumulative_before_period": 31.5,
-       "value": -1.06
+       "value": -1.06,
+       "cumulative_fell": true
       }
      }
     },
@@ -100432,7 +100643,8 @@
       "label": "صافى الربح",
       "value": -1.06,
       "cumulative_to_period": 30.44,
-      "cumulative_before_period": 31.5
+      "cumulative_before_period": 31.5,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -101541,7 +101753,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": -0.33,
        "cumulative_before_period": -0.01,
-       "value": -0.32
+       "value": -0.32,
+       "cumulative_fell": true
       }
      }
     },
@@ -101568,7 +101781,8 @@
       "label": "صافى الربح",
       "value": -0.32,
       "cumulative_to_period": -0.33,
-      "cumulative_before_period": -0.01
+      "cumulative_before_period": -0.01,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -101946,13 +102160,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -27.48,
        "cumulative_before_period": 1.75,
-       "value": -29.23
+       "value": -29.23,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -37.38,
        "cumulative_before_period": -1.26,
-       "value": -36.12
+       "value": -36.12,
+       "cumulative_fell": true
       }
      }
     },
@@ -101973,13 +102189,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -29.23,
       "cumulative_to_period": -27.48,
-      "cumulative_before_period": 1.75
+      "cumulative_before_period": 1.75,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -36.12,
       "cumulative_to_period": -37.38,
-      "cumulative_before_period": -1.26
+      "cumulative_before_period": -1.26,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -102061,7 +102279,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": -68.78,
        "cumulative_before_period": -37.38,
-       "value": -31.4
+       "value": -31.4,
+       "cumulative_fell": true
       }
      }
     },
@@ -102088,7 +102307,8 @@
       "label": "صافى الربح",
       "value": -31.4,
       "cumulative_to_period": -68.78,
-      "cumulative_before_period": -37.38
+      "cumulative_before_period": -37.38,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -102147,7 +102367,7 @@
     "quarter_label_mubasher": "4Q",
     "year_label_mubasher": "2017",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -102158,7 +102378,8 @@
        "label": "الإيرادات",
        "cumulative_to_period": 269.74,
        "cumulative_before_period": 361.71,
-       "value": -91.97
+       "value": null,
+       "invalid": "التراكمي نزل من 361.71 إلى 269.74 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
@@ -102177,9 +102398,11 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -91.97,
+      "value": null,
       "cumulative_to_period": 269.74,
-      "cumulative_before_period": 361.71
+      "cumulative_before_period": 361.71,
+      "derived_value_rejected": -91.97,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -102247,7 +102470,8 @@
     "legacy_invalid": true,
     "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
     "cum_unreliable": true,
-    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2018-01-01",
@@ -102357,13 +102581,15 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -1.66,
        "cumulative_before_period": -1.46,
-       "value": -0.2
+       "value": -0.2,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": -26.95,
        "cumulative_before_period": -11.62,
-       "value": -15.33
+       "value": -15.33,
+       "cumulative_fell": true
       }
      }
     },
@@ -102384,13 +102610,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -0.2,
       "cumulative_to_period": -1.66,
-      "cumulative_before_period": -1.46
+      "cumulative_before_period": -1.46,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -15.33,
       "cumulative_to_period": -26.95,
-      "cumulative_before_period": -11.62
+      "cumulative_before_period": -11.62,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -103257,7 +103485,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 18.57,
        "cumulative_before_period": 22.99,
-       "value": -4.42
+       "value": -4.42,
+       "cumulative_fell": true
       }
      }
     },
@@ -103284,7 +103513,8 @@
       "label": "صافى الربح",
       "value": -4.42,
       "cumulative_to_period": 18.57,
-      "cumulative_before_period": 22.99
+      "cumulative_before_period": 22.99,
+      "cumulative_fell": true
      },
      "eps": {
       "label": null,
@@ -107151,7 +107381,8 @@
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 43.07,
        "cumulative_before_period": 76.29,
-       "value": -33.22
+       "value": -33.22,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
@@ -107178,7 +107409,8 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -33.22,
       "cumulative_to_period": 43.07,
-      "cumulative_before_period": 76.29
+      "cumulative_before_period": 76.29,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
@@ -107459,7 +107691,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 10.19,
        "cumulative_before_period": 15.22,
-       "value": -5.03
+       "value": -5.03,
+       "cumulative_fell": true
       }
      }
     },
@@ -107486,7 +107719,8 @@
       "label": "صافى الربح",
       "value": -5.03,
       "cumulative_to_period": 10.19,
-      "cumulative_before_period": 15.22
+      "cumulative_before_period": 15.22,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -113645,7 +113879,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 914.24,
        "cumulative_before_period": 2947.98,
-       "value": -2033.74
+       "value": -2033.74,
+       "cumulative_fell": true
       }
      }
     },
@@ -113672,7 +113907,8 @@
       "label": "صافى الربح",
       "value": -2033.74,
       "cumulative_to_period": 914.24,
-      "cumulative_before_period": 2947.98
+      "cumulative_before_period": 2947.98,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -115677,7 +115913,7 @@
     "quarter_label_mubasher": "2Q",
     "year_label_mubasher": "2025",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -115688,28 +115924,33 @@
        "label": "الإيرادات",
        "cumulative_to_period": 499.43,
        "cumulative_before_period": 59391.53,
-       "value": -58892.1
+       "value": null,
+       "invalid": "التراكمي نزل من 59391.53 إلى 499.43 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": -766.64,
        "cumulative_before_period": 6503.87,
-       "value": -7270.51
+       "value": -7270.51,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 2173.36,
        "cumulative_before_period": 4146.41,
-       "value": -1973.05
+       "value": -1973.05,
+       "cumulative_fell": true
       }
      }
     },
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -58892.1,
+      "value": null,
       "cumulative_to_period": 499.43,
-      "cumulative_before_period": 59391.53
+      "cumulative_before_period": 59391.53,
+      "derived_value_rejected": -58892.1,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -115721,13 +115962,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -7270.51,
       "cumulative_to_period": -766.64,
-      "cumulative_before_period": 6503.87
+      "cumulative_before_period": 6503.87,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -1973.05,
       "cumulative_to_period": 2173.36,
-      "cumulative_before_period": 4146.41
+      "cumulative_before_period": 4146.41,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -115777,7 +116020,8 @@
      "ni_attr": -1973.05,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2025-01-01",
@@ -120891,7 +121135,7 @@
     "quarter_label_mubasher": "2Q",
     "year_label_mubasher": "2016",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -120902,28 +121146,33 @@
        "label": "الإيرادات",
        "cumulative_to_period": 84.61,
        "cumulative_before_period": 95.49,
-       "value": -10.88
+       "value": null,
+       "invalid": "التراكمي نزل من 95.49 إلى 84.61 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 14.61,
        "cumulative_before_period": 19.92,
-       "value": -5.31
+       "value": -5.31,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 13.17,
        "cumulative_before_period": 21.83,
-       "value": -8.66
+       "value": -8.66,
+       "cumulative_fell": true
       }
      }
     },
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -10.88,
+      "value": null,
       "cumulative_to_period": 84.61,
-      "cumulative_before_period": 95.49
+      "cumulative_before_period": 95.49,
+      "derived_value_rejected": -10.88,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -120935,13 +121184,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -5.31,
       "cumulative_to_period": 14.61,
-      "cumulative_before_period": 19.92
+      "cumulative_before_period": 19.92,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -8.66,
       "cumulative_to_period": 13.17,
-      "cumulative_before_period": 21.83
+      "cumulative_before_period": 21.83,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -120993,7 +121244,8 @@
      "ni_attr": -8.66,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2016-01-01",
@@ -122567,7 +122819,7 @@
     "quarter_label_mubasher": "2Q",
     "year_label_mubasher": "2020",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -122578,7 +122830,8 @@
        "label": "الإيرادات",
        "cumulative_to_period": 137.96,
        "cumulative_before_period": 152.33,
-       "value": -14.37
+       "value": null,
+       "invalid": "التراكمي نزل من 152.33 إلى 137.96 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
@@ -122590,16 +122843,19 @@
        "label": "صافى الربح",
        "cumulative_to_period": 29.75,
        "cumulative_before_period": 30.34,
-       "value": -0.59
+       "value": -0.59,
+       "cumulative_fell": true
       }
      }
     },
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -14.37,
+      "value": null,
       "cumulative_to_period": 137.96,
-      "cumulative_before_period": 152.33
+      "cumulative_before_period": 152.33,
+      "derived_value_rejected": -14.37,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -122617,7 +122873,8 @@
       "label": "صافى الربح",
       "value": -0.59,
       "cumulative_to_period": 29.75,
-      "cumulative_before_period": 30.34
+      "cumulative_before_period": 30.34,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -122669,7 +122926,8 @@
      "ni_attr": -0.59,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2020-01-01",
@@ -122678,7 +122936,7 @@
     "quarter_label_mubasher": "3Q",
     "year_label_mubasher": "2020",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -122689,28 +122947,33 @@
        "label": "الإيرادات",
        "cumulative_to_period": 134.55,
        "cumulative_before_period": 137.96,
-       "value": -3.41
+       "value": null,
+       "invalid": "التراكمي نزل من 137.96 إلى 134.55 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 37.15,
        "cumulative_before_period": 38.34,
-       "value": -1.19
+       "value": -1.19,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 29.18,
        "cumulative_before_period": 29.75,
-       "value": -0.57
+       "value": -0.57,
+       "cumulative_fell": true
       }
      }
     },
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -3.41,
+      "value": null,
       "cumulative_to_period": 134.55,
-      "cumulative_before_period": 137.96
+      "cumulative_before_period": 137.96,
+      "derived_value_rejected": -3.41,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -122722,13 +122985,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -1.19,
       "cumulative_to_period": 37.15,
-      "cumulative_before_period": 38.34
+      "cumulative_before_period": 38.34,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -0.57,
       "cumulative_to_period": 29.18,
-      "cumulative_before_period": 29.75
+      "cumulative_before_period": 29.75,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -122780,7 +123045,8 @@
      "ni_attr": -0.57,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -122875,7 +123141,7 @@
     "quarter_label_mubasher": "2Q",
     "year_label_mubasher": "2021",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -122886,7 +123152,8 @@
        "label": "الإيرادات",
        "cumulative_to_period": 170.67,
        "cumulative_before_period": 178.65,
-       "value": -7.98
+       "value": null,
+       "invalid": "التراكمي نزل من 178.65 إلى 170.67 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
@@ -122905,9 +123172,11 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -7.98,
+      "value": null,
       "cumulative_to_period": 170.67,
-      "cumulative_before_period": 178.65
+      "cumulative_before_period": 178.65,
+      "derived_value_rejected": -7.98,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -122977,7 +123246,8 @@
      "ni_attr": 2.43,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -123405,7 +123675,7 @@
     "quarter_label_mubasher": "3Q",
     "year_label_mubasher": "2022",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -123416,28 +123686,33 @@
        "label": "الإيرادات",
        "cumulative_to_period": 260.77,
        "cumulative_before_period": 549.11,
-       "value": -288.34
+       "value": null,
+       "invalid": "التراكمي نزل من 549.11 إلى 260.77 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 109.58,
        "cumulative_before_period": 246.2,
-       "value": -136.62
+       "value": -136.62,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 63.65,
        "cumulative_before_period": 143.45,
-       "value": -79.8
+       "value": -79.8,
+       "cumulative_fell": true
       }
      }
     },
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -288.34,
+      "value": null,
       "cumulative_to_period": 260.77,
-      "cumulative_before_period": 549.11
+      "cumulative_before_period": 549.11,
+      "derived_value_rejected": -288.34,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -123449,13 +123724,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -136.62,
       "cumulative_to_period": 109.58,
-      "cumulative_before_period": 246.2
+      "cumulative_before_period": 246.2,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -79.8,
       "cumulative_to_period": 63.65,
-      "cumulative_before_period": 143.45
+      "cumulative_before_period": 143.45,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -123507,7 +123784,8 @@
      "ni_attr": -79.8,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2022-01-01",
@@ -124132,7 +124410,7 @@
     "quarter_label_mubasher": "2Q",
     "year_label_mubasher": "2024",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -124143,28 +124421,33 @@
        "label": "الإيرادات",
        "cumulative_to_period": 150.4,
        "cumulative_before_period": 180.28,
-       "value": -29.88
+       "value": null,
+       "invalid": "التراكمي نزل من 180.28 إلى 150.4 — الطرح غير صالح"
       },
       "operating_profit": {
        "label": "الدخل من العمليات التشغيلية",
        "cumulative_to_period": 42.55,
        "cumulative_before_period": 50.68,
-       "value": -8.13
+       "value": -8.13,
+       "cumulative_fell": true
       },
       "net_income": {
        "label": "صافى الربح",
        "cumulative_to_period": 40.44,
        "cumulative_before_period": 62.61,
-       "value": -22.17
+       "value": -22.17,
+       "cumulative_fell": true
       }
      }
     },
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": -29.88,
+      "value": null,
       "cumulative_to_period": 150.4,
-      "cumulative_before_period": 180.28
+      "cumulative_before_period": 180.28,
+      "derived_value_rejected": -29.88,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
@@ -124176,13 +124459,15 @@
       "label": "الدخل من العمليات التشغيلية",
       "value": -8.13,
       "cumulative_to_period": 42.55,
-      "cumulative_before_period": 50.68
+      "cumulative_before_period": 50.68,
+      "cumulative_fell": true
      },
      "net_income": {
       "label": "صافى الربح",
       "value": -22.17,
       "cumulative_to_period": 40.44,
-      "cumulative_before_period": 62.61
+      "cumulative_before_period": 62.61,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
@@ -124234,7 +124519,8 @@
      "ni_attr": -22.17,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -124266,7 +124552,8 @@
        "label": "صافى الربح",
        "cumulative_to_period": 36.08,
        "cumulative_before_period": 40.44,
-       "value": -4.36
+       "value": -4.36,
+       "cumulative_fell": true
       }
      }
     },
@@ -124293,7 +124580,8 @@
       "label": "صافى الربح",
       "value": -4.36,
       "cumulative_to_period": 36.08,
-      "cumulative_before_period": 40.44
+      "cumulative_before_period": 40.44,
+      "cumulative_fell": true
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",

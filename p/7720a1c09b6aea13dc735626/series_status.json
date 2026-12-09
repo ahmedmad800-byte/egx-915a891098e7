@@ -267,21 +267,13 @@
      "period": "2023-09-30",
      "kind": "outlier",
      "revenue": 59980.27,
-     "year_median": 6843.85,
-     "ratio": 8.764,
-     "why": "بعيد عن وسيط سنته 8.76× — شاذ ومحتاج تفسير"
-    },
-    {
-     "period": "2023-12-31",
-     "kind": "impossible_number",
-     "revenue": -46593.65,
-     "year_median": 6843.85,
-     "why": "إيراد سالب — مستحيل حسابيًا"
+     "year_median": 7294.42,
+     "ratio": 8.223,
+     "why": "بعيد عن وسيط سنته 8.22× — شاذ ومحتاج تفسير"
     }
    ],
    "sub_reasons": [
-    "ربع شاذ: 2023-09-30 (outlier)",
-    "ربع شاذ: 2023-12-31 (impossible_number)"
+    "ربع شاذ: 2023-09-30 (outlier)"
    ],
    "annual_verified": false
   },
@@ -366,13 +358,6 @@
      "why": "بعيد عن وسيط سنته 0.25× — شاذ ومحتاج تفسير"
     },
     {
-     "period": "2018-12-31",
-     "kind": "impossible_number",
-     "revenue": -834.6,
-     "year_median": 1612.25,
-     "why": "إيراد سالب — مستحيل حسابيًا"
-    },
-    {
      "period": "2021-09-30",
      "kind": "outlier",
      "revenue": 618.37,
@@ -383,7 +368,6 @@
    ],
    "sub_reasons": [
     "ربع شاذ: 2016-09-30 (outlier)",
-    "ربع شاذ: 2018-12-31 (impossible_number)",
     "ربع شاذ: 2021-09-30 (outlier)"
    ],
    "annual_verified": false
@@ -601,7 +585,7 @@
    "annual_verified": false
   },
   "MFPC": {
-   "status": "annual_verified_series_corrupt",
+   "status": "verified",
    "checks": [
     {
      "fy": "FY2025",
@@ -664,26 +648,8 @@
      "reason": "net_gt_gross: «أرباح فروق ترجمة أرصدة بعملات أجنبية» 9,244.69 رفعت الربح قبل الضريبة — بند ترجمة عملات، مش بيع أصل ولا إعادة تقييم"
     }
    ],
-   "anomalies": [
-    {
-     "period": "2020-09-30",
-     "kind": "impossible_number",
-     "revenue": -1919.19,
-     "year_median": 1800.22,
-     "why": "إيراد سالب — مستحيل حسابيًا"
-    },
-    {
-     "period": "2023-12-31",
-     "kind": "impossible_number",
-     "revenue": -7283.22,
-     "year_median": 4078.26,
-     "why": "إيراد سالب — مستحيل حسابيًا"
-    }
-   ],
-   "sub_reasons": [
-    "ربع شاذ: 2020-09-30 (impossible_number)",
-    "ربع شاذ: 2023-12-31 (impossible_number)"
-   ],
+   "anomalies": [],
+   "sub_reasons": [],
    "annual_verified": true
   },
   "MILS": {
@@ -709,24 +675,25 @@
    "checks": [],
    "anomalies": [
     {
+     "period": "2017-06-30",
+     "kind": "outlier",
+     "revenue": 21.5,
+     "year_median": 66.24,
+     "ratio": 0.325,
+     "why": "بعيد عن وسيط سنته 0.32× — شاذ ومحتاج تفسير"
+    },
+    {
      "period": "2017-09-30",
      "kind": "outlier",
      "revenue": 273.97,
-     "year_median": 43.87,
-     "ratio": 6.245,
-     "why": "بعيد عن وسيط سنته 6.25× — شاذ ومحتاج تفسير"
-    },
-    {
-     "period": "2017-12-31",
-     "kind": "impossible_number",
-     "revenue": -91.97,
-     "year_median": 43.87,
-     "why": "إيراد سالب — مستحيل حسابيًا"
+     "year_median": 66.24,
+     "ratio": 4.136,
+     "why": "بعيد عن وسيط سنته 4.14× — شاذ ومحتاج تفسير"
     }
    ],
    "sub_reasons": [
-    "ربع شاذ: 2017-09-30 (outlier)",
-    "ربع شاذ: 2017-12-31 (impossible_number)"
+    "ربع شاذ: 2017-06-30 (outlier)",
+    "ربع شاذ: 2017-09-30 (outlier)"
    ],
    "annual_verified": false
   },
@@ -759,16 +726,6 @@
      "sum": 1244.89,
      "printed": 1244.89,
      "diff": 0.0,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": null
-    },
-    {
-     "fy": "FY2024",
-     "item": "revenue",
-     "sum": 14308.15,
-     "printed": 14308.16,
-     "diff": -0.01,
      "state": "match",
      "basis": "sum_of_quarters",
      "reason": null
@@ -826,13 +783,6 @@
    ],
    "anomalies": [
     {
-     "period": "2024-09-30",
-     "kind": "impossible_number",
-     "revenue": -3467.92,
-     "year_median": 6235.95,
-     "why": "إيراد سالب — مستحيل حسابيًا"
-    },
-    {
      "period": "2025-06-30",
      "kind": "outlier",
      "revenue": 1740.91,
@@ -842,7 +792,6 @@
     }
    ],
    "sub_reasons": [
-    "ربع شاذ: 2024-09-30 (impossible_number)",
     "ربع شاذ: 2025-06-30 (outlier)"
    ],
    "annual_verified": true
@@ -862,7 +811,7 @@
    "annual_verified": false
   },
   "ORWE": {
-   "status": "corrupt_anomalous_quarter",
+   "status": "internally_consistent_unverified",
    "checks": [
     {
      "fy": "FY2025",
@@ -883,26 +832,8 @@
      "reason": "المرساة من عمود المصدر نفسه — تحقق دائري"
     }
    ],
-   "anomalies": [
-    {
-     "period": "2020-03-31",
-     "kind": "outlier",
-     "revenue": 2268.19,
-     "year_median": 365.55,
-     "ratio": 6.205,
-     "why": "بعيد عن وسيط سنته 6.2× — شاذ ومحتاج تفسير"
-    },
-    {
-     "period": "2020-09-30",
-     "kind": "impossible_number",
-     "revenue": -286.94,
-     "year_median": 365.55,
-     "why": "إيراد سالب — مستحيل حسابيًا"
-    }
-   ],
+   "anomalies": [],
    "sub_reasons": [
-    "ربع شاذ: 2020-03-31 (outlier)",
-    "ربع شاذ: 2020-09-30 (impossible_number)",
     "FY2025 gross_profit: circular",
     "FY2024 gross_profit: circular"
    ],
@@ -957,27 +888,8 @@
   "SWDY": {
    "status": "basis_unconfirmed",
    "checks": [],
-   "anomalies": [
-    {
-     "period": "2025-06-30",
-     "kind": "impossible_number",
-     "revenue": -58892.1,
-     "year_median": 70366.47,
-     "why": "إيراد سالب — مستحيل حسابيًا"
-    },
-    {
-     "period": "2025-09-30",
-     "kind": "outlier",
-     "revenue": 199208.24,
-     "year_median": 70366.47,
-     "ratio": 2.831,
-     "why": "بعيد عن وسيط سنته 2.83× — شاذ ومحتاج تفسير"
-    }
-   ],
-   "sub_reasons": [
-    "ربع شاذ: 2025-06-30 (impossible_number)",
-    "ربع شاذ: 2025-09-30 (outlier)"
-   ],
+   "anomalies": [],
+   "sub_reasons": [],
    "annual_verified": false
   },
   "TMGH": {
@@ -992,100 +904,43 @@
    "checks": [],
    "anomalies": [
     {
-     "period": "2016-06-30",
-     "kind": "impossible_number",
-     "revenue": -10.88,
-     "year_median": 85.11,
-     "why": "إيراد سالب — مستحيل حسابيًا"
-    },
-    {
-     "period": "2020-06-30",
-     "kind": "impossible_number",
-     "revenue": -14.37,
-     "year_median": -3.41,
-     "why": "إيراد سالب — مستحيل حسابيًا"
-    },
-    {
-     "period": "2020-09-30",
-     "kind": "impossible_number",
-     "revenue": -3.41,
-     "year_median": -3.41,
-     "why": "إيراد سالب — مستحيل حسابيًا"
-    },
-    {
-     "period": "2021-06-30",
-     "kind": "impossible_number",
-     "revenue": -7.98,
-     "year_median": 101.41,
-     "why": "إيراد سالب — مستحيل حسابيًا"
-    },
-    {
      "period": "2021-09-30",
      "kind": "outlier",
      "revenue": 24.17,
-     "year_median": 101.41,
-     "ratio": 0.238,
-     "why": "بعيد عن وسيط سنته 0.24× — شاذ ومحتاج تفسير"
+     "year_median": 178.65,
+     "ratio": 0.135,
+     "why": "بعيد عن وسيط سنته 0.14× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2021-12-31",
      "kind": "outlier",
      "revenue": 572.68,
-     "year_median": 101.41,
-     "ratio": 5.647,
-     "why": "بعيد عن وسيط سنته 5.65× — شاذ ومحتاج تفسير"
-    },
-    {
-     "period": "2022-09-30",
-     "kind": "impossible_number",
-     "revenue": -288.34,
-     "year_median": 274.56,
-     "why": "إيراد سالب — مستحيل حسابيًا"
+     "year_median": 178.65,
+     "ratio": 3.206,
+     "why": "بعيد عن وسيط سنته 3.21× — شاذ ومحتاج تفسير"
     },
     {
      "period": "2022-12-31",
      "kind": "outlier",
      "revenue": 792.5,
-     "year_median": 274.56,
+     "year_median": 274.61,
      "ratio": 2.886,
      "why": "بعيد عن وسيط سنته 2.89× — شاذ ومحتاج تفسير"
-    },
-    {
-     "period": "2024-06-30",
-     "kind": "impossible_number",
-     "revenue": -29.88,
-     "year_median": 106.91,
-     "why": "إيراد سالب — مستحيل حسابيًا"
     },
     {
      "period": "2024-09-30",
      "kind": "outlier",
      "revenue": 33.53,
-     "year_median": 106.91,
-     "ratio": 0.314,
-     "why": "بعيد عن وسيط سنته 0.31× — شاذ ومحتاج تفسير"
-    },
-    {
-     "period": "2024-12-31",
-     "kind": "outlier",
-     "revenue": 417.14,
-     "year_median": 106.91,
-     "ratio": 3.902,
-     "why": "بعيد عن وسيط سنته 3.9× — شاذ ومحتاج تفسير"
+     "year_median": 180.28,
+     "ratio": 0.186,
+     "why": "بعيد عن وسيط سنته 0.19× — شاذ ومحتاج تفسير"
     }
    ],
    "sub_reasons": [
-    "ربع شاذ: 2016-06-30 (impossible_number)",
-    "ربع شاذ: 2020-06-30 (impossible_number)",
-    "ربع شاذ: 2020-09-30 (impossible_number)",
-    "ربع شاذ: 2021-06-30 (impossible_number)",
     "ربع شاذ: 2021-09-30 (outlier)",
     "ربع شاذ: 2021-12-31 (outlier)",
-    "ربع شاذ: 2022-09-30 (impossible_number)",
     "ربع شاذ: 2022-12-31 (outlier)",
-    "ربع شاذ: 2024-06-30 (impossible_number)",
-    "ربع شاذ: 2024-09-30 (outlier)",
-    "ربع شاذ: 2024-12-31 (outlier)"
+    "ربع شاذ: 2024-09-30 (outlier)"
    ],
    "annual_verified": false
   }
