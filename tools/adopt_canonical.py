@@ -1,0 +1,64 @@
+"""اعتماد السلسلة الكانونية: نسخة واحدة من وكيل البيانات، بهاش بيتحقق.
+
+قاعدة 9 ديسمبر 2026: السلسلة نسخة واحدة. التطبيق يقرأ الكانوني، وسلسلته القديمة تتشال.
+الصف غير الصالح (row_usable=no) ميدخلش أي حساب، والسهم نفسه يفضل شغال بصفوفه السليمة.
+"""
+import csv, hashlib, json, os, sys, collections
+
+BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
+SRC = '/downloads/quarterly_series_canonical-579e849f.csv'
+EXPECTED = '9268aa30767b8850'
+
+def sha(path):
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()
+
+h = sha(SRC)
+if not h.startswith(EXPECTED):
+    raise SystemExit('فشل: هاش الكانوني مش مطابق. متوقع %s وطلع %s' % (EXPECTED, h[:16]))
+
+old = json.load(open(os.path.join(BASE, 'quarterly_all.json'), encoding='utf-8'))
+meta = {t: {k: o.get(k) for k in ('fiscal_year_end_month', 'fiscal_year_end_source', 'source', 'annual_override')} for t, o in old.items()}
+
+rows = list(csv.DictReader(open(SRC, encoding='utf-8')))
+num = lambda x: (float(x) if x not in (None, '', 'None') else None)
+out = {'__meta__': {'canonical': True, 'sha256': h, 'rows': len(rows), 'at': '2026-12-09',
+                    'source_file': os.path.basename(SRC),
+                    'rule': 'الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة.'}}
+for r in rows:
+    t = r['ticker']
+    o = out.setdefault(t, dict(meta.get(t) or {}, ticker=t, periods=[]))
+    ki = {}
+    for col, key in (('revenue_m', 'revenue'), ('gross_profit_m', 'gross_profit'),
+                     ('operating_profit_m', 'operating_profit'), ('net_income_m', 'net_income'), ('eps', 'eps')):
+        v = num(r.get(col))
+        if v is not None:
+            ki[key] = {'value': v, 'source': 'canonical'}
+    o['periods'].append({
+        'period_end': r['period_end'], 'months': 3,
+        'quarter_label_mubasher': r.get('quarter_label_mubasher'),
+        'status': r.get('status_mubasher') or 'reported',
+        'column_kind': 'three_months' if (r.get('status_mubasher') == 'reported') else 'cumulative',
+        'row_usable': (r.get('row_usable') or '').strip().lower() == 'yes',
+        'row_note': r.get('row_note') or None,
+        'revenue_cumulative_to': num(r.get('revenue_cumulative_to')),
+        'revenue_cumulative_before': num(r.get('revenue_cumulative_before')),
+        'depreciation_m': num(r.get('depreciation_m')),
+        'disclosure_pdf': r.get('disclosure_pdf') or None,
+        'key_items': ki,
+    })
+for t, o in out.items():
+    if t == '__meta__':
+        continue
+    o['periods'].sort(key=lambda p: p['period_end'])
+    o['canonical_rows'] = len(o['periods'])
+    o['canonical_unusable'] = sum(1 for p in o['periods'] if not p['row_usable'])
+
+legacy = os.path.join(BASE, 'quarterly_all_legacy.json')
+if not os.path.exists(legacy):
+    json.dump(old, open(legacy, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(BASE, 'quarterly_all.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+c = collections.Counter()
+for t, o in out.items():
+    if t != '__meta__':
+        c['rows'] += len(o['periods']); c['unusable'] += o['canonical_unusable']
+print('adopted canonical', h[:16], dict(c), 'tickers', len(out) - 1)

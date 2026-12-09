@@ -23,6 +23,8 @@ out = {'at': '2026-12-09', 'rule': 'TTM = آخر 4 أرباع مقابل الـ4
 counts = collections.Counter()
 for t, o in Q.items():
     ps = sorted([p for p in (o.get('periods') or []) if p.get('months') == 3], key=lambda p: p['period_end'])
+    if any(p.get('row_usable') is False for p in ps):
+        pass
     ends = [p['period_end'] for p in ps]
     dup = len(ends) != len(set(ends))
     # تداخل: فترتين بينهم أقل من 3 شهور
@@ -36,6 +38,7 @@ for t, o in Q.items():
         if m < 3:
             overlap = True
     last8 = ps[-8:]
+    unusable = [p['period_end'] for p in last8 if p.get('row_usable') is False]
     rec = {'periods': len(ps), 'last': ends[-1] if ends else None, 'duplicate_periods': dup, 'overlapping': overlap}
     # لازم الأرباع التمانية تكون متتالية فعلًا: أي فجوة أكبر من 3 شهور = ربع ناقص
     gap = False
@@ -46,8 +49,12 @@ for t, o in Q.items():
             gap = True
     complete = len(last8) == 8 and not gap and all(qval(p, 'net_income') is not None and qval(p, 'operating_profit') is not None for p in last8)
     rec['gap_in_last8'] = gap
+    rec['unusable_rows'] = unusable
     if overlap:
         rec['state'] = 'unavailable_overlap'
+    elif unusable:
+        rec['state'] = 'unavailable_unusable_rows'
+        rec['missing_note'] = 'صفوف row_usable=no جوه النافذة: ' + ', '.join(unusable)
     elif not complete:
         rec['state'] = 'unavailable_missing_quarters'
         rec['missing_note'] = 'أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب' if gap or len(last8) < 8 else 'بند ناقص في أحد الأرباع'

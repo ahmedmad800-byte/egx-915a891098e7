@@ -1224,7 +1224,9 @@ function ttmOf(tk){
  const v=(p,k)=>{const x=((p.key_items||{})[k]||{}).value;return (typeof x==='number')?x:null};
  const sum=(arr,k)=>arr.reduce((a,p)=>{const x=v(p,k);return a+(x==null?0:x)},0);
  const rec={ok:false,why:''};
+ const _bad=l8.filter(p=>p.row_usable===false).map(p=>p.period_end);
  if(overlap){rec.why='فترات متداخلة — TTM مستحيل'}
+ else if(_bad.length){rec.why='ربع غير صالح في النافذة ('+_bad.join('، ')+') — مفيش تعويض بربع تاني'}
  else if(l8.length<8||gap){rec.why='أرباع ناقصة أو مش متتالية — TTM مش قابل للحساب'}
  else if(l8.some(p=>v(p,'net_income')==null||v(p,'operating_profit')==null)){rec.why='بند ناقص في أحد الأرباع'}
  else{const cur=l8.slice(4),prev=l8.slice(0,4);

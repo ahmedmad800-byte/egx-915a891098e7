@@ -116,10 +116,11 @@ def main():
         return sorted([p for p in ps if p.get('months') == 3], key=lambda p: p['period_end'])[-8:]
 
     rows = []
-    for t in sorted(Q):
+    for t in sorted(k for k in Q if not str(k).startswith('__')):
         o = Q[t]
         ps = [p for p in (o.get('periods') or []) if p and p.get('months') == 3]
-        an = anomalies(ps)
+        # الصف row_usable=no ميدخلش الحارس: رقم مستحيل معروف مش اكتشاف جديد
+        an = anomalies([p for p in ps if p.get('row_usable') is not False])
         res = []
         for fy in (pub.get(t) or []):
             for k, printed in (fy.get('items') or {}).items():
@@ -129,6 +130,9 @@ def main():
                     continue
                 s, ok = 0.0, True
                 for p in ps:
+                    if p.get('row_usable') is False:
+                        ok = False
+                        break
                     if p.get('column_kind') == 'period_unknown':
                         ok = False
                         break
@@ -226,6 +230,7 @@ def main():
         v['annual_verified'] = any(c['state'] in ('match', 'explained') for c in (v.get('checks') or [])) and not any(
             c['state'] in ('unexplained', 'circular') for c in (v.get('checks') or []))
     total = len(out['tickers'])
+    out['series_source'] = ((Q.get('__meta__') or {}).get('sha256') or 'legacy')
     if total != 32:
         raise SystemExit('التحقق فشل: عدد الأسهم ' + str(total) + ' مش 32 — كل سهم لازم يكون في خانة واحدة')
     out['total_tickers'] = total

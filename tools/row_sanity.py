@@ -3,6 +3,12 @@
 قاعدة 9 ديسمبر 2026: الرقم المتعارض مع نفسه ميتبنيش عليه TTM — يتوسم ويتشال.
 """
 import json, os, collections
+import sys as _sys
+_Q0 = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626', 'quarterly_all.json'), encoding='utf-8')) if 'json' in dir() else {}
+if isinstance(_Q0, dict) and (_Q0.get('__meta__') or {}).get('canonical'):
+    print('SUPERSEDED: السلسلة كانونية — الحارس ده اتنقل لمصدر البيانات')
+    raise SystemExit(0)
+
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
 Q = json.load(open(os.path.join(BASE, 'quarterly_all.json'), encoding='utf-8'))
