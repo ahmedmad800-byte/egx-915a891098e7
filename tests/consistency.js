@@ -30,7 +30,7 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     S.lots.push({tk,date:'2026-05-01',qty:q,rem:q,price:px(tk)/0.93,fee:0})});
   S.cash.push({type:'إيداع',date:'2026-05-01',amt:60000});
   RCdirty++;
-  const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],wordSplit:[]};
+  const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],wordSplit:[],atrBad:[],guardHit:[],guardBig:[],guardOver:[]};
   tks.forEach(tk=>{
     const g=reinfGate(tk),x=getRC()[tk]||{},f=addFund(tk),q=qRead(tk);
     if(g&&g.show&&f.state!=='met')out.reinfWhileBroken.push(tk);
@@ -42,6 +42,17 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     if(!RS.ok&&RS.why==='near')out.nearHide.push(tk);
     if(RS.ok&&!(RS.txt&&RS.txt.length))out.rrCells.push(tk+'=empty');
     if(RS.why==='near'&&RS.full.indexOf('نص ATR')<0)out.nearHide.push(tk+':full');
+    /* ATR unit: atrPct must be a percent. tc.atr is in EGP, so atrPct must match tc.atr/price*100,
+       and it must stay in a sane band against the real median daily range. Reading tc.atr as a
+       percent (the bug fixed 9 Dec) makes atrPct equal tc.atr and blows this assertion. */
+    const h30=(S.hist[tk]||[]).filter(z=>z.c>0).slice(-30);
+    const rng=h30.filter(z=>isN(z.h)&&isN(z.l)&&z.c>0).map(z=>(z.h-z.l)/z.c*100).sort((a,b)=>a-b);
+    const med=rng.length?(rng.length%2?rng[rng.length>>1]:(rng[(rng.length>>1)-1]+rng[rng.length>>1])/2):null;
+    const ap=atrPct(tk),tc=x.tc||{};
+    if(med&&ap){const ratio=ap/med;if(ratio<1/3||ratio>3)out.atrBad.push(tk+' ratio '+ratio.toFixed(2));
+      if(isN(tc.atr)&&tc.atr>0){const conv=tc.atr/px(tk)*100;if(Math.abs(ap-conv)>0.15*Math.max(ap,conv))out.atrBad.push(tk+' not percent ('+ap.toFixed(2)+' vs '+conv.toFixed(2)+')')}}
+    else out.atrBad.push(tk+' no atr');
+    const og=opGuard(tk);if(og.known){if(og.hit)out.guardHit.push(tk);if(og.bigMargin)out.guardBig.push(tk);if(og.over20)out.guardOver.push(tk)}
     const vw=verdictWord(tk),d6=decSix(tk);
     if(vw.dw&&d6.t!==vw.dw)out.wordSplit.push(tk+':'+d6.t+'/'+vw.dw);
     if(vw.dw&&(!vw.note||vw.note.indexOf('القرار التحليلي')<0))out.wordSplit.push(tk+':note');
@@ -62,8 +73,12 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
  ok('6 review level equals the effective stop',res.levelMismatch.length===0,res.levelMismatch);
  ok('7 a broken financial condition states its numbers',res.brokenNoNumbers.length===0,res.brokenNoNumbers);
  ok('8 no page error',PAGEERR.length===0,PAGEERR.slice(0,2));
- ok('9 MFPC reward/risk is shown as "غير متاح" (stop nearer than half ATR)',res.nearHide.indexOf('MFPC')>=0,res.nearHide.filter(x=>x.indexOf(':')<0).length+' names hidden');
+ ok('9 reward/risk is "غير متاح" only where the stop really sits inside half a daily ATR',res.nearHide.filter(x=>x.indexOf(':')<0).sort().join(',')==='MFPC,ORWE',res.nearHide);
  ok('10 one decision word per stock (review word yields to the analytical decision)',res.wordSplit.length===0,res.wordSplit);
+ ok('11 ATR is read as a percent, not as the EGP value (unit regression)',res.atrBad.length===0,res.atrBad);
+ ok('12 other-operating-income guard hits exactly MILS and TMGH',res.guardHit.slice().sort().join(',')==='MILS,TMGH',res.guardHit);
+ ok('13 operating margin over 100% is a data note (BONY)',res.guardBig.slice().sort().join(',')==='BONY',res.guardBig);
+ ok('14 the over-20% line lists BONY, FAIT, MILS, TMGH',res.guardOver.slice().sort().join(',')==='BONY,FAIT,MILS,TMGH',res.guardOver);
  console.log('\n'+pass+' passed, '+fails+' failed');
  process.exit(fails?1:0);
 })();

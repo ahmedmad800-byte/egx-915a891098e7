@@ -2052,7 +2052,8 @@ function attnCard(){const o=owned(),T=totals(),cap=(cfg().capStock||30),a=[],R=g
 /* ===== بيانات مالية إضافية (fundamentals.json) ===== */
 window.FUND=null;
 async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fundamentals.json',{cache:'no-store'});if(!r.ok)return;window.FUND=await r.json();try{const r2=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2025.json',{cache:'no-store'});if(r2.ok)window.CMP9M=await r2.json()}catch(e2){}try{const r3=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2026.json',{cache:'no-store'});if(r3.ok)window.CMP9M26=await r3.json()}catch(e3){}try{const r4=await fetch('p/7720a1c09b6aea13dc735626/op_gate.json',{cache:'no-store'});if(r4.ok)window.OPGATE=await r4.json()}catch(e4){}
-  try{const r5=await fetch('p/7720a1c09b6aea13dc735626/quarterly_all.json',{cache:'no-store'});if(r5.ok)window.QALL=await r5.json()}catch(e5){}RC=null;RCkey='';route()}catch(e){}}
+  try{const r5=await fetch('p/7720a1c09b6aea13dc735626/quarterly_all.json',{cache:'no-store'});if(r5.ok)window.QALL=await r5.json()}catch(e5){}
+  try{const r6=await fetch('p/7720a1c09b6aea13dc735626/other_op_income.json',{cache:'no-store'});if(r6.ok)window.OOI=await r6.json()}catch(e6){}RC=null;RCkey='';route()}catch(e){}}
 function fundCard(tk){return finTab(tk)}
 function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const fm=(v,f)=>!FNUM(v)?'—':f=='m'?(Math.abs(v)>=1000?L(fmt(v/1000,1)+' مليار'):L(fmt(v,0)+' مليون')):f=='x'?L(fmt(v,2)+'×'):L(fmt(v,1)+'%');
@@ -2292,14 +2293,31 @@ function _p9end(tk){try{const rs=(window.CMP9M26&&window.CMP9M26.rows)||[];const
    والبنوك التلاتة (ADIB وSAUD وFAIT) «صافي الدخل التشغيلي». أي سهم من غير رقم مقارن
    يمشي على الشرط الخامس: مراجعة مش بيع. OLFI في الملف سنة كاملة فمعلّق ومش مستخدم. */
 /* تعريف الشرط الرابع (قرار أحمد، 9 ديسمبر 2026): رقم مبرشر للربح التشغيلي مش تعريف واحد،
-   فالتعريف بيتكتب على الشرط نفسه. والجارد: إيرادات تشغيلية أخرى > 20% من الربح التشغيلي
-   = تعليم بيانات ومراجعة، مش إشارة سوق. لو الصف مش موجود في الملف، الجارد معلّق مش ناجح. */
+   فالتعريف بيتكتب على الشرط نفسه.
+   الجارد (نسخته النهائية، تصحيح أحمد 9 ديسمبر): إيرادات تشغيلية أخرى **موجبة**، وأكبر من 50% من
+   الربح التشغيلي، والربح التشغيلي موجب، والتشغيلي ≥2% من الإيراد (عشان النسبة على قاعدة صغيرة
+   متبقاش ضجيج). الإيرادات السالبة (مصروف) بتقلّل الربح مش بتضخّمه، فمش داخلة.
+   البنوك (SAUD/ADIB/FAIT) هيكل قوائمهم مختلف: بنستخدم bank_other_income وبنقول إنها على تعريف بنكي.
+   الناتج تعليم بيانات على الشرط، مش إشارة سوق. */
 const OP_DEF='تعريف مبرشر: مجمل الربح + إيرادات تشغيلية أخرى − مصروفات − إهلاك';
-function opGuard(tk){const arr=window.OPGATE||[],r=arr.filter(x=>x&&x.ticker===tk)[0];
- if(!r||!isN(r.other_op_income)||!isN(r.nine_m_2026)||r.nine_m_2026===0)return {known:false,hit:false};
- const sh=r.other_op_income/r.nine_m_2026;
- if(Math.abs(sh)<=0.2)return {known:true,hit:false,sh:sh};
- return {known:true,hit:true,sh:sh,txt:' · تعليم بيانات (مش إشارة سوق): إيرادات تشغيلية أخرى '+fmt(r.other_op_income,2)+' مليون = '+fmt(sh*100,1)+'% من الربح التشغيلي، فتعريف مبرشر مش نضيف على السهم — مراجعة'}}
+function opGuard(tk){const o=(window.OOI&&window.OOI.s)?window.OOI.s[tk]:null;
+ if(!o||!isN(o.value))return {known:false,hit:false,over20:false,bigMargin:false,txt:''};
+ const op=o.op,rev=o.rev,val=o.value,sh=(isN(op)&&op>0)?val/op:null;
+ const baseOK=(isN(op)&&op>0&&isN(rev)&&rev>0&&op/rev>=0.02);
+ const hit=!!(val>0&&sh!=null&&sh>0.5&&baseOK);
+ /* سطر الرقم فوق 20% بيحترم نفس قاعدة القاعدة الصغيرة: POUL 1096% على تشغيلي 9.31 (0.23% من الإيراد) ضجيج مش رقم */
+ const over20=!!(val>0&&sh!=null&&sh>0.2&&baseOK);
+ const bigMargin=!!(isN(op)&&isN(rev)&&rev>0&&op/rev>1);
+ const bank=(o.kind==='bank');
+ const kn=(o.kind==='two_rows')?'صف الإيرادات التشغيلية الأخرى':(o.kind==='bank'?'إيرادات أخرى (تعريف بنكي)':'صافي الإيرادات التشغيلية الأخرى');
+ const head='إيرادات تشغيلية أخرى '+fmt(val,2)+' مليون ('+kn+') = '+(sh==null?'—':fmt(sh*100,1)+'%')+' من الربح التشغيلي '+fmt(op,2)+(isN(rev)?' والإيراد '+fmt(rev,2):'');
+ const txt=hit?(' · تعليم بيانات (مش إشارة سوق): '+head+'، فالربح التشغيلي متضخم — مراجعة'+(bank?' على تعريف بنكي':''))
+  :(bigMargin?(' · تعليم بيانات: هامش تشغيلي '+fmt(op/rev*100,1)+'% (الربح التشغيلي '+fmt(op,2)+' والإيراد '+fmt(rev,2)+') — رقم مستحيل يحتاج تشيك — مراجعة')
+  :(over20?(' · رقم على الشرط: '+head+(bank?' (تعريف بنكي)':'')):''));
+ return {known:true,value:val,sh:sh,hit:hit,over20:over20,bigMargin:bigMargin,bank:bank,period:o.period_end,txt:txt}}
+function opGuardLine(tk){const g=opGuard(tk);if(!g.known||!g.txt)return '';
+ const col=(g.hit||g.bigMargin)?'var(--am)':'var(--line)';
+ return '<div style="margin-top:6px;padding:8px;border:1px solid '+col+';border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.85"><b>الشرط الرابع'+(g.hit||g.bigMargin?' — تعليم بيانات':'')+'</b> · '+L(g.txt.replace(/^ · /,''))+'<br><span style="font-size:10.5px">'+L(OP_DEF)+' · آخر فترة '+L(String(g.period||'').slice(0,10))+' · تعليم بيانات على الشرط، مش إشارة سوق.</span></div></div>'}
 function opOf(tk){const arr=window.OPGATE||[];const r=arr.filter(x=>x&&x.ticker===tk)[0];
  if(!r)return {ok:false,why:'nofile',note:' · مفيش ربح تشغيلي في الملف — مراجعة مش بيع · '+OP_DEF};
  if(tk==='OLFI')return {ok:false,why:'year',note:' · الربح التشغيلي في الملف سنة كاملة مش 9 شهور — معلّق ومش مستخدم · '+OP_DEF};
@@ -2940,7 +2958,7 @@ function cmpCard(tk){
  return '<div class="card" style="margin-top:12px"><div class="h"><span>الأداء المالي · 9M-2026 مقابل 9M-2025</span></div>'
   +(perMismatch?'<div style="margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">تنبيه: الفترتان لا تتطابقان في الموقع أو المدة، فلا تُحسب نسب تغيير. الرقمان معروضان كما هما من المصدر.</div>':'')
   +'<div class="mut" style="margin-bottom:4px;font-size:11px">'+sub+'</div>'
-  +h+rn+qLine(tk)
+  +h+rn+qLine(tk)+opGuardLine(tk)
   +(NOCMP?'<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">'+NOCMP+'</div>':'')
   +(anyEst?'<div class="mut" style="margin-top:4px;font-size:10.5px">* رقم تقديري، أساسه مذكور أسفل البند، ولا يُقرأ التغيير المبني عليه كنمو حقيقي.</div>':'')
   +'<details style="margin-top:6px"><summary class="mut" style="font-size:10.5px;cursor:pointer">تفاصيل الإفصاح الكامل</summary>'+(()=>{const ns=((C26&&C26.rows)||[]).filter(r=>!/restated/i.test(r.period_label||''));if(!ns.length)return '';const nOp=ns.filter(r=>!isN((r.operating_profit||{}).value)).length,nGp=ns.filter(r=>!isN((r.gross_profit||{}).value)).length;return '<div class="mut" style="margin-top:6px;font-size:10.5px">الصفوف التي لا قيمة لها في الجانب الحالي لا تُعرض أصلًا. الربح التشغيلي غير مُفصح عنه في '+nOp+' من '+ns.length+' اسمًا لأن إفصاحات البورصة تنشر EBITDA وليس الربح التشغيلي، وإجمالي الربح في '+nGp+' لأن البنك أو المقاول لا ينشر بندًا له أو لأن الإفصاح صورة ممسوحة لا تُقرأ. لا يُستبدل أي بند بتقدير ولا بمجاميع أرباع.</div>'})()
