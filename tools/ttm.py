@@ -14,6 +14,14 @@ G = json.load(open(os.path.join(BASE, 'quarter_gate.json'), encoding='utf-8'))
 # أساس الفترة (قرار 9 ديسمبر 2026): صف مطبوع أساسه 6m/12m/2q صحيح في نفسه، وممنوع جوّه نافذة TTM.
 PB = json.load(open(os.path.join(BASE, 'period_basis.json'), encoding='utf-8'))
 NONQ = PB['rows']
+# البنوك (قرار 9 ديسمبر 2026): مفيش عندها «ربح تشغيلي» أصلًا — قائمتها عائد وتكلفة أوعية ومصروفات.
+# النافذة بتتقدم على صافي دخل العائد (gross_profit عند مبرشر) والصافي، والهامش التشغيلي «غير منطبق».
+_MK = json.load(open(os.path.join(BASE, 'market.json'), encoding='utf-8'))
+BANKS = {r[0] for r in _MK['rows'] if len(r) > 2 and r[2] == 'بنوك'}
+BANKS.discard('BONY')  # بنيان للتنمية والتجارة — مش بنك
+
+def opkey(t):
+    return 'gross_profit' if t in BANKS else 'operating_profit'
 
 def num(x):
     return x if isinstance(x, (int, float)) and not isinstance(x, bool) else None
@@ -30,7 +38,7 @@ counts = collections.Counter()
 def non_quarter(t, p):
     return (str(t) + '|' + str(p.get('period_end'))) in NONQ
 
-def ok_row(p):
+def ok_row(p, T=None):
     if p.get('row_usable') is False:
         return False
     # الإيراد السالب مستحيل (قرار 9 ديسمبر 2026): الصف غير صالح، والصف المشتق اللي ناتجه سالب
@@ -38,9 +46,21 @@ def ok_row(p):
     _rv = qval(p, 'revenue')
     if _rv is not None and _rv <= 0:
         return False
-    for k in ('revenue', 'operating_profit', 'net_income'):
+    # البنك: صافي دخل العائد ممكن يغيب في عمود معين، فالحكم على الإيراد والصافي؛
+    # وصافي دخل العائد بيتجمع لو موجود في الأرباع الأربعة، وإلا يتكتب «غير متاح» بسبب.
+    need = ('revenue', 'net_income') if T in BANKS else ('revenue', 'operating_profit', 'net_income')
+    for k in need:
         if qval(p, k) is None:
             return False
+    # صافي الربح أكبر من الإيراد مستحيل على شركة مش بنك (قرار 9 ديسمبر 2026) ⇒ الصف غير صالح.
+    # البنك استثناؤه مكتوب: الصافي مينفعش يعدّي (صافي دخل العائد + الأتعاب + الإيرادات الأخرى).
+    _rv, _ni = qval(p, 'revenue'), qval(p, 'net_income')
+    if T in BANKS:
+        _nii = qval(p, 'gross_profit')
+        if _nii is not None and _ni is not None and _rv is not None and _ni > (_rv + _nii):
+            return False
+    elif _rv is not None and _ni is not None and _rv > 0 and _ni > _rv:
+        return False
     return True
 
 def months_between(a, b):
@@ -59,12 +79,12 @@ for t, o in Q.items():
     # مسارات متجاورة: قسّم السلسلة لمقاطع متجاورة وصالحة (فرق 3 شهور بالظبط)
     runs, cur = [], []
     for p in ps:
-        if ok_row(p) and (not cur or months_between(cur[-1]['period_end'], p['period_end']) == 3):
+        if ok_row(p, t) and (not cur or months_between(cur[-1]['period_end'], p['period_end']) == 3):
             cur.append(p)
         else:
             if cur:
                 runs.append(cur)
-            cur = [p] if ok_row(p) else []
+            cur = [p] if ok_row(p, t) else []
     if cur:
         runs.append(cur)
     good = [r for r in runs if len(r) >= 4]
@@ -78,12 +98,26 @@ for t, o in Q.items():
     ttm = run[-4:]
     prev = run[-8:-4] if len(run) >= 8 else None
     rec.update({'state': 'ok', 'ttm_from': ttm[0]['period_end'], 'ttm_to': ttm[-1]['period_end']})
-    s_ = lambda lst, k: round(sum(qval(p, k) for p in lst), 2)
-    rec.update({'revenue_ttm': s_(ttm, 'revenue'), 'op_ttm': s_(ttm, 'operating_profit'), 'ni_ttm': s_(ttm, 'net_income')})
+    s_ = lambda lst, k: round(sum(v for v in (qval(p, k) for p in lst) if v is not None), 2)
+    _ok = opkey(t)
+    rec['op_line'] = ('net_interest_income' if _ok == 'gross_profit' else 'operating_profit')
+    _opv = [qval(p, _ok) for p in ttm]
+    _hasop = all(v is not None for v in _opv)
+    rec.update({'revenue_ttm': s_(ttm, 'revenue'), 'ni_ttm': s_(ttm, 'net_income')})
+    if _hasop:
+        rec['op_ttm'] = s_(ttm, _ok)
+    else:
+        rec['op_ttm'] = None
+        rec['op_why'] = ('صافي دخل العائد مش موجود في كل أرباع النافذة' if t in BANKS else 'الربح التشغيلي مش موجود في كل أرباع النافذة')
     if prev:
         rec.update({'prev_from': prev[0]['period_end'], 'prev_to': prev[-1]['period_end'],
-                    'revenue_prev': s_(prev, 'revenue'), 'op_prev': s_(prev, 'operating_profit'), 'ni_prev': s_(prev, 'net_income')})
+                    'revenue_prev': s_(prev, 'revenue'), 'ni_prev': s_(prev, 'net_income')})
+        _pov = [qval(p, _ok) for p in prev]
+        rec['op_prev'] = s_(prev, _ok) if all(v is not None for v in _pov) else None
         for k in ('revenue', 'op', 'ni'):
+            if rec.get(k + '_ttm') is None or rec.get(k + '_prev') is None:
+                rec[k + '_chg'] = None
+                continue
             a, b = rec[k + '_ttm'], rec[k + '_prev']
             rec[k + '_chg'] = round((a / b - 1) * 100, 1) if b else None
     # علامة «قديمة» (قرار 9 ديسمبر 2026): عدد الأعمدة المطبوعة الأحدث من نهاية النافذة —
@@ -117,6 +151,14 @@ print('negative-revenue rows excluded from windows:', sum(1 for p in [1] for _ i
 print('non-quarter rows excluded from TTM windows:', len(NONQ), '| windows checked:', sum(1 for r in out['tickers'].values() if r.get('ttm_from')))
 json.dump(out, open(os.path.join(BASE, 'ttm.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(dict(counts))
+# عدّاد واحد للطرفين (حديث / قديم / بلا نافذة) — مرجع لصاحب السلسلة
+_cur = sorted(t for t, r in out['tickers'].items() if r.get('state') == 'ok' and not r.get('stale'))
+_st = sorted((t, r.get('stale_quarters')) for t, r in out['tickers'].items() if r.get('state') == 'ok' and r.get('stale'))
+_na = sorted(t for t, r in out['tickers'].items() if r.get('state') != 'ok')
+out['counter'] = {'current': len(_cur), 'stale': len(_st), 'no_window': len(_na),
+                  'current_list': _cur, 'stale_list': _st, 'no_window_list': _na,
+                  'rule': 'حديث = نافذة 4 أرباع متجاورة تنتهي عند أحدث عمود مطبوع. قديم = نافذة تنتهي قبل كده بعدد أعمدة مطبوعة أحدث.'}
+json.dump(out, open(os.path.join(BASE, 'ttm.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for t in ('LCSW', 'POUL', 'CIRA', 'MFPC'):
     print(t, json.dumps({k: v for k, v in out['tickers'][t].items() if k != 'annual_mismatch'}, ensure_ascii=False))
 print('annual mismatches:', {t: v['annual_mismatch'] for t, v in out['tickers'].items() if v.get('annual_mismatch')})

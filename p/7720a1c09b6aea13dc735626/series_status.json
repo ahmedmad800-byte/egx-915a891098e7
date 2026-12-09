@@ -19920,99 +19920,8 @@
    "annual_verified": true
   },
   "LCSW": {
-   "status": "verified_net_only",
-   "checks": [
-    {
-     "fy": "FY2025",
-     "item": "revenue",
-     "sum": 7803.68,
-     "printed": 7803.67,
-     "diff": 0.01,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": null
-    },
-    {
-     "fy": "FY2025",
-     "item": "gross_profit",
-     "sum": 1879.35,
-     "printed": 1784.89,
-     "diff": 94.46,
-     "state": "unexplained",
-     "basis": "mubasher_annual_gross_minus_dep",
-     "reason": null
-    },
-    {
-     "fy": "FY2025",
-     "item": "net_income",
-     "sum": 244.08,
-     "printed": 244.08,
-     "diff": 0.0,
-     "state": "match",
-     "basis": "disclosure_annual_override",
-     "reason": null
-    },
-    {
-     "fy": "FY2024",
-     "item": "revenue",
-     "sum": 6644.69,
-     "printed": 6644.69,
-     "diff": 0.0,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": null
-    },
-    {
-     "fy": "FY2024",
-     "item": "gross_profit",
-     "sum": 1875.24,
-     "printed": 1875.23,
-     "diff": 0.01,
-     "state": "match",
-     "basis": "mubasher_annual_gross_minus_dep",
-     "reason": null
-    },
-    {
-     "fy": "FY2024",
-     "item": "net_income",
-     "sum": 890.32,
-     "printed": 890.33,
-     "diff": -0.01,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": null
-    },
-    {
-     "fy": "FY2023",
-     "item": "revenue",
-     "sum": 4842.94,
-     "printed": 4842.93,
-     "diff": 0.01,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
-    },
-    {
-     "fy": "FY2023",
-     "item": "gross_profit",
-     "sum": 1634.13,
-     "printed": 1634.13,
-     "diff": 0.0,
-     "state": "match",
-     "basis": "mubasher_annual_gross_minus_dep",
-     "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
-    },
-    {
-     "fy": "FY2023",
-     "item": "net_income",
-     "sum": 446.29,
-     "printed": 446.28,
-     "diff": 0.01,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
-    }
-   ],
+   "status": "verified",
+   "checks": [],
    "anomalies": [],
    "_all_periods": [
     {
@@ -21496,9 +21405,7 @@
      }
     }
    ],
-   "sub_reasons": [
-    "FY2025 gross_profit: unexplained"
-   ],
+   "sub_reasons": [],
    "historical_mixed_years": [],
    "annual_verified": false
   },

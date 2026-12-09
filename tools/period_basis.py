@@ -37,6 +37,8 @@ ROWS = [
      {'kind': 'residual', 'cum_to': 3133.09, 'cum_before': 1053.75, 'stated': 2079.34}),
     ('MILS', '2026-03-31', '2q', 'ربعين (أكتوبر 2025 – مارس 2026)', ('2025-10-01', '2026-03-31'),
      {'kind': 'residual', 'cum_to': 1079.36, 'cum_before': 218.18, 'stated': 861.18}),
+    ('LCSW', '2026-06-30', '6m', 'النصف الأول 2026 (يناير – يونيو 2026)', ('2026-01-01', '2026-06-30'),
+     {'kind': 'twice_max_quarter', 'quarter_ticker': 'LCSW', 'before': '2026-06-30', 'stated': 4389.87}),
     ('FAIT', '2026-06-30', '6m', 'النصف الأول 2026 (يناير – يونيو 2026)', ('2026-01-01', '2026-06-30'),
      {'kind': 'sum_of_parts', 'parts': [2951.692, 1489.074], 'stated': 4440.77,
       'extra': {'revenue_m': 4765.183, 'net_interest_income_m': 4428.191,
@@ -104,6 +106,16 @@ def main():
                 calc = sum(float(p['revenue_m']) for p in parts)
                 if not close(calc, proof['stated']):
                     problems.append('%s %s: المقارن المحسوب %.2f مش المذكور %.2f' % (tk, pe, calc, proof['stated']))
+        elif proof['kind'] == 'twice_max_quarter':
+            tk2 = proof['quarter_ticker']
+            prev_rows = [r for (t2, pe2), r in idx.items() if t2 == tk2 and pe2 < proof['before'] and r['row_usable'] == 'yes']
+            mx = max(float(r['revenue_m']) for r in prev_rows)
+            calc = 2 * mx
+            if not close(float(r['revenue_m']), proof['stated']):
+                problems.append('%s %s: الإيراد %s مش %s' % (tk, pe, r['revenue_m'], proof['stated']))
+            if float(proof['stated']) <= calc:
+                problems.append('%s %s: الإيراد %.2f مش أكبر من ضعف أعلى ربع %.2f — مش دليل تراكمي' % (tk, pe, proof['stated'], calc))
+            calc = round(calc, 2)
         elif proof['kind'] == 'sum_of_parts':
             calc = sum(proof['parts'])
             if not close(calc, proof['stated']):
