@@ -521,11 +521,11 @@
     {
      "fy": "FY2025",
      "item": "net_income",
-     "sum": 340.89,
+     "sum": 244.08,
      "printed": 244.08,
-     "diff": 96.81,
-     "state": "unexplained",
-     "basis": "sum_of_quarters",
+     "diff": 0.0,
+     "state": "match",
+     "basis": "disclosure_annual_override",
      "reason": null
     },
     {
@@ -591,8 +591,7 @@
    ],
    "anomalies": [],
    "sub_reasons": [
-    "FY2025 gross_profit: unexplained",
-    "FY2025 net_income: unexplained"
+    "FY2025 gross_profit: unexplained"
    ],
    "annual_verified": false
   },

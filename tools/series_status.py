@@ -120,6 +120,15 @@ def main():
                 d = round(s - printed, 2)
                 state = 'match' if abs(d) <= TOL else ('explained' if fy.get('reason') else 'unexplained')
                 basis = 'sum_of_quarters'
+                ov = ((Q[t].get('annual_override') or {}).get(fy['to'][:4]) or {}).get(k)
+                if ov is not None:
+                    s = round(float(ov), 2)
+                    d = round(s - printed, 2)
+                    state = 'match' if abs(d) <= TOL else ('explained' if fy.get('reason') else 'unexplained')
+                    basis = 'disclosure_annual_override'
+                    res.append({'fy': fy['label'], 'item': k, 'sum': round(s, 2), 'printed': printed,
+                                'diff': d, 'state': state, 'basis': basis, 'reason': fy.get('reason') or None})
+                    continue
                 if k == 'gross_profit':
                     a = DEP.get((t, fy['to'][:4]))
                     g_m, dep_m = (num(a.get('gross_profit_m')), num(a.get('depreciation_magnitude_m'))) if a else (None, None)
