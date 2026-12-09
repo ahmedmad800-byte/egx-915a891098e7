@@ -1217,6 +1217,9 @@ function qRead(tk){
  const gpChk=q.chk||{};
  const gpOk=(gpChk.gp_ok===true),gpSrc=q.gp_source||(gpOk?'same_source':null);
  const niBasis=gpChk.ni_basis||'unknown';
+ /* تعريف المجمل عند مبرشر أعلى من الإفصاح في ORAS — معلّم مش خطأ (قرار 9 ديسمبر) */
+ const misItems=Array.isArray(q.mismatch_items)?q.mismatch_items:null;
+ const gpDefNote=(misItems&&misItems.indexOf('gross')>=0&&!gpConf)?'تعريف المجمل عند مبرشر أعلى من الإفصاح في كل الأرباع تقريبًا — معلّم مش خطأ':null;
  const defect=(rev!=null&&rev<0)||drop.length>0,defectLY=dropL.length>0;
  const pct=(a,b)=>(a==null||b==null||b<=0)?null:a/b-1;
  const revC=pct(rev,revL),opC=pct(op,opL),niC=pct(ni,niL);
@@ -1239,7 +1242,7 @@ function qRead(tk){
  const _qg=(window.QGATE&&window.QGATE.fiscal_year_end)?window.QGATE.fiscal_year_end[tk]:null;
  const fyEnd=(Q.fiscal_year_end_month&&Q.fiscal_year_end_month!==12)?Q.fiscal_year_end_month:null;
  const fyLvl=_qg?_qg.level:null;
- return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,nonrec,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,niBasis,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
+ return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,nonrec,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
   revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on};
 }
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on&&!r.pend)?r:null}catch(e){return null}}
@@ -1258,11 +1261,12 @@ function qLine(tk){
  const tmp=((r.stale||r.status!=='reported')?(' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">قراءة اتجاه مؤقتة</span>'):'')+((!r.verified)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">بيانات غير متحقق منها</span>'):'')+((r.pend)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">قيد التحقق — مش داخل في أي قرار</span>'):'');
  const gpTag=(r.gpConf)?' <b style="color:var(--am)">(متعارض)</b>':((r.gpOk)?' <span class="mut" style="font-size:10px">(مجمل المصدر = إيراده − تكلفته ✓)</span>':' <span class="mut" style="font-size:10px">(غير متحقق: مفيش صف تكلفة عند نفس المصدر)</span>');
  const niLab=(r.niBasis==='attributable')?'صافي الربح (نصيب مساهمي الشركة الأم)':'صافي الربح (الأساس غير محدد)';
+ const gpDefLine=(!r.gpDefNote)?'':' <span class="mut" style="font-size:10px">('+r.gpDefNote+')</span>';
  const gpConfLine=(!r.gpConf)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">مجمل الربح متعارض بين مصدرين</b><div class="mut" style="font-size:11px;line-height:1.7">مبرشر ',fmt(r.gpConf.mubasher,2),' مقابل الإفصاح ',fmt(r.gpConf.disclosure,2),' — الفرق ',fmt(r.gpConf.diff,2),' مليون (',fmt(r.gpConf.diff_pct,1),'%). ',r.gpConf.why||'',' التشغيلي مطابق في المصدرين، فالقرار على التشغيل. المجمل معروض للمراجعة بس.</div></div>'].join('');
  const pendLine=(!r.pend)?'':('<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">أرقام الربع قيد التحقق</b><div class="mut" style="font-size:11px;line-height:1.7">'+(r.pendWhy||'')+' الأرقام دي معروضة للمراجعة، وأي قرار بيقوم عليها معلق مش متخذ.</div></div>');
  const nrecLine=(!r.nonrec)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">صافي الربح معظمه غير متكرر</b><div class="mut" style="font-size:11px;line-height:1.7">',fmt(r.nonrec.discontinued_operations,2),' مليون من ',fmt(r.nonrec.net_total,2),' مليون من العمليات غير المستمرة (بيع شركات)، والتشغيل الفعلي ',fmt(r.nonrec.operating_profit,2),' مليون بس. الرقم مش متكرر ومش مقياس للأداء.</div></div>'].join('');
  const bbrLine=(!r.basisBreak)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">قطع في الأساس عند ',dd(r.basisBreak.at),'</b><div class="mut" style="font-size:11px;line-height:1.7">',r.basisBreak.note,'</div></div>'].join('');
- const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+' · التشغيلي '+L(_qp(r.opC))+' · '+L(niLab)+' '+L(_qp(r.niC))
+ const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine+' · التشغيلي '+L(_qp(r.opC))+' · '+L(niLab)+' '+L(_qp(r.niC))
   +tmp
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
   +gpConfLine+pendLine+nrecLine+bbrLine
