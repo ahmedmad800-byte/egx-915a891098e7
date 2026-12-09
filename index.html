@@ -2020,6 +2020,9 @@ function extCard(tk){const m=marketState();if(m.state=='هابط')return '';cons
    'off' = السلوك الحالي بالحرف، مفيش أي تغيير. 'yoy' وسهم ملوش ربع مقابل السنة اللي فاتت => مراجعة، مش بيع. */
 const SELL_GATE_DEFS=['off','qoq','qq','yoy'];
 const SELL_GATE_TH=-15;
+/* قرار 9 ديسمبر: إيراد البنك = إجمالي الدخل التشغيلي (صف 93)، مش صافي دخل الفوائد (صف 99) — الرسوم والعمولات جزء من الدخل.
+   صافي دخل الفوائد يظهر للسياق جانب الإجمالي. البنوك في الـ32: ADIB و FAIT (على الربع، صف 93) و SAUD (على ٩ شهور من ملف المقارنات، وماتخلطش مصدرين في نفس السهم). */
+const BANK_REV_ROW=93;
 const QOFF={'Q2-24':7,'Q4-24':8,'Q1-25':9,'Q2-25':10,'Q3-25':11,'Q4-25':12,'Q1-26':13,'Q2-26':14,'Q3-26':15};
 const QSEQ=['Q2-25','Q3-25','Q4-25','Q1-26','Q2-26','Q3-26'];
 function sellGateDef(){const v=S.settings&&S.settings.sellGate;return SELL_GATE_DEFS.indexOf(v)>=0?v:'yoy'}
@@ -2073,7 +2076,8 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
  else if(t==='تقليل'){cls='r';const tt=TGT(tk);if(an!=='تقليل'&&isN(tt)&&px(tk)>=tt)sub='بلغ الهدف '+fmt(tt)+' — خروج مبكر مسموح'}
  else if(t==='بيع'){cls='r'}
  else if(t==='انتظار'){cls='n';sub='لا شراء الآن'}
- else {t='مراجعة';cls='am';sub=an}
+ else {t='مراجعة';cls='am';const _J=(x&&isN(x.J))?Math.round(x.J):null,_P=CF.P;
+  sub=(_J!=null&&an==='مراجعة')?('درجة السهم '+_J+' من 100، أقل من حد '+(an&&_J<_P.recSell?'البيع '+_P.recSell:'التقليل '+_P.recReduce)):an}
  if(v.pre&&v.why==='suff'){sub=(sub?sub+' · ':'')+'تدهور مؤكد: '+(v.gate.note||'')}
  if(v.gate&&v.gate.def!=='off'&&v.gate.flag===true&&t==='بيع'&&!sub)sub='تدهور مؤكد: '+(v.gate.note||'')
  if(v.pre&&v.why==='nobuy'){sub='مفيش شراء — تدهور مؤكد في الأرباح: '+(v.gate.note||'')}
