@@ -17356,8 +17356,8 @@
 "period_end": "2026-06-30",
 "quarter_label_mubasher": "2Q",
 "year_label_mubasher": "2026",
-"months": 3,
-"status": "reported",
+"months": 12,
+"status": "not_quarter",
 "derivation": null,
 "key_items": {
 "revenue": {
@@ -17425,6 +17425,11 @@
 "حقوق الأقلية": null,
 "صافى الربح": 511.3,
 "ربحية السهم الأساسية المعلنة": 0.41
+},
+"quarantine": {
+"at": "2026-12-09",
+"why": "تراكمي",
+"rule": "يتشال من كل حسابات آخر ربع ومقابل نفس الربع؛ يفضل في حساب الهامش كنسبة بس"
 }
 },
 {
@@ -61760,8 +61765,8 @@
 "period_end": "2022-12-31",
 "quarter_label_mubasher": "4Q",
 "year_label_mubasher": "2022",
-"months": 3,
-"status": "derived",
+"months": 12,
+"status": "not_quarter",
 "derivation": {
 "method": "cumulative_difference",
 "cumulative_to_period": null,
@@ -61847,6 +61852,11 @@
 "حقوق الأقلية": -18.22,
 "صافى الربح": 2208.63,
 "ربحية السهم الأساسية المعلنة": 3.516
+},
+"quarantine": {
+"at": "2026-12-09",
+"why": "تراكمي",
+"rule": "يتشال من كل حسابات آخر ربع ومقابل نفس الربع؛ يفضل في حساب الهامش كنسبة بس"
 }
 },
 {
@@ -84394,7 +84404,8 @@
 },
 "verified": true,
 "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
-"verified_at": "2026-12-09"
+"verified_at": "2026-12-09",
+"note": "Q4 محسوب = سنة 2024 كاملة (3,254.9) − 9 شهور 2024 (2,319.9) = 935.0 — الربع نفسه، مش عمود السنة"
 },
 {
 "fiscal_year": "2025-01-01",
