@@ -99,7 +99,8 @@ def main():
                'internally_consistent_unverified': 'متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم',
                'unverified_incomplete': 'غير متحقق: السلسلة ناقصة أو معطوبة',
                'basis_unconfirmed': 'أساس غير مؤكد: القوائم مستقلة أو مجمعة مش مقروءة من ترويسة الصفحة — ميتحسبش متحقق',
-               'verified_net_gross_definition': 'الصافي متحقق على الإفصاح · المجمل بتعريف تكلفة مختلف (مش بيأثر على قرار بيع)',
+               'verified_net_only': 'الصافي متحقق على الإفصاح · المجمل بتعريف تكلفة مختلف أو غير قابل للتحقق — الحالة على الصافي بس',
+               'partial': 'جزئي: بعض بنود السنة اتحققت وبعضها مش قابل للتحقق (إهلاك غايب أو صف ناقص) — مش متحقق',
                'corrupt_anomalous_quarter': 'سلسلة مش صالحة — ربع مستحيل (إيراد سالب) أو شاذ، ومش متحققة مهما طابق السنوي'},
            'sort_rule': 'الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.',
            'tickers': {}}
@@ -139,6 +140,12 @@ def main():
                     continue
                 if k == 'gross_profit':
                     a = DEP.get((t, fy['to'][:4]))
+                    _g, _d = (num(a.get('gross_profit_m')), num(a.get('depreciation_magnitude_m'))) if a else (None, None)
+                    if _d is None:
+                        res.append({'fy': fy['label'], 'item': k, 'sum': round(s, 2), 'printed': printed,
+                                    'diff': None, 'state': 'cannot', 'basis': 'no_dep',
+                                    'reason': 'الإهلاك مش متاح من التدفقات — المجمل مش قابل للتحقق'})
+                        continue
                     g_m, dep_m = (num(a.get('gross_profit_m')), num(a.get('depreciation_magnitude_m'))) if a else (None, None)
                     if g_m is not None and dep_m is not None:
                         s = round(g_m - dep_m, 2)
@@ -161,7 +168,10 @@ def main():
             net_ok = all(r['state'] in ('match', 'explained') for r in res if r['item'] == 'net_income')
             gross_bad = any(r['state'] == 'unexplained' for r in res if r['item'] == 'gross_profit')
             other_bad = any(r['state'] == 'unexplained' for r in res if r['item'] not in ('net_income', 'gross_profit'))
-            st = 'verified_net_gross_definition' if (net_ok and gross_bad and not other_bad) else 'unexplained_diff'
+            st = 'verified_net_only' if (net_ok and gross_bad and not other_bad) else 'unexplained_diff'
+        elif any(r['state'] == 'cannot' for r in res):
+            # القاعدة: الحالة = أضعف عنصر، مش أقواه
+            st = 'partial'
         elif any(r['state'] == 'explained' for r in res) and not any(r['state'] == 'match' for r in res):
             st = 'explained_diff'
         elif any(r['state'] == 'explained' for r in res):

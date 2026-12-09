@@ -8,7 +8,8 @@
   "internally_consistent_unverified": "متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم",
   "unverified_incomplete": "غير متحقق: السلسلة ناقصة أو معطوبة",
   "basis_unconfirmed": "أساس غير مؤكد: القوائم مستقلة أو مجمعة مش مقروءة من ترويسة الصفحة — ميتحسبش متحقق",
-  "verified_net_gross_definition": "الصافي متحقق على الإفصاح · المجمل بتعريف تكلفة مختلف (مش بيأثر على قرار بيع)",
+  "verified_net_only": "الصافي متحقق على الإفصاح · المجمل بتعريف تكلفة مختلف أو غير قابل للتحقق — الحالة على الصافي بس",
+  "partial": "جزئي: بعض بنود السنة اتحققت وبعضها مش قابل للتحقق (إهلاك غايب أو صف ناقص) — مش متحقق",
   "corrupt_anomalous_quarter": "سلسلة مش صالحة — ربع مستحيل (إيراد سالب) أو شاذ، ومش متحققة مهما طابق السنوي"
  },
  "sort_rule": "الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.",
@@ -283,7 +284,7 @@
    "annual_verified": false
   },
   "ETEL": {
-   "status": "verified_net_gross_definition",
+   "status": "partial",
    "checks": [
     {
      "fy": "FY2025",
@@ -300,10 +301,10 @@
      "item": "gross_profit",
      "sum": 44839.12,
      "printed": 44839.11,
-     "diff": 0.01,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": null
+     "diff": null,
+     "state": "cannot",
+     "basis": "no_dep",
+     "reason": "الإهلاك مش متاح من التدفقات — المجمل مش قابل للتحقق"
     },
     {
      "fy": "FY2025",
@@ -330,10 +331,10 @@
      "item": "gross_profit",
      "sum": 30794.97,
      "printed": 30492.76,
-     "diff": 302.21,
-     "state": "unexplained",
-     "basis": "sum_of_quarters",
-     "reason": null
+     "diff": null,
+     "state": "cannot",
+     "basis": "no_dep",
+     "reason": "الإهلاك مش متاح من التدفقات — المجمل مش قابل للتحقق"
     },
     {
      "fy": "FY2024",
@@ -347,10 +348,8 @@
     }
    ],
    "anomalies": [],
-   "sub_reasons": [
-    "FY2024 gross_profit: unexplained"
-   ],
-   "annual_verified": false
+   "sub_reasons": [],
+   "annual_verified": true
   },
   "FAIT": {
    "status": "corrupt_anomalous_quarter",
@@ -395,7 +394,7 @@
    "annual_verified": false
   },
   "JUFO": {
-   "status": "verified_with_explained_diff",
+   "status": "partial",
    "checks": [
     {
      "fy": "FY2025",
@@ -412,10 +411,10 @@
      "item": "gross_profit",
      "sum": 7358.39,
      "printed": 6880.88,
-     "diff": 477.51,
-     "state": "explained",
-     "basis": "sum_of_quarters",
-     "reason": "depreciation (قائمة التدفقات المجمعة، إيضاح 14): 477.51 = الفرق بالقرش"
+     "diff": null,
+     "state": "cannot",
+     "basis": "no_dep",
+     "reason": "الإهلاك مش متاح من التدفقات — المجمل مش قابل للتحقق"
     },
     {
      "fy": "FY2025",
@@ -442,10 +441,10 @@
      "item": "gross_profit",
      "sum": 7730.95,
      "printed": 7390.0,
-     "diff": 340.95,
-     "state": "explained",
-     "basis": "sum_of_quarters",
-     "reason": "depreciation (قائمة التدفقات المجمعة، إيضاح 14): 341.26 = الفرق بالقرش (الرقم المشتق 419.06 كان غلط بسبب ربع null)"
+     "diff": null,
+     "state": "cannot",
+     "basis": "no_dep",
+     "reason": "الإهلاك مش متاح من التدفقات — المجمل مش قابل للتحقق"
     },
     {
      "fy": "FY2024",
@@ -472,10 +471,10 @@
      "item": "gross_profit",
      "sum": 4511.22,
      "printed": 3610.11,
-     "diff": 901.11,
-     "state": "explained",
-     "basis": "sum_of_quarters",
-     "reason": "restated: 2023 معاد عرض؛ مبرشر على الأصلي — سلسلتان منفصلتان والمقارنة من عمود 2024"
+     "diff": null,
+     "state": "cannot",
+     "basis": "no_dep",
+     "reason": "الإهلاك مش متاح من التدفقات — المجمل مش قابل للتحقق"
     },
     {
      "fy": "FY2023",
@@ -493,7 +492,7 @@
    "annual_verified": true
   },
   "LCSW": {
-   "status": "verified_net_gross_definition",
+   "status": "verified_net_only",
    "checks": [
     {
      "fy": "FY2025",
