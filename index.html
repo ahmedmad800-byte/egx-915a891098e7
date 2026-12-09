@@ -2298,6 +2298,9 @@ function yrInfo(tk,o){
  else if(ni!=null&&qs.length>=2&&sni>ni+0.05)why='صافي السنة '+fmt(ni,2)+' أقل من مجموع أرباعها '+fmt(sni,2);
  const impossible=!!why;
  let src,hid=false;
+ /* سنة متجمدة بسبب أساس مختلط: الأرقام كلها ميتعرضش، والسبب من الملف */
+ const _fz=((window.BASISFREEZE||{}).frozen||{})[tk];
+ if(_fz&&(_fz.years||[]).map(String).includes(String(y))){return {y:y,o:o,rev:rev,ni:ni,src:'invalid',hid:true,why:_fz.why||'قيد توحيد الأساس',bad:bad.map(x=>x.period_end),nq:qs.length}}
  if(qs.length>=4&&bad.length&&isSum){src='invalid';hid=true;why=why||'السنة فيها ربع غير صالح ومفيش رقم سنوي مطبوع'}
  else if(impossible){src='invalid';hid=true}
  else if(isSum)src='qsum';
@@ -2545,6 +2548,7 @@ async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fu
   try{const rb=await fetch('p/7720a1c09b6aea13dc735626/period_basis.json',{cache:'no-store'});if(rb.ok)window.PBASIS=await rb.json()}catch(eb){}
   try{const rn=await fetch('p/7720a1c09b6aea13dc735626/non_recurring.json',{cache:'no-store'});if(rn.ok)window.NONREC=await rn.json()}catch(en){}
   try{const rh=await fetch('p/7720a1c09b6aea13dc735626/halves_window.json',{cache:'no-store'});if(rh.ok)window.HALVES=await rh.json()}catch(eh){}
+  try{const rf=await fetch('p/7720a1c09b6aea13dc735626/basis_freeze.json',{cache:'no-store'});if(rf.ok)window.BASISFREEZE=await rf.json()}catch(ef){}
   try{const rf=await fetch('p/7720a1c09b6aea13dc735626/fiscal_year_ends.json',{cache:'no-store'});if(rf.ok)window.FYE=await rf.json()}catch(ef){}
   Object.keys(_TTMC).forEach(k=>{delete _TTMC[k]});RC=null;RCkey='';route()}catch(e){}}
 function fundCard(tk){return finTab(tk)}
