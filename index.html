@@ -2331,7 +2331,10 @@ function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x
  const strip=t=>String(t||'').replace(/[،,]?\s*(?:ف)?التوصية\s+(?:شراء|تعزيز|احتفاظ|انتظار|مراجعة|تقليل|بيع)\s*/g,'').replace(/\s*·\s*$/,'').trim();
  const FBS=(()=>{try{const f0=addFund(tk);return (f0&&f0.state==='failed'&&f0.breaks&&f0.breaks.length)?f0.breaks:null}catch(e){return null}})();
  if(d.t==='بيع'&&FBS){FBS.slice(0,2).forEach(b=>R.push('شرط مالي مكسور: '+b));}
-  else if(d.t==='مراجعة'){R.push('كسر مؤكد بالإغلاق تحت الوقف الفعّال، فالمخاطرة اتغيّرت والمراجعة إلزامية قبل أي إجراء');R.push(BREAK_FUND);}
+  else if(d.t==='مراجعة'){const _z=p?stopStatus(tk):null,_brk=!!_z&&(_z.state==='confirmed'||_z.state==='blocked'||_z.state==='intraday');
+   if(_brk){R.push('كسر مؤكد بالإغلاق تحت الوقف الفعّال، فالمخاطرة اتغيّرت والمراجعة إلزامية قبل أي إجراء');R.push(BREAK_FUND)}
+   else if(d.sub)R.push(d.sub);
+   else R.push('الدرجة أقل من حد المراجعة');}
  else{const filt=W.map(strip).filter(t=>t&&!/مراجعة إلزامية|كسر مؤكد/.test(t));if(filt[0])R.push(filt[0]);if(R.length<2&&filt[1]&&!/^فني \d/.test(filt[1]))R.push(filt[1]);}
  const R2=R.filter((t,i)=>R.every((u,j)=>i===j||!u.includes(t)));
  const col=d.cls==='g'?'var(--g)':d.cls==='r'?'var(--r)':d.cls==='am'?'var(--am)':'var(--ink)';
