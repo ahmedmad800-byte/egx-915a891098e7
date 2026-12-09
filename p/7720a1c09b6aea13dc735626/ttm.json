@@ -47,7 +47,7 @@
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
   },
   "AMOC": {
-   "periods": 39,
+   "periods": 38,
    "latest": "2026-06-30",
    "duplicate_periods": false,
    "state": "ok",
@@ -91,7 +91,7 @@
    "stale_note": null
   },
   "BONY": {
-   "periods": 6,
+   "periods": 5,
    "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "unavailable",
@@ -142,7 +142,7 @@
    "stale_note": null
   },
   "CPCI": {
-   "periods": 37,
+   "periods": 34,
    "latest": "2026-06-30",
    "duplicate_periods": false,
    "state": "ok",
@@ -376,7 +376,7 @@
    "stale_note": null
   },
   "MILS": {
-   "periods": 42,
+   "periods": 41,
    "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
@@ -398,7 +398,7 @@
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
   },
   "MPCI": {
-   "periods": 37,
+   "periods": 36,
    "latest": "2026-06-30",
    "duplicate_periods": false,
    "state": "ok",
@@ -464,7 +464,7 @@
    "stale_note": null
   },
   "ORAS": {
-   "periods": 42,
+   "periods": 41,
    "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
@@ -664,5 +664,6 @@
   "ok_current": 25,
   "stale": 6,
   "unavailable": 1
- }
+ },
+ "period_basis_rule": "صف أساسه ≠ 3m (6m/12m/2q) ممنوع جوّه نافذة TTM حتى لو مطبوع وسليم — period_basis.json"
 }

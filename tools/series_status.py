@@ -36,6 +36,11 @@ def num(x):
 
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
+# أساس الفترة: صف مش ربع (6m/12m/2q) ممنوع يدخل أي جمع ربعي — الحارس صريح هنا، مش معتمد على row_usable
+try:
+    NONQ = set(json.load(open(os.path.join(BASE, 'period_basis.json'), encoding='utf-8'))['rows'])
+except FileNotFoundError:
+    NONQ = set()
 TOL = 0.1
 LOW, HIGH = 0.40, 2.50
 
@@ -131,6 +136,9 @@ def main():
                 s, ok = 0.0, True
                 for p in ps:
                     if p.get('row_usable') is False:
+                        ok = False
+                        break
+                    if (str(t) + '|' + str(p['period_end'])) in NONQ:
                         ok = False
                         break
                     if p.get('column_kind') == 'period_unknown':

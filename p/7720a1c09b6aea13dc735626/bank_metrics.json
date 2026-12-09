@@ -22,7 +22,16 @@
      "other_provisions": 830000.0,
      "provisions_total": 1316972,
      "ppop_before_other_prov": 16818300,
-     "ci_pct_before_other_prov": 20.8
+     "ci_pct_before_other_prov": 20.8,
+     "ci_pct_no_other": 24.7,
+     "nii_m": 18833.557,
+     "fees_m": 2397.22,
+     "opex_m": 5242.538,
+     "nim_pct": null,
+     "roae_pct": null,
+     "roaa_pct": null,
+     "ratios_state": "قيد الاستكمال",
+     "ratios_why": "صفحات المركز المالي في إفصاح Q3-2026 صور مش مقروءة — الأرصدة مش مقروءة، فالنسب مش محسوبة ومش مخمّنة"
     },
     "9M_25": {
      "label": "9M 2025 (comparative)",
@@ -40,7 +49,11 @@
      "provisions_total": 1355130,
      "ppop_before_other_prov": 13634500,
      "ci_pct_before_other_prov": 18.9,
-     "net_income": 9443214
+     "net_income": 9443214,
+     "ci_pct_no_other": 19.1,
+     "nii_m": 14772.199,
+     "fees_m": 2047.939,
+     "opex_m": 3214.172
     },
     "Q3_26": {
      "label": "Q3 2026 (Jul-Sep)",
@@ -86,7 +99,27 @@
      "verify": "disclosure",
      "source": "printed: FY2025 Consolidated Income Statement p.5 - https://adib.eg/media/753636/ADIBConsFinancialsDec2025EnglishFull.pdf",
      "net_income_fy": 12600960,
-     "net_income_shareholders": 12588570
+     "net_income_shareholders": 12588570,
+     "nii_m": 20152.335,
+     "fees_m": 2729.85,
+     "other_op_income_m": 723.286,
+     "opex_m": 4609.267,
+     "provisions_m": 1514.062,
+     "ppop_incl_other_m": 18996.204,
+     "ppop_ex_other_m": 18272.918,
+     "net_to_shareholders_m": 12588.572,
+     "earning_assets_m": 315259.509,
+     "equity_m": 34596.28,
+     "total_assets_m": 346711.205,
+     "ci_pct_no_other": 20.1,
+     "ci_pct_incl_other": 19.5,
+     "unit_m": "EGP millions",
+     "nim_pct": 7.26,
+     "roae_pct": 43.74,
+     "roaa_pct": 4.22,
+     "balance_basis": "average",
+     "basis_note": "على متوسط أرصدة (أول الفترة = آخر 2024، آخر الفترة = آخر 2025)",
+     "source_m": "إفصاح ADIB المجمع FY2025 ص5 + ص4 (المطبوع بالألف جنيه، هنا بالمليون)"
     },
     "FY_24": {
      "label": "FY2024 (comparative)",
@@ -100,7 +133,20 @@
      "basis": "consolidated",
      "verify": "disclosure",
      "source": "printed comparative column, same page",
-     "verified_note": "السنة الكاملة 2024 = 9 شهور 2024 (10,141,644) + الربع الرابع 2024 (3,464,615) = 13,606,259 — بتتقفل بالجنيه، والعمود المقارن في ملف 2025 سنة كاملة تحت عنوان 31 December 2024"
+     "verified_note": "السنة الكاملة 2024 = 9 شهور 2024 (10,141,644) + الربع الرابع 2024 (3,464,615) = 13,606,259 — بتتقفل بالجنيه، والعمود المقارن في ملف 2025 سنة كاملة تحت عنوان 31 December 2024",
+     "nii_m": 15252.648,
+     "fees_m": 1895.131,
+     "opex_m": 3541.52,
+     "ci_pct_no_other": 20.7,
+     "ci_pct_incl_other": 19.7,
+     "other_op_income_implied_m": 829.5,
+     "other_op_income_note": "مشتق من نسبة «مع الإيرادات الأخرى» 19.7% — الإيراد الآخر نفسه مش مقروء لسنة 2024",
+     "unit_m": "EGP millions",
+     "nim_pct": 6.36,
+     "roae_pct": 39.24,
+     "roaa_pct": 3.6,
+     "balance_basis": "ending_only",
+     "basis_note": "على آخر رصيد فقط — مفيش ميزانية 2023، فمش على المتوسط ومينفعش تتقارن بـ2025 على نفس الأساس"
     },
     "9M_24": {
      "label": "9M 2024 (Jan-Sep)",
@@ -118,6 +164,20 @@
      "basis": "consolidated",
      "verify": "disclosure",
      "unit": "EGP thousands"
+    },
+    "H1_26": {
+     "label": "النصف الأول 2026 (يناير – يونيو)",
+     "ci_pct_no_other": 27.3,
+     "basis": "computed",
+     "source": "9M2026 − Q3-2026 (نسبة مجموع)",
+     "unit_m": "EGP millions"
+    },
+    "H1_25": {
+     "label": "النصف الأول 2025 (يناير – يونيو)",
+     "ci_pct_no_other": 21.1,
+     "basis": "computed",
+     "source": "9M2025 − Q3-2025 (نسبة مجموع)",
+     "unit_m": "EGP millions"
     }
    },
    "note": "الإيضاح 10 ص23: «مصروفات تشغيلية أخرى» 1,811.6 مقابل 779.1 والفرق كله تقريبًا بند Other provisions (830.0 مقابل 28.5). المخصصات موزعة على بندين: اضمحلال 487.0 + أخرى 830.0 = 1,317.0 في 2026 مقابل 1,355.1 في 2025 (−2.8% بس). فمقارنة بند واحد بتقلب المعنى: الادخار في المخصصات مش مصدر النمو. الـC/I تتعرض على أساس PPOP قبل المخصصات الأخرى: 20.8% مقابل 18.9%. PPOP قبل المخصصات الأخرى 16,818.3 مقابل 13,634.5 (+23.4%). الرقم 15,988.2 يفضل معروض ومسمّى «بعد المخصصات الأخرى». الربع الثالث: Other provisions 11.8 فقط (اتحطت كلها في النصف الأول 818.2).",
@@ -130,7 +190,35 @@
     "9M-2025",
     "FY2025",
     "9M-2026"
-   ]
+   ],
+   "ci_definition": "مصروفات تشغيلية ÷ (صافي دخل العائد + صافي الأتعاب) — بدون الإيرادات التشغيلية الأخرى. وبإضافة الإيرادات الأخرى: FY2025 19.5% وFY2024 19.7%.",
+   "ci_compare": {
+    "label": "9M2026 مقابل 9M2025",
+    "from_pct": 19.1,
+    "to_pct": 24.7,
+    "delta_pts": 5.6,
+    "same_period": true,
+    "rule": "المقارنة على نفس الفترة. 9 شهور مقابل سنة كاملة مش مقارنة عادلة.",
+    "detail": {
+     "H1": [
+      21.1,
+      27.3
+     ],
+     "Q3": [
+      15.5,
+      19.9
+     ]
+    },
+    "detail_note": "التدهور في التكلفة مش شهر واحد: النصف الأول 21.1% ← 27.3%، والربع الثالث 15.5% ← 19.9% — بيتقلّص في الربع الأخير."
+   },
+   "ratios_rule": "NIM/ROAE/ROAA بتتحسب على متوسط الأرصدة لما يبقى فيه رصيد أول الفترة؛ ولو مفيش، تتحسب على آخر رصيد وتتعلّم «على آخر رصيد فقط» ومتقارنش بنسبة على المتوسط.",
+   "ratios_implied_balances_2024": {
+    "earning_assets_2024": 239901.2,
+    "equity_2024": 22964.6,
+    "total_assets_2024": 249903.6
+   },
+   "ratios_implied_note": "الأرصدة دي مش مطبوعة — مستخرجة من نسب 2025 اللي على المتوسط، وموجودة هنا كفحص حسابي بس، مش كأرقام ميزانية.",
+   "at": "2026-12-09"
   }
  },
  "adib_disclosure": {
