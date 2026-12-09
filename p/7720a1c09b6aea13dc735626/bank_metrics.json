@@ -1,0 +1,80 @@
+{
+ "source": "إفصاح ADIB المجمع Q3-2026، قائمة الدخل ص4 (القيم بألف جنيه)",
+ "url": "https://www.adib.eg/media/102269/ADIBConsalidatedQ32026-English.pdf",
+ "at": "2026-12-09",
+ "rule": "PPOP = صافي دخل العائد + صافي الأتعاب − المصروفات التشغيلية (إدارية + تشغيلية أخرى)، قبل المخصصات. cost-to-income = المصروفات التشغيلية ÷ (صافي دخل العائد + صافي الأتعاب).",
+ "tickers": {
+  "ADIB": {
+   "basis": "consolidated",
+   "periods": {
+    "9M_26": {
+     "label": "9M 2026 (Jan-Sep)",
+     "net_funds": 18833557.0,
+     "net_fees": 2397220.0,
+     "admin": 3430914.0,
+     "other_opex": 1811624.0,
+     "opex": 5242538.0,
+     "ppop": 15988239.0,
+     "ci_pct": 24.7,
+     "ecl": 486972.0,
+     "unit": "EGP thousands",
+     "source": "printed: ADIB Q3-2026 consolidated income statement p.4",
+     "other_provisions": 830000.0,
+     "provisions_total": 1316972,
+     "ppop_before_other_prov": 16818300,
+     "ci_pct_before_other_prov": 20.8
+    },
+    "9M_25": {
+     "label": "9M 2025 (comparative)",
+     "net_funds": 14772199.0,
+     "net_fees": 2047939.0,
+     "admin": 2435070.0,
+     "other_opex": 779102.0,
+     "opex": 3214172.0,
+     "ppop": 13605966.0,
+     "ci_pct": 19.1,
+     "ecl": 1326630.0,
+     "unit": "EGP thousands",
+     "source": "printed comparative column, same page",
+     "other_provisions": 28500.0,
+     "provisions_total": 1355130,
+     "ppop_before_other_prov": 13634500,
+     "ci_pct_before_other_prov": 18.9
+    },
+    "Q3_26": {
+     "label": "Q3 2026 (Jul-Sep)",
+     "net_funds": 6579616.0,
+     "net_fees": 880661.0,
+     "admin": 1191911.0,
+     "other_opex": 295982.0,
+     "opex": 1487893.0,
+     "ppop": 5972384.0,
+     "ci_pct": 19.9,
+     "ecl": 484796.0,
+     "unit": "EGP thousands",
+     "source": "printed 3-month column, same page"
+    },
+    "Q3_25": {
+     "label": "Q3 2025 (comparative)",
+     "net_funds": 5210786.0,
+     "net_fees": 684471.0,
+     "admin": 873460.0,
+     "other_opex": 37387.0,
+     "opex": 910847.0,
+     "ppop": 4984410.0,
+     "ci_pct": 15.5,
+     "ecl": 594437.0,
+     "unit": "EGP thousands",
+     "source": "printed 3-month comparative, same page"
+    },
+    "note": "الـC/I بتشمل «مصروفات تشغيلية أخرى» زادت 133% (779.1 → 1,811.6 مليون) — ممكن تكون غير متكررة؛ لحد ما الإيضاح 10 يتقري، النسبة تتعرض كـ«تشمل بنودًا غير مفسرة» مش ككفاءة تشغيل.",
+    "flag": {
+     "why": "نمو صافي الربح مدفوع بانخفاض المخصصات: الاضمحلال 1,326.6 → 487.0 مليون (−63%)، ونمو PPOP +17.5% أقل من نمو الصافي. جزء كبير من نمو الربح مش من تحسن التشغيل.",
+     "at": "2026-12-09"
+    }
+   },
+   "note": "الإيضاح 10 ص23: «مصروفات تشغيلية أخرى» 1,811.6 مقابل 779.1 والفرق كله تقريبًا بند Other provisions (830.0 مقابل 28.5). المخصصات موزعة على بندين: اضمحلال 487.0 + أخرى 830.0 = 1,317.0 في 2026 مقابل 1,355.1 في 2025 (−2.8% بس). فمقارنة بند واحد بتقلب المعنى: الادخار في المخصصات مش مصدر النمو. الـC/I تتعرض على أساس PPOP قبل المخصصات الأخرى: 20.8% مقابل 18.9%. PPOP قبل المخصصات الأخرى 16,818.3 مقابل 13,634.5 (+23.4%). الرقم 15,988.2 يفضل معروض ومسمّى «بعد المخصصات الأخرى». الربع الثالث: Other provisions 11.8 فقط (اتحطت كلها في النصف الأول 818.2).",
+   "rule_provisions": "أي سهم عنده مخصصات في أكتر من بند: تتجمع كلها قبل أي استنتاج. مقارنة بند واحد ممنوعة."
+  }
+ }
+}

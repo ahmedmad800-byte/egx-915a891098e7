@@ -1196,6 +1196,9 @@ function marginChg(a,b){if(a==null||b==null)return null;if(Math.abs(b)>0.0005)re
 try{window.marginChg=marginChg;window.QFv=QF}catch(e){}
 /* تعريف الربح التشغيلي لكل سهم: printed / printed_but_mubasher_deducts_DA / composite / unknown.
    ممنوع مقارنة تشغيلية بين تعريفين مختلفين من غير تعليم صريح. */
+/* عملة السهم ومقاييس البنك — البنك مسار منفصل (PPOP وC/I)، وممنوع خلطه بشركة صناعية. */
+function ccyOf(tk){try{const c=window.OPLINE&&window.OPLINE.currency;const x=c&&c[tk];return x?x.ccy:'EGP'}catch(e){return 'EGP'}}
+function bankMetrics(tk){try{const b=window.BANKM&&window.BANKM.tickers&&window.BANKM.tickers[tk];return b||null}catch(e){return null}}
 function opLineOf(tk){try{const m=window.OPLINE&&window.OPLINE.tickers;return (m&&m[tk])||{op_line:'unknown'}}catch(e){return {op_line:'unknown'}}}
 function opLineTag(tk){const o=opLineOf(tk),w={printed:'تشغيلي مطبوع',printed_but_mubasher_deducts_DA:'تشغيلي مطبوع (مبرشر بيخصم الإهلاك)',composite:'تشغيلي مُركّب — القائمة مفيهاش بند تشغيلي',unknown:'تعريف التشغيلي غير محدد'}[o.op_line]||'تعريف التشغيلي غير محدد';
  return {word:w,cls:(o.op_line==='printed')?'':(o.op_line==='unknown'?'unknown':'composite'),rec:o}}
@@ -1309,7 +1312,14 @@ function qLine(tk){
  const pendLine=(!r.pend)?'':('<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">أرقام الربع قيد التحقق</b><div class="mut" style="font-size:11px;line-height:1.7">'+(r.pendWhy||'')+' الأرقام دي معروضة للمراجعة، وأي قرار بيقوم عليها معلق مش متخذ.</div></div>');
  const nrecLine=(!r.nonrec)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">صافي الربح معظمه غير متكرر</b><div class="mut" style="font-size:11px;line-height:1.7">',fmt(r.nonrec.discontinued_operations,2),' مليون من ',fmt(r.nonrec.net_total,2),' مليون من العمليات غير المستمرة (بيع شركات)، والتشغيل الفعلي ',fmt(r.nonrec.operating_profit,2),' مليون بس. الرقم مش متكرر ومش مقياس للأداء.</div></div>',((r.contProfit!=null)?(' <b>النشاط المستمر '+fmt(r.contProfit,2)+' مليون، و'+fmt((r.discShare||0)*100,0)+'% من الصافي غير مستمر</b> — أي نسبة نمو أو هامش صافي فوق ده على الإجمالي مش على المستمر.'):''),''].join('');
  const bbrLine=(!r.basisBreak)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">قطع في الأساس عند ',dd(r.basisBreak.at),'</b><div class="mut" style="font-size:11px;line-height:1.7">',r.basisBreak.note,'</div></div>'].join('');
- const bankLine=(!r.isBank)?'':('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">'+L(r.bankNote)+'</div>');
+ const _bm=bankMetrics(tk);
+ const _bp=_bm&&_bm.periods?(_bm.periods['9M_26']||null):null,_by=_bm&&_bm.periods?(_bm.periods['9M_25']||null):null;
+ const _bq=_bm&&_bm.periods?(_bm.periods['Q3_26']||null):null,_bqy=_bm&&_bm.periods?(_bm.periods['Q3_25']||null):null;
+ const _pp=x=>x==null?'—':fmt(x/1000,2)+' مليون';
+ const bankLine=(!r.isBank)?'':('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">'+L(r.bankNote)+'</div>'
+   +((_bp&&_by)?('<div class="mut" style="font-size:11.5px;margin-top:4px;line-height:1.8">PPOP قبل المخصصات الأخرى 9 أشهر: '+_pp(_bp.ppop_before_other_prov)+' مقابل '+_pp(_by.ppop_before_other_prov)+' ('+L(_qp(_bp.ppop_before_other_prov/_by.ppop_before_other_prov-1))+') · cost-to-income '+L((_bp.ci_pct_before_other_prov||0).toFixed(1))+'% مقابل '+L((_by.ci_pct_before_other_prov||0).toFixed(1))+'%<br>المخصصات كلها: اضمحلال '+_pp(_bp.ecl)+' + أخرى '+_pp(_bp.other_provisions)+' = '+_pp(_bp.provisions_total)+' مقابل '+_pp(_by.provisions_total)+' ('+L(_qp(_bp.provisions_total/_by.provisions_total-1))+') — بتتجمع قبل أي استنتاج<br>PPOP بعد المخصصات الأخرى: '+_pp(_bp.ppop)+' مقابل '+_pp(_by.ppop)+' ('+L(_qp(_bp.ppop/_by.ppop-1))+')</div>'):'')
+   +((_bq&&_bqy)?('<div class="mut" style="font-size:11px;margin-top:2px">الربع الثالث: PPOP '+_pp(_bq.ppop)+' مقابل '+_pp(_bqy.ppop)+' · C/I '+L((_bq.ci_pct||0).toFixed(1))+'% مقابل '+L((_bqy.ci_pct||0).toFixed(1))+'% · Other provisions '+_pp(_bq.other_provisions||0)+'</div>'):'')
+   +((_bm&&_bm.rule_provisions)?('<div class="mut" style="font-size:10.5px;margin-top:2px">'+L(_bm.rule_provisions)+'</div>'):''));
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+((r.isBank)?'':' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine)+((r.isBank)?' · التشغيلي غير منطبق (بنك)':' · التشغيلي '+L(_qp(r.opC)))+' · '+L(niLab)+' '+L(_qp(r.niC))+niTotalNote
   +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
@@ -2176,7 +2186,8 @@ async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fu
   try{const r5=await fetch('p/7720a1c09b6aea13dc735626/quarterly_all.json',{cache:'no-store'});if(r5.ok)window.QALL=await r5.json()}catch(e5){}
   try{const r6=await fetch('p/7720a1c09b6aea13dc735626/other_op_income.json',{cache:'no-store'});if(r6.ok)window.OOI=await r6.json()}catch(e6){}
   try{const r7=await fetch('p/7720a1c09b6aea13dc735626/quarter_gate.json',{cache:'no-store'});if(r7.ok)window.QGATE=await r7.json()}catch(e7){}
-  try{const r8=await fetch('p/7720a1c09b6aea13dc735626/op_line.json',{cache:'no-store'});if(r8.ok)window.OPLINE=await r8.json()}catch(e8){}RC=null;RCkey='';route()}catch(e){}}
+  try{const r8=await fetch('p/7720a1c09b6aea13dc735626/op_line.json',{cache:'no-store'});if(r8.ok)window.OPLINE=await r8.json()}catch(e8){}
+  try{const r9=await fetch('p/7720a1c09b6aea13dc735626/bank_metrics.json',{cache:'no-store'});if(r9.ok)window.BANKM=await r9.json()}catch(e9){}RC=null;RCkey='';route()}catch(e){}}
 function fundCard(tk){return finTab(tk)}
 function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const fm=(v,f)=>!FNUM(v)?'—':f=='m'?(Math.abs(v)>=1000?L(fmt(v/1000,1)+' مليار'):L(fmt(v,0)+' مليون')):f=='x'?L(fmt(v,2)+'×'):L(fmt(v,1)+'%');
