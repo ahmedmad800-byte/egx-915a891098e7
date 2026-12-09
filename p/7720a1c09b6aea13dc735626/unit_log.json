@@ -1,0 +1,10 @@
+{
+ "at": "2026-12-09",
+ "rows": 1232,
+ "units": {
+  "unknown": 1230,
+  "EGP millions (converted from units ÷ 1,000,000)": 2
+ },
+ "magnitude_violations": 0,
+ "rule": "الوحدة تتسجل عند السحب لكل ملف؛ التحويل في to_millions فقط؛ وحدة غير معروفة = رفض."
+}
