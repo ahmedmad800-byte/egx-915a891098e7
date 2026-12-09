@@ -2032,29 +2032,29 @@ const QSEQ=['Q2-25','Q3-25','Q4-25','Q1-26','Q2-26','Q3-26'];
 function sellGateDef(){const v=S.settings&&S.settings.sellGate;return SELL_GATE_DEFS.indexOf(v)>=0?v:'yoy'}
 function qNIs(tk){return QSEQ.map(p=>({p:p,v:(typeof finCell==='function'?finCell(tk,120,QOFF[p]):null)}))}
 function _g(a,b){return (a==null||b==null||!(b>0))?null:(a/b-1)*100}
-function _ni9(which,tk){try{const w=window[which],rs=(w&&w.rows)||[];const ok=rs.filter(r=>r.ticker==tk&&!/restated/i.test(r.period_label||''));const r=(ok[0]||rs.filter(r=>r.ticker==tk)[0]);const v=r&&r.net_income_attributable&&isN(r.net_income_attributable.value)?r.net_income_attributable.value:null;return {v:v,lab:(r&&r.period_label)||''}}catch(e){return {v:null,lab:''}}}
+function _ni9(which,tk){try{const w=window[which],rs=(w&&w.rows)||[];const ok=rs.filter(r=>r.ticker==tk&&!/restated/i.test(r.period_label||''));const r=(ok[0]||rs.filter(r=>r.ticker==tk)[0]);const v=r&&r.net_income_attributable&&isN(r.net_income_attributable.value)?r.net_income_attributable.value:null;const rv=r&&r.revenue&&isN(r.revenue.value)?r.revenue.value:null;return {v:v,rev:rv,lab:(r&&r.period_label)||'',date:(r&&r.net_income_attributable&&r.net_income_attributable.source_date)||null}}catch(e){return {v:null,rev:null,lab:'',date:null}}}
 /* سلّم التأكيد (قرار أحمد 9 ديسمبر 2026): أول فترة الشركة بتنشرها فعلاً، ومقارنة فترة بفترة مثلها السنة اللي فاتت فقط.
    1) ربع مقابل نفس الربع · 2) ٩ شهور مقابل ٩ شهور · 3) نصف سنة مقابل نصف سنة · 4) سنة كاملة مقابل السنة اللي قبلها. مفيش مقارنة = مراجعة. */
-function deterFlag(tk,def){def=def||sellGateDef();
- if(def==='off')return {def:'off',state:'off',flag:null,rung:'',note:''};
- const mk=(v,rung,note,derived)=>({def:def,state:'ok',flag:(v<=SELL_GATE_TH),rung:rung,note:note+' '+fmt(v,1)+'%',val:v,derived:!!derived});
- // 1) الربع مقابل نفس الربع السنة اللي فاتت
- const q=qNIs(tk);let last=-1;for(let i=q.length-1;i>=0;i--){if(q[i].v!=null){last=i;break}}
- if(last>=4&&q[last-4]&&q[last-4].v!=null&&q[last-4].v>0){const v=_g(q[last].v,q[last-4].v);
-  if(v!=null)return mk(v,'Q',q[last].p+' مقابل '+q[last-4].p,QDERIVED(q[last].p))}
- // 2) ٩ شهور مقابل ٩ شهور
- const a=_ni9('CMP9M26',tk),b=_ni9('CMP9M',tk);
- if(a.v!=null&&b.v!=null&&b.v>0){const v=_g(a.v,b.v);if(v!=null)return mk(v,'9M','9M-2026 مقابل 9M-2025',false)}
- // 3) نصف سنة مقابل نصف سنة
- const h1a=[13,14].map(o=>finCell(tk,120,o)),h1b=[9,10].map(o=>finCell(tk,120,o));
- if(h1a.every(x=>x!=null)&&h1b.every(x=>x!=null)){const sa=h1a[0]+h1a[1],sb=h1b[0]+h1b[1];const v=_g(sa,sb);if(v!=null)return mk(v,'H1','نصف 2026 (Q1+Q2) مقابل نصف 2025')}
- // 4) سنة كاملة مقابل السنة اللي قبلها
- const fy25=finCell(tk,120,5),fy24=finCell(tk,120,4);
- if(fy25!=null&&fy24!=null&&fy24>0){const v=_g(fy25,fy24);if(v!=null)return mk(v,'FY','سنة 2025 مقابل 2024')}
- return {def:def,state:'none',flag:false,rung:'',note:'البيانات تحت الاستكمال — مفيش فترة مقارنة بنفس الفترة'}}
-/* قراءة القاعدة (مفتاح تاني): 'need' = التدهور شرط لازم للبيع (المبني)، 'suff' = التدهور كافي، يعني سهم بتدهور مؤكد يظهر بيع مهما كان جانب السعر. */
+/* v2 (قرار 9 ديسمبر 2026): الفترة ٩ شهور مقابل ٩ شهور (١٢ شهر متحركة لما ملف الأرباع الكامل يوصل).
+   البيع لازم يتحقق فيه: نمو صافي الربح أقل من -10%، وأسوأ من وسيط الـ32 بـ10 نقاط على الأقل، والهامش نازل 20% على الأقل من هامش الفترة المقارنة.
+   الشرط الرابع (الربح التشغيلي) لسه مش مقروء لحد ما صف الربح التشغيلي يوصل من المصدر، والكارت بيقول كده. */
 const SELL_MODES=['need','suff'];
 function sellMode(){const v=S.settings&&S.settings.sellMode;return SELL_MODES.indexOf(v)>=0?v:'need'}
+let _MED9=null,_MED9K='';
+function med9(){const k=(window.CMP9M26?1:0)+(window.CMP9M?1:0);if(_MED9!=null&&_MED9K===k)return _MED9;
+ const gs=[];(typeof RAW!=='undefined'?RAW:[]).map(r=>r[0]).forEach(tk=>{const a=_ni9('CMP9M26',tk),b=_ni9('CMP9M',tk);
+  if(a.v!=null&&b.v!=null&&b.v>0)gs.push((a.v/b.v-1)*100)});
+ gs.sort((x,y)=>x-y);_MED9=gs.length?(gs.length%2?gs[(gs.length-1)/2]:(gs[gs.length/2-1]+gs[gs.length/2])/2):null;_MED9K=k;return _MED9}
+function deterFlag(tk,def){def=def||sellGateDef();
+ if(def==='off')return {def:'off',state:'off',flag:null,rung:'',note:'',derived:false,cond4:'unread'};
+ const a=_ni9('CMP9M26',tk),b=_ni9('CMP9M',tk);
+ if(a.v==null||b.v==null||!(b.v>0))return {def:def,state:'none',flag:false,rung:'9M',note:'أرقام ٩ شهور مش متاحة',derived:false,cond4:'unread'};
+ if(a.rev==null||b.rev==null||!(a.rev>0)||!(b.rev>0))return {def:def,state:'none',flag:false,rung:'9M',note:'الإيراد مش متاح — مراجعة مش بيع',derived:false,cond4:'unread'};
+ const g=(a.v/b.v-1)*100,med=med9(),m9=a.v/a.rev*100,m0=b.v/b.rev*100,mg=(m9-m0)/m0*100;
+ const c1=g<-10,c2=(med!=null&&(g-med)<=-10),c3=mg<=-20;
+ const note='9M-2026 مقابل 9M-2025: نمو '+fmt(g,1)+'% · الوسيط '+fmt(med,1)+'% · الهامش '+fmt(mg,1)+'%';
+ return {def:def,state:'ok',flag:(c1&&c2&&c3),rung:'9M',note:note,derived:false,cond4:'unread',c1:c1,c2:c2,c3:c3};
+}
 function sellGateApply(tk,v){const def=sellGateDef();
  if(def==='off')return {v:v,pre:null,why:'',gate:{def:'off',state:'off',flag:null,rung:'',note:''}};
  const d=deterFlag(tk,def);
@@ -2086,6 +2086,7 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
  if(v.pre&&v.why==='suff'){sub=(sub?sub+' · ':'')+'تدهور مؤكد: '+(v.gate.note||'')}
  if(v.gate&&v.gate.def!=='off'&&v.gate.flag===true&&t==='بيع'&&!sub)sub='تدهور مؤكد: '+(v.gate.note||'')
  if(v.gate&&v.gate.derived)sub=(sub?sub+' · ':'')+'رقم محسوب من الإفصاح التراكمي'
+ if(v.gate&&v.gate.cond4==='unread'&&v.gate.def!=='off')sub=(sub?sub+' · ':'')+'شرط الربح التشغيلي لسه مش مقروء'
  if(v.pre&&v.why==='nobuy'){sub='مفيش شراء — تدهور مؤكد في الأرباح: '+(v.gate.note||'')}
  if(v.pre&&(v.why==='block'||v.why==='none')){sub=(sub?sub+' · ':'')+'البيع موقوف ('+GATEDEF(v.gate.def)+'): '+(v.gate.state==='none'?'مفيش فترة مقارنة — البيانات تحت الاستكمال، مراجعة مش بيع':'مفيش تدهور مؤكد في الأرباح')}
  return {t,cls,sub,an,owned:!!p,gateDerived:!!(v.gate&&v.gate.derived)}}
