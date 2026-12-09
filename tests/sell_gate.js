@@ -16,6 +16,8 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
    const rec={tk:tk,pre:pre,an:an,acts:{},defs:{}};
    ['off','yoy'].forEach(d=>{S.settings.sellGate=d;const g=sellGateApply(tk,pre);rec.defs[d]={t:g.v,state:g.gate.state,flag:g.gate.flag,rung:g.gate.rung,note:g.gate.note};
     const e=execAction(tk);rec.acts[d]={act:e&&e.act,cls:e&&e.cls}});
+   S.settings.sellGate='yoy';S.settings.sellMode='suff';{const g=sellGateApply(tk,pre);rec.suff={t:g.v,state:g.gate.state,flag:g.gate.flag,why:g.why,note:g.gate.note};const e2=execAction(tk);rec.suffAct=e2&&e2.act;rec.suffState=e2&&e2.state}
+   S.settings.sellMode='need';
    rows.push(rec);S.lots=[];RCdirty++});
   S.settings.sellGate='yoy';return rows;
  });
@@ -30,6 +32,14 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
   if(y.flag===true&&y.t!==r.pre)f.push('yoy flagged but gated '+r.tk);
   if(y.state==='none'&&y.t!=='مراجعة')f.push('yoy none not review '+r.tk);
   if((r.pre==='بيع'||r.pre==='تقليل')&&y.flag!==true&&y.t!=='احتفاظ'&&y.t!=='مراجعة')f.push('yoy bad word '+r.tk+' '+y.t);
+  // القراءة الثانية: التدهور كافي => أي سهم علمه متحقق يظهر بيع، وأي سهم علمه مش متحقق مايتحوّلش لبيع
+  const su=r.suff;
+  if(su.flag===true&&su.t!=='بيع')f.push('suff flagged not sell '+r.tk+' '+su.t);
+  if(su.flag!==true&&(su.t==='بيع'||su.t==='تقليل'))f.push('suff sell without flag '+r.tk);
+  if(su.state==='none'&&su.t==='بيع')f.push('suff none sold '+r.tk);
+  // على الفرع ده (من غير إصلاح الوقف) المراكز اللي وقفها عند السعر أو فوقه بتطلع تنبيه كسر قبل البيع، فبنستثنيها هنا ونعدّها
+  const masked=(r.suffState==='blocked'||r.suffState==='confirmed');
+  if(su.flag===true&&su.t==='بيع'&&r.suffAct!=='بيع'&&!masked)f.push('suff exec not sell '+r.tk+' '+r.suffAct);
  });
  // باب التنفيذ: POUL كان بيع بالمالي وبيقى بيع (تدهور مؤكد)، TMGH كان بيع من غير تدهور ولازم يتحول
  const g=t=>out.find(x=>x.tk===t);
@@ -40,6 +50,7 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
  const ss=d=>out.filter(r=>['بيع','تقليل','مراجعة'].includes(r.defs[d].t)).map(r=>r.tk+'='+r.defs[d].t).join(' ');
  console.log('SELLSIDE off:',ss('off'));
  console.log('SELLSIDE yoy:',ss('yoy'));
+ console.log('SUFF SELLS',out.filter(r=>r.suff.t==='بيع').map(r=>r.tk).join(' '));
  console.log('RUNGS',JSON.stringify(out.reduce((a,r)=>{a[r.defs.yoy.rung||'none']=(a[r.defs.yoy.rung||'none']||0)+1;return a},{})));
  if(f.length)process.exit(1);
 })();
