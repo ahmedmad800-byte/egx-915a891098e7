@@ -35617,7 +35617,8 @@
     "chk": {
      "gp_calc": 21013328,
      "gp_ok": true,
-     "ni_basis": "unknown"
+     "ni_basis": "attributable",
+     "ni_attr": 394.822134
     }
    }
   ],

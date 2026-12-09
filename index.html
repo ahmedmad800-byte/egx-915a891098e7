@@ -1267,6 +1267,7 @@ function _qp(x,d){return x==null?'—':((x>=0?'+':'')+fmt(x*100,d==null?1:d)+'%'
 function _qm(x){return x==null?'—':fmt(x*100,1)+'%'}
 function qLine(tk){
  const r=qRead(tk);
+ const dd=x=>String(x).slice(8,10)+'/'+String(x).slice(5,7)+'/'+String(x).slice(0,4);
  if(r.na)return '';
  const wrap=t=>'<div style="margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.85">'+t+'</div></div>';
  if(r.defect){const k=r.drop[0]||'revenue';const nm={revenue:'الإيراد',gross_profit:'مجمل الربح',operating_profit:'التشغيلي'}[k];
