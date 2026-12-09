@@ -1,10 +1,10 @@
 {
  "generated": "2026-12-09",
  "window": {
-  "type": "النافذة المتاحة",
-  "label": "النافذة: سنتين مش 5",
-  "why": "سلاسل الأسعار المتاحة 435 جلسة لكل سهم (من 2025-02-19)، مش 5 سنين. مضاعف الـ5 سنين محتاج سحب تاريخ أطول.",
-  "n_sessions": 435
+  "main_years": 5.0,
+  "cmp_years": 2.0,
+  "label_rule": "الكارت بيسمّي النافذة لكل سهم بالسنة وعدد الجلسات من hist_mubasher.json",
+  "source": "Mubasher chartData — سحب بتاريخه في hist_mubasher.json"
  },
  "method": {
   "disclosure_lag_days": 45,
@@ -13,160 +13,140 @@
    50,
    80
   ],
-  "sector_rule": "وسيط القطاع من الـ32 سهم، والقاعدة 4 أسهم أو أكتر. أقل من كده مفيش مضاعف قطاع.",
+  "sector_rule": "وسيط القطاع من الـ32 سهم، والحد 4 أسهم",
   "naming": "وسيط القطاع من الـ32 سهم — مش مضاعف قطاع رسمي",
-  "spread_rule": "الطريقتين لو متباعدين أكتر من 1.5 مرة = غير موثوق = السقف مراجعة مش بيع. ووسيط القطاع بيتستبعد من النطاق لو جا فوق 1.5 مرة أعلى مضاعف السهم.",
-  "price_rule": "السعر الحالي = آخر إغلاق مسجل في prices.json",
-  "eps": "ربحية السهم لكل ربع من الفروق التراكمية المنشورة، وTTM = آخر 4 أرباع متاحة قبل التاريخ"
+  "spread_rule": "العرض فوق 1.5 مرة = غير موثوق = السقف مراجعة مش بيع",
+  "sector_exclude_rule": "وسيط القطاع بيتستبعد لو جا فوق 1.5 مرة أعلى مضاعف السهم",
+  "eps": "ربحية السهم TTM من الفروق التراكمية المنشورة، آخر 4 أرباع متاحة قبل التاريخ",
+  "price_rule": "السعر الحالي = آخر إغلاق مسجل في prices.json"
  },
  "sector_table": {
+  "رعاية صحية و ادوية": {
+   "n": 4,
+   "median_pe": 26.85,
+   "usable": true,
+   "members": [
+    "CLHO",
+    "CPCI",
+    "ISPH",
+    "RMDA"
+   ]
+  },
+  "خدمات تعليمية": {
+   "n": 1,
+   "median_pe": 23.24,
+   "usable": false,
+   "members": [
+    "CIRA"
+   ]
+  },
+  "عقارات": {
+   "n": 3,
+   "median_pe": 8.01,
+   "usable": false,
+   "members": [
+    "BONY",
+    "PHDC",
+    "TMGH"
+   ]
+  },
   "بنوك": {
    "n": 3,
    "median_pe": 4.99,
+   "usable": false,
    "members": [
     "ADIB",
     "FAIT",
     "SAUD"
-   ],
-   "usable": false
+   ]
   },
-  "أغذية": {
+  "خدمات مالية غير مصرفية": {
+   "n": 2,
+   "median_pe": 6.71,
+   "usable": false,
+   "members": [
+    "AMIA",
+    "VLMRA"
+   ]
+  },
+  "طاقة وخدمات مساندة": {
+   "n": 1,
+   "median_pe": 8.95,
+   "usable": false,
+   "members": [
+    "AMOC"
+   ]
+  },
+  "مواد البناء": {
+   "n": 2,
+   "median_pe": 6.96,
+   "usable": false,
+   "members": [
+    "ARCC",
+    "LCSW"
+   ]
+  },
+  "أغذية و مشروبات و تبغ": {
    "n": 5,
    "median_pe": 11.15,
+   "usable": true,
    "members": [
     "EFID",
     "JUFO",
     "MILS",
     "OLFI",
     "POUL"
-   ],
-   "usable": true
+   ]
   },
-  "أسمدة وكيماويات": {
-   "n": 1,
-   "median_pe": 6.69,
-   "members": [
-    "MFPC"
-   ],
-   "usable": false
-  },
-  "نسيج": {
-   "n": 1,
-   "median_pe": 7.76,
-   "members": [
-    "ORWE"
-   ],
-   "usable": false
-  },
-  "عقارات": {
+  "اتصالات و اعلام و تكنولوجيا المعلومات": {
    "n": 3,
-   "median_pe": 8.01,
-   "members": [
-    "BONY",
-    "PHDC",
-    "TMGH"
-   ],
-   "usable": false
-  },
-  "بترول وكيماويات": {
-   "n": 1,
-   "median_pe": 8.95,
-   "members": [
-    "AMOC"
-   ],
-   "usable": false
-  },
-  "اتصالات وتقنية": {
-   "n": 2,
-   "median_pe": 18.36,
+   "median_pe": 8.48,
+   "usable": false,
    "members": [
     "EFIH",
-    "ETEL"
-   ],
-   "usable": false
+    "ETEL",
+    "RACC"
+   ]
   },
-  "هندسة وإنشاءات": {
+  "موارد أساسية": {
    "n": 1,
-   "median_pe": 246.62,
+   "median_pe": 6.69,
+   "usable": false,
    "members": [
-    "ORAS"
-   ],
-   "usable": false
+    "MFPC"
+   ]
   },
-  "أدوية": {
-   "n": 3,
-   "median_pe": 14.47,
-   "members": [
-    "CPCI",
-    "ISPH",
-    "RMDA"
-   ],
-   "usable": false
-  },
-  "صناعات كهربائية وهندسية": {
-   "n": 1,
-   "median_pe": 13.71,
-   "members": [
-    "SWDY"
-   ],
-   "usable": false
-  },
-  "خدمات مالية غير مصرفية": {
-   "n": 2,
-   "median_pe": 6.71,
-   "members": [
-    "AMIA",
-    "VLMRA"
-   ],
-   "usable": false
-  },
-  "أسمنت": {
-   "n": 1,
-   "median_pe": 5.92,
-   "members": [
-    "ARCC"
-   ],
-   "usable": false
-  },
-  "مواد بناء وخزف": {
-   "n": 1,
-   "median_pe": 8.01,
-   "members": [
-    "LCSW"
-   ],
-   "usable": false
-  },
-  "تجارة وتوزيع": {
+  "تجارة و موزعون": {
    "n": 1,
    "median_pe": 13.79,
+   "usable": false,
    "members": [
     "MTIE"
-   ],
-   "usable": false
+   ]
   },
-  "خدمات أعمال": {
+  "مقاولات و إنشاءات هندسية": {
    "n": 1,
-   "median_pe": 5.48,
+   "median_pe": 246.62,
+   "usable": false,
    "members": [
-    "RACC"
-   ],
-   "usable": false
+    "ORAS"
+   ]
   },
-  "رعاية صحية": {
+  "منسوجات و سلع معمرة": {
    "n": 1,
-   "median_pe": 41.09,
+   "median_pe": 7.76,
+   "usable": false,
    "members": [
-    "CLHO"
-   ],
-   "usable": false
+    "ORWE"
+   ]
   },
-  "أخرى": {
+  "خدمات و منتجات صناعية وسيارات": {
    "n": 1,
-   "median_pe": 23.24,
+   "median_pe": 13.71,
+   "usable": false,
    "members": [
-    "CIRA"
-   ],
-   "usable": false
+    "SWDY"
+   ]
   }
  },
  "rows": [
@@ -176,35 +156,64 @@
    "px": 46.7,
    "eps_ttm": 9.33,
    "pe_now": 5.01,
-   "n_sessions": 429,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 429,
-   "band": {
-    "p20": 1.54,
-    "p50": 2.55,
-    "p80": 5.02
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1168,
+    "band": {
+     "p20": 0.86,
+     "p50": 1.38,
+     "p80": 2.36
+    }
    },
-   "quarters": 23,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 1.31,
+     "p50": 2.26,
+     "p80": 4.98
+    }
+   },
+   "own_5y": {
+    "low": 8.02,
+    "mid": 12.88,
+    "high": 22.02
+   },
+   "own_2y": {
+    "low": 12.22,
+    "mid": 21.09,
+    "high": 46.46
+   },
    "sector_n": 3,
-   "sector_median_pe": 4.99,
    "sector_usable": false,
-   "own": {
-    "low": 14.37,
-    "mid": 23.79,
-    "high": 46.84
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 14.37,
-    "high": 46.84,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 8.02,
+    "high": 22.02,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 3.26,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 2.75,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 12.22,
+    "high": 46.46,
+    "methods": 1
+   },
+   "width_2y": 3.8,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "AMIA",
@@ -212,107 +221,194 @@
    "px": 14.86,
    "eps_ttm": 1.41,
    "pe_now": 10.54,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 9.55,
-    "p50": 10.92,
-    "p80": 13.93
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1154,
+    "band": {
+     "p20": 7.36,
+     "p50": 9.77,
+     "p80": 12.97
+    }
    },
-   "quarters": 38,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 8.33,
+     "p50": 10.61,
+     "p80": 13.26
+    }
+   },
+   "own_5y": {
+    "low": 10.38,
+    "mid": 13.78,
+    "high": 18.29
+   },
+   "own_2y": {
+    "low": 11.75,
+    "mid": 14.96,
+    "high": 18.7
+   },
    "sector_n": 2,
-   "sector_median_pe": 6.71,
    "sector_usable": false,
-   "own": {
-    "low": 13.47,
-    "mid": 15.4,
-    "high": 19.64
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 13.47,
-    "high": 19.64,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 10.38,
+    "high": 18.29,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.46,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 1.76,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 11.75,
+    "high": 18.7,
+    "methods": 1
+   },
+   "width_2y": 1.59,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "AMOC",
-   "sector": "بترول وكيماويات",
+   "sector": "طاقة وخدمات مساندة",
    "px": 11.37,
    "eps_ttm": 1.27,
    "pe_now": 8.95,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 6.22,
-    "p50": 6.83,
-    "p80": 7.91
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 6.74,
+     "p50": 10.27,
+     "p80": 28.31
+    }
    },
-   "quarters": 23,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 6.04,
+     "p50": 6.78,
+     "p80": 7.75
+    }
+   },
+   "own_5y": {
+    "low": 8.56,
+    "mid": 13.04,
+    "high": 35.95
+   },
+   "own_2y": {
+    "low": 7.67,
+    "mid": 8.61,
+    "high": 9.84
+   },
    "sector_n": 1,
-   "sector_median_pe": 8.95,
    "sector_usable": false,
-   "own": {
-    "low": 7.9,
-    "mid": 8.67,
-    "high": 10.05
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 7.9,
-    "high": 10.05,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 8.56,
+    "high": 35.95,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.27,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 4.2,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 7.67,
+    "high": 9.84,
+    "methods": 1
+   },
+   "width_2y": 1.28,
+   "reliable_2y": true,
+   "tag_2y": "طريقة واحدة",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "ARCC",
-   "sector": "أسمنت",
+   "sector": "مواد البناء",
    "px": 64.5,
    "eps_ttm": 10.9,
    "pe_now": 5.92,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 5.52,
-    "p50": 6.37,
-    "p80": 7.64
+   "w5": {
+    "n_sessions": 1209,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1164,
+    "band": {
+     "p20": 5.7,
+     "p50": 6.7,
+     "p80": 8.68
+    }
    },
-   "quarters": 42,
-   "sector_n": 1,
-   "sector_median_pe": 5.92,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 5.62,
+     "p50": 6.43,
+     "p80": 7.8
+    }
+   },
+   "own_5y": {
+    "low": 62.13,
+    "mid": 73.03,
+    "high": 94.61
+   },
+   "own_2y": {
+    "low": 61.26,
+    "mid": 70.09,
+    "high": 85.02
+   },
+   "sector_n": 2,
    "sector_usable": false,
-   "own": {
-    "low": 60.17,
-    "mid": 69.43,
-    "high": 83.28
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 60.17,
-    "high": 83.28,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 62.13,
+    "high": 94.61,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.38,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 1.52,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 61.26,
+    "high": 85.02,
+    "methods": 1
+   },
+   "width_2y": 1.39,
+   "reliable_2y": true,
+   "tag_2y": "طريقة واحدة",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "BONY",
@@ -320,283 +416,507 @@
    "px": 4.04,
    "eps_ttm": 1.88,
    "pe_now": 2.15,
-   "n_sessions": 335,
-   "first": "2025-07-21",
-   "last": "2026-12-09",
-   "n_pe": 132,
-   "band": {
-    "p20": 1.96,
-    "p50": 2.06,
-    "p80": 2.17
+   "w5": {
+    "n_sessions": 341,
+    "first": "2025-07-22",
+    "last": "2026-12-09",
+    "years": 1.38,
+    "n_pe": 140,
+    "band": {
+     "p20": 1.97,
+     "p50": 2.06,
+     "p80": 2.18
+    }
    },
-   "quarters": 6,
-   "sector_n": 3,
-   "sector_median_pe": 8.01,
-   "sector_usable": false,
-   "own": {
-    "low": 3.68,
+   "w2": {
+    "n_sessions": 341,
+    "first": "2025-07-22",
+    "last": "2026-12-09",
+    "years": 1.38,
+    "n_pe": 140,
+    "band": {
+     "p20": 1.97,
+     "p50": 2.06,
+     "p80": 2.18
+    }
+   },
+   "own_5y": {
+    "low": 3.7,
     "mid": 3.87,
-    "high": 4.08
+    "high": 4.1
    },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 3.68,
-    "high": 4.08,
+   "own_2y": {
+    "low": 3.7,
+    "mid": 3.87,
+    "high": 4.1
+   },
+   "sector_n": 3,
+   "sector_usable": false,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 3.7,
+    "high": 4.1,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.11,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 1.11,
+   "reliable_5y": true,
+   "tag_5y": "طريقة واحدة",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 3.7,
+    "high": 4.1,
+    "methods": 1
+   },
+   "width_2y": 1.11,
+   "reliable_2y": true,
+   "tag_2y": "طريقة واحدة",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "CIRA",
-   "sector": "أخرى",
+   "sector": "خدمات تعليمية",
    "px": 38.35,
    "eps_ttm": 1.65,
    "pe_now": 23.24,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 22.11,
-    "p50": 26.31,
-    "p80": 32.94
+   "w5": {
+    "n_sessions": 1211,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1147,
+    "band": {
+     "p20": 22.41,
+     "p50": 25.45,
+     "p80": 34.33
+    }
    },
-   "quarters": 29,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 439,
+    "band": {
+     "p20": 22.2,
+     "p50": 26.28,
+     "p80": 32.71
+    }
+   },
+   "own_5y": {
+    "low": 36.98,
+    "mid": 41.99,
+    "high": 56.64
+   },
+   "own_2y": {
+    "low": 36.63,
+    "mid": 43.36,
+    "high": 53.97
+   },
    "sector_n": 1,
-   "sector_median_pe": 23.24,
    "sector_usable": false,
-   "own": {
-    "low": 36.48,
-    "mid": 43.41,
-    "high": 54.35
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 36.48,
-    "high": 54.35,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 36.98,
+    "high": 56.64,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.49,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 1.53,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 36.63,
+    "high": 53.97,
+    "methods": 1
+   },
+   "width_2y": 1.47,
+   "reliable_2y": true,
+   "tag_2y": "طريقة واحدة",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "CLHO",
-   "sector": "رعاية صحية",
+   "sector": "رعاية صحية و ادوية",
    "px": 13.15,
    "eps_ttm": 0.32,
    "pe_now": 41.09,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 20.62,
-    "p50": 24.91,
-    "p80": 41.0
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 21.05,
+     "p50": 23.85,
+     "p80": 28.29
+    }
    },
-   "quarters": 32,
-   "sector_n": 1,
-   "sector_median_pe": 41.09,
-   "sector_usable": false,
-   "own": {
-    "low": 6.6,
-    "mid": 7.97,
-    "high": 13.12
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 20.72,
+     "p50": 24.22,
+     "p80": 40.88
+    }
    },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 6.6,
-    "high": 13.12,
-    "methods": 1
+   "own_5y": {
+    "low": 6.74,
+    "mid": 7.63,
+    "high": 9.05
    },
-   "tag": "غير موثوق",
-   "width": 1.99,
-   "reliable": false,
-   "cap": "مراجعة"
+   "own_2y": {
+    "low": 6.63,
+    "mid": 7.75,
+    "high": 13.08
+   },
+   "sector_n": 4,
+   "sector_usable": true,
+   "sector_5y": {
+    "v": 8.59,
+    "pe": 26.85,
+    "n": 4
+   },
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 6.74,
+    "high": 9.05,
+    "methods": 2
+   },
+   "width_5y": 1.34,
+   "reliable_5y": true,
+   "tag_5y": "مضاعفين",
+   "cap_5y": "عادي",
+   "sector_2y": {
+    "v": 8.59,
+    "pe": 26.85,
+    "n": 4
+   },
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 6.63,
+    "high": 13.08,
+    "methods": 2
+   },
+   "width_2y": 1.97,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "CPCI",
-   "sector": "أدوية",
+   "sector": "رعاية صحية و ادوية",
    "px": 535.5,
    "eps_ttm": 37.0,
    "pe_now": 14.47,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 253,
-   "band": {
-    "p20": 4.65,
-    "p50": 6.09,
-    "p80": 14.83
+   "w5": {
+    "n_sessions": 1196,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 261,
+    "band": {
+     "p20": 4.66,
+     "p50": 6.15,
+     "p80": 14.78
+    }
    },
-   "quarters": 7,
-   "sector_n": 3,
-   "sector_median_pe": 14.47,
-   "sector_usable": false,
-   "own": {
-    "low": 172.05,
-    "mid": 225.33,
-    "high": 548.71
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 261,
+    "band": {
+     "p20": 4.66,
+     "p50": 6.15,
+     "p80": 14.78
+    }
    },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 172.05,
-    "high": 548.71,
+   "own_5y": {
+    "low": 172.42,
+    "mid": 227.55,
+    "high": 546.86
+   },
+   "own_2y": {
+    "low": 172.42,
+    "mid": 227.55,
+    "high": 546.86
+   },
+   "sector_n": 4,
+   "sector_usable": true,
+   "sector_5y": null,
+   "sector_excluded_5y": {
+    "v": 993.45,
+    "ratio": 1.82,
+    "n": 4,
+    "pe": 26.85
+   },
+   "range_5y": {
+    "low": 172.42,
+    "high": 546.86,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 3.19,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 3.17,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": {
+    "v": 993.45,
+    "ratio": 1.82,
+    "n": 4,
+    "pe": 26.85
+   },
+   "range_2y": {
+    "low": 172.42,
+    "high": 546.86,
+    "methods": 1
+   },
+   "width_2y": 3.17,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "EFID",
-   "sector": "أغذية",
+   "sector": "أغذية و مشروبات و تبغ",
    "px": 21.3,
    "eps_ttm": 1.91,
    "pe_now": 11.15,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 4.4,
-    "p50": 8.12,
-    "p80": 8.91
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 3.57,
+     "p50": 4.32,
+     "p80": 7.77
+    }
    },
-   "quarters": 43,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 4.3,
+     "p50": 7.77,
+     "p80": 8.89
+    }
+   },
+   "own_5y": {
+    "low": 6.82,
+    "mid": 8.25,
+    "high": 14.84
+   },
+   "own_2y": {
+    "low": 8.21,
+    "mid": 14.84,
+    "high": 16.98
+   },
    "sector_n": 5,
-   "sector_median_pe": 11.15,
    "sector_usable": true,
-   "own": {
-    "low": 8.4,
-    "mid": 15.51,
-    "high": 17.02
-   },
-   "sector_excluded": null,
-   "sector_val": {
+   "sector_5y": {
     "v": 21.3,
     "pe": 11.15,
     "n": 5
    },
-   "range": {
-    "low": 8.4,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 6.82,
     "high": 21.3,
     "methods": 2
    },
-   "tag": "غير موثوق",
-   "width": 2.54,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 3.12,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": {
+    "v": 21.3,
+    "pe": 11.15,
+    "n": 5
+   },
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 8.21,
+    "high": 21.3,
+    "methods": 2
+   },
+   "width_2y": 2.59,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "EFIH",
-   "sector": "اتصالات وتقنية",
+   "sector": "اتصالات و اعلام و تكنولوجيا المعلومات",
    "px": 24.0,
    "eps_ttm": 0.85,
    "pe_now": 28.24,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 17.91,
-    "p50": 28.93,
-    "p80": 35.94
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 924,
+    "band": {
+     "p20": 16.91,
+     "p50": 21.55,
+     "p80": 30.26
+    }
    },
-   "quarters": 19,
-   "sector_n": 2,
-   "sector_median_pe": 18.36,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 16.81,
+     "p50": 27.65,
+     "p80": 35.61
+    }
+   },
+   "own_5y": {
+    "low": 14.37,
+    "mid": 18.32,
+    "high": 25.72
+   },
+   "own_2y": {
+    "low": 14.29,
+    "mid": 23.5,
+    "high": 30.27
+   },
+   "sector_n": 3,
    "sector_usable": false,
-   "own": {
-    "low": 15.22,
-    "mid": 24.59,
-    "high": 30.55
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 15.22,
-    "high": 30.55,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 14.37,
+    "high": 25.72,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 2.01,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 1.79,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 14.29,
+    "high": 30.27,
+    "methods": 1
+   },
+   "width_2y": 2.12,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "EGAL",
-   "sector": "معادن وألومنيوم",
+   "sector": "موارد أساسية",
    "px": 288.39,
    "eps_ttm": null,
    "pe_now": null,
-   "n_sessions": 429,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 0,
-   "band": {
-    "p20": null,
-    "p50": null,
-    "p80": null
-   },
-   "quarters": 2,
-   "sector_n": 0,
-   "sector_median_pe": null,
+   "w5": null,
+   "w2": null,
+   "own_5y": null,
+   "own_2y": null,
+   "sector_n": 1,
    "sector_usable": false,
-   "own": null,
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": null,
-   "tag": "مفيش نطاق",
-   "width": null,
-   "reliable": false,
-   "cap": "مراجعة"
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": null,
+   "width_5y": null,
+   "reliable_5y": false,
+   "tag_5y": "مفيش نطاق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": null,
+   "width_2y": null,
+   "reliable_2y": false,
+   "tag_2y": "مفيش نطاق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "ETEL",
-   "sector": "اتصالات وتقنية",
+   "sector": "اتصالات و اعلام و تكنولوجيا المعلومات",
    "px": 137.99,
    "eps_ttm": 16.27,
    "pe_now": 8.48,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 6.9,
-    "p50": 7.65,
-    "p80": 8.55
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 4.3,
+     "p50": 6.03,
+     "p80": 7.44
+    }
    },
-   "quarters": 43,
-   "sector_n": 2,
-   "sector_median_pe": 18.36,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 6.62,
+     "p50": 7.44,
+     "p80": 8.47
+    }
+   },
+   "own_5y": {
+    "low": 69.96,
+    "mid": 98.11,
+    "high": 121.05
+   },
+   "own_2y": {
+    "low": 107.71,
+    "mid": 121.05,
+    "high": 137.81
+   },
+   "sector_n": 3,
    "sector_usable": false,
-   "own": {
-    "low": 112.26,
-    "mid": 124.47,
-    "high": 139.11
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 112.26,
-    "high": 139.11,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 69.96,
+    "high": 121.05,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.24,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 1.73,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 107.71,
+    "high": 137.81,
+    "methods": 1
+   },
+   "width_2y": 1.28,
+   "reliable_2y": true,
+   "tag_2y": "طريقة واحدة",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "FAIT",
@@ -604,427 +924,736 @@
    "px": 48.38,
    "eps_ttm": 17.13,
    "pe_now": 2.82,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 2.58,
-    "p50": 3.42,
-    "p80": 5.02
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 2.31,
+     "p50": 2.79,
+     "p80": 3.83
+    }
    },
-   "quarters": 26,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 2.43,
+     "p50": 3.05,
+     "p80": 4.94
+    }
+   },
+   "own_5y": {
+    "low": 39.57,
+    "mid": 47.79,
+    "high": 65.61
+   },
+   "own_2y": {
+    "low": 41.63,
+    "mid": 52.25,
+    "high": 84.62
+   },
    "sector_n": 3,
-   "sector_median_pe": 4.99,
    "sector_usable": false,
-   "own": {
-    "low": 44.2,
-    "mid": 58.58,
-    "high": 85.99
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 44.2,
-    "high": 85.99,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 39.57,
+    "high": 65.61,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 1.95,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 1.66,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 41.63,
+    "high": 84.62,
+    "methods": 1
+   },
+   "width_2y": 2.03,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "ISPH",
-   "sector": "أدوية",
+   "sector": "رعاية صحية و ادوية",
    "px": 10.22,
    "eps_ttm": 1.18,
    "pe_now": 8.66,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 13.45,
-    "p50": 15.94,
-    "p80": 17.81
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 11.04,
+     "p50": 14.73,
+     "p80": 17.65
+    }
    },
-   "quarters": 33,
-   "sector_n": 3,
-   "sector_median_pe": 14.47,
-   "sector_usable": false,
-   "own": {
-    "low": 15.87,
-    "mid": 18.81,
-    "high": 21.02
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 13.46,
+     "p50": 16.22,
+     "p80": 18.06
+    }
    },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 15.87,
-    "high": 21.02,
+   "own_5y": {
+    "low": 13.03,
+    "mid": 17.38,
+    "high": 20.83
+   },
+   "own_2y": {
+    "low": 15.88,
+    "mid": 19.14,
+    "high": 21.31
+   },
+   "sector_n": 4,
+   "sector_usable": true,
+   "sector_5y": null,
+   "sector_excluded_5y": {
+    "v": 31.68,
+    "ratio": 1.52,
+    "n": 4,
+    "pe": 26.85
+   },
+   "range_5y": {
+    "low": 13.03,
+    "high": 20.83,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.32,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 1.6,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": {
+    "v": 31.68,
+    "pe": 26.85,
+    "n": 4
+   },
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 15.88,
+    "high": 31.68,
+    "methods": 2
+   },
+   "width_2y": 1.99,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "JUFO",
-   "sector": "أغذية",
+   "sector": "أغذية و مشروبات و تبغ",
    "px": 21.77,
    "eps_ttm": 1.92,
    "pe_now": 11.34,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 7.16,
-    "p50": 14.12,
-    "p80": 16.18
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1052,
+    "band": {
+     "p20": 7.68,
+     "p50": 9.45,
+     "p80": 14.34
+    }
    },
-   "quarters": 21,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 7.48,
+     "p50": 12.36,
+     "p80": 15.9
+    }
+   },
+   "own_5y": {
+    "low": 14.75,
+    "mid": 18.14,
+    "high": 27.53
+   },
+   "own_2y": {
+    "low": 14.36,
+    "mid": 23.73,
+    "high": 30.53
+   },
    "sector_n": 5,
-   "sector_median_pe": 11.15,
    "sector_usable": true,
-   "own": {
-    "low": 13.75,
-    "mid": 27.11,
-    "high": 31.07
-   },
-   "sector_excluded": null,
-   "sector_val": {
+   "sector_5y": {
     "v": 21.41,
     "pe": 11.15,
     "n": 5
    },
-   "range": {
-    "low": 13.75,
-    "high": 31.07,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 14.75,
+    "high": 27.53,
     "methods": 2
    },
-   "tag": "غير موثوق",
-   "width": 2.26,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 1.87,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": {
+    "v": 21.41,
+    "pe": 11.15,
+    "n": 5
+   },
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 14.36,
+    "high": 30.53,
+    "methods": 2
+   },
+   "width_2y": 2.13,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "LCSW",
-   "sector": "مواد بناء وخزف",
+   "sector": "مواد البناء",
    "px": 38.45,
    "eps_ttm": 4.8,
    "pe_now": 8.01,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 4.05,
-    "p50": 5.85,
-    "p80": 6.94
+   "w5": {
+    "n_sessions": 1212,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 925,
+    "band": {
+     "p20": 2.47,
+     "p50": 4.55,
+     "p80": 7.24
+    }
    },
-   "quarters": 40,
-   "sector_n": 1,
-   "sector_median_pe": 8.01,
+   "w2": {
+    "n_sessions": 485,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 485,
+    "band": {
+     "p20": 2.77,
+     "p50": 5.61,
+     "p80": 6.86
+    }
+   },
+   "own_5y": {
+    "low": 11.86,
+    "mid": 21.84,
+    "high": 34.75
+   },
+   "own_2y": {
+    "low": 13.3,
+    "mid": 26.93,
+    "high": 32.93
+   },
+   "sector_n": 2,
    "sector_usable": false,
-   "own": {
-    "low": 19.44,
-    "mid": 28.08,
-    "high": 33.31
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 19.44,
-    "high": 33.31,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 11.86,
+    "high": 34.75,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 1.71,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 2.93,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 13.3,
+    "high": 32.93,
+    "methods": 1
+   },
+   "width_2y": 2.48,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "MCQE",
-   "sector": "أسمنت",
+   "sector": "مواد البناء",
    "px": 174.25,
    "eps_ttm": null,
    "pe_now": null,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 0,
-   "band": {
-    "p20": null,
-    "p50": null,
-    "p80": null
-   },
-   "quarters": 0,
-   "sector_n": 1,
-   "sector_median_pe": 5.92,
+   "w5": null,
+   "w2": null,
+   "own_5y": null,
+   "own_2y": null,
+   "sector_n": 2,
    "sector_usable": false,
-   "own": null,
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": null,
-   "tag": "مفيش نطاق",
-   "width": null,
-   "reliable": false,
-   "cap": "مراجعة"
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": null,
+   "width_5y": null,
+   "reliable_5y": false,
+   "tag_5y": "مفيش نطاق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": null,
+   "width_2y": null,
+   "reliable_2y": false,
+   "tag_2y": "مفيش نطاق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "MFPC",
-   "sector": "أسمدة وكيماويات",
+   "sector": "موارد أساسية",
    "px": 36.55,
    "eps_ttm": 5.46,
    "pe_now": 6.69,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 5.61,
-    "p50": 6.84,
-    "p80": 8.82
+   "w5": {
+    "n_sessions": 1209,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1024,
+    "band": {
+     "p20": 0.39,
+     "p50": 1.68,
+     "p80": 8.17
+    }
    },
-   "quarters": 38,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 439,
+    "band": {
+     "p20": 5.6,
+     "p50": 6.86,
+     "p80": 8.78
+    }
+   },
+   "own_5y": {
+    "low": 2.13,
+    "mid": 9.17,
+    "high": 44.61
+   },
+   "own_2y": {
+    "low": 30.58,
+    "mid": 37.46,
+    "high": 47.94
+   },
    "sector_n": 1,
-   "sector_median_pe": 6.69,
    "sector_usable": false,
-   "own": {
-    "low": 30.63,
-    "mid": 37.35,
-    "high": 48.16
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 30.63,
-    "high": 48.16,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 2.13,
+    "high": 44.61,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 1.57,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 20.94,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 30.58,
+    "high": 47.94,
+    "methods": 1
+   },
+   "width_2y": 1.57,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "MILS",
-   "sector": "أغذية",
+   "sector": "أغذية و مشروبات و تبغ",
    "px": 128.0,
    "eps_ttm": 4.15,
    "pe_now": 30.84,
-   "n_sessions": 427,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 427,
-   "band": {
-    "p20": 12.67,
-    "p50": 53.84,
-    "p80": 66.76
+   "w5": {
+    "n_sessions": 1184,
+    "first": "2021-12-12",
+    "last": "2026-12-09",
+    "years": 4.99,
+    "n_pe": 805,
+    "band": {
+     "p20": 9.17,
+     "p50": 21.23,
+     "p80": 57.83
+    }
    },
-   "quarters": 16,
+   "w2": {
+    "n_sessions": 485,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 485,
+    "band": {
+     "p20": 9.28,
+     "p50": 50.0,
+     "p80": 65.73
+    }
+   },
+   "own_5y": {
+    "low": 38.06,
+    "mid": 88.1,
+    "high": 239.99
+   },
+   "own_2y": {
+    "low": 38.51,
+    "mid": 207.5,
+    "high": 272.78
+   },
    "sector_n": 5,
-   "sector_median_pe": 11.15,
    "sector_usable": true,
-   "own": {
-    "low": 52.58,
-    "mid": 223.44,
-    "high": 277.05
-   },
-   "sector_excluded": null,
-   "sector_val": {
+   "sector_5y": {
     "v": 46.27,
     "pe": 11.15,
     "n": 5
    },
-   "range": {
-    "low": 46.27,
-    "high": 277.05,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 38.06,
+    "high": 239.99,
     "methods": 2
    },
-   "tag": "غير موثوق",
-   "width": 5.99,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 6.31,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": {
+    "v": 46.27,
+    "pe": 11.15,
+    "n": 5
+   },
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 38.51,
+    "high": 272.78,
+    "methods": 2
+   },
+   "width_2y": 7.08,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "MPCI",
-   "sector": "أدوية",
+   "sector": "رعاية صحية و ادوية",
    "px": 317.19,
    "eps_ttm": null,
    "pe_now": null,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 0,
-   "band": {
-    "p20": null,
-    "p50": null,
-    "p80": null
-   },
-   "quarters": 1,
-   "sector_n": 3,
-   "sector_median_pe": 14.47,
-   "sector_usable": false,
-   "own": null,
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": null,
-   "tag": "مفيش نطاق",
-   "width": null,
-   "reliable": false,
-   "cap": "مراجعة"
+   "w5": null,
+   "w2": null,
+   "own_5y": null,
+   "own_2y": null,
+   "sector_n": 4,
+   "sector_usable": true,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": null,
+   "width_5y": null,
+   "reliable_5y": false,
+   "tag_5y": "مفيش نطاق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": null,
+   "width_2y": null,
+   "reliable_2y": false,
+   "tag_2y": "مفيش نطاق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "MTIE",
-   "sector": "تجارة وتوزيع",
+   "sector": "تجارة و موزعون",
    "px": 6.48,
    "eps_ttm": 0.47,
    "pe_now": 13.79,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 7.13,
-    "p50": 11.16,
-    "p80": 14.83
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 6.43,
+     "p50": 8.0,
+     "p80": 11.75
+    }
    },
-   "quarters": 37,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 7.18,
+     "p50": 11.53,
+     "p80": 14.57
+    }
+   },
+   "own_5y": {
+    "low": 3.02,
+    "mid": 3.76,
+    "high": 5.52
+   },
+   "own_2y": {
+    "low": 3.37,
+    "mid": 5.42,
+    "high": 6.85
+   },
    "sector_n": 1,
-   "sector_median_pe": 13.79,
    "sector_usable": false,
-   "own": {
-    "low": 3.35,
-    "mid": 5.25,
-    "high": 6.97
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 3.35,
-    "high": 6.97,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 3.02,
+    "high": 5.52,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 2.08,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 1.83,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 3.37,
+    "high": 6.85,
+    "methods": 1
+   },
+   "width_2y": 2.03,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "OLFI",
-   "sector": "أغذية",
+   "sector": "أغذية و مشروبات و تبغ",
    "px": 19.7,
    "eps_ttm": 2.06,
    "pe_now": 9.56,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 9.36,
-    "p50": 11.11,
-    "p80": 12.03
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 7.74,
+     "p50": 9.56,
+     "p80": 11.5
+    }
    },
-   "quarters": 39,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 9.33,
+     "p50": 10.65,
+     "p80": 11.93
+    }
+   },
+   "own_5y": {
+    "low": 15.94,
+    "mid": 19.69,
+    "high": 23.69
+   },
+   "own_2y": {
+    "low": 19.22,
+    "mid": 21.94,
+    "high": 24.58
+   },
    "sector_n": 5,
-   "sector_median_pe": 11.15,
    "sector_usable": true,
-   "own": {
-    "low": 19.28,
-    "mid": 22.89,
-    "high": 24.78
-   },
-   "sector_excluded": null,
-   "sector_val": {
+   "sector_5y": {
     "v": 22.97,
     "pe": 11.15,
     "n": 5
    },
-   "range": {
-    "low": 19.28,
-    "high": 24.78,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 15.94,
+    "high": 23.69,
     "methods": 2
    },
-   "tag": "مضاعفين",
-   "width": 1.29,
-   "reliable": true,
-   "cap": "عادي"
+   "width_5y": 1.49,
+   "reliable_5y": true,
+   "tag_5y": "مضاعفين",
+   "cap_5y": "عادي",
+   "sector_2y": {
+    "v": 22.97,
+    "pe": 11.15,
+    "n": 5
+   },
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 19.22,
+    "high": 24.58,
+    "methods": 2
+   },
+   "width_2y": 1.28,
+   "reliable_2y": true,
+   "tag_2y": "مضاعفين",
+   "cap_2y": "عادي"
   },
   {
    "tk": "ORAS",
-   "sector": "هندسة وإنشاءات",
+   "sector": "مقاولات و إنشاءات هندسية",
    "px": 730.0,
    "eps_ttm": 2.96,
    "pe_now": 246.62,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 189.93,
-    "p50": 245.97,
-    "p80": 361.45
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 45.98,
+     "p50": 78.5,
+     "p80": 136.49
+    }
    },
-   "quarters": 42,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 103.08,
+     "p50": 130.45,
+     "p80": 190.71
+    }
+   },
+   "own_5y": {
+    "low": 136.1,
+    "mid": 232.36,
+    "high": 404.01
+   },
+   "own_2y": {
+    "low": 305.12,
+    "mid": 386.13,
+    "high": 564.5
+   },
    "sector_n": 1,
-   "sector_median_pe": 246.62,
    "sector_usable": false,
-   "own": {
-    "low": 562.19,
-    "mid": 728.07,
-    "high": 1069.89
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 562.19,
-    "high": 1069.89,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 136.1,
+    "high": 404.01,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 1.9,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 2.97,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 305.12,
+    "high": 564.5,
+    "methods": 1
+   },
+   "width_2y": 1.85,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "ORWE",
-   "sector": "نسيج",
+   "sector": "منسوجات و سلع معمرة",
    "px": 23.35,
    "eps_ttm": 3.01,
    "pe_now": 7.76,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 7.4,
-    "p50": 7.82,
-    "p80": 8.5
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 6.79,
+     "p50": 7.76,
+     "p80": 8.8
+    }
    },
-   "quarters": 33,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 7.47,
+     "p50": 7.9,
+     "p80": 8.75
+    }
+   },
+   "own_5y": {
+    "low": 20.44,
+    "mid": 23.36,
+    "high": 26.49
+   },
+   "own_2y": {
+    "low": 22.48,
+    "mid": 23.78,
+    "high": 26.34
+   },
    "sector_n": 1,
-   "sector_median_pe": 7.76,
    "sector_usable": false,
-   "own": {
-    "low": 22.27,
-    "mid": 23.54,
-    "high": 25.58
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 22.27,
-    "high": 25.58,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 20.44,
+    "high": 26.49,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.15,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 1.3,
+   "reliable_5y": true,
+   "tag_5y": "طريقة واحدة",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 22.48,
+    "high": 26.34,
+    "methods": 1
+   },
+   "width_2y": 1.17,
+   "reliable_2y": true,
+   "tag_2y": "طريقة واحدة",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "PHDC",
@@ -1032,148 +1661,278 @@
    "px": 11.3,
    "eps_ttm": 1.41,
    "pe_now": 8.01,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 5.62,
-    "p50": 6.16,
-    "p80": 9.58
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 4.86,
+     "p50": 5.84,
+     "p80": 6.89
+    }
    },
-   "quarters": 42,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 5.68,
+     "p50": 6.29,
+     "p80": 9.22
+    }
+   },
+   "own_5y": {
+    "low": 6.85,
+    "mid": 8.23,
+    "high": 9.71
+   },
+   "own_2y": {
+    "low": 8.01,
+    "mid": 8.87,
+    "high": 13.0
+   },
    "sector_n": 3,
-   "sector_median_pe": 8.01,
    "sector_usable": false,
-   "own": {
-    "low": 7.92,
-    "mid": 8.69,
-    "high": 13.51
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 7.92,
-    "high": 13.51,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 6.85,
+    "high": 9.71,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 1.71,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 1.42,
+   "reliable_5y": true,
+   "tag_5y": "طريقة واحدة",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 8.01,
+    "high": 13.0,
+    "methods": 1
+   },
+   "width_2y": 1.62,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "POUL",
-   "sector": "أغذية",
+   "sector": "أغذية و مشروبات و تبغ",
    "px": 6.53,
    "eps_ttm": 1.31,
    "pe_now": 4.98,
-   "n_sessions": 425,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 314,
-   "band": {
-    "p20": 5.44,
-    "p50": 5.87,
-    "p80": 6.64
+   "w5": {
+    "n_sessions": 1210,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 807,
+    "band": {
+     "p20": 1.54,
+     "p50": 2.07,
+     "p80": 5.25
+    }
    },
-   "quarters": 19,
+   "w2": {
+    "n_sessions": 483,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 369,
+    "band": {
+     "p20": 1.52,
+     "p50": 1.68,
+     "p80": 2.29
+    }
+   },
+   "own_5y": {
+    "low": 2.02,
+    "mid": 2.71,
+    "high": 6.88
+   },
+   "own_2y": {
+    "low": 1.99,
+    "mid": 2.2,
+    "high": 3.0
+   },
    "sector_n": 5,
-   "sector_median_pe": 11.15,
    "sector_usable": true,
-   "own": {
-    "low": 7.13,
-    "mid": 7.69,
-    "high": 8.7
-   },
-   "sector_excluded": {
+   "sector_5y": null,
+   "sector_excluded_5y": {
     "v": 14.61,
-    "ratio": 1.68,
+    "ratio": 2.12,
     "n": 5,
     "pe": 11.15
    },
-   "sector_val": null,
-   "range": {
-    "low": 7.13,
-    "high": 8.7,
+   "range_5y": {
+    "low": 2.02,
+    "high": 6.88,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.22,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 3.41,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": {
+    "v": 14.61,
+    "ratio": 4.87,
+    "n": 5,
+    "pe": 11.15
+   },
+   "range_2y": {
+    "low": 1.99,
+    "high": 3.0,
+    "methods": 1
+   },
+   "width_2y": 1.51,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "RACC",
-   "sector": "خدمات أعمال",
+   "sector": "اتصالات و اعلام و تكنولوجيا المعلومات",
    "px": 8.06,
    "eps_ttm": 1.47,
    "pe_now": 5.48,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 5.13,
-    "p50": 6.2,
-    "p80": 6.99
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1168,
+    "band": {
+     "p20": 5.26,
+     "p50": 6.72,
+     "p80": 16.85
+    }
    },
-   "quarters": 38,
-   "sector_n": 1,
-   "sector_median_pe": 5.48,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 5.05,
+     "p50": 6.05,
+     "p80": 6.9
+    }
+   },
+   "own_5y": {
+    "low": 7.73,
+    "mid": 9.88,
+    "high": 24.77
+   },
+   "own_2y": {
+    "low": 7.42,
+    "mid": 8.89,
+    "high": 10.14
+   },
+   "sector_n": 3,
    "sector_usable": false,
-   "own": {
-    "low": 7.54,
-    "mid": 9.11,
-    "high": 10.28
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 7.54,
-    "high": 10.28,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 7.73,
+    "high": 24.77,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.36,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 3.2,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 7.42,
+    "high": 10.14,
+    "methods": 1
+   },
+   "width_2y": 1.37,
+   "reliable_2y": true,
+   "tag_2y": "طريقة واحدة",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "RMDA",
-   "sector": "أدوية",
+   "sector": "رعاية صحية و ادوية",
    "px": 5.1,
    "eps_ttm": 0.13,
    "pe_now": 39.23,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 11.67,
-    "p50": 13.4,
-    "p80": 39.62
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 5.6,
+     "p50": 11.45,
+     "p80": 17.44
+    }
    },
-   "quarters": 28,
-   "sector_n": 3,
-   "sector_median_pe": 14.47,
-   "sector_usable": false,
-   "own": {
-    "low": 1.52,
-    "mid": 1.74,
-    "high": 5.15
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 11.74,
+     "p50": 14.0,
+     "p80": 39.23
+    }
    },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 1.52,
-    "high": 5.15,
+   "own_5y": {
+    "low": 0.73,
+    "mid": 1.49,
+    "high": 2.27
+   },
+   "own_2y": {
+    "low": 1.53,
+    "mid": 1.82,
+    "high": 5.1
+   },
+   "sector_n": 4,
+   "sector_usable": true,
+   "sector_5y": null,
+   "sector_excluded_5y": {
+    "v": 3.49,
+    "ratio": 1.54,
+    "n": 4,
+    "pe": 26.85
+   },
+   "range_5y": {
+    "low": 0.73,
+    "high": 2.27,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 3.39,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 3.11,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": {
+    "v": 3.49,
+    "pe": 26.85,
+    "n": 4
+   },
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 1.53,
+    "high": 5.1,
+    "methods": 2
+   },
+   "width_2y": 3.33,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "SAUD",
@@ -1181,71 +1940,129 @@
    "px": 23.5,
    "eps_ttm": 4.71,
    "pe_now": 4.99,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 3.04,
-    "p50": 3.51,
-    "p80": 4.79
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 861,
+    "band": {
+     "p20": 3.35,
+     "p50": 3.96,
+     "p80": 5.05
+    }
    },
-   "quarters": 19,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 3.09,
+     "p50": 3.61,
+     "p80": 4.75
+    }
+   },
+   "own_5y": {
+    "low": 15.78,
+    "mid": 18.65,
+    "high": 23.79
+   },
+   "own_2y": {
+    "low": 14.55,
+    "mid": 17.0,
+    "high": 22.37
+   },
    "sector_n": 3,
-   "sector_median_pe": 4.99,
    "sector_usable": false,
-   "own": {
-    "low": 14.32,
-    "mid": 16.53,
-    "high": 22.56
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 14.32,
-    "high": 22.56,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 15.78,
+    "high": 23.79,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 1.58,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 1.51,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 14.55,
+    "high": 22.37,
+    "methods": 1
+   },
+   "width_2y": 1.54,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "SWDY",
-   "sector": "صناعات كهربائية وهندسية",
+   "sector": "خدمات و منتجات صناعية وسيارات",
    "px": 114.59,
    "eps_ttm": 8.36,
    "pe_now": 13.71,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 10.96,
-    "p50": 11.45,
-    "p80": 13.11
+   "w5": {
+    "n_sessions": 1212,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1212,
+    "band": {
+     "p20": 5.81,
+     "p50": 10.03,
+     "p80": 12.05
+    }
    },
-   "quarters": 43,
+   "w2": {
+    "n_sessions": 485,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 485,
+    "band": {
+     "p20": 11.0,
+     "p50": 11.65,
+     "p80": 13.64
+    }
+   },
+   "own_5y": {
+    "low": 48.57,
+    "mid": 83.85,
+    "high": 100.74
+   },
+   "own_2y": {
+    "low": 91.96,
+    "mid": 97.39,
+    "high": 114.03
+   },
    "sector_n": 1,
-   "sector_median_pe": 13.71,
    "sector_usable": false,
-   "own": {
-    "low": 91.63,
-    "mid": 95.72,
-    "high": 109.6
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 91.63,
-    "high": 109.6,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 48.57,
+    "high": 100.74,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.2,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 2.07,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 91.96,
+    "high": 114.03,
+    "methods": 1
+   },
+   "width_2y": 1.24,
+   "reliable_2y": true,
+   "tag_2y": "طريقة واحدة",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "TMGH",
@@ -1253,35 +2070,64 @@
    "px": 88.3,
    "eps_ttm": 7.6,
    "pe_now": 11.62,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 191,
-   "band": {
-    "p20": 11.08,
-    "p50": 12.55,
-    "p80": 13.32
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 199,
+    "band": {
+     "p20": 11.09,
+     "p50": 12.49,
+     "p80": 13.32
+    }
    },
-   "quarters": 7,
-   "sector_n": 3,
-   "sector_median_pe": 8.01,
-   "sector_usable": false,
-   "own": {
-    "low": 84.21,
-    "mid": 95.38,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 199,
+    "band": {
+     "p20": 11.09,
+     "p50": 12.49,
+     "p80": 13.32
+    }
+   },
+   "own_5y": {
+    "low": 84.28,
+    "mid": 94.92,
     "high": 101.23
    },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 84.21,
+   "own_2y": {
+    "low": 84.28,
+    "mid": 94.92,
+    "high": 101.23
+   },
+   "sector_n": 3,
+   "sector_usable": false,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 84.28,
     "high": 101.23,
     "methods": 1
    },
-   "tag": "طريقة واحدة",
-   "width": 1.2,
-   "reliable": true,
-   "cap": "مراجعة"
+   "width_5y": 1.2,
+   "reliable_5y": true,
+   "tag_5y": "طريقة واحدة",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 84.28,
+    "high": 101.23,
+    "methods": 1
+   },
+   "width_2y": 1.2,
+   "reliable_2y": true,
+   "tag_2y": "طريقة واحدة",
+   "cap_2y": "مراجعة"
   },
   {
    "tk": "VLMRA",
@@ -1289,35 +2135,64 @@
    "px": 24.03,
    "eps_ttm": 8.37,
    "pe_now": 2.87,
-   "n_sessions": 428,
-   "first": "2025-02-19",
-   "last": "2026-12-09",
-   "n_pe": 428,
-   "band": {
-    "p20": 1.6,
-    "p50": 2.62,
-    "p80": 3.02
+   "w5": {
+    "n_sessions": 1213,
+    "first": "2021-12-09",
+    "last": "2026-12-09",
+    "years": 5.0,
+    "n_pe": 1213,
+    "band": {
+     "p20": 1.8,
+     "p50": 2.42,
+     "p80": 3.2
+    }
    },
-   "quarters": 42,
+   "w2": {
+    "n_sessions": 486,
+    "first": "2024-12-09",
+    "last": "2026-12-09",
+    "years": 2.0,
+    "n_pe": 486,
+    "band": {
+     "p20": 1.63,
+     "p50": 2.66,
+     "p80": 3.16
+    }
+   },
+   "own_5y": {
+    "low": 15.07,
+    "mid": 20.26,
+    "high": 26.78
+   },
+   "own_2y": {
+    "low": 13.64,
+    "mid": 22.26,
+    "high": 26.45
+   },
    "sector_n": 2,
-   "sector_median_pe": 6.71,
    "sector_usable": false,
-   "own": {
-    "low": 13.39,
-    "mid": 21.93,
-    "high": 25.28
-   },
-   "sector_excluded": null,
-   "sector_val": null,
-   "range": {
-    "low": 13.39,
-    "high": 25.28,
+   "sector_5y": null,
+   "sector_excluded_5y": null,
+   "range_5y": {
+    "low": 15.07,
+    "high": 26.78,
     "methods": 1
    },
-   "tag": "غير موثوق",
-   "width": 1.89,
-   "reliable": false,
-   "cap": "مراجعة"
+   "width_5y": 1.78,
+   "reliable_5y": false,
+   "tag_5y": "غير موثوق",
+   "cap_5y": "مراجعة",
+   "sector_2y": null,
+   "sector_excluded_2y": null,
+   "range_2y": {
+    "low": 13.64,
+    "high": 26.45,
+    "methods": 1
+   },
+   "width_2y": 1.94,
+   "reliable_2y": false,
+   "tag_2y": "غير موثوق",
+   "cap_2y": "مراجعة"
   }
  ]
 }
