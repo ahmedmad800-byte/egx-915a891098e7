@@ -1198,7 +1198,8 @@ try{window.marginChg=marginChg;window.QFv=QF}catch(e){}
    ممنوع مقارنة تشغيلية بين تعريفين مختلفين من غير تعليم صريح. */
 /* عملة السهم ومقاييس البنك — البنك مسار منفصل (PPOP وC/I)، وممنوع خلطه بشركة صناعية. */
 /* حالة التحقق السنوي: هامش أو نمو مش بيتعرض كإنه متحقق غير لما مجموع أرباع السلسلة يطابق السنوي المطبوع. */
-function seriesStatus(tk){try{const m=window.SSTAT&&window.SSTAT.tickers;return (m&&m[tk])||{status:'no_printed_annual'}}catch(e){return {status:'no_printed_annual'}}}
+function seriesStatus(tk){try{const m=window.SSTAT&&window.SSTAT.tickers;return (m&&m[tk])||{status:'internally_consistent_unverified'}}catch(e){return {status:'internally_consistent_unverified'}}}
+function seriesVerified(tk){const st=seriesStatus(tk).status;return st==='verified'||st==='verified_with_explained_diff'}
 function ccyOf(tk){try{const c=window.OPLINE&&window.OPLINE.currency;const x=c&&c[tk];return x?x.ccy:'EGP'}catch(e){return 'EGP'}}
 function bankMetrics(tk){try{const b=window.BANKM&&window.BANKM.tickers&&window.BANKM.tickers[tk];return b||null}catch(e){return null}}
 function opLineOf(tk){try{const m=window.OPLINE&&window.OPLINE.tickers;return (m&&m[tk])||{op_line:'unknown'}}catch(e){return {op_line:'unknown'}}}
@@ -1272,6 +1273,7 @@ function qRead(tk){
  const dd=(x)=>String(x).slice(8,10)+'/'+String(x).slice(5,7)+'/'+String(x).slice(0,4);
  const lab='الربع المنتهي '+dd(q.period_end)+(ly?(' مقابل '+dd(ly.period_end)):'')+' (مبرشر: '+qn+'Q-'+y+(ly?(' / '+qn+'Q-'+(+y-1)):'')+')';
  /* قاعدة 9 ديسمبر: مفيش هامش مجمل يدخل القرار. الفلاج على التشغيلي فقط (الهامش التشغيلي مضغوط). */
+ /* فرع الهامش المجمل اتشال: الفلاج بيقوم على التشغيلي والهامش التشغيلي بس (قرار 9 ديسمبر). */
  const on=!isBank&&!pend&&!serBad&&colOk===true&&!defect&&!defectLY&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&(omC!=null&&omC<=QF.margin);
  const cur=qLatest();
  /* قاعدة أحمد 9 ديسمبر: الخانة اللي مصدرها مش متحقق على إفصاح بتتعرض «غير متحقق» ومش بتدخل القرار كأنها مؤكدة.
@@ -1304,7 +1306,7 @@ function qLine(tk){
   return wrap('<b style="color:var(--am)">آخر ربع ('+L(r.lab)+'): بيانات الربع الموازي متعارضة</b> — تراكمي '+L(nm)+' في الربع اللي فات من السنة نازل عن الربع اللي قبله، فمفيش نسبة ولا فلاج من المقارنة دي.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');}
  if(!r.ly)return wrap('<b>آخر ربع ('+L(r.lab)+')</b>: مفيش ربع موازي في السنة اللي فاتت، فمفيش قراءة اتجاه.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');
  const _ss=seriesStatus(tk);
- const _ssW=({pass:'',fail:'هوامش ونمو غير متحققة — مجموع الأرباع ما طابقش السنوي المطبوع',no_printed_annual:'هوامش ونمو غير متحققة — مفيش سنوي مطبوع متحقق للسلسلة',excluded:'السلسلة مستبعدة'})[_ss.status];
+ const _ssW=({verified:'',verified_with_explained_diff:'',unexplained_diff:'فرق غير مفسّر بين مجموع الأرباع والسنوي المطبوع — لا PASS ولا FAIL، ومش متحقق',internally_consistent_unverified:'متسق داخليًا وغير متحقق — الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم',unverified_conflict:'غير متحقق — مجموع الأرباع خالف السنوي المطبوع',unverified_incomplete:'غير متحقق — السلسلة ناقصة أو معطوبة'})[_ss.status];
  const _ssWv=(_ssW===undefined?'غير متحقق':_ssW);
  const ssLine=(!_ssWv)?'':('<div class="mut" style="font-size:10.5px;margin-top:3px;color:var(--am)"><b>'+L(_ssW)+'</b>'+((_ss.checks&&_ss.checks.length)?(' — '+_ss.checks.map(c=>L(c.fy+' '+c.item)+': أرباع '+fmt(c.sum,2)+' مقابل مطبوع '+fmt(c.printed,2)).join(' · ')):'')+'</div>');
  const _opw=opLineTag(tk);
@@ -2929,7 +2931,8 @@ function cmpCardPair(a,b){if(!ST[a]||!ST[b])return '';const A=cmpData(a),B=cmpDa
  return `${_omLine}<div class="cmph">${head(a,A)}${head(b,B)}</div>${rows}<div class="mut" style="margin-top:10px">الأخضر الأفضل والأحمر الأسوأ في كل بند، والأزرق عند التساوي. المكرر والتذبذب الأقل أفضل.</div>`}
 function Stocks(q,f,srt){srt=srt||'tot';q=q||'';f=['own','watch','cmp'].includes(f)?f:'all';let list=RAW.map(r=>r[0]).filter(t=>f=='all'||f=='cmp'||(f=='own'?owned().includes(t):!owned().includes(t)));
  if(q)list=list.filter(t=>(t+ST[t].name).toLowerCase().includes(q.toLowerCase()));
- list.sort((a,b)=>sortKey(b,srt)-sortKey(a,srt));
+ /* الرقم غير المتحقق ميرتّبش: المتحقق الأول، والباقي بعده بترتيبه، ومعلّم بعددهم. */
+ list.sort((a,b)=>{const va=seriesVerified(a)?1:0,vb=seriesVerified(b)?1:0;return vb-va||sortKey(b,srt)-sortKey(a,srt)});
  const o=owned(),all=RAW.map(r=>r[0]),cm=window.__cmp&&ST[window.__cmp[0]]&&ST[window.__cmp[1]]?window.__cmp:[o[0]||all[0],o[1]||all.find(t=>t!=(o[0]||all[0]))];window.__cmp=cm;
  const opts=v=>all.map(t=>`<option value="${t}" ${t==v?'selected':''}>${t} ${ST[t].name}</option>`).join('');
  if(f=='cmp')return `<div class="hd"><div class="s">مقارنة بين سهمين</div><div class="t">الأسهم</div></div><div class="pills">${[['all','الكل'],['own','المملوكة'],['watch','المراقبة'],['cmp','المقارنة']].map(([k,t])=>`<a href="#/stocks/${k}/${srt}" class="${f==k?'on':''}">${t}</a>`).join('')}</div><div class="card" style="margin-top:12px"><div class="h">المقارنة بين الأسهم</div><div class="cmps"><select id="cmpA">${opts(cm[0])}</select><select id="cmpB">${opts(cm[1])}</select></div><div id="cmpr">${cmpCard(cm[0],cm[1])}</div></div>${tabs('st')}`;

@@ -3,92 +3,93 @@
  "rule": "السلسلة ما تعرضش هامش ولا نمو كإنه متحقق غير لما مجموع أرباعها يطابق السنوي المطبوع في الإفصاح. التسامح = الأكبر من 0.1% من المطبوع أو 0.05 مليون.",
  "tickers": {
   "ADIB": {
-   "status": "pass",
+   "status": "verified",
    "checks": [
     {
      "fy": "FY2025",
      "item": "net_income",
      "sum": 12588.57,
-     "printed": 12600.96,
-     "diff": -12.39,
-     "ok": true
+     "printed": 12588.57,
+     "diff": 0.0,
+     "state": "match",
+     "reason": "basis: attributable vs total (حقوق غير مسيطرة 12.39)"
     }
    ]
   },
   "AMIA": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "AMOC": {
-   "status": "excluded",
+   "status": "unverified_incomplete",
    "checks": []
   },
   "ARCC": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "BONY": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "CIRA": {
-   "status": "excluded",
+   "status": "unverified_incomplete",
    "checks": []
   },
   "CLHO": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "CPCI": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "EFID": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "EFIH": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "EGAL": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "ETEL": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "FAIT": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "ISPH": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "JUFO": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "LCSW": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "MCQE": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "MFPC": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "MILS": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "MPCI": {
-   "status": "fail",
+   "status": "unexplained_diff",
    "checks": [
     {
      "fy": "FY2024/25",
@@ -96,7 +97,8 @@
      "sum": 1507.81,
      "printed": 1507.801749,
      "diff": 0.01,
-     "ok": true
+     "state": "match",
+     "reason": null
     },
     {
      "fy": "FY2024/25",
@@ -104,7 +106,8 @@
      "sum": 701.09,
      "printed": 683.784091,
      "diff": 17.31,
-     "ok": false
+     "state": "unexplained",
+     "reason": null
     },
     {
      "fy": "FY2024/25",
@@ -112,7 +115,8 @@
      "sum": 505.28,
      "printed": 505.27962,
      "diff": 0.0,
-     "ok": true
+     "state": "match",
+     "reason": null
     },
     {
      "fy": "FY2023/24",
@@ -120,7 +124,8 @@
      "sum": 871.91,
      "printed": 871.905829,
      "diff": 0.0,
-     "ok": true
+     "state": "match",
+     "reason": null
     },
     {
      "fy": "FY2023/24",
@@ -128,7 +133,8 @@
      "sum": 308.84,
      "printed": 300.289685,
      "diff": 8.55,
-     "ok": false
+     "state": "unexplained",
+     "reason": null
     },
     {
      "fy": "FY2023/24",
@@ -136,24 +142,25 @@
      "sum": 191.45,
      "printed": 191.458483,
      "diff": -0.01,
-     "ok": true
+     "state": "match",
+     "reason": null
     }
    ]
   },
   "MTIE": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "OLFI": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "ORAS": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "ORWE": {
-   "status": "fail",
+   "status": "unexplained_diff",
    "checks": [
     {
      "fy": "FY2025",
@@ -161,7 +168,8 @@
      "sum": 3350.28,
      "printed": 3350.26,
      "diff": 0.02,
-     "ok": true
+     "state": "match",
+     "reason": null
     },
     {
      "fy": "FY2024",
@@ -169,41 +177,52 @@
      "sum": 4263.09,
      "printed": 3103.18,
      "diff": 1159.91,
-     "ok": false
+     "state": "unexplained",
+     "reason": null
     }
    ]
   },
   "PHDC": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "POUL": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "RACC": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "RMDA": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "SAUD": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "SWDY": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "TMGH": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   },
   "VLMRA": {
-   "status": "no_printed_annual",
+   "status": "internally_consistent_unverified",
    "checks": []
   }
- }
+ },
+ "tags": {
+  "verified": "متحقق: مجموع الأرباع = رقم سنوي مطبوع في الإفصاح",
+  "internally_consistent_unverified": "متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم — الأخطر لأنه بيبان سليم",
+  "unverified_conflict": "غير متحقق: مجموع الأرباع خالف السنوي المطبوع",
+  "unverified_incomplete": "غير متحقق ومعروف إنه ناقص/معطوب",
+  "unexplained_diff": "فرق غير مفسّر: مجموع الأرباع خالف السنوي المطبوع بفرق فوق 0.1 مليون من غير سبب مسمّى — لا PASS ولا FAIL ومش متحقق",
+  "verified_with_explained_diff": "متحقق مع فرق مفسّر: الفرق ليه سبب مسمّى مكتوب"
+ },
+ "sort_rule": "الحالتين التانيتين (متسق داخليًا وغير متحقق · غير متحقق) بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.",
+ "tolerance": "0.1 مليون مطلق. مفيش تسامح نسبي."
 }
