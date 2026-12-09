@@ -1241,10 +1241,11 @@ function stopSet(tk){const x=getRC()[tk],pl=x&&x.plan,p=position(tk),price=px(tk
  const h=stopHist(tk).filter(e=>isN(e.v)),first=h.length?h[0]:null;
  const orig=p?(first?{v:first.v,d:first.d,src:first.ev==='seed'?'منقول من الحفظ القديم':'أول وقف مسجل'}:(pl&&isN(pl.stop)?{v:pl.stop,d:null,src:'وقف الخطة'}:null)):(pl&&isN(pl.stop)?{v:pl.stop,d:null,src:'وقف الخطة من الدعم المؤكد'}:(pl&&pl.unc?{v:pl.unc.stop,d:null,src:'مؤقت غير مؤكد'}:null));
  const eff=p?(isN(stopFor(tk).v)?stopFor(tk).v:(orig&&isN(orig.v)?orig.v:null)):(orig?orig.v:null),tgt=pl&&isN(pl.res)?pl.res:null;
- const rr=(isN(eff)&&isN(tgt)&&price>eff&&tgt>price)?(tgt-price)/(price-eff):null,
-  rrNote=!isN(eff)||!isN(tgt)?'غير متاح':(price<=eff?'السعر عند الوقف أو تحته':(tgt<=price?'السعر فوق الهدف':null));
- const cst=price*(CF.P.feeE+CF.P.feeSE),rrNet=(isN(eff)&&isN(tgt)&&price>eff&&tgt>price)?((tgt-price)-cst)/((price-eff)+cst):null;
- return {pivot:x&&x.lv?x.lv.AN:null,rrNet,original:orig,trailing:null,trailTxt:null,effective:eff,target:tgt,price,rr,rrNote,gateRR:x&&isN(x.lv.RR)?x.lv.RR:null,owned:!!p}}
+ const _c0=(()=>{try{return stopCalc(tk)}catch(e){return null}})(),supv=(_c0&&!_c0.prov&&isN(_c0.v))?_c0.v:null;
+ const rr=(isN(supv)&&isN(tgt)&&price>supv&&tgt>price)?(tgt-price)/(price-supv):null,
+  rrNote=!isN(supv)||!isN(tgt)?'غير متاح':(price<=supv?'السعر عند الدعم أو تحته':(tgt<=price?'السعر فوق الهدف':null));
+ const cst=price*(CF.P.feeE+CF.P.feeSE),rrNet=(isN(supv)&&isN(tgt)&&price>supv&&tgt>price)?((tgt-price)-cst)/((price-supv)+cst):null;
+ return {pivot:x&&x.lv?x.lv.AN:null,rrNet,original:orig,trailing:null,trailTxt:null,effective:eff,support:supv,target:tgt,price,rr,rrNote,gateRR:x&&isN(x.lv.RR)?x.lv.RR:null,owned:!!p}}
 function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.effective))return '';const nl=noLvl(tk);if(nl)return row('الوقف الفعال','مفيش مستوى','<div class="mut" style="font-weight:400">'+nl.replace('مفيش مستوى — ','')+' · مفيش دعم مؤكد في آخر 126 جلسة، فمفيش رقم وقف يتقري كدعم. الإغلاق تحت أدنى إغلاق في 6 شهور = مراجعة بقرار مكتوب، مش بيع.</div>','var(--r)');
  const def=String(defTxt||'').split(' · كسر')[0].replace(/\s*\([^)]*\)/g,'').trim();
  const role=(def?def+' · ':'')+'هو الوقف المستخدم في حجم المركز والتنبيهات وكسر الوقف.';
