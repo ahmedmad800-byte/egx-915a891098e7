@@ -1,0 +1,209 @@
+{
+ "at": "2026-12-09",
+ "rule": "السلسلة ما تعرضش هامش ولا نمو كإنه متحقق غير لما مجموع أرباعها يطابق السنوي المطبوع في الإفصاح. التسامح = الأكبر من 0.1% من المطبوع أو 0.05 مليون.",
+ "tickers": {
+  "ADIB": {
+   "status": "pass",
+   "checks": [
+    {
+     "fy": "FY2025",
+     "item": "net_income",
+     "sum": 12588.57,
+     "printed": 12600.96,
+     "diff": -12.39,
+     "ok": true
+    }
+   ]
+  },
+  "AMIA": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "AMOC": {
+   "status": "excluded",
+   "checks": []
+  },
+  "ARCC": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "BONY": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "CIRA": {
+   "status": "excluded",
+   "checks": []
+  },
+  "CLHO": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "CPCI": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "EFID": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "EFIH": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "EGAL": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "ETEL": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "FAIT": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "ISPH": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "JUFO": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "LCSW": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "MCQE": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "MFPC": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "MILS": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "MPCI": {
+   "status": "fail",
+   "checks": [
+    {
+     "fy": "FY2024/25",
+     "item": "revenue",
+     "sum": 1507.81,
+     "printed": 1507.801749,
+     "diff": 0.01,
+     "ok": true
+    },
+    {
+     "fy": "FY2024/25",
+     "item": "gross_profit",
+     "sum": 701.09,
+     "printed": 683.784091,
+     "diff": 17.31,
+     "ok": false
+    },
+    {
+     "fy": "FY2024/25",
+     "item": "net_income",
+     "sum": 505.28,
+     "printed": 505.27962,
+     "diff": 0.0,
+     "ok": true
+    },
+    {
+     "fy": "FY2023/24",
+     "item": "revenue",
+     "sum": 871.91,
+     "printed": 871.905829,
+     "diff": 0.0,
+     "ok": true
+    },
+    {
+     "fy": "FY2023/24",
+     "item": "gross_profit",
+     "sum": 308.84,
+     "printed": 300.289685,
+     "diff": 8.55,
+     "ok": false
+    },
+    {
+     "fy": "FY2023/24",
+     "item": "net_income",
+     "sum": 191.45,
+     "printed": 191.458483,
+     "diff": -0.01,
+     "ok": true
+    }
+   ]
+  },
+  "MTIE": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "OLFI": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "ORAS": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "ORWE": {
+   "status": "fail",
+   "checks": [
+    {
+     "fy": "FY2025",
+     "item": "gross_profit",
+     "sum": 3350.28,
+     "printed": 3350.26,
+     "diff": 0.02,
+     "ok": true
+    },
+    {
+     "fy": "FY2024",
+     "item": "gross_profit",
+     "sum": 4263.09,
+     "printed": 3103.18,
+     "diff": 1159.91,
+     "ok": false
+    }
+   ]
+  },
+  "PHDC": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "POUL": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "RACC": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "RMDA": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "SAUD": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "SWDY": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "TMGH": {
+   "status": "no_printed_annual",
+   "checks": []
+  },
+  "VLMRA": {
+   "status": "no_printed_annual",
+   "checks": []
+  }
+ }
+}

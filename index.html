@@ -1197,6 +1197,8 @@ try{window.marginChg=marginChg;window.QFv=QF}catch(e){}
 /* تعريف الربح التشغيلي لكل سهم: printed / printed_but_mubasher_deducts_DA / composite / unknown.
    ممنوع مقارنة تشغيلية بين تعريفين مختلفين من غير تعليم صريح. */
 /* عملة السهم ومقاييس البنك — البنك مسار منفصل (PPOP وC/I)، وممنوع خلطه بشركة صناعية. */
+/* حالة التحقق السنوي: هامش أو نمو مش بيتعرض كإنه متحقق غير لما مجموع أرباع السلسلة يطابق السنوي المطبوع. */
+function seriesStatus(tk){try{const m=window.SSTAT&&window.SSTAT.tickers;return (m&&m[tk])||{status:'no_printed_annual'}}catch(e){return {status:'no_printed_annual'}}}
 function ccyOf(tk){try{const c=window.OPLINE&&window.OPLINE.currency;const x=c&&c[tk];return x?x.ccy:'EGP'}catch(e){return 'EGP'}}
 function bankMetrics(tk){try{const b=window.BANKM&&window.BANKM.tickers&&window.BANKM.tickers[tk];return b||null}catch(e){return null}}
 function opLineOf(tk){try{const m=window.OPLINE&&window.OPLINE.tickers;return (m&&m[tk])||{op_line:'unknown'}}catch(e){return {op_line:'unknown'}}}
@@ -1301,6 +1303,10 @@ function qLine(tk){
  if(r.defectLY){const k=r.dropL[0]||'operating_profit';const nm={revenue:'الإيراد',gross_profit:'مجمل الربح',operating_profit:'التشغيلي'}[k];
   return wrap('<b style="color:var(--am)">آخر ربع ('+L(r.lab)+'): بيانات الربع الموازي متعارضة</b> — تراكمي '+L(nm)+' في الربع اللي فات من السنة نازل عن الربع اللي قبله، فمفيش نسبة ولا فلاج من المقارنة دي.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');}
  if(!r.ly)return wrap('<b>آخر ربع ('+L(r.lab)+')</b>: مفيش ربع موازي في السنة اللي فاتت، فمفيش قراءة اتجاه.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');
+ const _ss=seriesStatus(tk);
+ const _ssW=({pass:'',fail:'هوامش ونمو غير متحققة — مجموع الأرباع ما طابقش السنوي المطبوع',no_printed_annual:'هوامش ونمو غير متحققة — مفيش سنوي مطبوع متحقق للسلسلة',excluded:'السلسلة مستبعدة'})[_ss.status];
+ const _ssWv=(_ssW===undefined?'غير متحقق':_ssW);
+ const ssLine=(!_ssWv)?'':('<div class="mut" style="font-size:10.5px;margin-top:3px;color:var(--am)"><b>'+L(_ssW)+'</b>'+((_ss.checks&&_ss.checks.length)?(' — '+_ss.checks.map(c=>L(c.fy+' '+c.item)+': أرباع '+fmt(c.sum,2)+' مقابل مطبوع '+fmt(c.printed,2)).join(' · ')):'')+'</div>');
  const _opw=opLineTag(tk);
  const opwLine=('<div class="mut" style="font-size:10.5px;margin-top:3px">'+( _opw.cls==='composite'?'<b style="color:var(--am)">'+_opw.word+'</b>':( _opw.cls==='unknown'?'<b style="color:var(--am)">'+_opw.word+'</b>':_opw.word))+'</div>');
  const noFl=(r.on||r.pend||r.serBad||r.colOk!==true)?'':' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">آخر ربع: مفيش انقلاب</span>';
@@ -1332,7 +1338,7 @@ function qLine(tk){
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+((r.isBank)?'':' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine)+((r.isBank)?' · التشغيلي غير منطبق (بنك)':' · التشغيلي '+L(_qp(r.opC)))+' · '+L(niLab)+' '+L(_qp(r.niC))+niTotalNote
   +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
-  +bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine
+  +ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine
   +'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
@@ -2196,7 +2202,8 @@ async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fu
   try{const r6=await fetch('p/7720a1c09b6aea13dc735626/other_op_income.json',{cache:'no-store'});if(r6.ok)window.OOI=await r6.json()}catch(e6){}
   try{const r7=await fetch('p/7720a1c09b6aea13dc735626/quarter_gate.json',{cache:'no-store'});if(r7.ok)window.QGATE=await r7.json()}catch(e7){}
   try{const r8=await fetch('p/7720a1c09b6aea13dc735626/op_line.json',{cache:'no-store'});if(r8.ok)window.OPLINE=await r8.json()}catch(e8){}
-  try{const r9=await fetch('p/7720a1c09b6aea13dc735626/bank_metrics.json',{cache:'no-store'});if(r9.ok)window.BANKM=await r9.json()}catch(e9){}RC=null;RCkey='';route()}catch(e){}}
+  try{const r9=await fetch('p/7720a1c09b6aea13dc735626/bank_metrics.json',{cache:'no-store'});if(r9.ok)window.BANKM=await r9.json()}catch(e9){}
+  try{const ra=await fetch('p/7720a1c09b6aea13dc735626/series_status.json',{cache:'no-store'});if(ra.ok)window.SSTAT=await ra.json()}catch(ea){}RC=null;RCkey='';route()}catch(e){}}
 function fundCard(tk){return finTab(tk)}
 function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const fm=(v,f)=>!FNUM(v)?'—':f=='m'?(Math.abs(v)>=1000?L(fmt(v/1000,1)+' مليار'):L(fmt(v,0)+' مليون')):f=='x'?L(fmt(v,2)+'×'):L(fmt(v,1)+'%');

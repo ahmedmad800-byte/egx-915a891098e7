@@ -72,7 +72,9 @@ Object.keys(PUB).forEach(t=>{
       const printed=fy.items[k];
       if(!printed)return;
       const d=sum-printed;
-      if(Math.abs(d)>Math.max(0.6,Math.abs(printed)*0.003))ann.push([t,fy.label+' '+k,'مجموع الأرباع '+sum.toFixed(2)+' مقابل السنوي المطبوع '+printed.toFixed(2)+' (فرق '+d.toFixed(2)+')']);
+      /* التسامح المعلن: الأكبر من 0.1% من الرقم المطبوع أو 0.05 مليون. أي فرق فوقه FAIL. */
+      const tolAnn=Math.max(0.05,Math.abs(printed)*0.001);
+      if(Math.abs(d)>tolAnn)ann.push([t,fy.label+' '+k,'مجموع الأرباع '+sum.toFixed(2)+' مقابل السنوي المطبوع '+printed.toFixed(2)+' (فرق '+d.toFixed(2)+')']);
     });
   });
 });
