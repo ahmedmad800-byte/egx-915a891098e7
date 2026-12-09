@@ -832,7 +832,7 @@ function position(tk){const ls=S.lots.filter(l=>l.tk==tk&&l.rem>0);if(!ls.length
  const be=(cost+cfg().commFixed)/(q*(1-cfg().commPct/100-cfg().stampSell/100));
  const dvE=(S.cash||[]).filter(c=>c&&c.type=='توزيعات'&&c.tk==tk&&c.date<=iso(TODAY)),dv=dvE.reduce((a,c)=>a+c.amt,0),costN=cost-dv,
   fx=cfg().commPct/100+cfg().stampSell/100,dvL=dvE.filter(c=>c.date>last.date).reduce((a,c)=>a+c.amt,0);
- return {tk,q,cost,div:dv,divDates:dvE.map(c=>c.date),costNet:costN,avgNet:costN/q,plNet:mv-costN,plNetPct:costN>0?(mv-costN)/costN*100:0,beNet:costN/q,beNetSell:(costN+cfg().commFixed)/(q*(1-fx)),avg:cost/q,mv,pl:mv-cost,plPct:(mv-cost)/cost*100,net:mv-sc.comm-sc.stamp-cost,sellable:sq,lotsN:ls.length,lastDate:last.date,lastPrice:last.price,lastPxNet:last.price-dvL/q,be,lots:ls,nextUnlock:ls.filter(l=>!lotSellable(l)).map(l=>sellableFrom(l.date)).sort((a,b)=>a-b)[0]||null}}
+ return {tk,q,cost,div:dv,divDates:dvE.map(c=>c.date),costNet:costN,avgNet:costN/q,plNet:mv-costN,plNetPct:costN>0?(mv-costN)/costN*100:null,plNetPctWhy:costN>0?null:'غير متاح — صافي التكلفة صفر أو سالب (التوزيعات غطّت التكلفة)',beNet:costN/q,beNetSell:(costN+cfg().commFixed)/(q*(1-fx)),avg:cost/q,mv,pl:mv-cost,plPct:(mv-cost)/cost*100,net:mv-sc.comm-sc.stamp-cost,sellable:sq,lotsN:ls.length,lastDate:last.date,lastPrice:last.price,lastPxNet:last.price-dvL/q,be,lots:ls,nextUnlock:ls.filter(l=>!lotSellable(l)).map(l=>sellableFrom(l.date)).sort((a,b)=>a-b)[0]||null}}
 const owned=()=>[...new Set(S.lots.filter(l=>l.rem>0).map(l=>l.tk))];
 /* brokerSync migration removed: it carried real position data */
 const brokerNoticeCard=()=>{const b=S.brokerSync1;if(!S.brokerNotice||!b||!(b.diffs||[]).length)return '';
@@ -896,11 +896,11 @@ const divBlock=(p,compact)=>{if(!(p.div>0))return '';const dts=p.divDates.map(DM
   <div class="row"><div class="grow">التكلفة الأصلية (مطابقة الوسيط)</div><b>${L(fmt(p.cost))} ج.م</b></div>
   <div class="row"><div class="grow">التكلفة الفعلية (بعد خصم التوزيعات)</div><b>${L(fmt(p.costNet))} ج.م</b></div>
   <div class="row"><div class="grow">ربح/خسارة على السعر فقط (ثانوي)</div><b class="${p.pl>=0?'g':'r'}">${L((p.pl>=0?'+':'')+fmt(p.pl))} ج.م (${L(fmt(p.plPct,2)+'%')})</b></div>
-  <div class="row"><div class="grow">الربح/الخسارة الفعلي مقابل التكلفة الفعلية</div><b class="${c}">${L((p.plNet>=0?'+':'')+fmt(p.plNet))} ج.م (${L((p.plNetPct>=0?'+':'')+fmt(p.plNetPct,2)+'%')})</b></div>
+  <div class="row"><div class="grow">الربح/الخسارة الفعلي مقابل التكلفة الفعلية</div><b class="${c}">${L((p.plNet>=0?'+':'')+fmt(p.plNet))} ج.م (${p.plNetPct==null?L('غير متاح — التوزيعات غطّت التكلفة'):L((p.plNetPct>=0?'+':'')+fmt(p.plNetPct,2)+'%')})</b></div>
   <div class="row"><div class="grow">متوسط التكلفة بعد التوزيعات = سعر التعادل (قبل تكاليف البيع)</div><b>${L(fmt(p.beNet))}</b></div>
   <div class="row"><div class="grow">سعر التعادل بعد تكاليف البيع</div><b>${L(fmt(p.beNetSell))}</b></div>
   <div class="mut" style="font-size:11px">التوزيعات النقدية تُحسب فقط لو استلمتها فعلًا. توزيعات الأسهم المجانية (لو حصلت) تُسجَّل كدفعة بسعر صفر فتزيد العدد وتخفض المتوسط. لا يغيّر هذا أي قرار أو قفل.</div></div>`};
-const plHTML=(p,pctFirst)=>{const e=L((p.plNet>=0?'+':'')+fmt(p.plNet))+' ج.م',c=L((p.plNetPct>=0?'+':'')+fmt(p.plNetPct,2)+'%');return pctFirst?c+' ('+e+')':e+' ('+c+')'};
+const plHTML=(p,pctFirst)=>{const e=L((p.plNet>=0?'+':'')+fmt(p.plNet))+' ج.م',c=(p.plNetPct==null?'غير متاح':L((p.plNetPct>=0?'+':'')+fmt(p.plNetPct,2)+'%'));return pctFirst?c+' ('+e+')':e+' ('+c+')'};
 const plp=(pl,pc,d)=>(pl>=0?'+':'')+fmt(pl,d==null?undefined:d)+' ج.م ('+(pc>=0?'+':'')+fmt(pc,1)+'%)';
 const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function rawClose(t,d){ // آخر إغلاق فعلي (غير معدّل) حتى تاريخ d
@@ -1274,8 +1274,10 @@ function qRead(tk){
  const defect=(rev!=null&&rev<0)||drop.length>0,defectLY=dropL.length>0;
  const pct=(a,b)=>(a==null||b==null||b<=0)?null:a/b-1;
  const revC=pct(rev,revL),opC=pct(op,opL),niC=pct(ni,niL);
- const gmQ=(gp!=null&&rev)?gp/rev:null,gmL=(gpL!=null&&revL)?gpL/revL:null;
- const omQ=(op!=null&&rev)?op/rev:null,omL=(opL!=null&&revL)?opL/revL:null;
+ /* البنك مالوش مجمل ربح ولا هامش تشغيلي: الاتنين null، والمقاييس المصرفية هي PPOP وC/I وNIM */
+ const gmQ=isBank?null:((gp!=null&&rev)?gp/rev:null),gmL=isBank?null:((gpL!=null&&revL)?gpL/revL:null);
+ const omQ=isBank?null:((op!=null&&rev)?op/rev:null),omL=isBank?null:((opL!=null&&revL)?opL/revL:null);
+
  /* الهامش السالب: القسمة على هامش سالب بتقلب الإشارة، والحارس >0 كان بيرجّع null فيخفي الفلاج.
     الحل: الفرق المطلق على القيمة المطلقة، والتقارب مع الصفر بيتقاس بنقاط مئوية من الإيراد. */
  const mChg=marginChg;
@@ -2649,6 +2651,10 @@ function med9(){const k=(window.CMP9M26?1:0)+(window.CMP9M?1:0);if(_MED9!=null&&
  gs.sort((x,y)=>x-y);_MED9=gs.length?(gs.length%2?gs[(gs.length-1)/2]:(gs[gs.length/2-1]+gs[gs.length/2])/2):null;_MED9K=k;return _MED9}
 function deterFlag(tk,def){def=def||sellGateDef();
  if(def==='off')return {def:'off',state:'off',flag:null,rung:'',note:'',derived:false,cond4:'unread'};
+ const _mtb=(typeof META!=='undefined'&&META[tk])||{};
+ if((_mtb.type==='بنك')||(_mtb.sector==='بنوك'))return {def:def,state:'opna',flag:false,rung:'9M',
+  note:'بنك: مفيش مجمل ربح ولا هامش تشغيلي — المقاييس المصرفية PPOP وcost-to-income وNIM وROE/ROA · الحالة غير منطبق مش متخذة',
+  derived:false,cond4:'na',bank:true};
  const a=_ni9('CMP9M26',tk),b=_ni9('CMP9M',tk);
  if(a.v==null||b.v==null||!(b.v>0))return {def:def,state:'none',flag:false,rung:'9M',note:'أرقام ٩ شهور مش متاحة',derived:false,cond4:'unread'};
  if(a.rev==null||b.rev==null||!(a.rev>0)||!(b.rev>0))return {def:def,state:'none',flag:false,rung:'9M',note:'الإيراد مش متاح — مراجعة مش بيع',derived:false,cond4:'unread'};
