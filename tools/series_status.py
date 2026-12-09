@@ -20,9 +20,9 @@ def load(n):
 
 def anomalies(periods):
     """حالتان مش سليمتان، والسبب معروض لكل واحدة:
-       - 'تراكمي متسمّى ربع': قيمة الربع = مجموع أرباع سنته السابقة له (أي 6 أو 9 أو 12 شهر) مش ربع منفصل.
-         الاختبار: |v − مجموع الأرباع السابقة في نفس السنة| ≤ 0.5% من v. (اختبار التراكمي المنشور وحده مش كفاية،
-         لأن أعمدة كثيرة تراكميها مُعاد بناؤه من الأرباع نفسها.)
+       - 'تراكمي متسمّى ربع': قيمة الربع = مجموع أرباع سنته السابقة له، **والربع اللي بعده كمان** = مجموع سنته
+         (سلسلة تكرارية: 2× ثم 3×)، أو آخر ربع في السنة وقيمته = السنوي المطبوع. الشرط التاني مهم عشان ربع
+         سليم صادف إنه = مجموع سنته مايتّهمش.
        - 'رقم مستحيل': إيراد سالب، أو خارج 40%-250% من وسيط أرباع سنته.
        الاتنين بيمنعوا الاستخدام؛ والفرق في السبب عشان يتعرف يتصلح إزاي."""
     by_year = {}
@@ -38,20 +38,24 @@ def anomalies(periods):
         vals = [v for _, v in rows]
         med = statistics.median(vals) if len(vals) >= 3 else None
         run = 0.0
+        hits = []
         for k, (d, v) in enumerate(rows):
-            if k > 0 and abs(v) > 0 and abs(v - run) <= 0.005 * abs(v):
+            eq = (k > 0 and abs(v) > 0 and abs(v - run) <= 0.005 * abs(v))
+            hits.append(eq)
+            run += v
+        for k, (d, v) in enumerate(rows):
+            nxt_eq = hits[k + 1] if k + 1 < len(hits) else False
+            if hits[k] and nxt_eq:
                 out.append({'period': d, 'kind': 'cumulative_as_quarter', 'revenue': round(v, 2),
-                            'running_total_before': round(run, 2),
-                            'months_shown': 3 * (k + 1)})
-                run += v
+                            'months_shown': 3 * (k + 1), 'confirmed_by': 'الربع اللي بعده كمان = مجموع سنته'})
                 continue
             if v < 0:
                 out.append({'period': d, 'kind': 'impossible_number', 'revenue': round(v, 2),
                             'year_median': round(med, 2) if med else None})
-            elif med and med > 0 and (v < LOW * med or v > HIGH * med):
+                continue
+            if med and med > 0 and (v < LOW * med or v > HIGH * med):
                 out.append({'period': d, 'kind': 'impossible_number', 'revenue': round(v, 2),
                             'year_median': round(med, 2), 'ratio': round(v / med, 3)})
-            run += v
     return sorted(out, key=lambda x: x['period'])
 
 def main():
