@@ -40,6 +40,8 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
   // على الفرع ده (من غير إصلاح الوقف) المراكز اللي وقفها عند السعر أو فوقه بتطلع تنبيه كسر قبل البيع، فبنستثنيها هنا ونعدّها
   const masked=(r.suffState==='blocked'||r.suffState==='confirmed');
   if(su.flag===true&&su.t==='بيع'&&r.suffAct!=='بيع'&&!masked)f.push('suff exec not sell '+r.tk+' '+r.suffAct);
+  // منع الشراء: سهم بتدهور مؤكد مايطلعش شراء في قراءة "لازم"
+  if(y.flag===true&&r.pre==='شراء'&&y.t!=='مراجعة')f.push('need bought deteriorating '+r.tk+' '+y.t);
  });
  // باب التنفيذ: POUL كان بيع بالمالي وبيقى بيع (تدهور مؤكد)، TMGH كان بيع من غير تدهور ولازم يتحول
  const g=t=>out.find(x=>x.tk===t);
