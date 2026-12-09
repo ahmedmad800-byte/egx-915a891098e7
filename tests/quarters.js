@@ -40,6 +40,45 @@ for(const t of Object.keys(Q)){
     }
   }
 }
+
+/* تنبيه مهم: الاختبار ده بيقيس اتساق المصدر مع نفسه، مش صحته.
+   لو المصدر غلط بنفس الطريقة في الأرباع والتراكمي، الاختبار هيعدّي (زي مجمل ORWE 2025).
+   عشان كده فيه جزء تاني: السنة لازم تطابق الرقم السنوي المطبوع في الإفصاح (quarter_gate.published_annual). */
+const GATE=JSON.parse(fs.readFileSync('/home/sandbox/egx/p/7720a1c09b6aea13dc735626/quarter_gate.json','utf8'));
+const PUB=(GATE&&GATE.published_annual)||{};
+const need=[];
+for(const t of Object.keys(Q)){
+  const o=Q[t];if(o.series_invalid)continue;
+  const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end);
+  const mub=ps.filter(p=>!(p.verify==='disclosure'||((p.key_items||{}).revenue||{}).source==='disclosure'));
+  if(mub.length&&!PUB[t])need.push(t+' ('+mub.length+' ربع من مبرشر، مفيش سنوي مطبوع متحقق)');
+}
+console.log('\nسلاسل مبنية من مبرشر من غير تحقق من السنوي المطبوع: '+need.length);
+need.forEach(x=>console.log('  - '+x));
+
+
+/* الجزء التاني: السنة لازم تطابق الرقم السنوي المطبوع في الإفصاح، مش مجموع مبرشر.
+   ده اللي كان هيمسك مجمل ORWE 2025 (مبرشر 3,485.32 مقابل المنشور 3,350.26). */
+const ann=[];
+Object.keys(PUB).forEach(t=>{
+  if(t==='at')return;
+  const o=Q[t];if(!o)return;
+  const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end);
+  (PUB[t]||[]).forEach(fy=>{
+    Object.keys(fy.items||{}).forEach(k=>{
+      let sum=0,ok=true;
+      ps.forEach(p=>{if(p.period_end>=fy.from&&p.period_end<=fy.to){const v=((p.key_items||{})[k]||{}).value;if(typeof v==='number')sum+=v;else ok=false}});
+      if(!ok)return;
+      const printed=fy.items[k];
+      if(!printed)return;
+      const d=sum-printed;
+      if(Math.abs(d)>Math.max(0.6,Math.abs(printed)*0.003))ann.push([t,fy.label+' '+k,'مجموع الأرباع '+sum.toFixed(2)+' مقابل السنوي المطبوع '+printed.toFixed(2)+' (فرق '+d.toFixed(2)+')']);
+    });
+  });
+});
+console.log('\nمقارنة بالسنوي المطبوع (أرقام الإفصاح): '+ann.length+' مخالفة');
+ann.forEach(r=>console.log('  '+r[0]+' · '+r[1]+': '+r[2]));
+
 const byT={};out.forEach(r=>{(byT[r[0]]=byT[r[0]]||[]).push(r)});
 console.log('فحوص: '+checked+' · مستبعدة (صفوف إفصاح): '+skipped+' · أسهم فيها ملاحظات: '+Object.keys(byT).length);
 Object.keys(byT).sort().forEach(t=>{console.log('== '+t);byT[t].forEach(r=>console.log('  '+r[1]+': '+r[2]))});
