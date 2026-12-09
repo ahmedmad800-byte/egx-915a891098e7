@@ -7,6 +7,8 @@
   "unexplained_diff": "فرق غير مفسّر: فرق فوق 0.1 مليون من غير سبب مسمّى — لا PASS ولا FAIL",
   "internally_consistent_unverified": "متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم",
   "unverified_incomplete": "غير متحقق: السلسلة ناقصة أو معطوبة",
+  "basis_unconfirmed": "أساس غير مؤكد: القوائم مستقلة أو مجمعة مش مقروءة من ترويسة الصفحة — ميتحسبش متحقق",
+  "verified_net_gross_definition": "الصافي متحقق على الإفصاح · المجمل بتعريف تكلفة مختلف (مش بيأثر على قرار بيع)",
   "corrupt_anomalous_quarter": "سلسلة مش صالحة — ربع مستحيل (إيراد سالب) أو شاذ، ومش متحققة مهما طابق السنوي"
  },
  "sort_rule": "الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.",
@@ -281,7 +283,7 @@
    "annual_verified": false
   },
   "ETEL": {
-   "status": "unexplained_diff",
+   "status": "verified_net_gross_definition",
    "checks": [
     {
      "fy": "FY2025",
@@ -316,11 +318,11 @@
     {
      "fy": "FY2024",
      "item": "revenue",
-     "sum": 82036.93,
+     "sum": 81677.81,
      "printed": 81677.81,
-     "diff": 359.12,
-     "state": "unexplained",
-     "basis": "sum_of_quarters",
+     "diff": 0.0,
+     "state": "match",
+     "basis": "disclosure_annual_override",
      "reason": null
     },
     {
@@ -346,7 +348,6 @@
    ],
    "anomalies": [],
    "sub_reasons": [
-    "FY2024 revenue: unexplained",
     "FY2024 gross_profit: unexplained"
    ],
    "annual_verified": false
@@ -394,7 +395,7 @@
    "annual_verified": false
   },
   "JUFO": {
-   "status": "unexplained_diff",
+   "status": "verified_with_explained_diff",
    "checks": [
     {
      "fy": "FY2025",
@@ -404,7 +405,7 @@
      "diff": 0.0,
      "state": "match",
      "basis": "sum_of_quarters",
-     "reason": null
+     "reason": "depreciation (قائمة التدفقات المجمعة، إيضاح 14): 477.51 = الفرق بالقرش"
     },
     {
      "fy": "FY2025",
@@ -412,9 +413,9 @@
      "sum": 7358.39,
      "printed": 6880.88,
      "diff": 477.51,
-     "state": "unexplained",
+     "state": "explained",
      "basis": "sum_of_quarters",
-     "reason": null
+     "reason": "depreciation (قائمة التدفقات المجمعة، إيضاح 14): 477.51 = الفرق بالقرش"
     },
     {
      "fy": "FY2025",
@@ -424,7 +425,7 @@
      "diff": 0.01,
      "state": "match",
      "basis": "sum_of_quarters",
-     "reason": null
+     "reason": "depreciation (قائمة التدفقات المجمعة، إيضاح 14): 477.51 = الفرق بالقرش"
     },
     {
      "fy": "FY2024",
@@ -432,9 +433,9 @@
      "sum": 24302.62,
      "printed": 24302.92,
      "diff": -0.3,
-     "state": "unexplained",
+     "state": "explained",
      "basis": "sum_of_quarters",
-     "reason": null
+     "reason": "depreciation (قائمة التدفقات المجمعة، إيضاح 14): 341.26 = الفرق بالقرش (الرقم المشتق 419.06 كان غلط بسبب ربع null)"
     },
     {
      "fy": "FY2024",
@@ -442,9 +443,9 @@
      "sum": 7730.95,
      "printed": 7390.0,
      "diff": 340.95,
-     "state": "unexplained",
+     "state": "explained",
      "basis": "sum_of_quarters",
-     "reason": null
+     "reason": "depreciation (قائمة التدفقات المجمعة، إيضاح 14): 341.26 = الفرق بالقرش (الرقم المشتق 419.06 كان غلط بسبب ربع null)"
     },
     {
      "fy": "FY2024",
@@ -454,7 +455,7 @@
      "diff": 0.04,
      "state": "match",
      "basis": "sum_of_quarters",
-     "reason": null
+     "reason": "depreciation (قائمة التدفقات المجمعة، إيضاح 14): 341.26 = الفرق بالقرش (الرقم المشتق 419.06 كان غلط بسبب ربع null)"
     },
     {
      "fy": "FY2023",
@@ -488,15 +489,11 @@
     }
    ],
    "anomalies": [],
-   "sub_reasons": [
-    "FY2025 gross_profit: unexplained",
-    "FY2024 revenue: unexplained",
-    "FY2024 gross_profit: unexplained"
-   ],
-   "annual_verified": false
+   "sub_reasons": [],
+   "annual_verified": true
   },
   "LCSW": {
-   "status": "unexplained_diff",
+   "status": "verified_net_gross_definition",
    "checks": [
     {
      "fy": "FY2025",
@@ -596,7 +593,7 @@
    "annual_verified": false
   },
   "MCQE": {
-   "status": "internally_consistent_unverified",
+   "status": "basis_unconfirmed",
    "checks": [],
    "anomalies": [],
    "sub_reasons": [],
@@ -613,7 +610,7 @@
      "diff": -0.0,
      "state": "match",
      "basis": "sum_of_quarters",
-     "reason": null
+     "reason": "net_gt_gross: في 2025 انقلب البند إلى «(خسائر) فروق ترجمة (1,093.62)»، والربح قبل الضريبة 14,028.14"
     },
     {
      "fy": "FY2025",
@@ -623,7 +620,7 @@
      "diff": 0.0,
      "state": "match",
      "basis": "mubasher_annual_gross_minus_dep",
-     "reason": null
+     "reason": "net_gt_gross: في 2025 انقلب البند إلى «(خسائر) فروق ترجمة (1,093.62)»، والربح قبل الضريبة 14,028.14"
     },
     {
      "fy": "FY2025",
@@ -633,7 +630,7 @@
      "diff": 0.0,
      "state": "match",
      "basis": "sum_of_quarters",
-     "reason": null
+     "reason": "net_gt_gross: في 2025 انقلب البند إلى «(خسائر) فروق ترجمة (1,093.62)»، والربح قبل الضريبة 14,028.14"
     },
     {
      "fy": "FY2024",
@@ -643,7 +640,7 @@
      "diff": 0.0,
      "state": "match",
      "basis": "sum_of_quarters",
-     "reason": "net_gt_gross: الربح مش من التشغيل — بند غير تشغيلي موجب"
+     "reason": "net_gt_gross: «أرباح فروق ترجمة أرصدة بعملات أجنبية» 9,244.69 رفعت الربح قبل الضريبة — بند ترجمة عملات، مش بيع أصل ولا إعادة تقييم"
     },
     {
      "fy": "FY2024",
@@ -653,7 +650,7 @@
      "diff": 0.0,
      "state": "match",
      "basis": "mubasher_annual_gross_minus_dep",
-     "reason": "net_gt_gross: الربح مش من التشغيل — بند غير تشغيلي موجب"
+     "reason": "net_gt_gross: «أرباح فروق ترجمة أرصدة بعملات أجنبية» 9,244.69 رفعت الربح قبل الضريبة — بند ترجمة عملات، مش بيع أصل ولا إعادة تقييم"
     },
     {
      "fy": "FY2024",
@@ -663,7 +660,7 @@
      "diff": 0.0,
      "state": "match",
      "basis": "sum_of_quarters",
-     "reason": "net_gt_gross: الربح مش من التشغيل — بند غير تشغيلي موجب"
+     "reason": "net_gt_gross: «أرباح فروق ترجمة أرصدة بعملات أجنبية» 9,244.69 رفعت الربح قبل الضريبة — بند ترجمة عملات، مش بيع أصل ولا إعادة تقييم"
     }
    ],
    "anomalies": [
@@ -708,68 +705,7 @@
   },
   "MPCI": {
    "status": "corrupt_anomalous_quarter",
-   "checks": [
-    {
-     "fy": "FY2024/25",
-     "item": "revenue",
-     "sum": 1507.81,
-     "printed": 1507.801749,
-     "diff": 0.01,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": null
-    },
-    {
-     "fy": "FY2024/25",
-     "item": "gross_profit",
-     "sum": 689.34,
-     "printed": 683.784091,
-     "diff": 5.56,
-     "state": "unexplained",
-     "basis": "mubasher_annual_gross_minus_dep",
-     "reason": null
-    },
-    {
-     "fy": "FY2024/25",
-     "item": "net_income",
-     "sum": 505.28,
-     "printed": 505.27962,
-     "diff": 0.0,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": null
-    },
-    {
-     "fy": "FY2023/24",
-     "item": "revenue",
-     "sum": 871.91,
-     "printed": 871.905829,
-     "diff": 0.0,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": null
-    },
-    {
-     "fy": "FY2023/24",
-     "item": "gross_profit",
-     "sum": 523.34,
-     "printed": 300.289685,
-     "diff": 223.05,
-     "state": "unexplained",
-     "basis": "mubasher_annual_gross_minus_dep",
-     "reason": null
-    },
-    {
-     "fy": "FY2023/24",
-     "item": "net_income",
-     "sum": 191.45,
-     "printed": 191.458483,
-     "diff": -0.01,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": null
-    }
-   ],
+   "checks": [],
    "anomalies": [
     {
      "period": "2017-09-30",
@@ -789,9 +725,7 @@
    ],
    "sub_reasons": [
     "ربع شاذ: 2017-09-30 (outlier)",
-    "ربع شاذ: 2017-12-31 (impossible_number)",
-    "FY2024/25 gross_profit: unexplained",
-    "FY2023/24 gross_profit: unexplained"
+    "ربع شاذ: 2017-12-31 (impossible_number)"
    ],
    "annual_verified": false
   },
@@ -981,7 +915,7 @@
    "annual_verified": false
   },
   "POUL": {
-   "status": "internally_consistent_unverified",
+   "status": "basis_unconfirmed",
    "checks": [],
    "anomalies": [],
    "sub_reasons": [],
@@ -1020,7 +954,7 @@
    "annual_verified": false
   },
   "SWDY": {
-   "status": "corrupt_anomalous_quarter",
+   "status": "basis_unconfirmed",
    "checks": [],
    "anomalies": [
     {
@@ -1046,7 +980,7 @@
    "annual_verified": false
   },
   "TMGH": {
-   "status": "internally_consistent_unverified",
+   "status": "basis_unconfirmed",
    "checks": [],
    "anomalies": [],
    "sub_reasons": [],

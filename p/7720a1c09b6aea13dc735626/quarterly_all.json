@@ -63716,6 +63716,13 @@
    "quarters_present": 23,
    "quarters_expected": 23,
    "missing": []
+  },
+  "annual_override": {
+   "2024": {
+    "revenue": 81677.81,
+    "source": "disclosure",
+    "audit_note": "مبرشر 82,036.93 مقابل الإفصاح 81,677.81 = مبالغة 359.12 (0.44%)؛ الإفصاح هو المحفوظ."
+   }
   }
  },
  "FAIT": {

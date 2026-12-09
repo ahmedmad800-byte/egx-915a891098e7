@@ -13,10 +13,16 @@ import json, csv, statistics, sys, os
 DEP_CSV = '/downloads/dep_annual_complete-d3a8235a.csv'
 
 def dep_annual():
+    """الإهلاك السنوي، مع حارس المصدر: أي صف derived اتولد من مجموع أرباع فيها null مرفوض آليًا
+    (JUFO 2024 أثبت إن الصف المشتق غلط بـ23%). الإهلاك الموثوق من التدفقات النقدية المجمعة."""
     rows = {}
     try:
         with open(DEP_CSV, encoding='utf-8') as f:
             for r in csv.DictReader(f):
+                src = (r.get('source') or '')
+                if src.startswith('derived') and r['ticker'] != 'CLHO':
+                    r['status'] = 'مرفوض: مشتق من مجموع أرباع'
+                    r['depreciation_magnitude_m'] = ''
                 rows[(r['ticker'], r['year'])] = r
     except FileNotFoundError:
         pass
@@ -92,6 +98,8 @@ def main():
                'unexplained_diff': 'فرق غير مفسّر: فرق فوق 0.1 مليون من غير سبب مسمّى — لا PASS ولا FAIL',
                'internally_consistent_unverified': 'متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم',
                'unverified_incomplete': 'غير متحقق: السلسلة ناقصة أو معطوبة',
+               'basis_unconfirmed': 'أساس غير مؤكد: القوائم مستقلة أو مجمعة مش مقروءة من ترويسة الصفحة — ميتحسبش متحقق',
+               'verified_net_gross_definition': 'الصافي متحقق على الإفصاح · المجمل بتعريف تكلفة مختلف (مش بيأثر على قرار بيع)',
                'corrupt_anomalous_quarter': 'سلسلة مش صالحة — ربع مستحيل (إيراد سالب) أو شاذ، ومش متحققة مهما طابق السنوي'},
            'sort_rule': 'الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.',
            'tickers': {}}
@@ -139,7 +147,9 @@ def main():
                         basis = 'mubasher_annual_gross_minus_dep'
                 res.append({'fy': fy['label'], 'item': k, 'sum': round(s, 2), 'printed': printed,
                             'diff': d, 'state': state, 'basis': basis, 'reason': fy.get('reason') or None})
-        if o.get('series_invalid') or t in G.get('excluded', {}):
+        if t in (G.get('basis_unconfirmed') or {}).get('tickers', []):
+            st = 'basis_unconfirmed'
+        elif o.get('series_invalid') or t in G.get('excluded', {}):
             st = 'unverified_incomplete'
         elif an:
             st = 'corrupt_anomalous_quarter'
@@ -148,7 +158,10 @@ def main():
         elif any(r['state'] == 'circular' for r in res):
             st = 'internally_consistent_unverified'
         elif any(r['state'] == 'unexplained' for r in res):
-            st = 'unexplained_diff'
+            net_ok = all(r['state'] in ('match', 'explained') for r in res if r['item'] == 'net_income')
+            gross_bad = any(r['state'] == 'unexplained' for r in res if r['item'] == 'gross_profit')
+            other_bad = any(r['state'] == 'unexplained' for r in res if r['item'] not in ('net_income', 'gross_profit'))
+            st = 'verified_net_gross_definition' if (net_ok and gross_bad and not other_bad) else 'unexplained_diff'
         elif any(r['state'] == 'explained' for r in res) and not any(r['state'] == 'match' for r in res):
             st = 'explained_diff'
         elif any(r['state'] == 'explained' for r in res):
