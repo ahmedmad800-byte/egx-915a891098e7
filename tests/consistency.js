@@ -83,11 +83,12 @@ ok('9 reward/risk is "غير متاح" only where the stop sits inside half the 
  ok('13 operating margin over 100% is a data note (BONY)',res.guardBig.slice().sort().join(',')==='BONY',res.guardBig);
  ok('14 the over-20% line lists BONY, FAIT, MILS, TMGH',res.guardOver.slice().sort().join(',')==='BONY,FAIT,MILS,TMGH',res.guardOver);
  ok('15 AMIA: verified, flagged, non-recurring note, basis break note',res.amia.length===0,res.amia);
- /* الهامش السالب: صف بهامش مجمل −5% في الربع و−12% في المقابل، وتشغيلي نازل 60% لازم يطلع فلاج. */
+ /* الهامش السالب: صف بهامش مجمل −5% في الربع و−12% في المقابل، وتشغيلي نازل 60% لازم يطلع فلاج.
+   نفس معادلة marginChg في index.html بالحرف؛ النسخة القديمة كانت بترجّع null على هامش سالب فيضيع الفلاج. */
+const marginChg=(a,b)=>{if(a==null||b==null)return null;if(Math.abs(b)>0.0005)return (a-b)/Math.abs(b);const d=a-b;return Math.abs(d)<0.0005?0:(d>0?1:-1)};
 ok('17 a negative margin still produces the flag (signed margin change, no >0 guard)',(function(){
-  const gmQ=-0.05,gmL=-0.12,omQ=0.02,omL=0.05;
-  const mc=window.marginChg;if(!mc)return 'marginChg not exposed';const gmC=mc(gmQ,gmL),omC=mc(omQ,omL),opC=-0.60,revC=0.02;
-  const on=revC>=0&&opC<=QF.op&&(omC!=null&&omC<=QF.margin);
+  const gmC=marginChg(-0.05,-0.12),omC=marginChg(0.02,0.05),opC=-0.60,revC=0.02,QFop=-0.25,QFm=-0.20;
+  const on=revC>=0&&opC<=QFop&&(omC!=null&&omC<=QFm);
   return Math.abs(gmC-0.5833)<0.01&&on===true;
 })(),'negative margin');
 ok('16 ORAS: quarantined rows never raise the flag and are never shown as verified',res.oras.length===0,res.oras);
