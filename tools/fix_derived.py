@@ -58,6 +58,44 @@ def main():
                 p['status'] = 'derived_partial'
                 stats['period_partial'] += 1
     json.dump(data, open(PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # طابور الإفصاح: كل ربع اترفض بيتسجل بسببه — إعادة عرض ≠ بيانات تالفة ≠ ترقيم أعمدة
+    PRIORITY = ['EGAL', 'SWDY', 'MTIE', 'MFPC', 'ORWE', 'FAIT', 'MPCI', 'VLMRA']
+    req = []
+    for t, o in data.items():
+        for p in o.get('periods') or []:
+            if p.get('status') != 'unavailable':
+                continue
+            a = ((p.get('derivation') or {}).get('anchors') or {}).get('revenue') or {}
+            cb, ct = num(a.get('cumulative_before_period')), num(a.get('cumulative_to_period'))
+            ratio = round(ct / cb, 4) if (cb and ct is not None) else None
+            # هل الرقم اللي قبله يساوي إجمالي سنة مالية سابقة في نفس السلسلة؟
+            prev_year_total = None
+            y = str(p['period_end'])[:4]
+            for q in o.get('periods') or []:
+                if q.get('months') == 3 and str(q.get('period_end',''))[:4] == str(int(y) - 1):
+                    v = ((q.get('key_items') or {}).get('revenue') or {}).get('value')
+                    if num(v) is not None:
+                        prev_year_total = round((prev_year_total or 0) + v, 2)
+            if cb is not None and prev_year_total is not None and abs(cb - prev_year_total) <= 0.5:
+                reason = 'period_mapping: العمود اللي قبله إجمالي سنة كاملة مش تراكمي نفس السنة'
+            elif (o.get('restated_years') or []) and y in [str(x) for x in (o.get('restated_years') or [])]:
+                reason = 'restatement: الأساس اتغير — يتقارن على أساس واحد'
+            elif ratio is not None and ratio < 0.5:
+                reason = 'unknown_large_drop: نزل أكتر من النص — محتاج الإفصاح يحدد إعادة عرض ولا خطأ بيانات'
+            else:
+                reason = 'unknown_small_drop: نزل بنسبة صغيرة — محتاج الإفصاح'
+            req.append({'ticker': t, 'period_end': p['period_end'], 'cumulative_before': cb,
+                        'cumulative_to': ct, 'ratio': ratio, 'reason_class': reason,
+                        'ask': 'إيراد الربع من الإفصاح المنشور نفسه (مش بالطرح)، مع تكلفة الإيراد والمجمل والتشغيلي والصافي لو متاحين',
+                        'priority': PRIORITY.index(t) if t in PRIORITY else 99})
+    req.sort(key=lambda r: (r['priority'], r['ticker'], r['period_end']))
+    json.dump({'at': '2026-12-09', 'count': len(req),
+               'rule': 'الربع غير المتاح بيتجاب من الإفصاح، وميتسجلش خطأ بيانات إلا لو الإفصاح أثبت كده.',
+               'requests': req},
+              open(os.path.join(BASE, 'disclosure_requests.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('disclosure queue:', len(req))
+    for r in req:
+        print(' ', r['ticker'], r['period_end'], r['reason_class'], r['ratio'])
     print(dict(stats))
     print('rejected anchors:', len(log))
     for r in log[:40]:

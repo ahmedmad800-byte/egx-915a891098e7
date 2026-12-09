@@ -2,9 +2,9 @@
 """خريطة مصدر لكل ربع في التطبيق (1,235 صف).
 
 القيم:
-  disclosure          — الصف نفسه بيقول مصدره إفصاح (حقل source على البنود)
-  disclosure_rebuilt  — الصف اتبنى من الإفصاح في شغل موثّق (ORAS · ORWE 2025 · AMIA 2025Q3)
-  mubasher_inherited  — المصدر الوحيد المعروف هو التقاط السهم من مبرشر، مش إثبات على الصف نفسه
+  disclosure_direct   — الصف نفسه بيقول مصدره إفصاح (حقل source على البنود) — دليل
+  disclosure_rebuilt  — الصف اتبنى من الإفصاح في شغل موثّق (ORAS · ORWE 2025 · AMIA 2025Q3) — استنتاج
+  inherited           — المصدر الوحيد المعروف هو التقاط السهم من مبرشر، مش إثبات على الصف نفسه
   unset               — مفيش أي مصدر
 
 قاعدة 9 ديسمبر 2026: صف بلا مصدر مرفوض. و«موروث» مش إثبات — بيتعرض كذا ويتحسن لما يتقرأ على الصف.
@@ -24,11 +24,11 @@ for t, o in Q.items():
         explicit = {k: v.get('source') for k, v in ki.items() if isinstance(v, dict) and v.get('source')}
         end = p['period_end']
         if explicit:
-            src = 'disclosure' if all(v == 'disclosure' for v in explicit.values()) else '+'.join(sorted(set(explicit.values())))
+            src = 'disclosure_direct' if all(v == 'disclosure' for v in explicit.values()) else '+'.join(sorted(set(explicit.values())))
         elif t in REBUILT and (REBUILT[t] is None or end in REBUILT[t]):
             src = 'disclosure_rebuilt'
         elif site:
-            src = 'mubasher_inherited'
+            src = 'inherited'
         else:
             src = 'unset'
         out['rows'].setdefault(t, {})[end] = src
@@ -36,6 +36,8 @@ for t, o in Q.items():
 from collections import Counter
 c = Counter(s for t in out['rows'].values() for s in t.values())
 out['counts'] = dict(c)
+out['counts_note'] = 'تلات قيم منفصلة: disclosure_direct دليل · disclosure_rebuilt استنتاج · inherited موروث. ممنوع جمعهم في رقم واحد.'
+out['disclosure_total'] = c.get('disclosure_direct', 0) + c.get('disclosure_rebuilt', 0)
 json.dump(out, open(os.path.join(BASE, 'source_map.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(c)
 
