@@ -1,10 +1,10 @@
 {
  "__meta__": {
   "canonical": true,
-  "sha256": "1fef4f55eb76b4ae3776697c1f36a40a76e87d14a870252ce16fd6cc3171947a",
-  "rows": 1236,
+  "sha256": "7e26235dd56187908119fad806bcd8407f07f91adca377c41a2f25bda47c2187",
+  "rows": 1237,
   "at": "2026-12-09",
-  "source_file": "quarterly_series_canonical_v2-c3ef7e0a.csv",
+  "source_file": "quarterly_series_canonical_v3-3a37d14e.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },
  "ADIB": {
@@ -1599,7 +1599,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 741.43,
     "revenue_cumulative_before": 546.76,
     "depreciation_m": -0.38,
@@ -1621,10 +1621,6 @@
      },
      "net_income": {
       "value": 0.92,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.31,
       "source": "canonical"
      }
     }
@@ -2080,7 +2076,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 364.29,
     "revenue_cumulative_before": 204.32,
     "depreciation_m": -2.46,
@@ -2102,10 +2098,6 @@
      },
      "net_income": {
       "value": 26.05,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.94,
       "source": "canonical"
      }
     }
@@ -2376,7 +2368,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: it carried 0.0 against a positive net income of 23.04, which cannot both be true; the printed EPS has not been read, so the cell is left empty rather than zero.",
     "revenue_cumulative_to": 539.74,
     "revenue_cumulative_before": 267.64,
     "depreciation_m": -2.3,
@@ -2398,10 +2390,6 @@
      },
      "net_income": {
       "value": 23.04,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": 0.0,
       "source": "canonical"
      }
     }
@@ -3093,7 +3081,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 9589.69,
     "revenue_cumulative_before": 6560.97,
     "depreciation_m": -20.43,
@@ -3115,10 +3103,6 @@
      },
      "net_income": {
       "value": 247.03,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -7.75,
       "source": "canonical"
      }
     }
@@ -3204,7 +3188,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 10071.43,
     "revenue_cumulative_before": 6312.52,
     "depreciation_m": -19.19,
@@ -3226,10 +3210,6 @@
      },
      "net_income": {
       "value": 309.29,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.05,
       "source": "canonical"
      }
     }
@@ -5090,7 +5070,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 1642.78,
     "revenue_cumulative_before": 964.86,
     "depreciation_m": -52.47,
@@ -5112,10 +5092,6 @@
      },
      "net_income": {
       "value": 0.07,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.01,
       "source": "canonical"
      }
     }
@@ -6113,7 +6089,7 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 29.59,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -12.22,
@@ -6135,10 +6111,6 @@
      },
      "net_income": {
       "value": -37.47,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": 0.32,
       "source": "canonical"
      }
     }
@@ -8340,7 +8312,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: it carried 0.0 against a positive net income of 107.22, which cannot both be true; the printed EPS has not been read, so the cell is left empty rather than zero.",
     "revenue_cumulative_to": 3595.29,
     "revenue_cumulative_before": 2532.04,
     "depreciation_m": -41.62,
@@ -8362,10 +8334,6 @@
      },
      "net_income": {
       "value": 107.22,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": 0.0,
       "source": "canonical"
      }
     }
@@ -8636,7 +8604,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 7227.27,
     "revenue_cumulative_before": 5320.24,
     "depreciation_m": -54.97,
@@ -8658,10 +8626,6 @@
      },
      "net_income": {
       "value": 103.94,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.04,
       "source": "canonical"
      }
     }
@@ -15206,7 +15170,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 82036.93,
     "revenue_cumulative_before": 58430.64,
     "depreciation_m": null,
@@ -15228,10 +15192,6 @@
      },
      "net_income": {
       "value": 1461.04,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.27,
       "source": "canonical"
      }
     }
@@ -16776,22 +16736,24 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": "derived = printed consolidated H1-2026 minus printed consolidated Q2-2026: revenue 8,793.454-4,765.183; net operating income 7,743.210-4,428.191; owners net 4,440.766-1,489.074. Both anchors printed in the same statement.",
-    "revenue_cumulative_to": null,
-    "revenue_cumulative_before": null,
+    "row_note": "Q1 2026 derived from two printed columns: printed H1 8,793,454 thousand minus printed Q2 4,765,183 thousand = 4,028,271 thousand = 4,028.271m (fait_2026_printed.csv). The source prints in EGP thousands, which is where the third decimal comes from; money is recorded to two decimals. The cumulative fields were blank: cumulative_to is the same derived Q1 4,028.27 and cumulative_before is 0.00 because FAIT is a calendar-year company and Q1 is the first quarter of the fiscal year - the feed's own 2026-09-30 row carries cumulative_to 13,099.72 against cumulative_before 8,793.45, the same calendar-year build.",
+    "revenue_cumulative_to": 4028.27,
+    "revenue_cumulative_before": 0.0,
     "depreciation_m": null,
     "disclosure_pdf": null,
     "key_items": {
      "revenue": {
-      "value": 4028.271,
-      "source": "canonical"
+      "value": 4028.27,
+      "source": "canonical",
+      "cumulative_to_period": 4028.27,
+      "cumulative_before_period": 0.0
      },
      "gross_profit": {
-      "value": 3315.019,
+      "value": 3315.02,
       "source": "canonical"
      },
      "net_income": {
-      "value": 2951.692,
+      "value": 2951.69,
       "source": "canonical"
      }
     }
@@ -16803,24 +16765,24 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_note": "printed consolidated 3-month column (1 Apr-30 Jun 2026, p.5 of filing 33B51784). Revenue on Mubasher's own bank basis = net operating income + fees + dividends + trading + investment gains = 4,428.191+206.117+38.482+96.620-4.227 = 4,765.183 (proven: the H1 figure 8,793.454 reproduces Mubasher's 8,793.45 exactly). gross_profit_m = printed net operating income (صافي الدخل من العائد) 4,428.191; it ties: 7,681.109-4,090.045=3,591.064 plus sales 2,218.299-1,381.172=837.127 gives 4,428.191. Net = owners 1,489.074, EPS 2.155. operating_profit_m left blank: FAIT prints no PPOP line and its other-income lines do not tie to pre-tax (6M gap 490.000), so pre-tax is not substituted.",
+    "row_note": "printed Q2 2026: revenue 4,765,183 thousand, gross 4,428,191 thousand, net 1,489,074 thousand (fait_2026_printed.csv, EGP thousands). Cumulative_to is the printed H1 8,793.45 and cumulative_before 8,793.45 minus 4,765.18 = 4,028.27.",
     "revenue_cumulative_to": 8793.45,
-    "revenue_cumulative_before": 0.0,
+    "revenue_cumulative_before": 4028.27,
     "depreciation_m": null,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//33B51784-3012-43D2-AB0D-90E3DD6434A6.pdf",
     "key_items": {
      "revenue": {
-      "value": 4765.183,
+      "value": 4765.18,
       "source": "disclosure",
       "cumulative_to_period": 8793.45,
-      "cumulative_before_period": 0.0
+      "cumulative_before_period": 4028.27
      },
      "gross_profit": {
-      "value": 4428.191,
+      "value": 4428.19,
       "source": "disclosure"
      },
      "net_income": {
-      "value": 1489.074,
+      "value": 1489.07,
       "source": "disclosure"
      },
      "eps": {
@@ -18092,17 +18054,17 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": "derived from two printed columns of the same interim 8E404013 (page 6): six months ended 30 Jun 2026 minus the three-month Apr-Jun 2026 column. revenue 41,492,005,562 - 20,991,071,720 = 20,500,933,842; gross 3,332,749,479 - 1,693,185,570 = 1,639,563,909; operating 1,051,551,437 - 860,332,777 = 191,218,660; owners' net 511,299,061 - 255,363,070 = 255,935,991.",
-    "revenue_cumulative_to": 41492.01,
-    "revenue_cumulative_before": 20500.93,
+    "row_note": "derived from two printed columns of the same interim 8E404013 (page 6); cumulative corrected to the single-quarter base - ISPH is a calendar-year company so the 2026-03-31 cumulative is 20500.93, not the 41492.01 six-month figure it carried",
+    "revenue_cumulative_to": 20500.93,
+    "revenue_cumulative_before": 0.0,
     "depreciation_m": null,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//8E404013-1C17-4543-8C5D-C25E46BEE15E.pdf",
     "key_items": {
      "revenue": {
       "value": 20500.93,
       "source": "canonical",
-      "cumulative_to_period": 41492.01,
-      "cumulative_before_period": 20500.93
+      "cumulative_to_period": 20500.93,
+      "cumulative_before_period": 0.0
      },
      "gross_profit": {
       "value": 1639.56,
@@ -18125,7 +18087,7 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_note": "Mubasher's 2026-06-30 column carries the SIX-month figures of the interim (revenue 41,492.01; net 511.30). This row uses instead the three-month column printed on page 6 of the same consolidated interim 8E404013: revenue 20,991,071,720 / gross 1,693,185,570 / operating 860,332,777 / owners' net 255,363,070 (Apr-Jun 2025 comparative: 18,000,297,847 / 1,621,125,494 / 885,573,099 / 206,926,408).",
+    "row_note": "printed Apr-Jun 2026 column of the consolidated interim to 30 Jun 2026 (isph26q2.pdf page 6, four printed columns); the row keeps the printed quarter 20,991.07 and the printed cumulative 41,492.01 with the printed prior cumulative 20,500.93, so 41,492.01 minus 20,500.93 = 20,991.08, a one-piastre rounding difference in the printed columns.",
     "revenue_cumulative_to": 41492.01,
     "revenue_cumulative_before": 20500.93,
     "depreciation_m": -97.26,
@@ -23265,33 +23227,33 @@
     "quarter_label_mubasher": "3Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": false,
-    "row_note": "negative revenue",
-    "revenue_cumulative_to": 1840.02,
+    "row_usable": true,
+    "row_note": "rebuilt from the printed consolidated Q3-2020 column, page 10 of mfpc_2020-3Q.pdf (2A3E0E66-F796-4318-827C-B4EFEEDD26FA): 3M-2020 sales 1,712,168,681 / gross 792,796,285 / operating results 774,309,257 / PBT 595,332,185 / tax 100,332,349 / net 494,999,836 / EPS 2.16. Cumulative_to is the printed 9M-2020 sales 5,471,379,677; cumulative_before is 5,471,379,677 minus 1,712,168,681 = 3,759,210,996. The 1,840.02 the feed carried was the 3-months-2019 comparative 1,840,025,849, not a cumulative. EPS proof: 494,999,836 / 2.16 = 229.2m shares, and 9M-2020 net 1,679,256,046 / 7.33 = 229.1m shares - the same share count, so 2.16 is the quarter and 7.33 the nine months; the feed's -3.8 was leftover from the broken row.",
+    "revenue_cumulative_to": 5471.38,
     "revenue_cumulative_before": 3759.21,
     "depreciation_m": -291.3,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//2A3E0E66-F796-4318-827C-B4EFEEDD26FA.pdf",
     "key_items": {
      "revenue": {
-      "value": -1919.19,
+      "value": 1712.17,
       "source": "canonical",
-      "cumulative_to_period": 1840.02,
+      "cumulative_to_period": 5471.38,
       "cumulative_before_period": 3759.21
      },
      "gross_profit": {
-      "value": -598.35,
+      "value": 792.8,
       "source": "canonical"
      },
      "operating_profit": {
-      "value": -756.34,
+      "value": 714.75,
       "source": "canonical"
      },
      "net_income": {
-      "value": -869.25,
+      "value": 495.0,
       "source": "canonical"
      },
      "eps": {
-      "value": -3.8,
+      "value": 2.16,
       "source": "canonical"
      }
     }
@@ -23710,7 +23672,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": false,
-    "row_note": "negative revenue",
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 5959.56,
     "revenue_cumulative_before": 13242.78,
     "depreciation_m": 1578.94,
@@ -23732,10 +23694,6 @@
      },
      "net_income": {
       "value": 750.91,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -19.93,
       "source": "canonical"
      }
     }
@@ -24149,7 +24107,7 @@
    }
   ],
   "canonical_rows": 40,
-  "canonical_unusable": 2
+  "canonical_unusable": 1
  },
  "MILS": {
   "fiscal_year_end_month": 6,
@@ -25441,7 +25399,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 1163.5,
     "revenue_cumulative_before": 902.24,
     "depreciation_m": -2.85,
@@ -25463,10 +25421,6 @@
      },
      "net_income": {
       "value": 26.01,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.63,
       "source": "canonical"
      }
     }
@@ -25515,17 +25469,15 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": false,
-    "row_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-10-01 to 2026-03-31 (6 months) between the cumulative anchor 218.18 at 2025-09-30 and 1079.36 at 2026-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
-    "revenue_cumulative_to": 1079.36,
-    "revenue_cumulative_before": 218.18,
+    "row_note": "NINE-MONTH CUMULATIVE ONLY (1 Jul 2025 - 31 Mar 2026), printed: revenue 861,181,523 / gross 150,792,317 / net after tax 33,922,976, pages 3-4 of 2026-05-12_338176_1.pdf. The row carries the nine-month figure in revenue_m because the quarter itself is NOT derivable: the six-month statement to 31 Dec 2025 is neither in the feed nor in the archive. Both cumulative fields are left EMPTY on purpose - the feed's 1,079.36 cumulative and its 218.18 base were its own false build from treating the nine-month figure as a quarter, and a field known to be wrong is not kept. Fiscal year July-June proven: feed FY2024/25 revenue 1,163.50 minus Q4 261.26 = 902.24 = the printed comparative 902,249,222 exactly. Must not be used in any ratio.",
+    "revenue_cumulative_to": null,
+    "revenue_cumulative_before": null,
     "depreciation_m": -10.79,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//A2ED7A4B-2F1D-4EB0-B945-9CF95B6E10FB.pdf",
     "key_items": {
      "revenue": {
       "value": 861.18,
-      "source": "canonical",
-      "cumulative_to_period": 1079.36,
-      "cumulative_before_period": 218.18
+      "source": "canonical"
      },
      "gross_profit": {
       "value": 157.85,
@@ -26826,6 +26778,31 @@
     }
    },
    {
+    "period_end": "2026-03-31",
+    "months": 3,
+    "quarter_label_mubasher": "",
+    "status": "reported",
+    "column_kind": "cumulative",
+    "row_usable": false,
+    "row_note": "DERIVED QUARTER, PARTIALLY DOCUMENTED. Printed nine months to 31 Mar 2026: revenue 1,392,906,673 / net 388,758,240, page 5 of 2026-05-24_338884_1.pdf. Six months Jul-Dec 2025 taken from two printed quarters: revenue 497.89 + 457.63 = 955.52, net 152.97 + 128.81 = 281.78. Quarter: 1,392.91 - 955.52 = 437.39 revenue; 388.76 - 281.78 = 106.98 net. Fiscal year July-June proven: feed Q1 399.66 + Q2 388.26 + Q3 309.36 = 1,097.28 = the printed comparative exactly. Gross and operating are EMPTY because the feed quarterly gross cells contradict the printed nine-month gross (208.09 + 386.45 = 594.54 exceeds the printed 542.54), so the split cannot be derived without inventing a figure. Row is therefore not usable in any ratio even though revenue and net are solid.",
+    "revenue_cumulative_to": 1392.91,
+    "revenue_cumulative_before": 955.52,
+    "depreciation_m": null,
+    "disclosure_pdf": null,
+    "key_items": {
+     "revenue": {
+      "value": 437.39,
+      "source": "canonical",
+      "cumulative_to_period": 1392.91,
+      "cumulative_before_period": 955.52
+     },
+     "net_income": {
+      "value": 106.98,
+      "source": "canonical"
+     }
+    }
+   },
+   {
     "period_end": "2026-06-30",
     "months": 3,
     "quarter_label_mubasher": "2Q",
@@ -26863,8 +26840,8 @@
     }
    }
   ],
-  "canonical_rows": 37,
-  "canonical_unusable": 2
+  "canonical_rows": 38,
+  "canonical_unusable": 3
  },
  "MTIE": {
   "fiscal_year_end_month": 12,
@@ -27027,7 +27004,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 6321.25,
     "revenue_cumulative_before": 4598.71,
     "depreciation_m": 6.03,
@@ -27049,10 +27026,6 @@
      },
      "net_income": {
       "value": 46.85,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.01,
       "source": "canonical"
      }
     }
@@ -27988,33 +27961,33 @@
     "quarter_label_mubasher": "3Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": false,
-    "row_note": "negative revenue",
-    "revenue_cumulative_to": 2768.03,
+    "row_usable": true,
+    "row_note": "PRINTED, with one printed cell corrected by proof. Page 5 of the consolidated 9M statement (2024Q3.pdf, 23CC8F21-6EFB-4D4C-90A2-6659324ED9C5): 9M-2024 sales 10,781,394,058 / cost (9,460,733,706) / gross 1,320,660,352; Q3-2024 column prints sales 4,540,439,301 / cost (4,071,362,545) / gross 474,076,756; H1-2024 printed (2024Q2.pdf p5) sales 6,235,954,757 / cost (5,389,371,161) / gross 846,583,596. The printed Q3 sales cell is 5,000,000 low, proven three ways: (a) Q3 cost 4,071,362,545 + Q3 gross 474,076,756 = 4,545,439,301; (b) 9M sales 10,781,394,058 minus H1 sales 6,235,954,757 = 4,545,439,301; (c) 9M cost minus H1 cost = 4,071,362,545 exactly, and 9M gross minus H1 gross = 474,076,756 exactly, so only the Q3 sales cell fails. Revenue recorded as 4,545.44 (derived), the printed cell 4,540,439,301 is preserved here. Gross 474.08, operating 336.67, net 288.54 (parent share 288,543,318) and EPS 0.15 are as printed; proof 782,176,493 minus 288,543,318 = 493,633,175 = the printed H1-2024 parent net. The feed had put 2,768.03 in both the 9M and the FY cumulative fields and -0.17 in EPS. DEPARTS FROM PRINTED: the printed Q3-2024 sales cell reads 4,540,439,301 and this row records 4,545,439,301. The printed value is preserved here in full so a later reader can see the difference.",
+    "revenue_cumulative_to": 10781.39,
     "revenue_cumulative_before": 6235.95,
     "depreciation_m": -1.69,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//23CC8F21-6EFB-4D4C-90A2-6659324ED9C5.pdf",
     "key_items": {
      "revenue": {
-      "value": -3467.92,
+      "value": 4545.44,
       "source": "canonical",
-      "cumulative_to_period": 2768.03,
+      "cumulative_to_period": 10781.39,
       "cumulative_before_period": 6235.95
      },
      "gross_profit": {
-      "value": -439.48,
+      "value": 474.08,
       "source": "canonical"
      },
      "operating_profit": {
-      "value": -293.96,
+      "value": 336.67,
       "source": "canonical"
      },
      "net_income": {
-      "value": -245.78,
+      "value": 288.54,
       "source": "canonical"
      },
      "eps": {
-      "value": -0.17,
+      "value": 0.15,
       "source": "canonical"
      }
     }
@@ -28317,7 +28290,7 @@
    }
   ],
   "canonical_rows": 39,
-  "canonical_unusable": 2
+  "canonical_unusable": 1
  },
  "OLFI": {
   "fiscal_year_end_month": 12,
@@ -28632,7 +28605,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 2403.54,
     "revenue_cumulative_before": 1777.47,
     "depreciation_m": -10.2,
@@ -28654,10 +28627,6 @@
      },
      "net_income": {
       "value": 56.9,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.27,
       "source": "canonical"
      }
     }
@@ -32188,7 +32157,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 11403.37,
     "revenue_cumulative_before": 8397.29,
     "depreciation_m": -132.3,
@@ -32210,10 +32179,6 @@
      },
      "net_income": {
       "value": 226.67,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.05,
       "source": "canonical"
      }
     }
@@ -32632,7 +32597,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 24288.88,
     "revenue_cumulative_before": 17201.83,
     "depreciation_m": -319.0,
@@ -32654,10 +32619,6 @@
      },
      "net_income": {
       "value": 329.35,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.13,
       "source": "canonical"
      }
     }
@@ -32780,7 +32741,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 26622.79,
     "revenue_cumulative_before": 19462.26,
     "depreciation_m": 710.49,
@@ -32802,10 +32763,6 @@
      },
      "net_income": {
       "value": 531.17,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.04,
       "source": "canonical"
      }
     }
@@ -35277,7 +35234,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 3083.97,
     "revenue_cumulative_before": 1460.64,
     "depreciation_m": -28.64,
@@ -35300,10 +35257,6 @@
      "net_income": {
       "value": 183.32,
       "source": "canonical"
-     },
-     "eps": {
-      "value": -0.004,
-      "source": "canonical"
      }
     }
    },
@@ -35314,7 +35267,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 4718.13,
     "revenue_cumulative_before": 3083.97,
     "depreciation_m": -28.23,
@@ -35336,10 +35289,6 @@
      },
      "net_income": {
       "value": -16.38,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": 0.59,
       "source": "canonical"
      }
     }
@@ -35647,7 +35596,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 14778.38,
     "revenue_cumulative_before": 10654.89,
     "depreciation_m": -31.83,
@@ -35669,10 +35618,6 @@
      },
      "net_income": {
       "value": 583.72,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.245,
       "source": "canonical"
      }
     }
@@ -35906,7 +35851,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 12104.69,
     "revenue_cumulative_before": 8007.67,
     "depreciation_m": -46.53,
@@ -35928,10 +35873,6 @@
      },
      "net_income": {
       "value": 168.64,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -1.85,
       "source": "canonical"
      }
     }
@@ -36516,7 +36457,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 733.8,
     "revenue_cumulative_before": 565.69,
     "depreciation_m": -10.07,
@@ -36538,10 +36479,6 @@
      },
      "net_income": {
       "value": 7.65,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.08,
       "source": "canonical"
      }
     }
@@ -38273,7 +38210,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 4096.01,
     "revenue_cumulative_before": 2963.7,
     "depreciation_m": -5.81,
@@ -38295,10 +38232,6 @@
      },
      "net_income": {
       "value": 30.17,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -0.043,
       "source": "canonical"
      }
     }
@@ -39205,7 +39138,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 3881.35,
     "revenue_cumulative_before": 2789.6,
     "depreciation_m": null,
@@ -39223,10 +39156,6 @@
      },
      "net_income": {
       "value": 492.61,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -1.99,
       "source": "canonical"
      }
     }
@@ -40121,7 +40050,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 30315.66,
     "revenue_cumulative_before": 20100.72,
     "depreciation_m": -174.5,
@@ -40143,10 +40072,6 @@
      },
      "net_income": {
       "value": 1129.56,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": -9.43,
       "source": "canonical"
      }
     }
@@ -40380,7 +40305,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
     "revenue_cumulative_to": 20118.34,
     "revenue_cumulative_before": 10778.86,
     "depreciation_m": -265.54,
@@ -40402,10 +40327,6 @@
      },
      "net_income": {
       "value": -2033.74,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": 0.24,
       "source": "canonical"
      }
     }

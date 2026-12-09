@@ -333,7 +333,7 @@
    "ttm_to": "2026-09-30",
    "op_line": "net_interest_income",
    "revenue_ttm": 16659.61,
-   "ni_ttm": 10256.32,
+   "ni_ttm": 10256.31,
    "op_ttm": null,
    "op_why": "صافي دخل العائد مش موجود في كل أرباع النافذة",
    "prev_from": "2024-12-31",
@@ -514,7 +514,7 @@
    "window_type": "ttm_quarters"
   },
   "MPCI": {
-   "periods": 36,
+   "periods": 37,
    "latest": "2026-06-30",
    "duplicate_periods": false,
    "state": "ok",
@@ -534,7 +534,7 @@
    "ni_chg": 37.8,
    "nonrec_rows": [],
    "nonrec_prev": [],
-   "stale_quarters": 1,
+   "stale_quarters": 2,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
    "window_type": "ttm_quarters"
@@ -895,7 +895,7 @@
    ],
    [
     "MPCI",
-    1
+    2
    ]
   ],
   "no_window_list": [
