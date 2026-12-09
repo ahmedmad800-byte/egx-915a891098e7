@@ -861,6 +861,59 @@
     "POUL",
     "AMOC"
    ]
+  },
+  "sig_class": {
+   "built": "2026-12-09",
+   "file": "sig_class.json",
+   "window_sessions": 126,
+   "gap_points": 10,
+   "stock_specific": [
+    "BONY",
+    "CLHO",
+    "CPCI",
+    "ISPH",
+    "LCSW",
+    "MCQE",
+    "MILS",
+    "MTIE",
+    "ORAS",
+    "PHDC",
+    "POUL",
+    "RMDA"
+   ],
+   "boundary": [
+    {
+     "tk": "AMIA",
+     "diff": -8.9
+    },
+    {
+     "tk": "AMOC",
+     "diff": -9.1
+    },
+    {
+     "tk": "MFPC",
+     "diff": -8
+    },
+    {
+     "tk": "MPCI",
+     "diff": -8.3
+    },
+    {
+     "tk": "TMGH",
+     "diff": -9.3
+    },
+    {
+     "tk": "VLMRA",
+     "diff": -7.7
+    }
+   ],
+   "note": "تصنيف عرض بس، مش داخل في أي قرار أو قائمة تدهور"
+  },
+  "review_success": {
+   "written": "2026-12-09",
+   "case_level": "القرار مكتوب + السبب + الموعد الجاي",
+   "rule_level": "بعد 63 جلسة مقابل وسيط الـ32",
+   "source": "rules_log.json"
   }
  }
 }

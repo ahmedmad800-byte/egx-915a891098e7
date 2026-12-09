@@ -1390,7 +1390,8 @@ function reviewCard(tk){const e=execAction(tk);const _pr=priceReview(tk),_ro=rev
  <div class="mut" style="font-size:11px;margin-top:4px">المقارنة بالكاش الجديد بس: مفيش بيع سهم عشان درجة أعلى، والقرار لك.</div>
  <div id="revDec_${tk}"><div class="h" style="font-size:13px;margin-top:12px">قرار المراجعة</div>
  ${_pr.need?`<div class="mut" style="font-size:11.5px;line-height:1.7">سبب المراجعة: ${L(_pr.reasons.map(r=>r.txt).join(' · '))}</div>`:''}
- ${_sig&&!_sig.na?`<div class="mut" style="font-size:11.5px;line-height:1.7">التصنيف: <b style="color:var(--ink)">${L(_sig.cls)}</b> — السهم ${fmt(_sig.stock,1)}% مقابل EGX100 ${fmt(_sig.mkt,1)}% على نفس النافذة (${L(DMY(_sig.d0))} → ${L(DMY(_sig.d1))}) · الفرق ${fmt(_sig.diff,1)} نقطة (الحد 10) <span style="font-size:10.5px">· تصنيف للعرض بس، مش بيغيّر القرار دلوقتي</span></div>`:`<div class="mut" style="font-size:11.5px">التصنيف: ${L(_sig?_sig.why:'مقارنة المؤشر مش متاحة')}</div>`}
+ ${_sig&&!_sig.na?`<div class="mut" style="font-size:11.5px;line-height:1.7">التصنيف: <b style="color:var(--ink)">${L(_sig.cls)}</b> — السهم ${fmt(_sig.stock,1)}% مقابل EGX100 ${fmt(_sig.mkt,1)}% على نفس النافذة (${L(DMY(_sig.d0))} → ${L(DMY(_sig.d1))}) · الفرق ${fmt(_sig.diff,1)} نقطة (الحد 10) <span style="font-size:10.5px">· تصنيف للعرض بس، مش بيغيّر القرار دلوقتي</span></div>
+ ${_sig.m70!=null?`<div class="mut" style="font-size:11px;line-height:1.7">الأسهم الصغيرة: EGX70 ${fmt(_sig.m70,1)}% مقابل EGX100 ${fmt(_sig.mkt,1)}% على نفس النافذة — الفرق ${fmt(_sig.m70-_sig.mkt,1)} نقطة. لو الموجة على الصغيرة يبان هنا، ومش حكم على السهم.</div>`:`<div class="mut" style="font-size:11px">الأسهم الصغيرة: تاريخ EGX70 مش متاح على النافذة دي.</div>`}`:`<div class="mut" style="font-size:11.5px">التصنيف: ${L(_sig?_sig.why:'مقارنة المؤشر مش متاحة')}</div>`}
  ${_ro.active?`<div style="font-size:12px;line-height:1.7;margin:6px 0;padding:8px;border:1px solid var(--line);border-radius:10px">${
    _ro.overdue?`<span class="chip" style="background:var(--r);color:#fff;margin-inline-end:6px">متأخرة ${_ro.sess} جلسة</span>`:''}${
    _ro.missing?`<b style="color:var(--r)">مراجعة مفتوحة بلا قرار — ناقصة (من ${L(DMY(_ro.start))})</b>`:
@@ -1678,6 +1679,36 @@ function finBars(tk){const yrs=[1,2,3,4,5,6].filter(o=>finCell(tk,120,o)!=null||
 function pfBreak(){let div=0,fees=0,real=0;(S.cash||[]).forEach(c=>{if(c&&c.type=='توزيعات')div+=+c.amt||0});
  S.lots.forEach(l=>{const q=Number(l&&l.qty),p=Number(l&&l.price);if(!isFinite(q)||!isFinite(p))return;const g=q*p,b=l.fee!=null?{comm:l.fee,stamp:0}:buyCosts(g);const v=b.comm+b.stamp;if(isFinite(v))fees+=v});
  (S.sells||[]).forEach(x=>{if(!x||typeof x!=='object')return;const q=Number(x.qty),p=Number(x.price),n=Number(x.net),pl=Number(x.pl);if(isFinite(q)&&isFinite(p)&&isFinite(n)){const v=q*p-n;if(isFinite(v))fees+=v}if(isFinite(pl))real+=pl});return {div,fees,real}}
+/* كارت المحفظة كلها: هبوط ١٥% من القمة — سؤال تعرّض، مش قرار على سهم */
+function portDD(){try{
+ const ps=perfSeries();if(!ps.ok||!ps.days||ps.days.length<10)return {na:true,why:'سلسلة الأداء مش كافية'};
+ const days=ps.days,twr=ps.twr,V=ps.V;
+ let ip=0;for(let i=1;i<twr.length;i++)if(twr[i]>twr[ip])ip=i;
+ let iv=0;for(let i=1;i<V.length;i++)if(V[i]>V[iv])iv=i;
+ const dd=(1+twr[twr.length-1]/100)/(1+twr[ip]/100)-1;
+ const ddV=V[iv]>0?V[V.length-1]/V[iv]-1:null;
+ return {na:false,dd:dd*100,ddV:ddV==null?null:ddV*100,pkDay:days[ip],vPkDay:days[iv],vNow:V[V.length-1],vPk:V[iv],last:days[days.length-1],n:days.length};
+}catch(e){return {na:true,why:'سلسلة الأداء مش كافية'}}}
+const PORT_LIMIT=-15;
+function portLog(){S.portDec=S.portDec||[];return S.portDec}
+function portSaveUI(){const el=$('#pmtf'),m=$('#pmsg');if(!el||!m)return;
+ const v=Number(String(el.value||'').replace(/[^0-9.]/g,''));
+ if(!isFinite(v)||v<0){m.style.color='var(--r)';m.textContent='اكتب رقم صحيح بالجنيه (صفر لو مش ناوي تسيب أي حاجة في التمويل).';return}
+ const d=portDD();portLog().push({at:iso(TODAY),dd:d.na?null:+d.dd.toFixed(2),mtf:v});save();
+ m.style.color='var(--g)';m.textContent='اتسجل: '+fmt(v,0)+' ج.م في التمويل بتاريخ '+DMY(iso(TODAY));el.value='';try{route()}catch(e){}}
+function portCard(){const d=portDD();if(d.na||!(d.dd<=PORT_LIMIT))return '';
+ const T=totals(),pos=owned().map(t=>({t,mv:position(t).mv})).sort((a,b)=>b.mv-a.mv);
+ const cashPct=T.port>0?T.cash/T.port*100:null,top1=pos[0],top3=pos.slice(0,3).reduce((a,b)=>a+b.mv,0);
+ const lg=portLog().filter(e=>e&&e.at).slice(-1)[0];
+ return `<div class="card" style="border:1px solid var(--r)"><div class="h"><span>المحفظة كلها: هبوط ${L(fmt(-d.dd,1))}% من القمة</span><span class="chip" style="background:var(--r);color:#fff">مستوى المحفظة</span></div>
+ <div style="font-size:12.5px;line-height:1.75">أعلى قيمة للمحفظة كانت يوم <b>${L(DMY(d.pkDay))}</b>، والنزول ${L(fmt(-d.dd,1))}% محسوب بالعائد الزمني عشان الإيداع والسحب مايتحسبوش أداء. قيمة المحفظة نفسها نزلت ${d.ddV==null?'—':L(fmt(-d.ddV,1))+'%'} من قمتها يوم ${L(DMY(d.vPkDay))} — الفرق بين الرقمين سببه الإيداع أو السحب.</div>
+ <div class="mut" style="font-size:11.5px;line-height:1.8;margin-top:6px">الصورة دلوقتي: كاش ${cashPct==null?'—':L(fmt(cashPct,1))+'%'} من المحفظة · ${L(String(pos.length))} مركز · أكبر مركز ${top1?L(top1.t+' '+fmt(T.mv>0?top1.mv/T.mv*100:0,1)+'%'):'—'} · أكبر ٣ مراكز ${T.mv>0?L(fmt(top3/T.mv*100,1))+'%':'—'}</div>
+ <div style="margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:10px"><div style="font-size:12.5px;line-height:1.7">السؤال هنا على مستوى المحفظة مش على سهم: <b>كام تفضل سايبه في التمويل (MTF) عند الهبوط ده؟</b></div>
+ <div class="mut" style="font-size:11px;line-height:1.6;margin-top:4px">التطبيق مش شايف رصيد التمويل من مصدر البيانات، فالرقم بيتكتب هنا وبيتسجل بتاريخه — مش تقدير مني.</div>
+ <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><input id="pmtf" type="number" min="0" step="1" placeholder="ج.م" style="flex:1 1 0;font-size:12px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"><button class="sec2" onclick="portSaveUI()">تسجيل القرار</button></div>
+ <div id="pmsg" class="mut" style="font-size:11.5px;margin-top:4px"></div>
+ ${lg?`<div class="mut" style="font-size:11.5px;margin-top:4px">آخر قرار مسجّل: ${L(fmt(lg.mtf,0))} ج.م في التمويل · ${L(DMY(lg.at))}${lg.dd!=null?' · الهبوط وقتها '+L(fmt(-lg.dd,1))+'%':''}</div>`:''}</div>
+ <div class="mut" style="font-size:11px;margin-top:6px">ده تنبيه مستوى محفظة، مش أمر بيع، ومفيش سهم بيتباع بسبب الكارت ده.</div></div>`}
 function Portfolio(tab){const T=totals(),ps=perfSeries(),PF=pfBreak();tab=['pos','risk'].includes(tab)?tab:'overview';const plc=T.plEff>=0?'g':'r',plPct=T.costEff>0?T.plEff/T.costEff*100:0;
  const head=`<div class="hd" style="padding-bottom:18px"><div class="s">محفظتي الاستثمارية</div></div><div class="card" style="margin-top:12px;padding:12px"><div class="mut" style="font-size:11px">إجمالي الثروة</div><div style="font-size:24px;font-weight:700;line-height:1.25">${L(fmt(T.total,1))} <span style="font-size:13px">ج.م</span></div><div class="mut" style="font-size:10.5px">أسهم + كاش المحفظة + صندوق الادخار</div></div>`
  +`<div class="grid2" style="gap:8px;margin-top:8px">`
@@ -1685,7 +1716,7 @@ function Portfolio(tab){const T=totals(),ps=perfSeries(),PF=pfBreak();tab=['pos'
  +`<div class="card" style="margin-top:0;padding:12px"><div class="mut" style="font-size:11px">صندوق ادخار <button class="btn" style="padding:0 6px;font-size:10px;margin-inline-start:4px" onclick="editCap(&quot;sav&quot;)">تعديل</button></div><div style="font-size:20px;font-weight:700;line-height:1.3">${L(fmt(T.sav,1))} <span style="font-size:12px">ج.م</span></div><div class="mut" style="font-size:10.5px">بره المحفظة · متاح في أي وقت · إضافة ${L(fmt(capCfg().mon,1))} شهريًا</div></div></div>
  <div class="pf3"><div class="k">ربح/خسارة غير محققة (بعد التوزيعات)<b class="${plc}">${L((T.plEff>=0?'+':'')+fmt(T.plEff,1))} ج.م</b><span class="pc ${plc}">${L(pct(plPct,1))}</span></div><div class="k">ربح/خسارة محققة<b class="${PF.real>=0?'g':'r'}">${L((PF.real>=0?'+':'')+fmt(PF.real,1))} ج.م</b></div><div class="k">توزيعات نقدية (مشمولة في الربح)<b class="g">${L('+'+fmt(PF.div,1))} ج.م</b></div></div>
  <div class="plain">العمولات والدمغة: <b>${L(fmt(PF.fees,1))} ج.م</b> (تشمل الدمغة على الشراء والبيع)</div>`+seg([['overview','نظرة عامة','#/portfolio/overview'],['pos','موقفي','#/portfolio/pos'],['risk','المخاطر والضغط','#/portfolio/risk']],tab);
- if(tab=='risk')return head+limitsCard()+reviewListCard()+riskCard(T)+scenCard(T)+tabs('pf');
+ if(tab=='risk')return head+portCard()+limitsCard()+reviewListCard()+riskCard(T)+scenCard(T)+tabs('pf');
  if(tab=='pos'){const rows=owned().map(t=>position(t)).sort((a,b)=>score(ST[b.tk])-score(ST[a.tk]));
   return head+`<div class="card"><div class="mut">قيمة الأسهم الحالية</div><div style="font-size:22px;font-weight:700">${L(fmt(T.mv))} <span style="font-size:13px">ج.م</span></div></div>`+rows.map(p=>`<details class="card posd"><summary><div class="h" style="margin:0"><a class="sk" href="#/stock/${p.tk}/overview" style="display:flex;align-items:center;gap:8px">${badge(p.tk)}<b style="font-size:15px">${p.tk}</b> <span class="mut">${ST[p.tk].name}</span></a>${(()=>{const sg2=signalOf(p.tk),g=decSix(p.tk).t,z=stopStatus(p.tk),brk=z.state==='confirmed'||z.state==='blocked'||z.state==='intraday',w=brk?'مراجعة':(g=='معلق: راجع البيانات'?'معلق':g);return (brk?'<span class="mut" style="font-size:10.5px"> '+L(g)+' '+L(Math.round(score(ST[p.tk]))+'%')+'</span>':'')+chip(w)+actChip(p.tk)+'<span class="mut" style="font-size:10px">'+L(condsLine(p.tk))+'</span>'})()}<span class="posd-chev">▾</span></div><div class="row" style="border:0;padding:8px 0 0;justify-content:space-between"><div>السعر الحالي <b>${L(fmt(px(p.tk)))}</b></div><span class="${p.plNet>=0?'g':'r'}">${plHTML(p,0)}</span></div></summary><div class="posx">
    <div class="grid2"><div class="box"><span class="mut">عدد الأسهم</span><b>${L(fmt(p.q,0))}</b></div><div class="box"><span class="mut">متوسط التكلفة (شامل العمولة والدمغة)</span><b>${L(fmt(p.avg))}</b></div>
@@ -1694,7 +1725,7 @@ function Portfolio(tab){const T=totals(),ps=perfSeries(),PF=pfBreak();tab=['pos'
    <div class="mut" style="margin-top:8px">سعر التعادل بعد تكاليف البيع: <b>${L(fmt(p.beNetSell))}</b> · ${p.sellable>0?`قابل للبيع: <b>${L(fmt(p.sellable,0))}</b> سهم`:'كل الأسهم مقفولة'}${p.nextUnlock?` · يُفتح أقرب قفل ${AR_DATE(p.nextUnlock).split('،')[0]} ${L(DMY(iso(p.nextUnlock)))}`:''}</div>
    ${(()=>{const w=p.mv/T.total*100,cap=stockCapPct(p.tk);return `<div style="margin-top:8px"><div class="mut" style="font-size:10.5px">مسموح / فعلي</div>${wbar(w/cap*100,'<bdi dir="rtl">'+cap+'% / '+fmt(w,1)+'%</bdi>')}</div>`})()}<table style="margin-top:6px"><tr><th>الدفعة</th><th>الكمية</th><th>السعر</th><th>القفل</th></tr>${p.lots.map(l=>`<tr><td>${L(DMY(l.date))}</td><td>${L(l.rem)}</td><td>${L(fmt(l.price))}</td><td class="${lotSellable(l)?'g':'r'}">${lotSellable(l)?'مفتوحة':'مقفولة حتى '+DMY(iso(sellableFrom(l.date)))}</td></tr>`).join('')}</table></div></details>`).join('')+tabs('pf')}
  const sorted=owned().map(t=>({p:position(t),s:ST[t],sg:signalOf(t)})).sort((a,b)=>score(b.s)-score(a.s));
- return head+` ${distCard(T)}${contribCard(T)}<div class="card"><div class="h">المحفظة مقابل EGX100 (الاثنان من 100)</div>${rebChart(ps)}</div><div class="card"><div class="h"><span>أداء المحفظة</span></div>${ps.ok?`<div class="${ps.twr.slice(-1)[0]>=0?'g':'r'}" style="font-size:20px">${L(pct(ps.twr.slice(-1)[0],2))} <span class="mut" style="font-size:12px">العائد الحقيقي منذ ${L(DMY(ps.days[0]))} (الإيداع ليس ربحًا)</span></div>`:''}${perfChart(ps)}
+ return head+portCard()+` ${distCard(T)}${contribCard(T)}<div class="card"><div class="h">المحفظة مقابل EGX100 (الاثنان من 100)</div>${rebChart(ps)}</div><div class="card"><div class="h"><span>أداء المحفظة</span></div>${ps.ok?`<div class="${ps.twr.slice(-1)[0]>=0?'g':'r'}" style="font-size:20px">${L(pct(ps.twr.slice(-1)[0],2))} <span class="mut" style="font-size:12px">العائد الحقيقي منذ ${L(DMY(ps.days[0]))} (الإيداع ليس ربحًا)</span></div>`:''}${perfChart(ps)}
  ${monthRows(ps).length?`<table style="margin-top:8px"><tr><th>الشهر</th><th>البداية</th><th>الصافي المضاف</th><th>النهاية</th><th>الربح/الخسارة</th><th>العائد</th><th>EGX30</th></tr>${monthRows(ps).map(r=>`<tr><td>${r.name}</td><td>${L(fmt(r.start,0))}</td><td>${L(fmt(r.fl,0))}</td><td>${L(fmt(r.end,0))}</td><td class="${r.pl>=0?'g':'r'}">${L((r.pl>=0?'+':'')+fmt(r.pl,0))}</td><td class="${r.twr>=0?'g':'r'}">${L(pct(r.twr,2))}</td><td>${r.idx==null?'—':L(pct(r.idx,2))}</td></tr>`).join('')}</table><div class="mut" style="margin-top:4px">أداء المؤشر من إغلاقاته الفعلية في نفس الفترة، وإن لم تتوفر بياناته يظهر «—». عائد المحفظة يشمل التوزيعات النقدية بينما EGX30 مؤشر سعري لا يشملها، فالمقارنة ليست متماثلة تمامًا.</div>`:''}</div>
   ${capPlanCard()}${benchCard(ps)}${tabs('pf')}`}
 
@@ -2112,6 +2143,9 @@ function fvFresh(tk){const m=META[tk]||{},e=(S.inp||{})[tk]||{},D0=(typeof D!=='
 /* تصنيف الإشارة: السهم مع السوق ولا خاص بيه. نافذة واحدة للاتنين: من قمة السهم المحلية
    في آخر 126 جلسة لحد آخر جلسة، ونفس النافذة على EGX100. الفرق 10 نقاط أو أكتر = خاص بالسهم.
    للعرض والـShadow بس دلوقتي، مش بيغيّر أي قرار. */
+function idxAtK(k,d){const h=(S.idxH||{})[k]||{};if(h[d])return h[d];
+ if(typeof EGXD!=='undefined'&&EGXD&&EGXD.idx&&EGXD.idx[k]){const i=EGXD.dates.indexOf(d);if(i>=0&&isN(EGXD.idx[k][i]))return EGXD.idx[k][i]}
+ return null}
 function sigClass(tk){try{
  const h=(S.hist[tk]||[]).filter(z=>z.c>0);
  const haveIx=!!(typeof EGXD!=='undefined'&&EGXD&&EGXD.idx&&EGXD.idx.EGX100&&EGXD.idx.EGX100.length);
@@ -2120,7 +2154,9 @@ function sigClass(tk){try{
  const i0=idx100At(peak.d),i1=idx100At(last.d);
  if(!(peak.c>0)||!(last.c>0)||!(i0>0)||!(i1>0))return {na:true,why:'مقارنة المؤشر مش متاحة'};
  const sc=(last.c/peak.c-1)*100,mc=(i1/i0-1)*100,diff=sc-mc;
- return {na:false,d0:peak.d,d1:last.d,n:w.length,stock:sc,mkt:mc,diff:diff,cls:(diff<=-10?'خاص بالسهم':'مع السوق')};
+ const j0=idxAtK('EGX70',peak.d),j1=idxAtK('EGX70',last.d);
+ const m70=(j0>0&&j1>0)?(j1/j0-1)*100:null;
+ return {na:false,d0:peak.d,d1:last.d,n:w.length,stock:sc,mkt:mc,diff:diff,m70:m70,cls:(diff<=-10?'خاص بالسهم':'مع السوق')};
 }catch(e){return {na:true,why:'مقارنة المؤشر مش متاحة'}}}
 /* بوابة السعر: خسارة 1000 ج.م للسهم أو هبوط 15% تحت متوسط التكلفة بعد التوزيعات، وكسر مؤكد */
 function priceReview(tk){const p=position(tk);if(!p)return {need:false,reasons:[],brk:false,intraday:false};
