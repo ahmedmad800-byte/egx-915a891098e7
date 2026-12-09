@@ -1238,10 +1238,13 @@ function qFlagLine(tk){const r=qFlag(tk);if(!r)return '';
 }
 /* ATR اليومي كنسبة من السعر. tc.atr رقم بالجنيه (مش نسبة) — tc.atrp كسر، وST[t].atr نسبة.
    أي كود بياخد tc.atr على إنه نسبة بيطلع بمقياس غلط، وده اللي خلّى الأتر يتقارن بالضجيج غلط. */
-function atrPct(tk){const s=ST[tk],x=getRC()[tk]||{},tc=x.tc||{};
+function atrPct(tk){const s=ST[tk];
  if(s&&isN(s.atr)&&s.atr>0)return s.atr;
- if(isN(tc.atrp)&&tc.atrp>0)return tc.atrp*100;
- if(isN(tc.atr)&&tc.atr>0){const pr=px(tk);if(pr>0)return tc.atr/pr*100}
+ /* ممنوع getRC() هنا: هي اللي بتبني RC، فالنداء المتبادل بيلف بلا نهاية */
+ let x=null;try{x=(typeof RC!=='undefined'&&RC)?RC[tk]:null}catch(e){x=null}
+ const tc=(x&&x.tc)||null;
+ if(tc&&isN(tc.atrp)&&tc.atrp>0)return tc.atrp*100;
+ if(tc&&isN(tc.atr)&&tc.atr>0){const pr=px(tk);if(pr>0)return tc.atr/pr*100}
  return null}
 function addZone(tk,ctx){
  const p=position(tk);
