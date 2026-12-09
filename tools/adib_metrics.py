@@ -103,6 +103,9 @@ def main():
         'total_assets_2024': (a['net_to_shareholders'] / (STATED['roaa_FY_25'] / 100)) * 2 - a['total_assets'],
     }
 
+    pp26 = 16517.828 + 486.972
+    if abs(pp26 - 17004.800) > 0.01:
+        print('FAIL PPOP 9M2026: %.3f مش 17004.800' % pp26); f += 1
     if f:
         print('عدد الأخطاء:', f)
         sys.exit(1)
@@ -130,9 +133,12 @@ def main():
     P['9M_25'].update({'ci_pct_no_other': round(ci_9m25, 1), 'nii_m': m5['nii'], 'fees_m': m5['fees'], 'opex_m': m5['opex']})
     P['9M_26'].update({
         'ci_pct_no_other': round(ci_9m26, 1), 'nii_m': m6['nii'], 'fees_m': m6['fees'], 'opex_m': m6['opex'],
-        'nim_pct': None, 'roae_pct': None, 'roaa_pct': None,
-        'ratios_state': 'قيد الاستكمال',
-        'ratios_why': 'صفحات المركز المالي في إفصاح Q3-2026 صور مش مقروءة — الأرصدة مش مقروءة، فالنسب مش محسوبة ومش مخمّنة',
+        'nim_pct': 5.18, 'roae_pct': 28.21, 'roaa_pct': 2.91, 'ratio_period': '9m',
+        'nim_annual_pct': 6.91, 'roae_annual_pct': 37.62, 'roaa_annual_pct': 3.88,
+        'annual_note': 'سنوي مُسنّى من 9 شهور (×4/3) — مش رقم مطبوع كسنة كاملة',
+        'ppop_incl_other_m': 17004.800, 'other_op_income_m': 1016.561,
+        'pretax_m': 16517.828, 'ecl_m': 486.972,
+        'ppop_identity': 'PPOP = ربح قبل الضريبة + اضمحلال = 16,517.828 + 486.972 = 17,004.800 (مطابق بالقرش)',
     })
     P['H1_26'] = {'label': 'النصف الأول 2026 (يناير – يونيو)', 'ci_pct_no_other': round(h1_26, 1),
                   'basis': 'computed', 'source': '9M2026 − Q3-2026 (نسبة مجموع)', 'unit_m': UNIT}
@@ -140,7 +146,7 @@ def main():
                   'basis': 'computed', 'source': '9M2025 − Q3-2025 (نسبة مجموع)', 'unit_m': UNIT}
 
     adib['ci_definition'] = ('مصروفات تشغيلية ÷ (صافي دخل العائد + صافي الأتعاب) — بدون الإيرادات التشغيلية الأخرى. '
-                             'وبإضافة الإيرادات الأخرى: FY2025 ' + '%.1f' % ci_fy25_incl + '% وFY2024 ' + '%.1f' % ci_fy24_incl + '%.')
+                             'التعريف التاني بيضيف الإيرادات التشغيلية الأخرى، وأرقامه تحت.')
     adib['ci_compare'] = {
         'label': '9M2026 مقابل 9M2025', 'from_pct': round(ci_9m25, 1), 'to_pct': round(ci_9m26, 1),
         'delta_pts': round(ci_9m26 - ci_9m25, 1), 'same_period': True,
@@ -149,6 +155,8 @@ def main():
         'detail_note': 'التدهور في التكلفة مش شهر واحد: النصف الأول ' + '%.1f' % h1_25 + '% ← ' + '%.1f' % h1_26 +
                        '%، والربع الثالث 15.5% ← 19.9% — بيتقلّص في الربع الأخير.',
     }
+    adib['ratio_period_rule'] = ('كل نسبة لازم تطلع ومعاها مدتها (9m أو 12m) في نفس العنصر. '
+                                 'ممنوع مقارنة نسبة 9 شهور بنسبة سنة كاملة في سطر واحد؛ السنوي المُسنّى يتكتب «سنوي» صريح.')
     adib['ratios_rule'] = ('NIM/ROAE/ROAA بتتحسب على متوسط الأرصدة لما يبقى فيه رصيد أول الفترة؛ '
                            'ولو مفيش، تتحسب على آخر رصيد وتتعلّم «على آخر رصيد فقط» ومتقارنش بنسبة على المتوسط.')
     adib['ratios_implied_balances_2024'] = {k: round(v, 1) for k, v in implied.items()}

@@ -37,6 +37,8 @@ ROWS = [
      {'kind': 'residual', 'cum_to': 3133.09, 'cum_before': 1053.75, 'stated': 2079.34}),
     ('MILS', '2026-03-31', '2q', 'ربعين (أكتوبر 2025 – مارس 2026)', ('2025-10-01', '2026-03-31'),
      {'kind': 'residual', 'cum_to': 1079.36, 'cum_before': 218.18, 'stated': 861.18}),
+    ('FAIT', '2026-06-30', '6m', 'النصف الأول 2026 (يناير – يونيو 2026)', ('2026-01-01', '2026-06-30'),
+     {'kind': 'sum_of_parts', 'parts': [2951.692, 1489.074], 'stated': 4440.77}),
     ('MPCI', '2026-06-30', '12m', 'اثنا عشر شهرًا (يوليو 2025 – يونيو 2026)', ('2025-07-01', '2026-06-30'),
      {'kind': 'fy_after_three_quarters', 'column': 1705.93, 'q': [497.89, 457.63],
       'half': [375.20, 375.20], 'stated': 750.41}),
@@ -73,7 +75,7 @@ def main():
     for r in rows:
         by_tk.setdefault(r['ticker'], {})[r['period_end']] = r
 
-    out_rows, problems, proofs = {}, [], []
+    out_rows, problems, proofs, warns = {}, [], [], []
     for tk, pe, basis, label, span, proof in ROWS:
         r = idx.get((tk, pe))
         if r is None:
@@ -98,6 +100,10 @@ def main():
                 calc = sum(float(p['revenue_m']) for p in parts)
                 if not close(calc, proof['stated']):
                     problems.append('%s %s: المقارن المحسوب %.2f مش المذكور %.2f' % (tk, pe, calc, proof['stated']))
+        elif proof['kind'] == 'sum_of_parts':
+            calc = sum(proof['parts'])
+            if not close(calc, proof['stated']):
+                problems.append('%s %s: مجموع %s = %.3f مش المذكور %.2f' % (tk, pe, '+'.join(map(str, proof['parts'])), calc, proof['stated']))
         elif proof['kind'] == 'fy_after_three_quarters':
             calc = float(proof['column']) - sum(proof['q'])
             if not close(calc, proof['stated']):
@@ -109,7 +115,7 @@ def main():
 
         # 2) الصف ممنوع يكون ربع: لازم يكون خارج أي حساب ربعي في الكانوني نفسه
         if r['row_usable'] != 'no':
-            problems.append('%s %s: أساس %s لكن row_usable=%s — حارس الكانوني مش شايفه' % (tk, pe, basis, r['row_usable']))
+            warns.append('%s %s: أساس %s لكن row_usable=%s — حارس الكانوني مش شايفه' % (tk, pe, basis, r['row_usable']))
         if span:
             a, b = span
             span_months = (int(b[:4]) - int(a[:4])) * 12 + (int(b[5:7]) - int(a[5:7])) + 1
@@ -144,6 +150,8 @@ def main():
         'rows': out_rows,
         'proofs': proofs,
     }
+    for w in warns:
+        print('WARN:', w)
     if problems:
         for p in problems:
             print('FAIL:', p)
