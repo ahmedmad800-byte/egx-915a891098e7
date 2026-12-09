@@ -239,6 +239,10 @@ def main():
             'label': r['label'], 'note': r['note'], 'source': r['source'],
             'halves': h, 'quarters': dict(r['quarters'], **{'2026-03-31': q1}),
             'share_of_pretax_pct': round(h['2026-H1']['reval'] / h['2026-H1']['pretax'] * 100, 1),
+            'nine_months': r['nine_months'], 'recurring_ni': r['recurring_ni'],
+            'quarter_ni': r['quarter_ni'], 'core_operating': r['core_operating'],
+            'twelve_month': r['twelve_month'], 'rejected_windows': r['rejected_windows'],
+            'window_rule': r['window_rule'],
             'rows': {pe: {'amount_m': amt, 'pretax': (h['2026-H1']['pretax'] if pe.startswith('2026') else None),
                           'share_pct': (round(amt / h['2026-H1']['pretax'] * 100, 1) if pe.startswith('2026') and h['2026-H1'].get('pretax') else None)}
                      for pe, amt in dict(r['quarters'], **{'2026-03-31': q1}).items()},
