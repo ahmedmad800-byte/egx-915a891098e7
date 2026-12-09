@@ -97,7 +97,7 @@
    ]
   },
   "CLHO": {
-   "status": "unexplained_diff",
+   "status": "verified_with_explained_diff",
    "checks": [
     {
      "fy": "FY2025",
@@ -106,7 +106,7 @@
      "printed": 7227.26,
      "diff": 0.01,
      "state": "match",
-     "reason": null
+     "reason": "depreciation: فرق المجمل 217.63 = إهلاك 217.63"
     },
     {
      "fy": "FY2025",
@@ -114,8 +114,8 @@
      "sum": 3076.09,
      "printed": 2858.47,
      "diff": 217.62,
-     "state": "unexplained",
-     "reason": null
+     "state": "explained",
+     "reason": "depreciation: فرق المجمل 217.63 = إهلاك 217.63"
     },
     {
      "fy": "FY2025",
@@ -124,7 +124,7 @@
      "printed": 823.88,
      "diff": 0.01,
      "state": "match",
-     "reason": null
+     "reason": "depreciation: فرق المجمل 217.63 = إهلاك 217.63"
     },
     {
      "fy": "FY2024",
@@ -133,7 +133,7 @@
      "printed": 5420.4,
      "diff": 0.0,
      "state": "match",
-     "reason": null
+     "reason": "depreciation: فرق المجمل 182.18 = إهلاك 182.18"
     },
     {
      "fy": "FY2024",
@@ -141,8 +141,8 @@
      "sum": 2195.53,
      "printed": 2013.34,
      "diff": 182.19,
-     "state": "unexplained",
-     "reason": null
+     "state": "explained",
+     "reason": "depreciation: فرق المجمل 182.18 = إهلاك 182.18"
     },
     {
      "fy": "FY2024",
@@ -151,7 +151,7 @@
      "printed": 723.35,
      "diff": -0.0,
      "state": "match",
-     "reason": null
+     "reason": "depreciation: فرق المجمل 182.18 = إهلاك 182.18"
     },
     {
      "fy": "FY2023",
@@ -317,7 +317,7 @@
    "anomalies": []
   },
   "JUFO": {
-   "status": "verified_with_explained_diff",
+   "status": "unexplained_diff",
    "checks": [
     {
      "fy": "FY2025",
@@ -326,7 +326,7 @@
      "printed": 29984.45,
      "diff": 0.0,
      "state": "match",
-     "reason": "depreciation: تكلفة مبرشر ناقصة 477.51 = الإهلاك"
+     "reason": null
     },
     {
      "fy": "FY2025",
@@ -334,8 +334,8 @@
      "sum": 7358.39,
      "printed": 6880.88,
      "diff": 477.51,
-     "state": "explained",
-     "reason": "depreciation: تكلفة مبرشر ناقصة 477.51 = الإهلاك"
+     "state": "unexplained",
+     "reason": null
     },
     {
      "fy": "FY2025",
@@ -344,7 +344,7 @@
      "printed": 1909.61,
      "diff": 0.01,
      "state": "match",
-     "reason": "depreciation: تكلفة مبرشر ناقصة 477.51 = الإهلاك"
+     "reason": null
     },
     {
      "fy": "FY2024",
@@ -352,8 +352,8 @@
      "sum": 24302.62,
      "printed": 24302.92,
      "diff": -0.3,
-     "state": "explained",
-     "reason": "depreciation: تكلفة مبرشر ناقصة 341.26 = الإهلاك (المقارنة أعطت 340.95)"
+     "state": "unexplained",
+     "reason": null
     },
     {
      "fy": "FY2024",
@@ -361,8 +361,8 @@
      "sum": 7730.95,
      "printed": 7390.0,
      "diff": 340.95,
-     "state": "explained",
-     "reason": "depreciation: تكلفة مبرشر ناقصة 341.26 = الإهلاك (المقارنة أعطت 340.95)"
+     "state": "unexplained",
+     "reason": null
     },
     {
      "fy": "FY2024",
@@ -371,7 +371,7 @@
      "printed": 2735.26,
      "diff": 0.04,
      "state": "match",
-     "reason": "depreciation: تكلفة مبرشر ناقصة 341.26 = الإهلاك (المقارنة أعطت 340.95)"
+     "reason": null
     },
     {
      "fy": "FY2023",
