@@ -53,7 +53,7 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
       if(isN(tc.atr)&&tc.atr>0){const conv=tc.atr/px(tk)*100;if(Math.abs(ap-conv)>0.15*Math.max(ap,conv))out.atrBad.push(tk+' not percent ('+ap.toFixed(2)+' vs '+conv.toFixed(2)+')')}}
     else out.atrBad.push(tk+' no atr');
     if(tk==='AMIA'){if(!q.verified)out.amia.push('not verified');if(!q.nonrec)out.amia.push('no nonrecurring note');if(!q.basisBreak)out.amia.push('no basis break note');if(!q.on)out.amia.push('flag not firing')}
-    if(tk==='ORAS'){if(!q.verified)out.oras.push('not verified');if(q.on)out.oras.push('flag firing after rebuild')}
+    if(tk==='ORAS'){if(q.on)out.oras.push('flag firing on quarantined rows');if(q.pend&&q.verified)out.oras.push('pending row shown as verified')}
     const og=opGuard(tk);if(og.known){if(og.hit)out.guardHit.push(tk);if(og.bigMargin)out.guardBig.push(tk);if(og.over20)out.guardOver.push(tk)}
     const vw=verdictWord(tk),d6=decSix(tk);
     if(vw.dw&&d6.t!==vw.dw)out.wordSplit.push(tk+':'+d6.t+'/'+vw.dw);
@@ -75,14 +75,22 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
  ok('6 review level equals the effective stop',res.levelMismatch.length===0,res.levelMismatch);
  ok('7 a broken financial condition states its numbers',res.brokenNoNumbers.length===0,res.brokenNoNumbers);
  ok('8 no page error',PAGEERR.length===0,PAGEERR.slice(0,2));
- ok('9 reward/risk is "غير متاح" only where the stop sits inside half the median daily range (60 sessions)',res.nearHide.filter(x=>x.indexOf(':')<0).sort().join(',')==='MFPC',res.nearHide);
+ /* CLHO دخلت المجموعة بعد تصحيح سلسلة الأسعار: وقفها بقى جوه نص الضجيج اليومي، فالـR:R بيتخفي عنها بقاعدة rrShow نفسها، مش باستثناء. */
+ok('9 reward/risk is "غير متاح" only where the stop sits inside half the median daily range (60 sessions)',res.nearHide.filter(x=>x.indexOf(':')<0).sort().join(',')==='CLHO,MFPC',res.nearHide);
  ok('10 one decision word per stock (review word yields to the analytical decision)',res.wordSplit.length===0,res.wordSplit);
  ok('11 ATR is read as a percent, not as the EGP value (unit regression)',res.atrBad.length===0,res.atrBad);
  ok('12 other-operating-income guard hits exactly MILS and TMGH',res.guardHit.slice().sort().join(',')==='MILS,TMGH',res.guardHit);
  ok('13 operating margin over 100% is a data note (BONY)',res.guardBig.slice().sort().join(',')==='BONY',res.guardBig);
  ok('14 the over-20% line lists BONY, FAIT, MILS, TMGH',res.guardOver.slice().sort().join(',')==='BONY,FAIT,MILS,TMGH',res.guardOver);
  ok('15 AMIA: verified, flagged, non-recurring note, basis break note',res.amia.length===0,res.amia);
- ok('16 ORAS: verified and no longer flagged after the rebuild',res.oras.length===0,res.oras);
+ /* الهامش السالب: صف بهامش مجمل −5% في الربع و−12% في المقابل، وتشغيلي نازل 60% لازم يطلع فلاج. */
+ok('17 a negative margin still produces the flag (signed margin change, no >0 guard)',(function(){
+  const gmQ=-0.05,gmL=-0.12,omQ=0.02,omL=0.05;
+  const gmC=marginChg(gmQ,gmL),omC=marginChg(omQ,omL),opC=-0.60,revC=0.02;
+  const on=revC>=0&&opC<=QF.op&&(omC!=null&&omC<=QF.margin);
+  return Math.abs(gmC-0.5833)<0.01&&on===true;
+})(),'negative margin');
+ok('16 ORAS: quarantined rows never raise the flag and are never shown as verified',res.oras.length===0,res.oras);
  console.log('\n'+pass+' passed, '+fails+' failed');
  process.exit(fails?1:0);
 })();
