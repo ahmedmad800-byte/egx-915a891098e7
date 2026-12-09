@@ -1139,13 +1139,12 @@ function strongSupport(tk,price){
   touches:b.touches,lastDate:b.lastDate,ago:b.ago,months:6,alt:cand[1]||null,note:''};
 }
 function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:null,divNote:'',debt:null,debtNote:'',breaks:[]};
- const pk9=(rows)=>{const rs=(rows||[]).filter(r=>r.ticker===tk),ok=rs.filter(r=>!/restated/i.test(r.period_label||''));return (ok[0]||rs[0])||null};
- const r26=pk9(window.CMP9M26&&window.CMP9M26.rows),r25=pk9(window.CMP9M&&window.CMP9M.rows);
+ const PR9=cmpPair(tk),cmpOk9=PR9.ok,r26=cmpOk9?PR9.cur:null,r25=cmpOk9?PR9.prev:null;
  const v26=r26&&r26.revenue&&isN(r26.revenue.value)?r26.revenue.value:null,v25=r25&&r25.revenue&&isN(r25.revenue.value)?r25.revenue.value:null;
- if(v26!=null&&v25!=null&&v25>0){out.rev=v26/v25-1;out.revLab='9 أشهر 2026 مقابل 9 أشهر 2025'}
+ if(v26!=null&&v25!=null&&v25>0){out.rev=v26/v25-1;out.revLab='9 أشهر 2026 مقابل 9 أشهر 2025 (نفس النوع ومتجاورة)'}
  else{const g=revGrowthLatest(tk);if(g){out.rev=g.v;out.revLab=g.lab}}
  const n26=r26&&r26.net_income_attributable&&isN(r26.net_income_attributable.value)?r26.net_income_attributable.value:null,n25=r25&&r25.net_income_attributable&&isN(r25.net_income_attributable.value)?r25.net_income_attributable.value:null;
- if(n26!=null&&n25!=null&&n25>0){out.ni=n26/n25-1;out.niLab='9 أشهر 2026 مقابل 9 أشهر 2025'}
+ if(n26!=null&&n25!=null&&n25>0){out.ni=n26/n25-1;out.niLab='9 أشهر 2026 مقابل 9 أشهر 2025 (نفس النوع ومتجاورة)'}
  else{const b=(typeof EGXD!=='undefined'&&EGXD&&EGXD.fin&&EGXD.fin.blocks)?EGXD.fin.blocks[tk]:null;
   if(b){const pairs=[[15,11,'الربع الثالث 2026 مقابل 2025'],[14,10,'الربع الثاني 2026 مقابل 2025'],[13,9,'الربع الأول 2026 مقابل 2025']];
    for(const q of pairs){const a1=(b[119]||[])[q[0]],c1=(b[119]||[])[q[1]];if(isN(a1)&&isN(c1)&&c1>0){out.ni=a1/c1-1;out.niLab=q[2];break}}}}

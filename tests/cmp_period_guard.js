@@ -88,6 +88,7 @@ ok('AMOC pair is not flagged soft (both sides state the same review state)', cmp
 
 /* ---------- 4. the app uses the gate ---------- */
 ok('the blind pick() pairing is gone from the app', !/const pick=rows=>/.test(html));
+ok('the growth rows in addFund pair periods through cmpPair too', /const PR9=cmpPair\(tk\)/.test(html) && !/pk9/.test(html));
 ok('the score pairs periods through cmpPair', /const PR=cmpPair\(t\)/.test(html));
 ok('the 9M card pairs periods through cmpPair', /const PR=cmpPair\(tk\)/.test(html));
 ok('the card shows the period metadata line', /cmpMeta\(r26,'الفترة الحالية'\)/.test(html));
