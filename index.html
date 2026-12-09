@@ -1181,6 +1181,8 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
    فلاج «انقلاب في آخر ربع» = الربح التشغيلي نازل 25% أو أكتر، والهامش (مجمل أو تشغيلي) مضغوط 20% أو أكتر،
    والإيراد مش نازل. صافي الربح مش داخل في الشرط. الفلاج بيفتح مراجعة معلّمة، مش بيع، ومش بيغيّر الخمس شروط. */
 const QF={op:-0.25,margin:-0.20};
+/* أحدث ربع منشور في الملف كله — أي سهم آخر ربع عنده أقدم من كده، قراءة اتجاهه مؤقتة مش نهائية. */
+function qLatest(){let m=null;try{Object.keys(window.QALL||{}).forEach(t=>{((window.QALL[t]||{}).periods||[]).forEach(p=>{if(p&&p.months===3&&p.period_end&&(!m||p.period_end>m))m=p.period_end})})}catch(e){}return m}
 const RGN={px:'السعر مقابل المتوسط',f:'الشرط المالي',v:'خصم القيمة العادلة',r:'سبب النزول',size:'حجم المركز/الكاش',alt:'بديل أعلى'};
 function qRead(tk){
  const Q=window.QALL&&window.QALL[tk];
@@ -1195,18 +1197,21 @@ function qRead(tk){
  const CB=(p,k)=>{const it=p&&p.key_items&&p.key_items[k];return (it&&isN(it.cumulative_before_period))?it.cumulative_before_period:null};
  const rev=V(q,'revenue'),gp=V(q,'gross_profit'),op=V(q,'operating_profit'),ni=V(q,'net_income');
  const revL=V(ly,'revenue'),gpL=V(ly,'gross_profit'),opL=V(ly,'operating_profit'),niL=V(ly,'net_income');
- const drop=['revenue','gross_profit','operating_profit'].filter(k=>{const c=CU(q,k),b=CB(q,k);return c!=null&&b!=null&&c<b});
- const defect=(rev!=null&&rev<0)||drop.length>0;
+ const _dp=p=>['revenue','gross_profit','operating_profit'].filter(k=>{const c=CU(p,k),b=CB(p,k);return c!=null&&b!=null&&c<b});
+ const drop=_dp(q),dropL=ly?_dp(ly):[];
+ const defect=(rev!=null&&rev<0)||drop.length>0,defectLY=dropL.length>0;
  const pct=(a,b)=>(a==null||b==null||b<=0)?null:a/b-1;
  const revC=pct(rev,revL),opC=pct(op,opL),niC=pct(ni,niL);
  const gmQ=(gp!=null&&rev)?gp/rev:null,gmL=(gpL!=null&&revL)?gpL/revL:null;
  const omQ=(op!=null&&rev)?op/rev:null,omL=(opL!=null&&revL)?opL/revL:null;
  const gmC=(gmQ!=null&&gmL&&gmL>0)?gmQ/gmL-1:null,omC=(omQ!=null&&omL&&omL>0)?omQ/omL-1:null;
  const qn=Math.ceil(+md.slice(1,3)/3);
- const lab=qn+'Q-'+y+(ly?(' مقابل '+qn+'Q-'+(+y-1)):'');
- const on=!defect&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&((gmC!=null&&gmC<=QF.margin)||(omC!=null&&omC<=QF.margin));
- return {na:false,lab,period:q.period_end,status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
-  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,on};
+ const dd=(x)=>String(x).slice(8,10)+'/'+String(x).slice(5,7)+'/'+String(x).slice(0,4);
+ const lab='الربع المنتهي '+dd(q.period_end)+(ly?(' مقابل '+dd(ly.period_end)):'')+' (مبرشر: '+qn+'Q-'+y+(ly?(' / '+qn+'Q-'+(+y-1)):'')+')';
+ const on=!defect&&!defectLY&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&((gmC!=null&&gmC<=QF.margin)||(omC!=null&&omC<=QF.margin));
+ const cur=qLatest();
+ return {na:false,lab,period:q.period_end,cur,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
+  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on};
 }
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on)?r:null}catch(e){return null}}
 function _qp(x,d){return x==null?'—':((x>=0?'+':'')+fmt(x*100,d==null?1:d)+'%')}
@@ -1217,16 +1222,19 @@ function qLine(tk){
  const wrap=t=>'<div style="margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.85">'+t+'</div></div>';
  if(r.defect){const k=r.drop[0]||'revenue';const nm={revenue:'الإيراد',gross_profit:'مجمل الربح',operating_profit:'التشغيلي'}[k];
   return wrap('<b style="color:var(--am)">آخر ربع ('+L(r.lab)+'): بيانات الربع متعارضة</b> — التراكمي في '+L(nm)+' نزل عن الربع اللي قبله، فالفرق بيطلع سالب. مفيش نسبة ولا فلاج من الربع ده، والمصدر أو التحويل محتاج تصحيح.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');}
+ if(r.defectLY){const k=r.dropL[0]||'operating_profit';const nm={revenue:'الإيراد',gross_profit:'مجمل الربح',operating_profit:'التشغيلي'}[k];
+  return wrap('<b style="color:var(--am)">آخر ربع ('+L(r.lab)+'): بيانات الربع الموازي متعارضة</b> — تراكمي '+L(nm)+' في الربع اللي فات من السنة نازل عن الربع اللي قبله، فمفيش نسبة ولا فلاج من المقارنة دي.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');}
  if(!r.ly)return wrap('<b>آخر ربع ('+L(r.lab)+')</b>: مفيش ربع موازي في السنة اللي فاتت، فمفيش قراءة اتجاه.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');
- const fl=r.on?' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب في آخر ربع</span>':'';
+ const fl=r.on?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب في آخر ربع (مؤقت)</span>'):'';
+ const tmp=((r.stale||r.status!=='reported')?(' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">قراءة اتجاه مؤقتة</span>'):'');
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+') · التشغيلي '+L(_qp(r.opC))+' · صافي الربح '+L(_qp(r.niC))
-  +'<br><span style="font-size:10.5px">قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش'+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
+  +tmp+'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش'+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
 function qFlagLine(tk){const r=qFlag(tk);if(!r)return '';
  return '<div style="margin:6px 0;padding:9px;border:1px solid var(--am);border-radius:10px"><b class="am">مراجعة معلّمة: انقلاب في آخر ربع</b>'
  +'<div class="mut" style="font-size:11.5px;line-height:1.75;margin-top:3px">'+L(r.lab)+': التشغيلي '+L(_qp(r.opC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+') · الإيراد '+L(_qp(r.revC))+' · صافي الربح '+L(_qp(r.niC))+'</div>'
- +'<div class="mut" style="font-size:10.5px;line-height:1.6;margin-top:3px">علامة اتجاه، مش بيع، ومش بتغيّر الخمس شروط. الفترة الأطول (حالة الشركة) هي اللي بتشغّلها زي ما هي.</div></div>';
+ +'<div class="mut" style="font-size:10.5px;line-height:1.6;margin-top:3px">'+(r.stale?('مؤقتة: مبنية على الربع المنتهي '+String(r.period).slice(8,10)+'/'+String(r.period).slice(5,7)+'/'+String(r.period).slice(0,4)+' لأن مبرشر لسه ما نشرش الأحدث. '):'')+'علامة اتجاه، مش بيع، ومش بتغيّر الخمس شروط. الفترة الأطول (حالة الشركة) هي اللي بتشغّلها زي ما هي.</div></div>';
 }
 function addZone(tk,ctx){
  const p=position(tk);
