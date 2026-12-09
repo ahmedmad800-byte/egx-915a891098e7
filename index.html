@@ -1246,7 +1246,7 @@ function qRead(tk){
  const _cc=(window.QGATE&&window.QGATE.column_check)?window.QGATE.column_check[tk]:null;
  const _ccv=_cc?_cc.verdict:null;
  if(_ccv==='quarter')colOk=true;
- else if(_ccv==='annual_column'||_ccv==='invalid_series')colOk=false;
+ else if(_ccv==='annual_column'||_ccv==='invalid_series'||_ccv==='excluded_fiscal_quarters')colOk=false;
  else if(_ccv==='unverified')colOk=null;
  else if(_disc)colOk=true; /* عمود ربع مطبوع في الإفصاح: مش محتاج اختبار التراكمي */
  else if(_fyEnd)colOk=null; /* سنة مالية تنتهي بشهر مختلف: اختبار العمود بالتقويم مش صالح، محتاج مراجعة */
