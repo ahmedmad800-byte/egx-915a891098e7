@@ -1246,14 +1246,14 @@ function stopSet(tk){const x=getRC()[tk],pl=x&&x.plan,p=position(tk),price=px(tk
   rrNote=!isN(supv)||!isN(tgt)?'غير متاح':(price<=supv?'السعر عند الدعم أو تحته':(tgt<=price?'السعر فوق الهدف':null));
  const cst=price*(CF.P.feeE+CF.P.feeSE),rrNet=(isN(supv)&&isN(tgt)&&price>supv&&tgt>price)?((tgt-price)-cst)/((price-supv)+cst):null;
  return {pivot:x&&x.lv?x.lv.AN:null,rrNet,original:orig,trailing:null,trailTxt:null,effective:eff,support:supv,target:tgt,price,rr,rrNote,gateRR:x&&isN(x.lv.RR)?x.lv.RR:null,owned:!!p}}
-function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.effective))return '';const nl=noLvl(tk);if(nl)return row('الوقف الفعال','مفيش مستوى','<div class="mut" style="font-weight:400">'+nl.replace('مفيش مستوى — ','')+' · مفيش دعم مؤكد في آخر 126 جلسة، فمفيش رقم وقف يتقري كدعم. الإغلاق تحت أدنى إغلاق في 6 شهور = مراجعة بقرار مكتوب، مش بيع.</div>','var(--r)');
+function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.effective))return '';const nl=noLvl(tk);if(nl)return row('الوقف الفعال','مفيش مستوى','<div class="mut" style="font-weight:400">'+nl.replace('مفيش مستوى — ','')+' · مفيش دعم مؤكد في آخر 126 جلسة، فمفيش رقم وقف يتقري كدعم. الإغلاق تحت أدنى إغلاق في 6 شهور = مراجعة بقرار مكتوب، مش بيع.</div>'+revLogHtml(tk),'var(--r)');
  const def=String(defTxt||'').split(' · كسر')[0].replace(/\s*\([^)]*\)/g,'').trim();
  const role=(def?def+' · ':'')+'هو الوقف المستخدم في حجم المركز والتنبيهات وكسر الوقف.';
  const cur=z.rr!=null?(f(z.rr)+(z.rrNet!=null?' · '+z.rrNet.toFixed(2)+' بعد التكاليف':'')):'غير محسوب (السعر عند الوقف أو تحته)';
  const p0=position(tk),lot0=p0&&p0.lots&&p0.lots.length?p0.lots[0]:null,rr0=lot0&&isN(lot0.rr0)?lot0.rr0.toFixed(2):null;
  let body='<div class="mut" style="font-weight:400">'+role+'</div>';
- const drp=(S.stopDrop||{})[tk];if(drp&&isN(drp.from)&&isN(drp.to))body+='<div class="mut" style="font-weight:400">الوقف المحسوب نزل من '+f(drp.from)+' لـ '+f(drp.to)+' في '+DMY(drp.d)+' — كلستر خرج من نافذة 126 جلسة، فالوقف المحسوب اتحرك لتحت. الوقف المخزّن مش بينزل.</div>';
- if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي '+cur+' · R:R عند الشراء '+(rr0!=null?rr0:'غير مسجل')+'</div>';
+ const drp=(S.stopDrop||{})[tk];if(drp&&isN(drp.from)&&isN(drp.to))body+='<div class="mut" style="font-weight:400">الوقف المحسوب نزل من '+f(drp.from)+' لـ '+f(drp.to)+' في '+DMY(drp.d)+' — '+(drp.why==='tie'?'الكلستر القديم لسه موجود بنفس عدد اللمسات، والمحرك خد الكلستر الأحدث (تعادل في عدد اللمسات)':'كلستر خرج من نافذة 126 جلسة')+'، فالوقف المحسوب اتحرك لتحت. الوقف المخزّن مش بينزل.</div>';
+ body+=revLogHtml(tk);if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي '+cur+' · R:R عند الشراء '+(rr0!=null?rr0:'غير مسجل')+'</div>';
  return row('الوقف الفعال',f(z.effective),body,'var(--r)')}
 
 // ---- الإجراء التنفيذي للمركز المملوك (منفصل عن التقييم التحليلي) ----
@@ -1334,17 +1334,29 @@ function revAutoQ(tk){const s=ST[tk]||{},p=position(tk),z=stopStatus(tk),rc=getR
  return {q:[conf?1:0,mktOk?1:0,fundChanged?1:0,fvOk?1:0,sizeOk?1:0,riskTrim?1:0],conf,mktOk,fundChanged,fvOk,sizeOk,riskTrim,sc,scN,br,fv,wPct,lo60,z,price,ni,niFy,p,fbrk,capP}}
 function revState(tk){S.review=S.review||{};const cur=S.review[tk];if(cur&&cur.d)return cur;return {d:null,q:revAutoQ(tk).q.slice()}}
 function revTgl(tk,i){S.review=S.review||{};const cur=S.review[tk];const q=(cur&&cur.d)?cur.q.slice():revAutoQ(tk).q.slice();q[i]=q[i]?0:1;S.review[tk]={d:iso(TODAY),q};save();route()}
+const REVHIST=[{"tk":"ADIB","from":"2026-11-19","to":"2026-11-26","rows":[["2026-11-19",46.2,46.455],["2026-11-22",45.89,46.455],["2026-11-23",46.43,48.05],["2026-11-24",46.15,48.05],["2026-11-25",45.93,46.455],["2026-11-26",45.98,46.455]]},{"tk":"MFPC","from":"2026-11-09","to":"2026-11-26","rows":[["2026-11-09",37.6,42.963],["2026-11-10",38.1,42.963],["2026-11-11",39.16,42.963],["2026-11-12",39.26,42.963],["2026-11-15",40.7,42.963],["2026-11-16",39.03,42.963],["2026-11-17",38.84,42.963],["2026-11-18",38.17,42.963],["2026-11-19",38.22,42.963],["2026-11-22",36.21,42.963],["2026-11-23",36.6,37.365],["2026-11-24",36.8,37.365],["2026-11-25",37.01,37.365],["2026-11-26",36.79,37.365]]},{"tk":"POUL","from":"2026-11-22","to":"2026-12-09","rows":[["2026-11-22",7.03,7.346],["2026-11-23",7.1,7.346],["2026-11-24",6.86,7.346],["2026-11-25",6.73,7.346],["2026-11-26",6.83,7.346],["2026-11-30",7.14,7.346],["2026-12-01",7.07,7.346],["2026-12-02",7.01,7.346],["2026-12-03",6.92,7.346],["2026-12-06",6.81,7.346],["2026-12-07",6.81,7.346],["2026-12-08",6.68,7.346],["2026-12-09",6.53,7.346]]}];
+function seedRevHist(){try{const R=S.revLog=S.revLog||{};REVHIST.forEach(e=>{const L=R[e.tk]=R[e.tk]||[];if(L.some(x=>x.seed&&x.openD===e.from))return;
+ const rr=e.rows,lo=rr.reduce((a,b)=>a[1]<=b[1]?a:b),lz=rr[rr.length-1];
+ L.push({seed:true,openD:e.from,openClose:rr[0][1],openStop:rr[0][2],lastD:e.to,lastClose:lz[1],stop:lz[2],sessions:rr.length,low:lo[1],lowD:lo[0],closedD:e.to,verdict:'مراجعة لم تُفتح في وقتها',rows:rr})})}catch(e){}}
+function revLogHtml(tk){try{const L=(S.revLog||{})[tk]||[];if(!L.length)return '';
+ const it=L.slice().reverse().slice(0,3).map(e=>{
+  if(e.seed)return '<div style="margin-top:2px">كسر مسجل — مراجعة لم تُفتح في وقتها: '+DMY(e.openD)+((e.lastD||e.to)!==e.openD?' → '+DMY(e.lastD||e.to):'')+' · '+e.sessions+' جلسة · الوقف '+fmt(e.stop)+' · أقل إغلاق '+fmt(e.low)+' ('+DMY(e.lowD)+')<details style="margin-top:2px"><summary style="cursor:pointer">أيام الكسر</summary>'+(e.rows||[]).map(r=>'<div style="padding-inline-start:10px">'+DMY(r[0])+' · إغلاق '+fmt(r[1])+' · وقف '+fmt(r[2])+'</div>').join('')+'</details></div>';
+  if(!e.closedD)return '<div style="margin-top:2px">مراجعة مفتوحة من '+DMY(e.openD)+' · '+(e.sessions||0)+' جلسة'+(e.late?' · <b style="color:var(--r)">متأخرة</b>':'')+' · الوقف '+fmt(e.stop||e.openStop)+'</div>';
+  return '<div style="margin-top:2px">مراجعة '+DMY(e.openD)+' → قرار '+DMY(e.closedD)+': '+(e.verdict||'قرار مسجل')+'</div>'}).join('');
+ return '<div class="mut" style="font-weight:400;font-size:11.5px;margin-top:6px;border-top:1px solid var(--line);padding-top:5px"><b style="color:var(--ink)">سجل المراجعات</b>'+it+'</div>'}catch(e){return ''}}
 function openRev(tk){const L=(S.revLog||{})[tk]||[];for(let i=L.length-1;i>=0;i--)if(!L[i].closedD)return L[i];return null}
 function revClose(tk){const op=openRev(tk);if(!op)return;const v=revVerdict(tk,revState(tk).q);op.closedD=iso(TODAY);op.verdict=(v&&v.t)?v.t:'قرار مسجل';save();route()}
-function syncRevLog(){try{S.revLog=S.revLog||{};S.stopComp=S.stopComp||{};S.stopDrop=S.stopDrop||{};
+function syncRevLog(){try{seedRevHist();S.revLog=S.revLog||{};S.stopComp=S.stopComp||{};S.stopDrop=S.stopDrop||{};
  Object.keys(ST||{}).forEach(tk=>{if(!position(tk))return;const h=(S.hist[tk]||[]).filter(x=>isN(x.c));if(!h.length)return;
   const last=h[h.length-1];let c0=null,eff=null;try{c0=stopCalc(tk);eff=stopFor(tk).v}catch(e){return}
   if(!c0||!isN(eff))return;
   const sc=S.stopComp[tk];
-  if(!sc||sc.d<last.d){if(sc&&isN(sc.v)&&isN(c0.v)&&c0.v<sc.v*0.99)S.stopDrop[tk]={d:last.d,from:sc.v,to:c0.v};S.stopComp[tk]={d:last.d,v:isN(c0.v)?c0.v:null}}
+  if(!sc||sc.d<last.d){if(sc&&isN(sc.v)&&isN(c0.v)&&c0.v<sc.v*0.99){let still=false;try{still=supScan(tk,126).some(x=>x.touches>=SUP_STOP.minTouch&&x.ago<=SUP_STOP.recent&&Math.abs(x.level-sc.v)<=sc.v*0.005)}catch(e){}
+  S.stopDrop[tk]={d:last.d,from:sc.v,to:c0.v,why:still?'tie':'gone'}}S.stopComp[tk]={d:last.d,v:isN(c0.v)?c0.v:null}}
   const L=S.revLog[tk]=S.revLog[tk]||[];let op=null;for(let i=L.length-1;i>=0;i--)if(!L[i].closedD){op=L[i];break}
   const sess=x=>h.filter(y=>y.d>=x).length;
-  if(last.c<eff-1e-9){if(!op){L.push({openD:last.d,openClose:last.c,openStop:eff,lastD:last.d,lastClose:last.c,stop:eff,sessions:0,late:false})}else{op.lastD=last.d;op.lastClose=last.c;op.stop=eff;op.sessions=sess(op.openD);op.late=op.sessions>10}}
+  const cov=L.length>0&&L[L.length-1].lastD>=last.d;
+  if(last.c<eff-1e-9){if(!op&&!cov){L.push({openD:last.d,openClose:last.c,openStop:eff,lastD:last.d,lastClose:last.c,stop:eff,sessions:0,late:false})}else{op.lastD=last.d;op.lastClose=last.c;op.stop=eff;op.sessions=sess(op.openD);op.late=op.sessions>10}}
   else if(op){op.lastD=last.d;op.lastClose=last.c;op.stop=eff;op.sessions=sess(op.openD);op.late=op.sessions>10}
  })}catch(e){}}
 function revLines(tk){const a=revAutoQ(tk),s=ST[tk]||{},idx=EGXD.idx.EGX30,n=idx.length,ic=n>1?(idx[n-1]/idx[n-2]-1)*100:null,z=a.z,LN=[];
