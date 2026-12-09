@@ -44,7 +44,8 @@
    "c3": null,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "PHDC",
@@ -80,7 +81,8 @@
    "c4": true,
    "state": "weakcmp",
    "cmp_note": "مقارنة ضعيفة: مجموعة 5 أسهم (الحد 8) — السقف مراجعة مش بيع",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "CLHO",
@@ -115,7 +117,8 @@
    "c3": true,
    "c4": true,
    "state": "ok",
-   "flag": true
+   "flag": true,
+   "flag_noweakcmp": true
   },
   {
    "ticker": "CIRA",
@@ -162,7 +165,8 @@
    "c3": true,
    "c4": true,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "POUL",
@@ -197,7 +201,8 @@
    "c3": true,
    "c4": true,
    "state": "ok",
-   "flag": true
+   "flag": true,
+   "flag_noweakcmp": true
   },
   {
    "ticker": "ADIB",
@@ -232,7 +237,8 @@
    "c3": null,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "JUFO",
@@ -267,7 +273,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "AMIA",
@@ -302,7 +309,8 @@
    "c3": false,
    "c4": true,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "AMOC",
@@ -338,7 +346,8 @@
    "c4": true,
    "state": "weakcmp",
    "cmp_note": "مقارنة ضعيفة: مجموعة 3 أسهم (الحد 8) — السقف مراجعة مش بيع",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": true
   },
   {
    "ticker": "ARCC",
@@ -373,7 +382,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "BONY",
@@ -409,7 +419,8 @@
    "c4": false,
    "state": "weakcmp",
    "cmp_note": "مقارنة ضعيفة: مجموعة 5 أسهم (الحد 8) — السقف مراجعة مش بيع",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "CPCI",
@@ -445,7 +456,8 @@
    "c4": true,
    "state": "weakcmp",
    "cmp_note": "مقارنة ضعيفة: مجموعة 3 أسهم (الحد 8) — السقف مراجعة مش بيع",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "EFID",
@@ -480,7 +492,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "EFIH",
@@ -515,7 +528,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "EGAL",
@@ -551,7 +565,8 @@
    "c4": false,
    "state": "weakcmp",
    "cmp_note": "مقارنة ضعيفة: مجموعة 3 أسهم (الحد 8) — السقف مراجعة مش بيع",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "ETEL",
@@ -586,7 +601,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "FAIT",
@@ -621,7 +637,8 @@
    "c3": null,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "LCSW",
@@ -657,7 +674,8 @@
    "c4": false,
    "state": "weakcmp",
    "cmp_note": "مقارنة ضعيفة: مجموعة 5 أسهم (الحد 8) — السقف مراجعة مش بيع",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "MFPC",
@@ -692,7 +710,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "MILS",
@@ -728,7 +747,8 @@
    "c4": false,
    "state": "weakcmp",
    "cmp_note": "مقارنة ضعيفة: مجموعة 1 أسهم (الحد 8) — السقف مراجعة مش بيع",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "MTIE",
@@ -763,7 +783,8 @@
    "c3": true,
    "c4": true,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "OLFI",
@@ -798,7 +819,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "ORAS",
@@ -833,7 +855,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "ORWE",
@@ -869,7 +892,8 @@
    "c4": false,
    "state": "weakcmp",
    "cmp_note": "مقارنة ضعيفة: مجموعة 5 أسهم (الحد 8) — السقف مراجعة مش بيع",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "MCQE",
@@ -904,7 +928,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "MPCI",
@@ -940,7 +965,8 @@
    "c4": false,
    "state": "weakcmp",
    "cmp_note": "مقارنة ضعيفة: مجموعة 5 أسهم (الحد 8) — السقف مراجعة مش بيع",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "RACC",
@@ -975,7 +1001,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "RMDA",
@@ -1010,7 +1037,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "SWDY",
@@ -1045,7 +1073,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "TMGH",
@@ -1080,7 +1109,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   },
   {
    "ticker": "VLMRA",
@@ -1115,7 +1145,8 @@
    "c3": false,
    "c4": false,
    "state": "ok",
-   "flag": false
+   "flag": false,
+   "flag_noweakcmp": false
   }
  ]
 }

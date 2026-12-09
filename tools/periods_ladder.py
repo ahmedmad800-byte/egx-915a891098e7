@@ -123,6 +123,9 @@ def main():
         else:
             r['state'] = 'ok'
         r['flag'] = bool(c1 and (c2 is True) and (c3 is True) and c4 and r['state'] == 'ok')
+        # القراءة التانية للـShadow: نفس الشروط من غير قاعدة المقارنة الضعيفة
+        g2, med2 = r.get('growth'), r.get('median_growth')
+        r['flag_noweakcmp'] = bool(c1 and g2 is not None and med2 is not None and (g2 - med2) <= -10 and (c3 is True) and c4 and r['state'] in ('ok', 'weakcmp'))
     # نفس الحساب على أساس 9 شهور بس، للمقارنة قبل/بعد
     nine = {}
     for t, e in d.items():
