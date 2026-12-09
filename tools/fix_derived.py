@@ -12,6 +12,10 @@ def num(x):
 
 def main():
     data = json.load(open(PATH, encoding='utf-8'))
+    try:
+        SM = json.load(open(os.path.join(BASE, 'source_map.json'), encoding='utf-8'))
+    except FileNotFoundError:
+        SM = {}
     stats = collections.Counter()
     log = []
     for t, o in data.items():
@@ -81,11 +85,19 @@ def main():
             elif (o.get('restated_years') or []) and y in [str(x) for x in (o.get('restated_years') or [])]:
                 reason = 'restatement: الأساس اتغير — يتقارن على أساس واحد'
             elif ratio is not None and ratio < 0.5:
-                reason = 'unknown_large_drop: نزل أكتر من النص — محتاج الإفصاح يحدد إعادة عرض ولا خطأ بيانات'
+                reason = 'needs_disclosure_large: نزل أكتر من النص — محتاج إفصاح لتحديد السبب (إعادة عرض أو عمودين مختلفين)، مش خطأ ترحيل'
             else:
-                reason = 'unknown_small_drop: نزل بنسبة صغيرة — محتاج الإفصاح'
+                reason = 'needs_disclosure_small: نزل بنسبة صغيرة — محتاج إفصاح'
+            HYP = {('EGAL','2023-12-31'): 'تغيير نطاق تجميع أو إعادة تصنيف بند كبير — النسبة 22% من التراكمي',
+                   ('SWDY','2025-06-30'): 'العمود اللي قبله إجمالي سنة مش تراكمي نفس السنة — النسبة 0.8%',
+                   ('MTIE','2024-09-30'): 'أرباع 2024 متعارضة أصلًا (أرباع متعاكسة) — إعادة عرض محتملة',
+                   ('MFPC','2020-09-30'): 'إعادة عرض أو تغيير أساس في 2020 — النسبة 49%',
+                   ('MFPC','2023-12-31'): 'إعادة عرض أو تغيير أساس في 2023 — النسبة 45%',
+                   ('VLMRA','2022-09-30'): 'إعادة عرض أو تغيير نطاق — النسبة 47%'}
             req.append({'ticker': t, 'period_end': p['period_end'], 'cumulative_before': cb,
                         'cumulative_to': ct, 'ratio': ratio, 'reason_class': reason,
+                        'likely_cause': HYP.get((t, p['period_end']), 'نزول بسيط — يحتمل خطأ ترحيل بين الأعمدة'),
+                        'question_to_answer': 'هل الرقمين على نفس الأساس ولا أساسين؟ لو أساسين: إيه الفرق المسمّى (إعادة عرض/تغيير نطاق/إعادة تصنيف)؟ مش «إيه الرقم الصح» بس.',
                         'ask': 'إيراد الربع من الإفصاح المنشور نفسه (مش بالطرح)، مع تكلفة الإيراد والمجمل والتشغيلي والصافي لو متاحين',
                         'priority': PRIORITY.index(t) if t in PRIORITY else 99})
     req.sort(key=lambda r: (r['priority'], r['ticker'], r['period_end']))
@@ -94,6 +106,11 @@ def main():
                'requests': req},
               open(os.path.join(BASE, 'disclosure_requests.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('disclosure queue:', len(req))
+    print('REPORT LINE: disclosure_direct=%d disclosure_rebuilt=%d inherited=%d disclosure_total=%d' % (
+        sum(1 for t in (SM.get('rows') or {}).values() for v in t.values() if v == 'disclosure_direct'),
+        sum(1 for t in (SM.get('rows') or {}).values() for v in t.values() if v == 'disclosure_rebuilt'),
+        sum(1 for t in (SM.get('rows') or {}).values() for v in t.values() if v == 'inherited'),
+        sum(1 for t in (SM.get('rows') or {}).values() for v in t.values() if v in ('disclosure_direct', 'disclosure_rebuilt'))))
     for r in req:
         print(' ', r['ticker'], r['period_end'], r['reason_class'], r['ratio'])
     print(dict(stats))
