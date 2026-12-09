@@ -90,6 +90,25 @@ def contaminate(data):
     print('MIXED fiscal years:', len(mixed))
     for m in mixed:
         print('  ', m[0], m[1], m[2])
+    # الوحدة والعملة: مفيش افتراضي «مليون»
+    med = {}
+    for t, o in data.items():
+        vals = sorted(v for p in (o.get('periods') or []) for v in [num(((p.get('key_items') or {}).get('revenue') or {}).get('value'))] if v)
+        if vals:
+            med[t] = vals[len(vals) // 2]
+    ucount = collections.Counter()
+    far = []
+    for t, o in data.items():
+        for p in (o.get('periods') or []):
+            if p.get('unit') is None:
+                p['unit'] = 'unknown'
+                p['currency'] = 'EGP'
+                p['unit_source'] = 'not recorded in the source row'
+            ucount[p['unit']] += 1
+            v = num(((p.get('key_items') or {}).get('revenue') or {}).get('value'))
+            if v and med.get(t) and (v > med[t] * 100 or v < med[t] / 100):
+                far.append((t, p['period_end'], v, med[t]))
+    print('unit:', dict(ucount), '· rows off the ticker median by >100x:', len(far), far[:5])
     print('contamination: quarters removed', stats['quarter_removed'], '· reported kept inside the window', stats['reported_kept'])
     per = collections.Counter((r[0], r[2]) for r in removed)
     for k, v in sorted(per.items()):
@@ -193,11 +212,18 @@ def main():
                         'priority': PRIORITY.index(t) if t in PRIORITY else 99})
     # أولوية أولى: حدود السنة المالية المفترضة — بتغيّر حدود الحساب كله مش رقمًا واحدًا
     fy_req = []
+    FYC = {}
+    try:
+        FYC = json.load(open(os.path.join(BASE, 'fy_end_check.json'), encoding='utf-8')).get('tickers', {})
+    except FileNotFoundError:
+        pass
     for t, o in data.items():
         src = str(o.get('fiscal_year_end_source') or '')
-        if src.startswith('assumed'):
+        _f = FYC.get(t) or {}
+        if _f.get('strength') == 'within_interval':
             fy_req.append({'ticker': t, 'kind': 'fiscal_year_end', 'assumed_end_month': o.get('fiscal_year_end_month'),
-                           'reason_class': 'assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح',
+                           'stored_source': src,
+                           'reason_class': 'fy_end_within_interval: السلسلة بتحصر الحد في فترة مش شهر — محتاج ترويسة الإفصاح',
                            'ask': 'ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي',
                            'priority': -1})
     pu_req = []

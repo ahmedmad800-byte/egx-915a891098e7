@@ -1343,6 +1343,8 @@ function qLine(tk){
  const pendLine=(!r.pend)?'':('<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">أرقام الربع قيد التحقق</b><div class="mut" style="font-size:11px;line-height:1.7">'+(r.pendWhy||'')+' الأرقام دي معروضة للمراجعة، وأي قرار بيقوم عليها معلق مش متخذ.</div></div>');
  const nrecLine=(!r.nonrec)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">صافي الربح معظمه غير متكرر</b><div class="mut" style="font-size:11px;line-height:1.7">',fmt(r.nonrec.discontinued_operations,2),' مليون من ',fmt(r.nonrec.net_total,2),' مليون من العمليات غير المستمرة (بيع شركات)، والتشغيل الفعلي ',fmt(r.nonrec.operating_profit,2),' مليون بس. الرقم مش متكرر ومش مقياس للأداء.</div></div>',((r.contProfit!=null)?(' <b>النشاط المستمر '+fmt(r.contProfit,2)+' مليون، و'+fmt((r.discShare||0)*100,0)+'% من الصافي غير مستمر</b> — أي نسبة نمو أو هامش صافي فوق ده على الإجمالي مش على المستمر.'):''),''].join('');
  const nrReason=r.nrReason||null;
+ const _nr2=(((window.QGATE||{}).nonrecurring||{})[tk])||null;
+ const nrecLine2=(!_nr2)?'':('<div class="mut" style="font-size:11px;margin-top:3px">بند غير متكرر مسجّل: '+L(fmt(_nr2.egp,1))+' مليون في '+L(_nr2.year)+' — الرقم المعلن زي ما هو، والمعدّل بعده '+L(fmt(_nr2.egp,1))+' أقل، والفرق '+L(fmt(_nr2.egp,1))+' مليون.</div>');
  const nrLine=(!r.opGtGp&&!r.netGtGp)?'':('<div class="mut" style="font-size:11px;margin-top:3px">سبب البند غير المتكرر: '+(nrReason?L(nrReason):'<b style="color:var(--am)">مش مسجل</b>')+'</div>');
  const bbrLine=(!r.basisBreak)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">قطع في الأساس عند ',dd(r.basisBreak.at),'</b><div class="mut" style="font-size:11px;line-height:1.7">',r.basisBreak.note,'</div></div>'].join('');
  const _bm=bankMetrics(tk);
@@ -1361,8 +1363,8 @@ function qLine(tk){
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+((r.isBank)?'':' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine)+((r.isBank)?' · التشغيلي غير منطبق (بنك)':' · التشغيلي '+L(_qp(r.opC)))+' · '+L(niLab)+' '+L(_qp(r.niC))+niTotalNote
   +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
-  +((r.fyEndSrc&&/^assumed/.test(r.fyEndSrc))?('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">سنة مالية مفترضة (ديسمبر) — مش مؤكدة من إفصاح، فحدود الحساب كلها مبنية على افتراض لحد ما تتأكد.</div>'):'')
-  +ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+nrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
+  +((r.fyEndSrc&&/^assumed/.test(r.fyEndSrc))?('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">سنة مالية مؤكدة من السلسلة التراكمية (نقطة رجوعها) — مش من ترويسة إفصاح، فالتأكيد النهائي لسه مطلوب.</div>'):'')
+  +nrecLine2+ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+nrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
   +'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status==='derived'||r.status==='derived_partial')?'الربع ده محسوب بالطرح من التراكمي، مش رقم مقروء من الإفصاح — بيتبني عليه قرار فاعرف الفرق. ':(r.status==='unavailable'?'الربع ده مش متاح من المصدر: العمود التراكمي نزل، فالطرح غير صالح. الرقم محتاج يتقرأ من الإفصاح نفسه — وده مش خطأ في بيانات الشركة. الفجوة دي مؤقتة ومسجلة، ومش معناها إن الشركة غلط. ':'')+(r.status!=='reported'&&r.status!=='derived'&&r.status!=='derived_partial'&&r.status!=='unavailable'?'الربع مُشتق من الإفصاح التراكمي، فالقراءة مؤقتة. ':''))+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
@@ -2627,6 +2629,9 @@ function deterFlag(tk,def){def=def||sellGateDef();
 function sellGateApply(tk,v){const def=sellGateDef();
  if(def==='off')return {v:v,pre:null,why:'',gate:{def:'off',state:'off',flag:null,rung:'',note:''}};
  const d=deterFlag(tk,def);
+ const _nr=(((window.QGATE||{}).nonrecurring||{})[tk])||null;
+ /* قرار 9 ديسمبر: بند غير متكرر في سنة المقارنة يقلب «تدهور» لـ«مراجعة» بسبب مكتوب — الرقم المعلن مايتعدلش */
+ if(_nr&&d.flag)return {v:'مراجعة',pre:v,why:'nrec',gate:Object.assign({},d,{note:'بند غير متكرر '+fmt(_nr.egp,1)+' مليون في '+_nr.year+': '+(_nr.note||'')}),nrec:_nr};
  if(d.state==='none')return ((v==='بيع'||v==='تقليل')?{v:'مراجعة',pre:v,why:'none',gate:d}:{v:v,pre:null,why:'',gate:d});
  if(d.state==='opmiss')return ((v==='بيع'||v==='تقليل')?{v:'مراجعة',pre:v,why:'opmiss',gate:d}:{v:v,pre:null,why:'',gate:d});
  /* غير منطبق — بنك: مش نقص بيانات، فمفيش تحويل لقرار تاني بسببه. */
@@ -2657,7 +2662,7 @@ function GATEDEF(def){return {off:'مقفولة',qoq:'ربع واحد',qq:'رب�
    الكلمة المعروضة تبقى القرار التحليلي (dec) وسبب المراجعة يتكتب سطر واحد جوه البلوك.
    كلمة البوابة (t) تفضل زي ما هي لأن أوامر التنفيذ بتقراها — العرض بس هو اللي بيتوحد. */
 const DEFINITE_DEC=['بيع','تقليل','شراء','تعزيز','احتفاظ','انتظار'];
-function _revReason(why){return {fvbelow:'السعر تحت القيمة العادلة مع تدهور مؤكد',fvoldexit:'قيمة عادلة قديمة — غير منطبق ومتشالة من المقارنة',bankna:'غير منطبق — بنك (تعريف PPOP مش متاح)',fvnofv:'مفيش قيمة عادلة محسوبة',opmiss:'الشرط الرابع مش مقروء (ربح تشغيلي ناقص)',none:'مفيش فترة مقارنة مكتملة',block:'مفيش تدهور مؤكد',nobuy:'تدهور مؤكد يمنع الدخول والإضافة'}[why]||'المراجعة مفتوحة'}
+function _revReason(why){return {fvbelow:'السعر تحت القيمة العادلة مع تدهور مؤكد',fvoldexit:'قيمة عادلة قديمة — غير منطبق ومتشالة من المقارنة',bankna:'غير منطبق — بنك (تعريف PPOP مش متاح)',fvnofv:'مفيش قيمة عادلة محسوبة',opmiss:'الشرط الرابع مش مقروء (ربح تشغيلي ناقص)',none:'مفيش فترة مقارنة مكتملة',block:'مفيش تدهور مؤكد',nobuy:'تدهور مؤكد يمنع الدخول والإضافة',nrec:'بند غير متكرر في سنة المقارنة — الإشارة مراجعة مش تدهور'}[why]||'المراجعة مفتوحة'}
 function verdictWord(tk){const x=getRC()[tk],p=position(tk),an=(x&&x.dec)||'—';let t=an;if(p){const tt=TGT(tk);if(isN(tt)&&px(tk)>=tt)t='تقليل'}
  const g=sellGateApply(tk,t);
  const pr=priceReview(tk);
