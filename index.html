@@ -1210,7 +1210,10 @@ function qRead(tk){
  const lab='الربع المنتهي '+dd(q.period_end)+(ly?(' مقابل '+dd(ly.period_end)):'')+' (مبرشر: '+qn+'Q-'+y+(ly?(' / '+qn+'Q-'+(+y-1)):'')+')';
  const on=!defect&&!defectLY&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&((gmC!=null&&gmC<=QF.margin)||(omC!=null&&omC<=QF.margin));
  const cur=qLatest();
- return {na:false,lab,period:q.period_end,cur,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
+ /* قاعدة أحمد 9 ديسمبر: الخانة اللي مصدرها مش متحقق على إفصاح بتتعرض «غير متحقق» ومش بتدخل القرار كأنها مؤكدة.
+    التحقق بيتكتب في ملف البيانات نفسه (verified:true + المصدر)، ومش بيتخمّن من شكل الصف. */
+ const ver=!!(q.verified&&(!ly||ly.verified)),verSrc=(q.verify_src||Q.verify_src||null);
+ return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
   revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on};
 }
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on)?r:null}catch(e){return null}}
@@ -1226,9 +1229,9 @@ function qLine(tk){
   return wrap('<b style="color:var(--am)">آخر ربع ('+L(r.lab)+'): بيانات الربع الموازي متعارضة</b> — تراكمي '+L(nm)+' في الربع اللي فات من السنة نازل عن الربع اللي قبله، فمفيش نسبة ولا فلاج من المقارنة دي.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');}
  if(!r.ly)return wrap('<b>آخر ربع ('+L(r.lab)+')</b>: مفيش ربع موازي في السنة اللي فاتت، فمفيش قراءة اتجاه.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');
  const fl=r.on?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب في آخر ربع (مؤقت)</span>'):'';
- const tmp=((r.stale||r.status!=='reported')?(' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">قراءة اتجاه مؤقتة</span>'):'');
+ const tmp=((r.stale||r.status!=='reported')?(' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">قراءة اتجاه مؤقتة</span>'):'')+((!r.verified)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">بيانات غير متحقق منها</span>'):'');
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+') · التشغيلي '+L(_qp(r.opC))+' · صافي الربح '+L(_qp(r.niC))
-  +tmp+'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش'+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
+  +tmp+'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
 function qFlagLine(tk){const r=qFlag(tk);if(!r)return '';
@@ -1339,6 +1342,16 @@ function stopFor(tk){const c=stopCalc(tk);return {v:c.v,txt:c.txt}}
 // ---- كسر الوقف كإجراء مستقل (لا يغيّر القرار ولا أي وزن) ----
 // none | approaching (فوق الوقف بأقل من 3%) | intraday (السعر اللحظي تحت الوقف والإغلاق المؤكد فوقه) | confirmed (إغلاق مؤكد عند الوقف أو تحته) | blocked (كسر مؤكد والتنفيذ متعذر)
 // لا يُفترض أبداً أن البيع تم عند الوقف: يُعرض الإغلاق الفعلي والفجوة عن الوقف.
+/* وقف محفوظ قديم: الوقف الفعّال جاي من حفظ قديم (بذرة أو إدخال قبل آخر فترة)، فالكسر عليه
+   بيتسجل كمرجع تاريخي ومعاه سطر واضح إنه مش أمر تنفيذ. */
+function oldStopHit(tk){const h=stopHist(tk).filter(e=>isN(e.v));if(!h.length)return null;
+ const z=stopFor(tk).v;if(!isN(z))return null;
+ const hit=h.filter(e=>Math.abs(e.v-z)<0.005);if(!hit.length)return null;
+ const e=hit[hit.length-1],need=_p9end(tk);
+ const old=!!(e.ev==='seed'||(e.d&&need&&String(e.d)<String(need)));
+ return old?{v:e.v,d:e.d||null,ev:e.ev||null}:null}
+function oldStopLine(tk){const o=oldStopHit(tk);if(!o)return '';
+ return ' · كسر مسجل على وقف محفوظ قديم'+(o.d?(' (الوقف '+fmt(o.v,2)+' مسجل '+DMY(o.d)+')'):(' (الوقف '+fmt(o.v,2)+')'))+' — مرجع تاريخي، والوقف الفعّال والتنبيهات على حساب الدعم الحالي.'}
 function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:false};
  const sp=stopFor(tk).v,h=(S.hist[tk]||[]),lb=h.length?h[h.length-1]:null,close=lb&&lb.c>0?lb.c:null,cd=lb?lb.d:null,live=(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?LIVE.s[tk]:null;
  const sess=calDates(),lastS=sess[sess.length-1],stale=!!(cd&&lastS&&cd<lastS),stk=lastS?stockDayState(tk,lastS).state:'bar';
@@ -1352,7 +1365,7 @@ function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:fa
  if(stk==='stock_no_bar'||stk==='market_data_missing')why.push('جلسة '+lastS+' لسه مش مسجلة في البيانات، فالتأكيد على الإغلاقات اللي قبلها');
  const impossible=r.sellable<=0||stk==='stock_no_bar'||stk==='market_data_missing';
  if(confirmed){r.reason=why;if(impossible)return Object.assign(r,{state:'blocked',label:'كسر مؤكد بالإغلاق - جلسة اليوم مش مسجلة',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+r.gapPct.toFixed(1)+'%. الكسر متأكد على الإغلاقات المسجلة لحد '+cd+'. '+why.join('. ')+'. '+(r.sellable>0?'القابل للبيع '+r.sellable+' من '+r.q+' سهم، ومفيش قفل على البيع. ':'')+'لا يُفترض أن البيع تم عند الوقف.'});
-  return Object.assign(r,{state:'confirmed',label:'كسر مؤكد بالإغلاق',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+(close-sp).toFixed(2)+' ج.م للسهم ('+r.gapPct.toFixed(1)+'%). القابل للبيع '+r.sellable+' من '+r.q+' سهم. سعر التنفيذ قد يختلف عن الوقف وسيكون بالسعر المتاح في السوق'+(closedMkt?' (السوق مغلق الآن)':'')+(r.sellable<r.q?'. '+why.join('. '):'')})}
+  return Object.assign(r,{state:'confirmed',label:'كسر مؤكد بالإغلاق',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+(close-sp).toFixed(2)+' ج.م للسهم ('+r.gapPct.toFixed(1)+'%). القابل للبيع '+r.sellable+' من '+r.q+' سهم. سعر التنفيذ قد يختلف عن الوقف وسيكون بالسعر المتاح في السوق'+(closedMkt?' (السوق مغلق الآن)':'')+(r.sellable<r.q?'. '+why.join('. '):'')+oldStopLine(tk)})}
  r.reason=why;return Object.assign(r,{state:'intraday',label:'كسر لحظي غير مؤكد',detail:'السعر اللحظي '+live.toFixed(2)+' تحت الوقف '+sp.toFixed(2)+' والإغلاق المؤكد '+close.toFixed(2)+' ما زال فوقه. لا يُحسب كسراً حتى الإغلاق'})}
 function stopAlertTxt(tk){const z=stopStatus(tk);return z.state==='none'?'':(z.label+': '+z.detail)}
 
@@ -2967,7 +2980,11 @@ function cmpCard(tk){
   +'</div>';
 }
 
-function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&&x.plan,s=ST[tk];if(!pl)return mode=='tech'?'':'<div class="card"><div class="h">مستويات إرشادية</div><div class="mut">لا تتوفر 400 جلسة كافية لحساب الدعم والمقاومة</div></div>';
+function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&&x.plan,s=ST[tk];
+ if(!pl){/* اللينك المباشر بيرسم الكارت قبل ما الحساب يخلص، فمكانش يفرّق بين «لسه بيتحسب» و«تاريخ السهم مش كفاية» */
+  const n=(S.hist[tk]||[]).filter(z=>z&&z.c>0).length,need=400;
+  if(n>=Math.min(need,220)){try{setTimeout(()=>{try{route()}catch(e){}},250)}catch(e){};return mode=='tech'?'':'<div class="card"><div class="h">مستويات إرشادية</div><div class="mut">المستويات بتتحسب من '+n+' جلسة… الكارت هيكتمل لوحده.</div></div>'}
+  return mode=='tech'?'':'<div class="card"><div class="h">مستويات إرشادية</div><div class="mut">لا تتوفر '+need+' جلسة كافية لحساب الدعم والمقاومة (المتاح '+n+' جلسة)</div></div>'}
  const f=v=>L(fmt(v)),pc=v=>L(pct((v-price)/price*100,1)),atrp=s.atr?s.atr/100:null;
  const row=(n,v,sub,c)=>`<div class="row"><div class="grow"><b>${n}</b><div class="mut">${sub}</div></div><div style="text-align:left"><b style="color:${c}">${v}</b></div></div>`;
  let h='';const GT0=own?reinfGate(tk):null;
