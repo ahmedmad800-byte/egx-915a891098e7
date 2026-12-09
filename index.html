@@ -2351,13 +2351,13 @@ function evtCard(tk){const all=(window.EVTC&&window.EVTC.rows)||[];const rs=all.
    return {dt:evtDate(r),tent:tent};};
  const line=(r,withHead)=>{const hh=head(r);let extra='';
    if(isCash(r)){extra=(r.amount_paid!=null?fmt(r.amount_paid,4)+' ج.م/سهم':'المبلغ مش منشور')+
-     (r.ex_date?' · ex '+DMY(r.ex_date):'')+(r.payment_date?' · الصرف '+DMY(r.payment_date):' · الصرف: تاريخ الصرف غير متاح');}
+     (r.ex_date?' · بدون الحق من '+DMY(r.ex_date):'')+(r.payment_date?' · الصرف '+DMY(r.payment_date):' · الصرف: مش منشور');}
    else if(r.type==='bonus_shares'&&r.ratio)extra=r.ratio;
    const badge=hh.tent?' <span style="background:var(--am);color:#fff;border-radius:8px;padding:1px 7px;font-size:10.5px">متوقع</span>':'';
    return (withHead?'':'')+'<b>'+evtTypeWord(r.type)+'</b> <span class="mut">'+(hh.dt?DMY(iso(hh.dt)):'—')+'</span>'+badge+(extra?'<div class="mut" style="font-size:11.5px">'+extra+'</div>':'')};
  const anyConfirmed=up.some(x=>x.r.date_confidence!=='tentative');
  const full=up.length>=2||anyConfirmed;
- const pastLine=past?('<div class="'+(full?'':'mut ')+'" style="'+(full?'padding-top:7px':'font-size:11.5px;padding-top:5px;border-top:1px solid #eee;margin-top:5px')+'"><b>آخر توزيع</b> <span class="mut">'+(past.amount_paid!=null?fmt(past.amount_paid,4)+' ج.م/سهم':'المبلغ مش منشور')+'</span><div class="mut" style="font-size:11.5px">نهاية الحق '+(past.entitlement_date?DMY(past.entitlement_date):'—')+' · الصرف: '+(past.payment_date?DMY(past.payment_date):'تاريخ الصرف غير متاح')+'</div></div>'):'';
+ const pastLine=past?('<div class="'+(full?'':'mut ')+'" style="'+(full?'padding-top:7px':'font-size:11.5px;padding-top:5px;border-top:1px solid #eee;margin-top:5px')+'"><b>آخر توزيع</b> <span class="mut">'+(past.amount_paid!=null?fmt(past.amount_paid,4)+' ج.م/سهم':'المبلغ مش منشور')+'</span><div class="mut" style="font-size:11.5px">نهاية الحق '+(past.entitlement_date?DMY(past.entitlement_date):'—')+' · الصرف: '+(past.payment_date?DMY(past.payment_date):'مش منشور')+'</div></div>'):'';
  if(!full){
    const one=up[0]?line(up[0].r,false):'<span class="mut">مفيش حدث قادم مسجل</span>';
    return '<div class="card" id="evtBlock" style="padding:9px 12px"><div style="font-size:12.5px">'+one+'</div>'+pastLine+'</div>'}
