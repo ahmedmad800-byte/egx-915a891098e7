@@ -37,8 +37,90 @@
    "checks": []
   },
   "CLHO": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "unexplained_diff",
+   "checks": [
+    {
+     "fy": "FY2025",
+     "item": "revenue",
+     "sum": 7227.27,
+     "printed": 7227.26,
+     "diff": 0.01,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2025",
+     "item": "gross_profit",
+     "sum": 3076.09,
+     "printed": 2858.47,
+     "diff": 217.62,
+     "state": "unexplained",
+     "reason": null
+    },
+    {
+     "fy": "FY2025",
+     "item": "net_income",
+     "sum": 823.89,
+     "printed": 823.88,
+     "diff": 0.01,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "revenue",
+     "sum": 5420.4,
+     "printed": 5420.4,
+     "diff": 0.0,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "gross_profit",
+     "sum": 2195.53,
+     "printed": 2013.34,
+     "diff": 182.19,
+     "state": "unexplained",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "net_income",
+     "sum": 723.35,
+     "printed": 723.35,
+     "diff": -0.0,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2023",
+     "item": "revenue",
+     "sum": 3595.29,
+     "printed": 3595.3,
+     "diff": -0.01,
+     "state": "match",
+     "reason": "discontinued: 2023 فيها نشاط متوقف (خسارة 4.26م)؛ المقارنة على المستمر"
+    },
+    {
+     "fy": "FY2023",
+     "item": "gross_profit",
+     "sum": 1361.02,
+     "printed": 1208.62,
+     "diff": 152.4,
+     "state": "explained",
+     "reason": "discontinued: 2023 فيها نشاط متوقف (خسارة 4.26م)؛ المقارنة على المستمر"
+    },
+    {
+     "fy": "FY2023",
+     "item": "net_income",
+     "sum": 418.18,
+     "printed": 418.18,
+     "diff": 0.0,
+     "state": "match",
+     "reason": "discontinued: 2023 فيها نشاط متوقف (خسارة 4.26م)؛ المقارنة على المستمر"
+    }
+   ]
   },
   "CPCI": {
    "status": "internally_consistent_unverified",
@@ -73,8 +155,90 @@
    "checks": []
   },
   "LCSW": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "unexplained_diff",
+   "checks": [
+    {
+     "fy": "FY2025",
+     "item": "revenue",
+     "sum": 7803.68,
+     "printed": 7803.67,
+     "diff": 0.01,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2025",
+     "item": "gross_profit",
+     "sum": 2112.74,
+     "printed": 1784.89,
+     "diff": 327.85,
+     "state": "unexplained",
+     "reason": null
+    },
+    {
+     "fy": "FY2025",
+     "item": "net_income",
+     "sum": 340.89,
+     "printed": 244.08,
+     "diff": 96.81,
+     "state": "unexplained",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "revenue",
+     "sum": 6644.69,
+     "printed": 6644.69,
+     "diff": 0.0,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "gross_profit",
+     "sum": 2050.21,
+     "printed": 1875.23,
+     "diff": 174.98,
+     "state": "unexplained",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "net_income",
+     "sum": 890.32,
+     "printed": 890.33,
+     "diff": -0.01,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2023",
+     "item": "revenue",
+     "sum": 4842.94,
+     "printed": 4842.93,
+     "diff": 0.01,
+     "state": "match",
+     "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
+    },
+    {
+     "fy": "FY2023",
+     "item": "gross_profit",
+     "sum": 1749.85,
+     "printed": 1634.13,
+     "diff": 115.72,
+     "state": "explained",
+     "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
+    },
+    {
+     "fy": "FY2023",
+     "item": "net_income",
+     "sum": 446.29,
+     "printed": 446.28,
+     "diff": 0.01,
+     "state": "match",
+     "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
+    }
+   ]
   },
   "MCQE": {
    "status": "internally_consistent_unverified",
@@ -148,8 +312,90 @@
    ]
   },
   "MTIE": {
-   "status": "internally_consistent_unverified",
-   "checks": []
+   "status": "unexplained_diff",
+   "checks": [
+    {
+     "fy": "FY2025",
+     "item": "revenue",
+     "sum": 21163.17,
+     "printed": 21163.17,
+     "diff": 0.0,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2025",
+     "item": "gross_profit",
+     "sum": 2198.18,
+     "printed": 2166.43,
+     "diff": 31.75,
+     "state": "unexplained",
+     "reason": null
+    },
+    {
+     "fy": "FY2025",
+     "item": "net_income",
+     "sum": 1244.89,
+     "printed": 1244.89,
+     "diff": 0.0,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "revenue",
+     "sum": 14308.15,
+     "printed": 14308.16,
+     "diff": -0.01,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "gross_profit",
+     "sum": 1771.55,
+     "printed": 1747.92,
+     "diff": 23.63,
+     "state": "unexplained",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "net_income",
+     "sum": 1063.01,
+     "printed": 1063.01,
+     "diff": 0.0,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2023",
+     "item": "revenue",
+     "sum": 10357.43,
+     "printed": 10357.43,
+     "diff": 0.0,
+     "state": "match",
+     "reason": "basis: أرقام 2023 عندنا على الإجمالي (699.16) والمطبوع نصيب المساهمين 687.08، الفرق 12.08 حقوق غير مسيطرة"
+    },
+    {
+     "fy": "FY2023",
+     "item": "gross_profit",
+     "sum": 1247.63,
+     "printed": 1226.88,
+     "diff": 20.75,
+     "state": "explained",
+     "reason": "basis: أرقام 2023 عندنا على الإجمالي (699.16) والمطبوع نصيب المساهمين 687.08، الفرق 12.08 حقوق غير مسيطرة"
+    },
+    {
+     "fy": "FY2023",
+     "item": "net_income",
+     "sum": 699.16,
+     "printed": 687.08,
+     "diff": 12.08,
+     "state": "explained",
+     "reason": "basis: أرقام 2023 عندنا على الإجمالي (699.16) والمطبوع نصيب المساهمين 687.08، الفرق 12.08 حقوق غير مسيطرة"
+    }
+   ]
   },
   "OLFI": {
    "status": "internally_consistent_unverified",

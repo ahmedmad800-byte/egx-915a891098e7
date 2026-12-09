@@ -1289,9 +1289,19 @@ function qRead(tk){
  const _qg=(window.QGATE&&window.QGATE.fiscal_year_end)?window.QGATE.fiscal_year_end[tk]:null;
  const fyEnd=(Q.fiscal_year_end_month&&Q.fiscal_year_end_month!==12)?Q.fiscal_year_end_month:null;
  const fyLvl=_qg?_qg.level:null;
+ /* قاعدة 9 ديسمبر 2026: ربع التشغيلي فيه أكبر من المجمل لازم يظهر جنبه سبب البند غير المتكرر،
+    وإلا يتعلّم «سبب غير متكرر مش مسجل». الحارس مستقل عن opGuard. */
+ const opGtGp=(gp!=null&&op!=null&&op>gp);
+ const opWhy=(q.nonrecurring_reason||((q.key_items&&q.key_items.nonrecurring_reason&&q.key_items.nonrecurring_reason.value)||null))||null;
  return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,isBank,bankNote,netTotal:isN(q.net_total)?q.net_total:null,nonrec,discShare,contProfit,discOn,serBad,serWhy:(Q.series_invalid&&Q.series_invalid.why)||null,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,colOk,colWhy,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
-  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on};
+  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on,opGtGp,opWhy};
 }
+function qGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
+ if(!r||r.na||!r.opGtGp)return '';
+ const P=String(r.period),lab='Q'+Math.ceil((+P.slice(5,7))/3)+' '+P.slice(0,4);
+ const head='التشغيلي '+fmt(r.op,2)+' أعلى من المجمل '+fmt(r.gp,2)+' ('+lab+')';
+ return r.opWhy?('<div class="mut" style="font-size:11px;margin-top:3px"><b>بند غير متكرر مسجل</b> · '+L(r.opWhy)+' · '+L(head)+'</div>')
+  :('<div style="font-size:11px;margin-top:3px;color:var(--am)"><b>مراجعة بيانات</b> · '+L(head)+' · سبب البند غير المتكرر مش مسجل</div>')}
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on&&!r.pend)?r:null}catch(e){return null}}
 function _qp(x,d){return x==null?'—':((x>=0?'+':'')+fmt(x*100,d==null?1:d)+'%')}
 function _qm(x){return x==null?'—':fmt(x*100,1)+'%'}
@@ -1340,7 +1350,7 @@ function qLine(tk){
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+((r.isBank)?'':' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine)+((r.isBank)?' · التشغيلي غير منطبق (بنك)':' · التشغيلي '+L(_qp(r.opC)))+' · '+L(niLab)+' '+L(_qp(r.niC))+niTotalNote
   +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
-  +ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine
+  +ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+qGtGpNote(tk)
   +'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
@@ -2070,7 +2080,7 @@ function anomalyCard(){const a=sessionAudit(),mdm=a.market_data_missing,cd=Objec
  <div class="mut" style="font-size:11px">أساس التحقق: تقويم تداول البورصة المصرية (egx.com.eg/en/Trading_calendar.aspx) وجدول الأسعار المصدر. الحالة الموثقة 09/10/2025 كانت أشرطة منسوخة من الجلسة السابقة لأسهم ADIB وEGAL وBONY في يوم عطلة رسمية، فاستُبعدت.</div>
  <div class="mut" style="font-size:11px">إجمالي جلسات السوق المحسوبة: ${a.sessions} · حالات سهم بلا شريط في جلسة قائمة: ${a.stock_no_bar_total}.</div></div>`}
 function ChecksPage(hd){const o=chk(),f=o.filter(x=>!x.ok),gs={};o.forEach(x=>(gs[x.g]=gs[x.g]||[]).push(x));
- return hd+`<div class="card up"><div class="h"><span>نتيجة الفحوصات</span><b class="${f.length?'r':'g'}">${L(o.length-f.length+' / '+o.length)}</b></div><div class="mut">تُحسب آليًا مع كل فتح للتطبيق ولا تحتاج منك إدخال شيء. البند الأحمر معناه حالة غير متسقة تم شرحها أو معالجتها في التطبيق.</div></div>`+Object.keys(gs).map(g=>`<div class="card"><div class="h">${g}</div>${gs[g].map(x=>`<div class="row"><b class="${x.ok?'g':'r'}">${x.ok?'✓':'!'}</b><div class="grow">${x.n}${!x.ok&&x.d?'<div class="mut">'+x.d+'</div>':''}</div></div>`).join('')}</div>`).join('')+anomalyCard()+tabs('more')}
+ return hd+`<div class="card up"><div class="h"><span>نتيجة الفحوصات</span><b class="${f.length?'r':'g'}">${L(o.length-f.length+' / '+o.length)}</b></div><div class="mut">تُحسب آليًا مع كل فتح للتطبيق ولا تحتاج منك إدخال شيء. البند الأحمر معناه حالة غير متسقة تم شرحها أو معالجتها في التطبيق.</div></div>`+Object.keys(gs).map(g=>`<div class="card"><div class="h">${g}</div>${gs[g].map(x=>`<div class="row"><b class="${x.ok?'g':'r'}">${x.ok?'✓':'!'}</b><div class="grow">${x.n}${!x.ok&&x.d?'<div class="mut">'+x.d+'</div>':''}</div></div>`).join('')}</div>`).join('')+anomalyCard()+userDecisionsCard()+tabs('more')}
 const dcomp=t=>{const x=getRC()[t];return x&&x.cq?x.cq.comp:null};
 const SORTS=[['tot','الدرجة الكلية'],['fin','المالي'],['tech','الفني'],['pa','جاذبية السعر'],['rr','عائد/مخاطرة'],['near','الأقرب للدخول'],['dq','جودة البيانات']];
 function sortKey(t,k){const s=ST[t],x=getRC()[t];switch(k){case 'fin':return s.fin;case 'tech':return s.tech;case 'pa':return s.pa;case 'rr':return x&&isN(x.lv.RR)?x.lv.RR:-1;case 'near':{const e=x&&x.plan&&x.plan.reinf;return e>0?-Math.abs(px(t)/e-1):-9}case 'dq':return x&&x.cq?x.cq.comp:-1;default:return score(s)}}
@@ -2472,7 +2482,23 @@ function opGuard(tk){const o=(window.OOI&&window.OOI.s)?window.OOI.s[tk]:null;
 function opGuardLine(tk){const g=opGuard(tk);if(!g.known||!g.txt)return '';
  const col=(g.hit||g.bigMargin)?'var(--am)':'var(--line)';
  return '<div style="margin-top:6px;padding:8px;border:1px solid '+col+';border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.85"><b>الشرط الرابع'+(g.hit||g.bigMargin?' — تعليم بيانات':'')+'</b> · '+L(g.txt.replace(/^ · /,''))+'<br><span style="font-size:10.5px">'+L(OP_DEF)+' · آخر فترة '+L(String(g.period||'').slice(0,10))+' · تعليم بيانات على الشرط، مش إشارة سوق.</span></div></div>'}
+/* تعريف بنكي للشرط الرابع (قرار 9 ديسمبر 2026): البنك مالهوش بند ربح تشغيلي بالمفهوم التجاري،
+   فالشرط بيتقاس على PPOP = صافي دخل العائد + صافي الأتعاب − المصروفات التشغيلية قبل المخصصات،
+   9M-2026 مقابل 9M-2025. ممنوع تخمين PPOP من صافي الربح: لو مش موجود الحالة «غير منطبق — بنك». */
+const BANK_TK=['ADIB','SAUD','FAIT'];
+function isBankTk(tk){return BANK_TK.indexOf(tk)>=0}
+function bankOp(tk){const f=(window.OPGATE||[]).filter(x=>x&&x.ticker===tk)[0];
+ if(f&&isN(f.bank_ppop_9m_2026)&&isN(f.bank_ppop_9m_2025))return {ok:true,bank:true,op25:f.bank_ppop_9m_2025,op26:f.bank_ppop_9m_2026,down:f.bank_ppop_9m_2026<f.bank_ppop_9m_2025,label:'PPOP (تعريف بنكي)',latest:(f.latest||{}).end||null,why:'ok',
+  note:' · تعريف بنكي: PPOP 9M '+fmt(f.bank_ppop_9m_2025,0)+' ← '+fmt(f.bank_ppop_9m_2026,0)+' ('+fmt((f.bank_ppop_9m_2026/f.bank_ppop_9m_2025-1)*100,1)+'%)'};
+ const b=bankMetrics(tk),P=(b&&b.periods)?b.periods:null;
+ const a=P?(P['9M_26']||P['9M2026']||null):null,c=P?(P['9M_25']||P['9M2025']||null):null;
+ if(!a||!c||!isN(a.ppop)||!isN(c.ppop))return {ok:false,why:'bank_na',bank:true,
+  note:' · غير منطبق — بنك: الشرط الرابع بيتقاس على PPOP (صافي دخل العائد + صافي الأتعاب − المصروفات التشغيلية قبل المخصصات) ومش موجود للفترتين، ومش بنخمّنه من صافي الربح'};
+ const M=v=>v/1000;
+ return {ok:true,bank:true,op25:c.ppop,op26:a.ppop,down:a.ppop<c.ppop,label:'PPOP (تعريف بنكي)',latest:a.label||null,why:'ok',
+  note:' · تعريف بنكي: PPOP 9M '+fmt(M(c.ppop),0)+' ← '+fmt(M(a.ppop),0)+' مليون ('+fmt((a.ppop/c.ppop-1)*100,1)+'%)'}}
 function opOf(tk){const arr=window.OPGATE||[];const r=arr.filter(x=>x&&x.ticker===tk)[0];
+ if(isBankTk(tk)||((META[tk]||{}).type==='بنك'))return bankOp(tk);
  if(!r)return {ok:false,why:'nofile',note:' · مفيش ربح تشغيلي في الملف — مراجعة مش بيع · '+OP_DEF};
  if(tk==='OLFI')return {ok:false,why:'year',note:' · الربح التشغيلي في الملف سنة كاملة مش 9 شهور — معلّق ومش مستخدم · '+OP_DEF};
  if(!isN(r.nine_m_2026)||!isN(r.nine_m_2025))return {ok:false,why:'gap',q25:r.nine_m_2025_quarters,q26:r.nine_m_2026_quarters,
@@ -2554,6 +2580,14 @@ function revSaveUI(tk,status){const r=document.getElementById('rvr_'+tk),n=docum
  if(status==='kept'&&!next){if(msg)msg.textContent='الاحتفاظ محتاج موعد مراجعة جاي';return}
  if(next&&next<iso(TODAY)){if(msg)msg.textContent='موعد المراجعة لازم يكون النهاردة أو بعد كده';return}
  revSave(tk,status,reason,next)}
+/* سجل قرارات المستخدم — قرار اتاخد صراحة، مش سلوك افتراضي. بيتعرض في شاشة فحوصات الاتساق. */
+const USER_DECISIONS=[
+ {id:'fv_no_veto',d:'2026-12-09',t:'القيمة العادلة لا تمنع بيعًا ولا تحوّله إلى مراجعة',
+  why:'القيمة العادلة تقدير داخلي مبني على نفس الأساسيات اللي بتتردّى؛ لو منعت البيع، القاعدة الفعلية تبقى «بيع بس لو السعر فوق تقديري»، والتطبيق مايبيعش خاسر أبدًا. التعليم «السعر تحت القيمة العادلة» يفضل ظاهر جنب الإشارة كحقيقة، مش كفيتو.'},
+ {id:'bank_na',d:'2026-12-09',t:'البنك: الشرط الرابع غير منطبق، مش بيانات ناقصة',
+  why:'البنك مالهوش بند ربح تشغيلي. البديل تعريف PPOP، وغيابه حالة «غير منطبق — بنك» مش «بيانات ناقصة»، والفلاج بيتحسب على الشروط 1-3 مع تعليم صريح.'}
+];
+function userDecisionsCard(){return '<div class="card"><div class="h">سجل قرارات المستخدم</div>'+USER_DECISIONS.map(x=>'<div style="margin-top:6px"><b>'+L(x.t)+'</b> <span class="mut" style="font-size:10.5px">· '+L(x.d)+' · قرار المستخدم</span><div class="mut" style="font-size:11px;line-height:1.7">'+L(x.why)+'</div></div>').join('')+'</div>'}
 function sellMode(){const v=S.settings&&S.settings.sellMode;return SELL_MODES.indexOf(v)>=0?v:'need'}
 let _MED9=null,_MED9K='';
 function med9(){const k=(window.CMP9M26?1:0)+(window.CMP9M?1:0);if(_MED9!=null&&_MED9K===k)return _MED9;
@@ -2569,6 +2603,9 @@ function deterFlag(tk,def){def=def||sellGateDef();
  const c1=g<-10,c2=(med!=null&&(g-med)<=-10),c3=mg<=-20;
  const note='9M-2026 مقابل 9M-2025: نمو '+fmt(g,1)+'% · الوسيط '+fmt(med,1)+'% · الهامش '+fmt(mg,1)+'%';
  const op=opOf(tk);
+ /* الحالة «غير منطبق» منفصلة عن «البيانات ناقصة»: الأولى مبتوقفش المراجعة ولا بتدعي نقص بيانات،
+    والتانية بتوقف (قرار 9 ديسمبر). */
+ if(!op.ok&&op.why==='bank_na')return {def:def,state:'opna',flag:(c1&&c2&&c3),rung:'9M',note:note+' · الشرط الرابع غير منطبق — بنك (PPOP مش متاح)، الفلاج على 3 شروط بس',derived:false,cond4:'na',c1:c1,c2:c2,c3:c3,op:op};
  if(!op.ok)return {def:def,state:'opmiss',flag:false,rung:'9M',note:note+op.note,derived:false,cond4:'missing',c1:c1,c2:c2,c3:c3,op:op};
  const c4=op.down;
  return {def:def,state:'ok',flag:(c1&&c2&&c3&&c4),rung:'9M',note:note+' · الربح التشغيلي '+fmt(op.op25,0)+' ← '+fmt(op.op26,0),derived:false,cond4:c4?'down':'up',c1:c1,c2:c2,c3:c3,c4:c4,op:op};
@@ -2578,6 +2615,8 @@ function sellGateApply(tk,v){const def=sellGateDef();
  const d=deterFlag(tk,def);
  if(d.state==='none')return ((v==='بيع'||v==='تقليل')?{v:'مراجعة',pre:v,why:'none',gate:d}:{v:v,pre:null,why:'',gate:d});
  if(d.state==='opmiss')return ((v==='بيع'||v==='تقليل')?{v:'مراجعة',pre:v,why:'opmiss',gate:d}:{v:v,pre:null,why:'',gate:d});
+ /* غير منطبق — بنك: مش نقص بيانات، فمفيش تحويل لقرار تاني بسببه. */
+ if(d.state==='opna')return {v:v,pre:null,why:'bankna',gate:d};
  /* التدهور المؤكد مش بس بيمنع البيع، هو كمان بيمنع الدخول والإضافة ويطلق مراجعة (قرار 9 ديسمبر):
     غير مملوك + تدهور مؤكد => مراجعة (مفيش شراء ولا انتظار)، ومملوك + تعزيز => مراجعة.
     ملاحظة مسجّلة لحد ما يوافق على تعريف الشذوذ: رقم ربع واحد شاذ (زي AMOC +243.5% على سنة +3.4%) مايرجّعش احتفاظ، يفضل مراجعة. */
@@ -2585,10 +2624,13 @@ function sellGateApply(tk,v){const def=sellGateDef();
   /* قرار 9 ديسمبر: القيمة العادلة تدخل قرار البيع. لازم تكون محسوبة على أحدث فترة،
      وممنوع نقارن سعر النهاردة بقيمة اتحسبت قبل التدهور: لو قديمة القرار يتأجل. */
   if(position(tk)){const fv=fvFresh(tk),D0=px(tk);
-   if(fv.stale)return {v:'مراجعة',pre:v,why:'fvold',gate:d,fv:fv};
-   if(fv.value==null)return {v:'مراجعة',pre:v,why:'fvnofv',gate:d,fv:fv};
+   /* قرار 9 ديسمبر: القيمة العادلة القديمة تتعلّم «قديمة» وتتشال من المقارنة، ومش بتحوّل بيع لمراجعة.
+      القرار التحليلي بيفضل زي ما هو؛ ولو هي الشرط الوحيد المتاح الحالة «غير منطبق — قيمة عادلة قديمة». */
+   if(fv.stale)return {v:v,pre:null,why:'fvoldexit',gate:d,fv:fv,na:true};
+   if(fv.value==null)return {v:v,pre:null,why:'fvnofv',gate:d,fv:fv,na:true};
    if(D0>0&&D0>=fv.value)return {v:'بيع',pre:v,why:'fv',gate:d,fv:fv};
-   return {v:'مراجعة',pre:v,why:'fvbelow',gate:d,fv:fv}}
+   /* قرار 9 ديسمبر 2026: القيمة العادلة لا تمنع بيعًا ولا تحوّله — البيع يمشي والتعليم يفضل ظاهر. */
+   return {v:v,pre:null,why:'fvbelow',gate:d,fv:fv,na:true}}
   const own=!!position(tk);
   if(!own&&(v==='شراء'||v==='انتظار'))return {v:'مراجعة',pre:v,why:'nobuy',gate:d};
   if(own&&v==='تعزيز')return {v:'مراجعة',pre:v,why:'nobuy',gate:d};
@@ -2601,7 +2643,7 @@ function GATEDEF(def){return {off:'مقفولة',qoq:'ربع واحد',qq:'رب�
    الكلمة المعروضة تبقى القرار التحليلي (dec) وسبب المراجعة يتكتب سطر واحد جوه البلوك.
    كلمة البوابة (t) تفضل زي ما هي لأن أوامر التنفيذ بتقراها — العرض بس هو اللي بيتوحد. */
 const DEFINITE_DEC=['بيع','تقليل','شراء','تعزيز','احتفاظ','انتظار'];
-function _revReason(why){return {fvbelow:'السعر تحت القيمة العادلة مع تدهور مؤكد',fvold:'القيمة العادلة قديمة ومحتاجة إعادة حساب',fvnofv:'مفيش قيمة عادلة محسوبة',opmiss:'الشرط الرابع مش مقروء (ربح تشغيلي ناقص)',none:'مفيش فترة مقارنة مكتملة',block:'مفيش تدهور مؤكد',nobuy:'تدهور مؤكد يمنع الدخول والإضافة'}[why]||'المراجعة مفتوحة'}
+function _revReason(why){return {fvbelow:'السعر تحت القيمة العادلة مع تدهور مؤكد',fvoldexit:'قيمة عادلة قديمة — غير منطبق ومتشالة من المقارنة',bankna:'غير منطبق — بنك (تعريف PPOP مش متاح)',fvnofv:'مفيش قيمة عادلة محسوبة',opmiss:'الشرط الرابع مش مقروء (ربح تشغيلي ناقص)',none:'مفيش فترة مقارنة مكتملة',block:'مفيش تدهور مؤكد',nobuy:'تدهور مؤكد يمنع الدخول والإضافة'}[why]||'المراجعة مفتوحة'}
 function verdictWord(tk){const x=getRC()[tk],p=position(tk),an=(x&&x.dec)||'—';let t=an;if(p){const tt=TGT(tk);if(isN(tt)&&px(tk)>=tt)t='تقليل'}
  const g=sellGateApply(tk,t);
  const pr=priceReview(tk);
@@ -2614,8 +2656,9 @@ function verdictWord(tk){const x=getRC()[tk],p=position(tk),an=(x&&x.dec)||'—'
 function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an=(x&&x.dec)||'—',v=verdictWord(tk);let t=v.dw||v.t,cls='n',sub='';
  if(v.dw){t=v.dw;cls=(v.dw==='بيع'||v.dw==='تقليل')?'r':(v.dw==='شراء'||v.dw==='تعزيز')?'g':'n';sub=v.note||''}
  else if(v.why==='fv'){t='بيع';cls='r';sub='تدهور مؤكد والسعر '+fmt(px(tk))+' عند القيمة العادلة '+fmt(v.fv?v.fv.value:null)+' أو فوقها'}
- else if(v.why==='fvbelow'){t='مراجعة';cls='am';sub='تدهور مؤكد والسعر '+fmt(px(tk))+' تحت القيمة العادلة '+fmt(v.fv?v.fv.value:null)+' — مراجعة بقرار مكتوب'}
- else if(v.why==='fvold'){t='مراجعة';cls='am';sub='قيمة عادلة قديمة'+(v.fv&&v.fv.asOf?' (محسوبة على '+DMY(v.fv.asOf)+')':'')+' — القرار مؤجل لحد ما تتحسب على أحدث فترة'}
+ else if(v.why==='fvbelow'){t=v.v||'بيع';cls='r';sub='السعر '+fmt(px(tk))+' تحت القيمة العادلة '+fmt(v.fv?v.fv.value:null)+' — القيمة العادلة تعليم مش فيتو'}
+ else if(v.why==='fvoldexit'){sub='قيمة عادلة قديمة'+(v.fv&&v.fv.asOf?' (محسوبة على '+DMY(v.fv.asOf)+')':' (تاريخها مش معروف)')+' — غير منطبق، والقرار زي ما هو'}
+ else if(v.why==='bankna'){sub=(v.gate&&v.gate.note?v.gate.note.replace(/^ · /,''):'غير منطبق — بنك')}
  else if(v.why==='fvnofv'){t='مراجعة';cls='am';sub='مفيش قيمة عادلة محسوبة — القرار مؤجل'}
  else if(v.why==='price'){t='مراجعة';cls='am';sub=v.pr&&v.pr.reasons?v.pr.reasons.map(r=>r.txt).join(' · '):''}
  else if(v.why==='opmiss'){t='مراجعة';cls='am';sub=(v.gate&&v.gate.note?v.gate.note.replace(/^ · /,''):'مفيش ربح تشغيلي 9 شهور — مراجعة مش بيع')}
