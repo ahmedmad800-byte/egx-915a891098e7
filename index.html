@@ -1220,6 +1220,11 @@ function opLineMismatch(a,b){const A=opLineOf(a).op_line,B=opLineOf(b).op_line;r
    الاسم المعروض منه، مش من خانة مبرشر (AMOC 2026-06-30 = نصف سنة مالية، مش 2Q). */
 function pBasis(tk,pe){try{const r=window.PBASIS&&window.PBASIS.rows;return (r&&r[String(tk)+'|'+String(pe)])||null}catch(e){return null}}
 function pLabel(tk,pe){const b=pBasis(tk,pe);return b?b.period_label:null}
+/* البنود غير المتكررة (قرار 9 ديسمبر 2026 — MFPC 2024-03-31): صف صافيه أكبر من إيراده مقبول
+   لو البنود مفسّرة من المطبوع بند بند، ومرفوض لو مفيش توثيق. الوسم بيتبع الصف، وأي نمو
+   جوه نافذة فيها صف معلّم ممنوع يتعرض كنمو تشغيلي. */
+function nrOf(tk,pe){try{const r=window.NONREC&&window.NONREC.rows;return (r&&r[String(tk)+'|'+String(pe)])||null}catch(e){return null}}
+function nrDocRows(tk){const o=[];try{const r=(window.NONREC&&window.NONREC.rows)||{};Object.keys(r).forEach(k=>{if(r[k]&&r[k].ticker===tk)o.push(r[k])})}catch(e){}return o.sort((a,b)=>a.period_end<b.period_end?-1:1)}
 const _TTMC={};
 function ttmOf(tk){
  if(_TTMC[tk]!==undefined)return _TTMC[tk];
@@ -1236,7 +1241,8 @@ function ttmOf(tk){
  const _imp=p=>{const rv=v(p,'revenue'),ni=v(p,'net_income'),nii=v(p,'gross_profit');
    if(rv==null||ni==null)return false;
    if(_bk)return (nii!=null&&ni>rv+nii)?true:false;
-   return (rv>0&&ni>rv)?true:false};
+   /* مش مستحيل لو البنود مفسّرة من المطبوع — بيتعلّم مش بيتشال (قرار 9 ديسمبر 2026) */
+   return (rv>0&&ni>rv)?!nrOf(tk,p.period_end):false};
  const okRow=p=>p.row_usable!==false&&v(p,'revenue')!=null&&v(p,'revenue')>0&&v(p,'net_income')!=null&&(_bk||v(p,'operating_profit')!=null)&&!_imp(p);
  const mB=(a,b)=>(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7));
  /* TTM = آخر 4 أرباع متجاورة كلها صالحة. ممنوع ربع غير متجاور أو غير صالح جوه الحساب. */
@@ -1255,6 +1261,14 @@ function ttmOf(tk){
  if(prev){rec.pfrom=prev[0].period_end;rec.pto=prev[3].period_end;
   const R=k=>{const a=sum(ttm,k),b=sum(prev,k);return b?a/b-1:null};
   rec.rev=R('revenue');rec.op=R('operating_profit');rec.ni=R('net_income')}
+ /* وسم البند غير المتكرر على النافذة */
+ const _nrk=e=>!!nrOf(tk,e);
+ rec.nrRows=ttm.map(p=>p.period_end).filter(_nrk);
+ rec.nrPrev=prev?prev.map(p=>p.period_end).filter(_nrk):[];
+ if(rec.nrRows.length||rec.nrPrev.length){
+   rec.nrNote='فيه بند غير متكرر جوه النافذة — النمو مش تشغيلي';
+   rec.nrWhy=(rec.nrRows.concat(rec.nrPrev)).map(e=>{const x=nrOf(tk,e);return x?x.reason:''}).filter(Boolean);
+ }
  const latest=allps.length?allps[allps.length-1].period_end:rec.to;
  /* القدم = عدد الأعمدة المطبوعة الأحدث من نهاية النافذة، مش فرق شهور (قرار 9 ديسمبر 2026). */
  rec.gapQuarters=allps.filter(p=>p.period_end>rec.to).length;
@@ -1269,7 +1283,7 @@ function qRead(tk){
  const _bad0=p=>{const rv=_rv0(p),ni=((p.key_items||{}).net_income||{}).value;
    if(typeof rv!=='number'||typeof ni!=='number')return false;
    if(rv<=0)return true;
-   return isBankT(tk)?false:(ni>rv)};
+   return isBankT(tk)?false:(ni>rv&&!nrOf(tk,p.period_end))};
  const ps=Q.periods.filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&!_bad0(p)).slice().sort((a,b)=>a.period_end<b.period_end?-1:1);
  if(!ps.length)return {na:true,why:'مفيش أرباع 3 شهور'};
  const q=ps[ps.length-1],idx=ps.indexOf(q),prev=idx>0?ps[idx-1]:null;
@@ -1379,6 +1393,18 @@ function qNetGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
  const head='<b>الربح مش من التشغيل</b> · صافي '+fmt(r.ni,2)+' أعلى من المجمل '+fmt(r.gp,2)+' ('+lab+')';
  return why?('<div style="font-size:11px;margin-top:3px;color:var(--am)">'+head+' · <b>بند غير تشغيلي مسجل</b>: '+L(why)+'</div>')
   :('<div style="font-size:11px;margin-top:3px;color:var(--am)">'+head+' · بنود غير تشغيلية مش مسجلة، ومش إشارة نمو</div>')}
+function nrDocLine(tk){
+ const rows=nrDocRows(tk);
+ if(!rows.length)return '';
+ const dd=x=>String(x).slice(8,10)+'/'+String(x).slice(5,7)+'/'+String(x).slice(0,4);
+ return rows.map(x=>'<div style="margin-top:6px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px">'
+  +'<b style="color:var(--am);font-size:11.5px">'+L('بند غير متكرر موثّق')+' — <bdi dir="ltr" style="unicode-bidi:isolate">'+dd(x.period_end)+'</bdi></b>'
+  +kv('صافي الربح المطبوع',L(fmt(x.ni_printed,2))+' '+L('مليون'))
+  +kv(x.core_item,L((x.core_m>0?'+':'')+fmt(x.core_m,2))+' '+L('مليون'))
+  +kv('الصافي بدون البند',L(fmt(x.ni_ex_nonrec,2))+' '+L('مليون'),'var(--am)')
+  +'<div class="mut" style="font-size:11px;line-height:1.7">'+L(x.reason)+'</div>'
+  +'<div class="mut" style="font-size:10.5px;margin-top:2px"><span style="unicode-bidi:isolate">'+L('المصدر')+'</span>'+' <span style="unicode-bidi:isolate">'+L(x.source)+'</span></div></div>').join('');
+}
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on&&!r.pend)?r:null}catch(e){return null}}
 function _qp(x,d){if(x==null)return'—';const n=d==null?1:d;const r=Number(fmt(x*100,n).replace(/,/g,''));if(!isFinite(r)||Math.abs(r)<Math.pow(10,-n)/2)return fmt(0,n)+'%';return (r>0?'+':'')+fmt(r,n)+'%'}
 /* قرار 9 ديسمبر 2026 (شكوى متكررة: «مش بعرف أقرا العربي مع الأرقام»): أي رقم معاه تسمية عربية
@@ -1416,7 +1442,7 @@ function qLine(tk){
  const _div=(!r.isBank&&isN(r.niC)&&isN(r.opC)&&((r.niC>0&&r.opC<0)||(r.niC<0&&r.opC>0)));
  const _gapPts=(!r.isBank&&isN(r.niC)&&isN(r.opC))?Math.abs((r.niC-r.opC)*100):null;
  const _t=ttmOf(tk);
- const ttmLine=(!_t)?'':(_t.ok?('<div class="mut" style="font-size:11px;margin-top:3px">الأساس: آخر 4 أرباع (TTM) '+L(dd(_t.from))+' ← '+L(dd(_t.to))+(_t.pfrom?(' مقابل '+L(dd(_t.pfrom))+' ← '+L(dd(_t.pto))):'')+': إيراد '+L(_qp(_t.rev))+' · تشغيلي '+L(_qp(_t.op))+' · صافي '+L(_qp(_t.ni))+(_t.staleNote?(' · <b style="color:var(--am)">'+L(_t.staleNote)+'</b>'):'')+'</div>')
+ const ttmLine=(!_t)?'':(_t.ok?('<div class="mut" style="font-size:11px;margin-top:3px">الأساس: آخر 4 أرباع (TTM) '+L(dd(_t.from))+' ← '+L(dd(_t.to))+(_t.pfrom?(' مقابل '+L(dd(_t.pfrom))+' ← '+L(dd(_t.pto))):'')+': إيراد '+L(_qp(_t.rev))+' · تشغيلي '+L(_qp(_t.op))+' · صافي '+L(_qp(_t.ni))+(_t.staleNote?(' · <b style="color:var(--am)">'+L(_t.staleNote)+'</b>'):'')+(_t.nrNote?(' · <b style="color:var(--am)">'+L(_t.nrNote)+'</b>'):'')+'</div>')
   :('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">TTM غير متاح — '+L(_t.why)+' · مفيش إشارة على فترة أقدم بدل الحالية</div>'));
  const divLine=(!r.isBank&&_gapPts!=null)?('<div class="mut" style="font-size:11px;margin-top:3px">صافي الربح '+L(_qp(r.niC))+' · أرباح التشغيل '+L(_qp(r.opC))+' · الفرق '+L(fmt(_gapPts,1))+' نقطة'+(_div?' — <b style="color:var(--am)">اتجاهين مختلفين: الحالة مراجعة مش تدهور ولا نمو</b>':(_gapPts>10?' — نفس الاتجاه، والفرق معروض مش حكم':''))+'</div>'):'';
  const nrReason=r.nrReason||null;
@@ -1461,7 +1487,7 @@ function qLine(tk){
   +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
   +((r.fyEndSrc&&/^assumed/.test(r.fyEndSrc))?('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">سنة مالية مؤكدة من السلسلة التراكمية (نقطة رجوعها) — مش من ترويسة إفصاح، فالتأكيد النهائي لسه مطلوب.</div>'):'')
-  +ttmLine+nonQLine+divLine+nrecLine2+ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+nrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
+  +ttmLine+nrDocLine(tk)+nonQLine+divLine+nrecLine2+ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+nrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
   +'<br><span style="font-size:10.5px">'+(r.stale?((r.nonQ?('مؤقتة: آخر ربع كامل هو '+L(dd(r.period))+'، وأحدث فترة منشورة أساسها مش ربع (مكتوبة فوق). '):('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '))):'')+((r.status==='derived'||r.status==='derived_partial')?'الربع ده محسوب بالطرح من التراكمي، مش رقم مقروء من الإفصاح — بيتبني عليه قرار فاعرف الفرق. ':(r.status==='unavailable'?'الربع ده مش متاح من المصدر: العمود التراكمي نزل، فالطرح غير صالح. الرقم محتاج يتقرأ من الإفصاح نفسه — وده مش خطأ في بيانات الشركة. الفجوة دي مؤقتة ومسجلة، ومش معناها إن الشركة غلط. ':'')+(r.status!=='reported'&&r.status!=='derived'&&r.status!=='derived_partial'&&r.status!=='unavailable'?'الربع مُشتق من الإفصاح التراكمي، فالقراءة مؤقتة. ':''))+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
@@ -2118,12 +2144,26 @@ function finInfo(t){const I=(S.inp||{})[t]||{},m=META[t]||{},gt=growthText(t),se
  ${row('تاريخ القوائم المالية',I.finDate?L(DMY(I.finDate))+(der?' <span class="mut">('+der+')</span>':''):(der?der+' <span class="mut">(تلقائي)</span>':need+lnk))}
  ${row('فترة ربحية السهم (EPS)',I.epsPeriod?I.epsPeriod:(derP?derP+' <span class="mut">(تلقائي)</span>':need+lnk))}
 </div>`}
+/* أي سنة معروضة بتحتوي ربع معلّم «غير متكرر»؟ الشرط: الرقم السنوي المعروض = مجموع أرباع السنة
+   (لو الرقم سنوي مطبوع مش مجموع أرباع، الربع مش جوّاه فمفيش وسم). */
+function nrYearHit(tk,year){
+ const rows=nrDocRows(tk).filter(x=>String(x.period_end).slice(0,4)===String(year));
+ if(!rows.length)return null;
+ const i=FLAB.indexOf(String(year));if(i<0)return null;
+ const ni=finCell(tk,120,i);if(ni==null)return null;
+ const q=((window.QALL||{})[tk]||{}).periods||[];
+ const sum=q.filter(p=>p&&p.months===3&&String(p.period_end).slice(0,4)===String(year))
+   .reduce((a,p)=>a+((((p.key_items||{}).net_income||{}).value)||0),0);
+ if(Math.abs(sum-ni)>0.1)return null;
+ return rows;
+}
+function r0(rows){return rows&&rows.length?rows.reduce((a,x)=>Math.abs(x.core_m)>Math.abs(a.core_m)?x:a,rows[0]).core_m:0}
 function finBars(tk){const yrs=[1,2,3,4,5,6].filter(o=>finCell(tk,120,o)!=null||finCell(tk,137,o)!=null);if(!yrs.length)return '<div class="mut">لا توجد بيانات مالية مسجلة لهذا السهم. <a href="#/more/data/'+tk+'">أضفها من هنا</a></div>';
- const d=yrs.map(o=>({y:FLAB[o],r:finCell(tk,137,o),n:finCell(tk,120,o)})),vals=d.flatMap(x=>[x.r,x.n]).filter(isN),mx=Math.max(1,...vals.map(Math.abs)),W=320,H=170,base=H/2+8,sc=(H/2-26)/mx,bw=Math.min(22,(W/d.length-14)/2),bank=d.every(x=>x.r==null);
+ const d=yrs.map(o=>({y:FLAB[o],r:finCell(tk,137,o),n:finCell(tk,120,o),nr:nrYearHit(tk,FLAB[o])})),vals=d.flatMap(x=>[x.r,x.n]).filter(isN),mx=Math.max(1,...vals.map(Math.abs)),W=320,H=170,base=H/2+8,sc=(H/2-26)/mx,bw=Math.min(22,(W/d.length-14)/2),bank=d.every(x=>x.r==null);
  const f=v=>Math.abs(v)>=1000?fmt(v/1000,1)+'مليار':fmt(v,0)+'م';
  const bar=(x,v,c)=>{if(!isN(v))return '';const h=Math.abs(v)*sc,y=v>=0?base-h:base;return `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(1,h)}" rx="3" fill="${c}"/><text x="${x+bw/2}" y="${v>=0?y-3:y+h+10}" font-size="8" text-anchor="middle" fill="#445">${f(v)}</text>`};
- let g='';d.forEach((x,i)=>{const cx=(i+.5)*W/d.length;g+=bar(cx-bw-1,x.n,x.n>=0?'var(--g)':'var(--r)')+bar(cx+1,x.r,'var(--bl)')+`<text x="${cx}" y="${H+6}" font-size="10" text-anchor="middle" fill="#667">${x.y}</text>`});
- return `<svg viewBox="0 0 ${W} ${H+12}" width="100%" style="direction:ltr"><line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="var(--line)"/>${g}</svg><div class="mut" style="margin-top:4px"><span style="color:var(--g)">■</span> صافي الربح · <span style="color:var(--bl)">■</span> الإيرادات · القيم بالمليون جنيه وفوق 1000 تظهر «مليار»${bank?' · البنك: الإيرادات غير مسجلة، الربح فقط':''}</div>`}
+ let g='';d.forEach((x,i)=>{const cx=(i+.5)*W/d.length;g+=bar(cx-bw-1,x.n,x.n>=0?'var(--g)':'var(--r)')+bar(cx+1,x.r,'var(--bl)')+`<text x="${cx}" y="${H+6}" font-size="10" text-anchor="middle" fill="${x.nr?'var(--am)':'#667'}">${x.y}${x.nr?' *':''}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H+12}" width="100%" style="direction:ltr"><line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="var(--line)"/>${g}</svg><div class="mut" style="margin-top:4px"><span style="color:var(--g)">■</span> صافي الربح · <span style="color:var(--bl)">■</span> الإيرادات · القيم بالمليون جنيه وفوق 1000 تظهر «مليار»${bank?' · البنك: الإيرادات غير مسجلة، الربح فقط':''}</div>${d.filter(x=>x.nr).map(x=>'<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">'+L('فيه بند غير متكرر')+' — <bdi dir="ltr" style="unicode-bidi:isolate">'+x.y+'</bdi></b><div class="mut" style="font-size:11px;line-height:1.7">'+x.nr.map(r=>L(r.reason)).join('<br>')+'</div><div class="mut" style="font-size:10.5px">'+L('صافي سنة ')+L(x.y)+' = '+L(fmt(x.n,2))+' '+L('مليون، منها '+fmt(r0(x.nr),2)+' من ربع واحد.')+'</div></div>').join('')}`}
 function pfBreak(){let div=0,fees=0,real=0;(S.cash||[]).forEach(c=>{if(c&&c.type=='توزيعات')div+=+c.amt||0});
  S.lots.forEach(l=>{const q=Number(l&&l.qty),p=Number(l&&l.price);if(!isFinite(q)||!isFinite(p))return;const g=q*p,b=l.fee!=null?{comm:l.fee,stamp:0}:buyCosts(g);const v=b.comm+b.stamp;if(isFinite(v))fees+=v});
  (S.sells||[]).forEach(x=>{if(!x||typeof x!=='object')return;const q=Number(x.qty),p=Number(x.price),n=Number(x.net),pl=Number(x.pl);if(isFinite(q)&&isFinite(p)&&isFinite(n)){const v=q*p-n;if(isFinite(v))fees+=v}if(isFinite(pl))real+=pl});return {div,fees,real}}
@@ -2339,6 +2379,7 @@ async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fu
   try{const r9=await fetch('p/7720a1c09b6aea13dc735626/bank_metrics.json',{cache:'no-store'});if(r9.ok)window.BANKM=await r9.json()}catch(e9){}
   try{const ra=await fetch('p/7720a1c09b6aea13dc735626/series_status.json',{cache:'no-store'});if(ra.ok)window.SSTAT=await ra.json()}catch(ea){}
   try{const rb=await fetch('p/7720a1c09b6aea13dc735626/period_basis.json',{cache:'no-store'});if(rb.ok)window.PBASIS=await rb.json()}catch(eb){}
+  try{const rn=await fetch('p/7720a1c09b6aea13dc735626/non_recurring.json',{cache:'no-store'});if(rn.ok)window.NONREC=await rn.json()}catch(en){}
   Object.keys(_TTMC).forEach(k=>{delete _TTMC[k]});RC=null;RCkey='';route()}catch(e){}}
 function fundCard(tk){return finTab(tk)}
 function finTab(tk){const M=fundM(tk),s0=ST[tk];

@@ -107,6 +107,42 @@ ok('18 opLine map covers all 32 with 17 printed / 15 composite / 0 unknown (fina
   return ks.length===32&&(c.printed||0)+(c.printed_but_mubasher_deducts_DA||0)===17&&c.composite===15&&!(c.unknown);
 })(),'opLine counts');
 ok('16 ORAS: quarantined rows never raise the flag and are never shown as verified',res.oras.length===0,res.oras);
+/* 19-21 (قرار 9 ديسمبر 2026): البند غير المتكرر الموثّق بيتقبل ويتوسم، وغير الموثّق بيفضل مرفوض،
+   والوسم لازم يتبع الصف جوّه النافذة. MFPC 2024-03-31 هو الحالة المرجعية. */
+ok('19 the documented non-recurring row closes to the printed net income and is accepted with a flag',(function(){
+  const B='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/';
+  const nr=JSON.parse(require('fs').readFileSync(B+'non_recurring.json','utf8'));
+  const r=nr.rows['MFPC|2024-03-31'];if(!r)return false;
+  const s=r.items.reduce((a,i)=>a+i.amount_m,0);
+  const calc=r.op_printed+s-r.printed.tax_zakat;
+  const ttm=JSON.parse(require('fs').readFileSync(B+'ttm.json','utf8'));
+  return Math.abs(calc-r.ni_printed)<0.05&&r.ni_printed>r.revenue_printed
+    &&Math.abs(r.core_m-7850.98)<0.005&&Math.abs(r.ni_ex_nonrec+202.77)<0.005
+    &&!!nr.rows['MFPC|2024-03-31'].reason&&Object.keys(nr.rows).length===1
+    &&ttm.nonrec_documented.join(',')==='MFPC|2024-03-31';
+})(),'nonrec row');
+ok('20 undocumented net>revenue rows stay rejected (BONY, AMIA) and no window uses them',(function(){
+  const B='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/';
+  const nr=JSON.parse(require('fs').readFileSync(B+'non_recurring.json','utf8'));
+  const ttm=JSON.parse(require('fs').readFileSync(B+'ttm.json','utf8'));
+  const tk=nr.rejected_undocumented.map(x=>x.ticker).filter((v,i,a)=>a.indexOf(v)===i).sort().join(',');
+  const bony=ttm.tickers.BONY;
+  return tk==='AMIA,BONY'&&nr.rejected_undocumented.length===6
+    &&(!bony||bony.state==='unavailable')&&ttm.counter.current===25&&ttm.counter.stale===6&&ttm.counter.no_window===1;
+})(),'undocumented rows');
+ok('21 the non-recurring flag follows the row: MFPC window does not contain 2024-03-31 and says so',(function(){
+  const B='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/';
+  const ttm=JSON.parse(require('fs').readFileSync(B+'ttm.json','utf8'));
+  const m=ttm.tickers.MFPC;
+  if(!m||m.state!=='ok')return false;
+  if(m.ttm_from!=='2025-12-31'||m.ttm_to!=='2026-09-30')return false;
+  if((m.nonrec_rows||[]).length||(m.nonrec_prev||[]).length)return false;
+  /* أي صف موثّق لازم يكون متوسم لو دخل نافذة، وأي صف مش ربع ممنوع يدخل */
+  return Object.keys(ttm.tickers).every(t=>{const r=ttm.tickers[t];
+    const w=[r.ttm_from,r.ttm_to,r.prev_from,r.prev_to].filter(Boolean);
+    const hit=w.filter(e=>e==='2024-03-31'&&t==='MFPC');
+    return hit.every(e=>(r.nonrec_rows||[]).concat(r.nonrec_prev||[]).indexOf(e)>=0)});
+})(),'flag follows row');
  console.log('\n'+pass+' passed, '+fails+' failed');
  process.exit(fails?1:0);
 })();

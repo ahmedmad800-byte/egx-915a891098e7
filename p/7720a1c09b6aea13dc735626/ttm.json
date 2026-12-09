@@ -22,6 +22,8 @@
    "revenue_chg": 27.1,
    "op_chg": null,
    "ni_chg": 26.5,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -45,6 +47,8 @@
    "revenue_chg": 8.1,
    "op_chg": 25.6,
    "ni_chg": 49.7,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 1,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
@@ -68,6 +72,8 @@
    "revenue_chg": 11.4,
    "op_chg": -48.3,
    "ni_chg": -12.4,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 1,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
@@ -91,6 +97,8 @@
    "revenue_chg": 20.1,
    "op_chg": 32.9,
    "ni_chg": 36.0,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -121,6 +129,8 @@
    "revenue_chg": 11.2,
    "op_chg": 35.4,
    "ni_chg": 38.8,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 4,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
@@ -144,6 +154,8 @@
    "revenue_chg": 28.9,
    "op_chg": -13.0,
    "ni_chg": -31.2,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -159,6 +171,8 @@
    "revenue_ttm": 2517.82,
    "ni_ttm": 552.54,
    "op_ttm": 750.31,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -182,6 +196,8 @@
    "revenue_chg": 35.5,
    "op_chg": 54.8,
    "ni_chg": 75.9,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -205,6 +221,8 @@
    "revenue_chg": 20.2,
    "op_chg": 29.6,
    "ni_chg": 45.0,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -228,6 +246,8 @@
    "revenue_chg": 23.1,
    "op_chg": 31.8,
    "ni_chg": 52.1,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -251,6 +271,8 @@
    "revenue_chg": 20.2,
    "op_chg": 41.5,
    "ni_chg": 62.6,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -275,6 +297,8 @@
    "revenue_chg": 18.2,
    "op_chg": null,
    "ni_chg": 66.1,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -298,6 +322,8 @@
    "revenue_chg": 22.6,
    "op_chg": -14.5,
    "ni_chg": 38.4,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -321,6 +347,8 @@
    "revenue_chg": 26.3,
    "op_chg": 46.9,
    "ni_chg": 70.4,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -344,6 +372,8 @@
    "revenue_chg": 17.4,
    "op_chg": -27.3,
    "ni_chg": -61.7,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 1,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
@@ -367,6 +397,8 @@
    "revenue_chg": 25.2,
    "op_chg": 60.7,
    "ni_chg": 68.7,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -390,6 +422,8 @@
    "revenue_chg": 41.6,
    "op_chg": 42.4,
    "ni_chg": 37.9,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -413,6 +447,8 @@
    "revenue_chg": -16.1,
    "op_chg": -5.1,
    "ni_chg": -16.3,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 3,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
@@ -436,6 +472,8 @@
    "revenue_chg": 36.2,
    "op_chg": 27.5,
    "ni_chg": 37.8,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 1,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
@@ -451,6 +489,8 @@
    "revenue_ttm": 23771.06,
    "ni_ttm": 1267.91,
    "op_ttm": 1358.42,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -474,6 +514,8 @@
    "revenue_chg": 16.8,
    "op_chg": 20.6,
    "ni_chg": 2.6,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -489,6 +531,8 @@
    "revenue_ttm": 7512.1,
    "ni_ttm": 284.5,
    "op_ttm": 435.3,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -512,6 +556,8 @@
    "revenue_chg": 7.2,
    "op_chg": 21.8,
    "ni_chg": 53.6,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -535,6 +581,8 @@
    "revenue_chg": 26.1,
    "op_chg": 4.8,
    "ni_chg": 1.1,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -558,6 +606,8 @@
    "revenue_chg": -0.9,
    "op_chg": -55.7,
    "ni_chg": -32.8,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -573,6 +623,8 @@
    "revenue_ttm": 3434.84,
    "ni_ttm": 346.22,
    "op_ttm": 766.97,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -596,6 +648,8 @@
    "revenue_chg": 11.5,
    "op_chg": 7.9,
    "ni_chg": -12.0,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -620,6 +674,8 @@
    "revenue_chg": 14.5,
    "op_chg": null,
    "ni_chg": 7.1,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -635,6 +691,8 @@
    "revenue_ttm": 344373.99,
    "ni_ttm": 19952.84,
    "op_ttm": 32065.27,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -658,6 +716,8 @@
    "revenue_chg": 35.3,
    "op_chg": 72.0,
    "ni_chg": 5.3,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -681,6 +741,8 @@
    "revenue_chg": -21.5,
    "op_chg": -3.9,
    "ni_chg": -46.1,
+   "nonrec_rows": [],
+   "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -692,6 +754,48 @@
   "unavailable": 1
  },
  "period_basis_rule": "صف أساسه ≠ 3m (6m/12m/2q) ممنوع جوّه نافذة TTM حتى لو مطبوع وسليم — period_basis.json",
+ "nonrec_rule": "صف فيه صافي ربح أكبر من الإيراد: مقبول ومعلّم non_recurring لو البنود مفسّرة من المطبوع بند بند وبتجمّع للصافي؛ ومرفوض لو مفيش تفسير موثّق. الوسم بيتبع الصف نفسه، والنمو اللي بيستخدمه ممنوع يتعرض كنمو تشغيلي.",
+ "nonrec_documented": [
+  "MFPC|2024-03-31"
+ ],
+ "nonrec_rejected_undocumented": [
+  {
+   "ticker": "AMIA",
+   "period_end": "2019-09-30",
+   "revenue": 13.45,
+   "net_income": 16.01
+  },
+  {
+   "ticker": "BONY",
+   "period_end": "2025-03-31",
+   "revenue": 179.86,
+   "net_income": 417.05
+  },
+  {
+   "ticker": "BONY",
+   "period_end": "2025-06-30",
+   "revenue": 199.41,
+   "net_income": 608.83
+  },
+  {
+   "ticker": "BONY",
+   "period_end": "2025-12-31",
+   "revenue": 856.27,
+   "net_income": 2001.36
+  },
+  {
+   "ticker": "BONY",
+   "period_end": "2026-03-31",
+   "revenue": 370.41,
+   "net_income": 593.35
+  },
+  {
+   "ticker": "BONY",
+   "period_end": "2026-06-30",
+   "revenue": 234.88,
+   "net_income": 448.89
+  }
+ ],
  "counter": {
   "current": 25,
   "stale": 6,

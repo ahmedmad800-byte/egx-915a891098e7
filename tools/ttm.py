@@ -14,6 +14,10 @@ G = json.load(open(os.path.join(BASE, 'quarter_gate.json'), encoding='utf-8'))
 # أساس الفترة (قرار 9 ديسمبر 2026): صف مطبوع أساسه 6m/12m/2q صحيح في نفسه، وممنوع جوّه نافذة TTM.
 PB = json.load(open(os.path.join(BASE, 'period_basis.json'), encoding='utf-8'))
 NONQ = PB['rows']
+# البنود غير المتكررة الموثّقة (قرار 9 ديسمبر 2026 — MFPC 2024-03-31):
+# صف صافيه أكبر من إيراده مقبول لو البنود مفسّرة من المطبوع بند بند؛ وغير كده مرفوض.
+NR = json.load(open(os.path.join(BASE, 'non_recurring.json'), encoding='utf-8'))
+NRROWS = set(NR['rows'].keys())
 # البنوك (قرار 9 ديسمبر 2026): مفيش عندها «ربح تشغيلي» أصلًا — قائمتها عائد وتكلفة أوعية ومصروفات.
 # النافذة بتتقدم على صافي دخل العائد (gross_profit عند مبرشر) والصافي، والهامش التشغيلي «غير منطبق».
 _MK = json.load(open(os.path.join(BASE, 'market.json'), encoding='utf-8'))
@@ -60,7 +64,8 @@ def ok_row(p, T=None):
         if _nii is not None and _ni is not None and _rv is not None and _ni > (_rv + _nii):
             return False
     elif _rv is not None and _ni is not None and _rv > 0 and _ni > _rv:
-        return False
+        # استثناء موثّق: البنود مفسّرة من المطبوع برقمها ⇒ الصف مقبول ومعلّم
+        return (str(T) + '|' + str(p.get('period_end'))) in NRROWS
     return True
 
 def months_between(a, b):
@@ -122,6 +127,17 @@ for t, o in Q.items():
             rec[k + '_chg'] = round((a / b - 1) * 100, 1) if b else None
     # علامة «قديمة» (قرار 9 ديسمبر 2026): عدد الأعمدة المطبوعة الأحدث من نهاية النافذة —
     # مش فرق شهور، لأن العمود المطبوع ممكن يكون 6 شهور أو ربعين. ده اللي بيخلي AMOC «ربع» وCIRA «4 أرباع».
+    # وسم البند غير المتكرر على النافذة (قرار 9 ديسمبر 2026): أي نمو أو مستوى جوه نافذة
+    # فيها صف موثّق غير متكرر ممنوع يتعرض كنمو تشغيلي.
+    _nr = [p['period_end'] for p in ttm if (str(t) + '|' + str(p['period_end'])) in NRROWS]
+    _nrp = [p['period_end'] for p in prev] if prev else []
+    _nrp = [e for e in _nrp if (str(t) + '|' + str(e)) in NRROWS]
+    rec['nonrec_rows'] = _nr
+    rec['nonrec_prev'] = _nrp
+    if _nr or _nrp:
+        _why = [NR['rows'][str(t) + '|' + e]['reason'] for e in (_nr + _nrp)]
+        rec['nonrec_note'] = 'فيه بند غير متكرر جوه النافذة — النمو مش تشغيلي'
+        rec['nonrec_why'] = _why
     gap_quarters = sum(1 for e in ends if e > rec['ttm_to'])
     rec['stale_quarters'] = gap_quarters
     rec['stale'] = gap_quarters >= 1
@@ -139,6 +155,28 @@ for t, rec in out['tickers'].items():
             bad.append((t, k, pe))
 if bad:
     raise SystemExit('FAIL: نافذة TTM فيها صف مش ربع: %r' % (bad,))
+# فحص الوسم: كل صف موثّق لازم يكون مقبول فعلاً، وكل صف «صافي > إيراد» غير موثّق لازم يكون مرفوض
+_doc_missing, _undoc_pass = [], []
+for t, o in Q.items():
+    if str(t).startswith('__'):
+        continue
+    for p in (o.get('periods') or []):
+        if p.get('months') != 3:
+            continue
+        key = str(t) + '|' + str(p.get('period_end'))
+        _rv, _ni = qval(p, 'revenue'), qval(p, 'net_income')
+        _hit = (_rv is not None and _ni is not None and _rv > 0 and _ni > _rv and t not in BANKS)
+        if key in NRROWS and not ok_row(p, t):
+            _doc_missing.append(key)
+        if _hit and key not in NRROWS and ok_row(p, t):
+            _undoc_pass.append(key)
+if _doc_missing:
+    raise SystemExit('FAIL: صف موثّق غير متكرر ومش مقبول: %r' % (_doc_missing,))
+if _undoc_pass:
+    raise SystemExit('FAIL: صف «صافي > إيراد» من غير توثيق وعدّى الحارس: %r' % (_undoc_pass,))
+out['nonrec_rule'] = NR['rule']
+out['nonrec_documented'] = sorted(NRROWS)
+out['nonrec_rejected_undocumented'] = NR['rejected_undocumented']
 # فحص: مفيش إيراد سالب ولا صفر دخل أي نافذة
 neg = []
 for t, rec in out['tickers'].items():
