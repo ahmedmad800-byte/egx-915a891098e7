@@ -97,7 +97,7 @@
    ]
   },
   "CLHO": {
-   "status": "verified_with_explained_diff",
+   "status": "unexplained_diff",
    "checks": [
     {
      "fy": "FY2025",
@@ -160,7 +160,7 @@
      "printed": 3595.3,
      "diff": -0.01,
      "state": "match",
-     "reason": "discontinued: 2023 فيها نشاط متوقف (خسارة 4.26م)؛ المقارنة على المستمر"
+     "reason": null
     },
     {
      "fy": "FY2023",
@@ -168,8 +168,8 @@
      "sum": 1361.02,
      "printed": 1208.62,
      "diff": 152.4,
-     "state": "explained",
-     "reason": "discontinued: 2023 فيها نشاط متوقف (خسارة 4.26م)؛ المقارنة على المستمر"
+     "state": "unexplained",
+     "reason": null
     },
     {
      "fy": "FY2023",
@@ -178,7 +178,7 @@
      "printed": 418.18,
      "diff": 0.0,
      "state": "match",
-     "reason": "discontinued: 2023 فيها نشاط متوقف (خسارة 4.26م)؛ المقارنة على المستمر"
+     "reason": null
     }
    ],
    "anomalies": []
