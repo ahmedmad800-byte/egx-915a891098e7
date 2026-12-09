@@ -1175,6 +1175,59 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
  const revOK=out.rev!=null&&out.rev>0;
  out.state=revOK&&!out.breaks.length?(out.review.length?'review':'met'):(out.rev==null?'unknown':'failed');
  return out}
+/* ===== قراءتين لكل سهم (قرار أحمد، 9 ديسمبر 2026) =====
+   الفترة الأطول المتاحة (9 شهور أو سنة) = «حالة الشركة»، وهي اللي بتشغّل الخمس شروط بتاعة البيع زي ما هي.
+   آخر ربع مقابل نفس الربع من السنة اللي فاتت = «الاتجاه».
+   فلاج «انقلاب في آخر ربع» = الربح التشغيلي نازل 25% أو أكتر، والهامش (مجمل أو تشغيلي) مضغوط 20% أو أكتر،
+   والإيراد مش نازل. صافي الربح مش داخل في الشرط. الفلاج بيفتح مراجعة معلّمة، مش بيع، ومش بيغيّر الخمس شروط. */
+const QF={op:-0.25,margin:-0.20};
+const RGN={px:'السعر مقابل المتوسط',f:'الشرط المالي',v:'خصم القيمة العادلة',r:'سبب النزول',size:'حجم المركز/الكاش',alt:'بديل أعلى'};
+function qRead(tk){
+ const Q=window.QALL&&window.QALL[tk];
+ if(!Q||!Q.periods)return {na:true,why:'مفيش بيانات ربعية للسهم'};
+ const ps=Q.periods.filter(p=>p&&p.months===3&&p.period_end).slice().sort((a,b)=>a.period_end<b.period_end?-1:1);
+ if(!ps.length)return {na:true,why:'مفيش أرباع 3 شهور'};
+ const q=ps[ps.length-1],idx=ps.indexOf(q),prev=idx>0?ps[idx-1]:null;
+ const y=String(q.period_end).slice(0,4),md=String(q.period_end).slice(4);
+ const ly=ps.find(p=>p.period_end===(String(+y-1)+md))||null;
+ const V=(p,k)=>{const it=p&&p.key_items&&p.key_items[k];return (it&&isN(it.value))?it.value:null};
+ const CU=(p,k)=>{const it=p&&p.key_items&&p.key_items[k];return (it&&isN(it.cumulative_to_period))?it.cumulative_to_period:null};
+ const CB=(p,k)=>{const it=p&&p.key_items&&p.key_items[k];return (it&&isN(it.cumulative_before_period))?it.cumulative_before_period:null};
+ const rev=V(q,'revenue'),gp=V(q,'gross_profit'),op=V(q,'operating_profit'),ni=V(q,'net_income');
+ const revL=V(ly,'revenue'),gpL=V(ly,'gross_profit'),opL=V(ly,'operating_profit'),niL=V(ly,'net_income');
+ const drop=['revenue','gross_profit','operating_profit'].filter(k=>{const c=CU(q,k),b=CB(q,k);return c!=null&&b!=null&&c<b});
+ const defect=(rev!=null&&rev<0)||drop.length>0;
+ const pct=(a,b)=>(a==null||b==null||b<=0)?null:a/b-1;
+ const revC=pct(rev,revL),opC=pct(op,opL),niC=pct(ni,niL);
+ const gmQ=(gp!=null&&rev)?gp/rev:null,gmL=(gpL!=null&&revL)?gpL/revL:null;
+ const omQ=(op!=null&&rev)?op/rev:null,omL=(opL!=null&&revL)?opL/revL:null;
+ const gmC=(gmQ!=null&&gmL&&gmL>0)?gmQ/gmL-1:null,omC=(omQ!=null&&omL&&omL>0)?omQ/omL-1:null;
+ const qn=Math.ceil(+md.slice(1,3)/3);
+ const lab=qn+'Q-'+y+(ly?(' مقابل '+qn+'Q-'+(+y-1)):'');
+ const on=!defect&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&((gmC!=null&&gmC<=QF.margin)||(omC!=null&&omC<=QF.margin));
+ return {na:false,lab,period:q.period_end,status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
+  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,on};
+}
+function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on)?r:null}catch(e){return null}}
+function _qp(x,d){return x==null?'—':((x>=0?'+':'')+fmt(x*100,d==null?1:d)+'%')}
+function _qm(x){return x==null?'—':fmt(x*100,1)+'%'}
+function qLine(tk){
+ const r=qRead(tk);
+ if(r.na)return '';
+ const wrap=t=>'<div style="margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.85">'+t+'</div></div>';
+ if(r.defect){const k=r.drop[0]||'revenue';const nm={revenue:'الإيراد',gross_profit:'مجمل الربح',operating_profit:'التشغيلي'}[k];
+  return wrap('<b style="color:var(--am)">آخر ربع ('+L(r.lab)+'): بيانات الربع متعارضة</b> — التراكمي في '+L(nm)+' نزل عن الربع اللي قبله، فالفرق بيطلع سالب. مفيش نسبة ولا فلاج من الربع ده، والمصدر أو التحويل محتاج تصحيح.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');}
+ if(!r.ly)return wrap('<b>آخر ربع ('+L(r.lab)+')</b>: مفيش ربع موازي في السنة اللي فاتت، فمفيش قراءة اتجاه.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');
+ const fl=r.on?' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب في آخر ربع</span>':'';
+ const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+') · التشغيلي '+L(_qp(r.opC))+' · صافي الربح '+L(_qp(r.niC))
+  +'<br><span style="font-size:10.5px">قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش'+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
+ return wrap(t);
+}
+function qFlagLine(tk){const r=qFlag(tk);if(!r)return '';
+ return '<div style="margin:6px 0;padding:9px;border:1px solid var(--am);border-radius:10px"><b class="am">مراجعة معلّمة: انقلاب في آخر ربع</b>'
+ +'<div class="mut" style="font-size:11.5px;line-height:1.75;margin-top:3px">'+L(r.lab)+': التشغيلي '+L(_qp(r.opC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+') · الإيراد '+L(_qp(r.revC))+' · صافي الربح '+L(_qp(r.niC))+'</div>'
+ +'<div class="mut" style="font-size:10.5px;line-height:1.6;margin-top:3px">علامة اتجاه، مش بيع، ومش بتغيّر الخمس شروط. الفترة الأطول (حالة الشركة) هي اللي بتشغّلها زي ما هي.</div></div>';
+}
 function addZone(tk,ctx){
  const p=position(tk);
  if(!p||!isN(p.avgNet)||!(p.avgNet>0))return {na:true,ok:false};
@@ -1209,7 +1262,7 @@ function addZoneRC(tk){const x=getRC()[tk]||{};return addZone(tk,{atr:x.tc&&x.tc
    كل شاشة بتعرض تعزيز (كارت الخطة، شروط التعزيز، الاقتراح، تنبيه النزلة) لازم تمر من هنا. */
 function reinfGate(tk){
  const az=addZoneRC(tk);
- if(!az||az.na)return {az:az||null,ok:false,closed:true,hidePrice:true,price:null,code:'na',why:'مفيش مركز في السهم'};
+ if(!az||az.na)return {az:az||null,ok:false,closed:true,show:false,hidePrice:true,price:null,code:'na',why:'مفيش مركز في السهم'};
  const x=getRC()[tk]||{},dec=x.dec,f=az.fund||{};
  const num=(()=>{const o=[];
   if(f.state==='failed'){if(f.breaks&&f.breaks.length)o.push.apply(o,f.breaks);else o.push('الإيرادات '+(f.rev!=null?fmt(f.rev*100,1)+'%':'مش متاحة من آخر إفصاح'))}
@@ -1220,17 +1273,17 @@ function reinfGate(tk){
  const recoCut=!!(reco&&(reco.v==='تقليل'||reco.v==='خروج'));
  if(reduced||recoCut){
   const dl=reduced?('القرار الشغال على السهم '+(dec==='بيع'?'بيع':'تقليل')):('توصية المراجعة '+(reco.v==='خروج'?'خروج':'تقليل')+(reco.why&&reco.why[0]?' — '+reco.why[0]:''));
-  return {az,ok:false,closed:true,hidePrice:true,price:null,code:'dec',
+  return {az,ok:false,closed:true,show:false,hidePrice:true,price:null,code:'dec',
    why:'مش مطروح — '+dl+(num?' · مقفول ماليًا: '+num:'')};
  }
- if(x.lv&&x.lv.flag==='نعم')return {az,ok:false,closed:true,hidePrice:false,price:az.top,code:'flag',why:'مقفول: في علم خطر جوهري على الشركة'+(num?' · '+num:'')};
- if(f.state!=='met')return {az,ok:false,closed:true,hidePrice:false,price:az.top,
+ if(x.lv&&x.lv.flag==='نعم')return {az,ok:false,closed:true,show:false,hidePrice:false,price:az.top,code:'flag',why:'مقفول: في علم خطر جوهري على الشركة'+(num?' · '+num:'')};
+ if(f.state!=='met')return {az,ok:false,closed:true,show:false,hidePrice:false,price:az.top,
   code:(f.state==='failed'?'fund':(f.state==='review'?'deter':'fundunk')),
   why:'مقفول: '+(num||'الشرط المالي مش متحقق')};
- if(az.state==='review')return {az,ok:false,closed:true,hidePrice:false,price:az.top,code:'zone',why:'السعر عند الدعم القوي — التعزيز متوقف والمراجعة مطلوبة'};
- if(az.state==='broken')return {az,ok:false,closed:true,hidePrice:false,price:az.top,code:'zone',why:'كسر مؤكد تحت المنطقة'};
- if(az.state==='above')return {az,ok:false,closed:true,hidePrice:false,price:az.top,code:'zone',why:'السعر فوق المنطقة'};
- return {az,ok:!!az.ok,closed:!az.ok,hidePrice:false,price:az.top,code:az.ok?'open':'closed',why:az.ok?'':'التعزيز مش متحقق'};
+ if(az.state==='review')return {az,ok:false,closed:true,show:false,hidePrice:false,price:az.top,code:'zone',why:'السعر عند الدعم القوي — التعزيز متوقف والمراجعة مطلوبة'};
+ if(az.state==='broken')return {az,ok:false,closed:true,show:false,hidePrice:false,price:az.top,code:'zone',why:'كسر مؤكد تحت المنطقة'};
+ if(az.state==='above')return {az,ok:false,closed:true,show:false,hidePrice:false,price:az.top,code:'zone',why:'السعر فوق المنطقة'};
+ return {az,ok:!!az.ok,closed:!az.ok,show:!!az.ok,hidePrice:false,price:az.top,code:az.ok?'open':'closed',why:az.ok?'':'التعزيز مش متحقق'};
 }
 function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',prov=false,provD=null,fb=false;
  const ss=supportStop(tk),price=px(tk);
@@ -1402,9 +1455,11 @@ function holdVsSwitch(tk){const rc=getRC(),p=position(tk);if(!p)return null;cons
  return {upW,upA,net:(upA==null||upW==null)?null:upA-upW,cash,to:y}}
 
 function reviewListCard(){const rows=owned().map(t=>[t,priceReview(t),revOpen(t),revDec(t)]).filter(r=>r[1].need||r[2].active||r[3].length);
- if(!rows.length)return '';
+ const qf=owned().filter(t=>qFlag(t));
+ if(!rows.length&&!qf.length)return '';
  const miss=rows.filter(r=>r[2].active&&(r[2].missing||r[2].reopened)).length;
  return `<div class="card"><div class="h">مراجعة مطلوبة <span class="chip" style="background:var(--r);color:#fff">${rows.length}</span>${miss?`<span class="chip" style="background:var(--am);color:#fff;margin-inline-start:6px">بلا قرار ${miss}</span>`:''}</div>
+ ${qf.length?'<div style="margin:2px 0 8px;padding:8px;border:1px solid var(--am);border-radius:10px"><b class="am">مراجعة معلّمة: انقلاب في آخر ربع</b><div class="mut" style="font-size:11.5px;line-height:1.7">'+L(qf.join(' · '))+' — علامة اتجاه، مش بيع، ومش بتغيّر الخمس شروط.</div></div>':''}
  <div class="mut">مراجعة إلزامية عند خسارة ${fmt(REV_LOSS_EGP,0)} ج.م على المركز أو هبوط ${REV_DROP_PCT}% تحت متوسط التكلفة بعد التوزيعات أو كسر مؤكد بالإغلاق. البنود الستة والقرار من صفحة السهم.</div>
  ${rows.map(([t,pr,ro,hist])=>{const r=revState(t),done=r.q.filter(Boolean).length;
   const st=ro.active?(ro.missing?`<b style="color:var(--r)">بلا قرار من ${L(DMY(ro.start))} — ناقصة</b>${ro.overdue?` <span class="chip" style="background:var(--r);color:#fff">متأخرة ${ro.sess} جلسة</span>`:''}`:(ro.reopened?`<b style="color:var(--am)">مراجعة جديدة مطلوبة</b>`:`آخر قرار ${L(REV_STATUS[ro.dec.status])} · ${L(DMY(ro.dec.at))}${ro.dec.next?' · الجاية '+L(DMY(ro.dec.next)):''}`)):(hist.length?`آخر قرار ${L(REV_STATUS[hist[hist.length-1].status])} · ${L(DMY(hist[hist.length-1].at))}`:'');
@@ -1466,10 +1521,10 @@ function reviewLevel(tk){const c=stopCalc(tk),so=storedStop(tk),cv=isN(c.v)?c.v:
 function reviewLevelLine(tk){const r=reviewLevel(tk);
  if(r.noLevel)return `<div style="font-size:12px;line-height:1.7;margin:6px 0;padding:8px;border:1px solid var(--am);border-radius:10px"><b>مفيش مستوى</b> — السهم عند أدنى إغلاق في 6 شهور. مفيش رقم دعم بيتعرض هنا كأنه مستوى.</div>`;
  return `<div style="font-size:12px;line-height:1.7;margin:6px 0;padding:8px;border:1px solid var(--line);border-radius:10px">مستوى المراجعة: <b>${L(fmt(r.v))}</b> · إغلاق مؤكد تحته = مراجعة بقرار مكتوب</div>`}
-function reviewCard(tk){const e=execAction(tk);const _pr=priceReview(tk),_ro=revOpen(tk),_hist=revDec(tk);const _vw=verdictWord(tk),_fvw=!!(_vw&&/^fv/.test(_vw.why||'')),_sig=sigClass(tk);if(!(e&&e.cls==='warn')&&!_pr.need&&!_hist.length)return '';const r=revState(tk),v=revVerdict(tk,r.q),LN=revLines(tk),h=holdVsSwitch(tk),f=x=>x==null?'—':fmt(x*100,1)+'%';
+function reviewCard(tk){const e=execAction(tk);const _pr=priceReview(tk),_ro=revOpen(tk),_hist=revDec(tk);const _vw=verdictWord(tk),_fvw=!!(_vw&&/^fv/.test(_vw.why||'')),_sig=sigClass(tk);if(!(e&&e.cls==='warn')&&!_pr.need&&!_hist.length&&!qFlag(tk))return '';const r=revState(tk),v=revVerdict(tk,r.q),LN=revLines(tk),h=holdVsSwitch(tk),f=x=>x==null?'—':fmt(x*100,1)+'%';
  return `<div class="card" id="reviewCard" style="border:1px solid var(--am)"><div class="h"><span>المراجعة الإلزامية</span><span class="chip" style="background:var(--${v.cls});color:#fff">${L(v.t)}</span></div>
  <div style="border:1px solid var(--line);border-radius:10px;padding:9px;margin:6px 0 10px"><div style="font-size:12px;line-height:1.6">${L(v.why)}</div><div class="mut" style="font-size:11.5px;margin-top:4px">${L('الرقم الحاكم')}: <b style="color:var(--ink)">${L(v.num)}</b></div></div>
- ${reviewLevelLine(tk)}<div class="mut" style="font-size:11.5px">البنود الستة متجاوب عليها من بيانات التطبيق. علّم على أي بند لو شايف غير كده، والنتيجة تتغير لوحدها.</div>
+ ${reviewLevelLine(tk)}${qFlagLine(tk)}<div class="mut" style="font-size:11.5px">البنود الستة متجاوب عليها من بيانات التطبيق. علّم على أي بند لو شايف غير كده، والنتيجة تتغير لوحدها.</div>
  ${REVIEW_Q.map((q,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:flex-start"><input id="rv_${tk}_${i}" type="checkbox" ${r.q[i]?'checked':''} onchange="revTgl('${tk}',${i})" style="width:18px;height:18px;min-width:18px;flex:0 0 18px;margin:2px 0 0"><label for="rv_${tk}_${i}" style="flex:1 1 0;min-width:0;width:auto;font-size:13px;line-height:1.5;color:var(--ink);text-align:right">${L(q)}</label></div><div class="mut" style="font-size:11.5px;line-height:1.65;margin-top:4px;padding-inline-start:26px">${L(LN[i]||'مش متاح من بيانات التطبيق')}</div></div>`).join('')}
  ${r.d?'<div class="mut" style="margin-top:6px">'+L('عدّلت البنود يوم ')+DMY(r.d)+'</div>':''}
  <div class="h" style="font-size:13px;margin-top:10px">الزيادة في السهم مقابل بديل بالكاش الجديد</div>
@@ -1969,7 +2024,8 @@ function attnCard(){const o=owned(),T=totals(),cap=(cfg().capStock||30),a=[],R=g
 
 /* ===== بيانات مالية إضافية (fundamentals.json) ===== */
 window.FUND=null;
-async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fundamentals.json',{cache:'no-store'});if(!r.ok)return;window.FUND=await r.json();try{const r2=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2025.json',{cache:'no-store'});if(r2.ok)window.CMP9M=await r2.json()}catch(e2){}try{const r3=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2026.json',{cache:'no-store'});if(r3.ok)window.CMP9M26=await r3.json()}catch(e3){}try{const r4=await fetch('p/7720a1c09b6aea13dc735626/op_gate.json',{cache:'no-store'});if(r4.ok)window.OPGATE=await r4.json()}catch(e4){}RC=null;RCkey='';route()}catch(e){}}
+async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fundamentals.json',{cache:'no-store'});if(!r.ok)return;window.FUND=await r.json();try{const r2=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2025.json',{cache:'no-store'});if(r2.ok)window.CMP9M=await r2.json()}catch(e2){}try{const r3=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2026.json',{cache:'no-store'});if(r3.ok)window.CMP9M26=await r3.json()}catch(e3){}try{const r4=await fetch('p/7720a1c09b6aea13dc735626/op_gate.json',{cache:'no-store'});if(r4.ok)window.OPGATE=await r4.json()}catch(e4){}
+  try{const r5=await fetch('p/7720a1c09b6aea13dc735626/quarterly_all.json',{cache:'no-store'});if(r5.ok)window.QALL=await r5.json()}catch(e5){}RC=null;RCkey='';route()}catch(e){}}
 function fundCard(tk){return finTab(tk)}
 function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const fm=(v,f)=>!FNUM(v)?'—':f=='m'?(Math.abs(v)>=1000?L(fmt(v/1000,1)+' مليار'):L(fmt(v,0)+' مليون')):f=='x'?L(fmt(v,2)+'×'):L(fmt(v,1)+'%');
@@ -2834,7 +2890,7 @@ function cmpCard(tk){
  return '<div class="card" style="margin-top:12px"><div class="h"><span>الأداء المالي · 9M-2026 مقابل 9M-2025</span></div>'
   +(perMismatch?'<div style="margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">تنبيه: الفترتان لا تتطابقان في الموقع أو المدة، فلا تُحسب نسب تغيير. الرقمان معروضان كما هما من المصدر.</div>':'')
   +'<div class="mut" style="margin-bottom:4px;font-size:11px">'+sub+'</div>'
-  +h+rn
+  +h+rn+qLine(tk)
   +(NOCMP?'<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">'+NOCMP+'</div>':'')
   +(anyEst?'<div class="mut" style="margin-top:4px;font-size:10.5px">* رقم تقديري، أساسه مذكور أسفل البند، ولا يُقرأ التغيير المبني عليه كنمو حقيقي.</div>':'')
   +'<details style="margin-top:6px"><summary class="mut" style="font-size:10.5px;cursor:pointer">تفاصيل الإفصاح الكامل</summary>'+(()=>{const ns=((C26&&C26.rows)||[]).filter(r=>!/restated/i.test(r.period_label||''));if(!ns.length)return '';const nOp=ns.filter(r=>!isN((r.operating_profit||{}).value)).length,nGp=ns.filter(r=>!isN((r.gross_profit||{}).value)).length;return '<div class="mut" style="margin-top:6px;font-size:10.5px">الصفوف التي لا قيمة لها في الجانب الحالي لا تُعرض أصلًا. الربح التشغيلي غير مُفصح عنه في '+nOp+' من '+ns.length+' اسمًا لأن إفصاحات البورصة تنشر EBITDA وليس الربح التشغيلي، وإجمالي الربح في '+nGp+' لأن البنك أو المقاول لا ينشر بندًا له أو لأن الإفصاح صورة ممسوحة لا تُقرأ. لا يُستبدل أي بند بتقدير ولا بمجاميع أرباع.</div>'})()
@@ -2857,6 +2913,7 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
    if(gt.hidePrice)h+=row('سعر التعزيز','<b style="color:var(--neu)">مش مطروح</b>',gt.why+' · مفيش رقم تعزيز على الكارت لحد ما القرار يتغيّر','var(--neu)');
    else h+=row('سعر التعزيز',f(_top)+'<div class="mut" style="font-weight:400">'+_vAvg+'</div>',Math.round(CF.P.boost*100)+'% تحت متوسط التكلفة بعد التوزيعات '+f(az.avg)+' · '+(_bt!=null?('المنطقة نازلة لحد الدعم القوي '+f(_bt)):('الدعم القوي '+f(t.v)+' تحت المستوى'))+' · <b style="color:'+_c+'">'+_lbl+'</b>',gt.closed?'var(--neu)':'var(--bl)')}
   else h+=row('سعر التعزيز','<b style="color:var(--neu)">لا يوجد سعر تعزيز صالح</b>',((az&&az.failed&&az.failed[0])||'منطقة التعزيز مش متاحة')+' · نفس قاعدة القرار، مفيش رقم منفصل هنا','var(--neu)');
+  if(gt.show){const _rg=reinfConds(tk),_bl=(_rg.conds||[]).filter(c=>c.state!=='met').map(c=>(RGN[c.k]||c.name)+': '+(c.short||c.note||''));if(_bl.length)h+='<div class="mut" style="font-size:11px;line-height:1.7;margin:2px 0 6px;padding:6px 8px;border:1px dashed var(--line);border-radius:8px">التعزيز موقوف كمان — '+L(_bl.join(' · '))+'</div>'}
   h+=stopSetRow(tk,row,f,t.txt,null)}
  else if(pl.sup!=null){h+=row('منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01 · <b style="color:'+gCol((price-pl.reinf)/price<=0.03?'good':(price-pl.reinf)/price<=0.08?'warn':null)+'">'+((price-pl.reinf)/price<=0.03?'السعر قريب منه':(price-pl.reinf)/price<=0.08?'بعيد شوية':'بعيد')+'</b>','var(--bl)');
   const _adopt=isN(pl.stop)&&isN(pl.sup)&&Math.abs(pl.stop-pl.sup)<=pl.sup*0.0005;h+=row('وقف الخسارة',f(pl.stop),(_adopt?'الدعم المعتمد ':'دعم تحت السعر ')+f(pl.sup)+' ('+pl.supN+' ارتداد) · '+pl.supSrc+(_adopt?'':' · مش الوقف المعتمد'),'var(--r)');h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
