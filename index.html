@@ -1244,6 +1244,27 @@ function nrAdjusted(tk,from,to,key){const q=qsumRange(tk,from,to,key||'net_incom
 function numIso(t){return String(t==null?'':t).replace(/(\d{4}-\d{2}-\d{2}|Q[1-4]-\d{2,4}|[+\u2212-]?\d[\d,]*(?:\.\d+)?%?)/g,'<bdi dir="ltr" style="unicode-bidi:isolate">$1</bdi>')}
 function recOf(tk,pe){try{const r=window.NONREC&&window.NONREC.recurring_non_operating&&window.NONREC.recurring_non_operating.tickers;const x=r&&r[tk];return (x&&x.rows&&x.rows[String(pe)])?{ticker:tk,period_end:String(pe),amount_m:x.rows[String(pe)].amount_m,label:x.label,all:x}:null}catch(e){return null}}
 function recTicker(tk){try{const r=window.NONREC&&window.NONREC.recurring_non_operating&&window.NONREC.recurring_non_operating.tickers;return (r&&r[tk])||null}catch(e){return null}}
+/* المقياس التشغيلي المتماثل: قبل الضريبة − البند المتكرر. النسبة بتتحسب هنا من الرقمين المعروضين
+   على نفس السطر — ممنوع نسبة من غير الرقمين اللي اتقالت منها. */
+function coreBlk(r){
+ const co=r&&r.core_operating,rc=r&&r.recurring_ni;
+ if(!co||!co['2026-9M']||!co['2025-9M'])return '';
+ const a=co['2026-9M'],b=co['2025-9M'],g=(a.core/b.core-1)*100;
+ let h='<div style="margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)">'
+  +'<div style="font-size:11.5px;font-weight:700;margin-bottom:2px">'+L('المقياس التشغيلي — بعد استبعاد البند المتكرر')+'</div>'
+  +kv('9 أشهر 2026',L(fmt(a.pretax,2))+' − '+L(fmt(a.reval,2))+' = <b>'+L(fmt(a.core,2))+'</b>')
+  +kv('9 أشهر 2025',L(fmt(b.pretax,2))+' − '+L(fmt(b.reval,2))+' = <b>'+L(fmt(b.core,2))+'</b>')
+  +kv('التغير',(g>=0?'+':'')+L(fmt(g,1))+'%',g>=0?'var(--good)':'var(--bad)')
+  +'<div class="mut" style="font-size:10.5px;line-height:1.75;margin-top:2px">'+numIso(co.note||'')+'</div>';
+ if(rc&&rc['2026']&&rc['2025']){
+  h+='<div class="mut" style="font-size:10.5px;line-height:1.8;margin-top:3px">'+numIso('صافي الربح المتكرر حسب الشركة: 9 أشهر 2026 = '+fmt(rc['2026'].ni_9m,2)+' مليون · 9 أشهر 2025 = '+fmt(rc['2025'].ni_9m,2)+' مليون (بدون نسبة — رقم 2025 المطبوع لسه مش موثق).')+'</div>';
+ }
+ if(r.twelve_month&&r.twelve_month.value!=null){
+  h+='<div class="mut" style="font-size:10.5px;line-height:1.75;margin-top:2px">'+numIso('نافذة 12 شهر حتى 2026-09-30: إيراد '+fmt(r.twelve_month.revenue,2)+' · صافي '+fmt(r.twelve_month.value,2)+' مليون — قيد المراجعة (عمود ربعي من المصدر بيتأكد بالحساب قبل الاستخدام).')+'</div>';
+ }
+ return h+'</div>';
+}
+
 function recLine(tk){
  const r=recTicker(tk);if(!r)return '';
  const h=r.halves&&r.halves['2026-H1'];if(!h)return '';
@@ -1262,7 +1283,7 @@ function recLine(tk){
   +((q['2026-06-30']!=null&&q['2026-03-31']!=null)?('<div class="mut" style="font-size:10.5px;line-height:1.7;margin-top:3px">'+numIso('الربعين: Q1-2026 '+fmt(q['2026-03-31'],2)+' · Q2-2026 '+fmt(q['2026-06-30'],2)+' مليون.')+'</div>'):'')
   +'<div class="mut" style="font-size:10.5px;line-height:1.75;margin-top:2px">'+numIso(r.note)+'</div>'
   +'<div class="mut" style="font-size:10.5px;line-height:1.75">'+numIso('أي هامش تشغيلي أو مقارنة تشغيلية على السهم ده بتستبعد البند، وأي نسبة ربحية أغلبها تقييم عقاري مش تشغيل.')+'</div>'
-  +'<div class="mut" style="font-size:10px;margin-top:2px"><span style="unicode-bidi:isolate">'+L('المصدر')+'</span>'+' <span style="unicode-bidi:isolate">'+L(r.source)+'</span></div>'
+  +'<div class="mut" style="font-size:10px;margin-top:2px"><span style="unicode-bidi:isolate">'+L('المصدر')+'</span>'+' <span style="unicode-bidi:isolate">'+L(r.source)+'</span></div>'+coreBlk(r)
   +'</div>';
 }
 function nrDocRows(tk){const o=[];try{const r=(window.NONREC&&window.NONREC.rows)||{};Object.keys(r).forEach(k=>{if(r[k]&&r[k].ticker===tk)o.push(r[k])})}catch(e){}return o.sort((a,b)=>a.period_end<b.period_end?-1:1)}
@@ -3319,7 +3340,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   return headTop+headSeg+decBlock(tk)+reviewCard(tk)+gatesCard(tk)+detailsCard(tk)+tabs('an')};
  if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${L(Math.round(fx.score)+'%')}</b>${(()=>{const T=fx.ttm||{};let w='غير مكتمل',c='var(--mut)';if(T.rg!=null&&T.ng!=null){const B=0.05,r=T.rg>B?1:(T.rg<-B?-1:0),u=T.ng>0;if(r>0){if(u){w='نمو مستمر';c='var(--good)'}else{w='نمو بلا ربح';c='var(--warn)'}}else if(r===0){if(u){w='تحسن الهوامش';c='var(--good)'}else{w='تراجع';c='var(--bad)'}}else{if(u){w='تحسن الهوامش';c='var(--warn)'}else{w='تراجع';c='var(--bad)'}}}return '<b style="font-size:12px;color:'+c+'">'+w+'</b>'})()}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">غير مكتمل: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال البنود</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">اكتمال الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}</div>`:'';
   /* بلوك البند المتكرر/غير المتكرر بيظهر دايمًا على تاب المالي، حتى لو السهم مالوش صف 9M في cmpCard */
-  const _itemsBlk='<div class="card" style="margin-top:12px"><div class="h"><span>'+L('بنود مش من التشغيل')+'</span></div>'+recLine(tk)+nrDocLine(tk)+'</div>';
+  const _itemsBlk='<div class="card" style="margin-top:12px"><div class="h"><span>'+L('بنود غير تشغيلية متكررة')+'</span></div>'+recLine(tk)+nrDocLine(tk)+'</div>';
   return head+fcard+cmpCard(tk)+((recTicker(tk)||nrDocRows(tk).length)?_itemsBlk:'')+finTab(tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){const v=rc0.val,L0=v&&isN(v.L)?v.L:s.fv.b,mos=(L0-price)/L0*100,pe=price/s.eps;
   const sc3=[['متحفظة',s.fv.c],['أساسية',s.fv.b],['متفائلة',s.fv.o]];
