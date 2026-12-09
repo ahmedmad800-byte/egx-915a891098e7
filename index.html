@@ -2025,7 +2025,8 @@ const SELL_GATE_TH=-15;
 const BANK_REV_ROW=93;
 /* الإفصاح المصري تراكمي (٣ و٦ و٩ و١٢ شهر). الربع الأول بيظهر زي ما هو، وأي ربع بعده بيتحسب بطرح تراكمي، فلازم يتعلّم على الكارت
    إنه "مشتق من الإفصاح التراكمي" مش "ربع معلن". ٩ شهور و٦ شهور إفصاح مباشر. */
-const QLAB=p=>(p==='Q1-25'||p==='Q1-26')?'ربع معلن':'مشتق من الإفصاح التراكمي';
+const QLAB=p=>(p==='Q1-25'||p==='Q1-26')?'ربع معلن':'';
+const QDERIVED=p=>!(p==='Q1-25'||p==='Q1-26');
 const QOFF={'Q2-24':7,'Q4-24':8,'Q1-25':9,'Q2-25':10,'Q3-25':11,'Q4-25':12,'Q1-26':13,'Q2-26':14,'Q3-26':15};
 const QSEQ=['Q2-25','Q3-25','Q4-25','Q1-26','Q2-26','Q3-26'];
 function sellGateDef(){const v=S.settings&&S.settings.sellGate;return SELL_GATE_DEFS.indexOf(v)>=0?v:'yoy'}
@@ -2036,14 +2037,14 @@ function _ni9(which,tk){try{const w=window[which],rs=(w&&w.rows)||[];const ok=rs
    1) ربع مقابل نفس الربع · 2) ٩ شهور مقابل ٩ شهور · 3) نصف سنة مقابل نصف سنة · 4) سنة كاملة مقابل السنة اللي قبلها. مفيش مقارنة = مراجعة. */
 function deterFlag(tk,def){def=def||sellGateDef();
  if(def==='off')return {def:'off',state:'off',flag:null,rung:'',note:''};
- const mk=(v,rung,note)=>({def:def,state:'ok',flag:(v<=SELL_GATE_TH),rung:rung,note:note+' '+fmt(v,1)+'%',val:v});
+ const mk=(v,rung,note,derived)=>({def:def,state:'ok',flag:(v<=SELL_GATE_TH),rung:rung,note:note+' '+fmt(v,1)+'%',val:v,derived:!!derived});
  // 1) الربع مقابل نفس الربع السنة اللي فاتت
  const q=qNIs(tk);let last=-1;for(let i=q.length-1;i>=0;i--){if(q[i].v!=null){last=i;break}}
  if(last>=4&&q[last-4]&&q[last-4].v!=null&&q[last-4].v>0){const v=_g(q[last].v,q[last-4].v);
-  if(v!=null)return mk(v,'Q',q[last].p+' مقابل '+q[last-4].p+' · '+QLAB(q[last].p))}
+  if(v!=null)return mk(v,'Q',q[last].p+' مقابل '+q[last-4].p,QDERIVED(q[last].p))}
  // 2) ٩ شهور مقابل ٩ شهور
  const a=_ni9('CMP9M26',tk),b=_ni9('CMP9M',tk);
- if(a.v!=null&&b.v!=null&&b.v>0){const v=_g(a.v,b.v);if(v!=null)return mk(v,'9M','9M-2026 مقابل 9M-2025 · إفصاح ٩ شهور معلن')}
+ if(a.v!=null&&b.v!=null&&b.v>0){const v=_g(a.v,b.v);if(v!=null)return mk(v,'9M','9M-2026 مقابل 9M-2025',false)}
  // 3) نصف سنة مقابل نصف سنة
  const h1a=[13,14].map(o=>finCell(tk,120,o)),h1b=[9,10].map(o=>finCell(tk,120,o));
  if(h1a.every(x=>x!=null)&&h1b.every(x=>x!=null)){const sa=h1a[0]+h1a[1],sb=h1b[0]+h1b[1];const v=_g(sa,sb);if(v!=null)return mk(v,'H1','نصف 2026 (Q1+Q2) مقابل نصف 2025')}
@@ -2084,9 +2085,10 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
   sub=(_J!=null&&an==='مراجعة')?('درجة السهم '+_J+' من 100، أقل من حد '+(an&&_J<_P.recSell?'البيع '+_P.recSell:'التقليل '+_P.recReduce)):an}
  if(v.pre&&v.why==='suff'){sub=(sub?sub+' · ':'')+'تدهور مؤكد: '+(v.gate.note||'')}
  if(v.gate&&v.gate.def!=='off'&&v.gate.flag===true&&t==='بيع'&&!sub)sub='تدهور مؤكد: '+(v.gate.note||'')
+ if(v.gate&&v.gate.derived)sub=(sub?sub+' · ':'')+'رقم محسوب من الإفصاح التراكمي'
  if(v.pre&&v.why==='nobuy'){sub='مفيش شراء — تدهور مؤكد في الأرباح: '+(v.gate.note||'')}
  if(v.pre&&(v.why==='block'||v.why==='none')){sub=(sub?sub+' · ':'')+'البيع موقوف ('+GATEDEF(v.gate.def)+'): '+(v.gate.state==='none'?'مفيش فترة مقارنة — البيانات تحت الاستكمال، مراجعة مش بيع':'مفيش تدهور مؤكد في الأرباح')}
- return {t,cls,sub,an,owned:!!p}}
+ return {t,cls,sub,an,owned:!!p,gateDerived:!!(v.gate&&v.gate.derived)}}
 /* ===== شروط التعزيز والأمان: كل شرط يُعرض متحقق / غير متحقق / غير معروف ===== */
 const RGATE={};
 
@@ -2337,7 +2339,7 @@ function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x
  if(d.t==='بيع'&&FBS){FBS.slice(0,2).forEach(b=>R.push('شرط مالي مكسور: '+b));}
   else if(d.t==='مراجعة'){const _z=p?stopStatus(tk):null,_brk=!!_z&&(_z.state==='confirmed'||_z.state==='blocked'||_z.state==='intraday');
    if(_brk){R.push('كسر مؤكد بالإغلاق تحت الوقف الفعّال، فالمخاطرة اتغيّرت والمراجعة إلزامية قبل أي إجراء');R.push(BREAK_FUND)}
-   else if(d.sub)R.push(d.sub);
+   else if(d.sub){R.push(d.sub);if(d.gateDerived)R.push('رقم محسوب من الإفصاح التراكمي')}
    else R.push('الدرجة أقل من حد المراجعة');}
  else{const filt=W.map(strip).filter(t=>t&&!/مراجعة إلزامية|كسر مؤكد/.test(t));if(filt[0])R.push(filt[0]);if(R.length<2&&filt[1]&&!/^فني \d/.test(filt[1]))R.push(filt[1]);}
  const R2=R.filter((t,i)=>R.every((u,j)=>i===j||!u.includes(t)));
