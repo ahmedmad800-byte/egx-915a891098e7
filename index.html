@@ -506,6 +506,8 @@ function fundM(t){const F=window.FUND&&window.FUND.s&&window.FUND.s[t],key=t+'|'
   item('nd','صافي الدين (السالب = صافي نقد)','m',nd,P0.net_debt);
   item('nde','صافي الدين إلى EBITDA'+(ndeProxy?' (بديل)':''),'x',nde?{v:nde.v,lab:nde.lab,proxy:ndeProxy}:{v:null,lab:''},P0.net_debt_ebitda,8,nde?(3-nde.v)/3:null,nde?nde.v.toFixed(2)+'×'+(ndeProxy?' (بديل)':''):'');
   item('icv','تغطية الفوائد (حسابنا)'+(noMean?' · لا معنى لها':''),'x',icv&&!noMean?{v:icv.v,lab:icv.lab}:(icv?{v:icv.v,lab:icv.lab,mute:1}:{v:null,lab:''}),P0.interest_cover_calc,noMean?0:6,icv?(icv.v-1.5)/6.5:null,icv?icv.v.toFixed(1)+'×':'');
+  (function(){const rc=recTicker(t);if(!rc||!rc.core_operating)return;const h=(rc.halves||{})['2026-H1']||{};if(h.reval==null)return;
+   r.notes.unshift('EBITDA المعلن فيه '+fmt(h.reval,2)+' أرباح تقييم عقاري غير محققة (نص 2026)، فصافي الدين إلى EBITDA وتغطية الفوائد مبنيين على ربح مش من التشغيل — مش مقياس لقدرة الشركة على السداد.');})();
   if(ic0)r.notes.push(t=='MFPC'?'تغطية الفوائد: حسابنا (EBIT ÷ مصروف الفوائد غير التشغيلي) حوالي 130×، لأن الدين شبه معدوم. رقم مباشر 2.63 لا يمكن إعادة بنائه ولا نعتمد عليه.':'تغطية الفوائد: مصروف الفوائد صغير جدًا أمام الأرباح (لا دين مالي)، فالنسبة مرتفعة جدًا وغير ذات معنى، ولا تدخل الدرجة.');
   else if((F.flags||[]).some(f=>/interest cover/.test(f)))r.notes.push('تغطية الفوائد: حسابنا يختلف عن رقم مباشر. المستخدم هنا حسابنا (EBIT ÷ مصروف الفوائد) للاطلاع، ويدخل الدرجة بوزن صغير.');
   if(F.net_debt_note&&t=='TMGH')r.notes.push('صافي الدين: صافي نقد في الحالتين. بالنقد والودائع والاستثمارات القصيرة '+fmt(Math.abs(Q.net_debt_latest)/1000,1)+' مليار، وبالنقد فقط '+fmt(Math.abs(F.net_debt_cash_only_latest)/1000,1)+' مليار. مستحقات المطورين ودفعات العملاء (حوالي 48 مليار) غير محتسبة كدين.');
@@ -1268,6 +1270,20 @@ function coreBlk(r){
   h+='<div class="mut" style="font-size:10.5px;line-height:1.75;margin-top:2px">'+numIso('نافذة 12 شهر حتى 2026-09-30: إيراد '+fmt(r.twelve_month.revenue,2)+' · صافي '+fmt(r.twelve_month.value,2)+' مليون — قيد المراجعة (عمود ربعي من المصدر بيتأكد بالحساب قبل الاستخدام).')+'</div>';
  }
  return h+'</div>';
+}
+
+/* ريندرر الملاحظات: أي ملاحظة بتتكتب في M.notes لازم تظهر هنا. لو ملاحظة مش ظاهرة يبقى مالهاش لازمة. */
+function notesBlk(M,tk){
+ if(!M)return '';
+ const extra=[];
+ /* ملاحظة البند غير التشغيلي المتكرر بتتولد هنا لأن الـticker معروف هنا بالظبط */
+ const rc=tk?recTicker(tk):null;
+ if(rc&&rc.core_operating){const h=(rc.halves||{})['2026-H1']||{};
+  if(h.reval!=null)extra.push('EBITDA المعلن فيه '+fmt(h.reval,2)+' أرباح تقييم عقاري غير محققة (نص 2026)، فصافي الدين إلى EBITDA وتغطية الفوائد مبنيين على ربح مش من التشغيل — مش مقياس لقدرة الشركة على السداد.');}
+ const all=(M.notes||[]).concat(extra);
+ if(!all.length)return '';
+ return '<div class="card" style="margin-top:10px"><div class="h"><span>ملاحظات على الأرقام</span><b>'+L(String(all.length))+'</b></div>'
+  +all.map(n=>'<div class="mut" style="font-size:10.5px;line-height:1.8">'+numIso(String(n))+'</div>').join('')+'</div>';
 }
 
 function recLine(tk){
@@ -3358,7 +3374,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${fx.nc?L('غير قابلة للحساب'):L(Math.round(fx.score)+'%')}</b>${(()=>{const T=fx.ttm||{};let w='غير مكتمل',c='var(--mut)';if(T.rg!=null&&T.ng!=null){const B=0.05,r=T.rg>B?1:(T.rg<-B?-1:0),u=T.ng>0;if(r>0){if(u){w='نمو مستمر';c='var(--good)'}else{w='نمو بلا ربح';c='var(--warn)'}}else if(r===0){if(u){w='تحسن الهوامش';c='var(--good)'}else{w='تراجع';c='var(--bad)'}}else{if(u){w='تحسن الهوامش';c='var(--warn)'}else{w='تراجع';c='var(--bad)'}}}return '<b style="font-size:12px;color:'+c+'">'+w+'</b>'})()}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">غير مكتمل: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال البنود</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">اكتمال الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}</div>`:'';
   /* بلوك البند المتكرر/غير المتكرر بيظهر دايمًا على تاب المالي، حتى لو السهم مالوش صف 9M في cmpCard */
   const _itemsBlk='<div class="card" style="margin-top:12px"><div class="h"><span>'+L('بنود غير تشغيلية متكررة')+'</span></div>'+recLine(tk)+nrDocLine(tk)+'</div>';
-  return head+fcard+cmpCard(tk)+((recTicker(tk)||nrDocRows(tk).length)?_itemsBlk:'')+finTab(tk)+finInfo(tk)+tabs('an')}
+  return head+fcard+cmpCard(tk)+((recTicker(tk)||nrDocRows(tk).length)?_itemsBlk:'')+finTab(tk)+notesBlk(fundM(tk),tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){const v=rc0.val,L0=v&&isN(v.L)?v.L:s.fv.b,mos=(L0-price)/L0*100,pe=price/s.eps;
   const sc3=[['متحفظة',s.fv.c],['أساسية',s.fv.b],['متفائلة',s.fv.o]];
   return head+scoreCard(tk)+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">${price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'}</div></div>
