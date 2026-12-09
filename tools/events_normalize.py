@@ -59,7 +59,12 @@ def normalize(rows, corr, adj=None):
             o['ex_date']=next_session(ent).isoformat(); f.append('ex محسوب من نهاية الحق')
         elif ent and ex:
             want=next_session(ent)
-            if ex!=want: f.append('ex مخالف للجلسة اللي بعد نهاية الحق (%s)'%want.isoformat())
+            if ex!=want: f.append('فرق جلسة — عطلة رسمية محتملة')
+        # نهاية الحق = الجلسة قبل الـex لو مش موجودة (قرار 9 ديسمبر)
+        if ex and not ent:
+            prev=ex-datetime.timedelta(days=1)
+            while not is_session(prev): prev-=datetime.timedelta(days=1)
+            o['entitlement_date']=prev.isoformat(); f.append('نهاية حق محسوبة = الجلسة قبل الـex')
         if ent and not is_session(ent): f.append('نهاية الحق مش جلسة')
         # amounts
         ap=o.get('amount_per_share')
@@ -96,7 +101,7 @@ def report(norm):
         'cash_missing_entitlement':[r['ticker'] for r in cash if not r.get('entitlement_date')],
         'cash_missing_payment':[r['ticker'] for r in cash if not r.get('payment_date')],
         'ex_derived':[r['ticker'] for r in norm if 'ex محسوب من نهاية الحق' in r['flags']],
-        'ex_conflicts':[r['ticker'] for r in norm if any(x.startswith('ex مخالف') for x in r['flags'])],
+        'session_gap':[r['ticker'] for r in norm if 'فرق جلسة' in ' '.join(r['flags'])],
         'excluded':[r['ticker'] for r in norm if r['provenance']=='excluded'],
         'pending':[r['ticker'] for r in norm if r['provenance']=='pending'],
         'app_record':[r['ticker'] for r in norm if 'مصدر أضعف' in ' '.join(r['flags'])],
