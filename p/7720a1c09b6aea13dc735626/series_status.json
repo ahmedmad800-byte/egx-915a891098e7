@@ -7,7 +7,7 @@
   "unexplained_diff": "فرق غير مفسّر: فرق فوق 0.1 مليون من غير سبب مسمّى — لا PASS ولا FAIL",
   "internally_consistent_unverified": "متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم",
   "unverified_incomplete": "غير متحقق: السلسلة ناقصة أو معطوبة",
-  "corrupt_anomalous_quarter": "سلسلة تالفة — ربع شاذ: ربع بإيراد سالب أو شاذ إحصائيًا، والسلسلة مش متحققة مهما طابق السنوي"
+  "corrupt_anomalous_quarter": "سلسلة مش صالحة — ربع شاذ أو تراكمي متسمّى ربع، ومش متحققة مهما طابق السنوي"
  },
  "sort_rule": "الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.",
  "tickers": {
@@ -32,12 +32,14 @@
    "anomalies": [
     {
      "period": "2019-09-30",
+     "kind": "impossible_number",
      "revenue": 13.45,
      "year_median": 190.19,
      "ratio": 0.071
     },
     {
      "period": "2026-09-30",
+     "kind": "impossible_number",
      "revenue": 55.52,
      "year_median": 453.52,
      "ratio": 0.122
@@ -60,6 +62,7 @@
    "anomalies": [
     {
      "period": "2025-12-31",
+     "kind": "impossible_number",
      "revenue": 856.27,
      "year_median": 199.41,
      "ratio": 4.294
@@ -72,26 +75,36 @@
    "anomalies": [
     {
      "period": "2019-09-30",
+     "kind": "impossible_number",
      "revenue": 62.29,
      "year_median": 220.74,
      "ratio": 0.282
     },
     {
      "period": "2021-09-30",
+     "kind": "impossible_number",
      "revenue": 120.32,
      "year_median": 409.41,
      "ratio": 0.294
     },
     {
      "period": "2024-09-30",
+     "kind": "impossible_number",
      "revenue": 314.5,
      "year_median": 959.36,
      "ratio": 0.328
+    },
+    {
+     "period": "2025-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 1153.57,
+     "running_total_before": 1156.85,
+     "months_shown": 6
     }
    ]
   },
   "CLHO": {
-   "status": "unexplained_diff",
+   "status": "corrupt_anomalous_quarter",
    "checks": [
     {
      "fy": "FY2025",
@@ -175,7 +188,15 @@
      "reason": "discontinued: 2023 فيها نشاط متوقف (خسارة 4.26م)؛ المقارنة على المستمر"
     }
    ],
-   "anomalies": []
+   "anomalies": [
+    {
+     "period": "2017-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 261.82,
+     "running_total_before": 262.05,
+     "months_shown": 6
+    }
+   ]
   },
   "CPCI": {
    "status": "corrupt_anomalous_quarter",
@@ -183,6 +204,7 @@
    "anomalies": [
     {
      "period": "2025-06-30",
+     "kind": "impossible_number",
      "revenue": 2079.34,
      "year_median": 653.05,
      "ratio": 3.184
@@ -204,16 +226,24 @@
    "checks": [],
    "anomalies": [
     {
+     "period": "2017-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 2652.28,
+     "running_total_before": 2658.06,
+     "months_shown": 6
+    },
+    {
      "period": "2023-09-30",
+     "kind": "impossible_number",
      "revenue": 59980.27,
      "year_median": 6843.85,
      "ratio": 8.764
     },
     {
      "period": "2023-12-31",
+     "kind": "impossible_number",
      "revenue": -46593.65,
-     "year_median": 6843.85,
-     "ratio": -6.808
+     "year_median": 6843.85
     }
    ]
   },
@@ -228,18 +258,20 @@
    "anomalies": [
     {
      "period": "2016-09-30",
+     "kind": "impossible_number",
      "revenue": 239.37,
      "year_median": 945.81,
      "ratio": 0.253
     },
     {
      "period": "2018-12-31",
+     "kind": "impossible_number",
      "revenue": -834.6,
-     "year_median": 1612.25,
-     "ratio": -0.518
+     "year_median": 1612.25
     },
     {
      "period": "2021-09-30",
+     "kind": "impossible_number",
      "revenue": 618.37,
      "year_median": 1940.74,
      "ratio": 0.319
@@ -247,9 +279,17 @@
    ]
   },
   "ISPH": {
-   "status": "internally_consistent_unverified",
+   "status": "corrupt_anomalous_quarter",
    "checks": [],
-   "anomalies": []
+   "anomalies": [
+    {
+     "period": "2020-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 4430.29,
+     "running_total_before": 4442.96,
+     "months_shown": 6
+    }
+   ]
   },
   "JUFO": {
    "status": "internally_consistent_unverified",
@@ -354,15 +394,15 @@
    "anomalies": [
     {
      "period": "2020-09-30",
+     "kind": "impossible_number",
      "revenue": -1919.19,
-     "year_median": 1800.22,
-     "ratio": -1.066
+     "year_median": 1800.22
     },
     {
      "period": "2023-12-31",
+     "kind": "impossible_number",
      "revenue": -7283.22,
-     "year_median": 4078.26,
-     "ratio": -1.786
+     "year_median": 4078.26
     }
    ]
   },
@@ -372,6 +412,7 @@
    "anomalies": [
     {
      "period": "2026-03-31",
+     "kind": "impossible_number",
      "revenue": 861.18,
      "year_median": 305.73,
      "ratio": 2.817
@@ -439,15 +480,16 @@
    "anomalies": [
     {
      "period": "2017-09-30",
+     "kind": "impossible_number",
      "revenue": 273.97,
      "year_median": 43.87,
      "ratio": 6.245
     },
     {
      "period": "2017-12-31",
+     "kind": "impossible_number",
      "revenue": -91.97,
-     "year_median": 43.87,
-     "ratio": -2.096
+     "year_median": 43.87
     }
    ]
   },
@@ -539,12 +581,13 @@
    "anomalies": [
     {
      "period": "2024-09-30",
+     "kind": "impossible_number",
      "revenue": -3467.92,
-     "year_median": 6235.95,
-     "ratio": -0.556
+     "year_median": 6235.95
     },
     {
      "period": "2025-06-30",
+     "kind": "impossible_number",
      "revenue": 1740.91,
      "year_median": 4915.05,
      "ratio": 0.354
@@ -586,27 +629,58 @@
    "anomalies": [
     {
      "period": "2020-03-31",
+     "kind": "impossible_number",
      "revenue": 2268.19,
      "year_median": 365.55,
      "ratio": 6.205
     },
     {
      "period": "2020-09-30",
+     "kind": "impossible_number",
      "revenue": -286.94,
-     "year_median": 365.55,
-     "ratio": -0.785
+     "year_median": 365.55
+    },
+    {
+     "period": "2026-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 6962.13,
+     "running_total_before": 6944.81,
+     "months_shown": 6
     }
    ]
   },
   "PHDC": {
-   "status": "internally_consistent_unverified",
+   "status": "corrupt_anomalous_quarter",
    "checks": [],
-   "anomalies": []
+   "anomalies": [
+    {
+     "period": "2016-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 1071.67,
+     "running_total_before": 1071.54,
+     "months_shown": 6
+    }
+   ]
   },
   "POUL": {
-   "status": "internally_consistent_unverified",
+   "status": "corrupt_anomalous_quarter",
    "checks": [],
-   "anomalies": []
+   "anomalies": [
+    {
+     "period": "2023-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 2785.86,
+     "running_total_before": 2787.0,
+     "months_shown": 6
+    },
+    {
+     "period": "2026-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 4011.83,
+     "running_total_before": 3995.84,
+     "months_shown": 6
+    }
+   ]
   },
   "RACC": {
    "status": "internally_consistent_unverified",
@@ -623,7 +697,15 @@
    "checks": [],
    "anomalies": [
     {
+     "period": "2018-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 525.74,
+     "running_total_before": 523.65,
+     "months_shown": 6
+    },
+    {
      "period": "2021-12-31",
+     "kind": "impossible_number",
      "revenue": 6895.23,
      "year_median": 847.8,
      "ratio": 8.133
@@ -636,12 +718,13 @@
    "anomalies": [
     {
      "period": "2025-06-30",
+     "kind": "impossible_number",
      "revenue": -58892.1,
-     "year_median": 70366.47,
-     "ratio": -0.837
+     "year_median": 70366.47
     },
     {
      "period": "2025-09-30",
+     "kind": "impossible_number",
      "revenue": 199208.24,
      "year_median": 70366.47,
      "ratio": 2.831
@@ -649,9 +732,17 @@
    ]
   },
   "TMGH": {
-   "status": "internally_consistent_unverified",
+   "status": "corrupt_anomalous_quarter",
    "checks": [],
-   "anomalies": []
+   "anomalies": [
+    {
+     "period": "2020-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 2290.91,
+     "running_total_before": 2291.37,
+     "months_shown": 6
+    }
+   ]
   },
   "VLMRA": {
    "status": "corrupt_anomalous_quarter",
@@ -659,54 +750,78 @@
    "anomalies": [
     {
      "period": "2016-06-30",
+     "kind": "impossible_number",
      "revenue": -10.88,
-     "year_median": 85.11,
-     "ratio": -0.128
+     "year_median": 85.11
+    },
+    {
+     "period": "2020-06-30",
+     "kind": "impossible_number",
+     "revenue": -14.37,
+     "year_median": -3.41
+    },
+    {
+     "period": "2020-09-30",
+     "kind": "impossible_number",
+     "revenue": -3.41,
+     "year_median": -3.41
     },
     {
      "period": "2021-06-30",
+     "kind": "impossible_number",
      "revenue": -7.98,
-     "year_median": 101.41,
-     "ratio": -0.079
+     "year_median": 101.41
     },
     {
      "period": "2021-09-30",
+     "kind": "impossible_number",
      "revenue": 24.17,
      "year_median": 101.41,
      "ratio": 0.238
     },
     {
      "period": "2021-12-31",
+     "kind": "impossible_number",
      "revenue": 572.68,
      "year_median": 101.41,
      "ratio": 5.647
     },
     {
+     "period": "2022-06-30",
+     "kind": "cumulative_as_quarter",
+     "revenue": 274.61,
+     "running_total_before": 274.5,
+     "months_shown": 6
+    },
+    {
      "period": "2022-09-30",
+     "kind": "impossible_number",
      "revenue": -288.34,
-     "year_median": 274.56,
-     "ratio": -1.05
+     "year_median": 274.56
     },
     {
      "period": "2022-12-31",
+     "kind": "impossible_number",
      "revenue": 792.5,
      "year_median": 274.56,
      "ratio": 2.886
     },
     {
      "period": "2024-06-30",
+     "kind": "impossible_number",
      "revenue": -29.88,
-     "year_median": 106.91,
-     "ratio": -0.28
+     "year_median": 106.91
     },
     {
      "period": "2024-09-30",
+     "kind": "impossible_number",
      "revenue": 33.53,
      "year_median": 106.91,
      "ratio": 0.314
     },
     {
      "period": "2024-12-31",
+     "kind": "impossible_number",
      "revenue": 417.14,
      "year_median": 106.91,
      "ratio": 3.902

@@ -19,7 +19,12 @@ def load(n):
         return json.load(f)
 
 def anomalies(periods):
-    """أرباع شاذة: إيراد سالب، أو خارج 40%-250% من وسيط أرباع نفس السنة."""
+    """حالتان مش سليمتان، والسبب معروض لكل واحدة:
+       - 'تراكمي متسمّى ربع': قيمة الربع = مجموع أرباع سنته السابقة له (أي 6 أو 9 أو 12 شهر) مش ربع منفصل.
+         الاختبار: |v − مجموع الأرباع السابقة في نفس السنة| ≤ 0.5% من v. (اختبار التراكمي المنشور وحده مش كفاية،
+         لأن أعمدة كثيرة تراكميها مُعاد بناؤه من الأرباع نفسها.)
+       - 'رقم مستحيل': إيراد سالب، أو خارج 40%-250% من وسيط أرباع سنته.
+       الاتنين بيمنعوا الاستخدام؛ والفرق في السبب عشان يتعرف يتصلح إزاي."""
     by_year = {}
     for p in periods:
         if p.get('months') != 3:
@@ -29,15 +34,24 @@ def anomalies(periods):
             by_year.setdefault(p['period_end'][:4], []).append((p['period_end'], v))
     out = []
     for y, rows in by_year.items():
-        if len(rows) < 3:
-            continue
-        med = statistics.median([v for _, v in rows])
-        if med <= 0:
-            continue
-        for d, v in rows:
-            if v < 0 or v < LOW * med or v > HIGH * med:
-                out.append({'period': d, 'revenue': round(v, 2), 'year_median': round(med, 2),
-                            'ratio': round(v / med, 3)})
+        rows.sort()
+        vals = [v for _, v in rows]
+        med = statistics.median(vals) if len(vals) >= 3 else None
+        run = 0.0
+        for k, (d, v) in enumerate(rows):
+            if k > 0 and abs(v) > 0 and abs(v - run) <= 0.005 * abs(v):
+                out.append({'period': d, 'kind': 'cumulative_as_quarter', 'revenue': round(v, 2),
+                            'running_total_before': round(run, 2),
+                            'months_shown': 3 * (k + 1)})
+                run += v
+                continue
+            if v < 0:
+                out.append({'period': d, 'kind': 'impossible_number', 'revenue': round(v, 2),
+                            'year_median': round(med, 2) if med else None})
+            elif med and med > 0 and (v < LOW * med or v > HIGH * med):
+                out.append({'period': d, 'kind': 'impossible_number', 'revenue': round(v, 2),
+                            'year_median': round(med, 2), 'ratio': round(v / med, 3)})
+            run += v
     return sorted(out, key=lambda x: x['period'])
 
 def main():
@@ -52,7 +66,7 @@ def main():
                'unexplained_diff': 'فرق غير مفسّر: فرق فوق 0.1 مليون من غير سبب مسمّى — لا PASS ولا FAIL',
                'internally_consistent_unverified': 'متسق داخليًا وغير متحقق: الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم',
                'unverified_incomplete': 'غير متحقق: السلسلة ناقصة أو معطوبة',
-               'corrupt_anomalous_quarter': 'سلسلة تالفة — ربع شاذ: ربع بإيراد سالب أو شاذ إحصائيًا، والسلسلة مش متحققة مهما طابق السنوي'},
+               'corrupt_anomalous_quarter': 'سلسلة مش صالحة — ربع شاذ أو تراكمي متسمّى ربع، ومش متحققة مهما طابق السنوي'},
            'sort_rule': 'الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.',
            'tickers': {}}
     rows = []
@@ -95,8 +109,8 @@ def main():
         for r in res:
             rows.append([t, st, r['fy'], r['item'], r['sum'], r['printed'], r['diff'], r['state'], r['reason'] or ''])
         for a in an:
-            rows.append([t, st, a['period'], 'revenue_anomaly', a['revenue'], a['year_median'], '', 'anomaly',
-                         'نسبة للوسيط ' + str(a['ratio'])])
+            why = ('تراكمي ' + str(a.get('months_shown')) + ' شهر') if a['kind'] == 'cumulative_as_quarter' else ('نسبة للوسيط ' + str(a.get('ratio')))
+            rows.append([t, st, a['period'], 'revenue_' + a['kind'], a['revenue'], a.get('year_median', a.get('cumulative_to_period')), '', a['kind'], why])
         if not res and not an:
             rows.append([t, st, '', '', '', '', '', '', ''])
     with open(os.path.join(BASE, 'series_status.json'), 'w', encoding='utf-8') as f:
@@ -107,9 +121,11 @@ def main():
         w.writerows(rows)
     from collections import Counter
     print(Counter(v['status'] for v in out['tickers'].values()))
+    kinds = Counter(a['kind'] for v in out['tickers'].values() for a in v['anomalies'])
+    print('anomaly kinds:', dict(kinds))
     for t, v in out['tickers'].items():
         if v['anomalies']:
-            print('ANOMALY', t, v['status'], v['anomalies'])
+            print('ANOMALY', t, v['status'], [(a['period'], a['kind'], a['revenue']) for a in v['anomalies']])
 
 if __name__ == '__main__':
     main()
