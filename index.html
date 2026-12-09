@@ -1070,6 +1070,7 @@ function revGrowthLatest(tk){const b=(typeof EGXD!=='undefined'&&EGXD&&EGXD.fin&
 // ---- وقف الخسارة: دالة نقية + سجل مؤرخ ----
 // stopCalc/stopFor لا تكتبان شيئاً (لا S ولا localStorage). السجل S.stopHist[tk]=[{d,v,txt,ev}] يُكتب فقط في commitStops() عند حدث صريح (تحميل بيانات جديدة أو تسجيل شراء/بيع).
 function stopHist(tk){return ((S.stopHist||{})[tk])||[]}
+function noisePct(tk){try{const h=(S.hist[tk]||[]).filter(x=>isN(x.h)&&isN(x.l)&&isN(x.c)&&x.c>0).slice(-60);if(h.length<20)return null;const r=h.map(x=>(x.h-x.l)/x.c).sort((a,b)=>a-b);return r[Math.floor(r.length/2)]*100}catch(e){return null}}
 function stopGate(tk){try{const p=position(tk);if(!p||!(p.q>0))return {ok:false,why:'مفيش مركز في السهم'};const avg=p.avgNet,price=px(tk);if(!(avg>0)||!(price>0))return {ok:false,avg,why:'التكلفة أو السعر مش متاح'};
  const gain=price/avg-1;if(gain<0.10)return {ok:false,avg,gain,why:'مفيش وقف محفوظ — المكسب '+fmt(gain*100,1)+'% أقل من 10%'};
  return {ok:true,avg,gain,floor:avg*1.05,why:'وقف محفوظ مسموح — المكسب '+fmt(gain*100,1)+'% فوق متوسط التكلفة '+fmt(avg)}}catch(e){return {ok:false,why:'مش متاح'}}}
@@ -1241,18 +1242,19 @@ function stopAlertTxt(tk){const z=stopStatus(tk);return z.state==='none'?'':(z.l
 // مفيش وقف متحرك ومفيش ATR في الوقف. كل التنبيهات وكسر الوقف وحساب المخاطرة تستخدم الوقف الفعّال فقط.
 // R:R = (الهدف - السعر) ÷ (السعر - الفعّال). R:R البوابة داخل المحرك (الهدف - السعر) ÷ (السعر - الدعم المحوري) قاعدة دخول منفصلة ولم تتغير.
 function stopSet(tk){const x=getRC()[tk],pl=x&&x.plan,p=position(tk),price=px(tk);if(!pl&&!p)return null;
- const h=stopHist(tk).filter(e=>isN(e.v)),first=h.length?h[0]:null;
- const orig=p?(first?{v:first.v,d:first.d,src:first.ev==='seed'?'منقول من الحفظ القديم':'أول وقف مسجل'}:(pl&&isN(pl.stop)?{v:pl.stop,d:null,src:'وقف الخطة'}:null)):(pl&&isN(pl.stop)?{v:pl.stop,d:null,src:'وقف الخطة من الدعم المؤكد'}:(pl&&pl.unc?{v:pl.unc.stop,d:null,src:'مؤقت غير مؤكد'}:null));
- const eff=p?(isN(stopFor(tk).v)?stopFor(tk).v:(orig&&isN(orig.v)?orig.v:null)):(orig?orig.v:null),tgt=pl&&isN(pl.res)?pl.res:null;
  const _c0=(()=>{try{return stopCalc(tk)}catch(e){return null}})(),supv=(_c0&&!_c0.prov&&isN(_c0.v))?_c0.v:null;
- const rr=(isN(supv)&&isN(tgt)&&price>supv&&tgt>price)?(tgt-price)/(price-supv):null,
-  rrNote=!isN(supv)||!isN(tgt)?'غير متاح':(price<=supv?'السعر عند الدعم أو تحته':(tgt<=price?'السعر فوق الهدف':null));
- const cst=price*(CF.P.feeE+CF.P.feeSE),rrNet=(isN(supv)&&isN(tgt)&&price>supv&&tgt>price)?((tgt-price)-cst)/((price-supv)+cst):null;
+ const h=stopHist(tk).filter(e=>isN(e.v)),first=h.length?h[0]:null;
+ const orig=p?(first?{v:first.v,d:first.d,src:first.ev==='seed'?'منقول من الحفظ القديم':'أول وقف مسجل'}:null):(isN(supv)?{v:supv,d:null,src:'دعم محسوب'}:null);
+ const eff=p?(isN(stopFor(tk).v)?stopFor(tk).v:(orig&&isN(orig.v)?orig.v:null)):(orig?orig.v:null),tgt=pl&&isN(pl.res)?pl.res:null;
+ const nz=noisePct(tk),noiseE=(isN(nz)&&price>0)?nz/100*price:null,closeStop=(isN(supv)&&isN(noiseE)&&price-supv<noiseE),
+  rr=(isN(supv)&&isN(tgt)&&price>supv&&tgt>price&&!closeStop)?(tgt-price)/(price-supv):null,
+  rrNote=closeStop?('غير متاح — الوقف أقرب من الضجيج اليومي ('+fmt(nz,1)+'% في آخر 60 جلسة)'):(!isN(supv)||!isN(tgt)?'غير متاح':(price<=supv?'السعر عند الدعم أو تحته':(tgt<=price?'السعر فوق الهدف':null)));
+ const cst=price*(CF.P.feeE+CF.P.feeSE),rrNet=(isN(supv)&&isN(tgt)&&price>supv&&tgt>price&&!closeStop)?((tgt-price)-cst)/((price-supv)+cst):null;
  return {pivot:x&&x.lv?x.lv.AN:null,rrNet,original:orig,trailing:null,trailTxt:null,effective:eff,support:supv,target:tgt,price,rr,rrNote,gateRR:x&&isN(x.lv.RR)?x.lv.RR:null,owned:!!p}}
 function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.effective))return '';const nl=noLvl(tk);if(nl)return row('الوقف الفعال','مفيش مستوى','<div class="mut" style="font-weight:400">'+nl.replace('مفيش مستوى — ','')+' · مفيش دعم مؤكد في آخر 126 جلسة، فمفيش رقم وقف يتقري كدعم. الإغلاق تحت أدنى إغلاق في 6 شهور = مراجعة بقرار مكتوب، مش بيع.</div>'+revLogHtml(tk),'var(--r)');
  const def=String(defTxt||'').split(' · كسر')[0].replace(/\s*\([^)]*\)/g,'').trim();
  const role=(def?def+' · ':'')+'هو الوقف المستخدم في حجم المركز والتنبيهات وكسر الوقف.';
- const cur=z.rr!=null?(f(z.rr)+(z.rrNet!=null?' · '+z.rrNet.toFixed(2)+' بعد التكاليف':'')):'غير محسوب (السعر عند الوقف أو تحته)';
+ const cur=z.rr!=null?(f(z.rr)+(z.rrNet!=null?' · '+z.rrNet.toFixed(2)+' بعد التكاليف':'')):(z.rrNote||'غير محسوب');
  const p0=position(tk),lot0=p0&&p0.lots&&p0.lots.length?p0.lots[0]:null,rr0=lot0&&isN(lot0.rr0)?lot0.rr0.toFixed(2):null;
  let body='<div class="mut" style="font-weight:400">'+role+'</div>';
  const drp=(S.stopDrop||{})[tk];if(drp&&isN(drp.from)&&isN(drp.to))body+='<div class="mut" style="font-weight:400">الوقف المحسوب نزل من '+f(drp.from)+' لـ '+f(drp.to)+' في '+DMY(drp.d)+' — '+(drp.why==='tie'?'الكلستر القديم لسه موجود بنفس عدد اللمسات، والمحرك خد الكلستر الأحدث (تعادل في عدد اللمسات)':'كلستر خرج من نافذة 126 جلسة')+'، فالوقف المحسوب اتحرك لتحت. الوقف المخزّن مش بينزل.</div>';
@@ -2550,7 +2552,7 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
   else h+=row('سعر التعزيز','<b style="color:var(--neu)">لا يوجد سعر تعزيز صالح</b>',((az&&az.failed&&az.failed[0])||'منطقة التعزيز مش متاحة')+' · نفس قاعدة القرار، مفيش رقم منفصل هنا','var(--neu)');
   h+=stopSetRow(tk,row,f,t.txt,null)}
  else if(pl.sup!=null){h+=row('منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01 · <b style="color:'+gCol((price-pl.reinf)/price<=0.03?'good':(price-pl.reinf)/price<=0.08?'warn':null)+'">'+((price-pl.reinf)/price<=0.03?'السعر قريب منه':(price-pl.reinf)/price<=0.08?'بعيد شوية':'بعيد')+'</b>','var(--bl)');
-  const _adopt=isN(pl.stop)&&isN(pl.sup)&&Math.abs(pl.stop-pl.sup)<=pl.sup*0.0005;h+=row('وقف الخسارة',f(pl.stop),(_adopt?'الدعم المعتمد ':'دعم تحت السعر ')+f(pl.sup)+' ('+pl.supN+' ارتداد) · '+pl.supSrc+(_adopt?'':' · مش الوقف المعتمد'),'var(--r)');h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
+h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
  else if(pl.unc){h+=row((own?'سعر التعزيز':'منطقة الاهتمام')+' <span class="est">غير مؤكد</span>',f(pl.unc.reinf),'أقرب دعم محتمل '+f(pl.unc.lv)+' ('+pl.unc.n+' ارتداد)','var(--bl)');if(!own)h+=row('مستوى تحت دعم غير مؤكد <span class="est">مش وقف</span>',f(pl.unc.stop),'دعم محتمل '+f(pl.unc.lv)+' ('+pl.unc.n+' ارتداد) · مفيش دعم مؤكد (ارتدادان على الأقل) · الرقم ده مش وقف فعّال ومش بيفتح كسر وقف: مفيش مركز في السهم فمفيش وقف شغّال','var(--bl)')}
  else h+=row('الدعم','لا يوجد','لا دعم مؤكد ولا مرشح تحت السعر','var(--neu)');
  if(pl.sup==null&&!own){h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
@@ -2559,9 +2561,11 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
 }
  else h+=row('المستهدف الفني','لا يوجد','لا مقاومة مؤكدة','var(--neu)');
  }
- if(!own){const TSx=x&&x.lv&&isN(x.lv.TS)?x.lv.TS:null,RRx=x&&x.lv&&isN(x.lv.RR)?x.lv.RR:null,RRn=x&&isN(x.lv.RRnet)?x.lv.RRnet:null,rEx=x&&x.lv&&isN(x.lv.rrE)?x.lv.rrE:CF.P.minRR;
+ if(!own){const _ss=(()=>{try{return supportStop(tk)}catch(e){return null}})(),_sup=(_ss&&isN(_ss.level)&&_ss.level>0)?_ss.level:null,_nz=noisePct(tk),_nzE=(isN(_nz)&&price>0)?_nz/100*price:null,
+  _far=(_sup!=null&&price>_sup&&(!isN(_nzE)||(price-_sup)>=_nzE)),_tgt=pl&&isN(pl.res)?pl.res:null,
+  TSx=_sup,RRx=(_far&&_tgt!=null&&_tgt>price)?(_tgt-price)/(price-_sup):null,RRn=(RRx!=null)?((_tgt-price)-price*(CF.P.feeE+CF.P.feeSE))/((price-_sup)+price*(CF.P.feeE+CF.P.feeSE)):null,rEx=x&&x.lv&&isN(x.lv.rrE)?x.lv.rrE:CF.P.minRR;
   h+=row('العائد مقابل المخاطرة (بوابة الدخول)',RRx==null?'غير متاح':fmt(RRx,2)+(RRn!=null&&RRx>0?'<div class="mut" style="font-weight:400">بعد التكاليف '+fmt(RRn,2)+'</div>':''),
-   RRx==null?'لا وقف صفقة مؤكد، فلا يمكن حساب العائد مقابل المخاطرة (البوابة معلقة)':('(المستهدف '+f(pl.res)+' − السعر '+f(price)+') ÷ (السعر '+f(price)+' − وقف الصفقة '+f(TSx)+') · الحد المطلوب '+fmt(rEx,1)+' · قبل التكاليف · <b style="color:'+(RRx>=rEx?CL.good:CL.bad)+'">'+(RRx>=rEx?'مستوفي':'تحت الحد')+'</b>'),
+   RRx==null?(isN(TSx)?'الوقف أقرب من الضجيج اليومي، فالعائد مقابل المخاطرة مش رقم مفهوم (البوابة معلقة)':'لا دعم محسوب مؤكد، فلا يمكن حساب العائد مقابل المخاطرة (البوابة معلقة)'):('(المستهدف '+f(pl.res)+' − السعر '+f(price)+') ÷ (السعر '+f(price)+' − الدعم المحسوب '+f(TSx)+') · الحد المطلوب '+fmt(rEx,1)+' · قبل التكاليف · <b style="color:'+(RRx>=rEx?CL.good:CL.bad)+'">'+(RRx>=rEx?'مستوفي':'تحت الحد')+'</b>'),
    RRx==null?CL.neu:RRx>=rEx?CL.good:CL.bad)}
  if(mode=='tech'){const PS=pivotLv(tk,'l'),PR=pivotLv(tk,'h');
   const li=(n,lv,sub,col)=>{const t=timeTo(tk,lv);return `<div class="row"><div class="grow"><b>${n}</b><div class="mut">${sub}</div><div class="mut">المدة المتوقعة ${t?t.txt:'غير متاح'}</div></div><div style="text-align:left;flex:none;white-space:nowrap"><b style="color:${col}">${f(lv)}</b><div class="mut">${pc(lv)}</div></div></div>`},no=(n,t)=>`<div class="row"><div class="grow"><b>${n}</b><div class="mut">${t}</div></div></div>`;
