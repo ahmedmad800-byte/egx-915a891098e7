@@ -101,3 +101,4 @@ ok('16 ORAS: quarantined rows never raise the flag and are never shown as verifi
  console.log('\n'+pass+' passed, '+fails+' failed');
  process.exit(fails?1:0);
 })();
+// قفل السلسلة: نسخة واحدة، والاختلاف يفشل بصوت عالي (قرار 9 ديسمبر 2026)
