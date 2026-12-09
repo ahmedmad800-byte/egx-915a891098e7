@@ -1266,7 +1266,9 @@ function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null
  if(an==='تعزيز'){const rg0=reinfConds(tk);if(!rg0.ok){const w0=rg0.failed&&rg0.failed[0]?rg0.failed[0]:(rg0.unk&&rg0.unk[0]?('غير معروف — '+rg0.unk[0]):'شرط ناقص');return Object.assign(base,{act:'موقوف: '+w0,cls:'n',detail:''})}}
  if(z.state==='intraday')return Object.assign(base,{act:'تنبيه: كسر داخل الجلسة (غير مؤكد) + مراجعة',cls:'warn',detail:z.detail+' · لم يتأكد بالإغلاق، فالمراجعة مطلوبة بدون قرار آلي.'});
  const _v=verdictWord(tk),vw=_v.t;
+ if(_v.why==='nobuy')return Object.assign(base,{act:'مراجعة: مفيش شراء — تدهور مؤكد',cls:'warn',detail:'تدهور مؤكد في الأرباح ('+(_v.gate.note||'')+')، فالشراء موقوف لحد المراجعة.'});
  if(_v.why==='suff')return Object.assign(base,{act:'بيع',cls:'bad',detail:'تدهور مؤكد في الأرباح ('+(_v.gate.rung==='Q'?'ربع':_v.gate.rung==='9M'?'٩ شهور':_v.gate.rung==='H1'?'نصف سنة':'سنة كاملة')+'): '+(_v.gate.note||'')+' · القراءة السائدة: التدهور كافي للبيع مهما كان جانب السعر.'});
+ if(_v.gate&&_v.gate.def!=='off'&&_v.gate.flag===true&&vw==='بيع'&&!_v.pre)return Object.assign(base,{act:'بيع',cls:'bad',detail:'تدهور مؤكد في الأرباح: '+(_v.gate.note||'')});
  if(_v.pre&&vw==='مراجعة')return Object.assign(base,{act:'مراجعة: مفيش فترة مقارنة',cls:'warn',detail:'مفيش فترة مقارنة بنفس الفترة السنة اللي فاتت، فالبيع موقوف لحد ما البيانات تكتمل. '+(_v.gate.note||'')});
  return Object.assign(base,{act:map[vw]||map[an]||'مراجعة المركز: بيانات ناقصة',cls:'ok',detail:(_v.pre?'البيع موقوف ('+GATEDEF(_v.gate.def)+'): '+(vw==='احتفاظ'?'مفيش تدهور مؤكد في الأرباح · ':'')+(_v.gate.note||''):'')})}
 function actChip(tk){const e=execAction(tk);if(!e||(e.act===e.analytic&&e.cls==='ok'))return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';return `<span class="chip" style="background:${c};color:#fff;margin-inline-start:4px" title="الإجراء التنفيذي">${e.act}</span>`}
@@ -2049,12 +2051,14 @@ function sellGateApply(tk,v){const def=sellGateDef();
  if(def==='off')return {v:v,pre:null,why:'',gate:{def:'off',state:'off',flag:null,rung:'',note:''}};
  const d=deterFlag(tk,def);
  if(d.state==='none')return ((v==='بيع'||v==='تقليل')?{v:'مراجعة',pre:v,why:'none',gate:d}:{v:v,pre:null,why:'',gate:d});
- if(d.flag){if(sellMode()==='suff'&&v!=='بيع')return {v:'بيع',pre:v,why:'suff',gate:d};return {v:v,pre:null,why:'',gate:d}}
+ if(d.flag){if(sellMode()==='suff'&&v!=='بيع')return {v:'بيع',pre:v,why:'suff',gate:d};
+  if(v==='شراء')return {v:'مراجعة',pre:v,why:'nobuy',gate:d};
+  return {v:v,pre:null,why:'',gate:d}}
  if(v!=='بيع'&&v!=='تقليل')return {v:v,pre:null,why:'',gate:d};
  return {v:'احتفاظ',pre:v,why:'block',gate:d}}
 function GATEDEF(def){return {off:'مقفولة',qoq:'ربع واحد',qq:'ربعين ورا بعض',yoy:'مقابل نفس الربع السنة اللي فاتت'}[def]||def}
 function verdictWord(tk){const x=getRC()[tk],p=position(tk),an=(x&&x.dec)||'—';let t=an;if(p){const tt=TGT(tk);if(isN(tt)&&px(tk)>=tt)t='تقليل'}
- const g=sellGateApply(tk,t);return {t:g.v,an:an,owned:!!p,pre:g.pre,gate:g.gate}}
+ const g=sellGateApply(tk,t);return {t:g.v,an:an,owned:!!p,pre:g.pre,why:g.why,gate:g.gate}}
 function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an=(x&&x.dec)||'—',v=verdictWord(tk);let t=v.t,cls='n',sub='';
  if(e&&e.cls==='warn'){t='مراجعة';cls='am';sub=e.act}
  else if(t==='شراء'){cls='g'}
@@ -2065,6 +2069,8 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
  else if(t==='انتظار'){cls='n';sub='لا شراء الآن'}
  else {t='مراجعة';cls='am';sub=an}
  if(v.pre&&v.why==='suff'){sub=(sub?sub+' · ':'')+'تدهور مؤكد: '+(v.gate.note||'')}
+ if(v.gate&&v.gate.def!=='off'&&v.gate.flag===true&&t==='بيع'&&!sub)sub='تدهور مؤكد: '+(v.gate.note||'')
+ if(v.pre&&v.why==='nobuy'){sub=(sub?sub+' · ':'')+'مفيش شراء: تدهور مؤكد في الأرباح ('+(v.gate.note||'')+')'}
  if(v.pre&&(v.why==='block'||v.why==='none')){sub=(sub?sub+' · ':'')+'البيع موقوف ('+GATEDEF(v.gate.def)+'): '+(v.gate.state==='none'?'مفيش فترة مقارنة — البيانات تحت الاستكمال، مراجعة مش بيع':'مفيش تدهور مؤكد في الأرباح')}
  return {t,cls,sub,an,owned:!!p}}
 /* ===== شروط التعزيز والأمان: كل شرط يُعرض متحقق / غير متحقق / غير معروف ===== */
