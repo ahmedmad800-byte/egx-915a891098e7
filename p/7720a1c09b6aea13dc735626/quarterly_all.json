@@ -33195,104 +33195,51 @@
 "quarter_label_mubasher": "3Q",
 "year_label_mubasher": "2025",
 "months": 3,
-"status": "derived",
-"derivation": {
-"method": "cumulative_difference",
-"cumulative_to_period": null,
-"cumulative_before_period": null,
-"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
-"anchors": {
-"revenue": {
-"label": "الإيرادات",
-"cumulative_to_period": 1741.88,
-"cumulative_before_period": 1192.83,
-"value": 549.05
-},
-"operating_profit": {
-"label": "الدخل من العمليات التشغيلية",
-"cumulative_to_period": 268.17,
-"cumulative_before_period": 217.72,
-"value": 50.45
-},
-"net_income": {
-"label": "صافى الربح",
-"cumulative_to_period": 237.13,
-"cumulative_before_period": 185.31,
-"value": 51.82
-}
-}
-},
+"status": "comparative",
+"derivation": null,
 "key_items": {
 "revenue": {
 "label": "الإيرادات",
-"value": 549.05,
-"cumulative_to_period": 1741.88,
-"cumulative_before_period": 1192.83
+"value": 34.201339,
+"cumulative_to_period": 34.201339,
+"cumulative_before_period": 0.0
 },
 "gross_profit": {
 "label": "مجمل الربح",
-"value": 102.03,
-"cumulative_to_period": 426.72,
-"cumulative_before_period": 324.69
+"value": 23.393397,
+"cumulative_to_period": 23.393397,
+"cumulative_before_period": 0.0
 },
 "operating_profit": {
-"label": "الدخل من العمليات التشغيلية",
-"value": 50.45,
-"cumulative_to_period": 268.17,
-"cumulative_before_period": 217.72
+"label": "الربح التشغيلي",
+"value": 18.290604,
+"cumulative_to_period": 18.290604,
+"cumulative_before_period": 0.0
 },
 "net_income": {
-"label": "صافى الربح",
-"value": 51.82,
-"cumulative_to_period": 237.13,
-"cumulative_before_period": 185.31
-},
-"eps": {
-"label": "ربحية السهم الأساسية المعلنة",
-"value": 0.07,
-"cumulative_to_period": 0.35,
-"cumulative_before_period": 0.28
+"label": "صافي الربح",
+"value": 66.540997,
+"cumulative_to_period": 66.540997,
+"cumulative_before_period": 0.0
 }
 },
-"disclosure_pdf": "https://ir.feedgfm.com/filecontent//F786B441-B478-4FDA-8BF2-4B00E47D129E.pdf",
+"disclosure_pdf": "https://foudalens.com/disclosures/AMIA.CA/financial_statement/2026-11-26_298642_1.pdf",
 "rows": {
-"الإيرادات": 549.05,
-"إجمالي الإيرادات": 549.05,
-"تكلفة الإيرادات": -447.02,
-"اجمالي تكلفة الايرادات": -447.02,
-"مجمل الربح": 102.03,
-"مصاريف عمومية وإدارية وتوزيعية": -45.56,
-"مصروفات الإعلانات": 0.0,
-"التعويضات ومكافأة أعضاء مجلس الإدارة": -3.24,
-"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -48.8,
-"مصاريف تشغيلية أخرى": null,
-"عائد حصة من شركات زميلة": null,
-"ارباح تشغيلية أخرى": null,
-"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -48.8,
-"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 53.23,
-"الإهلاك": -2.79,
-"الإهلاك/الإستهلاك": -2.79,
-"الدخل من العمليات التشغيلية": 50.45,
-"مخصص ذمم مشكوك في تحصيلها وسيء": 3.62,
-"أحكام أخرى": null,
-"الإفراج عن المخصصات": null,
-"مخصصات": 3.62,
-"الدخل من الفوائد/الاستثمار - غير التشغيلي": null,
-"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 22.97,
-"الملكية في الشركات التابعة": null,
-"الأرباح/الخسائر من بيع الأصول": null,
-"تعديلات العملات الأجنبية": -0.94,
-"غيرها من الإيرادات غير التشغيلية أو نفقات": 13.28,
-"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 38.93,
-"صافي الدخل قبل الضرائب": 89.37,
-"مخصص ضرائب الدخل": -22.83,
-"اجمالي الضرائب على الدخل": -22.83,
-"صافي الربح بعد الضرائب": 66.54,
-"العمليات المتوقفة": null,
-"حقوق الأقلية": -14.72,
-"صافى الربح": 51.82,
-"ربحية السهم الأساسية المعلنة": 0.07
-}
+"الإيرادات": 34201339,
+"تكلفة الإيرادات": -10807942,
+"مجمل الربح": 23393397,
+"الربح التشغيلي": 18290604,
+"صافي الربح": 66540997,
+"صافي الربح لمساهمي الشركة": 51824361,
+"حقوق غير مسيطرة": 14716636
+},
+"verified": true,
+"verify_src": "إفصاح AMIA المجمع 9M-2026 (26 نوفمبر 2026) ص5 — عمود الربع المطبوع",
+"verified_at": "2026-12-09",
+"unit": "EGP millions (converted from units ÷ 1,000,000)",
+"basis": "consolidated_restated",
+"restated": true,
+"restated_note": "العمود المقارن في إفصاح 9M-2026 معلّم «معدلة» على نفس أساس العمليات المستمرة"
 },
 {
 "fiscal_year": "2025-01-01",
@@ -33594,103 +33541,57 @@
 "quarter_label_mubasher": "3Q",
 "year_label_mubasher": "2026",
 "months": 3,
-"status": "derived",
-"derivation": {
-"method": "cumulative_difference",
-"cumulative_to_period": null,
-"cumulative_before_period": null,
-"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
-"anchors": {
-"revenue": {
-"label": "الإيرادات",
-"cumulative_to_period": 381.96,
-"cumulative_before_period": 1235.85,
-"value": -853.89
-},
-"operating_profit": {
-"label": "الدخل من العمليات التشغيلية",
-"cumulative_to_period": 214.59,
-"cumulative_before_period": 283.94,
-"value": -69.35
-},
-"net_income": {
-"label": "صافى الربح",
-"cumulative_to_period": 658.15,
-"cumulative_before_period": 285.77,
-"value": 372.38
-}
-}
-},
+"status": "reported",
+"derivation": null,
 "key_items": {
 "revenue": {
 "label": "الإيرادات",
-"value": -853.89,
-"cumulative_to_period": 381.96,
-"cumulative_before_period": 1235.85
+"value": 55.522333,
+"cumulative_to_period": 55.522333,
+"cumulative_before_period": 0.0
 },
 "gross_profit": {
 "label": "مجمل الربح",
-"value": -191.79,
-"cumulative_to_period": 246.31,
-"cumulative_before_period": 438.1
+"value": 21.013328,
+"cumulative_to_period": 21.013328,
+"cumulative_before_period": 0.0
 },
 "operating_profit": {
-"label": "الدخل من العمليات التشغيلية",
-"value": -69.35,
-"cumulative_to_period": 214.59,
-"cumulative_before_period": 283.94
+"label": "الربح التشغيلي",
+"value": 9.700147,
+"cumulative_to_period": 9.700147,
+"cumulative_before_period": 0.0
 },
 "net_income": {
-"label": "صافى الربح",
-"value": 372.38,
-"cumulative_to_period": 658.15,
-"cumulative_before_period": 285.77
-},
-"eps": {
-"label": "ربحية السهم الأساسية المعلنة",
-"value": 0.71,
-"cumulative_to_period": 1.24,
-"cumulative_before_period": 0.53
+"label": "صافي الربح",
+"value": 405.911843,
+"cumulative_to_period": 405.911843,
+"cumulative_before_period": 0.0
 }
 },
-"disclosure_pdf": null,
+"disclosure_pdf": "https://foudalens.com/disclosures/AMIA.CA/financial_statement/2026-11-26_298642_1.pdf",
 "rows": {
-"الإيرادات": -853.89,
-"إجمالي الإيرادات": -853.89,
-"تكلفة الإيرادات": 662.11,
-"اجمالي تكلفة الايرادات": 662.11,
-"مجمل الربح": -191.79,
-"مصاريف عمومية وإدارية وتوزيعية": 116.94,
-"مصروفات الإعلانات": -0.51,
-"التعويضات ومكافأة أعضاء مجلس الإدارة": 6.83,
-"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": 123.26,
-"مصاريف تشغيلية أخرى": -3.37,
-"عائد حصة من شركات زميلة": null,
-"ارباح تشغيلية أخرى": null,
-"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": 119.89,
-"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": -71.89,
-"الإهلاك": 2.54,
-"الإهلاك/الإستهلاك": 2.54,
-"الدخل من العمليات التشغيلية": -69.35,
-"مخصص ذمم مشكوك في تحصيلها وسيء": null,
-"أحكام أخرى": null,
-"الإفراج عن المخصصات": null,
-"مخصصات": null,
-"الدخل من الفوائد/الاستثمار - غير التشغيلي": null,
-"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": -21.16,
-"الملكية في الشركات التابعة": null,
-"الأرباح/الخسائر من بيع الأصول": null,
-"تعديلات العملات الأجنبية": -0.53,
-"غيرها من الإيرادات غير التشغيلية أو نفقات": 20.42,
-"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 1.33,
-"صافي الدخل قبل الضرائب": -68.02,
-"مخصص ضرائب الدخل": 490.38,
-"اجمالي الضرائب على الدخل": 490.38,
-"صافي الربح بعد الضرائب": 422.36,
-"العمليات المتوقفة": null,
-"حقوق الأقلية": -49.98,
-"صافى الربح": 372.38,
-"ربحية السهم الأساسية المعلنة": 0.71
+"الإيرادات": 55522333,
+"تكلفة الإيرادات": -34509005,
+"مجمل الربح": 21013328,
+"الربح التشغيلي": 9700147,
+"صافي الربح": 405911843,
+"صافي الربح لمساهمي الشركة": 394822134,
+"حقوق غير مسيطرة": 11089709
+},
+"verified": true,
+"verify_src": "إفصاح AMIA المجمع 9M-2026 (26 نوفمبر 2026) ص5 — عمود الربع المطبوع",
+"verified_at": "2026-12-09",
+"unit": "EGP millions (converted from units ÷ 1,000,000)",
+"basis": "consolidated_continuing",
+"nonrecurring": {
+"discontinued_operations": 384.323291,
+"net_total": 405.911843,
+"operating_profit": 9.700147
+},
+"basis_break": {
+"at": "2026-09-30",
+"note": "قطع في الأساس: أول ربعين 2026 شاملين الشركات المبيعة، ومن 2026Q3 عمليات مستمرة بس (الشركات اتصنفت غير مستمرة). أي مقارنة إيراد أو هامش عبر النقطة دي بتقارن نطاقين مختلفين."
 }
 }
 ],
@@ -33700,6 +33601,14 @@
 "quarters_present": 23,
 "quarters_expected": 23,
 "missing": []
+},
+"verified": true,
+"verify_src": "إفصاح AMIA المجمع 9M-2026 ص5 (ربع مطبوع + مقارن معدّل)؛ الأرباع الأقدم لسه على أساس مبرشر",
+"rebuilt": {
+"at": "2026-12-09",
+"file": "amia_q3_consolidated-a8206fe3.json",
+"why": "مبرشر طرح 381,959,082 (9M مستمرة) − 1,235,851,100 (6M قبل إعادة التصنيف) = −853.89 مليون، والطرح عدّى على قطع في الأساس مش على خطأ رقم",
+"rule": "الوحدة في الإفصاح بالجنيه مش بالمليون — اتحولت ÷1,000,000 لتطابق صف السهم"
 }
 },
 "AMOC": {

@@ -30,7 +30,7 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     S.lots.push({tk,date:'2026-05-01',qty:q,rem:q,price:px(tk)/0.93,fee:0})});
   S.cash.push({type:'إيداع',date:'2026-05-01',amt:60000});
   RCdirty++;
-  const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],wordSplit:[],atrBad:[],guardHit:[],guardBig:[],guardOver:[]};
+  const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],wordSplit:[],atrBad:[],guardHit:[],guardBig:[],guardOver:[],amia:[],oras:[]};
   tks.forEach(tk=>{
     const g=reinfGate(tk),x=getRC()[tk]||{},f=addFund(tk),q=qRead(tk);
     if(g&&g.show&&f.state!=='met')out.reinfWhileBroken.push(tk);
@@ -41,7 +41,7 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     if(!isN(lv.TS)&&RS.txt!=='—')out.rrCells.push(tk+'='+RS.txt);
     if(!RS.ok&&RS.why==='near')out.nearHide.push(tk);
     if(RS.ok&&!(RS.txt&&RS.txt.length))out.rrCells.push(tk+'=empty');
-    if(RS.why==='near'&&RS.full.indexOf('نص ATR')<0)out.nearHide.push(tk+':full');
+    if(RS.why==='near'&&RS.full.indexOf('ضجيج')<0)out.nearHide.push(tk+':full');
     /* ATR unit: atrPct must be a percent. tc.atr is in EGP, so atrPct must match tc.atr/price*100,
        and it must stay in a sane band against the real median daily range. Reading tc.atr as a
        percent (the bug fixed 9 Dec) makes atrPct equal tc.atr and blows this assertion. */
@@ -52,6 +52,8 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     if(med&&ap){const ratio=ap/med;if(ratio<1/3||ratio>3)out.atrBad.push(tk+' ratio '+ratio.toFixed(2));
       if(isN(tc.atr)&&tc.atr>0){const conv=tc.atr/px(tk)*100;if(Math.abs(ap-conv)>0.15*Math.max(ap,conv))out.atrBad.push(tk+' not percent ('+ap.toFixed(2)+' vs '+conv.toFixed(2)+')')}}
     else out.atrBad.push(tk+' no atr');
+    if(tk==='AMIA'){if(!q.verified)out.amia.push('not verified');if(!q.nonrec)out.amia.push('no nonrecurring note');if(!q.basisBreak)out.amia.push('no basis break note');if(!q.on)out.amia.push('flag not firing')}
+    if(tk==='ORAS'){if(!q.verified)out.oras.push('not verified');if(q.on)out.oras.push('flag firing after rebuild')}
     const og=opGuard(tk);if(og.known){if(og.hit)out.guardHit.push(tk);if(og.bigMargin)out.guardBig.push(tk);if(og.over20)out.guardOver.push(tk)}
     const vw=verdictWord(tk),d6=decSix(tk);
     if(vw.dw&&d6.t!==vw.dw)out.wordSplit.push(tk+':'+d6.t+'/'+vw.dw);
@@ -68,17 +70,19 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
  ok('1 no reinforcement shown while the financial condition is not met',res.reinfWhileBroken.length===0,res.reinfWhileBroken);
  ok('2 no reinforcement while the decision is تقليل/بيع',res.reinfWithTrim.length===0,res.reinfWithTrim);
  ok('3 no reversal flag on a defective quarter',res.flagOnDefect.length===0,res.flagOnDefect);
- ok('4 flags equal the rule output (MFPC,POUL on this data)',res.flags.slice().sort().join(',')==='MFPC,POUL',res.flags);
+ ok('4 flags equal the rule output (MFPC,POUL,AMIA on this data)',res.flags.slice().sort().join(',')==='AMIA,MFPC,POUL',res.flags);
  ok('5 reward/risk cell is "—" when there is no stop',res.rrCells.length===0,res.rrCells);
  ok('6 review level equals the effective stop',res.levelMismatch.length===0,res.levelMismatch);
  ok('7 a broken financial condition states its numbers',res.brokenNoNumbers.length===0,res.brokenNoNumbers);
  ok('8 no page error',PAGEERR.length===0,PAGEERR.slice(0,2));
- ok('9 reward/risk is "غير متاح" only where the stop really sits inside half a daily ATR',res.nearHide.filter(x=>x.indexOf(':')<0).sort().join(',')==='MFPC,ORWE',res.nearHide);
+ ok('9 reward/risk is "غير متاح" only where the stop sits inside half the median daily range (60 sessions)',res.nearHide.filter(x=>x.indexOf(':')<0).sort().join(',')==='MFPC',res.nearHide);
  ok('10 one decision word per stock (review word yields to the analytical decision)',res.wordSplit.length===0,res.wordSplit);
  ok('11 ATR is read as a percent, not as the EGP value (unit regression)',res.atrBad.length===0,res.atrBad);
  ok('12 other-operating-income guard hits exactly MILS and TMGH',res.guardHit.slice().sort().join(',')==='MILS,TMGH',res.guardHit);
  ok('13 operating margin over 100% is a data note (BONY)',res.guardBig.slice().sort().join(',')==='BONY',res.guardBig);
  ok('14 the over-20% line lists BONY, FAIT, MILS, TMGH',res.guardOver.slice().sort().join(',')==='BONY,FAIT,MILS,TMGH',res.guardOver);
+ ok('15 AMIA: verified, flagged, non-recurring note, basis break note',res.amia.length===0,res.amia);
+ ok('16 ORAS: verified and no longer flagged after the rebuild',res.oras.length===0,res.oras);
  console.log('\n'+pass+' passed, '+fails+' failed');
  process.exit(fails?1:0);
 })();

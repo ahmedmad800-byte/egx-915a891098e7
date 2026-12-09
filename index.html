@@ -652,7 +652,7 @@ function calcAll(){
   const f3=DM,f2=DJ+((DM==0&&DJ>0)?DN:0),f1=DG+((DM==0&&DJ==0&&DG>0)?DN:0),DR=f1+f2+f3;
   const EC=f1>0?f1:f2>0?f2:f3,ED=(EC>0&&D>0)?(()=>{const k=Math.floor((EC-P.feeFix)/(D*(1+P.feeE)));return (k*D<P.minTrade&&(k+1)*D*(1+P.feeE)+P.feeFix<=Math.min(r.CO,CW))?k+1:k})():0;
   const EL=r.Q>0?(r.netPL>=P.t1?1:0):0,EM=(r.Q>0&&r.AR==1)?((D>=r.AP*(1-P.zone)&&r.netPL>0)?1:0):0,EN=r.Q>0?Math.floor(r.Q*P.trim):0,EO=EN*D,EP=(EN>0&&EO>=P.minTrade)?1:0;
-  const g=[];g[1]=r.AR==0?2:(D>=r.AN?1:0);g[2]=r.flag=='نعم'?0:(r.BQ<2?2:(r.BW=='ضعيف'?0:1));g[3]=r.AR==0?2:(D<=r.AO*(1+P.zone)?1:0);g[4]=r.BJ<=0?2:(D>r.BJ?0:1);g[5]=(r.AR==0||r.TS==null)?2:(r.RR>=r.rrE?1:0);
+  const g=[];g[1]=r.AR==0?2:(D>=r.AN?1:0);g[2]=r.flag=='نعم'?0:(r.BQ<2?2:(r.BW=='ضعيف'?0:1));g[3]=r.AR==0?2:(D<=r.AO*(1+P.zone)?1:0);g[4]=r.BJ<=0?2:(D>r.BJ?0:1);g[5]=(r.AR==0||r.TS==null||(()=>{const _nz=noisePct(tk),_pct=(_nz!=null&&_nz>0)?_nz:(atrPct(tk)||2);return (D-r.TS)<0.5*(D*_pct/100)})())?2:(r.RR>=r.rrE?1:0);
   g[6]=(r.Q<=0||r.Mn==0||r.lastPx<=0)?1:(((r.lastPx-D)/r.lastPx>=r.stepE)?1:0);g[7]=r.Q<=0?1:(r.Mn<P.maxTr?1:0);g[8]=r.V<=0?2:(r.CM>=P.minTrade?1:0);g[9]=r.CN>=P.minTrade?1:0;
   g[10]=r.V<=0?2:(r.CO<P.minTrade?0:(CW<P.minTrade?1:(DR>0?1:0)));g[11]=(r.CD>0&&(r.CD-TODAY.getTime())/864e5<=P.divDays)?0:1;g[12]=r.V<=0?2:(r.AR==0?2:(CW>=P.minTrade?1:0));
   const nPass=g.filter(x=>x===1).length,nFail=g.filter(x=>x===0).length,nPend=g.filter(x=>x===2).length;
@@ -1213,7 +1213,8 @@ function qRead(tk){
  /* قاعدة أحمد 9 ديسمبر: الخانة اللي مصدرها مش متحقق على إفصاح بتتعرض «غير متحقق» ومش بتدخل القرار كأنها مؤكدة.
     التحقق بيتكتب في ملف البيانات نفسه (verified:true + المصدر)، ومش بيتخمّن من شكل الصف. */
  const ver=!!(q.verified&&(!ly||ly.verified)),verSrc=(q.verify_src||Q.verify_src||null);
- return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
+ const nonrec=q.nonrecurring||null,basisBreak=q.basis_break||null;
+ return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,nonrec,basisBreak,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
   revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on};
 }
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on)?r:null}catch(e){return null}}
@@ -1230,8 +1231,12 @@ function qLine(tk){
  if(!r.ly)return wrap('<b>آخر ربع ('+L(r.lab)+')</b>: مفيش ربع موازي في السنة اللي فاتت، فمفيش قراءة اتجاه.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');
  const fl=r.on?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب في آخر ربع (مؤقت)</span>'):'';
  const tmp=((r.stale||r.status!=='reported')?(' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">قراءة اتجاه مؤقتة</span>'):'')+((!r.verified)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">بيانات غير متحقق منها</span>'):'');
+ const nrecLine=(!r.nonrec)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">صافي الربح معظمه غير متكرر</b><div class="mut" style="font-size:11px;line-height:1.7">',fmt(r.nonrec.discontinued_operations,2),' مليون من ',fmt(r.nonrec.net_total,2),' مليون من العمليات غير المستمرة (بيع شركات)، والتشغيل الفعلي ',fmt(r.nonrec.operating_profit,2),' مليون بس. الرقم مش متكرر ومش مقياس للأداء.</div></div>'].join('');
+ const bbrLine=(!r.basisBreak)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">قطع في الأساس عند ',dd(r.basisBreak.at),'</b><div class="mut" style="font-size:11px;line-height:1.7">',r.basisBreak.note,'</div></div>'].join('');
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+') · التشغيلي '+L(_qp(r.opC))+' · صافي الربح '+L(_qp(r.niC))
-  +tmp+'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
+  +tmp
+  +nrecLine+bbrLine
+  +'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
 function qFlagLine(tk){const r=qFlag(tk);if(!r)return '';
@@ -1279,10 +1284,15 @@ function addZone(tk,ctx){
 /* عرض العائد مقابل المخاطرة (قرار 9 ديسمبر 2026): الوقف الأقرب من نص ATR يومي مش وقف حقيقي،
    فالنسبة اللي بتطلع منه رقم مضلل — بتتعرض «غير متاح» بسببها. الحساب الداخلي وشرط الدخول
    الخامس بيفضلوا على الأرقام الفعلية زي ما هم. */
-function rrShow(tk){const x=getRC()[tk]||{},lv=x.lv||{},pr=px(tk),atrP=atrPct(tk),atr=pr*((atrP>0)?atrP:2)/100;
+/* مرجع الضجيج (قرار أحمد 9 ديسمبر): المدى اليومي الوسيط لآخر 60 جلسة، مش ATR Wilder.
+   ATR فضل بس في هامش تأكيد الكسر. الدالة دي هي المصدر الوحيد لمرجع الضجيج. */
+function noisePct(tk){const h=(S.hist[tk]||[]).filter(z=>z&&z.c>0).slice(-60);
+ const r=h.filter(z=>isN(z.h)&&isN(z.l)).map(z=>(z.h-z.l)/z.c*100).sort((a,b)=>a-b);
+ if(!r.length)return null;const m=r.length>>1;return r.length%2?r[m]:(r[m-1]+r[m])/2}
+function rrShow(tk){const x=getRC()[tk]||{},lv=x.lv||{},pr=px(tk),nzP=noisePct(tk),atrP=(nzP!=null&&nzP>0)?nzP:atrPct(tk),atr=pr*((atrP>0)?atrP:2)/100;
  if(!isN(lv.TS)||!(lv.TS>0)||!isN(lv.RR)||!(lv.RR>0))return {ok:false,why:'nostop',txt:'—',full:'غير متاح',note:'لا وقف صفقة مؤكد، فلا يمكن حساب العائد مقابل المخاطرة'};
- if((pr-lv.TS)<0.5*atr)return {ok:false,why:'near',txt:'غير متاح',full:'غير متاح — الوقف أقرب من نص ATR يومي',
-  note:'السعر واقف على الدعم، فالوقف أقرب من ضجيج اليوم ('+fmt(pr-lv.TS,2)+' ج.م مقابل نص ATR '+fmt(0.5*atr,2)+'): النسبة مش معروضة لأنها مش مكافأة/مخاطرة حقيقية، والشرط الخامس بيتحسب على الأرقام الفعلية.'};
+ if((pr-lv.TS)<0.5*atr)return {ok:false,why:'near',txt:'غير متاح',full:'غير متاح — الوقف أقرب من ضجيج اليوم',
+  note:'السعر واقف على الدعم، فالوقف أقرب من نصف المدى اليومي الوسيط لآخر 60 جلسة ('+fmt(pr-lv.TS,2)+' ج.م مقابل '+fmt(0.5*atr,2)+'): النسبة مش معروضة لأنها مش مكافأة/مخاطرة حقيقية، والشرط الخامس بيتحسب على الأرقام الفعلية.'};
  return {ok:true,why:'ok',txt:fmt(lv.RR,1),full:fmt(lv.RR,2),note:''}}
 function addZoneRC(tk){const x=getRC()[tk]||{};return addZone(tk,{atr:atrPct(tk),target:x.target,res:x.plan&&x.plan.res,resN:x.plan&&x.plan.resN})}
 
@@ -1941,7 +1951,8 @@ const dcomp=t=>{const x=getRC()[t];return x&&x.cq?x.cq.comp:null};
 const SORTS=[['tot','الدرجة الكلية'],['fin','المالي'],['tech','الفني'],['pa','جاذبية السعر'],['rr','عائد/مخاطرة'],['near','الأقرب للدخول'],['dq','جودة البيانات']];
 function sortKey(t,k){const s=ST[t],x=getRC()[t];switch(k){case 'fin':return s.fin;case 'tech':return s.tech;case 'pa':return s.pa;case 'rr':return x&&isN(x.lv.RR)?x.lv.RR:-1;case 'near':{const e=x&&x.plan&&x.plan.reinf;return e>0?-Math.abs(px(t)/e-1):-9}case 'dq':return x&&x.cq?x.cq.comp:-1;default:return score(s)}}
 function idx100At(d){const h=(S.idxH||{}).EGX100||{};if(h[d])return h[d];const i=EGXD.dates.indexOf(d);return i>=0&&isN(EGXD.idx.EGX100[i])?EGXD.idx.EGX100[i]:null}
-const SHARIA_H=[{d:'2026-12-03',v:6108.62}];
+/* SHARIA_H اتشال بقرار المستخدم 9 ديسمبر 2026: تعريف بنقطة واحدة ومش مستخدم في أي حساب،
+   والفحص الشرعي للـ32 حصل قبل دخولهم التطبيق (مش شغل الكود). */
 const CERT0={rate:20.5,date:'2026-11-20'};
 function certCfg(){const c=(S.settings||{}).cert;return (c&&isN(+c.rate)&&+c.rate>0)?{rate:+c.rate,date:c.date||CERT0.date,own:true}:{rate:CERT0.rate,date:CERT0.date,own:false}}
 function editCert(){const c=certCfg();const v=prompt('سعر عائد شهادة البنك السنوي % (المعلن حالياً '+c.rate+'% بتاريخ '+c.date+')',String(c.rate));if(v==null)return;const r=+String(v).replace(/[^0-9.]/g,'');if(!(r>0&&r<40)){alert('سعر غير منطقي');return}
@@ -3114,7 +3125,6 @@ function SignalsPage(hd,tab){
    <div class="h" style="font-size:13px;margin-top:12px">المدة المتوقعة طلعت صح؟</div>
    <div class="row"><div class="grow">وصل المستهدف خلال المدة المتوقعة<div class="mut">المفروض يكون 50% أو أكتر لأن المدة هي الوسيط</div></div><b>${pc(p(A.w,A.nt))}</b></div>
    <div class="row"><div class="grow">وصل خلال ضعف المدة المتوقعة</div><b>${pc(p(A.w2,A.nt2))}</b></div>
-   <div class="row"><div class="grow">نفس القياس بالطريقة القديمة (400 جلسة)</div><b>${pc(p(A.wo,A.no))}</b></div>
    <div class="mut" style="margin-top:4px">حسب طول المدة المتوقعة (وصل خلالها):</div>${bins}
    <div class="h" style="font-size:13px;margin-top:12px">حسب السنة (المستهدف وصل الأول)</div>${yrs}
    <div class="mut" style="margin-top:4px">النتيجة بتتغير جامد من سنة للتانية، يعني بتعتمد على حالة السوق.</div>
