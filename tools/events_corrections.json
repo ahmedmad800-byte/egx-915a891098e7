@@ -4,14 +4,12 @@
     {"ticker":"OLFI","type":"cash_dividend","entitlement_date":"2026-03-18","ex_date":"2026-03-19","instalments":[{"date":"2026-03-26","amount_paid":0.875},{"date":"2026-09-24","amount_paid":0.875}],"note":"كوبون 10 = 1.750 على قسطين"},
     {"ticker":"RMDA","type":"cash_dividend","entitlement_date":"2026-06-01","ex_date":"2026-06-02","payment_date":"2026-06-04"},
     {"ticker":"ADIB","type":"ga_ordinary","meeting_date":"2026-03-12","note":"جمعية عادية كانت ناقصة في الملف"},
-    {"ticker":"ORWE","type":"cash_dividend","amount_paid":null,"pending":true,"note":"35 في الملاحظات نسبة أو إجمالي مش لكل سهم — معلّق لحد ما يتأكد"}
+    {"ticker":"ORWE","type":"cash_dividend","entitlement_date":"2026-05-17","instalments":[{"date":"2026-05-20","amount_paid":0.50},{"date":"2026-10-28","amount_paid":0.50},{"date":"2027-02-24","amount_paid":0.50}],"note":"الكوبون 1.50 على تلات أقساط 0.50 — الرقم 35 كان رقم الكوبون مش المبلغ"}
   ],
   "excluded": [
     {"ticker":"VLMRA","date":"2026-04-27","amount":2.36789,"reason":"يكرر تواريخ 2025 بسنة متغيرة ومفيش إفصاح EGX ليه"}
   ],
-  "pending": [
-    {"ticker":"MCQE","reason":"ملخص الجمعية لسه ما اتفتحش — مش نهائي"}
-  ],
+  "pending": [],
   "provenance_app_record": {
     "note":"تواريخ صرف من سجل التطبيق مش من إفصاح — ثقة أقل",
     "tickers":["MILS","CPCI","ARCC","CIRA","EFIH"],
