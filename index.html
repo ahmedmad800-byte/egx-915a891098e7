@@ -1307,7 +1307,10 @@ function qGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
 function qNetGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
  if(!r||r.na||!r.netGtGp)return '';
  const P=String(r.period),lab='Q'+Math.ceil((+P.slice(5,7))/3)+' '+P.slice(0,4);
- return '<div style="font-size:11px;margin-top:3px;color:var(--am)"><b>الربح مش من التشغيل</b> · صافي '+fmt(r.ni,2)+' أعلى من المجمل '+fmt(r.gp,2)+' ('+lab+') · بنود غير تشغيلية، ومش إشارة نمو</div>'}
+ const why=(((window.QGATE||{}).net_gt_gp_reason||{})[tk]||{})[String(r.period)]||null;
+ const head='<b>الربح مش من التشغيل</b> · صافي '+fmt(r.ni,2)+' أعلى من المجمل '+fmt(r.gp,2)+' ('+lab+')';
+ return why?('<div style="font-size:11px;margin-top:3px;color:var(--am)">'+head+' · <b>بند غير تشغيلي مسجل</b>: '+L(why)+'</div>')
+  :('<div style="font-size:11px;margin-top:3px;color:var(--am)">'+head+' · بنود غير تشغيلية مش مسجلة، ومش إشارة نمو</div>')}
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on&&!r.pend)?r:null}catch(e){return null}}
 function _qp(x,d){return x==null?'—':((x>=0?'+':'')+fmt(x*100,d==null?1:d)+'%')}
 function _qm(x){return x==null?'—':fmt(x*100,1)+'%'}

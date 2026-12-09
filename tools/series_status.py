@@ -107,6 +107,7 @@ def main():
                'not_verifiable_by_design': 'غير قابل للتحقق بنيويًا: الشركة مش بتطبع الإهلاك في التدفقات، فالمجمل مش قابل للتحقق — حد طبيعي مش نقص بيانات',
                'verified_net_only': 'الصافي متحقق على الإفصاح · المجمل بتعريف تكلفة مختلف أو غير قابل للتحقق — الحالة على الصافي بس',
                'partial': 'جزئي: بعض بنود السنة اتحققت وبعضها مش قابل للتحقق (إهلاك غايب أو صف ناقص) — مش متحقق',
+               'annual_verified_series_corrupt': 'السنة متحققة · الأرباع غير صالحة: السنوي يطابق مطبوع الإفصاح، والربع الشاذ بيخرج من الحساب لوحده — المؤشرات السنوية تتحسب والربعية لأ',
                'corrupt_anomalous_quarter': 'سلسلة مش صالحة — ربع مستحيل (إيراد سالب) أو شاذ، ومش متحققة مهما طابق السنوي'},
            'sort_rule': 'الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.',
            'tickers': {}}
@@ -163,12 +164,15 @@ def main():
                         basis = 'mubasher_annual_gross_minus_dep'
                 res.append({'fy': fy['label'], 'item': k, 'sum': round(s, 2), 'printed': printed,
                             'diff': d, 'state': state, 'basis': basis, 'reason': fy.get('reason') or None})
+        _annual_clean = bool(res) and all(r['state'] in ('match', 'explained') for r in res)
         if t in (G.get('not_verifiable_by_design') or {}).get('tickers', []):
             st = 'not_verifiable_by_design'
         elif t in (G.get('basis_unconfirmed') or {}).get('tickers', []):
             st = 'basis_unconfirmed'
         elif o.get('series_invalid') or t in G.get('excluded', {}):
             st = 'unverified_incomplete'
+        elif an and _annual_clean:
+            st = 'annual_verified_series_corrupt'
         elif an:
             st = 'corrupt_anomalous_quarter'
         elif not pub.get(t):

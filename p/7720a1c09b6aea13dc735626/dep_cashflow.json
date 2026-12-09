@@ -114,6 +114,20 @@
      "source": "cashflow_statement"
     }
    }
+  },
+  "MFPC": {
+   "years": {
+    "2024": {
+     "dep": 2219.25,
+     "note": "MFPC_2024.pdf ص9 — إهلاكات الأصول الثابتة (حق استخدام 18.90 منفصل ومستبعد)",
+     "source": "cashflow_statement"
+    },
+    "2025": {
+     "dep": 2283.21,
+     "note": "MFPC_2025.pdf ص9 — إهلاكات الأصول الثابتة (حق استخدام 35.52 منفصل ومستبعد)",
+     "source": "cashflow_statement"
+    }
+   }
   }
  }
 }
