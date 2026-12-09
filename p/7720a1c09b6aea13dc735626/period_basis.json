@@ -5,10 +5,10 @@
  "rule": "كل صف ليه أساس: 3m / 6m / 12m / 2q. الصف اللي أساسه ≠ 3m صحيح في نفسه ومطبوع، ومسموح في قراءة السنة/التراكمي، وممنوع في أي حساب ربع أو نافذة TTM. الاسم المعروض بييجي من period_label، مش من خانة مبرشر.",
  "counts": {
   "rows_total": 1236,
-  "rows_3m_default": 1226,
-  "rows_non_quarter": 10,
+  "rows_3m_default": 1227,
+  "rows_non_quarter": 9,
   "by_basis": {
-   "6m": 6,
+   "6m": 5,
    "2q": 3,
    "12m": 1
   }
@@ -209,46 +209,6 @@
    "canonical_note": "",
    "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
   },
-  "FAIT|2026-06-30": {
-   "ticker": "FAIT",
-   "period_end": "2026-06-30",
-   "period_basis": "6m",
-   "period_label": "النصف الأول 2026 (يناير – يونيو 2026)",
-   "months": 6,
-   "span": [
-    "2026-01-01",
-    "2026-06-30"
-   ],
-   "usable_annual": true,
-   "usable_quarter": false,
-   "in_ttm_window": false,
-   "proof": {
-    "kind": "sum_of_parts",
-    "parts": [
-     2951.692,
-     1489.074
-    ],
-    "stated": 4440.77,
-    "extra": {
-     "revenue_m": 4765.183,
-     "net_interest_income_m": 4428.191,
-     "net_income_shareholders_m": 1489.074,
-     "eps": 2.155,
-     "operating_profit_m": null,
-     "operating_profit_why": "مفيش PPOP مطبوع لفيصل — الربح قبل الضريبة مينفعش يتكتب مكانه"
-    }
-   },
-   "proof_computed": 4440.77,
-   "canonical_row_usable": "yes",
-   "canonical_note": "printed consolidated 3-month column (1 Apr-30 Jun 2026, p.5 of filing 33B51784). Revenue on Mubasher's own bank basis = net operating income + fees + dividends + trading + investment gains = 4,428.191+206.117+38.482+96.620-4.227 = 4,765.183 (proven: the H1 figure 8,793.454 reproduces Mubasher's 8,793.45 exactly). gross_profit_m = printed net operating income (صافي الدخل من العائد) 4,428.191; it ti",
-   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني",
-   "revenue_m": 4765.183,
-   "net_interest_income_m": 4428.191,
-   "net_income_shareholders_m": 1489.074,
-   "eps": 2.155,
-   "operating_profit_m": null,
-   "operating_profit_why": "مفيش PPOP مطبوع لفيصل — الربح قبل الضريبة مينفعش يتكتب مكانه"
-  },
   "MPCI|2026-06-30": {
    "ticker": "MPCI",
    "period_end": "2026-06-30",
@@ -321,11 +281,6 @@
    "row": "LCSW 2026-06-30",
    "computed": 4348.9,
    "stated": 4389.87
-  },
-  {
-   "row": "FAIT 2026-06-30",
-   "computed": 4440.77,
-   "stated": 4440.77
   },
   {
    "row": "MPCI 2026-06-30",

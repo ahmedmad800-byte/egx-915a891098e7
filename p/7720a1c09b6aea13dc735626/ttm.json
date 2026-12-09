@@ -256,28 +256,28 @@
    "stale_note": null
   },
   "FAIT": {
-   "periods": 42,
+   "periods": 43,
    "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
-   "ttm_from": "2025-06-30",
-   "ttm_to": "2026-03-31",
+   "ttm_from": "2025-12-31",
+   "ttm_to": "2026-09-30",
    "op_line": "net_interest_income",
-   "revenue_ttm": 13887.45,
-   "ni_ttm": 6660.95,
+   "revenue_ttm": 16659.61,
+   "ni_ttm": 10256.32,
    "op_ttm": null,
    "op_why": "صافي دخل العائد مش موجود في كل أرباع النافذة",
-   "prev_from": "2024-06-30",
-   "prev_to": "2025-03-31",
-   "revenue_prev": 14083.96,
-   "ni_prev": 7258.6,
+   "prev_from": "2024-12-31",
+   "prev_to": "2025-09-30",
+   "revenue_prev": 14090.67,
+   "ni_prev": 6175.1,
    "op_prev": null,
-   "revenue_chg": -1.4,
+   "revenue_chg": 18.2,
    "op_chg": null,
-   "ni_chg": -8.2,
-   "stale_quarters": 2,
-   "stale": true,
-   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
+   "ni_chg": 66.1,
+   "stale_quarters": 0,
+   "stale": false,
+   "stale_note": null
   },
   "ISPH": {
    "periods": 36,
@@ -687,14 +687,14 @@
   }
  },
  "counts": {
-  "ok_current": 24,
-  "stale": 7,
+  "ok_current": 25,
+  "stale": 6,
   "unavailable": 1
  },
  "period_basis_rule": "صف أساسه ≠ 3m (6m/12m/2q) ممنوع جوّه نافذة TTM حتى لو مطبوع وسليم — period_basis.json",
  "counter": {
-  "current": 24,
-  "stale": 7,
+  "current": 25,
+  "stale": 6,
   "no_window": 1,
   "current_list": [
    "ADIB",
@@ -705,6 +705,7 @@
    "EFIH",
    "EGAL",
    "ETEL",
+   "FAIT",
    "ISPH",
    "JUFO",
    "MCQE",
@@ -734,10 +735,6 @@
    [
     "CIRA",
     4
-   ],
-   [
-    "FAIT",
-    2
    ],
    [
     "LCSW",

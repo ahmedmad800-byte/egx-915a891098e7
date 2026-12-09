@@ -39,12 +39,6 @@ ROWS = [
      {'kind': 'residual', 'cum_to': 1079.36, 'cum_before': 218.18, 'stated': 861.18}),
     ('LCSW', '2026-06-30', '6m', 'النصف الأول 2026 (يناير – يونيو 2026)', ('2026-01-01', '2026-06-30'),
      {'kind': 'twice_max_quarter', 'quarter_ticker': 'LCSW', 'before': '2026-06-30', 'stated': 4389.87}),
-    ('FAIT', '2026-06-30', '6m', 'النصف الأول 2026 (يناير – يونيو 2026)', ('2026-01-01', '2026-06-30'),
-     {'kind': 'sum_of_parts', 'parts': [2951.692, 1489.074], 'stated': 4440.77,
-      'extra': {'revenue_m': 4765.183, 'net_interest_income_m': 4428.191,
-                'net_income_shareholders_m': 1489.074, 'eps': 2.155,
-                'operating_profit_m': None,
-                'operating_profit_why': 'مفيش PPOP مطبوع لفيصل — الربح قبل الضريبة مينفعش يتكتب مكانه'}}),
     ('MPCI', '2026-06-30', '12m', 'اثنا عشر شهرًا (يوليو 2025 – يونيو 2026)', ('2025-07-01', '2026-06-30'),
      {'kind': 'fy_after_three_quarters', 'column': 1705.93, 'q': [497.89, 457.63],
       'half': [375.20, 375.20], 'stated': 750.41}),
@@ -129,7 +123,20 @@ def main():
         proofs.append({'row': tk + ' ' + pe, 'computed': round(calc, 2) if calc is not None else None,
                        'stated': proof.get('stated')})
 
-        # 2) الصف ممنوع يكون ربع: لازم يكون خارج أي حساب ربعي في الكانوني نفسه
+        # 2أ) قاعدة الوسم (درس 9 ديسمبر 2026 — وسم FAIT غلط): لو فيه صف ربع مجاور (قبل الصف بـ3 شهور)
+        # ومجموعه مع الصف = التراكمي المطبوع، يبقى الاتنين أرباع والوسم غلط.
+        _ct = r.get('revenue_cumulative_to')
+        if _ct not in (None, '') and basis != '3m':
+            prev_cands = sorted(k[1] for k in idx if k[0] == tk and k[1] < pe)
+            prev_pe = prev_cands[-1] if prev_cands else None
+            if prev_pe:
+                _pm = (int(pe[:4]) - int(prev_pe[:4])) * 12 + (int(pe[5:7]) - int(prev_pe[5:7]))
+                if _pm == 3:
+                    _sum = float(idx[(tk, prev_pe)]['revenue_m']) + float(r['revenue_m'])
+                    if close(_sum, float(_ct)):
+                        problems.append('%s %s: وسم %s غلط — الصف %s + الربع المجاور %s = %.2f = التراكمي المطبوع ⇒ الاتنين أرباع'
+                                        % (tk, pe, basis, r['revenue_m'], idx[(tk, prev_pe)]['revenue_m'], _sum))
+        # 2ب) الصف ممنوع يكون ربع: لازم يكون خارج أي حساب ربعي في الكانوني نفسه
         if r['row_usable'] != 'no':
             warns.append('%s %s: أساس %s لكن row_usable=%s — حارس الكانوني مش شايفه' % (tk, pe, basis, r['row_usable']))
         if span:
