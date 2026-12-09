@@ -226,8 +226,63 @@
    ]
   },
   "ETEL": {
-   "status": "internally_consistent_unverified",
-   "checks": [],
+   "status": "unexplained_diff",
+   "checks": [
+    {
+     "fy": "FY2025",
+     "item": "revenue",
+     "sum": 106672.95,
+     "printed": 106672.95,
+     "diff": -0.0,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2025",
+     "item": "gross_profit",
+     "sum": 44839.12,
+     "printed": 44839.11,
+     "diff": 0.01,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2025",
+     "item": "net_income",
+     "sum": 22554.63,
+     "printed": 22554.63,
+     "diff": -0.0,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "revenue",
+     "sum": 82036.93,
+     "printed": 81677.81,
+     "diff": 359.12,
+     "state": "unexplained",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "gross_profit",
+     "sum": 30794.97,
+     "printed": 30492.76,
+     "diff": 302.21,
+     "state": "unexplained",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "net_income",
+     "sum": 10098.13,
+     "printed": 10098.14,
+     "diff": -0.01,
+     "state": "match",
+     "reason": null
+    }
+   ],
    "anomalies": []
   },
   "FAIT": {
@@ -262,8 +317,90 @@
    "anomalies": []
   },
   "JUFO": {
-   "status": "internally_consistent_unverified",
-   "checks": [],
+   "status": "verified_with_explained_diff",
+   "checks": [
+    {
+     "fy": "FY2025",
+     "item": "revenue",
+     "sum": 29984.45,
+     "printed": 29984.45,
+     "diff": 0.0,
+     "state": "match",
+     "reason": "depreciation: تكلفة مبرشر ناقصة 477.51 = الإهلاك"
+    },
+    {
+     "fy": "FY2025",
+     "item": "gross_profit",
+     "sum": 7358.39,
+     "printed": 6880.88,
+     "diff": 477.51,
+     "state": "explained",
+     "reason": "depreciation: تكلفة مبرشر ناقصة 477.51 = الإهلاك"
+    },
+    {
+     "fy": "FY2025",
+     "item": "net_income",
+     "sum": 1909.62,
+     "printed": 1909.61,
+     "diff": 0.01,
+     "state": "match",
+     "reason": "depreciation: تكلفة مبرشر ناقصة 477.51 = الإهلاك"
+    },
+    {
+     "fy": "FY2024",
+     "item": "revenue",
+     "sum": 24302.62,
+     "printed": 24302.92,
+     "diff": -0.3,
+     "state": "explained",
+     "reason": "depreciation: تكلفة مبرشر ناقصة 341.26 = الإهلاك (المقارنة أعطت 340.95)"
+    },
+    {
+     "fy": "FY2024",
+     "item": "gross_profit",
+     "sum": 7730.95,
+     "printed": 7390.0,
+     "diff": 340.95,
+     "state": "explained",
+     "reason": "depreciation: تكلفة مبرشر ناقصة 341.26 = الإهلاك (المقارنة أعطت 340.95)"
+    },
+    {
+     "fy": "FY2024",
+     "item": "net_income",
+     "sum": 2735.3,
+     "printed": 2735.26,
+     "diff": 0.04,
+     "state": "match",
+     "reason": "depreciation: تكلفة مبرشر ناقصة 341.26 = الإهلاك (المقارنة أعطت 340.95)"
+    },
+    {
+     "fy": "FY2023",
+     "item": "revenue",
+     "sum": 16128.1,
+     "printed": 15536.17,
+     "diff": 591.93,
+     "state": "explained",
+     "reason": "restated: 2023 معاد عرض؛ مبرشر على الأصلي — سلسلتان منفصلتان والمقارنة من عمود 2024"
+    },
+    {
+     "fy": "FY2023",
+     "item": "gross_profit",
+     "sum": 4511.22,
+     "printed": 3610.11,
+     "diff": 901.11,
+     "state": "explained",
+     "reason": "restated: 2023 معاد عرض؛ مبرشر على الأصلي — سلسلتان منفصلتان والمقارنة من عمود 2024"
+    },
+    {
+     "fy": "FY2023",
+     "item": "net_income",
+     "sum": 1020.91,
+     "printed": 1020.91,
+     "diff": 0.0,
+     "state": "match",
+     "reason": "restated: 2023 معاد عرض؛ مبرشر على الأصلي — سلسلتان منفصلتان والمقارنة من عمود 2024"
+    }
+   ],
    "anomalies": []
   },
   "LCSW": {
@@ -360,7 +497,62 @@
   },
   "MFPC": {
    "status": "corrupt_anomalous_quarter",
-   "checks": [],
+   "checks": [
+    {
+     "fy": "FY2025",
+     "item": "revenue",
+     "sum": 26844.08,
+     "printed": 26844.08,
+     "diff": -0.0,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2025",
+     "item": "gross_profit",
+     "sum": 15829.72,
+     "printed": 13536.5,
+     "diff": 2293.22,
+     "state": "unexplained",
+     "reason": null
+    },
+    {
+     "fy": "FY2025",
+     "item": "net_income",
+     "sum": 11296.54,
+     "printed": 11296.54,
+     "diff": 0.0,
+     "state": "match",
+     "reason": null
+    },
+    {
+     "fy": "FY2024",
+     "item": "revenue",
+     "sum": 19650.32,
+     "printed": 19650.32,
+     "diff": 0.0,
+     "state": "match",
+     "reason": "net_gt_gross: الربح مش من التشغيل — بند غير تشغيلي موجب"
+    },
+    {
+     "fy": "FY2024",
+     "item": "gross_profit",
+     "sum": 11066.69,
+     "printed": 8847.44,
+     "diff": 2219.25,
+     "state": "explained",
+     "reason": "net_gt_gross: الربح مش من التشغيل — بند غير تشغيلي موجب"
+    },
+    {
+     "fy": "FY2024",
+     "item": "net_income",
+     "sum": 15119.74,
+     "printed": 15119.74,
+     "diff": 0.0,
+     "state": "match",
+     "reason": "net_gt_gross: الربح مش من التشغيل — بند غير تشغيلي موجب"
+    }
+   ],
    "anomalies": [
     {
      "period": "2020-09-30",

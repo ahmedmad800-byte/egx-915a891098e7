@@ -1292,9 +1292,11 @@ function qRead(tk){
  /* قاعدة 9 ديسمبر 2026: ربع التشغيلي فيه أكبر من المجمل لازم يظهر جنبه سبب البند غير المتكرر،
     وإلا يتعلّم «سبب غير متكرر مش مسجل». الحارس مستقل عن opGuard. */
  const opGtGp=(gp!=null&&op!=null&&op>gp);
+ /* حارس عائلة تانية (9 ديسمبر): صافي الربح أعلى من مجمل الربح => الربح مش من التشغيل. */
+ const netGtGp=(gp!=null&&ni!=null&&gp>0&&ni>gp);
  const opWhy=(q.nonrecurring_reason||((q.key_items&&q.key_items.nonrecurring_reason&&q.key_items.nonrecurring_reason.value)||null))||null;
  return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,isBank,bankNote,netTotal:isN(q.net_total)?q.net_total:null,nonrec,discShare,contProfit,discOn,serBad,serWhy:(Q.series_invalid&&Q.series_invalid.why)||null,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,colOk,colWhy,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
-  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on,opGtGp,opWhy};
+  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on,opGtGp,opWhy,netGtGp};
 }
 function qGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
  if(!r||r.na||!r.opGtGp)return '';
@@ -1302,6 +1304,10 @@ function qGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
  const head='التشغيلي '+fmt(r.op,2)+' أعلى من المجمل '+fmt(r.gp,2)+' ('+lab+')';
  return r.opWhy?('<div class="mut" style="font-size:11px;margin-top:3px"><b>بند غير متكرر مسجل</b> · '+L(r.opWhy)+' · '+L(head)+'</div>')
   :('<div style="font-size:11px;margin-top:3px;color:var(--am)"><b>مراجعة بيانات</b> · '+L(head)+' · سبب البند غير المتكرر مش مسجل</div>')}
+function qNetGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
+ if(!r||r.na||!r.netGtGp)return '';
+ const P=String(r.period),lab='Q'+Math.ceil((+P.slice(5,7))/3)+' '+P.slice(0,4);
+ return '<div style="font-size:11px;margin-top:3px;color:var(--am)"><b>الربح مش من التشغيل</b> · صافي '+fmt(r.ni,2)+' أعلى من المجمل '+fmt(r.gp,2)+' ('+lab+') · بنود غير تشغيلية، ومش إشارة نمو</div>'}
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on&&!r.pend)?r:null}catch(e){return null}}
 function _qp(x,d){return x==null?'—':((x>=0?'+':'')+fmt(x*100,d==null?1:d)+'%')}
 function _qm(x){return x==null?'—':fmt(x*100,1)+'%'}
@@ -1350,7 +1356,7 @@ function qLine(tk){
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+((r.isBank)?'':' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine)+((r.isBank)?' · التشغيلي غير منطبق (بنك)':' · التشغيلي '+L(_qp(r.opC)))+' · '+L(niLab)+' '+L(_qp(r.niC))+niTotalNote
   +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
-  +ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+qGtGpNote(tk)
+  +ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
   +'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
