@@ -1268,7 +1268,7 @@ function coreBlk(r){
   h+='<div class="mut" style="font-size:10.5px;line-height:1.8;margin-top:3px">'+numIso('صافي الربح المتكرر حسب الشركة: 9 أشهر 2026 = '+fmt(rc['2026'].ni_9m,2)+' مليون · 9 أشهر 2025 = '+fmt(rc['2025'].ni_9m,2)+' مليون (بدون نسبة — رقم 2025 المطبوع لسه مش موثق).')+'</div>';
  }
  if(r.twelve_month&&r.twelve_month.value!=null){
-  h+='<div class="mut" style="font-size:10.5px;line-height:1.75;margin-top:2px">'+numIso('نافذة 12 شهر حتى 2026-09-30: إيراد '+fmt(r.twelve_month.revenue,2)+' · صافي '+fmt(r.twelve_month.value,2)+' مليون — قيد المراجعة (عمود ربعي من المصدر بيتأكد بالحساب قبل الاستخدام).')+'</div>';
+  h+='<div class="mut" style="font-size:10.5px;line-height:1.75;margin-top:2px">'+numIso('نافذة 12 شهر حتى 2026-09-30 (12 مقابل 12): إيراد '+fmt(r.twelve_month.revenue,2)+' · صافي '+fmt(r.twelve_month.value,2)+' مليون. ربع 4-2025 مشتق بمصدره، والنافذة متماثلة. 81% من الربح تقييم عقاري.')+'</div>';
  }
  return h+'</div>';
 }
