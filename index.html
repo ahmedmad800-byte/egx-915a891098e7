@@ -1229,11 +1229,23 @@ function qRead(tk){
     الحل: الفرق المطلق على القيمة المطلقة، والتقارب مع الصفر بيتقاس بنقاط مئوية من الإيراد. */
  const mChg=marginChg;
  const gmC=mChg(gmQ,gmL),omC=mChg(omQ,omL);
+ /* العمود الأخير مش دايمًا ربع: ممكن يكون تراكمي أو سنة كاملة (MPCI 12 شهر، LCSW 6 شهور، AMIA أساس غلط).
+    التحقق: تراكمي المصدر − التراكمي قبل الفترة = قيمة الفترة ⇒ ربع. ولو القيمة = التراكمي نفسه وفيه أرباع قبله ⇒ عمود تراكمي. */
  const qn=Math.ceil(+md.slice(1,3)/3);
+ const _cu=CU(q,'revenue'),_cb=CB(q,'revenue');
+ let colOk=null;
+ const _disc=(q.verify==='disclosure'||q.verify==='rebuilt_checked')||(((q.key_items||{}).revenue||{}).source==='disclosure');
+ const _fyEnd=(Q.fiscal_year_end_month&&Q.fiscal_year_end_month!==12);
+ if(_disc)colOk=true; /* عمود ربع مطبوع في الإفصاح: مش محتاج اختبار التراكمي */
+ else if(_fyEnd)colOk=null; /* سنة مالية تنتهي بشهر مختلف: اختبار العمود بالتقويم مش صالح، محتاج مراجعة */
+ else if(_cu!=null&&rev!=null){const tol=Math.max(0.06,Math.abs(rev)*0.002);
+  if(qn>1&&Math.abs(_cu-rev)<=tol&&(_cb==null||Math.abs(_cb)<0.005))colOk=false;
+  else if(_cb!=null&&Math.abs(_cu-_cb-rev)<=tol)colOk=true}
+ const colWhy=(colOk===false)?('العمود الأخير عند المصدر تراكمي ('+qn+' شهور) مش ربع — مستبعد من الفلاج'):null;
  const dd=(x)=>String(x).slice(8,10)+'/'+String(x).slice(5,7)+'/'+String(x).slice(0,4);
  const lab='الربع المنتهي '+dd(q.period_end)+(ly?(' مقابل '+dd(ly.period_end)):'')+' (مبرشر: '+qn+'Q-'+y+(ly?(' / '+qn+'Q-'+(+y-1)):'')+')';
  /* قاعدة 9 ديسمبر: مفيش هامش مجمل يدخل القرار. الفلاج على التشغيلي فقط (الهامش التشغيلي مضغوط). */
- const on=!pend&&!defect&&!defectLY&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&(omC!=null&&omC<=QF.margin);
+ const on=!pend&&colOk!==false&&!defect&&!defectLY&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&(omC!=null&&omC<=QF.margin);
  const cur=qLatest();
  /* قاعدة أحمد 9 ديسمبر: الخانة اللي مصدرها مش متحقق على إفصاح بتتعرض «غير متحقق» ومش بتدخل القرار كأنها مؤكدة.
     التحقق بيتكتب في ملف البيانات نفسه (verified:true + المصدر)، ومش بيتخمّن من شكل الصف. */
@@ -1242,7 +1254,7 @@ function qRead(tk){
  const _qg=(window.QGATE&&window.QGATE.fiscal_year_end)?window.QGATE.fiscal_year_end[tk]:null;
  const fyEnd=(Q.fiscal_year_end_month&&Q.fiscal_year_end_month!==12)?Q.fiscal_year_end_month:null;
  const fyLvl=_qg?_qg.level:null;
- return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,nonrec,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
+ return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,nonrec,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,colOk,colWhy,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
   revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on};
 }
 function qFlag(tk){try{const r=qRead(tk);return (!r.na&&r.on&&!r.pend)?r:null}catch(e){return null}}
@@ -1263,13 +1275,14 @@ function qLine(tk){
  const niLab=(r.niBasis==='attributable')?'صافي الربح (نصيب مساهمي الشركة الأم)':'صافي الربح (الأساس غير محدد)';
  const gpDefLine=(!r.gpDefNote)?'':' <span class="mut" style="font-size:10px">('+r.gpDefNote+')</span>';
  const gpConfLine=(!r.gpConf)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">مجمل الربح متعارض بين مصدرين</b><div class="mut" style="font-size:11px;line-height:1.7">مبرشر ',fmt(r.gpConf.mubasher,2),' مقابل الإفصاح ',fmt(r.gpConf.disclosure,2),' — الفرق ',fmt(r.gpConf.diff,2),' مليون (',fmt(r.gpConf.diff_pct,1),'%). ',r.gpConf.why||'',' التشغيلي مطابق في المصدرين، فالقرار على التشغيل. المجمل معروض للمراجعة بس.</div></div>'].join('');
+ const colLine=(r.colOk!==false)?'':('<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">آخر عمود غير متحقق — مستبعد من الفلاج</b><div class="mut" style="font-size:11px;line-height:1.7">'+(r.colWhy||'')+'</div></div>');
  const pendLine=(!r.pend)?'':('<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">أرقام الربع قيد التحقق</b><div class="mut" style="font-size:11px;line-height:1.7">'+(r.pendWhy||'')+' الأرقام دي معروضة للمراجعة، وأي قرار بيقوم عليها معلق مش متخذ.</div></div>');
  const nrecLine=(!r.nonrec)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">صافي الربح معظمه غير متكرر</b><div class="mut" style="font-size:11px;line-height:1.7">',fmt(r.nonrec.discontinued_operations,2),' مليون من ',fmt(r.nonrec.net_total,2),' مليون من العمليات غير المستمرة (بيع شركات)، والتشغيل الفعلي ',fmt(r.nonrec.operating_profit,2),' مليون بس. الرقم مش متكرر ومش مقياس للأداء.</div></div>'].join('');
  const bbrLine=(!r.basisBreak)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">قطع في الأساس عند ',dd(r.basisBreak.at),'</b><div class="mut" style="font-size:11px;line-height:1.7">',r.basisBreak.note,'</div></div>'].join('');
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine+' · التشغيلي '+L(_qp(r.opC))+' · '+L(niLab)+' '+L(_qp(r.niC))
   +tmp
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
-  +gpConfLine+pendLine+nrecLine+bbrLine
+  +colLine+gpConfLine+pendLine+nrecLine+bbrLine
   +'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }

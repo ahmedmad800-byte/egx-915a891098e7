@@ -35188,25 +35188,29 @@
       "label": "الإيرادات",
       "value": 34.201339,
       "cumulative_to_period": 34.201339,
-      "cumulative_before_period": 0.0
+      "cumulative_before_period": 0.0,
+      "source": "disclosure"
      },
      "gross_profit": {
       "label": "مجمل الربح",
       "value": 23.393397,
       "cumulative_to_period": 23.393397,
-      "cumulative_before_period": 0.0
+      "cumulative_before_period": 0.0,
+      "source": "disclosure"
      },
      "operating_profit": {
       "label": "الربح التشغيلي",
       "value": 18.290604,
       "cumulative_to_period": 18.290604,
-      "cumulative_before_period": 0.0
+      "cumulative_before_period": 0.0,
+      "source": "disclosure"
      },
      "net_income": {
       "label": "صافي الربح",
       "value": 66.540997,
       "cumulative_to_period": 66.540997,
-      "cumulative_before_period": 0.0
+      "cumulative_before_period": 0.0,
+      "source": "disclosure"
      }
     },
     "disclosure_pdf": "https://foudalens.com/disclosures/AMIA.CA/financial_statement/2026-11-26_298642_1.pdf",
@@ -35559,25 +35563,29 @@
       "label": "الإيرادات",
       "value": 55.522333,
       "cumulative_to_period": 55.522333,
-      "cumulative_before_period": 0.0
+      "cumulative_before_period": 0.0,
+      "source": "disclosure"
      },
      "gross_profit": {
       "label": "مجمل الربح",
       "value": 21.013328,
       "cumulative_to_period": 21.013328,
-      "cumulative_before_period": 0.0
+      "cumulative_before_period": 0.0,
+      "source": "disclosure"
      },
      "operating_profit": {
       "label": "الربح التشغيلي",
       "value": 9.700147,
       "cumulative_to_period": 9.700147,
-      "cumulative_before_period": 0.0
+      "cumulative_before_period": 0.0,
+      "source": "disclosure"
      },
      "net_income": {
       "label": "صافي الربح",
       "value": 405.911843,
       "cumulative_to_period": 405.911843,
-      "cumulative_before_period": 0.0
+      "cumulative_before_period": 0.0,
+      "source": "disclosure"
      }
     },
     "disclosure_pdf": "https://foudalens.com/disclosures/AMIA.CA/financial_statement/2026-11-26_298642_1.pdf",
