@@ -1211,11 +1211,12 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',p
    else{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);if(pp&&isN(pp.stop)){st=pp.stop;txt='وقف احتياطي (من الخطة)';fb=true}else{st=s.sup;txt='وقف احتياطي (من الحفظ)';fb=true}}}
  return {v:st,txt,owned:!!p,supp:ss,prov,provD,fb}}
 // القاعدة (أحمد، 8 ديسمبر 2026): الوقف = أقوى دعم في آخر 6 شهور (126 جلسة، قرار 11:03). مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
-function stopFor(tk){const c=stopCalc(tk);return {v:c.v,txt:c.txt}}
+function stopFor(tk){const c=stopCalc(tk),so=storedStop(tk),own=!!position(tk),useStored=own&&isN(so)&&(!isN(c.v)||so>c.v),v=useStored?so:c.v;let txt=c.txt;if(useStored){const h=stopHist(tk),last=h.length?h[h.length-1]:null;txt='وقف محفوظ مسجّل'+(last&&last.d&&last.d!=='legacy'?' · '+DMY(last.d):'')+(c.prov?' · مفيش دعم محسوب، وأدنى إغلاق في 126 جلسة '+fmt(c.v):(isN(c.v)?' · أعلى من الدعم المحسوب '+fmt(c.v):' · مفيش دعم محسوب في آخر 126 جلسة'))}return {v,txt,stored:useStored}}
 
 // ---- كسر الوقف كإجراء مستقل (لا يغيّر القرار ولا أي وزن) ----
 // none | approaching (فوق الوقف بأقل من 3%) | intraday (السعر اللحظي تحت الوقف والإغلاق المؤكد فوقه) | confirmed (إغلاق مؤكد عند الوقف أو تحته) | blocked (كسر مؤكد والتنفيذ متعذر)
 // لا يُفترض أبداً أن البيع تم عند الوقف: يُعرض الإغلاق الفعلي والفجوة عن الوقف.
+function noLvl(tk){try{const c=stopCalc(tk);if(!c||!c.prov||!isN(c.v))return null;const sp=stopFor(tk).v;if(isN(sp)&&Math.abs(sp-c.v)>1e-9)return null;return 'مفيش مستوى — السهم عند أدنى إغلاق في 6 شهور'}catch(e){return null}}
 function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:false};
  const sp=stopFor(tk).v,h=(S.hist[tk]||[]),lb=h.length?h[h.length-1]:null,close=lb&&lb.c>0?lb.c:null,cd=lb?lb.d:null,live=(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?LIVE.s[tk]:null;
  const sess=calDates(),lastS=sess[sess.length-1],stale=!!(cd&&lastS&&cd<lastS),stk=lastS?stockDayState(tk,lastS).state:'bar';
@@ -1244,7 +1245,7 @@ function stopSet(tk){const x=getRC()[tk],pl=x&&x.plan,p=position(tk),price=px(tk
   rrNote=!isN(eff)||!isN(tgt)?'غير متاح':(price<=eff?'السعر عند الوقف أو تحته':(tgt<=price?'السعر فوق الهدف':null));
  const cst=price*(CF.P.feeE+CF.P.feeSE),rrNet=(isN(eff)&&isN(tgt)&&price>eff&&tgt>price)?((tgt-price)-cst)/((price-eff)+cst):null;
  return {pivot:x&&x.lv?x.lv.AN:null,rrNet,original:orig,trailing:null,trailTxt:null,effective:eff,target:tgt,price,rr,rrNote,gateRR:x&&isN(x.lv.RR)?x.lv.RR:null,owned:!!p}}
-function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.effective))return '';
+function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.effective))return '';const nl=noLvl(tk);if(nl)return row('الوقف الفعال','مفيش مستوى','<div class="mut" style="font-weight:400">'+nl.replace('مفيش مستوى — ','')+' · مفيش دعم مؤكد في آخر 126 جلسة، فمفيش رقم وقف يتقري كدعم. الإغلاق تحت أدنى إغلاق في 6 شهور = مراجعة بقرار مكتوب، مش بيع.</div>','var(--r)');
  const def=String(defTxt||'').split(' · كسر')[0].replace(/\s*\([^)]*\)/g,'').trim();
  const role=(def?def+' · ':'')+'هو الوقف المستخدم في حجم المركز والتنبيهات وكسر الوقف.';
  const cur=z.rr!=null?(f(z.rr)+(z.rrNet!=null?' · '+z.rrNet.toFixed(2)+' بعد التكاليف':'')):'غير محسوب (السعر عند الوقف أو تحته)';
@@ -1332,7 +1333,7 @@ function revAutoQ(tk){const s=ST[tk]||{},p=position(tk),z=stopStatus(tk),rc=getR
 function revState(tk){S.review=S.review||{};const cur=S.review[tk];if(cur&&cur.d)return cur;return {d:null,q:revAutoQ(tk).q.slice()}}
 function revTgl(tk,i){S.review=S.review||{};const cur=S.review[tk];const q=(cur&&cur.d)?cur.q.slice():revAutoQ(tk).q.slice();q[i]=q[i]?0:1;S.review[tk]={d:iso(TODAY),q};save();route()}
 function revLines(tk){const a=revAutoQ(tk),s=ST[tk]||{},idx=EGXD.idx.EGX30,n=idx.length,ic=n>1?(idx[n-1]/idx[n-2]-1)*100:null,z=a.z,LN=[];
- LN.push(z&&z.state==='confirmed'?('مؤكد بالإغلاق: إغلاق '+fmt(z.close)+' تحت الوقف '+fmt(z.stop)+' بفجوة '+fmt(z.close-z.stop)+' ج.م ('+fmt(z.gapPct,1)+'%)'):(z&&z.state==='intraday'?('داخل الجلسة: '+fmt(z.live)+' تحت الوقف '+fmt(z.stop)+' والإغلاق المؤكد '+fmt(z.close)+' فوقه'):'مفيش كسر مؤكد دلوقتي'));
+ LN.push(noLvl(tk)?(noLvl(tk)+' · '+(z&&z.state==='confirmed'?'الإغلاق '+fmt(z.close)+' عند أدنى إغلاق في 6 شهور':'مفيش كسر مؤكد دلوقتي')):(z&&z.state==='confirmed'?('مؤكد بالإغلاق: إغلاق '+fmt(z.close)+' تحت الوقف '+fmt(z.stop)+' بفجوة '+fmt(z.close-z.stop)+' ج.م ('+fmt(z.gapPct,1)+'%)'):(z&&z.state==='intraday'?('داخل الجلسة: '+fmt(z.live)+' تحت الوقف '+fmt(z.stop)+' والإغلاق المؤكد '+fmt(z.close)+' فوقه'):'مفيش كسر مؤكد دلوقتي')));
  LN.push('السوق '+(ic!=null?fmt(ic,2)+'%':'—')+' · '+(a.br!=null?fmt(a.br,1)+'%':'—')+' من السوق فوق متوسط 50 يوم'+(a.sc!=null?' · القطاع '+fmt(a.sc,2)+'% ('+a.scN+' سهم)':' · القطاع مش متاح')+' · السهم '+(isN(s.chg)?fmt(s.chg,2)+'%':'—'));
  LN.push(a.ni!=null?('أرباح آخر 12 شهر '+fmt(a.ni,0)+' مليون مقابل '+fmt(a.niFy,0)+' في 2025 ('+fmt((a.ni/a.niFy-1)*100,0)+'%)'):'الأساسيات مش متاحة في التطبيق للسهم ده');
  LN.push(a.fv!=null?('القيمة العادلة '+fmt(a.fv)+' مقابل السعر '+fmt(a.price)+' = '+(a.fv>a.price?'+':'')+fmt((a.fv/a.price-1)*100,1)+'%'):'مفيش قيمة عادلة محسوبة');
@@ -2226,7 +2227,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
 function changeConds(tk){const x=getRC()[tk],p=position(tk),P=CF.P,ch=[];
  if(p&&x){ch.push('بيع لو اتكسر شرط مالي مؤكد: أرباح نزلت 15% أو أكتر (متأكدة بدين أو توزيع أو استمرار) أو توزيع أقل أو دين 2× أو أكتر');ch.push('تقليل عند الهدف '+(isN(TGT(tk))?fmt(TGT(tk)):'—')+' أو فوق سقف السهم '+Math.round((x.lv.V>0?x.lv.V:P.stockCap)*100)+'%')}
  else if(x){ch.push(x.dec==='شراء'?'يتراجع التأهل إذا نزلت الدرجة تحت '+P.recBuy:'يصبح مؤهلًا إذا بلغت الدرجة '+P.recBuy)}
- if(p){const z=stopStatus(tk);if(z&&z.stop!=null)ch.push('وقف '+fmt(z.stop)+((()=>{const c0=stopCalc(tk),ss=c0.supp;return ss?' · '+ss.touches+' لمسة · '+DMY(ss.lastDate).slice(0,5):(c0.fb?' · وقف احتياطي':'')})())+' · الإغلاق تحته مراجعة')}
+ if(p){const z=stopStatus(tk),nl=noLvl(tk);if(nl)ch.push(nl+' · القرار مراجعة مكتوبة مش بيع');else if(z&&z.stop!=null)ch.push('وقف '+fmt(z.stop)+((()=>{const c0=stopCalc(tk),ss=c0.supp;return ss?' · '+ss.touches+' لمسة · '+DMY(ss.lastDate).slice(0,5):(c0.fb?' · وقف احتياطي':'')})())+' · الإغلاق تحته مراجعة')}
  return ch.slice(0,3)}
 function scoreCard(tk){const x=getRC()[tk];if(!x||!isN(x.J))return '';
  const W=[['فني',x.F,CF.wt[0]],['مالي',x.G,CF.wt[1]],['جاذبية السعر',x.H,CF.wt[2]],['أمان',x.I,CF.wt[3]]];
@@ -2505,7 +2506,7 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
  const row=(n,v,sub,c)=>`<div class="row"><div class="grow"><b>${n}</b><div class="mut">${sub}</div></div><div style="text-align:left"><b style="color:${c}">${v}</b></div></div>`;
  let h='';
  const zs0=stopStatus(tk),breach=!!own&&(zs0.state==='confirmed'||zs0.state==='intraday'||zs0.state==='blocked');
- if(breach){h+=row('الوقف مكسور',f(zs0.stop),'السعر '+f(price)+' تحت الوقف الفعّال · مفيش تعزيز ولا سعر دخول ولا هدف لحد ما يتحدث الدعم · راجع المركز','var(--r)');h+=stopSetRow(tk,row,f,stopFor(tk).txt,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
+ if(breach){const nl0=noLvl(tk);if(nl0){h+=row('الوضع','مفيش مستوى','السعر '+f(price)+' · السهم عند أدنى إغلاق في 6 شهور، فمفيش مستوى وقف يتقري كدعم · المراجعة بقرار مكتوب مش بيع','var(--r)')}else{h+=row('الوقف مكسور',f(zs0.stop),'السعر '+f(price)+' تحت الوقف الفعّال · مفيش تعزيز ولا سعر دخول ولا هدف لحد ما يتحدث الدعم · راجع المركز','var(--r)');h+=stopSetRow(tk,row,f,stopFor(tk).txt,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}}
  else{
  if(own){const az=addZoneRC(tk),t=stopFor(tk);
   if(az&&!az.na&&isN(az.top)){const _top=az.top,_bot=az.bot,_st=az.state,_lbl=_st==='open'?'المنطقة مفتوحة دلوقتي':_st==='above'?'السعر فوق المنطقة':_st==='broken'?'كسر مؤكد تحت المنطقة':_bot==null?'السعر تحت مستوى التعزيز ومفيش دعم قوي محدده كسقف للمنطقة':'السعر عند الدعم القوي — التعزيز متوقف والمراجعة مطلوبة',_c=_st==='open'?'var(--g)':_st==='above'?'var(--neu)':'var(--am)';
