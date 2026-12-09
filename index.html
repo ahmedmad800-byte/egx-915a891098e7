@@ -129,7 +129,7 @@ const TODAY=new Date(new Date().getFullYear(),new Date().getMonth(),new Date().g
 /* ====== الحالة المحلية ====== */
 const KEY='egx_real_v1';
 const DEFAULTS=()=>({
- settings:{commFixed:3.63,commPct:0.13,stampBuy:0.05,stampSell:0.05,stampSame:0.025,divTax:5,lockSessions:2,reinforcePct:5,partialPct:10,capStock:35,capSector:40,holidays:[]},
+ settings:{sellGate:'yoy',commFixed:3.63,commPct:0.13,stampBuy:0.05,stampSell:0.05,stampSame:0.025,divTax:5,lockSessions:2,reinforcePct:5,partialPct:10,capStock:35,capSector:40,holidays:[]},
  lots:[],
  cash:[],
  prices:{},nextId:1});
@@ -1265,7 +1265,9 @@ function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null
  const map={'بيع':'بيع','تقليل':'تقليل','تعزيز':'تعزيز','احتفاظ':'احتفاظ'};
  if(an==='تعزيز'){const rg0=reinfConds(tk);if(!rg0.ok){const w0=rg0.failed&&rg0.failed[0]?rg0.failed[0]:(rg0.unk&&rg0.unk[0]?('غير معروف — '+rg0.unk[0]):'شرط ناقص');return Object.assign(base,{act:'موقوف: '+w0,cls:'n',detail:''})}}
  if(z.state==='intraday')return Object.assign(base,{act:'تنبيه: كسر داخل الجلسة (غير مؤكد) + مراجعة',cls:'warn',detail:z.detail+' · لم يتأكد بالإغلاق، فالمراجعة مطلوبة بدون قرار آلي.'});
- const vw=verdictWord(tk).t;return Object.assign(base,{act:map[vw]||map[an]||'مراجعة المركز: بيانات ناقصة',cls:'ok',detail:''})}
+ const _v=verdictWord(tk),vw=_v.t;
+ if(_v.pre&&vw==='مراجعة')return Object.assign(base,{act:'مراجعة: مفيش فترة مقارنة',cls:'warn',detail:'مفيش فترة مقارنة بنفس الفترة السنة اللي فاتت، فالبيع موقوف لحد ما البيانات تكتمل. '+(_v.gate.note||'')});
+ return Object.assign(base,{act:map[vw]||map[an]||'مراجعة المركز: بيانات ناقصة',cls:'ok',detail:(_v.pre?'البيع موقوف ('+GATEDEF(_v.gate.def)+'): '+(vw==='احتفاظ'?'مفيش تدهور مؤكد في الأرباح · ':'')+(_v.gate.note||''):'')})}
 function actChip(tk){const e=execAction(tk);if(!e||(e.act===e.analytic&&e.cls==='ok'))return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';return `<span class="chip" style="background:${c};color:#fff;margin-inline-start:4px" title="الإجراء التنفيذي">${e.act}</span>`}
 function breakClassTxt(tk){const z=stopStatus(tk);if(!z.owned||z.state==='none'||z.state==='approaching')return '';
  const liveAvail=(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0);
@@ -2010,7 +2012,45 @@ function extCard(tk){const m=marketState();if(m.state=='هابط')return '';cons
  h+='</div></div>';
  return h}
 // ---- رأس القرار: قرار واحد + سببين أو ثلاثة + ماذا تفعل الآن + ما يغيّر القرار ----
-function verdictWord(tk){const x=getRC()[tk],p=position(tk),an=(x&&x.dec)||'—';let t=an;if(p){const tt=TGT(tk);if(isN(tt)&&px(tk)>=tt)t='تقليل'}return {t,an,owned:!!p}}
+/* ---- بوابة البيع (قرار أحمد 9 ديسمبر 2026): مفيش بيع ولا تقليل إلا لو في تدهور مؤكد في الأساسيات والأرباح ----
+   مفتاح واحد: S.settings.sellGate = 'off' | 'qoq' (ربع واحد) | 'qq' (ربعين ورا بعض) | 'yoy' (الربع مقابل نفس الربع السنة اللي فاتت).
+   'off' = السلوك الحالي بالحرف، مفيش أي تغيير. 'yoy' وسهم ملوش ربع مقابل السنة اللي فاتت => مراجعة، مش بيع. */
+const SELL_GATE_DEFS=['off','qoq','qq','yoy'];
+const SELL_GATE_TH=-15;
+const QOFF={'Q2-24':7,'Q4-24':8,'Q1-25':9,'Q2-25':10,'Q3-25':11,'Q4-25':12,'Q1-26':13,'Q2-26':14,'Q3-26':15};
+const QSEQ=['Q2-25','Q3-25','Q4-25','Q1-26','Q2-26','Q3-26'];
+function sellGateDef(){const v=S.settings&&S.settings.sellGate;return SELL_GATE_DEFS.indexOf(v)>=0?v:'yoy'}
+function qNIs(tk){return QSEQ.map(p=>({p:p,v:(typeof finCell==='function'?finCell(tk,120,QOFF[p]):null)}))}
+function _g(a,b){return (a==null||b==null||!(b>0))?null:(a/b-1)*100}
+function _ni9(which,tk){try{const w=window[which],rs=(w&&w.rows)||[];const ok=rs.filter(r=>r.ticker==tk&&!/restated/i.test(r.period_label||''));const r=(ok[0]||rs.filter(r=>r.ticker==tk)[0]);const v=r&&r.net_income_attributable&&isN(r.net_income_attributable.value)?r.net_income_attributable.value:null;return {v:v,lab:(r&&r.period_label)||''}}catch(e){return {v:null,lab:''}}}
+/* سلّم التأكيد (قرار أحمد 9 ديسمبر 2026): أول فترة الشركة بتنشرها فعلاً، ومقارنة فترة بفترة مثلها السنة اللي فاتت فقط.
+   1) ربع مقابل نفس الربع · 2) ٩ شهور مقابل ٩ شهور · 3) نصف سنة مقابل نصف سنة · 4) سنة كاملة مقابل السنة اللي قبلها. مفيش مقارنة = مراجعة. */
+function deterFlag(tk,def){def=def||sellGateDef();
+ if(def==='off')return {def:'off',state:'off',flag:null,rung:'',note:''};
+ const mk=(v,rung,note)=>({def:def,state:'ok',flag:(v<=SELL_GATE_TH),rung:rung,note:note+' '+fmt(v,1)+'%',val:v});
+ // 1) الربع مقابل نفس الربع السنة اللي فاتت
+ const q=qNIs(tk);let last=-1;for(let i=q.length-1;i>=0;i--){if(q[i].v!=null){last=i;break}}
+ if(last>=4&&q[last-4]&&q[last-4].v!=null&&q[last-4].v>0){const v=_g(q[last].v,q[last-4].v);if(v!=null)return mk(v,'Q',q[last].p+' مقابل '+q[last-4].p)}
+ // 2) ٩ شهور مقابل ٩ شهور
+ const a=_ni9('CMP9M26',tk),b=_ni9('CMP9M',tk);
+ if(a.v!=null&&b.v!=null&&b.v>0){const v=_g(a.v,b.v);if(v!=null)return mk(v,'9M','9M-2026 مقابل 9M-2025')}
+ // 3) نصف سنة مقابل نصف سنة
+ const h1a=[13,14].map(o=>finCell(tk,120,o)),h1b=[9,10].map(o=>finCell(tk,120,o));
+ if(h1a.every(x=>x!=null)&&h1b.every(x=>x!=null)){const sa=h1a[0]+h1a[1],sb=h1b[0]+h1b[1];const v=_g(sa,sb);if(v!=null)return mk(v,'H1','نصف 2026 (Q1+Q2) مقابل نصف 2025')}
+ // 4) سنة كاملة مقابل السنة اللي قبلها
+ const fy25=finCell(tk,120,5),fy24=finCell(tk,120,4);
+ if(fy25!=null&&fy24!=null&&fy24>0){const v=_g(fy25,fy24);if(v!=null)return mk(v,'FY','سنة 2025 مقابل 2024')}
+ return {def:def,state:'none',flag:false,rung:'',note:'البيانات تحت الاستكمال — مفيش فترة مقارنة بنفس الفترة'}}
+function sellGateApply(tk,v){const def=sellGateDef();
+ if(def==='off')return {v:v,pre:null,gate:{def:'off',state:'off',flag:null,note:''}};
+ const d=deterFlag(tk,def);
+ if(v!=='بيع'&&v!=='تقليل')return {v:v,pre:null,gate:d};
+ if(d.state==='none'||d.state==='noyear')return {v:'مراجعة',pre:v,gate:d};
+ if(d.flag)return {v:v,pre:null,gate:d};
+ return {v:'احتفاظ',pre:v,gate:d}}
+function GATEDEF(def){return {off:'مقفولة',qoq:'ربع واحد',qq:'ربعين ورا بعض',yoy:'مقابل نفس الربع السنة اللي فاتت'}[def]||def}
+function verdictWord(tk){const x=getRC()[tk],p=position(tk),an=(x&&x.dec)||'—';let t=an;if(p){const tt=TGT(tk);if(isN(tt)&&px(tk)>=tt)t='تقليل'}
+ const g=sellGateApply(tk,t);return {t:g.v,an:an,owned:!!p,pre:g.pre,gate:g.gate}}
 function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an=(x&&x.dec)||'—',v=verdictWord(tk);let t=v.t,cls='n',sub='';
  if(e&&e.cls==='warn'){t='مراجعة';cls='am';sub=e.act}
  else if(t==='شراء'){cls='g'}
@@ -2020,6 +2060,7 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
  else if(t==='بيع'){cls='r'}
  else if(t==='انتظار'){cls='n';sub='لا شراء الآن'}
  else {t='مراجعة';cls='am';sub=an}
+ if(v.pre&&(t==='احتفاظ'||t==='مراجعة')){sub=(sub?sub+' · ':'')+'البيع موقوف ('+GATEDEF(v.gate.def)+'): '+(v.gate.state==='none'?'مفيش فترة مقارنة — البيانات تحت الاستكمال، مراجعة مش بيع':'مفيش تدهور مؤكد في الأرباح')}
  return {t,cls,sub,an,owned:!!p}}
 /* ===== شروط التعزيز والأمان: كل شرط يُعرض متحقق / غير متحقق / غير معروف ===== */
 const RGATE={};
