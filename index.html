@@ -787,7 +787,7 @@ function applyHist(){RCdirty++;RAW.forEach(r=>{const t=r[0];if(!S.hist[t]||S.his
  const cal=calDates(),i1=EGXD.idx.EGX100,n1=i1.length,idx100=[i1[n1-1],i1[n1-1-TP.rsw]];
  Object.entries(S.hist).forEach(([t,a0])=>{const a=withLive(t,a0),s=ST[t];if(!s)return;const r=histInd(a);if(!r)return;s.hi=r;s.rsi=r.rsi;s.atr=r.atr;s.vol=r.vol;s.tr=r.tr;s.sup=r.sup;s.r1=r.r1;s.r2=Math.max(r.r2,r.r1*1.001);s.chg=r.chg;S.prices[t]=r.last;s.price=r.last;
   const m=META[t]||{};if(m.sup>0&&m.res>0&&m.piv>0&&m.res>m.sup&&m.sup>m.piv){s.sup=m.sup;s.r1=m.res;s.r2=Math.max(r.r2,m.res*1.001);s.piv=m.piv;s.lvSrc='يدوية (أدخلتها أنت)'}else s.lvSrc='تلقائية';
-  const calT=cal.filter(d=>d<=a[a.length-1].d),tc=techCalc(a,calT,idx100);s.tc=tc;if(tc){s.rsi=tc.rsi;s.atr=tc.atrp*100;s.vol=tc.vr==null?r.vol:tc.vr;s.tr=[tc.F>tc.e1?1:tc.F<tc.e1?-1:0,tc.e1>tc.e2?1:-1,tc.e2>tc.e3?1:-1];if(tc.ok)s.tech=tc.score;s.techOK=tc.ok}});fillOpens()}
+  const calT=cal.filter(d=>d<=a[a.length-1].d),tc=techCalc(a,calT,idx100);s.tc=tc;if(tc){s.rsi=tc.rsi;s.atr=tc.atrp*100;s.vol=tc.vr==null?r.vol:tc.vr;s.tr=[tc.F>tc.e1?1:tc.F<tc.e1?-1:0,tc.e1>tc.e2?1:-1,tc.e2>tc.e3?1:-1];if(tc.ok)s.tech=tc.score;s.techOK=tc.ok}});fillOpens();try{syncRevLog()}catch(e){}}
 window.OPENS=null;window.OPENS_SRC='mubasher first print';
 // Open من opens.json: مسموح بس من مسار prints، وبس لو المصدر أول طبعة من مباشر، ومش عليه علامة حجر q.
 // أي يوم مش موجود في prints = مفيش افتتاح. ممنوع الاستنتاج أو استخدام إغلاق الجلسة السابقة.
@@ -1252,6 +1252,7 @@ function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.e
  const cur=z.rr!=null?(f(z.rr)+(z.rrNet!=null?' · '+z.rrNet.toFixed(2)+' بعد التكاليف':'')):'غير محسوب (السعر عند الوقف أو تحته)';
  const p0=position(tk),lot0=p0&&p0.lots&&p0.lots.length?p0.lots[0]:null,rr0=lot0&&isN(lot0.rr0)?lot0.rr0.toFixed(2):null;
  let body='<div class="mut" style="font-weight:400">'+role+'</div>';
+ const drp=(S.stopDrop||{})[tk];if(drp&&isN(drp.from)&&isN(drp.to))body+='<div class="mut" style="font-weight:400">الوقف المحسوب نزل من '+f(drp.from)+' لـ '+f(drp.to)+' في '+DMY(drp.d)+' — كلستر خرج من نافذة 126 جلسة، فالوقف المحسوب اتحرك لتحت. الوقف المخزّن مش بينزل.</div>';
  if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي '+cur+' · R:R عند الشراء '+(rr0!=null?rr0:'غير مسجل')+'</div>';
  return row('الوقف الفعال',f(z.effective),body,'var(--r)')}
 
@@ -1333,6 +1334,19 @@ function revAutoQ(tk){const s=ST[tk]||{},p=position(tk),z=stopStatus(tk),rc=getR
  return {q:[conf?1:0,mktOk?1:0,fundChanged?1:0,fvOk?1:0,sizeOk?1:0,riskTrim?1:0],conf,mktOk,fundChanged,fvOk,sizeOk,riskTrim,sc,scN,br,fv,wPct,lo60,z,price,ni,niFy,p,fbrk,capP}}
 function revState(tk){S.review=S.review||{};const cur=S.review[tk];if(cur&&cur.d)return cur;return {d:null,q:revAutoQ(tk).q.slice()}}
 function revTgl(tk,i){S.review=S.review||{};const cur=S.review[tk];const q=(cur&&cur.d)?cur.q.slice():revAutoQ(tk).q.slice();q[i]=q[i]?0:1;S.review[tk]={d:iso(TODAY),q};save();route()}
+function openRev(tk){const L=(S.revLog||{})[tk]||[];for(let i=L.length-1;i>=0;i--)if(!L[i].closedD)return L[i];return null}
+function revClose(tk){const op=openRev(tk);if(!op)return;const v=revVerdict(tk,revState(tk).q);op.closedD=iso(TODAY);op.verdict=(v&&v.t)?v.t:'قرار مسجل';save();route()}
+function syncRevLog(){try{S.revLog=S.revLog||{};S.stopComp=S.stopComp||{};S.stopDrop=S.stopDrop||{};
+ Object.keys(ST||{}).forEach(tk=>{if(!position(tk))return;const h=(S.hist[tk]||[]).filter(x=>isN(x.c));if(!h.length)return;
+  const last=h[h.length-1];let c0=null,eff=null;try{c0=stopCalc(tk);eff=stopFor(tk).v}catch(e){return}
+  if(!c0||!isN(eff))return;
+  const sc=S.stopComp[tk];
+  if(!sc||sc.d<last.d){if(sc&&isN(sc.v)&&isN(c0.v)&&c0.v<sc.v*0.99)S.stopDrop[tk]={d:last.d,from:sc.v,to:c0.v};S.stopComp[tk]={d:last.d,v:isN(c0.v)?c0.v:null}}
+  const L=S.revLog[tk]=S.revLog[tk]||[];let op=null;for(let i=L.length-1;i>=0;i--)if(!L[i].closedD){op=L[i];break}
+  const sess=x=>h.filter(y=>y.d>=x).length;
+  if(last.c<eff-1e-9){if(!op){L.push({openD:last.d,openClose:last.c,openStop:eff,lastD:last.d,lastClose:last.c,stop:eff,sessions:0,late:false})}else{op.lastD=last.d;op.lastClose=last.c;op.stop=eff;op.sessions=sess(op.openD);op.late=op.sessions>10}}
+  else if(op){op.lastD=last.d;op.lastClose=last.c;op.stop=eff;op.sessions=sess(op.openD);op.late=op.sessions>10}
+ })}catch(e){}}
 function revLines(tk){const a=revAutoQ(tk),s=ST[tk]||{},idx=EGXD.idx.EGX30,n=idx.length,ic=n>1?(idx[n-1]/idx[n-2]-1)*100:null,z=a.z,LN=[];
  LN.push(noLvl(tk)?(noLvl(tk)+' · '+(z&&z.state==='confirmed'?'الإغلاق '+fmt(z.close)+' عند أدنى إغلاق في 6 شهور':'مفيش كسر مؤكد دلوقتي')):(z&&z.state==='confirmed'?('مؤكد بالإغلاق: إغلاق '+fmt(z.close)+' تحت الوقف '+fmt(z.stop)+' بفجوة '+fmt(z.close-z.stop)+' ج.م ('+fmt(z.gapPct,1)+'%)'):(z&&z.state==='intraday'?('داخل الجلسة: '+fmt(z.live)+' تحت الوقف '+fmt(z.stop)+' والإغلاق المؤكد '+fmt(z.close)+' فوقه'):'مفيش كسر مؤكد دلوقتي')));
  LN.push('السوق '+(ic!=null?fmt(ic,2)+'%':'—')+' · '+(a.br!=null?fmt(a.br,1)+'%':'—')+' من السوق فوق متوسط 50 يوم'+(a.sc!=null?' · القطاع '+fmt(a.sc,2)+'% ('+a.scN+' سهم)':' · القطاع مش متاح')+' · السهم '+(isN(s.chg)?fmt(s.chg,2)+'%':'—'));
@@ -1359,6 +1373,7 @@ function reviewListCard(){const rows=owned().map(t=>[t,execAction(t)]).filter(r=
  <div class="mut" style="font-size:11px;margin-top:6px">المراجعة لا تُنفّذ بيعًا. القرار لك بعد الإجابة.</div></div>`}
 function reviewCard(tk){const e=execAction(tk);if(!e||e.cls!=='warn')return '';const r=revState(tk),v=revVerdict(tk,r.q),LN=revLines(tk),h=holdVsSwitch(tk),f=x=>x==null?'—':fmt(x*100,1)+'%';
  return `<div class="card" id="reviewCard" style="border:1px solid var(--am)"><div class="h"><span>المراجعة الإلزامية</span><span class="chip" style="background:var(--${v.cls});color:#fff">${L(v.t)}</span></div>
+ ${(()=>{const op=openRev(tk);return op?`<div style="border:1px solid var(--am);border-radius:10px;padding:8px;margin:6px 0"><div style="font-size:12.5px">مراجعة مفتوحة من ${L(DMY(op.openD))} · ${op.sessions} جلسة${op.late?' · <b style="color:var(--r)">متأخرة</b>':''}</div><div class="mut" style="font-size:11.5px;margin-top:3px">آخر إغلاق ${fmt(op.lastClose!=null?op.lastClose:op.openClose)} تحت الوقف ${fmt(op.stop||op.openStop)}</div><button class="btn" style="margin-top:6px" onclick="revClose(&quot;${tk}&quot;)">سجّل القرار</button></div>`:''})()}
  <div style="border:1px solid var(--line);border-radius:10px;padding:9px;margin:6px 0 10px"><div style="font-size:12px;line-height:1.6">${L(v.why)}</div><div class="mut" style="font-size:11.5px;margin-top:4px">${L('الرقم الحاكم')}: <b style="color:var(--ink)">${L(v.num)}</b></div></div>
  <div class="mut" style="font-size:11.5px">البنود الستة متجاوب عليها من بيانات التطبيق. علّم على أي بند لو شايف غير كده، والنتيجة تتغير لوحدها.</div>
  ${REVIEW_Q.map((q,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:flex-start"><input id="rv_${tk}_${i}" type="checkbox" ${r.q[i]?'checked':''} onchange="revTgl('${tk}',${i})" style="width:18px;height:18px;min-width:18px;flex:0 0 18px;margin:2px 0 0"><label for="rv_${tk}_${i}" style="flex:1 1 0;min-width:0;width:auto;font-size:13px;line-height:1.5;color:var(--ink);text-align:right">${L(q)}</label></div><div class="mut" style="font-size:11.5px;line-height:1.65;margin-top:4px;padding-inline-start:26px">${L(LN[i]||'مش متاح من بيانات التطبيق')}</div></div>`).join('')}
