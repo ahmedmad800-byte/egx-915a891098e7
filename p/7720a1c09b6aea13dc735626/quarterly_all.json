@@ -58336,7 +58336,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2023-12-31"
    },
    {
     "fiscal_year": "2023-07-01",
@@ -58345,7 +58346,7 @@
     "quarter_label_mubasher": "1Q",
     "year_label_mubasher": "2024",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -58375,27 +58376,35 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 9074.07,
+      "value": null,
       "cumulative_to_period": 22460.69,
-      "cumulative_before_period": 13386.62
+      "cumulative_before_period": 13386.62,
+      "derived_value_rejected": 9074.07,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 3189.27,
+      "value": null,
       "cumulative_to_period": 7438.47,
-      "cumulative_before_period": 4249.2
+      "cumulative_before_period": 4249.2,
+      "derived_value_rejected": 3189.27,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 3371.56,
+      "value": null,
       "cumulative_to_period": 7806.13,
-      "cumulative_before_period": 4434.57
+      "cumulative_before_period": 4434.57,
+      "derived_value_rejected": 3371.56,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 1789.09,
+      "value": null,
       "cumulative_to_period": 5227.54,
-      "cumulative_before_period": 3438.45
+      "cumulative_before_period": 3438.45,
+      "derived_value_rejected": 1789.09,
+      "status": "unavailable"
      },
      "eps": {
       "label": null,
@@ -58446,7 +58455,9 @@
      "ni_attr": 1789.09,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2023-12-31",
+    "contaminated_from": "2023-12-31"
    },
    {
     "fiscal_year": "2023-07-01",
@@ -58455,7 +58466,7 @@
     "quarter_label_mubasher": "2Q",
     "year_label_mubasher": "2024",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -58485,27 +58496,35 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 10354.99,
+      "value": null,
       "cumulative_to_period": 32815.68,
-      "cumulative_before_period": 22460.69
+      "cumulative_before_period": 22460.69,
+      "derived_value_rejected": 10354.99,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 5874.56,
+      "value": null,
       "cumulative_to_period": 13313.03,
-      "cumulative_before_period": 7438.47
+      "cumulative_before_period": 7438.47,
+      "derived_value_rejected": 5874.56,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 4828.78,
+      "value": null,
       "cumulative_to_period": 12634.91,
-      "cumulative_before_period": 7806.13
+      "cumulative_before_period": 7806.13,
+      "derived_value_rejected": 4828.78,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 4096.7,
+      "value": null,
       "cumulative_to_period": 9324.24,
-      "cumulative_before_period": 5227.54
+      "cumulative_before_period": 5227.54,
+      "derived_value_rejected": 4096.7,
+      "status": "unavailable"
      },
      "eps": {
       "label": null,
@@ -58556,7 +58575,9 @@
      "ni_attr": 4096.7,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2023-12-31",
+    "contaminated_from": "2023-12-31"
    },
    {
     "fiscal_year": "2024-07-01",
@@ -64951,7 +64972,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2018-12-31"
    },
    {
     "fiscal_year": "2019-01-01",
@@ -73587,7 +73609,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2020-09-30"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -74838,7 +74861,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2023-12-31"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -83652,7 +83676,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2024-09-30"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -83661,7 +83686,7 @@
     "quarter_label_mubasher": "4Q",
     "year_label_mubasher": "2024",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -83691,33 +83716,43 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 11540.12,
+      "value": null,
       "cumulative_to_period": 14308.15,
-      "cumulative_before_period": 2768.03
+      "cumulative_before_period": 2768.03,
+      "derived_value_rejected": 11540.12,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 1364.45,
+      "value": null,
       "cumulative_to_period": 1771.55,
-      "cumulative_before_period": 407.1
+      "cumulative_before_period": 407.1,
+      "derived_value_rejected": 1364.45,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 959.35,
+      "value": null,
       "cumulative_to_period": 1223.37,
-      "cumulative_before_period": 264.02
+      "cumulative_before_period": 264.02,
+      "derived_value_rejected": 959.35,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 815.16,
+      "value": null,
       "cumulative_to_period": 1063.01,
-      "cumulative_before_period": 247.85
+      "cumulative_before_period": 247.85,
+      "derived_value_rejected": 815.16,
+      "status": "unavailable"
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
-      "value": 0.41,
+      "value": null,
       "cumulative_to_period": 0.58,
-      "cumulative_before_period": 0.17
+      "cumulative_before_period": 0.17,
+      "derived_value_rejected": 0.41,
+      "status": "unavailable"
      }
     },
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//8906E067-9311-46B4-8FA3-7536CC473CE0.pdf",
@@ -83764,7 +83799,9 @@
      "ni_attr": 815.16,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2024-09-30",
+    "contaminated_from": "2024-09-30"
    },
    {
     "fiscal_year": "2025-01-01",
@@ -94917,7 +94954,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2020-09-30"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -102471,7 +102509,8 @@
     "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
     "cum_unreliable": true,
     "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2017-12-31"
    },
    {
     "fiscal_year": "2018-01-01",
@@ -116021,7 +116060,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2025-06-30"
    },
    {
     "fiscal_year": "2025-01-01",
@@ -116030,7 +116070,7 @@
     "quarter_label_mubasher": "3Q",
     "year_label_mubasher": "2025",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -116060,33 +116100,43 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 199208.24,
+      "value": null,
       "cumulative_to_period": 199707.67,
-      "cumulative_before_period": 499.43
+      "cumulative_before_period": 499.43,
+      "derived_value_rejected": 199208.24,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 31860.24,
+      "value": null,
       "cumulative_to_period": 31979.44,
-      "cumulative_before_period": 119.2
+      "cumulative_before_period": 119.2,
+      "derived_value_rejected": 31860.24,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 19981.61,
+      "value": null,
       "cumulative_to_period": 19214.97,
-      "cumulative_before_period": -766.64
+      "cumulative_before_period": -766.64,
+      "derived_value_rejected": 19981.61,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 10500.23,
+      "value": null,
       "cumulative_to_period": 12673.59,
-      "cumulative_before_period": 2173.36
+      "cumulative_before_period": 2173.36,
+      "derived_value_rejected": 10500.23,
+      "status": "unavailable"
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
-      "value": 4.2,
+      "value": null,
       "cumulative_to_period": 5.13,
-      "cumulative_before_period": 0.93
+      "cumulative_before_period": 0.93,
+      "derived_value_rejected": 4.2,
+      "status": "unavailable"
      }
     },
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//AC6EA2DD-EA5A-4918-894B-59D44B2D5D51.pdf",
@@ -116130,7 +116180,9 @@
      "ni_attr": 10500.23,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2025-06-30",
+    "contaminated_from": "2025-06-30"
    },
    {
     "fiscal_year": "2025-01-01",
@@ -116139,7 +116191,7 @@
     "quarter_label_mubasher": "4Q",
     "year_label_mubasher": "2025",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -116169,33 +116221,43 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 81341.41,
+      "value": null,
       "cumulative_to_period": 281049.08,
-      "cumulative_before_period": 199707.67
+      "cumulative_before_period": 199707.67,
+      "derived_value_rejected": 81341.41,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 11516.34,
+      "value": null,
       "cumulative_to_period": 43495.78,
-      "cumulative_before_period": 31979.44
+      "cumulative_before_period": 31979.44,
+      "derived_value_rejected": 11516.34,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 6139.27,
+      "value": null,
       "cumulative_to_period": 25354.24,
-      "cumulative_before_period": 19214.97
+      "cumulative_before_period": 19214.97,
+      "derived_value_rejected": 6139.27,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 4656.66,
+      "value": null,
       "cumulative_to_period": 17330.25,
-      "cumulative_before_period": 12673.59
+      "cumulative_before_period": 12673.59,
+      "derived_value_rejected": 4656.66,
+      "status": "unavailable"
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
-      "value": 2.0,
+      "value": null,
       "cumulative_to_period": 7.13,
-      "cumulative_before_period": 5.13
+      "cumulative_before_period": 5.13,
+      "derived_value_rejected": 2.0,
+      "status": "unavailable"
      }
     },
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//F7B2E9B6-D168-4FF8-AEC0-8640B73E07A0.pdf",
@@ -116239,7 +116301,9 @@
      "ni_attr": 4656.66,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2025-06-30",
+    "contaminated_from": "2025-06-30"
    },
    {
     "fiscal_year": "2026-01-01",
@@ -121245,7 +121309,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2016-06-30"
    },
    {
     "fiscal_year": "2016-01-01",
@@ -121254,7 +121319,7 @@
     "quarter_label_mubasher": "3Q",
     "year_label_mubasher": "2016",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -121284,33 +121349,43 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 183.74,
+      "value": null,
       "cumulative_to_period": 268.35,
-      "cumulative_before_period": 84.61
+      "cumulative_before_period": 84.61,
+      "derived_value_rejected": 183.74,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 67.03,
+      "value": null,
       "cumulative_to_period": 103.8,
-      "cumulative_before_period": 36.77
+      "cumulative_before_period": 36.77,
+      "derived_value_rejected": 67.03,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 48.26,
+      "value": null,
       "cumulative_to_period": 62.87,
-      "cumulative_before_period": 14.61
+      "cumulative_before_period": 14.61,
+      "derived_value_rejected": 48.26,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 33.89,
+      "value": null,
       "cumulative_to_period": 47.06,
-      "cumulative_before_period": 13.17
+      "cumulative_before_period": 13.17,
+      "derived_value_rejected": 33.89,
+      "status": "unavailable"
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
-      "value": 3.17,
+      "value": null,
       "cumulative_to_period": 4.29,
-      "cumulative_before_period": 1.12
+      "cumulative_before_period": 1.12,
+      "derived_value_rejected": 3.17,
+      "status": "unavailable"
      }
     },
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//1EFA5A21-CFA8-4C26-9647-F652DE58729C.pdf",
@@ -121356,7 +121431,9 @@
      "ni_attr": 33.89,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2016-06-30",
+    "contaminated_from": "2016-06-30"
    },
    {
     "fiscal_year": "2016-01-01",
@@ -121365,7 +121442,7 @@
     "quarter_label_mubasher": "4Q",
     "year_label_mubasher": "2016",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -121395,33 +121472,43 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 74.73,
+      "value": null,
       "cumulative_to_period": 343.08,
-      "cumulative_before_period": 268.35
+      "cumulative_before_period": 268.35,
+      "derived_value_rejected": 74.73,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 33.44,
+      "value": null,
       "cumulative_to_period": 137.24,
-      "cumulative_before_period": 103.8
+      "cumulative_before_period": 103.8,
+      "derived_value_rejected": 33.44,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 14.14,
+      "value": null,
       "cumulative_to_period": 77.01,
-      "cumulative_before_period": 62.87
+      "cumulative_before_period": 62.87,
+      "derived_value_rejected": 14.14,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 15.47,
+      "value": null,
       "cumulative_to_period": 62.53,
-      "cumulative_before_period": 47.06
+      "cumulative_before_period": 47.06,
+      "derived_value_rejected": 15.47,
+      "status": "unavailable"
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
-      "value": 1.31,
+      "value": null,
       "cumulative_to_period": 5.6,
-      "cumulative_before_period": 4.29
+      "cumulative_before_period": 4.29,
+      "derived_value_rejected": 1.31,
+      "status": "unavailable"
      }
     },
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//F7EA279E-8A38-4576-AC15-57E41BD06326.pdf",
@@ -121467,7 +121554,9 @@
      "ni_attr": 15.47,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2016-06-30",
+    "contaminated_from": "2016-06-30"
    },
    {
     "fiscal_year": "2017-01-01",
@@ -122927,7 +123016,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2020-06-30"
    },
    {
     "fiscal_year": "2020-01-01",
@@ -123046,7 +123136,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2020-06-30"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -123247,7 +123338,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2021-06-30"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -123256,7 +123348,7 @@
     "quarter_label_mubasher": "3Q",
     "year_label_mubasher": "2021",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -123286,33 +123378,43 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 24.17,
+      "value": null,
       "cumulative_to_period": 194.84,
-      "cumulative_before_period": 170.67
+      "cumulative_before_period": 170.67,
+      "derived_value_rejected": 24.17,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 24.33,
+      "value": null,
       "cumulative_to_period": 110.66,
-      "cumulative_before_period": 86.33
+      "cumulative_before_period": 86.33,
+      "derived_value_rejected": 24.33,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 11.56,
+      "value": null,
       "cumulative_to_period": 67.85,
-      "cumulative_before_period": 56.29
+      "cumulative_before_period": 56.29,
+      "derived_value_rejected": 11.56,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 1.64,
+      "value": null,
       "cumulative_to_period": 46.81,
-      "cumulative_before_period": 45.17
+      "cumulative_before_period": 45.17,
+      "derived_value_rejected": 1.64,
+      "status": "unavailable"
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
-      "value": 0.58,
+      "value": null,
       "cumulative_to_period": 3.78,
-      "cumulative_before_period": 3.2
+      "cumulative_before_period": 3.2,
+      "derived_value_rejected": 0.58,
+      "status": "unavailable"
      }
     },
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//74243549-02A2-4B87-9266-14B4380F6513.pdf",
@@ -123358,7 +123460,9 @@
      "ni_attr": 1.64,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2021-06-30",
+    "contaminated_from": "2021-06-30"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -123367,7 +123471,7 @@
     "quarter_label_mubasher": "4Q",
     "year_label_mubasher": "2021",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -123397,33 +123501,43 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 572.68,
+      "value": null,
       "cumulative_to_period": 767.52,
-      "cumulative_before_period": 194.84
+      "cumulative_before_period": 194.84,
+      "derived_value_rejected": 572.68,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 237.97,
+      "value": null,
       "cumulative_to_period": 348.63,
-      "cumulative_before_period": 110.66
+      "cumulative_before_period": 110.66,
+      "derived_value_rejected": 237.97,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 185.77,
+      "value": null,
       "cumulative_to_period": 253.62,
-      "cumulative_before_period": 67.85
+      "cumulative_before_period": 67.85,
+      "derived_value_rejected": 185.77,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 124.04,
+      "value": null,
       "cumulative_to_period": 170.85,
-      "cumulative_before_period": 46.81
+      "cumulative_before_period": 46.81,
+      "derived_value_rejected": 124.04,
+      "status": "unavailable"
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
-      "value": 8.86,
+      "value": null,
       "cumulative_to_period": 12.64,
-      "cumulative_before_period": 3.78
+      "cumulative_before_period": 3.78,
+      "derived_value_rejected": 8.86,
+      "status": "unavailable"
      }
     },
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//65F708FB-A806-4B87-8CAD-4F681DBEFE0E.pdf",
@@ -123469,7 +123583,9 @@
      "ni_attr": 124.04,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2021-06-30",
+    "contaminated_from": "2021-06-30"
    },
    {
     "fiscal_year": "2022-01-01",
@@ -123785,7 +123901,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2022-09-30"
    },
    {
     "fiscal_year": "2022-01-01",
@@ -123794,7 +123911,7 @@
     "quarter_label_mubasher": "4Q",
     "year_label_mubasher": "2022",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -123824,33 +123941,43 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 792.5,
+      "value": null,
       "cumulative_to_period": 1053.27,
-      "cumulative_before_period": 260.77
+      "cumulative_before_period": 260.77,
+      "derived_value_rejected": 792.5,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 372.31,
+      "value": null,
       "cumulative_to_period": 538.12,
-      "cumulative_before_period": 165.81
+      "cumulative_before_period": 165.81,
+      "derived_value_rejected": 372.31,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 296.73,
+      "value": null,
       "cumulative_to_period": 406.31,
-      "cumulative_before_period": 109.58
+      "cumulative_before_period": 109.58,
+      "derived_value_rejected": 296.73,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 177.42,
+      "value": null,
       "cumulative_to_period": 241.07,
-      "cumulative_before_period": 63.65
+      "cumulative_before_period": 63.65,
+      "derived_value_rejected": 177.42,
+      "status": "unavailable"
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
-      "value": 13.89,
+      "value": null,
       "cumulative_to_period": 18.57,
-      "cumulative_before_period": 4.68
+      "cumulative_before_period": 4.68,
+      "derived_value_rejected": 13.89,
+      "status": "unavailable"
      }
     },
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//981D017D-B921-4463-8C89-EE344C2031A3.pdf",
@@ -123896,7 +124023,9 @@
      "ni_attr": 177.42,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2022-09-30",
+    "contaminated_from": "2022-09-30"
    },
    {
     "fiscal_year": "2023-01-01",
@@ -124520,7 +124649,8 @@
      "ni_basis": "attributable"
     },
     "net_basis": "owners",
-    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح"
+    "unavailable_reason": "التراكمي نزل — الربع مش مشتق ومحتاج الإفصاح",
+    "contaminated_from": "2024-06-30"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -124529,7 +124659,7 @@
     "quarter_label_mubasher": "3Q",
     "year_label_mubasher": "2024",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -124560,34 +124690,44 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 33.53,
+      "value": null,
       "cumulative_to_period": 183.93,
-      "cumulative_before_period": 150.4
+      "cumulative_before_period": 150.4,
+      "derived_value_rejected": 33.53,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 29.1,
+      "value": null,
       "cumulative_to_period": 110.21,
-      "cumulative_before_period": 81.11
+      "cumulative_before_period": 81.11,
+      "derived_value_rejected": 29.1,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 18.48,
+      "value": null,
       "cumulative_to_period": 61.03,
-      "cumulative_before_period": 42.55
+      "cumulative_before_period": 42.55,
+      "derived_value_rejected": 18.48,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": -4.36,
+      "value": null,
       "cumulative_to_period": 36.08,
       "cumulative_before_period": 40.44,
-      "cumulative_fell": true
+      "cumulative_fell": true,
+      "derived_value_rejected": -4.36,
+      "status": "unavailable"
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
-      "value": -0.47,
+      "value": null,
       "cumulative_to_period": 2.55,
-      "cumulative_before_period": 3.02
+      "cumulative_before_period": 3.02,
+      "derived_value_rejected": -0.47,
+      "status": "unavailable"
      }
     },
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//CC251A4F-0DB9-45E0-ADB7-2A5D89B0B3F2.pdf",
@@ -124633,7 +124773,9 @@
      "ni_attr": -4.36,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2024-06-30",
+    "contaminated_from": "2024-06-30"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -124642,7 +124784,7 @@
     "quarter_label_mubasher": "4Q",
     "year_label_mubasher": "2024",
     "months": 3,
-    "status": "derived",
+    "status": "unavailable",
     "derivation": {
      "method": "cumulative_difference",
      "cumulative_to_period": null,
@@ -124672,33 +124814,43 @@
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 417.14,
+      "value": null,
       "cumulative_to_period": 601.07,
-      "cumulative_before_period": 183.93
+      "cumulative_before_period": 183.93,
+      "derived_value_rejected": 417.14,
+      "status": "unavailable"
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 156.35,
+      "value": null,
       "cumulative_to_period": 266.56,
-      "cumulative_before_period": 110.21
+      "cumulative_before_period": 110.21,
+      "derived_value_rejected": 156.35,
+      "status": "unavailable"
      },
      "operating_profit": {
       "label": "الدخل من العمليات التشغيلية",
-      "value": 95.27,
+      "value": null,
       "cumulative_to_period": 156.3,
-      "cumulative_before_period": 61.03
+      "cumulative_before_period": 61.03,
+      "derived_value_rejected": 95.27,
+      "status": "unavailable"
      },
      "net_income": {
       "label": "صافى الربح",
-      "value": 126.95,
+      "value": null,
       "cumulative_to_period": 163.03,
-      "cumulative_before_period": 36.08
+      "cumulative_before_period": 36.08,
+      "derived_value_rejected": 126.95,
+      "status": "unavailable"
      },
      "eps": {
       "label": "ربحية السهم الأساسية المعلنة",
-      "value": 9.35,
+      "value": null,
       "cumulative_to_period": 11.9,
-      "cumulative_before_period": 2.55
+      "cumulative_before_period": 2.55,
+      "derived_value_rejected": 9.35,
+      "status": "unavailable"
      }
     },
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//2C36A13E-80CE-4D75-9A94-F6E8969DDD5B.pdf",
@@ -124744,7 +124896,9 @@
      "ni_attr": 126.95,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "unavailable_reason": "تراكمي غير موثوق — التلوث بدأ من 2024-06-30",
+    "contaminated_from": "2024-06-30"
    },
    {
     "fiscal_year": "2025-01-01",

@@ -731,26 +731,6 @@
      "reason": null
     },
     {
-     "fy": "FY2024",
-     "item": "gross_profit",
-     "sum": 1747.91,
-     "printed": 1747.92,
-     "diff": -0.01,
-     "state": "match",
-     "basis": "mubasher_annual_gross_minus_dep",
-     "reason": null
-    },
-    {
-     "fy": "FY2024",
-     "item": "net_income",
-     "sum": 1063.01,
-     "printed": 1063.01,
-     "diff": 0.0,
-     "state": "match",
-     "basis": "sum_of_quarters",
-     "reason": null
-    },
-    {
      "fy": "FY2023",
      "item": "revenue",
      "sum": 10357.43,
@@ -900,48 +880,10 @@
    "annual_verified": false
   },
   "VLMRA": {
-   "status": "corrupt_anomalous_quarter",
+   "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": [
-    {
-     "period": "2021-09-30",
-     "kind": "outlier",
-     "revenue": 24.17,
-     "year_median": 178.65,
-     "ratio": 0.135,
-     "why": "بعيد عن وسيط سنته 0.14× — شاذ ومحتاج تفسير"
-    },
-    {
-     "period": "2021-12-31",
-     "kind": "outlier",
-     "revenue": 572.68,
-     "year_median": 178.65,
-     "ratio": 3.206,
-     "why": "بعيد عن وسيط سنته 3.21× — شاذ ومحتاج تفسير"
-    },
-    {
-     "period": "2022-12-31",
-     "kind": "outlier",
-     "revenue": 792.5,
-     "year_median": 274.61,
-     "ratio": 2.886,
-     "why": "بعيد عن وسيط سنته 2.89× — شاذ ومحتاج تفسير"
-    },
-    {
-     "period": "2024-09-30",
-     "kind": "outlier",
-     "revenue": 33.53,
-     "year_median": 180.28,
-     "ratio": 0.186,
-     "why": "بعيد عن وسيط سنته 0.19× — شاذ ومحتاج تفسير"
-    }
-   ],
-   "sub_reasons": [
-    "ربع شاذ: 2021-09-30 (outlier)",
-    "ربع شاذ: 2021-12-31 (outlier)",
-    "ربع شاذ: 2022-12-31 (outlier)",
-    "ربع شاذ: 2024-09-30 (outlier)"
-   ],
+   "anomalies": [],
+   "sub_reasons": [],
    "annual_verified": false
   }
  },

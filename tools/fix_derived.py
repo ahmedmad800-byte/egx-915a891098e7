@@ -10,6 +10,55 @@ PATH = os.path.join(BASE, 'quarterly_all.json')
 def num(x):
     return x if isinstance(x, (int, float)) and not isinstance(x, bool) else None
 
+
+def contaminate(data):
+    """التراكمي الملوّث بيلوّث كل ربع مشتق منه، مش الربع اللي إيراده طلع سالب بس.
+    قاعدة 9 ديسمبر 2026: أول ربع تراكمي إيراده نزل ⇒ كل الأرباع المشتقة من التراكميات اللي بعده
+    لحد آخر السنة المالية تبقى «غير متاح — تراكمي غير موثوق»، ما عدا ربع إيراده مقروء من إفصاح.
+    """
+    stats = collections.Counter()
+    removed = []
+    for t, o in data.items():
+        periods = [p for p in (o.get('periods') or []) if p.get('months') == 3]
+        periods.sort(key=lambda p: p['period_end'])
+        by_fy = collections.OrderedDict()
+        for p in periods:
+            by_fy.setdefault(p.get('fiscal_year') or str(p['period_end'])[:4], []).append(p)
+        for fy, plist in by_fy.items():
+            bad_from = None
+            for p in plist:
+                a = ((p.get('derivation') or {}).get('anchors') or {}).get('revenue') or {}
+                cb, ct = num(a.get('cumulative_before_period')), num(a.get('cumulative_to_period'))
+                if bad_from is None and cb is not None and ct is not None and ct < cb:
+                    bad_from = p['period_end']
+                if bad_from is None:
+                    continue
+                if p['period_end'] < bad_from:
+                    continue
+                ki = (p.get('key_items') or {}).get('revenue') or {}
+                if ki.get('source') == 'disclosure' or p.get('status') == 'reported':
+                    p['in_contaminated_window'] = True
+                    stats['reported_kept'] += 1
+                    continue
+                if p.get('status') in ('derived', 'derived_partial'):
+                    p['status'] = 'unavailable'
+                    p['unavailable_reason'] = 'تراكمي غير موثوق — التلوث بدأ من %s' % bad_from
+                    p['contaminated_from'] = bad_from
+                    for k, v in (p.get('key_items') or {}).items():
+                        if isinstance(v, dict) and v.get('value') is not None:
+                            v['derived_value_rejected'] = v['value']
+                            v['value'] = None
+                            v['status'] = 'unavailable'
+                    stats['quarter_removed'] += 1
+                    removed.append((t, p['period_end'], bad_from))
+                elif p.get('status') == 'unavailable':
+                    p.setdefault('contaminated_from', bad_from)
+    print('contamination: quarters removed', stats['quarter_removed'], '· reported kept inside the window', stats['reported_kept'])
+    per = collections.Counter((r[0], r[2]) for r in removed)
+    for k, v in sorted(per.items()):
+        print('  %s from %s: %d quarter(s)' % (k[0], k[1], v))
+    return stats
+
 def main():
     data = json.load(open(PATH, encoding='utf-8'))
     try:
@@ -61,6 +110,7 @@ def main():
             else:
                 p['status'] = 'derived_partial'
                 stats['period_partial'] += 1
+    contaminate(data)
     json.dump(data, open(PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # طابور الإفصاح: كل ربع اترفض بيتسجل بسببه — إعادة عرض ≠ بيانات تالفة ≠ ترقيم أعمدة
     PRIORITY = ['EGAL', 'SWDY', 'MTIE', 'MFPC', 'ORWE', 'FAIT', 'MPCI', 'VLMRA']
@@ -69,6 +119,7 @@ def main():
         for p in o.get('periods') or []:
             if p.get('status') != 'unavailable':
                 continue
+            _cont = p.get('contaminated_from')
             a = ((p.get('derivation') or {}).get('anchors') or {}).get('revenue') or {}
             cb, ct = num(a.get('cumulative_before_period')), num(a.get('cumulative_to_period'))
             ratio = round(ct / cb, 4) if (cb and ct is not None) else None
@@ -94,6 +145,8 @@ def main():
                    ('MFPC','2020-09-30'): 'إعادة عرض أو تغيير أساس في 2020 — النسبة 49%',
                    ('MFPC','2023-12-31'): 'إعادة عرض أو تغيير أساس في 2023 — النسبة 45%',
                    ('VLMRA','2022-09-30'): 'إعادة عرض أو تغيير نطاق — النسبة 47%'}
+            if _cont:
+                reason = 'contaminated_by_cumulative: التلوث بدأ من %s — الربع نفسه مش متاح كرقم مشتق' % _cont
             req.append({'ticker': t, 'period_end': p['period_end'], 'cumulative_before': cb,
                         'cumulative_to': ct, 'ratio': ratio, 'reason_class': reason,
                         'likely_cause': HYP.get((t, p['period_end']), 'نزول بسيط — يحتمل خطأ ترحيل بين الأعمدة'),
