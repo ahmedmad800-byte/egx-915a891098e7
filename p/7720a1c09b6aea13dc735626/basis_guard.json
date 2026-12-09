@@ -1,20 +1,284 @@
 {
- "rule": "صف صالح لازم يبدأ تراكميه من مكان ما اللي قبله خلص. لو بدأ من رقم أعلى، فترته أطول من ربع وممنوع يدخل مجموع أرباع.",
+ "rule": "جوّه السنة المالية الواحدة، تراكمي قبل الصف لازم يساوي تراكمي آخر الصف اللي قبله. أي فرق ⇒ الصف مش ربع طبيعي متسلسل.",
  "violations": [
   {
+   "ticker": "AMIA",
+   "fy_end_month": 12,
+   "fiscal_year": 2026,
+   "period_end": "2026-09-30",
+   "cum_before": 326.44,
+   "prev_period": "2026-06-30",
+   "prev_cum_to": 1235.85,
+   "diff": -909.41,
+   "revenue_m": 55.52,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "AMOC",
+   "fy_end_month": 12,
+   "fiscal_year": 2016,
+   "period_end": "2016-09-30",
+   "cum_before": 0.0,
+   "prev_period": "2016-06-30",
+   "prev_cum_to": 2168.97,
+   "diff": -2168.97,
+   "revenue_m": 1225.31,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "AMOC",
+   "fy_end_month": 12,
+   "fiscal_year": 2017,
+   "period_end": "2017-09-30",
+   "cum_before": 0.0,
+   "prev_period": "2017-06-30",
+   "prev_cum_to": 9589.69,
+   "diff": -9589.69,
+   "revenue_m": 3547.58,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "AMOC",
+   "fy_end_month": 12,
+   "fiscal_year": 2018,
+   "period_end": "2018-09-30",
+   "cum_before": 0.0,
+   "prev_period": "2018-06-30",
+   "prev_cum_to": 14136.27,
+   "diff": -14136.27,
+   "revenue_m": 4144.6,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "AMOC",
+   "fy_end_month": 12,
+   "fiscal_year": 2019,
+   "period_end": "2019-09-30",
+   "cum_before": 0.0,
+   "prev_period": "2019-06-30",
+   "prev_cum_to": 14664.15,
+   "diff": -14664.15,
+   "revenue_m": 3125.78,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "AMOC",
+   "fy_end_month": 12,
+   "fiscal_year": 2020,
+   "period_end": "2020-09-30",
+   "cum_before": 0.0,
+   "prev_period": "2020-06-30",
+   "prev_cum_to": 8984.04,
+   "diff": -8984.04,
+   "revenue_m": 2000.84,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "AMOC",
+   "fy_end_month": 12,
+   "fiscal_year": 2021,
+   "period_end": "2021-09-30",
+   "cum_before": 0.0,
+   "prev_period": "2021-06-30",
+   "prev_cum_to": 10182.69,
+   "diff": -10182.69,
+   "revenue_m": 3723.99,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "AMOC",
+   "fy_end_month": 12,
+   "fiscal_year": 2022,
+   "period_end": "2022-09-30",
+   "cum_before": 0.0,
+   "prev_period": "2022-06-30",
+   "prev_cum_to": 18441.85,
+   "diff": -18441.85,
+   "revenue_m": 5949.23,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "AMOC",
+   "fy_end_month": 12,
+   "fiscal_year": 2023,
+   "period_end": "2023-09-30",
+   "cum_before": 0.0,
+   "prev_period": "2023-06-30",
+   "prev_cum_to": 24208.34,
+   "diff": -24208.34,
+   "revenue_m": 7046.53,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "AMOC",
+   "fy_end_month": 12,
+   "fiscal_year": 2024,
+   "period_end": "2024-09-30",
+   "cum_before": 0.0,
+   "prev_period": "2024-06-30",
+   "prev_cum_to": 33767.84,
+   "diff": -33767.84,
+   "revenue_m": 8887.1,
+   "row_state": "unverified"
+  },
+  {
    "ticker": "BONY",
+   "fy_end_month": 12,
+   "fiscal_year": 2025,
    "period_end": "2025-12-31",
    "cum_before": 598.06,
+   "prev_period": "2025-06-30",
    "prev_cum_to": 379.27,
+   "diff": 218.79,
    "revenue_m": 258.2,
-   "why": "تراكمي بيبدأ بعد اللي قبله ⇒ الصف بيغطي أكتر من ربع وهو داخل مجموع الأرباع"
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "MPCI",
+   "fy_end_month": 6,
+   "fiscal_year": 2017,
+   "period_end": "2017-03-31",
+   "cum_before": 0.0,
+   "prev_period": "2016-12-31",
+   "prev_cum_to": 323.75,
+   "diff": -323.75,
+   "revenue_m": 66.24,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "MPCI",
+   "fy_end_month": 6,
+   "fiscal_year": 2018,
+   "period_end": "2018-03-31",
+   "cum_before": 0.0,
+   "prev_period": "2017-12-31",
+   "prev_cum_to": 269.74,
+   "diff": -269.74,
+   "revenue_m": 91.97,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "MPCI",
+   "fy_end_month": 6,
+   "fiscal_year": 2020,
+   "period_end": "2020-03-31",
+   "cum_before": 0.0,
+   "prev_period": "2019-12-31",
+   "prev_cum_to": 251.14,
+   "diff": -251.14,
+   "revenue_m": 127.18,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "MPCI",
+   "fy_end_month": 6,
+   "fiscal_year": 2021,
+   "period_end": "2021-03-31",
+   "cum_before": 0.0,
+   "prev_period": "2020-12-31",
+   "prev_cum_to": 506.82,
+   "diff": -506.82,
+   "revenue_m": 127.71,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "MPCI",
+   "fy_end_month": 6,
+   "fiscal_year": 2022,
+   "period_end": "2022-03-31",
+   "cum_before": 0.0,
+   "prev_period": "2021-12-31",
+   "prev_cum_to": 507.48,
+   "diff": -507.48,
+   "revenue_m": 149.28,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "MPCI",
+   "fy_end_month": 6,
+   "fiscal_year": 2023,
+   "period_end": "2023-03-31",
+   "cum_before": 0.0,
+   "prev_period": "2022-12-31",
+   "prev_cum_to": 596.67,
+   "diff": -596.67,
+   "revenue_m": 137.82,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "MPCI",
+   "fy_end_month": 6,
+   "fiscal_year": 2024,
+   "period_end": "2024-03-31",
+   "cum_before": 0.0,
+   "prev_period": "2023-12-31",
+   "prev_cum_to": 790.98,
+   "diff": -790.98,
+   "revenue_m": 234.79,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "MPCI",
+   "fy_end_month": 6,
+   "fiscal_year": 2025,
+   "period_end": "2025-03-31",
+   "cum_before": 0.0,
+   "prev_period": "2024-12-31",
+   "prev_cum_to": 1230.04,
+   "diff": -1230.04,
+   "revenue_m": 309.36,
+   "row_state": "unverified"
+  },
+  {
+   "ticker": "MPCI",
+   "fy_end_month": 6,
+   "fiscal_year": 2026,
+   "period_end": "2026-03-31",
+   "cum_before": 955.52,
+   "prev_period": "2025-12-31",
+   "prev_cum_to": 1675.41,
+   "diff": -719.89,
+   "revenue_m": 437.39,
+   "row_state": "partially_documented"
+  },
+  {
+   "ticker": "MPCI",
+   "fy_end_month": 6,
+   "fiscal_year": 2026,
+   "period_end": "2026-06-30",
+   "cum_before": 0.0,
+   "prev_period": "2026-03-31",
+   "prev_cum_to": 1392.91,
+   "diff": -1392.91,
+   "revenue_m": 1705.93,
+   "row_state": "invalid"
+  },
+  {
+   "ticker": "MTIE",
+   "fy_end_month": 12,
+   "fiscal_year": 2024,
+   "period_end": "2024-12-31",
+   "cum_before": 2768.03,
+   "prev_period": "2024-09-30",
+   "prev_cum_to": 10781.39,
+   "diff": -8013.36,
+   "revenue_m": 11540.12,
+   "row_state": "invalid"
   }
  ],
  "counts": {
-  "violations": 1,
-  "tickers": 1
+  "violations": 22,
+  "tickers": 5
  },
+ "note": "قاعدة parent: صف تراكميه = أكبر تراكمي في السنة وليس آخر فترة. طُبقت حرفيًا فمسكت 8 صفوف كلها تراكمي بينقص لأن ربع لاحق إيراده سالب أو تراكمي اتصفّر — مش الحالة المقصودة، فمش منشورة كإنذارات. القاعدة المنشورة هي الثابت: تراكمي قبل الصف = تراكمي آخر الصف اللي قبله في نفس السنة المالية.",
  "known_gap": {
-  "LCSW 2026-06-30": "صف واحد بتراكمي من صفر لـ4,389.87 (سنة كاملة) وموسوم ربع وusable=yes. القاعدة الحالية مش بتمسكه. محتاج قاعدة تانية (مقارنة بتراكمي السنة) — محاولتي الأولى طلعت 92 إنذار كاذب كلهم أول ربع في السنة، فشلتها."
+  "LCSW 2026-06-30": "تراكمي من صفر = 4,389.87 = إيراد الصف، ومفيش صف قبله في نفس السنة المالية عشان الثابت يمسكه. محتاج قاعدة تالتة."
+ },
+ "by_ticker": {
+  "AMIA": 1,
+  "AMOC": 9,
+  "BONY": 1,
+  "MPCI": 10,
+  "MTIE": 1
  }
 }
