@@ -90,6 +90,11 @@ def main():
     Q = load('quarterly_all.json')
     pub = {k: v for k, v in G.get('published_annual', {}).items() if k != 'at'}
     DEP = dep_annual()
+    CF = {}
+    try:
+        CF = json.load(open(os.path.join(BASE, 'dep_cashflow.json'), encoding='utf-8')).get('tickers', {})
+    except FileNotFoundError:
+        pass
     out = {'tolerance': '0.1 مليون مطلق. مفيش تسامح نسبي.',
            'tags': {
                'verified': 'متحقق: مجموع الأرباع = رقم سنوي مطبوع في الإفصاح',
@@ -142,6 +147,9 @@ def main():
                 if k == 'gross_profit':
                     a = DEP.get((t, fy['to'][:4]))
                     _g, _d = (num(a.get('gross_profit_m')), num(a.get('depreciation_magnitude_m'))) if a else (None, None)
+                    _cf = ((CF.get(t) or {}).get('years') or {}).get(fy['to'][:4])
+                    if _cf and num(_cf.get('dep')) is not None:
+                        _d = num(_cf.get('dep'))
                     if _d is None:
                         res.append({'fy': fy['label'], 'item': k, 'sum': round(s, 2), 'printed': printed,
                                     'diff': None, 'state': 'cannot', 'basis': 'no_dep',

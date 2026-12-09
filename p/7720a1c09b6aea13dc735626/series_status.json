@@ -395,7 +395,7 @@
    "annual_verified": false
   },
   "JUFO": {
-   "status": "partial",
+   "status": "verified_with_explained_diff",
    "checks": [
     {
      "fy": "FY2025",
@@ -412,10 +412,10 @@
      "item": "gross_profit",
      "sum": 7358.39,
      "printed": 6880.88,
-     "diff": null,
-     "state": "cannot",
-     "basis": "no_dep",
-     "reason": "الإهلاك مش متاح من التدفقات — المجمل مش قابل للتحقق"
+     "diff": 477.51,
+     "state": "explained",
+     "basis": "sum_of_quarters",
+     "reason": "depreciation (قائمة التدفقات المجمعة، إيضاح 14): 477.51 = الفرق بالقرش"
     },
     {
      "fy": "FY2025",
@@ -442,10 +442,10 @@
      "item": "gross_profit",
      "sum": 7730.95,
      "printed": 7390.0,
-     "diff": null,
-     "state": "cannot",
-     "basis": "no_dep",
-     "reason": "الإهلاك مش متاح من التدفقات — المجمل مش قابل للتحقق"
+     "diff": 340.95,
+     "state": "explained",
+     "basis": "sum_of_quarters",
+     "reason": "depreciation (قائمة التدفقات المجمعة، إيضاح 14): 341.26 = الفرق بالقرش (الرقم المشتق 419.06 كان غلط بسبب ربع null)"
     },
     {
      "fy": "FY2024",
@@ -472,10 +472,10 @@
      "item": "gross_profit",
      "sum": 4511.22,
      "printed": 3610.13,
-     "diff": null,
-     "state": "cannot",
-     "basis": "no_dep",
-     "reason": "الإهلاك مش متاح من التدفقات — المجمل مش قابل للتحقق"
+     "diff": 901.09,
+     "state": "explained",
+     "basis": "sum_of_quarters",
+     "reason": "restated: أثر إعادة عرض 19.6م (إهلاك 289.53 مقابل فرق 309.17) — اندماج تابعة بأثر رجعي 26/12/2024، إيضاح 39. مبرشر على الأصلي والإفصاح على المعاد فمش هيتطابقوا أبدًا."
     },
     {
      "fy": "FY2023",
