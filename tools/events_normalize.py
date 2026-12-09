@@ -40,7 +40,7 @@ def normalize(rows, corr, adj=None):
     for r in rows:
         f=[]; o=dict(r)
         tk,ty=r['ticker'],r['type']
-        _c=corr_rows.get((tk,ty))
+        _c=corr_rows.get((tk,ty)) or (corr_rows.get((tk,'cash_dividend')) if ty=='cash_dividend_instalment' else None)
         if _c:
             for kk in ('entitlement_date','ex_date','payment_date','meeting_date','amount_per_share'):
                 if _c.get(kk) not in (None,''): o[kk]=_c[kk]
