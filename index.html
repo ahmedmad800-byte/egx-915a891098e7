@@ -2344,17 +2344,27 @@ function evtCard(tk){const all=(window.EVTC&&window.EVTC.rows)||[];const rs=all.
  const up=rs.map(r=>({r:r,d:evtDate(r)})).filter(x=>x.d&&x.d>=TODAY).sort((a,b)=>a.d-b.d).slice(0,2);
  const past=rs.filter(r=>r.type==='cash_dividend'&&evtDate(r)&&evtDate(r)<TODAY).sort((a,b)=>evtDate(b)-evtDate(a))[0];
  if(!up.length&&!past)return '';
- let h='<div class="card" id="evtBlock"><div class="h"><span>الأحداث القادمة</span><span class="mut">تقويم</span></div>';
- if(up.length)h+=up.map(x=>{const r=x.r,tent=r.date_confidence==='tentative';let extra='';
-   if(r.type==='cash_dividend'||r.type==='cash_dividend_instalment'){
-     const amt=(r.amount_paid!=null)?fmt(r.amount_paid,4)+' ج.م/سهم':'المبلغ مش منشور';
-     extra=amt+(r.entitlement_date?' · نهاية الحق '+DMY(r.entitlement_date):'');}
+ const isCash=r=>r.type==='cash_dividend'||r.type==='cash_dividend_instalment';
+ /* تاريخ التوزيع في العنوان = نهاية الحق (آخر يوم للاستحقاق)، والـex والصرف في السطر تحته */
+ const head=r=>{const tent=r.date_confidence==='tentative';
+   if(isCash(r)){const d=r.entitlement_date||r.ex_date;return {dt:d?pd(d):null,tent:tent};}
+   return {dt:evtDate(r),tent:tent};};
+ const line=(r,withHead)=>{const hh=head(r);let extra='';
+   if(isCash(r)){extra=(r.amount_paid!=null?fmt(r.amount_paid,4)+' ج.م/سهم':'المبلغ مش منشور')+
+     (r.ex_date?' · ex '+DMY(r.ex_date):'')+(r.payment_date?' · الصرف '+DMY(r.payment_date):' · الصرف: تاريخ الصرف غير متاح');}
    else if(r.type==='bonus_shares'&&r.ratio)extra=r.ratio;
-   return '<div style="padding:5px 0;border-bottom:1px solid #eee"><b>'+evtTypeWord(r.type)+'</b> <span class="mut">'+DMY(iso(x.d))+'</span>'+(tent?' <span style="background:var(--am);color:#fff;border-radius:8px;padding:1px 7px;font-size:10.5px">متوقع</span>':'')+(extra?'<div class="mut" style="font-size:11.5px">'+extra+'</div>':'')+'</div>'}).join('');
- else h+='<div class="mut" style="font-size:11.5px">مفيش حدث قادم مسجل</div>';
- if(past){const pay=past.payment_date?DMY(past.payment_date):'تاريخ الصرف غير متاح';
-  h+='<div style="padding-top:7px"><b>آخر توزيع</b> <span class="mut">'+(past.amount_paid!=null?fmt(past.amount_paid,4)+' ج.م/سهم':'المبلغ مش منشور')+'</span><div class="mut" style="font-size:11.5px">نهاية الحق '+(past.entitlement_date?DMY(past.entitlement_date):'—')+' · الصرف: '+pay+'</div></div>'}
- return h+'</div>'}
+   const badge=hh.tent?' <span style="background:var(--am);color:#fff;border-radius:8px;padding:1px 7px;font-size:10.5px">متوقع</span>':'';
+   return (withHead?'':'')+'<b>'+evtTypeWord(r.type)+'</b> <span class="mut">'+(hh.dt?DMY(iso(hh.dt)):'—')+'</span>'+badge+(extra?'<div class="mut" style="font-size:11.5px">'+extra+'</div>':'')};
+ const anyConfirmed=up.some(x=>x.r.date_confidence!=='tentative');
+ const full=up.length>=2||anyConfirmed;
+ const pastLine=past?('<div class="'+(full?'':'mut ')+'" style="'+(full?'padding-top:7px':'font-size:11.5px;padding-top:5px;border-top:1px solid #eee;margin-top:5px')+'"><b>آخر توزيع</b> <span class="mut">'+(past.amount_paid!=null?fmt(past.amount_paid,4)+' ج.م/سهم':'المبلغ مش منشور')+'</span><div class="mut" style="font-size:11.5px">نهاية الحق '+(past.entitlement_date?DMY(past.entitlement_date):'—')+' · الصرف: '+(past.payment_date?DMY(past.payment_date):'تاريخ الصرف غير متاح')+'</div></div>'):'';
+ if(!full){
+   const one=up[0]?line(up[0].r,false):'<span class="mut">مفيش حدث قادم مسجل</span>';
+   return '<div class="card" id="evtBlock" style="padding:9px 12px"><div style="font-size:12.5px">'+one+'</div>'+pastLine+'</div>'}
+ let h='<div class="card" id="evtBlock"><div class="h"><span>الأحداث القادمة</span></div>';
+ h+=up.map(x=>'<div style="padding:5px 0;border-bottom:1px solid #eee">'+line(x.r,true)+'</div>').join('');
+ if(!up.length)h+='<div class="mut" style="font-size:11.5px">مفيش حدث قادم مسجل</div>';
+ return h+pastLine+'</div>'}
 function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x)return '';
  const d=decSix(tk),W=(sg.why||[]).slice(),R=[];
  const strip=t=>String(t||'').replace(/[،,]?\s*(?:ف)?التوصية\s+(?:شراء|تعزيز|احتفاظ|انتظار|مراجعة|تقليل|بيع)\s*/g,'').replace(/\s*·\s*$/,'').trim();
