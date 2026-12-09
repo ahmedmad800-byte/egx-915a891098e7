@@ -78,7 +78,7 @@ img,svg,canvas{max-width:100%}
 table{max-width:100%}
 </style></head><body>
 <div id="app"></div>
-<script src="data.js?v=36"></script>
+<script src="data.js?v=37"></script>
 <script>(function(){var done=0;function base(){var p=location.pathname;if(p.charAt(p.length-1)!=='/')p=p.substring(0,p.lastIndexOf('/')+1);return location.origin+p}function clean(){var p=[],B=base(),K='egx-real-';try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.filter(function(x){return x.scope===B}).map(function(x){return x.unregister()}))}))}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf(K)===0}).map(function(x){return caches.delete(x)}))}))}catch(e){}return Promise.all(p).catch(function(){})}
 window.__egxHeal=function(){clean().then(function(){location.replace(location.pathname+'?r='+Date.now())})};
 function show(msg){if(done)return;done=1;var d=document.createElement('div');d.id='egxrec';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f6f4ef;color:#16253b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:15px sans-serif;direction:rtl';d.innerHTML='<div style="font-size:17px;font-weight:700">'+msg+'</div><button onclick="__egxHeal()" style="padding:12px 22px;border-radius:12px;border:0;background:#0f8b8d;color:#fff;font-size:15px">إعادة التحميل</button>';(document.body||document.documentElement).appendChild(d)}
@@ -366,7 +366,11 @@ function techCalc(a,cal,idx100){ // a: [{d,c,h,l,v}] معدّلة؛ cal: تقو�
  return {ser:{C,H,L:L_},avgv:sv,ok,cnt,e3ok:cnt>=TP.e3,F,e1,e2,e3,word,rsi,macd,sig,atr,atrp,obvd,vr,roc,W,X,brk,pos,pT,pM,pF,pS,pR,sum,retS,retM,rsAdj,score:ok?Math.max(0,Math.min(100,sum+rsAdj)):null};
 }
 /* JUFO: منحتا 28/10/2025 و28/07/2026 ممنوع إضافتهما هنا — السلسلة معدّلة أصلاً في المصدر (شوف التحذير عند pxadj). */
-function ceLn(t){const D=EGXD,out=[];D.ce.concat(D.pxadj||[]).filter(e=>e.t==t).forEach(e=>{let ln=0;if(e.cpn>0){let P=null;for(let i=D.dates.length-1;i>=0;i--)if(D.dates[i]<e.d&&D.px[t].c[i]>0){P=D.px[t].c[i];break}ln=P?Math.log(P/(P-e.cpn)):0}else if(e.k>0)ln=Math.log(e.k);out.push({d:e.d,ln})});return out}
+/* EGXD.div = توزيعات نقدية لتعديل سلسلة السعر فقط (ceLn/baseHist): تاريخ الاستحقاق والمبلغ على قاعدة السعر
+   الخام في تاريخه. مش بتقراها caEvents ولا autoRebaseStops ولا حساب الكوبونات في سجل التكلفة (div-basis):
+   السجل النقدي عايز تاريخ الدفع وصافي القسط، وده حقل تاني خالص. */
+
+function ceLn(t){const D=EGXD,out=[];D.ce.concat(D.pxadj||[]).concat(D.div||[]).filter(e=>e.t==t).forEach(e=>{let ln=0;if(e.cpn>0){let P=null;for(let i=D.dates.length-1;i>=0;i--)if(D.dates[i]<e.d&&D.px[t].c[i]>0){P=D.px[t].c[i];break}ln=P?Math.log(P/(P-e.cpn)):0}else if(e.k>0)ln=Math.log(e.k);out.push({d:e.d,ln})});return out}
 function baseHist(t){const D=EGXD,X=D.px[t],ev=ceLn(t),out=[];
  for(let i=0;i<D.dates.length;i++){if(!(X.c[i]>0))continue;const R=Math.exp(ev.reduce((s,e)=>s+(e.d>D.dates[i]?e.ln:0),0));
   const c=rnd4(X.c[i]/R);out.push({d:D.dates[i],o:(X.o&&X.o[i]>0)?rnd4(X.o[i]/R):null,c,h:X.h[i]>0?rnd4(X.h[i]/R):c,l:X.l[i]>0?rnd4(X.l[i]/R):c,v:(X.v[i]||0)*R})}return out}
