@@ -1245,7 +1245,7 @@ function qRead(tk){
  const dd=(x)=>String(x).slice(8,10)+'/'+String(x).slice(5,7)+'/'+String(x).slice(0,4);
  const lab='الربع المنتهي '+dd(q.period_end)+(ly?(' مقابل '+dd(ly.period_end)):'')+' (مبرشر: '+qn+'Q-'+y+(ly?(' / '+qn+'Q-'+(+y-1)):'')+')';
  /* قاعدة 9 ديسمبر: مفيش هامش مجمل يدخل القرار. الفلاج على التشغيلي فقط (الهامش التشغيلي مضغوط). */
- const on=!pend&&colOk!==false&&!defect&&!defectLY&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&(omC!=null&&omC<=QF.margin);
+ const on=!pend&&colOk===true&&!defect&&!defectLY&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&(omC!=null&&omC<=QF.margin);
  const cur=qLatest();
  /* قاعدة أحمد 9 ديسمبر: الخانة اللي مصدرها مش متحقق على إفصاح بتتعرض «غير متحقق» ومش بتدخل القرار كأنها مؤكدة.
     التحقق بيتكتب في ملف البيانات نفسه (verified:true + المصدر)، ومش بيتخمّن من شكل الصف. */
@@ -1275,7 +1275,7 @@ function qLine(tk){
  const niLab=(r.niBasis==='attributable')?'صافي الربح (نصيب مساهمي الشركة الأم)':'صافي الربح (الأساس غير محدد)';
  const gpDefLine=(!r.gpDefNote)?'':' <span class="mut" style="font-size:10px">('+r.gpDefNote+')</span>';
  const gpConfLine=(!r.gpConf)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">مجمل الربح متعارض بين مصدرين</b><div class="mut" style="font-size:11px;line-height:1.7">مبرشر ',fmt(r.gpConf.mubasher,2),' مقابل الإفصاح ',fmt(r.gpConf.disclosure,2),' — الفرق ',fmt(r.gpConf.diff,2),' مليون (',fmt(r.gpConf.diff_pct,1),'%). ',r.gpConf.why||'',' التشغيلي مطابق في المصدرين، فالقرار على التشغيل. المجمل معروض للمراجعة بس.</div></div>'].join('');
- const colLine=(r.colOk!==false)?'':('<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">آخر عمود غير متحقق — مستبعد من الفلاج</b><div class="mut" style="font-size:11px;line-height:1.7">'+(r.colWhy||'')+'</div></div>');
+ const colLine=(r.colOk===true)?'':('<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">آخر عمود غير متحقق — مستبعد من الفلاج</b><div class="mut" style="font-size:11px;line-height:1.7">'+(r.colWhy||'')+'</div></div>');
  const pendLine=(!r.pend)?'':('<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">أرقام الربع قيد التحقق</b><div class="mut" style="font-size:11px;line-height:1.7">'+(r.pendWhy||'')+' الأرقام دي معروضة للمراجعة، وأي قرار بيقوم عليها معلق مش متخذ.</div></div>');
  const nrecLine=(!r.nonrec)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">صافي الربح معظمه غير متكرر</b><div class="mut" style="font-size:11px;line-height:1.7">',fmt(r.nonrec.discontinued_operations,2),' مليون من ',fmt(r.nonrec.net_total,2),' مليون من العمليات غير المستمرة (بيع شركات)، والتشغيل الفعلي ',fmt(r.nonrec.operating_profit,2),' مليون بس. الرقم مش متكرر ومش مقياس للأداء.</div></div>'].join('');
  const bbrLine=(!r.basisBreak)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">قطع في الأساس عند ',dd(r.basisBreak.at),'</b><div class="mut" style="font-size:11px;line-height:1.7">',r.basisBreak.note,'</div></div>'].join('');
