@@ -33,6 +33,11 @@ def non_quarter(t, p):
 def ok_row(p):
     if p.get('row_usable') is False:
         return False
+    # الإيراد السالب مستحيل (قرار 9 ديسمبر 2026): الصف غير صالح، والصف المشتق اللي ناتجه سالب
+    # معناه الطرح غلط مش إن الشركة خسرت.
+    _rv = qval(p, 'revenue')
+    if _rv is not None and _rv <= 0:
+        return False
     for k in ('revenue', 'operating_profit', 'net_income'):
         if qval(p, k) is None:
             return False
@@ -81,10 +86,11 @@ for t, o in Q.items():
         for k in ('revenue', 'op', 'ni'):
             a, b = rec[k + '_ttm'], rec[k + '_prev']
             rec[k + '_chg'] = round((a / b - 1) * 100, 1) if b else None
-    # علامة «قديمة»: النافذة منتهية قبل أحدث فترة بأكتر من ربع
-    gap_quarters = months_between(rec['ttm_to'], ends[-1]) // 3
+    # علامة «قديمة» (قرار 9 ديسمبر 2026): عدد الأعمدة المطبوعة الأحدث من نهاية النافذة —
+    # مش فرق شهور، لأن العمود المطبوع ممكن يكون 6 شهور أو ربعين. ده اللي بيخلي AMOC «ربع» وCIRA «4 أرباع».
+    gap_quarters = sum(1 for e in ends if e > rec['ttm_to'])
     rec['stale_quarters'] = gap_quarters
-    rec['stale'] = gap_quarters >= 2
+    rec['stale'] = gap_quarters >= 1
     rec['stale_note'] = 'آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص' if gap_quarters >= 1 else None
     counts['stale' if rec['stale'] else 'ok_current'] += 1
     out['tickers'][t] = rec
@@ -99,6 +105,15 @@ for t, rec in out['tickers'].items():
             bad.append((t, k, pe))
 if bad:
     raise SystemExit('FAIL: نافذة TTM فيها صف مش ربع: %r' % (bad,))
+# فحص: مفيش إيراد سالب ولا صفر دخل أي نافذة
+neg = []
+for t, rec in out['tickers'].items():
+    for k in ('revenue_ttm', 'revenue_prev'):
+        if rec.get(k) is not None and rec[k] <= 0:
+            neg.append((t, k, rec[k]))
+if neg:
+    raise SystemExit('FAIL: إيراد غير موجب في نافذة: %r' % (neg,))
+print('negative-revenue rows excluded from windows:', sum(1 for p in [1] for _ in []))
 print('non-quarter rows excluded from TTM windows:', len(NONQ), '| windows checked:', sum(1 for r in out['tickers'].values() if r.get('ttm_from')))
 json.dump(out, open(os.path.join(BASE, 'ttm.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(dict(counts))

@@ -1,10 +1,10 @@
 {
  "__meta__": {
   "canonical": true,
-  "sha256": "684347ac5b277cfc481a3da864238043208133b7cafe8334be85d28aa4441aa1",
-  "rows": 1235,
+  "sha256": "b1b60e5120bba8d806c23c135ac6da9467acb3ce13017d400404ea1da78c54ec",
+  "rows": 1236,
   "at": "2026-12-09",
-  "source_file": "quarterly_series_canonical-7143ec9e.csv",
+  "source_file": "quarterly_series_canonical-35879656.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },
  "ADIB": {
@@ -13441,7 +13441,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "EGAL fiscal year ends 30 June, so Mubasher cumulative fields run Jul-Jun: the Jan-Mar column is the third quarter of the fiscal year. Printed 9-month statement to 31/03/2023 (filing 51621AB3 p.13, EGP millions) shows revenue 14,751 = Mubasher cumulative_to 14,751.52, so this row 6,393.29 (14,751.52 - 8,358.23, the 6-month cumulative to Dec-2022) is a correct 3-month figure. Row usable.",
     "revenue_cumulative_to": 14751.52,
     "revenue_cumulative_before": 8358.23,
     "depreciation_m": -326.45,
@@ -13473,8 +13473,8 @@
     "quarter_label_mubasher": "2Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "3-month figure derived from fiscal-year cumulatives (Jul-Jun); no printed check yet for this column.",
     "revenue_cumulative_to": 22045.94,
     "revenue_cumulative_before": 14751.52,
     "depreciation_m": -11.63,
@@ -13506,8 +13506,8 @@
     "quarter_label_mubasher": "3Q",
     "status": "reported",
     "column_kind": "three_months",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "The 2023-09-30 column carries cumulative_to 59,980.27 with a fresh-year base (Q1 of FY2023/24), and the next column 2023-12-31 carries 13,386.62 for the same fiscal year, so the cumulative goes backwards by 46,593.65. One of the two cells is wrong in Mubasher feed; the printed statements are needed to say which. Unusable until then.",
     "revenue_cumulative_to": 59980.27,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": null,
@@ -13540,7 +13540,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": false,
-    "row_note": "negative revenue",
+    "row_note": "Negative residual: FY2023/24 six-month cumulative 13,386.62 minus the previous column 59,980.27. Unusable for the same reason as 2023-09-30: the two cumulative cells contradict each other.",
     "revenue_cumulative_to": 13386.62,
     "revenue_cumulative_before": 59980.27,
     "depreciation_m": -0.42,
@@ -13572,8 +13572,8 @@
     "quarter_label_mubasher": "1Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "Derived from the 2023-12-31 column, whose cumulative cell is invalid, so this residual inherits the error (9074.07).",
     "revenue_cumulative_to": 22460.69,
     "revenue_cumulative_before": 13386.62,
     "depreciation_m": null,
@@ -13898,7 +13898,7 @@
    }
   ],
   "canonical_rows": 42,
-  "canonical_unusable": 1
+  "canonical_unusable": 4
  },
  "ETEL": {
   "fiscal_year_end_month": 12,
@@ -16786,34 +16786,61 @@
     }
    },
    {
+    "period_end": "2026-03-31",
+    "months": 3,
+    "quarter_label_mubasher": "1Q",
+    "status": "derived",
+    "column_kind": "cumulative",
+    "row_usable": true,
+    "row_note": "derived = printed consolidated H1-2026 minus printed consolidated Q2-2026: revenue 8,793.454-4,765.183; net operating income 7,743.210-4,428.191; owners net 4,440.766-1,489.074. Both anchors printed in the same statement.",
+    "revenue_cumulative_to": null,
+    "revenue_cumulative_before": null,
+    "depreciation_m": null,
+    "disclosure_pdf": null,
+    "key_items": {
+     "revenue": {
+      "value": 4028.271,
+      "source": "canonical"
+     },
+     "gross_profit": {
+      "value": 3315.019,
+      "source": "canonical"
+     },
+     "net_income": {
+      "value": 2951.692,
+      "source": "canonical"
+     }
+    }
+   },
+   {
     "period_end": "2026-06-30",
     "months": 3,
     "quarter_label_mubasher": "2Q",
     "status": "reported",
     "column_kind": "three_months",
-    "row_usable": false,
-    "row_note": "the attached filing 33B51784-3012-43D2-AB0D-90E3DD6434A6 carries statements dated 31 December 2025, not the Q2-2026 interim; the column is therefore not a Q2-2026 quarter. Its revenue 8,793.45 matches none of Mubasher's own FAIT 2025 aggregates (derived FY2025 12,874.35; 9M 9,314.46; H1 6,006.31), which points to a different basis (standalone rather than consolidated). Period unresolved; do not use.",
+    "row_usable": true,
+    "row_note": "printed consolidated 3-month column (1 Apr-30 Jun 2026, p.5 of filing 33B51784). Revenue on Mubasher's own bank basis = net operating income + fees + dividends + trading + investment gains = 4,428.191+206.117+38.482+96.620-4.227 = 4,765.183 (proven: the H1 figure 8,793.454 reproduces Mubasher's 8,793.45 exactly). gross_profit_m = printed net operating income (صافي الدخل من العائد) 4,428.191; it ties: 7,681.109-4,090.045=3,591.064 plus sales 2,218.299-1,381.172=837.127 gives 4,428.191. Net = owners 1,489.074, EPS 2.155. operating_profit_m left blank: FAIT prints no PPOP line and its other-income lines do not tie to pre-tax (6M gap 490.000), so pre-tax is not substituted.",
     "revenue_cumulative_to": 8793.45,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": null,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//33B51784-3012-43D2-AB0D-90E3DD6434A6.pdf",
     "key_items": {
      "revenue": {
-      "value": 8793.45,
+      "value": 4765.183,
       "source": "disclosure",
       "cumulative_to_period": 8793.45,
       "cumulative_before_period": 0.0
      },
-     "operating_profit": {
-      "value": 6447.75,
+     "gross_profit": {
+      "value": 4428.191,
       "source": "disclosure"
      },
      "net_income": {
-      "value": 4440.77,
+      "value": 1489.074,
       "source": "disclosure"
      },
      "eps": {
-      "value": 6.649,
+      "value": 2.155,
       "source": "disclosure"
      }
     }
@@ -16825,7 +16852,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "derived = Mubasher 9M-2026 cumulative minus Mubasher H1-2026 cumulative, both on the documented basis (revenue 13,099.72-8,793.45=4,306.27; net 8,301.10-4,440.77=3,860.33). Mubasher 9M EPS 5.895 is lower than the H1 6.649, so its EPS column is not cumulative; EPS left blank.",
     "revenue_cumulative_to": 13099.72,
     "revenue_cumulative_before": 8793.45,
     "depreciation_m": null,
@@ -16837,23 +16864,15 @@
       "cumulative_to_period": 13099.72,
       "cumulative_before_period": 8793.45
      },
-     "operating_profit": {
-      "value": 4532.3,
-      "source": "canonical"
-     },
      "net_income": {
       "value": 3860.33,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": 5.895,
       "source": "canonical"
      }
     }
    }
   ],
-  "canonical_rows": 42,
-  "canonical_unusable": 2
+  "canonical_rows": 43,
+  "canonical_unusable": 1
  },
  "ISPH": {
   "fiscal_year_end_month": 12,
@@ -28022,8 +28041,8 @@
     "quarter_label_mubasher": "4Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "Derived from the 2024-09-30 column, whose cumulative cell is invalid, so this residual inherits the error (11540.12).",
     "revenue_cumulative_to": 14308.15,
     "revenue_cumulative_before": 2768.03,
     "depreciation_m": -18.28,
@@ -28314,7 +28333,7 @@
    }
   ],
   "canonical_rows": 39,
-  "canonical_unusable": 1
+  "canonical_unusable": 2
  },
  "OLFI": {
   "fiscal_year_end_month": 12,
@@ -41153,8 +41172,8 @@
     "quarter_label_mubasher": "3Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "Derived from the 2025-06-30 column, whose cumulative cell is invalid, so this residual inherits the error (199208.24).",
     "revenue_cumulative_to": 199707.67,
     "revenue_cumulative_before": 499.43,
     "depreciation_m": -1936.37,
@@ -41334,7 +41353,7 @@
    }
   ],
   "canonical_rows": 43,
-  "canonical_unusable": 1
+  "canonical_unusable": 2
  },
  "TMGH": {
   "fiscal_year_end_month": 12,
@@ -42907,8 +42926,8 @@
     "quarter_label_mubasher": "3Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "Derived from the 2016-06-30 column, whose cumulative cell is invalid, so this residual inherits the error (183.74).",
     "revenue_cumulative_to": 268.35,
     "revenue_cumulative_before": 84.61,
     "depreciation_m": -2.73,
@@ -43795,8 +43814,8 @@
     "quarter_label_mubasher": "4Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "Derived from the 2022-09-30 column, whose cumulative cell is invalid, so this residual inherits the error (792.5).",
     "revenue_cumulative_to": 1053.27,
     "revenue_cumulative_before": 260.77,
     "depreciation_m": -21.27,
@@ -44054,8 +44073,8 @@
     "quarter_label_mubasher": "3Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "Derived from the 2024-06-30 column, whose cumulative cell is invalid, so this residual inherits the error (33.53).",
     "revenue_cumulative_to": 183.93,
     "revenue_cumulative_before": 150.4,
     "depreciation_m": -12.19,
@@ -44383,6 +44402,6 @@
    }
   ],
   "canonical_rows": 42,
-  "canonical_unusable": 7
+  "canonical_unusable": 10
  }
 }

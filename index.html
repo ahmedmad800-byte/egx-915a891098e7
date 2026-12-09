@@ -1229,7 +1229,7 @@ function ttmOf(tk){
  const allps=((o.periods||[]).filter(p=>p&&p.months===3)).sort((a,b)=>a.period_end<b.period_end?-1:1);
  const ps=allps.filter(p=>!pBasis(tk,p.period_end));
  const v=(p,k)=>{const x=((p.key_items||{})[k]||{}).value;return (typeof x==='number')?x:null};
- const okRow=p=>p.row_usable!==false&&v(p,'revenue')!=null&&v(p,'operating_profit')!=null&&v(p,'net_income')!=null;
+ const okRow=p=>p.row_usable!==false&&v(p,'revenue')!=null&&v(p,'revenue')>0&&v(p,'operating_profit')!=null&&v(p,'net_income')!=null;
  const mB=(a,b)=>(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7));
  /* TTM = آخر 4 أرباع متجاورة كلها صالحة. ممنوع ربع غير متجاور أو غير صالح جوه الحساب. */
  const runs=[];let cur=[];
@@ -1245,14 +1245,16 @@ function ttmOf(tk){
   const R=k=>{const a=sum(ttm,k),b=sum(prev,k);return b?a/b-1:null};
   rec.rev=R('revenue');rec.op=R('operating_profit');rec.ni=R('net_income')}
  const latest=allps.length?allps[allps.length-1].period_end:rec.to;
- rec.gapQuarters=Math.floor(mB(rec.to,latest)/3);
- rec.stale=rec.gapQuarters>=2;
+ /* القدم = عدد الأعمدة المطبوعة الأحدث من نهاية النافذة، مش فرق شهور (قرار 9 ديسمبر 2026). */
+ rec.gapQuarters=allps.filter(p=>p.period_end>rec.to).length;
+ rec.stale=rec.gapQuarters>=1;
  rec.staleNote=rec.gapQuarters>=1?'آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص':null;
  return (_TTMC[tk]=rec)}
 function qRead(tk){
  const Q=window.QALL&&window.QALL[tk];
  if(!Q||!Q.periods)return {na:true,why:'مفيش بيانات ربعية للسهم'};
- const ps=Q.periods.filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)).slice().sort((a,b)=>a.period_end<b.period_end?-1:1);
+ const _rv0=p=>{const x=((p.key_items||{}).revenue||{}).value;return (typeof x==='number')?x:null};
+ const ps=Q.periods.filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&!(_rv0(p)!=null&&_rv0(p)<=0)).slice().sort((a,b)=>a.period_end<b.period_end?-1:1);
  if(!ps.length)return {na:true,why:'مفيش أرباع 3 شهور'};
  const q=ps[ps.length-1],idx=ps.indexOf(q),prev=idx>0?ps[idx-1]:null;
  /* أحدث صف مطبوع أساسه مش ربع: بيتعرض باسمه الحقيقي، وميدخلش حساب الربع ولا TTM. */

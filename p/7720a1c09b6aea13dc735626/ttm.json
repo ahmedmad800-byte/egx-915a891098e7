@@ -43,7 +43,7 @@
    "op_chg": 25.6,
    "ni_chg": 49.7,
    "stale_quarters": 1,
-   "stale": false,
+   "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
   },
   "AMOC": {
@@ -64,7 +64,7 @@
    "revenue_chg": 11.4,
    "op_chg": -48.3,
    "ni_chg": -12.4,
-   "stale_quarters": 4,
+   "stale_quarters": 1,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
   },
@@ -327,7 +327,7 @@
    "revenue_chg": 17.4,
    "op_chg": -27.3,
    "ni_chg": -61.7,
-   "stale_quarters": 2,
+   "stale_quarters": 1,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
   },
@@ -393,7 +393,7 @@
    "revenue_chg": -16.1,
    "op_chg": -5.1,
    "ni_chg": -16.3,
-   "stale_quarters": 4,
+   "stale_quarters": 3,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
   },
@@ -415,7 +415,7 @@
    "revenue_chg": 36.2,
    "op_chg": 27.5,
    "ni_chg": 37.8,
-   "stale_quarters": 2,
+   "stale_quarters": 1,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
   },
@@ -429,14 +429,6 @@
    "revenue_ttm": 23771.06,
    "op_ttm": 1358.42,
    "ni_ttm": 1267.91,
-   "prev_from": "2024-12-31",
-   "prev_to": "2025-09-30",
-   "revenue_prev": 28288.71,
-   "op_prev": 2202.98,
-   "ni_prev": 1817.27,
-   "revenue_chg": -16.0,
-   "op_chg": -38.3,
-   "ni_chg": -30.2,
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -661,8 +653,8 @@
   }
  },
  "counts": {
-  "ok_current": 25,
-  "stale": 6,
+  "ok_current": 24,
+  "stale": 7,
   "unavailable": 1
  },
  "period_basis_rule": "صف أساسه ≠ 3m (6m/12m/2q) ممنوع جوّه نافذة TTM حتى لو مطبوع وسليم — period_basis.json"

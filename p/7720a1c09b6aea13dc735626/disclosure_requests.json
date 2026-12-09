@@ -1,7 +1,7 @@
 {
  "at": "2026-12-09",
- "count": 31,
- "source": "quarterly_series_canonical sha256 684347ac5b277cfc",
+ "count": 38,
+ "source": "quarterly_series_canonical sha256 b1b60e5120bba8d8",
  "rule": "الصف غير الصالح ميدخلش أي حساب؛ والسهم يفضل شغال بصفوفه السليمة.",
  "requests": [
   {
@@ -94,9 +94,33 @@
   },
   {
    "ticker": "EGAL",
+   "period_end": "2023-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: 3-month figure derived from fiscal-year cumulatives (Jul-Jun); no printed check yet for this column.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "EGAL",
+   "period_end": "2023-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: The 2023-09-30 column carries cumulative_to 59,980.27 with a fresh-year base (Q1 of FY2023/24), and the next column 2023-12-31 carries 13,386.62 for the same fiscal year, so the cumulative goes backwards by 46,593.65. One of the two cells is wrong in Mubasher feed; the printed statements are needed to say which. Unusable until then.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "EGAL",
    "period_end": "2023-12-31",
    "kind": "row_unusable",
-   "reason_class": "row_unusable: negative revenue",
+   "reason_class": "row_unusable: Negative residual: FY2023/24 six-month cumulative 13,386.62 minus the previous column 59,980.27. Unusable for the same reason as 2023-09-30: the two cumulative cells contradict each other.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "EGAL",
+   "period_end": "2024-03-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2023-12-31 column, whose cumulative cell is invalid, so this residual inherits the error (9074.07).",
    "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
    "priority": 0
   },
@@ -105,14 +129,6 @@
    "period_end": "2018-12-31",
    "kind": "row_unusable",
    "reason_class": "row_unusable: negative revenue",
-   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
-   "priority": 0
-  },
-  {
-   "ticker": "FAIT",
-   "period_end": "2026-06-30",
-   "kind": "row_unusable",
-   "reason_class": "row_unusable: the attached filing 33B51784-3012-43D2-AB0D-90E3DD6434A6 carries statements dated 31 December 2025, not the Q2-2026 interim; the column is therefore not a Q2-2026 quarter. Its revenue 8,793.45 matches none of Mubasher's own FAIT 2025 aggregates (derived FY2025 12,874.35; 9M 9,314.46; H1 6,006.31), which points to a different basis (standalone rather than consolidated). Period unresolved; do not use.",
    "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
    "priority": 0
   },
@@ -165,6 +181,14 @@
    "priority": 0
   },
   {
+   "ticker": "MTIE",
+   "period_end": "2024-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2024-09-30 column, whose cumulative cell is invalid, so this residual inherits the error (11540.12).",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
    "ticker": "ORAS",
    "period_end": "2024-12-31",
    "kind": "row_unusable",
@@ -189,10 +213,26 @@
    "priority": 0
   },
   {
+   "ticker": "SWDY",
+   "period_end": "2025-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2025-06-30 column, whose cumulative cell is invalid, so this residual inherits the error (199208.24).",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
    "ticker": "VLMRA",
    "period_end": "2016-06-30",
    "kind": "row_unusable",
    "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2016-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2016-06-30 column, whose cumulative cell is invalid, so this residual inherits the error (183.74).",
    "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
    "priority": 0
   },
@@ -238,9 +278,25 @@
   },
   {
    "ticker": "VLMRA",
+   "period_end": "2022-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2022-09-30 column, whose cumulative cell is invalid, so this residual inherits the error (792.5).",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
    "period_end": "2024-06-30",
    "kind": "row_unusable",
    "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2024-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2024-06-30 column, whose cumulative cell is invalid, so this residual inherits the error (33.53).",
    "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
    "priority": 0
   },

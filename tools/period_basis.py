@@ -13,8 +13,8 @@ import csv, hashlib, json, os, sys
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
 CANONICAL = os.path.join(BASE, 'quarterly_all.json')
 OUT = os.path.join(BASE, 'period_basis.json')
-CSV_PATH = '/downloads/quarterly_series_canonical-7143ec9e.csv'
-EXPECTED_CSV_SHA = '684347ac5b277cfc481a3da864238043208133b7cafe8334be85d28aa4441aa1'
+CSV_PATH = '/downloads/quarterly_series_canonical-35879656.csv'
+EXPECTED_CSV_SHA = 'b1b60e5120bba8d806c23c135ac6da9467acb3ce13017d400404ea1da78c54ec'
 
 TOL = 0.02  # المطبوع مقرّب لخانة عشرية واحدة في بعض الصفوف
 
@@ -38,7 +38,11 @@ ROWS = [
     ('MILS', '2026-03-31', '2q', 'ربعين (أكتوبر 2025 – مارس 2026)', ('2025-10-01', '2026-03-31'),
      {'kind': 'residual', 'cum_to': 1079.36, 'cum_before': 218.18, 'stated': 861.18}),
     ('FAIT', '2026-06-30', '6m', 'النصف الأول 2026 (يناير – يونيو 2026)', ('2026-01-01', '2026-06-30'),
-     {'kind': 'sum_of_parts', 'parts': [2951.692, 1489.074], 'stated': 4440.77}),
+     {'kind': 'sum_of_parts', 'parts': [2951.692, 1489.074], 'stated': 4440.77,
+      'extra': {'revenue_m': 4765.183, 'net_interest_income_m': 4428.191,
+                'net_income_shareholders_m': 1489.074, 'eps': 2.155,
+                'operating_profit_m': None,
+                'operating_profit_why': 'مفيش PPOP مطبوع لفيصل — الربح قبل الضريبة مينفعش يتكتب مكانه'}}),
     ('MPCI', '2026-06-30', '12m', 'اثنا عشر شهرًا (يوليو 2025 – يونيو 2026)', ('2025-07-01', '2026-06-30'),
      {'kind': 'fy_after_three_quarters', 'column': 1705.93, 'q': [497.89, 457.63],
       'half': [375.20, 375.20], 'stated': 750.41}),
@@ -121,6 +125,7 @@ def main():
             span_months = (int(b[:4]) - int(a[:4])) * 12 + (int(b[5:7]) - int(a[5:7])) + 1
             if span_months != months:
                 problems.append('%s %s: المدى %s→%s = %d شهر مش %d' % (tk, pe, a, b, span_months, months))
+        _extra = proof.get('extra') or {}
         out_rows[tk + '|' + pe] = {
             'ticker': tk, 'period_end': pe, 'period_basis': basis, 'period_label': label,
             'months': months, 'span': list(span) if span else None,
@@ -130,6 +135,7 @@ def main():
             'canonical_note': (r['row_note'] or '')[:400],
             'source': 'دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني',
         }
+        out_rows[tk + '|' + pe].update(_extra)
 
     total = len(rows)
     non_q = len(out_rows)
