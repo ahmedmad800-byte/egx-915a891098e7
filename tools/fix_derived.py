@@ -191,8 +191,26 @@ def main():
                         'ask': 'إيراد الربع من الإفصاح المنشور نفسه (مش بالطرح)، مع تكلفة الإيراد والمجمل والتشغيلي والصافي لو متاحين',
                         'contaminated_from': _cont,
                         'priority': PRIORITY.index(t) if t in PRIORITY else 99})
-    req.sort(key=lambda r: (r['priority'], r['ticker'], r['period_end']))
-    json.dump({'at': '2026-12-09', 'count': len(req),
+    # أولوية أولى: حدود السنة المالية المفترضة — بتغيّر حدود الحساب كله مش رقمًا واحدًا
+    fy_req = []
+    for t, o in data.items():
+        src = str(o.get('fiscal_year_end_source') or '')
+        if src.startswith('assumed'):
+            fy_req.append({'ticker': t, 'kind': 'fiscal_year_end', 'assumed_end_month': o.get('fiscal_year_end_month'),
+                           'reason_class': 'assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح',
+                           'ask': 'ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي',
+                           'priority': -1})
+    pu_req = []
+    for t, o in data.items():
+        for p2 in o.get('periods') or []:
+            if p2.get('column_kind') == 'period_unknown' and p2.get('months') == 3:
+                pu_req.append({'ticker': t, 'period_end': p2['period_end'], 'kind': 'period_unknown',
+                               'reason_class': 'period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة',
+                               'ask': 'الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)',
+                               'priority': 0})
+    req = fy_req + pu_req + req
+    req.sort(key=lambda r: (r['priority'], r['ticker'], str(r.get('period_end') or '')))
+    json.dump({'at': '2026-12-09', 'count': len(req), 'fiscal_year_checks': len(fy_req), 'period_unknown': len(pu_req),
                'rule': 'الربع غير المتاح بيتجاب من الإفصاح، وميتسجلش خطأ بيانات إلا لو الإفصاح أثبت كده.',
                'requests': req},
               open(os.path.join(BASE, 'disclosure_requests.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

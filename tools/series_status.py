@@ -111,6 +111,10 @@ def main():
                'corrupt_anomalous_quarter': 'سلسلة مش صالحة — ربع مستحيل (إيراد سالب) أو شاذ، ومش متحققة مهما طابق السنوي'},
            'sort_rule': 'الحالات غير المتحققة بتخرج من الترتيب والفرز والمقارنة وبوابة المراجعة.',
            'tickers': {}}
+    def _recent(ps):
+        """الفترات اللي التحليل بيستخدمها فعلاً: آخر 8 أرباع. سنة قديمة مختلطة معلومة تاريخية مش حكم على الأداة."""
+        return sorted([p for p in ps if p.get('months') == 3], key=lambda p: p['period_end'])[-8:]
+
     rows = []
     for t in sorted(Q):
         o = Q[t]
@@ -125,6 +129,9 @@ def main():
                     continue
                 s, ok = 0.0, True
                 for p in ps:
+                    if p.get('column_kind') == 'period_unknown':
+                        ok = False
+                        break
                     if fy['from'] <= p['period_end'] <= fy['to']:
                         v = ((p.get('key_items') or {}).get(k) or {}).get('value')
                         if isinstance(v, (int, float)):
@@ -167,7 +174,8 @@ def main():
         _annual_clean = bool(res) and all(r['state'] in ('match', 'explained') for r in res)
         if t in (G.get('not_verifiable_by_design') or {}).get('tickers', []):
             st = 'not_verifiable_by_design'
-        elif t in (G.get('basis_unconfirmed') or {}).get('tickers', []) or any(p.get('basis_mixed') for p in ps):
+        elif t in (G.get('basis_unconfirmed') or {}).get('tickers', []) or any(
+                p.get('basis_mixed') for p in _recent(ps)):
             st = 'basis_unconfirmed'
         elif o.get('series_invalid') or t in G.get('excluded', {}):
             st = 'unverified_incomplete'
@@ -193,7 +201,8 @@ def main():
             st = 'verified_with_explained_diff'
         else:
             st = 'verified'
-        out['tickers'][t] = {'status': st, 'checks': res, 'anomalies': an}
+        out['tickers'][t] = {'status': st, 'checks': res, 'anomalies': an,
+                             '_all_periods': [p for p in ps if p.get('months') == 3]}
         for r in res:
             rows.append([t, st, r['fy'], r['item'], r['sum'], r['printed'], r['diff'], r['state'], r['reason'] or ''])
         for a in an:
@@ -211,6 +220,9 @@ def main():
                 subs.append(c['fy'] + ' ' + c['item'] + ': ' + c['state'])
         v['sub_reasons'] = subs
         # حقيقتان منفصلتان بلا ازدواج: تصنيف واحد للسهم + هل سنويه متحقق على المرساة
+        v['historical_mixed_years'] = sorted(set(
+            str(p.get('fiscal_year') or str(p['period_end'])[:4]) for p in (v.get('_all_periods') or [])
+            if p.get('basis_mixed'))) if v.get('_all_periods') else []
         v['annual_verified'] = any(c['state'] in ('match', 'explained') for c in (v.get('checks') or [])) and not any(
             c['state'] in ('unexplained', 'circular') for c in (v.get('checks') or []))
     total = len(out['tickers'])

@@ -1,8 +1,218 @@
 {
  "at": "2026-12-09",
- "count": 26,
+ "count": 65,
+ "fiscal_year_checks": 26,
+ "period_unknown": 13,
  "rule": "الربع غير المتاح بيتجاب من الإفصاح، وميتسجلش خطأ بيانات إلا لو الإفصاح أثبت كده.",
  "requests": [
+  {
+   "ticker": "ADIB",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "AMIA",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "ARCC",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "BONY",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "CLHO",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "EFID",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "EFIH",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "ETEL",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "FAIT",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "ISPH",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "JUFO",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "LCSW",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "MCQE",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "MFPC",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "MTIE",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "OLFI",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "ORAS",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "ORWE",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "PHDC",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "POUL",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "RACC",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "RMDA",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "SAUD",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "SWDY",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "TMGH",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
+  {
+   "ticker": "VLMRA",
+   "kind": "fiscal_year_end",
+   "assumed_end_month": 12,
+   "reason_class": "assumed_fiscal_year_end: حدود السنة المالية مفترضة ومش مؤكدة من إفصاح",
+   "ask": "ترويسة الإفصاح: الشهر اللي بتخلص فيه السنة المالية، وهل العمود اللي في الصفحة تراكمي من أول السنة المالية دي",
+   "priority": -1
+  },
   {
    "ticker": "EGAL",
    "period_end": "2023-12-31",
@@ -14,6 +224,14 @@
    "question_to_answer": "هل الرقمين على نفس الأساس ولا أساسين؟ لو أساسين: إيه الفرق المسمّى (إعادة عرض/تغيير نطاق/إعادة تصنيف)؟ مش «إيه الرقم الصح» بس.",
    "ask": "إيراد الربع من الإفصاح المنشور نفسه (مش بالطرح)، مع تكلفة الإيراد والمجمل والتشغيلي والصافي لو متاحين",
    "contaminated_from": "2023-12-31",
+   "priority": 0
+  },
+  {
+   "ticker": "EGAL",
+   "period_end": "2024-03-31",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
    "priority": 0
   },
   {
@@ -32,6 +250,14 @@
   {
    "ticker": "EGAL",
    "period_end": "2024-06-30",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "EGAL",
+   "period_end": "2024-06-30",
    "cumulative_before": 22460.69,
    "cumulative_to": 32815.68,
    "ratio": 1.461,
@@ -40,6 +266,94 @@
    "question_to_answer": "هل الرقمين على نفس الأساس ولا أساسين؟ لو أساسين: إيه الفرق المسمّى (إعادة عرض/تغيير نطاق/إعادة تصنيف)؟ مش «إيه الرقم الصح» بس.",
    "ask": "إيراد الربع من الإفصاح المنشور نفسه (مش بالطرح)، مع تكلفة الإيراد والمجمل والتشغيلي والصافي لو متاحين",
    "contaminated_from": "2023-12-31",
+   "priority": 0
+  },
+  {
+   "ticker": "MTIE",
+   "period_end": "2024-12-31",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "SWDY",
+   "period_end": "2025-09-30",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "SWDY",
+   "period_end": "2025-12-31",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2016-09-30",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2016-12-31",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2020-09-30",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2021-09-30",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2021-12-31",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2022-12-31",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2024-09-30",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2024-12-31",
+   "kind": "period_unknown",
+   "reason_class": "period_unknown: طول الفترة مش معروف فالرقم ميدخلش أي مقارنة",
+   "ask": "الفترة الفعلية للعمود (3 شهور؟ تراكمي؟ من تاريخ كام لتاريخ كام)",
    "priority": 0
   },
   {

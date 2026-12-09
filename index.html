@@ -1296,7 +1296,7 @@ function qRead(tk){
  const netGtGp=(gp!=null&&ni!=null&&gp>0&&!isBank&&ni>gp);
  const opWhy=(q.nonrecurring_reason||((q.key_items&&q.key_items.nonrecurring_reason&&q.key_items.nonrecurring_reason.value)||null))||null;
  return {na:false,lab,period:q.period_end,cur,verified:ver,verSrc,isBank,bankNote,netTotal:isN(q.net_total)?q.net_total:null,nonrec,discShare,contProfit,discOn,serBad,serWhy:(Q.series_invalid&&Q.series_invalid.why)||null,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,colOk,colWhy,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
-  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on,opGtGp,opWhy,netGtGp,nrReason:opWhy,status:q.status,period:q.period_end};
+  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on,opGtGp,opWhy,netGtGp,nrReason:opWhy,status:q.status,period:q.period_end,fyEndSrc:(Q.fiscal_year_end_source||null)};
 }
 function qGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
  if(!r||r.na||!r.opGtGp)return '';
@@ -1361,6 +1361,7 @@ function qLine(tk){
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+((r.isBank)?'':' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine)+((r.isBank)?' · التشغيلي غير منطبق (بنك)':' · التشغيلي '+L(_qp(r.opC)))+' · '+L(niLab)+' '+L(_qp(r.niC))+niTotalNote
   +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
+  +((r.fyEndSrc&&/^assumed/.test(r.fyEndSrc))?('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">سنة مالية مفترضة (ديسمبر) — مش مؤكدة من إفصاح، فحدود الحساب كلها مبنية على افتراض لحد ما تتأكد.</div>'):'')
   +ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+nrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
   +'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status==='derived'||r.status==='derived_partial')?'الربع ده محسوب بالطرح من التراكمي، مش رقم مقروء من الإفصاح — بيتبني عليه قرار فاعرف الفرق. ':(r.status==='unavailable'?'الربع ده مش متاح من المصدر: العمود التراكمي نزل، فالطرح غير صالح. الرقم محتاج يتقرأ من الإفصاح نفسه — وده مش خطأ في بيانات الشركة. الفجوة دي مؤقتة ومسجلة، ومش معناها إن الشركة غلط. ':'')+(r.status!=='reported'&&r.status!=='derived'&&r.status!=='derived_partial'&&r.status!=='unavailable'?'الربع مُشتق من الإفصاح التراكمي، فالقراءة مؤقتة. ':''))+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
