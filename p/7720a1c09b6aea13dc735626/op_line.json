@@ -1,0 +1,211 @@
+{
+ "source": "جدول opLine المعتمد (ملفان: 7 + 23 سهم) + parent summary",
+ "at": "2026-12-09",
+ "rule": "ممنوع أي مقارنة تشغيلية (ترتيب أو نسبة أو فلاج) بين تعريفين مختلفين من غير تعليم صريح. ممنوع رقم مبرشر التشغيلي كأنه تعريف الشركة.",
+ "tickers": {
+  "ORAS": {
+   "op_line": "printed",
+   "evidence": "9M-2026 consolidated (KPMG reviewed, 70p) p.5: Operating profit = gross + other income - SG&A",
+   "note": "292.8m 9M-2026; matches formula 337.1+4.9-143.4",
+   "basis": ""
+  },
+  "POUL": {
+   "op_line": "printed",
+   "evidence": "9M-2026 consolidated (28p) p.3: أرباح التشغيل",
+   "note": "9.31m Q3-2026; Mubasher matches to the piastre",
+   "basis": ""
+  },
+  "AMIA": {
+   "op_line": "printed",
+   "evidence": "9M-2026 consolidated p.5: الدخل من العمليات التشغيلية",
+   "note": "9,700,147 Q3-2026",
+   "basis": ""
+  },
+  "TMGH": {
+   "op_line": "printed_but_mubasher_deducts_DA",
+   "evidence": "9M-2026 consolidated p.6: Operating Income 6,677,411,852; D&A printed separately below at 164,606,549",
+   "note": "Mubasher op 6,512.81 = 6,677.41 - 164.61 exactly; the difference IS depreciation",
+   "basis": ""
+  },
+  "ORWE": {
+   "op_line": "composite",
+   "evidence": "H1-2026 consolidated p.3: no operating line at all (gross -> long list of other income/expenses -> PBT)",
+   "note": "Mubasher 598.09 vs StockAnalysis 1,030 (+72%) = two different constructions",
+   "basis": ""
+  },
+  "MILS": {
+   "op_line": "composite",
+   "evidence": "9M-2026 p.3: no operating line; also no finance-cost line in either period",
+   "note": "op = pretax by construction",
+   "basis": ""
+  },
+  "ARCC": {
+   "op_line": "composite",
+   "evidence": "9M-2026 separate statement p.3: no operating line (gross -> G&A -> provisions -> other income -> PBT)",
+   "note": "Mubasher op 1,110.87 is a construction",
+   "basis": ""
+  },
+  "AMOC": {
+   "op_line": "printed",
+   "evidence": "2026-11-15_297665_1.pdf p4 (قائمة الدخل المجمعة 9 أشهر) - البند الحرفي: الأرباح الناتجة عن التشغيل",
+   "note": "4,464,490,508 (9M-2026)",
+   "basis": "مجمّع"
+  },
+  "EFIH": {
+   "op_line": "printed",
+   "evidence": "2026-11-12_297572_1.pdf p5 - البند الحرفي: Operating profit",
+   "note": "2,625,373,647 (9M-2026); Q3 790,255,256",
+   "basis": "مجمّع"
+  },
+  "EGAL": {
+   "op_line": "unknown",
+   "evidence": "لم يتم تأكيد صفحة قائمة الدخل القابلة للقراءة: ملف 2026-09-20_344382_n1ce5e193d2.pdf (58 ص) القوائم فيه مسح ضوئي؛ صفحة قائمة الدخل لم تكن مقروءة بدقة تكفي لتأكيد وجود/غياب بند تشغيل صريح",
+   "note": "-",
+   "basis": "غير محدد"
+  },
+  "ETEL": {
+   "op_line": "printed",
+   "evidence": "2026-11-12_297456_1.pdf p2 - البند الحرفي: Operating profit",
+   "note": "28,702,049 (LE 000, 9M-2026); Q3 10,944,370",
+   "basis": "مجمّع"
+  },
+  "FAIT": {
+   "op_line": "composite",
+   "evidence": "2026-08-26_293891_1.pdf p5 (قائمة الدخل 6 أشهر) - لا يوجد بند تشغيل صريح: مجمل الربح ثم تكاليف بيع وتسويق وإدارة ثم بنود مختلطة حتى صافي الربح قبل الضريبة",
+   "note": "-",
+   "basis": "مجمّع"
+  },
+  "MCQE": {
+   "op_line": "composite",
+   "evidence": "2026-11-12_297473_1.pdf p5 (قائمة الدخل المجمعة 9 أشهر) - لا يوجد بند تشغيل صريح: إجمالي الربح ثم مصروفات بيع وإدارة ثم بنود مختلطة (فوائد، فروق عملة، حصة شركات زميلة) حتى صافي الربح قبل الضريبة",
+   "note": "-",
+   "basis": "مجمّع"
+  },
+  "MPCI": {
+   "op_line": "unknown",
+   "evidence": "لم يتم الوصول إلى صفحة قائمة الدخل: 2026-09-30_295349_1.pdf ص5 = تقرير مراقب الحسابات، ولم يكتمل تتبع الصفحات؛ آخر إفصاح متاح سنة مالية 30/06/2026 (لا يوجد 9 أشهر 2026)",
+   "note": "-",
+   "basis": "غير محدد"
+  },
+  "SWDY": {
+   "op_line": "printed",
+   "evidence": "2026-11-12_297464_2.pdf p6 - البند الحرفي: Operating profit",
+   "note": "25,925,995,048 (9M-2026); Q3 9,504,795,311",
+   "basis": "مجمّع"
+  },
+  "BONY": {
+   "op_line": "printed",
+   "evidence": "2026-11-15_297677_1.pdf p3 - البند الحرفي: أرباح أنشطة التشغيل",
+   "note": "1,808,828,519 (9M-2026); Q3 787,414,825",
+   "basis": "مجمّع"
+  },
+  "CPCI": {
+   "op_line": "composite",
+   "evidence": "2026-11-16_297937_1.pdf p4 (قائمة الدخل، إفصاح 3 أشهر) - لا يوجد بند تشغيل صريح: إجمالي الربح ثم مصروفات بيع وإدارة وبنود مختلطة حتى صافي الربح قبل الضريبة",
+   "note": "-",
+   "basis": "مجمّع"
+  },
+  "EFID": {
+   "op_line": "composite",
+   "evidence": "2026-11-16_297989_1.pdf p3 - لا يوجد بند تشغيل صريح: مجمل الربح ثم بنود مختلطة (إيرادات أخرى، فروق عملة، مخصصات) حتى ربح قبل الضرائب",
+   "note": "-",
+   "basis": "مجمّع"
+  },
+  "LCSW": {
+   "op_line": "printed",
+   "evidence": "2026-11-15_297814_2.pdf p8 - البند الحرفي: Profit from operating activities",
+   "note": "721,171,314 (9M-2026); Q3 258,622,437",
+   "basis": "مجمّع"
+  },
+  "MTIE": {
+   "op_line": "printed",
+   "evidence": "2026-11-16_298015_1.pdf p5 - البند الحرفي: Net operating profit",
+   "note": "1,136,131,988 (9M-2026)",
+   "basis": "مجمّع"
+  },
+  "RACC": {
+   "op_line": "composite",
+   "evidence": "2026-11-11_297356_1.pdf p5 - لا يوجد بند تشغيل صريح: من مجمل الربح إلى بنود مختلطة حتى أرباح الفترة قبل ضرائب الدخل",
+   "note": "351,856,249 (ربح قبل الضريبة)",
+   "basis": "مجمّع"
+  },
+  "VLMRA": {
+   "op_line": "printed",
+   "evidence": "2026-11-15_297783_1.pdf p5 (ترقيم الصفحة -4-) - البند الحرفي: Net operating profit",
+   "note": "182,004,358 USD (9M-2026); Q3 40,819,840",
+   "basis": "مجمّع"
+  },
+  "MFPC": {
+   "op_line": "printed",
+   "evidence": "2026-12-09_299269_1.pdf p5 - البند الحرفي: operating profit",
+   "note": "12,479,525,591 (9M-2026); Q3 1,422,589,884",
+   "basis": "مجمّع"
+  },
+  "CIRA": {
+   "op_line": "printed",
+   "evidence": "2026-07-21_291732_1.pdf p3 (9 أشهر حتى 31/05/2026) - البند الحرفي: الأرباح الناتجة من التشغيل",
+   "note": "2,247,254,034 (9M); Q3 884,989,314",
+   "basis": "مجمّع"
+  },
+  "JUFO": {
+   "op_line": "composite",
+   "evidence": "2026-11-11_297365_1.pdf p5 - لا يوجد بند تشغيل صريح: إجمالي الربح ثم تكاليف بيع وإدارة وبنود مختلطة حتى صافي الربح قبل الضريبة",
+   "note": "-",
+   "basis": "مجمّع"
+  },
+  "ADIB": {
+   "op_line": "composite",
+   "evidence": "2026-11-03_296969_2.pdf p4 (بنك) - لا يوجد بند تشغيل صريح؛ القائمة تنتهي عند profit for the Period before tax",
+   "note": "16,517,828 (EGP 000, 9M-2026)",
+   "basis": "مجمّع"
+  },
+  "SAUD": {
+   "op_line": "composite",
+   "evidence": "2026-11-09_297219_2.pdf p5 (بنك) - لا يوجد بند تشغيل صريح؛ تنتهي عند Net profit for the period before tax",
+   "note": "2,948,904 (EGP 000, 9M-2026)",
+   "basis": "مجمّع"
+  },
+  "PHDC": {
+   "op_line": "composite",
+   "evidence": "2026-11-16_298017_1.pdf p7 - لا يوجد بند تشغيل صريح: مجمل الربح ثم مصروفات بيع وعمومية وإدارية وبنود مختلطة حتى صافي الربح قبل الضريبة",
+   "note": "-",
+   "basis": "مجمّع"
+  },
+  "CLHO": {
+   "op_line": "printed",
+   "evidence": "2026-12-07_299149_1.pdf p3 - البند الحرفي: ربح التشغيل",
+   "note": "873,169,747 (9M-2026); Q3 419,456,561",
+   "basis": "مجمّع"
+  },
+  "ISPH": {
+   "op_line": "composite",
+   "evidence": "2026-11-15_297819_1.pdf p5 (Periodic Consolidated Statement of Profit or Loss) - لا يوجد بند Operating profit صريح: Gross Profit ثم Other Revenues ثم Sales/G&A/ECL ثم Finance income/cost حتى Net Profit before taxes",
+   "note": "-",
+   "basis": "مجمّع"
+  },
+  "OLFI": {
+   "op_line": "printed",
+   "evidence": "لسه ما اتأكدش من الإفصاح",
+   "note": "",
+   "basis": "غير محدد"
+  },
+  "RMDA": {
+   "op_line": "printed",
+   "evidence": "لسه ما اتأكدش من الإفصاح",
+   "note": "",
+   "basis": "غير محدد"
+  }
+ },
+ "counts": {
+  "printed": 17,
+  "composite": 13,
+  "unknown": 2
+ },
+ "note": "TMGH: الشركة تطبع Operating Income 6,677.41 وبند الإهلاك 164.61 مطبوع تحته، ومبرشر 6,512.81 = الفرق بالقرش. نستخدم المطبوع ونعلم رقم مبرشر إنه بعد الإهلاك.",
+ "currency": {
+  "VLMRA": {
+   "ccy": "USD",
+   "why": "VLMRA بيطبع بالدولار: Net operating profit 182,004,358 دولار (9 أشهر 2026). ممنوع تدخل أرقامه في مقارنة بالجنيه من غير تحويل موثق."
+  }
+ }
+}

@@ -1194,6 +1194,12 @@ const RGN={px:'السعر مقابل المتوسط',f:'الشرط المالي'
    الفرق المطلق على القيمة المطلقة، والتقارب مع الصفر بحد 0.05 نقطة مئوية. */
 function marginChg(a,b){if(a==null||b==null)return null;if(Math.abs(b)>0.0005)return (a-b)/Math.abs(b);const d=a-b;return Math.abs(d)<0.0005?0:(d>0?1:-1)}
 try{window.marginChg=marginChg;window.QFv=QF}catch(e){}
+/* تعريف الربح التشغيلي لكل سهم: printed / printed_but_mubasher_deducts_DA / composite / unknown.
+   ممنوع مقارنة تشغيلية بين تعريفين مختلفين من غير تعليم صريح. */
+function opLineOf(tk){try{const m=window.OPLINE&&window.OPLINE.tickers;return (m&&m[tk])||{op_line:'unknown'}}catch(e){return {op_line:'unknown'}}}
+function opLineTag(tk){const o=opLineOf(tk),w={printed:'تشغيلي مطبوع',printed_but_mubasher_deducts_DA:'تشغيلي مطبوع (مبرشر بيخصم الإهلاك)',composite:'تشغيلي مُركّب — القائمة مفيهاش بند تشغيلي',unknown:'تعريف التشغيلي غير محدد'}[o.op_line]||'تعريف التشغيلي غير محدد';
+ return {word:w,cls:(o.op_line==='printed')?'':(o.op_line==='unknown'?'unknown':'composite'),rec:o}}
+function opLineMismatch(a,b){const A=opLineOf(a).op_line,B=opLineOf(b).op_line;return !!(A&&B&&A!==B)}
 function qRead(tk){
  const Q=window.QALL&&window.QALL[tk];
  if(!Q||!Q.periods)return {na:true,why:'مفيش بيانات ربعية للسهم'};
@@ -1283,6 +1289,9 @@ function qLine(tk){
  if(r.defectLY){const k=r.dropL[0]||'operating_profit';const nm={revenue:'الإيراد',gross_profit:'مجمل الربح',operating_profit:'التشغيلي'}[k];
   return wrap('<b style="color:var(--am)">آخر ربع ('+L(r.lab)+'): بيانات الربع الموازي متعارضة</b> — تراكمي '+L(nm)+' في الربع اللي فات من السنة نازل عن الربع اللي قبله، فمفيش نسبة ولا فلاج من المقارنة دي.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');}
  if(!r.ly)return wrap('<b>آخر ربع ('+L(r.lab)+')</b>: مفيش ربع موازي في السنة اللي فاتت، فمفيش قراءة اتجاه.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');
+ const _opw=opLineTag(tk);
+ const opwLine=('<div class="mut" style="font-size:10.5px;margin-top:3px">'+( _opw.cls==='composite'?'<b style="color:var(--am)">'+_opw.word+'</b>':( _opw.cls==='unknown'?'<b style="color:var(--am)">'+_opw.word+'</b>':_opw.word))+'</div>');
+ const noFl=(r.on||r.pend||r.serBad||r.colOk!==true)?'':' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">آخر ربع: مفيش انقلاب</span>';
  const fl=r.on?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب في آخر ربع (مؤقت)</span>'):'';
  const tmp=((r.stale||r.status!=='reported')?(' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">قراءة اتجاه مؤقتة</span>'):'')+((!r.verified)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">بيانات غير متحقق منها</span>'):'')+((r.pend)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">قيد التحقق — مش داخل في أي قرار</span>'):'')+((r.discOn)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">صافي الربح مدفوع بعمليات غير مستمرة</span>'):'');
  const niTotalNote=(isN(r.netTotal)&&(r.niBasis==='owners'||r.niBasis==='attributable'))?(' <span class="mut" style="font-size:10px">(إجمالي الفترة '+fmt(r.netTotal,2)+' مليون، منها حقوق غير مسيطرة '+fmt(r.netTotal-r.ni,2)+')</span>'):'';
@@ -1296,9 +1305,9 @@ function qLine(tk){
  const nrecLine=(!r.nonrec)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">صافي الربح معظمه غير متكرر</b><div class="mut" style="font-size:11px;line-height:1.7">',fmt(r.nonrec.discontinued_operations,2),' مليون من ',fmt(r.nonrec.net_total,2),' مليون من العمليات غير المستمرة (بيع شركات)، والتشغيل الفعلي ',fmt(r.nonrec.operating_profit,2),' مليون بس. الرقم مش متكرر ومش مقياس للأداء.</div></div>',((r.contProfit!=null)?(' <b>النشاط المستمر '+fmt(r.contProfit,2)+' مليون، و'+fmt((r.discShare||0)*100,0)+'% من الصافي غير مستمر</b> — أي نسبة نمو أو هامش صافي فوق ده على الإجمالي مش على المستمر.'):''),''].join('');
  const bbrLine=(!r.basisBreak)?'':['<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">قطع في الأساس عند ',dd(r.basisBreak.at),'</b><div class="mut" style="font-size:11px;line-height:1.7">',r.basisBreak.note,'</div></div>'].join('');
  const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+')'+gpTag+gpDefLine+' · التشغيلي '+L(_qp(r.opC))+' · '+L(niLab)+' '+L(_qp(r.niC))+niTotalNote
-  +tmp
+  +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
-  +serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine
+  +opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine
   +'<br><span style="font-size:10.5px">'+(r.stale?('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '):'')+((r.status!=='reported')?'الربع مُشتق من الإفصاح التراكمي ولسه ما اتراجعش على الإفصاح المنشور، فالقراءة مؤقتة. ':'')+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
@@ -2160,7 +2169,8 @@ window.FUND=null;
 async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fundamentals.json',{cache:'no-store'});if(!r.ok)return;window.FUND=await r.json();try{const r2=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2025.json',{cache:'no-store'});if(r2.ok)window.CMP9M=await r2.json()}catch(e2){}try{const r3=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2026.json',{cache:'no-store'});if(r3.ok)window.CMP9M26=await r3.json()}catch(e3){}try{const r4=await fetch('p/7720a1c09b6aea13dc735626/op_gate.json',{cache:'no-store'});if(r4.ok)window.OPGATE=await r4.json()}catch(e4){}
   try{const r5=await fetch('p/7720a1c09b6aea13dc735626/quarterly_all.json',{cache:'no-store'});if(r5.ok)window.QALL=await r5.json()}catch(e5){}
   try{const r6=await fetch('p/7720a1c09b6aea13dc735626/other_op_income.json',{cache:'no-store'});if(r6.ok)window.OOI=await r6.json()}catch(e6){}
-  try{const r7=await fetch('p/7720a1c09b6aea13dc735626/quarter_gate.json',{cache:'no-store'});if(r7.ok)window.QGATE=await r7.json()}catch(e7){}RC=null;RCkey='';route()}catch(e){}}
+  try{const r7=await fetch('p/7720a1c09b6aea13dc735626/quarter_gate.json',{cache:'no-store'});if(r7.ok)window.QGATE=await r7.json()}catch(e7){}
+  try{const r8=await fetch('p/7720a1c09b6aea13dc735626/op_line.json',{cache:'no-store'});if(r8.ok)window.OPLINE=await r8.json()}catch(e8){}RC=null;RCkey='';route()}catch(e){}}
 function fundCard(tk){return finTab(tk)}
 function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const fm=(v,f)=>!FNUM(v)?'—':f=='m'?(Math.abs(v)>=1000?L(fmt(v/1000,1)+' مليار'):L(fmt(v,0)+' مليون')):f=='x'?L(fmt(v,2)+'×'):L(fmt(v,1)+'%');
@@ -2872,13 +2882,15 @@ function detailsCard(tk){const sg=signalOf(tk),p=position(tk),price=px(tk),s=ST[
 function cmpData(t){const s0=ST[t],x=getRC()[t]||{},v=x.val,L0=v&&isN(v.L)?v.L:s0.fv.b,pr=px(t);return {s:s0,pr,tot:score(s0),fin:s0.fin,tech:s0.tech,pa:s0.pa,safe:s0.safe,mos:L0>0?(L0-pr)/L0*100:null,pe:s0.eps>0?pr/s0.eps:null,gr:s0.gr,dy:s0.dy>0?s0.dy:0,atr:s0.atr,rr:x.lv&&isN(x.lv.RR)?x.lv.RR:null,dq:dcomp(t)}}
 const CMPA=[['الدرجة الكلية','tot',1,v=>L(Math.round(v)+'%')],['التقييم المالي','fin',1,v=>L(Math.round(v))],['التقييم الفني','tech',1,v=>L(Math.round(v))],['جاذبية السعر','pa',1,v=>L(Math.round(v))],['الأمان','safe',1,v=>L(Math.round(v))],['هامش الأمان عن القيمة العادلة','mos',1,v=>L(pct(v,1))],['مكرر الربحية (الأقل أفضل)','pe',-1,v=>L(fmt(v,1)+'x')],['النمو التاريخي للأرباح','gr',1,v=>L(fmt(v,0)+'%')],['عائد التوزيعات','dy',1,v=>L(fmt(v,1)+'%')],['التذبذب اليومي ATR (الأقل أفضل)','atr',-1,v=>L(fmt(v,1)+'%')],['العائد/المخاطرة','rr',1,v=>L(fmt(v,1))],['اكتمال البيانات','dq',1,v=>L(Math.round(v)+'%')]];
 function cmpCard(a,b){if(!ST[a]||!ST[b])return '';const A=cmpData(a),B=cmpData(b);
+ const _om=opLineMismatch(a,b),_oc=(ccyOf(a)!==ccyOf(b));
+ const _omLine=(_om||_oc)?('<div class="mut" style="margin:6px 0;padding:8px;border:1px dashed var(--am);border-radius:10px;font-size:11px;line-height:1.7">'+(_om?('تعريفان مختلفان للربح التشغيلي: '+a+' «'+opLineTag(a).word+'» مقابل '+b+' «'+opLineTag(b).word+'» — أي ترتيب تشغيلي بينهم مش مقارنة زي زي. '):'')+(_oc?('عملتان مختلفتان ('+ccyOf(a)+' مقابل '+ccyOf(b)+') — ممنوع المقارنة من غير تحويل موثق.'):'')+'</div>'):'';
  const head=(t,D)=>`<div><div style="display:flex;justify-content:center;margin-bottom:4px">${badge(t)}</div><b>${t}</b><div class="mut" style="font-size:10.5px;line-height:1.3">${D.s.name}</div><div class="px">${L(fmt(D.pr))}</div><div class="${D.s.chg>=0?'g':'r'}" style="font-size:11px">${L(pct(D.s.chg,1))}</div></div>`;
  const rows=CMPA.map(([lab,k,dir,f])=>{const x=A[k],y=B[k],ok=v=>v!=null&&isFinite(v);if(!ok(x)&&!ok(y))return '';
   const vs=[x,y].filter(ok),mn=Math.min(...vs),mx=Math.max(...vs),w=v=>!ok(v)?0:(mn>=0?(mx>0?v/mx*100:0):25+75*(v-mn)/((mx-mn)||1));
   const col=(v,o)=>{if(!ok(v))return 'var(--line)';if(!ok(o)||v==o)return 'var(--bl)';return (dir*(v-o))>0?'var(--g)':'var(--r)'};
   const cell=(v,o)=>`<div><div class="v">${ok(v)?f(v):'—'}</div><div class="bb"><i style="width:${Math.max(4,w(v)).toFixed(0)}%;background:${col(v,o)}"></i></div></div>`;
   return `<div class="cmpl">${lab}</div><div class="cmpr">${cell(x,y)}${cell(y,x)}</div>`}).join('');
- return `<div class="cmph">${head(a,A)}${head(b,B)}</div>${rows}<div class="mut" style="margin-top:10px">الأخضر الأفضل والأحمر الأسوأ في كل بند، والأزرق عند التساوي. المكرر والتذبذب الأقل أفضل.</div>`}
+ return `${_omLine}<div class="cmph">${head(a,A)}${head(b,B)}</div>${rows}<div class="mut" style="margin-top:10px">الأخضر الأفضل والأحمر الأسوأ في كل بند، والأزرق عند التساوي. المكرر والتذبذب الأقل أفضل.</div>`}
 function Stocks(q,f,srt){srt=srt||'tot';q=q||'';f=['own','watch','cmp'].includes(f)?f:'all';let list=RAW.map(r=>r[0]).filter(t=>f=='all'||f=='cmp'||(f=='own'?owned().includes(t):!owned().includes(t)));
  if(q)list=list.filter(t=>(t+ST[t].name).toLowerCase().includes(q.toLowerCase()));
  list.sort((a,b)=>sortKey(b,srt)-sortKey(a,srt));

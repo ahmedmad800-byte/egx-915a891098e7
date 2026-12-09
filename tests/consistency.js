@@ -91,6 +91,11 @@ ok('17 a negative margin still produces the flag (signed margin change, no >0 gu
   const on=revC>=0&&opC<=QFop&&(omC!=null&&omC<=QFm);
   return Math.abs(gmC-0.5833)<0.01&&on===true;
 })(),'negative margin');
+ok('18 opLine map covers all 32 with 17 printed / 13 composite / 2 unknown',(function(){
+  const m=window.OPLINE&&window.OPLINE.tickers;if(!m)return 'no opLine map';
+  const ks=Object.keys(m);const c={};ks.forEach(t=>{const v=m[t].op_line;c[v]=(c[v]||0)+1});
+  return ks.length===32&&(c.printed||0)+(c.printed_but_mubasher_deducts_DA||0)===17&&c.composite===13&&c.unknown===2;
+})(),'opLine counts');
 ok('16 ORAS: quarantined rows never raise the flag and are never shown as verified',res.oras.length===0,res.oras);
  console.log('\n'+pass+' passed, '+fails+' failed');
  process.exit(fails?1:0);
