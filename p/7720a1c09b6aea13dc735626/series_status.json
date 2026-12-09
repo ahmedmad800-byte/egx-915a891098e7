@@ -27086,7 +27086,7 @@
      "status": "reported",
      "column_kind": "three_months",
      "row_usable": false,
-     "row_note": "the attached filing 0C8409A7-23F2-42ED-8389-3D8914C39470 is Memphis Pharmaceuticals' income statement for the six months 1 July 2025 to 31 December 2025 with a comparison-year column; the column value 1,705.93 is that six-month figure, not a three-month quarter (MPCI's financial year ends 30 June). Also a printed-anchor warning: the six-month revenue 1,705.93 does not equal Mubasher's derived calendar-2025 sum 1,675.41, so the 2025 calendar quarters need a separate fiscal-vs-calendar review.",
+     "row_note": "CORRECTION: the attached filing 0C8409A7 (Memphis Pharmaceuticals) is a six-month statement for 1 July to 31 December 2025 and its figures do NOT match this column (printed net profit 281,777,814 against Mubasher's 479.96), so the PDF is a two-period-offset attachment and not the source of the column. The column's own arithmetic shows a TWELVE-MONTH year: 1,705.93 - 497.89 (Sep-25) - 457.63 (Dec-25) = 750.41, and StockAnalysis shows 375.20 for both Mar-26 and Jun-26 = 750.40. So the column is the full year Jul-2025 to Jun-2026 (MPCI's year ends 30 June), not a quarter. Its 479.96 net is the twelve-month net. row_usable=no as a quarter; keep the annual figure separately.",
      "revenue_cumulative_to": 1705.93,
      "revenue_cumulative_before": 0.0,
      "depreciation_m": -21.2,
@@ -44635,6 +44635,6 @@
    "annual_verified": false
   }
  },
- "series_source": "b4a9062da162344d2100afe04f6084fc23f993a6053bfecc575a16392a273168",
+ "series_source": "684347ac5b277cfc481a3da864238043208133b7cafe8334be85d28aa4441aa1",
  "total_tickers": 32
 }
