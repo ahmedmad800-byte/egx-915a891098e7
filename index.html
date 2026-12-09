@@ -1219,7 +1219,9 @@ const _TTMC={};
 function ttmOf(tk){
  if(_TTMC[tk]!==undefined)return _TTMC[tk];
  let o=null;try{o=(window.QALL||{})[tk]}catch(e){}
- if(!o)return (_TTMC[tk]=null);
+ /* درس 9 ديسمبر 2026: كان بيخزّن null لو اتنادى قبل تحميل quarterly_all، فيفضل السهم
+    «TTM غير متاح» للأبد (ORAS كانت بتتعرض كده وفيها نافذة سليمة). مفيش تخزين قبل التحميل. */
+ if(!o)return window.QALL?(_TTMC[tk]=null):null;
  const allps=((o.periods||[]).filter(p=>p&&p.months===3)).sort((a,b)=>a.period_end<b.period_end?-1:1);
  const ps=allps.filter(p=>!pBasis(tk,p.period_end));
  const v=(p,k)=>{const x=((p.key_items||{})[k]||{}).value;return (typeof x==='number')?x:null};
@@ -2300,7 +2302,8 @@ async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fu
   try{const r8=await fetch('p/7720a1c09b6aea13dc735626/op_line.json',{cache:'no-store'});if(r8.ok)window.OPLINE=await r8.json()}catch(e8){}
   try{const r9=await fetch('p/7720a1c09b6aea13dc735626/bank_metrics.json',{cache:'no-store'});if(r9.ok)window.BANKM=await r9.json()}catch(e9){}
   try{const ra=await fetch('p/7720a1c09b6aea13dc735626/series_status.json',{cache:'no-store'});if(ra.ok)window.SSTAT=await ra.json()}catch(ea){}
-  try{const rb=await fetch('p/7720a1c09b6aea13dc735626/period_basis.json',{cache:'no-store'});if(rb.ok)window.PBASIS=await rb.json()}catch(eb){}RC=null;RCkey='';route()}catch(e){}}
+  try{const rb=await fetch('p/7720a1c09b6aea13dc735626/period_basis.json',{cache:'no-store'});if(rb.ok)window.PBASIS=await rb.json()}catch(eb){}
+  Object.keys(_TTMC).forEach(k=>{delete _TTMC[k]});RC=null;RCkey='';route()}catch(e){}}
 function fundCard(tk){return finTab(tk)}
 function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const fm=(v,f)=>!FNUM(v)?'—':f=='m'?(Math.abs(v)>=1000?L(fmt(v/1000,1)+' مليار'):L(fmt(v,0)+' مليون')):f=='x'?L(fmt(v,2)+'×'):L(fmt(v,1)+'%');
@@ -3081,11 +3084,14 @@ function cmpCardPair(a,b){if(!ST[a]||!ST[b])return '';const A=cmpData(a),B=cmpDa
    الأرقام النسبية بتتحسب في عملته هو، لأنه بيقيس النشاط مش القيمة. */
 function otherBasisCard(){
  const list=['ORAS','VLMRA'];
+ const dd=p=>String(p).slice(8,10)+'/'+String(p).slice(5,7)+'/'+String(p).slice(0,4);
  const rows=list.map(tk=>{
   const o=(window.QALL||{})[tk]||{};const t=ttmOf(tk);
   const cur=(tk==='ORAS')?'دولار أمريكي':'دولار أمريكي';
   const basis=(tk==='ORAS')?'قوائم منفصلة (غير مجمعة)':'أرقام بالدولار';
-  const w=(t&&t.ok)?(dd(t.from)+' ← '+dd(t.to)+' · إيراد '+_qp(t.rev)+' · تشغيلي '+_qp(t.op)+' · صافي '+_qp(t.ni)):('TTM غير متاح'+(t&&t.why?(' — '+t.why):''));
+  /* المستويات من ttmOf بمفاتيحه (revenue/operating_profit/net_income) — والنمو (rev/op/ni) بيتكتب كنسبة.
+     كان الكارت بياخد مفاتيح النمو مكان المستويات، فطلع «—» لسهم من غير نافذة مقارنة. */
+  const w=(t&&t.ok)?(dd(t.from)+' ← '+dd(t.to)+' · إيراد '+L(fmt(t.revenue,1))+' مليون · تشغيلي '+L(fmt(t.operating_profit,1))+' مليون · صافي '+L(fmt(t.net_income,1))+' مليون'+((t.rev!=null)?(' · نمو الإيراد '+L(_qp(t.rev))+' · نمو الصافي '+L(_qp(t.ni))):' · مفيش نافذة مقارنة كاملة (نمو مش معروض)')):('TTM غير متاح'+(t&&t.why?(' — '+t.why):''));
   const nqs=Object.keys((window.PBASIS&&window.PBASIS.rows)||{}).map(k=>window.PBASIS.rows[k]).filter(x=>x.ticker===tk);
   const nqLine=nqs.length?('<div class="mut" style="font-size:10.5px;margin-top:2px">صفوف مش ربع مستبعدة من TTM: '+L(nqs.map(x=>x.period_label).join(' · '))+'</div>'):'';
   return '<div style="padding:8px 0;border-top:1px solid var(--line)"><b>'+L(tk)+'</b> <span class="mut" style="font-size:11px">· '+L(cur)+' · '+L(basis)+' · <b style="color:var(--am)">خارج الترتيب والمقارنة</b></span><div class="mut" style="font-size:11px;margin-top:2px">'+L(w)+'</div>'+nqLine+'</div>';
