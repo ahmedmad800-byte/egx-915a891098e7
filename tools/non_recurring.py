@@ -42,6 +42,22 @@ ROWS = [
                    'بدون فروق العملة الصافي = −202.77 مليون. الصافي مش مقياس تشغيلي للربع ده.'),
     },
     {
+        'ticker': 'AMIA', 'period_end': '2026-09-30',
+        'title': 'عمليات غير مستمرة في ربع واحد (Q3-2026)',
+        'source': 'بيان الشركة المطبوع ربع 3-2026 (الإيراد 55.52) — قراءة صاحب السلسلة، 9 ديسمبر 2026',
+        'printed': {'revenue': 55.52, 'gross_profit': 21.01, 'operating_profit': 9.70,
+                    'continuing_net': 21.59, 'discontinued_net': 384.32, 'net_income': 405.91},
+        'items': [
+            {'label': 'صافي ربح العمليات غير المستمرة (بيع/تخارج)', 'amount_m': 384.32, 'recurring': False},
+        ],
+        'reason_lines': [
+            'الصافي 405.91 مليون: 21.59 من العمليات المستمرة و384.32 من العمليات غير المستمرة (94.7% من الربح).',
+            'إيراد الربع المطبوع 55.52 مليون مقابل 2,089.74 في المصدر — إيراد المصدر مضروب 5.5 مرة وممنوع يتعرض.',
+        ],
+        'reason': ('ربع 3-2026: صافي 405.91 مليون منها 21.59 من العمليات المستمرة و384.32 من العمليات غير المستمرة (94.7%). '
+                   'الربح مش من التشغيل الجاري، وأي نمو أو مكرر يستخدم الربع ده لازم يتعلم.'),
+    },
+    {
         'ticker': 'MFPC', 'period_end': '2026-03-31',
         'title': 'فروق عملة في ربع واحد (Q1-2026)',
         'source': 'بيان Q1-2026 المراجع (نص رقمي) — قراءة صاحب السلسلة، 9 ديسمبر 2026',
@@ -172,7 +188,8 @@ def main():
             assert rev > 0
         # 3) البنود لازم تجمّع: تشغيلي + بنود − ضريبة = الصافي المطبوع
         s_items = sum(i['amount_m'] for i in r['items'])
-        calc = r['printed']['operating_profit'] + s_items - r['printed']['tax_zakat']
+        _base = r['printed'].get('continuing_net', r['printed']['operating_profit'])
+        calc = _base + s_items - r['printed'].get('tax_zakat', 0.0)
         pni = r['printed']['net_income']
         assert abs(calc - pni) <= 0.02, '%s %s: البنود مش بتجمّع للصافي المطبوع: %.2f مقابل %.2f' % (t, pe, calc, pni)
         # 4) لازم يبقى فيه بند واحد على الأقل غير متكرر ورقمه مكتوب
@@ -183,7 +200,7 @@ def main():
             assert ni > op, '%s %s: مش صافي أعلى من التشغيلي' % (t, pe)
         assert r.get('reason') and r.get('reason_lines'), '%s %s: مفيش سبب مكتوب' % (t, pe)
         assert len(r['reason_lines']) >= 2, '%s %s: السبب لازم يتقسم سطرين على الأقل' % (t, pe)
-        core = next(i for i in nonrec if 'فروق' in i['label'])
+        core = next((i for i in nonrec if 'فروق' in i['label']), nonrec[0])
         out['rows']['%s|%s' % (t, pe)] = {
             'ticker': t, 'period_end': pe, 'title': r['title'], 'source': r['source'],
             'reason': r['reason'], 'reason_lines': r['reason_lines'], 'items': r['items'],

@@ -54,10 +54,11 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     else out.atrBad.push(tk+' no atr');
     /* قاعدة 9 ديسمبر: النافذة تنزل لفترة أقدم متجاورة صالحة، وتتحسب، وتتوسم «قديمة».
        الممنوع هو ربع غير متجاور أو غير صالح جوه الحساب. */
+    /* كانوني v2: AMIA بقى لها ربع صالح ⇒ نافذة حالية، فشرط «النافذة أقدم من آخر ربع» مش منطبق.
+       اللي بيتأكد: مفيش فلاج على صف بايظ، والنافذة موجودة وصالحة. */
     if(tk==='AMIA'){const tt=ttmOf(tk);if(q.on)out.amia2.push('flag firing on an unusable row');
-      if(!tt||!tt.ok)out.amia2.push('TTM should fall back to the last valid window');
-      else{if(!(tt.gapQuarters>=1))out.amia2.push('window not marked as ending before the latest quarter');
-        if(!tt.staleNote)out.amia2.push('no stale note on the window')}}
+      if(!tt||!tt.ok)out.amia2.push('TTM should be available on v2');
+      else if(tt.gapQuarters>=1&&!tt.staleNote)out.amia2.push('no stale note on a window that ends before the latest quarter')}
     if(tk==='ORAS'){if(q.on)out.oras.push('flag firing on quarantined rows');if(q.pend&&q.verified)out.oras.push('pending row shown as verified')}
     const og=opGuard(tk);if(og.known){if(og.hit)out.guardHit.push(tk);if(og.bigMargin)out.guardBig.push(tk);if(og.over20)out.guardOver.push(tk)}
     const vw=verdictWord(tk),d6=decSix(tk);
@@ -92,6 +93,12 @@ ok('9 reward/risk is "غير متاح" only where the stop sits inside half the 
  ok('14 the over-20% line lists BONY, FAIT, MILS, TMGH',res.guardOver.slice().sort().join(',')==='BONY,FAIT,MILS,TMGH',res.guardOver);
  /* AMIA على السلسلة الكانونية: ربعها الأخير غير صالح ⇒ TTM غير متاح، ومفيش فلاج على صف بايظ. */
  ok('15 AMIA: TTM falls back to the last valid window, marked, and no flag on an unusable row',res.amia2.length===0,res.amia2);
+ /* كانوني v2 (9 ديسمبر 2026): AMIA بقى لها ربع 3-2026 صالح ⇒ نافذة حالية، والربع موسوم non_recurring. */
+ ok('15b AMIA has a current window ending 2026-09-30 with its documented quarter flagged',(function(){
+  const ttm=JSON.parse(require('fs').readFileSync('/home/sandbox/egx/p/7720a1c09b6aea13dc735626/ttm.json','utf8')).tickers.AMIA;
+  return ttm.ttm_from==='2025-12-31'&&ttm.ttm_to==='2026-09-30'&&ttm.stale===false
+   &&ttm.nonrec_rows.join(',')==='2026-09-30';
+ })(),'AMIA v2');
  /* الهامش السالب: صف بهامش مجمل −5% في الربع و−12% في المقابل، وتشغيلي نازل 60% لازم يطلع فلاج.
    نفس معادلة marginChg في index.html بالحرف؛ النسخة القديمة كانت بترجّع null على هامش سالب فيضيع الفلاج. */
 const marginChg=(a,b)=>{if(a==null||b==null)return null;if(Math.abs(b)>0.0005)return (a-b)/Math.abs(b);const d=a-b;return Math.abs(d)<0.0005?0:(d>0?1:-1)};
@@ -118,8 +125,8 @@ ok('19 the documented non-recurring row closes to the printed net income and is 
   const ttm=JSON.parse(require('fs').readFileSync(B+'ttm.json','utf8'));
   return Math.abs(calc-r.ni_printed)<0.05&&r.ni_printed>r.revenue_printed
     &&Math.abs(r.core_m-7850.98)<0.005&&Math.abs(r.ni_ex_nonrec+202.77)<0.005
-    &&!!nr.rows['MFPC|2024-03-31'].reason&&Object.keys(nr.rows).length===2
-    &&ttm.nonrec_documented.join(',')==='MFPC|2024-03-31,MFPC|2026-03-31';
+    &&!!nr.rows['MFPC|2024-03-31'].reason&&Object.keys(nr.rows).length===3
+    &&ttm.nonrec_documented.join(',')==='AMIA|2026-09-30,MFPC|2024-03-31,MFPC|2026-03-31';
 })(),'nonrec row');
 ok('20 undocumented net>revenue rows stay rejected (BONY, AMIA) and no window uses them',(function(){
   const B='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/';
@@ -131,8 +138,9 @@ ok('20 undocumented net>revenue rows stay rejected (BONY, AMIA) and no window us
      المرفوض بلا تفسير بقى AMIA 2019-09-30 (عمود فاسد) بس. */
   return tk==='AMIA'&&nr.unverified.length===1
     &&!!nr.recurring_non_operating.tickers.BONY
-    &&(!bony||bony.state==='unavailable')&&ttm.counter.current===26&&ttm.counter.stale===5&&ttm.counter.no_window===1
-    &&ttm.counter.by_window_type.ttm_quarters.current.length===25
+    &&(!bony||bony.state==='unavailable')&&ttm.counter.current===27&&ttm.counter.stale===4&&ttm.counter.no_window===1
+    &&ttm.counter.stale_list.map(x=>x[0]).sort().join(',')==='CIRA,LCSW,MILS,MPCI'
+    &&ttm.counter.by_window_type.ttm_quarters.current.length===26
     &&ttm.counter.by_window_type.two_printed_halves.current.join(',')==='AMOC';
 })(),'undocumented rows');
 /* 22-24 (قرار 9 ديسمبر 2026): نافذة النصّين المطبوعين لـAMOC + السنة المالية بالتاريخ الساري + BONY */

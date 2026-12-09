@@ -1,10 +1,10 @@
 {
  "__meta__": {
   "canonical": true,
-  "sha256": "b1b60e5120bba8d806c23c135ac6da9467acb3ce13017d400404ea1da78c54ec",
+  "sha256": "1fef4f55eb76b4ae3776697c1f36a40a76e87d14a870252ce16fd6cc3171947a",
   "rows": 1236,
   "at": "2026-12-09",
-  "source_file": "quarterly_series_canonical-35879656.csv",
+  "source_file": "quarterly_series_canonical_v2-c3ef7e0a.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },
  "ADIB": {
@@ -2854,42 +2854,38 @@
     "period_end": "2026-09-30",
     "months": 3,
     "quarter_label_mubasher": "3Q",
-    "status": "derived",
-    "column_kind": "cumulative",
-    "row_usable": false,
-    "row_note": "cumulative fell below the prior cumulative; derived revenue and operating profit are negative",
+    "status": "reported",
+    "column_kind": "three_months",
+    "row_usable": true,
+    "row_note": "printed consolidated 3-month column, AMIA 9M-2026 FS p.5 (foudalens 2026-11-26_298642_1.pdf): revenue 55,522,333 / gross 21,013,328 / operating 9,700,147 / PBT 37,398,668 / net 405,911,844, of which 21,588,053 from CONTINUING operations and 384,323,291 from DISCONTINUED operations (94.7%) - the discontinued part is tagged non_recurring. Mubasher's column was unverified (no disclosure link) and contradicted the official consolidated 9M net 664,313,829 by 26.73. Mubasher's AMIA revenue row is a computed aggregate 5.5x the printed figure and is not used anywhere.",
     "revenue_cumulative_to": 381.96,
-    "revenue_cumulative_before": 1235.85,
+    "revenue_cumulative_before": 326.44,
     "depreciation_m": 2.54,
     "disclosure_pdf": null,
     "key_items": {
      "revenue": {
-      "value": -853.89,
+      "value": 55.52,
       "source": "canonical",
       "cumulative_to_period": 381.96,
-      "cumulative_before_period": 1235.85
+      "cumulative_before_period": 326.44
      },
      "gross_profit": {
-      "value": -191.79,
+      "value": 21.01,
       "source": "canonical"
      },
      "operating_profit": {
-      "value": -69.35,
+      "value": 9.7,
       "source": "canonical"
      },
      "net_income": {
-      "value": 372.38,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": 0.71,
+      "value": 405.91,
       "source": "canonical"
      }
     }
    }
   ],
   "canonical_rows": 42,
-  "canonical_unusable": 2
+  "canonical_unusable": 1
  },
  "AMOC": {
   "fiscal_year_end_month": 12,
@@ -5962,33 +5958,21 @@
     "quarter_label_mubasher": "4Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": false,
-    "row_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-07-01 to 2025-12-31 (6 months) between the cumulative anchor 379.27 at 2025-06-30 and 1235.54 at 2025-12-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
-    "revenue_cumulative_to": 1235.54,
-    "revenue_cumulative_before": 379.27,
+    "row_usable": true,
+    "row_note": "Q4-2025 derived: full-year 2025 minus the printed nine months. FY2025 revenue 856.26 and net 2,001.36 (Mubasher 2025-4Q column = the FULL YEAR, proven against the published FY2025 results: 2.001bn net, 856.26m revenue, 2.2bn fair-value gain); 9M-2025 printed revenue 598,057,099 and net 1,805,133,550 (BONY 9M-2026 FS comparative column). 856.26-598.06=258.20 revenue; 2,001.36-1,805.13=196.23 net. Gross and operating profit are left blank because the FY2025 printed gross/operating were not obtained - do not fill them from the 2025-4Q feed column, which is a full year.",
+    "revenue_cumulative_to": 856.26,
+    "revenue_cumulative_before": 598.06,
     "depreciation_m": -5.5,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//616B4243-42EB-48AB-85B4-F32E4AA8A12C.pdf",
     "key_items": {
      "revenue": {
-      "value": 856.27,
+      "value": 258.2,
       "source": "canonical",
-      "cumulative_to_period": 1235.54,
-      "cumulative_before_period": 379.27
-     },
-     "gross_profit": {
-      "value": 689.01,
-      "source": "canonical"
-     },
-     "operating_profit": {
-      "value": 2772.97,
-      "source": "canonical"
+      "cumulative_to_period": 856.26,
+      "cumulative_before_period": 598.06
      },
      "net_income": {
-      "value": 2001.36,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": 1.2,
+      "value": 196.23,
       "source": "canonical"
      }
     }
@@ -6074,7 +6058,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "printed consolidated 9M-2026 FS p.5 (foudalens 2026-11-15_297677_1.pdf): 3-month column revenue 272,885,584 / gross 216,004,447 / operating 317,120,761 / net 225,532,816 / EPS 0.29. Mubasher's gross 217.29, operating 293.63 and EPS 0.07 are replaced by the printed figures; revenue and net already tied.",
     "revenue_cumulative_to": 878.18,
     "revenue_cumulative_before": 605.29,
     "depreciation_m": -1.29,
@@ -6087,11 +6071,11 @@
       "cumulative_before_period": 605.29
      },
      "gross_profit": {
-      "value": 217.29,
+      "value": 216.0,
       "source": "canonical"
      },
      "operating_profit": {
-      "value": 293.63,
+      "value": 317.12,
       "source": "canonical"
      },
      "net_income": {
@@ -6099,14 +6083,14 @@
       "source": "canonical"
      },
      "eps": {
-      "value": 0.07,
+      "value": 0.29,
       "source": "canonical"
      }
     }
    }
   ],
   "canonical_rows": 6,
-  "canonical_unusable": 1
+  "canonical_unusable": 0
  },
  "CIRA": {
   "fiscal_year_end_month": 8,

@@ -14,7 +14,7 @@ BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735
 CANONICAL = os.path.join(BASE, 'quarterly_all.json')
 OUT = os.path.join(BASE, 'period_basis.json')
 CSV_PATH = '/downloads/quarterly_series_canonical-35879656.csv'
-EXPECTED_CSV_SHA = 'b1b60e5120bba8d806c23c135ac6da9467acb3ce13017d400404ea1da78c54ec'
+EXPECTED_CSV_SHA = '1fef4f55eb76b4ae3776697c1f36a40a76e87d14a870252ce16fd6cc3171947a'
 
 TOL = 0.02  # المطبوع مقرّب لخانة عشرية واحدة في بعض الصفوف
 

@@ -34,25 +34,31 @@
    "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
-   "ttm_from": "2025-09-30",
-   "ttm_to": "2026-06-30",
+   "ttm_from": "2025-12-31",
+   "ttm_to": "2026-09-30",
    "op_line": "operating_profit",
-   "revenue_ttm": 2482.06,
-   "ni_ttm": 454.44,
-   "op_ttm": 512.53,
-   "prev_from": "2024-09-30",
-   "prev_to": "2025-06-30",
-   "revenue_prev": 2296.08,
-   "ni_prev": 303.66,
-   "op_prev": 407.96,
-   "revenue_chg": 8.1,
-   "op_chg": 25.6,
-   "ni_chg": 49.7,
-   "nonrec_rows": [],
+   "revenue_ttm": 1988.53,
+   "ni_ttm": 808.53,
+   "op_ttm": 471.78,
+   "prev_from": "2024-12-31",
+   "prev_to": "2025-09-30",
+   "revenue_prev": 2378.59,
+   "ni_prev": 316.11,
+   "op_prev": 408.25,
+   "revenue_chg": -16.4,
+   "op_chg": 15.6,
+   "ni_chg": 155.8,
+   "nonrec_rows": [
+    "2026-09-30"
+   ],
    "nonrec_prev": [],
-   "stale_quarters": 1,
-   "stale": true,
-   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
+   "nonrec_note": "فيه بند غير متكرر جوه النافذة — النمو مش تشغيلي",
+   "nonrec_why": [
+    "ربع 3-2026: صافي 405.91 مليون منها 21.59 من العمليات المستمرة و384.32 من العمليات غير المستمرة (94.7%). الربح مش من التشغيل الجاري، وأي نمو أو مكرر يستخدم الربع ده لازم يتعلم."
+   ],
+   "stale_quarters": 0,
+   "stale": false,
+   "stale_note": null,
    "window_type": "ttm_quarters"
   },
   "AMOC": {
@@ -816,13 +822,14 @@
   }
  },
  "counts": {
-  "ok_current": 26,
-  "stale": 5,
+  "ok_current": 27,
+  "stale": 4,
   "unavailable": 1
  },
  "period_basis_rule": "صف أساسه ≠ 3m (6m/12m/2q) ممنوع جوّه نافذة TTM حتى لو مطبوع وسليم — period_basis.json",
  "nonrec_rule": "صف فيه صافي ربح أكبر من الإيراد: مقبول ومعلّم non_recurring لو البنود مفسّرة من المطبوع بند بند وبتجمّع للصافي؛ ومرفوض لو مفيش تفسير موثّق. الوسم بيتبع الصف نفسه، والنمو اللي بيستخدمه ممنوع يتعرض كنمو تشغيلي.",
  "nonrec_documented": [
+  "AMIA|2026-09-30",
   "MFPC|2024-03-31",
   "MFPC|2026-03-31"
  ],
@@ -841,11 +848,12 @@
   }
  ],
  "counter": {
-  "current": 26,
-  "stale": 5,
+  "current": 27,
+  "stale": 4,
   "no_window": 1,
   "current_list": [
    "ADIB",
+   "AMIA",
    "AMOC",
    "ARCC",
    "CLHO",
@@ -874,10 +882,6 @@
   ],
   "stale_list": [
    [
-    "AMIA",
-    1
-   ],
-   [
     "CIRA",
     4
    ],
@@ -901,6 +905,7 @@
    "ttm_quarters": {
     "current": [
      "ADIB",
+     "AMIA",
      "ARCC",
      "CLHO",
      "CPCI",
@@ -927,7 +932,6 @@
      "VLMRA"
     ],
     "stale": [
-     "A",
      "C",
      "L",
      "M",
