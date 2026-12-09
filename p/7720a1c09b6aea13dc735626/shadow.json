@@ -914,6 +914,13 @@
    "case_level": "القرار مكتوب + السبب + الموعد الجاي",
    "rule_level": "بعد 63 جلسة مقابل وسيط الـ32",
    "source": "rules_log.json"
+  },
+  "review_level": {
+   "built": "2026-12-09",
+   "rule": "رقم واحد لكل سهم = max(المحسوب، المخزّن)",
+   "no_level_line": "مفيش مستوى — السهم عند أدنى إغلاق في 6 شهور",
+   "rebase_on": "kept",
+   "source": "rules_log.json"
   }
  }
 }

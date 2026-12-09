@@ -1353,7 +1353,7 @@ function revAutoQ(tk){const s=ST[tk]||{},p=position(tk),z=stopStatus(tk),rc=getR
 function revState(tk){S.review=S.review||{};const cur=S.review[tk];if(cur&&cur.d)return cur;return {d:null,q:revAutoQ(tk).q.slice()}}
 function revTgl(tk,i){S.review=S.review||{};const cur=S.review[tk];const q=(cur&&cur.d)?cur.q.slice():revAutoQ(tk).q.slice();q[i]=q[i]?0:1;S.review[tk]={d:iso(TODAY),q};save();route()}
 function revLines(tk){const a=revAutoQ(tk),s=ST[tk]||{},idx=EGXD.idx.EGX30,n=idx.length,ic=n>1?(idx[n-1]/idx[n-2]-1)*100:null,z=a.z,LN=[];
- LN.push(z&&z.state==='confirmed'?('مؤكد بالإغلاق: إغلاق '+fmt(z.close)+' تحت الوقف '+fmt(z.stop)+' بفجوة '+fmt(z.close-z.stop)+' ج.م ('+fmt(z.gapPct,1)+'%)'):(z&&z.state==='intraday'?('داخل الجلسة: '+fmt(z.live)+' تحت الوقف '+fmt(z.stop)+' والإغلاق المؤكد '+fmt(z.close)+' فوقه'):'مفيش كسر مؤكد دلوقتي'));
+ LN.push(z&&z.state==='confirmed'?('مؤكد بالإغلاق: إغلاق '+fmt(z.close)+' تحت مستوى المراجعة بنسبة '+fmt(z.gapPct,1)+'%'):(z&&z.state==='intraday'?('داخل الجلسة: '+fmt(z.live)+' تحت مستوى المراجعة والإغلاق المؤكد '+fmt(z.close)+' فوقه'):'مفيش كسر مؤكد دلوقتي'));
  LN.push('السوق '+(ic!=null?fmt(ic,2)+'%':'—')+' · '+(a.br!=null?fmt(a.br,1)+'%':'—')+' من السوق فوق متوسط 50 يوم'+(a.sc!=null?' · القطاع '+fmt(a.sc,2)+'% ('+a.scN+' سهم)':' · القطاع مش متاح')+' · السهم '+(isN(s.chg)?fmt(s.chg,2)+'%':'—'));
  LN.push(a.ni!=null?('أرباح آخر 12 شهر '+fmt(a.ni,0)+' مليون مقابل '+fmt(a.niFy,0)+' في 2025 ('+fmt((a.ni/a.niFy-1)*100,0)+'%)'):'الأساسيات مش متاحة في التطبيق للسهم ده');
  LN.push(a.fv!=null?('القيمة العادلة '+fmt(a.fv)+' مقابل السعر '+fmt(a.price)+' = '+(a.fv>a.price?'+':'')+fmt((a.fv/a.price-1)*100,1)+'%'):'مفيش قيمة عادلة محسوبة');
@@ -1388,10 +1388,19 @@ function ladderLine(tk){const r=ladderOf(tk);if(!r)return '';
  const base=(r.flag?'متدهور':'سليم');
  const st=r.state==='ok'?base:(r.state==='weakcmp'?base+' — مقارنة ضعيفة فالسقف مراجعة':(r.state==='nomatch'?'مفيش مجموعة مقارنة على النافذة دي':'أرقام مش مكتملة'));
  return `<div style="margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.8">سلّم الفترات: أطول نافذة متاحة ${L(wn)} (${L(DMY(r.period_end))} مقابل ${L(DMY(r.prior_end))}) · نمو صافي الربح <b style="color:var(--ink)">${L(nm)}</b> · الوسيط ${L(md)}${r.median_n!=null?' ('+L(String(r.median_n))+' سهم)':''}${r.margin_chg==null?'':' · الهامش '+L(fmt(r.margin_chg,1))+'%'}${r.derived_q?' · منها '+L(String(r.derived_q))+' ربع محسوب':''}<br>قراءة السلّم: <b style="color:var(--ink)">${L(st)}</b>${r.cmp_note?' · '+L(r.cmp_note):''}${r.median_n!=null&&r.median_n<=1?' · الوسيط هنا هو السهم نفسه، فمقارنة الشرط التاني مالهاش معنى':''}<br><span style="font-size:10.5px">ده عرض للنافذة اللي اتقرأت منها الأرقام. القرار الشغال لسه على أساس ٩ شهور زي ما هو.</span></div></div>`}
+/* مستوى المراجعة: رقم واحد لكل سهم = الوقف الفعّال (أعلى القيمتين: المحسوب والمخزّن).
+   إغلاق مؤكد تحته = مراجعة بقرار مكتوب. مفيش رقم تاني على الكارت. */
+function reviewLevel(tk){const c=stopCalc(tk),so=storedStop(tk),cv=isN(c.v)?c.v:null;
+ const v=(cv!=null&&so!=null)?Math.max(cv,so):(so!=null?so:cv);
+ const noLevel=(v==null)||(!!c.fb&&so==null);
+ return {v:noLevel?null:v,noLevel:noLevel,computed:cv,stored:so,fb:!!c.fb,txt:c.txt||''}}
+function reviewLevelLine(tk){const r=reviewLevel(tk);
+ if(r.noLevel)return `<div style="font-size:12px;line-height:1.7;margin:6px 0;padding:8px;border:1px solid var(--am);border-radius:10px"><b>مفيش مستوى</b> — السهم عند أدنى إغلاق في 6 شهور. مفيش رقم دعم بيتعرض هنا كأنه مستوى.</div>`;
+ return `<div style="font-size:12px;line-height:1.7;margin:6px 0;padding:8px;border:1px solid var(--line);border-radius:10px">مستوى المراجعة: <b>${L(fmt(r.v))}</b> · إغلاق مؤكد تحته = مراجعة بقرار مكتوب</div>`}
 function reviewCard(tk){const e=execAction(tk);const _pr=priceReview(tk),_ro=revOpen(tk),_hist=revDec(tk);const _vw=verdictWord(tk),_fvw=!!(_vw&&/^fv/.test(_vw.why||'')),_sig=sigClass(tk);if(!(e&&e.cls==='warn')&&!_pr.need&&!_hist.length)return '';const r=revState(tk),v=revVerdict(tk,r.q),LN=revLines(tk),h=holdVsSwitch(tk),f=x=>x==null?'—':fmt(x*100,1)+'%';
  return `<div class="card" id="reviewCard" style="border:1px solid var(--am)"><div class="h"><span>المراجعة الإلزامية</span><span class="chip" style="background:var(--${v.cls});color:#fff">${L(v.t)}</span></div>
  <div style="border:1px solid var(--line);border-radius:10px;padding:9px;margin:6px 0 10px"><div style="font-size:12px;line-height:1.6">${L(v.why)}</div><div class="mut" style="font-size:11.5px;margin-top:4px">${L('الرقم الحاكم')}: <b style="color:var(--ink)">${L(v.num)}</b></div></div>
- <div class="mut" style="font-size:11.5px">البنود الستة متجاوب عليها من بيانات التطبيق. علّم على أي بند لو شايف غير كده، والنتيجة تتغير لوحدها.</div>
+ ${reviewLevelLine(tk)}<div class="mut" style="font-size:11.5px">البنود الستة متجاوب عليها من بيانات التطبيق. علّم على أي بند لو شايف غير كده، والنتيجة تتغير لوحدها.</div>
  ${REVIEW_Q.map((q,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:flex-start"><input id="rv_${tk}_${i}" type="checkbox" ${r.q[i]?'checked':''} onchange="revTgl('${tk}',${i})" style="width:18px;height:18px;min-width:18px;flex:0 0 18px;margin:2px 0 0"><label for="rv_${tk}_${i}" style="flex:1 1 0;min-width:0;width:auto;font-size:13px;line-height:1.5;color:var(--ink);text-align:right">${L(q)}</label></div><div class="mut" style="font-size:11.5px;line-height:1.65;margin-top:4px;padding-inline-start:26px">${L(LN[i]||'مش متاح من بيانات التطبيق')}</div></div>`).join('')}
  ${r.d?'<div class="mut" style="margin-top:6px">'+L('عدّلت البنود يوم ')+DMY(r.d)+'</div>':''}
  <div class="h" style="font-size:13px;margin-top:10px">الزيادة في السهم مقابل بديل بالكاش الجديد</div>
@@ -2197,6 +2206,8 @@ function revOpen(tk){const st=revStart(tk);if(!st)return {active:false};
  return {active:true,start:st,dec:last,missing:false,reopened:reopen,worse:worse,due:due,sess:sess,overdue:sess>10}}
 function revSave(tk,status,reason,next){if(!REV_STATUS[status])return;
  const D=px(tk);revLog().push({id:'rv'+Date.now().toString(36),tk:tk,at:iso(TODAY),status:status,reason:(reason||'').slice(0,400),next:next||null,px:(D>0?D:null)});
+ /* إعادة تأسيس الوقف: قرار احتفاظ بيرجّع الوقف المخزّن للمستوى المحسوب الحالي. مستوى احتياطي مش بيتأسس عليه. */
+ if(status==='kept'){const c=stopCalc(tk);if(isN(c.v)&&!c.fb){S.stopHist=S.stopHist||{};const h=S.stopHist[tk]=S.stopHist[tk]||[];h.push({d:iso(TODAY),v:c.v,txt:'إعادة تأسيس بعد قرار احتفاظ',ev:'rebase_kept'})}}
  S.review=S.review||{};const cur=revState(tk);S.review[tk]={d:iso(TODAY),q:(cur&&cur.q?cur.q:[]).slice()};save();route()}
 function revSaveUI(tk,status){const r=document.getElementById('rvr_'+tk),n=document.getElementById('rvn_'+tk),msg=document.getElementById('rvmsg_'+tk);
  const reason=r?(r.value||'').trim():'',next=(n&&n.value)?n.value:'';
