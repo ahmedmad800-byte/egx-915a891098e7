@@ -21,6 +21,7 @@
      "printed": 12588.57,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "basis: attributable vs total (حقوق غير مسيطرة 12.39)"
     }
    ],
@@ -133,6 +134,7 @@
      "printed": 7227.26,
      "diff": 0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "depreciation: فرق المجمل 217.63 = إهلاك 217.63"
     },
     {
@@ -142,6 +144,7 @@
      "printed": 2858.47,
      "diff": 217.62,
      "state": "explained",
+     "basis": "sum_of_quarters",
      "reason": "depreciation: فرق المجمل 217.63 = إهلاك 217.63"
     },
     {
@@ -151,6 +154,7 @@
      "printed": 823.88,
      "diff": 0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "depreciation: فرق المجمل 217.63 = إهلاك 217.63"
     },
     {
@@ -160,6 +164,7 @@
      "printed": 5420.4,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "depreciation: فرق المجمل 182.18 = إهلاك 182.18"
     },
     {
@@ -169,6 +174,7 @@
      "printed": 2013.34,
      "diff": 182.19,
      "state": "explained",
+     "basis": "sum_of_quarters",
      "reason": "depreciation: فرق المجمل 182.18 = إهلاك 182.18"
     },
     {
@@ -178,6 +184,7 @@
      "printed": 723.35,
      "diff": -0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "depreciation: فرق المجمل 182.18 = إهلاك 182.18"
     },
     {
@@ -187,6 +194,7 @@
      "printed": 3595.3,
      "diff": -0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "depreciation: فرق المجمل 152.40 = إهلاك 152.40"
     },
     {
@@ -196,6 +204,7 @@
      "printed": 1208.62,
      "diff": 152.4,
      "state": "explained",
+     "basis": "sum_of_quarters",
      "reason": "depreciation: فرق المجمل 152.40 = إهلاك 152.40"
     },
     {
@@ -205,6 +214,7 @@
      "printed": 418.18,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "depreciation: فرق المجمل 152.40 = إهلاك 152.40"
     }
    ],
@@ -280,6 +290,7 @@
      "printed": 106672.95,
      "diff": -0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -289,6 +300,7 @@
      "printed": 44839.11,
      "diff": 0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -298,6 +310,7 @@
      "printed": 22554.63,
      "diff": -0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -307,6 +320,7 @@
      "printed": 81677.81,
      "diff": 359.12,
      "state": "unexplained",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -316,6 +330,7 @@
      "printed": 30492.76,
      "diff": 302.21,
      "state": "unexplained",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -325,6 +340,7 @@
      "printed": 10098.14,
      "diff": -0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     }
    ],
@@ -387,6 +403,7 @@
      "printed": 29984.45,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -396,6 +413,7 @@
      "printed": 6880.88,
      "diff": 477.51,
      "state": "unexplained",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -405,6 +423,7 @@
      "printed": 1909.61,
      "diff": 0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -414,6 +433,7 @@
      "printed": 24302.92,
      "diff": -0.3,
      "state": "unexplained",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -423,6 +443,7 @@
      "printed": 7390.0,
      "diff": 340.95,
      "state": "unexplained",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -432,6 +453,7 @@
      "printed": 2735.26,
      "diff": 0.04,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -441,6 +463,7 @@
      "printed": 15536.17,
      "diff": 591.93,
      "state": "explained",
+     "basis": "sum_of_quarters",
      "reason": "restated: 2023 معاد عرض؛ مبرشر على الأصلي — سلسلتان منفصلتان والمقارنة من عمود 2024"
     },
     {
@@ -450,6 +473,7 @@
      "printed": 3610.11,
      "diff": 901.11,
      "state": "explained",
+     "basis": "sum_of_quarters",
      "reason": "restated: 2023 معاد عرض؛ مبرشر على الأصلي — سلسلتان منفصلتان والمقارنة من عمود 2024"
     },
     {
@@ -459,6 +483,7 @@
      "printed": 1020.91,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "restated: 2023 معاد عرض؛ مبرشر على الأصلي — سلسلتان منفصلتان والمقارنة من عمود 2024"
     }
    ],
@@ -480,15 +505,17 @@
      "printed": 7803.67,
      "diff": 0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
      "fy": "FY2025",
      "item": "gross_profit",
-     "sum": 2112.74,
+     "sum": 1879.35,
      "printed": 1784.89,
-     "diff": 327.85,
+     "diff": 94.46,
      "state": "unexplained",
+     "basis": "mubasher_annual_gross_minus_dep",
      "reason": null
     },
     {
@@ -498,6 +525,7 @@
      "printed": 244.08,
      "diff": 96.81,
      "state": "unexplained",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -507,15 +535,17 @@
      "printed": 6644.69,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
      "fy": "FY2024",
      "item": "gross_profit",
-     "sum": 2050.21,
+     "sum": 1875.24,
      "printed": 1875.23,
-     "diff": 174.98,
-     "state": "unexplained",
+     "diff": 0.01,
+     "state": "match",
+     "basis": "mubasher_annual_gross_minus_dep",
      "reason": null
     },
     {
@@ -525,6 +555,7 @@
      "printed": 890.33,
      "diff": -0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -534,15 +565,17 @@
      "printed": 4842.93,
      "diff": 0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
     },
     {
      "fy": "FY2023",
      "item": "gross_profit",
-     "sum": 1749.85,
+     "sum": 1634.13,
      "printed": 1634.13,
-     "diff": 115.72,
-     "state": "explained",
+     "diff": 0.0,
+     "state": "match",
+     "basis": "mubasher_annual_gross_minus_dep",
      "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
     },
     {
@@ -552,14 +585,14 @@
      "printed": 446.28,
      "diff": 0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
     }
    ],
    "anomalies": [],
    "sub_reasons": [
     "FY2025 gross_profit: unexplained",
-    "FY2025 net_income: unexplained",
-    "FY2024 gross_profit: unexplained"
+    "FY2025 net_income: unexplained"
    ],
    "annual_verified": false
   },
@@ -580,15 +613,17 @@
      "printed": 26844.08,
      "diff": -0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
      "fy": "FY2025",
      "item": "gross_profit",
-     "sum": 15829.72,
+     "sum": 13536.5,
      "printed": 13536.5,
-     "diff": 2293.22,
-     "state": "unexplained",
+     "diff": 0.0,
+     "state": "match",
+     "basis": "mubasher_annual_gross_minus_dep",
      "reason": null
     },
     {
@@ -598,6 +633,7 @@
      "printed": 11296.54,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -607,15 +643,17 @@
      "printed": 19650.32,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "net_gt_gross: الربح مش من التشغيل — بند غير تشغيلي موجب"
     },
     {
      "fy": "FY2024",
      "item": "gross_profit",
-     "sum": 11066.69,
+     "sum": 8847.44,
      "printed": 8847.44,
-     "diff": 2219.25,
-     "state": "explained",
+     "diff": 0.0,
+     "state": "match",
+     "basis": "mubasher_annual_gross_minus_dep",
      "reason": "net_gt_gross: الربح مش من التشغيل — بند غير تشغيلي موجب"
     },
     {
@@ -625,6 +663,7 @@
      "printed": 15119.74,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "net_gt_gross: الربح مش من التشغيل — بند غير تشغيلي موجب"
     }
    ],
@@ -646,10 +685,9 @@
    ],
    "sub_reasons": [
     "ربع شاذ: 2020-09-30 (impossible_number)",
-    "ربع شاذ: 2023-12-31 (impossible_number)",
-    "FY2025 gross_profit: unexplained"
+    "ربع شاذ: 2023-12-31 (impossible_number)"
    ],
-   "annual_verified": false
+   "annual_verified": true
   },
   "MILS": {
    "status": "corrupt_anomalous_quarter",
@@ -679,15 +717,17 @@
      "printed": 1507.801749,
      "diff": 0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
      "fy": "FY2024/25",
      "item": "gross_profit",
-     "sum": 701.09,
+     "sum": 689.34,
      "printed": 683.784091,
-     "diff": 17.31,
+     "diff": 5.56,
      "state": "unexplained",
+     "basis": "mubasher_annual_gross_minus_dep",
      "reason": null
     },
     {
@@ -697,6 +737,7 @@
      "printed": 505.27962,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -706,15 +747,17 @@
      "printed": 871.905829,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
      "fy": "FY2023/24",
      "item": "gross_profit",
-     "sum": 308.84,
+     "sum": 523.34,
      "printed": 300.289685,
-     "diff": 8.55,
+     "diff": 223.05,
      "state": "unexplained",
+     "basis": "mubasher_annual_gross_minus_dep",
      "reason": null
     },
     {
@@ -724,6 +767,7 @@
      "printed": 191.458483,
      "diff": -0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     }
    ],
@@ -762,15 +806,17 @@
      "printed": 21163.17,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
      "fy": "FY2025",
      "item": "gross_profit",
-     "sum": 2198.18,
+     "sum": 2166.43,
      "printed": 2166.43,
-     "diff": 31.75,
-     "state": "unexplained",
+     "diff": 0.0,
+     "state": "match",
+     "basis": "mubasher_annual_gross_minus_dep",
      "reason": null
     },
     {
@@ -780,6 +826,7 @@
      "printed": 1244.89,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -789,15 +836,17 @@
      "printed": 14308.16,
      "diff": -0.01,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
      "fy": "FY2024",
      "item": "gross_profit",
-     "sum": 1771.55,
+     "sum": 1747.91,
      "printed": 1747.92,
-     "diff": 23.63,
-     "state": "unexplained",
+     "diff": -0.01,
+     "state": "match",
+     "basis": "mubasher_annual_gross_minus_dep",
      "reason": null
     },
     {
@@ -807,6 +856,7 @@
      "printed": 1063.01,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": null
     },
     {
@@ -816,15 +866,17 @@
      "printed": 10357.43,
      "diff": 0.0,
      "state": "match",
+     "basis": "sum_of_quarters",
      "reason": "basis: أرقام 2023 عندنا على الإجمالي (699.16) والمطبوع نصيب المساهمين 687.08، الفرق 12.08 حقوق غير مسيطرة"
     },
     {
      "fy": "FY2023",
      "item": "gross_profit",
-     "sum": 1247.63,
+     "sum": 1226.87,
      "printed": 1226.88,
-     "diff": 20.75,
-     "state": "explained",
+     "diff": -0.01,
+     "state": "match",
+     "basis": "mubasher_annual_gross_minus_dep",
      "reason": "basis: أرقام 2023 عندنا على الإجمالي (699.16) والمطبوع نصيب المساهمين 687.08، الفرق 12.08 حقوق غير مسيطرة"
     },
     {
@@ -834,6 +886,7 @@
      "printed": 687.08,
      "diff": 12.08,
      "state": "explained",
+     "basis": "sum_of_quarters",
      "reason": "basis: أرقام 2023 عندنا على الإجمالي (699.16) والمطبوع نصيب المساهمين 687.08، الفرق 12.08 حقوق غير مسيطرة"
     }
    ],
@@ -856,11 +909,9 @@
    ],
    "sub_reasons": [
     "ربع شاذ: 2024-09-30 (impossible_number)",
-    "ربع شاذ: 2025-06-30 (outlier)",
-    "FY2025 gross_profit: unexplained",
-    "FY2024 gross_profit: unexplained"
+    "ربع شاذ: 2025-06-30 (outlier)"
    ],
-   "annual_verified": false
+   "annual_verified": true
   },
   "OLFI": {
    "status": "internally_consistent_unverified",

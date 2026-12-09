@@ -10,6 +10,25 @@
 """
 import json, csv, statistics, sys, os
 
+DEP_CSV = '/downloads/dep_annual_complete-d3a8235a.csv'
+
+def dep_annual():
+    rows = {}
+    try:
+        with open(DEP_CSV, encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                rows[(r['ticker'], r['year'])] = r
+    except FileNotFoundError:
+        pass
+    return rows
+
+def num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
 TOL = 0.1
 LOW, HIGH = 0.40, 2.50
@@ -64,6 +83,7 @@ def main():
     G = load('quarter_gate.json')
     Q = load('quarterly_all.json')
     pub = {k: v for k, v in G.get('published_annual', {}).items() if k != 'at'}
+    DEP = dep_annual()
     out = {'tolerance': '0.1 مليون مطلق. مفيش تسامح نسبي.',
            'tags': {
                'verified': 'متحقق: مجموع الأرباع = رقم سنوي مطبوع في الإفصاح',
@@ -99,8 +119,17 @@ def main():
                     continue
                 d = round(s - printed, 2)
                 state = 'match' if abs(d) <= TOL else ('explained' if fy.get('reason') else 'unexplained')
+                basis = 'sum_of_quarters'
+                if k == 'gross_profit':
+                    a = DEP.get((t, fy['to'][:4]))
+                    g_m, dep_m = (num(a.get('gross_profit_m')), num(a.get('depreciation_magnitude_m'))) if a else (None, None)
+                    if g_m is not None and dep_m is not None:
+                        s = round(g_m - dep_m, 2)
+                        d = round(s - printed, 2)
+                        state = 'match' if abs(d) <= TOL else ('explained' if fy.get('reason') else 'unexplained')
+                        basis = 'mubasher_annual_gross_minus_dep'
                 res.append({'fy': fy['label'], 'item': k, 'sum': round(s, 2), 'printed': printed,
-                            'diff': d, 'state': state, 'reason': fy.get('reason') or None})
+                            'diff': d, 'state': state, 'basis': basis, 'reason': fy.get('reason') or None})
         if o.get('series_invalid') or t in G.get('excluded', {}):
             st = 'unverified_incomplete'
         elif an:
