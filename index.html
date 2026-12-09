@@ -1198,11 +1198,40 @@ function addZone(tk,ctx){
  if(state==='above')failed.push('المسافة');
  if(state==='review')failed.push(bot==null?'مفيش دعم قوي تحته':'السعر عند الدعم القوي');
  if(state==='broken')failed.push('كسر مؤكد للدعم');
- if(fund.state!=='met')failed.push('الأساسيات');
+ if(fund.state!=='met')failed.push('الأساسيات: '+(fund.state==='failed'&&fund.breaks&&fund.breaks.length?fund.breaks.join(' · '):(fund.state==='review'&&fund.review&&fund.review.length?fund.review[0]:'الشرط المالي مش متحقق')));
  return {na:false,ok,state,price,avg,top,bot,dd:(1-price/avg)*100,sup:ss,fund,close,atr,margin,broken,
   minor,failed};
 }
 function addZoneRC(tk){const x=getRC()[tk]||{};return addZone(tk,{atr:x.tc&&x.tc.atr,target:x.target,res:x.plan&&x.plan.res,resN:x.plan&&x.plan.resN})}
+
+/* بوابة التعزيز الموحّدة (قاعدة أحمد، 9 ديسمبر 2026): التعزيز مقفول لما الشرط المالي مكسور أو فيه دليل تدهور،
+   وممنوع يظهر تعزيز وتقليل على نفس السهم في نفس الوقت — التقليل هو اللي يظهر والتعزيز يتشال.
+   كل شاشة بتعرض تعزيز (كارت الخطة، شروط التعزيز، الاقتراح، تنبيه النزلة) لازم تمر من هنا. */
+function reinfGate(tk){
+ const az=addZoneRC(tk);
+ if(!az||az.na)return {az:az||null,ok:false,closed:true,hidePrice:true,price:null,code:'na',why:'مفيش مركز في السهم'};
+ const x=getRC()[tk]||{},dec=x.dec,f=az.fund||{};
+ const num=(()=>{const o=[];
+  if(f.state==='failed'){if(f.breaks&&f.breaks.length)o.push.apply(o,f.breaks);else o.push('الإيرادات '+(f.rev!=null?fmt(f.rev*100,1)+'%':'مش متاحة من آخر إفصاح'))}
+  else if(f.state==='review'&&f.review&&f.review.length)o.push(f.review[0]);
+  return o.join(' · ')})();
+ const reduced=(dec==='بيع'||dec==='تقليل');
+ let reco=null;try{reco=revReco(tk)}catch(e){reco=null}
+ const recoCut=!!(reco&&(reco.v==='تقليل'||reco.v==='خروج'));
+ if(reduced||recoCut){
+  const dl=reduced?('القرار الشغال على السهم '+(dec==='بيع'?'بيع':'تقليل')):('توصية المراجعة '+(reco.v==='خروج'?'خروج':'تقليل')+(reco.why&&reco.why[0]?' — '+reco.why[0]:''));
+  return {az,ok:false,closed:true,hidePrice:true,price:null,code:'dec',
+   why:'مش مطروح — '+dl+(num?' · مقفول ماليًا: '+num:'')};
+ }
+ if(x.lv&&x.lv.flag==='نعم')return {az,ok:false,closed:true,hidePrice:false,price:az.top,code:'flag',why:'مقفول: في علم خطر جوهري على الشركة'+(num?' · '+num:'')};
+ if(f.state!=='met')return {az,ok:false,closed:true,hidePrice:false,price:az.top,
+  code:(f.state==='failed'?'fund':(f.state==='review'?'deter':'fundunk')),
+  why:'مقفول: '+(num||'الشرط المالي مش متحقق')};
+ if(az.state==='review')return {az,ok:false,closed:true,hidePrice:false,price:az.top,code:'zone',why:'السعر عند الدعم القوي — التعزيز متوقف والمراجعة مطلوبة'};
+ if(az.state==='broken')return {az,ok:false,closed:true,hidePrice:false,price:az.top,code:'zone',why:'كسر مؤكد تحت المنطقة'};
+ if(az.state==='above')return {az,ok:false,closed:true,hidePrice:false,price:az.top,code:'zone',why:'السعر فوق المنطقة'};
+ return {az,ok:!!az.ok,closed:!az.ok,hidePrice:false,price:az.top,code:az.ok?'open':'closed',why:az.ok?'':'التعزيز مش متحقق'};
+}
 function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',prov=false,provD=null,fb=false;
  const ss=supportStop(tk),price=px(tk);
  /* الوقف لازم يكون تحت السعر. مستوى عند السعر أو فوقه مش وقف: بيطلع «كسر مؤكد» في أول جلسة بفجوة صفر من غير أي مستوى حقيقي تحته.
@@ -1279,7 +1308,9 @@ function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null
  if(z.state==='confirmed')return Object.assign(base,{act:'تنبيه: كسر مؤكد بالإغلاق + مراجعة إلزامية',cls:'warn',detail:z.detail+' · الكسر تنبيه ومراجعة، وليس أمر بيع آلي. الحماية الآن من حدود المخاطر أدناه. '+BREAK_FUND});
  if(stale)return Object.assign(base,{act:'لا قرار تنفيذ جديد (أسعار قديمة)',cls:'warn',detail:'آخر إغلاق فعلي '+(z.close!=null?z.close.toFixed(2):'غير متاح')+' بتاريخ '+(z.closeDate||'غير متاح')+' (عمره '+age+' جلسة). آخر وقف فعال '+(z.stop!=null?z.stop.toFixed(2):'غير متاح')+'. المخاطر والتنبيهات المعروفة ظاهرة.'});
  const map={'بيع':'بيع','تقليل':'تقليل','تعزيز':'تعزيز','احتفاظ':'احتفاظ'};
- if(an==='تعزيز'){const rg0=reinfConds(tk);if(!rg0.ok){const w0=rg0.failed&&rg0.failed[0]?rg0.failed[0]:(rg0.unk&&rg0.unk[0]?('غير معروف — '+rg0.unk[0]):'شرط ناقص');return Object.assign(base,{act:'موقوف: '+w0,cls:'n',detail:''})}}
+ if(an==='تعزيز'){const rg0=reinfConds(tk);if(!rg0.ok){const w0=rg0.failed&&rg0.failed[0]?rg0.failed[0]:(rg0.unk&&rg0.unk[0]?('غير معروف — '+rg0.unk[0]):'شرط ناقص');return Object.assign(base,{act:'موقوف: '+w0,cls:'n',detail:''})}
+  let rv0=null;try{rv0=revReco(tk)}catch(e){rv0=null}
+  if(rv0&&(rv0.v==='تقليل'||rv0.v==='خروج'))return Object.assign(base,{act:'موقوف: توصية المراجعة '+(rv0.v==='خروج'?'خروج':'تقليل')+(rv0.why&&rv0.why[0]?' — '+rv0.why[0]:''),cls:'n',detail:'ممنوع تعزيز وتقليل على نفس السهم في نفس الوقت (قاعدة 9 ديسمبر 2026): التقليل هو اللي يظهر.'})}
  if(z.state==='intraday')return Object.assign(base,{act:'تنبيه: كسر داخل الجلسة (غير مؤكد) + مراجعة',cls:'warn',detail:z.detail+' · لم يتأكد بالإغلاق، فالمراجعة مطلوبة بدون قرار آلي.'});
  const _v=verdictWord(tk),vw=_v.t;
  if(_v.why==='nobuy')return Object.assign(base,{act:'مراجعة: مفيش شراء — تدهور مؤكد',cls:'warn',detail:'تدهور مؤكد في الأرباح ('+(_v.gate.note||'')+')، فالدخول والإضافة موقوفين لحد المراجعة.'});
@@ -2503,15 +2534,17 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
     {n:'أفضل من بديل',ok:alt.state==='met',h:zrow(alt.state==='met'?'متحقق':(alt.state==='failed'?'غير متحقق':'غير معروف'),stCol(alt.state||'unknown'),'8. أفضل من بديل: '+aTxt+(aM?' (الحد '+L(fmt(CF.P.swGap,0))+')':''))}
    ];
    const rows=R.map(z=>z.h).join(''),pass=R.filter(z=>z.ok).length,tot=R.length;
-   const bS=(g.state==='open')?(g.ok?'open':'closed'):g.state;
-   const bcol={open:stCol('met'),review:'var(--am)',broken:stCol('failed'),closed:stCol('unknown'),above:stCol('unknown')}[bS]||stCol('unknown');
-   const bT={open:'التعزيز مفتوح',review:'مراجعة',broken:'كسر مؤكد',closed:'التعزيز مقفول',above:'التعزيز مقفول'}[bS]||'—';
+   const gt1=(()=>{try{return reinfGate(tk)}catch(e){return null}})();
+   const bS=(gt1&&gt1.hidePrice)?'nop':((g.state==='open')?(g.ok?'open':'closed'):g.state);
+   const bcol={open:stCol('met'),review:'var(--am)',broken:stCol('failed'),closed:stCol('unknown'),above:stCol('unknown'),nop:'var(--neu)'}[bS]||stCol('unknown');
+   const bT={open:'التعزيز مفتوح',review:'مراجعة',broken:'كسر مؤكد',closed:'التعزيز مقفول',above:'التعزيز مقفول',nop:'التعزيز مش مطروح'}[bS]||'—';
    const bL2=bS==='open'?('النطاق: '+L(fmt(g.top))+' ← '+L(fmt(g.bot))):'';
    const bL3=bS==='open'?('عند '+L(fmt(g.bot))+' يتوقف التعزيز ويبقى السهم مراجعة'):'';
    const banner='<div style="margin:2px 0 8px;padding:10px 12px;border-radius:10px;background:'+bcol+';color:#fff">'
     +'<div style="font-size:17px;font-weight:800">'+bT+'</div>'
     +(bL2?'<div style="font-size:13px;margin-top:3px;font-weight:600">'+bL2+'</div>':'')
-    +(bL3?'<div style="font-size:11.5px;margin-top:3px;opacity:.95">'+bL3+'</div>':'')+'</div>';
+    +(bL3?'<div style="font-size:11.5px;margin-top:3px;opacity:.95">'+bL3+'</div>':'')
+    +((gt1&&gt1.closed&&gt1.why)?'<div style="font-size:12px;margin-top:4px;font-weight:600">'+L(gt1.why)+'</div>':'')+'</div>';
    const prop=(()=>{if(!g.ok)return 'مفيش اقتراح تعزيز دلوقتي';
     const pk=reinfRank(),r0=x0&&x0.lv,top=pk[0]||null,bl=reinfBlocked();
  const blLine=bl.length?'<div class="mut" style="margin-top:3px">موقوف: '+bl.map(o=>L(o.t)+' ('+L(o.why)+')').join(' · ')+'</div>':'';
@@ -2813,15 +2846,16 @@ function cmpCard(tk){
 function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&&x.plan,s=ST[tk];if(!pl)return mode=='tech'?'':'<div class="card"><div class="h">مستويات إرشادية</div><div class="mut">لا تتوفر 400 جلسة كافية لحساب الدعم والمقاومة</div></div>';
  const f=v=>L(fmt(v)),pc=v=>L(pct((v-price)/price*100,1)),atrp=s.atr?s.atr/100:null;
  const row=(n,v,sub,c)=>`<div class="row"><div class="grow"><b>${n}</b><div class="mut">${sub}</div></div><div style="text-align:left"><b style="color:${c}">${v}</b></div></div>`;
- let h='';
+ let h='';const GT0=own?reinfGate(tk):null;
  const zs0=stopStatus(tk),breach=!!own&&(zs0.state==='confirmed'||zs0.state==='intraday'||zs0.state==='blocked');
  if(breach){h+=row('الوقف مكسور',f(zs0.stop),'السعر '+f(price)+' تحت الوقف الفعّال · مفيش تعزيز ولا سعر دخول ولا هدف لحد ما يتحدث الدعم · راجع المركز','var(--r)');h+=stopSetRow(tk,row,f,stopFor(tk).txt,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
  else{
- if(own){const az=addZoneRC(tk),t=stopFor(tk);
-  if(az&&!az.na&&isN(az.top)){const _top=az.top,_bot=az.bot,_st=az.state,_lbl=_st==='open'?'المنطقة مفتوحة دلوقتي':_st==='above'?'السعر فوق المنطقة':_st==='broken'?'كسر مؤكد تحت المنطقة':_bot==null?'السعر تحت مستوى التعزيز ومفيش دعم قوي محدده كسقف للمنطقة':'السعر عند الدعم القوي — التعزيز متوقف والمراجعة مطلوبة',_c=_st==='open'?'var(--g)':_st==='above'?'var(--neu)':'var(--am)';
+ if(own){const az=addZoneRC(tk),t=stopFor(tk),gt=reinfGate(tk);
+  if(az&&!az.na&&isN(az.top)){const _top=az.top,_bot=az.bot,_st=az.state,_lbl=gt.closed?gt.why:(_st==='open'?'المنطقة مفتوحة دلوقتي':_st==='above'?'السعر فوق المنطقة':_st==='broken'?'كسر مؤكد تحت المنطقة':_bot==null?'السعر تحت مستوى التعزيز ومفيش دعم قوي محدده كسقف للمنطقة':'السعر عند الدعم القوي — التعزيز متوقف والمراجعة مطلوبة'),_c=gt.closed?(gt.code==='dec'?'var(--neu)':'var(--am)'):(_st==='open'?'var(--g)':_st==='above'?'var(--neu)':'var(--am)');
    const _bt=(_bot!=null&&_bot<_top)?_bot:null;
    const _vAvg=((_top/az.avg-1)*100).toFixed(1)+'% عن المتوسط';
-   h+=row('سعر التعزيز',f(_top)+'<div class="mut" style="font-weight:400">'+_vAvg+'</div>',Math.round(CF.P.boost*100)+'% تحت متوسط التكلفة بعد التوزيعات '+f(az.avg)+' · '+(_bt!=null?('المنطقة نازلة لحد الدعم القوي '+f(_bt)):('الدعم القوي '+f(t.v)+' تحت المستوى'))+' · <b style="color:'+_c+'">'+_lbl+'</b>','var(--bl)')}
+   if(gt.hidePrice)h+=row('سعر التعزيز','<b style="color:var(--neu)">مش مطروح</b>',gt.why+' · مفيش رقم تعزيز على الكارت لحد ما القرار يتغيّر','var(--neu)');
+   else h+=row('سعر التعزيز',f(_top)+'<div class="mut" style="font-weight:400">'+_vAvg+'</div>',Math.round(CF.P.boost*100)+'% تحت متوسط التكلفة بعد التوزيعات '+f(az.avg)+' · '+(_bt!=null?('المنطقة نازلة لحد الدعم القوي '+f(_bt)):('الدعم القوي '+f(t.v)+' تحت المستوى'))+' · <b style="color:'+_c+'">'+_lbl+'</b>',gt.closed?'var(--neu)':'var(--bl)')}
   else h+=row('سعر التعزيز','<b style="color:var(--neu)">لا يوجد سعر تعزيز صالح</b>',((az&&az.failed&&az.failed[0])||'منطقة التعزيز مش متاحة')+' · نفس قاعدة القرار، مفيش رقم منفصل هنا','var(--neu)');
   h+=stopSetRow(tk,row,f,t.txt,null)}
  else if(pl.sup!=null){h+=row('منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01 · <b style="color:'+gCol((price-pl.reinf)/price<=0.03?'good':(price-pl.reinf)/price<=0.08?'warn':null)+'">'+((price-pl.reinf)/price<=0.03?'السعر قريب منه':(price-pl.reinf)/price<=0.08?'بعيد شوية':'بعيد')+'</b>','var(--bl)');
@@ -2848,7 +2882,7 @@ function planCard(tk,price,own,mode){mode=mode||'exec';const x=getRC()[tk],pl=x&
   if(pl.res!=null)r+=li('المستهدف'+(pl.weak?' (ضعيف)':''),pl.res,(pl.resSrc||'')+' · نفس المستهدف اللي في كارت القرار وخطة الدخول','var(--g)');
   r+=analystLine(tk);
   return `<div class="card"><div class="h"><span>مستويات الدعم والمقاومة</span><span class="mut">محسوب تلقائيًا</span></div>${r}<div class="mut" style="margin-top:6px">${window.H19?'المدة المتوقعة: الزمن الذي استغرقته حركات بنفس الحجم في كل تاريخ السهم المتاح منذ 2019 (الوسيط)، أو تقدير التذبذب اليومي إن كان أطول. تقدير وليس وعدًا.':'المدة المتوقعة: الزمن الذي استغرقته حركات بنفس الحجم في آخر 400 جلسة من تاريخ السهم (الوسيط)، أو تقدير التذبذب اليومي إن كان أطول. تقدير وليس وعدًا.'}</div></div>`+`<details style="margin-top:12px"><summary class="mut" style="font-size:11.5px;cursor:pointer">الاختبار التاريخي لهذا السهم</summary>${btStockCard(tk)}</details>`}
- return `<div class="card"><div class="h"><span>مستويات إرشادية</span><span class="mut">محسوب تلقائيًا · ليست توصية دخول</span></div><div class="mut" style="margin-bottom:6px">مناطق للاسترشاد فقط. الدخول الآلي عند لمس الدعم اختُبر تاريخيًا ولم يُعتمد.</div>${h}${own&&(pl.reinf!=null||pl.unc)?shockNote(tk):''}</div>`}
+ return `<div class="card"><div class="h"><span>مستويات إرشادية</span><span class="mut">محسوب تلقائيًا · ليست توصية دخول</span></div><div class="mut" style="margin-bottom:6px">مناطق للاسترشاد فقط. الدخول الآلي عند لمس الدعم اختُبر تاريخيًا ولم يُعتمد.</div>${h}${own&&(pl.reinf!=null||pl.unc)&&GT0&&GT0.show?shockNote(tk):''}</div>`}
 const ANL_SRC={i:1,a:1}; // مصادر هدف المحللين: i=Investing.com (يتوقف بتحويلها إلى 0), a=AlphaSpread
 function analystLine(tk){const A=typeof ANL!=='undefined'&&ANL.t[tk];if(!A)return '';
  const nm={i:'Investing.com',a:'AlphaSpread',v:'TradingView'},ds=DMY(ANL.d);
