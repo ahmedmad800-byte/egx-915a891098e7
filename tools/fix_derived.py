@@ -145,13 +145,12 @@ def main():
                    ('MFPC','2020-09-30'): 'إعادة عرض أو تغيير أساس في 2020 — النسبة 49%',
                    ('MFPC','2023-12-31'): 'إعادة عرض أو تغيير أساس في 2023 — النسبة 45%',
                    ('VLMRA','2022-09-30'): 'إعادة عرض أو تغيير نطاق — النسبة 47%'}
-            if _cont:
-                reason = 'contaminated_by_cumulative: التلوث بدأ من %s — الربع نفسه مش متاح كرقم مشتق' % _cont
             req.append({'ticker': t, 'period_end': p['period_end'], 'cumulative_before': cb,
                         'cumulative_to': ct, 'ratio': ratio, 'reason_class': reason,
                         'likely_cause': HYP.get((t, p['period_end']), 'نزول بسيط — يحتمل خطأ ترحيل بين الأعمدة'),
                         'question_to_answer': 'هل الرقمين على نفس الأساس ولا أساسين؟ لو أساسين: إيه الفرق المسمّى (إعادة عرض/تغيير نطاق/إعادة تصنيف)؟ مش «إيه الرقم الصح» بس.',
                         'ask': 'إيراد الربع من الإفصاح المنشور نفسه (مش بالطرح)، مع تكلفة الإيراد والمجمل والتشغيلي والصافي لو متاحين',
+                        'contaminated_from': _cont,
                         'priority': PRIORITY.index(t) if t in PRIORITY else 99})
     req.sort(key=lambda r: (r['priority'], r['ticker'], r['period_end']))
     json.dump({'at': '2026-12-09', 'count': len(req),
