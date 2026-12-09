@@ -21,7 +21,8 @@ for(const t of Object.keys(Q)){
     for(let k=0;k<g.length;k++){
       const p=g[k];
       const disc=(p.verify==='disclosure'||((p.key_items||{}).revenue||{}).source==='disclosure');
-      if(disc){skipped++;continue}
+      if(disc||p.cum_unreliable){skipped++;continue}
+      if(p.legacy_invalid){out.push([t,p.period_end+' ربع قديم','معلم باطل — مستبعد']);continue}
       const qn=k+1;
       for(const [key,lab] of ITEMS){
         const it=(p.key_items||{})[key];

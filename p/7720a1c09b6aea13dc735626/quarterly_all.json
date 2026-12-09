@@ -101414,7 +101414,11 @@
      "ni_attr": -0.01,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2016-01-01",
@@ -101519,7 +101523,11 @@
      "ni_attr": -0.32,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2016-01-01",
@@ -101624,7 +101632,11 @@
      "ni_attr": 0.12,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2016-01-01",
@@ -101729,7 +101741,11 @@
      "ni_attr": 3.03,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2017-01-01",
@@ -101809,7 +101825,11 @@
      "ni_attr": -1.26,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2017-01-01",
@@ -101914,7 +101934,11 @@
      "ni_attr": -36.12,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2017-01-01",
@@ -102019,7 +102043,11 @@
      "ni_attr": -31.4,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2017-01-01",
@@ -102124,7 +102152,11 @@
      "ni_attr": 11.62,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2018-01-01",
@@ -102204,7 +102236,11 @@
      "ni_attr": -11.62,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2018-01-01",
@@ -102309,7 +102345,11 @@
      "ni_attr": -15.33,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2019-01-01",
@@ -102389,7 +102429,11 @@
      "ni_attr": 1.17,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2019-01-01",
@@ -102494,7 +102538,11 @@
      "ni_attr": 2.17,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "legacy_invalid": true,
+    "legacy_why": "أرباع 2016–2019 فيها إيراد سالب ومكرر بإشارة معاكسة ونواقص (2018Q3/Q4 و2019Q1/Q2) — متستخدمش",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2020-01-01",
@@ -102574,7 +102622,9 @@
      "ni_attr": 1.88,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2020-01-01",
@@ -102679,7 +102729,9 @@
      "ni_attr": 12.19,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2020-01-01",
@@ -102784,7 +102836,9 @@
      "ni_attr": 8.03,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2020-01-01",
@@ -102889,7 +102943,9 @@
      "ni_attr": 10.79,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -102969,7 +103025,9 @@
      "ni_attr": 6.56,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -103074,7 +103132,9 @@
      "ni_attr": 16.43,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -103179,7 +103239,9 @@
      "ni_attr": -4.42,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2021-01-01",
@@ -103284,7 +103346,9 @@
      "ni_attr": 14.0,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2022-01-01",
@@ -103364,7 +103428,9 @@
      "ni_attr": 11.41,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2022-01-01",
@@ -103469,7 +103535,9 @@
      "ni_attr": 53.09,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2022-01-01",
@@ -103574,7 +103642,9 @@
      "ni_attr": 12.66,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2022-01-01",
@@ -103679,7 +103749,9 @@
      "ni_attr": 14.9,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2023-01-01",
@@ -103759,7 +103831,9 @@
      "ni_attr": 7.5,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2023-01-01",
@@ -103864,7 +103938,9 @@
      "ni_attr": 55.38,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2023-01-01",
@@ -103969,7 +104045,9 @@
      "ni_attr": 24.76,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2023-01-01",
@@ -104074,7 +104152,9 @@
      "ni_attr": 58.12,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -104154,7 +104234,9 @@
      "ni_attr": 83.48,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -104259,7 +104341,9 @@
      "ni_attr": 25.09,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -104364,7 +104448,9 @@
      "ni_attr": 140.86,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2024-01-01",
@@ -104469,7 +104555,9 @@
      "ni_attr": 127.22,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2025-01-01",
@@ -104549,7 +104637,9 @@
      "ni_attr": 107.68,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2025-01-01",
@@ -104654,7 +104744,9 @@
      "ni_attr": 129.52,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2025-01-01",
@@ -104759,7 +104851,9 @@
      "ni_attr": 152.97,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2025-01-01",
@@ -104864,7 +104958,9 @@
      "ni_attr": 128.81,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    },
    {
     "fiscal_year": "2026-01-01",
@@ -104950,7 +105046,9 @@
      "ni_attr": 479.96,
      "ni_basis": "attributable"
     },
-    "net_basis": "owners"
+    "net_basis": "owners",
+    "cum_unreliable": true,
+    "cum_why": "رابط الإفصاح الملزوق بالعمود بيرجّع إفصاح فترة تانية، فالتراكمي المأخوذ منه مش مرجع صالح"
    }
   ],
   "consistency_checks": [],
@@ -104963,10 +105061,21 @@
     "2026Q3"
    ]
   },
-  "series_invalid": {
-   "why": "سلسلة مبرشر باطلة بالكامل: العمود المسمى «2Q 2026 (Apr–Jun 2026)» رابطه يوصل لإفصاح الستة أشهر المنتهية 31/12/2025، والعمود «4Q 2025 (Oct–Dec 2025)» رابطه يوصل لإفصاح السنة المنتهية 30/6/2025. النتيجة: «سنوي 2025» عند مبرشر 1,675.41 مقابل السنة المالية الفعلية 1,507.80، و«2024» 1,230.03 مقابل 871.91. السلسلة هتتبني من الإفصاحات زي AMOC وORAS",
-   "at": "2026-12-09"
-  }
+  "annual_rule": "السنة تتحسب على سنة الشركة (يوليو–يونيو) من مجموع الأرباع، مش على تجميع تقويمي. «سنوي 2025» عند مبرشر (1,675.41) = أبريل 2025–مارس 2026 فعليًا، مش سنة مالية ولا تقويمية.",
+  "legacy_invalid": [
+   "2016-03-31",
+   "2016-06-30",
+   "2016-09-30",
+   "2016-12-31",
+   "2017-03-31",
+   "2017-06-30",
+   "2017-09-30",
+   "2017-12-31",
+   "2018-03-31",
+   "2018-06-30",
+   "2019-09-30",
+   "2019-12-31"
+  ]
  },
  "RACC": {
   "ticker": "RACC",
