@@ -1,7 +1,7 @@
 {
  "at": "2026-12-09",
- "count": 34,
- "source": "quarterly_series_canonical sha256 9268aa30767b8850",
+ "count": 31,
+ "source": "quarterly_series_canonical sha256 b4a9062da162344d",
  "rule": "الصف غير الصالح ميدخلش أي حساب؛ والسهم يفضل شغال بصفوفه السليمة.",
  "requests": [
   {
@@ -17,6 +17,22 @@
    "period_end": "2026-09-30",
    "kind": "row_unusable",
    "reason_class": "row_unusable: cumulative fell below the prior cumulative; derived revenue and operating profit are negative",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "AMOC",
+   "period_end": "2026-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: the column Mubasher shows as 2026-06-30 / 2Q carries the abbreviated interim income statement for the six months 1 July 2025 to 31 December 2025 (comparative six months 1 July 2024 to 31 December 2024); it is a 6-month cumulative not a 3-month quarter and it sits about two periods after its own period end. Printed: revenue 20,735,725,812 / cost of sales 19,461,550,746 / gross 1,274,175,066 / operating 486,028,457 / net after tax 656,428,711 / owners' share 625,940,461 / NCI 30,488,250 / EPS 0.48. Unit EGP absolute (Mubasher millions). Not usable as a quarter; AMOC has no 3-month data after 2025-06-30.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "BONY",
+   "period_end": "2025-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-07-01 to 2025-12-31 (6 months) between the cumulative anchor 379.27 at 2025-06-30 and 1235.54 at 2025-12-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
    "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
    "priority": 0
   },
@@ -53,6 +69,30 @@
    "priority": 0
   },
   {
+   "ticker": "CPCI",
+   "period_end": "2023-03-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2022-10-01 to 2023-03-31 (6 months) between the cumulative anchor 252.10 at 2022-09-30 and 917.65 at 2023-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "CPCI",
+   "period_end": "2024-03-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2023-10-01 to 2024-03-31 (6 months) between the cumulative anchor 335.32 at 2023-09-30 and 1380.43 at 2024-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "CPCI",
+   "period_end": "2025-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-01-01 to 2025-06-30 (6 months) between the cumulative anchor 1053.75 at 2024-12-31 and 3133.09 at 2025-06-30. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
    "ticker": "EGAL",
    "period_end": "2023-12-31",
    "kind": "row_unusable",
@@ -65,6 +105,14 @@
    "period_end": "2018-12-31",
    "kind": "row_unusable",
    "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "FAIT",
+   "period_end": "2026-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: the attached filing 33B51784-3012-43D2-AB0D-90E3DD6434A6 carries statements dated 31 December 2025, not the Q2-2026 interim; the column is therefore not a Q2-2026 quarter. Its revenue 8,793.45 matches none of Mubasher's own FAIT 2025 aggregates (derived FY2025 12,874.35; 9M 9,314.46; H1 6,006.31), which points to a different basis (standalone rather than consolidated). Period unresolved; do not use.",
    "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
    "priority": 0
   },
@@ -85,6 +133,14 @@
    "priority": 0
   },
   {
+   "ticker": "MILS",
+   "period_end": "2026-03-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-10-01 to 2026-03-31 (6 months) between the cumulative anchor 218.18 at 2025-09-30 and 1079.36 at 2026-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
    "ticker": "MPCI",
    "period_end": "2017-12-31",
    "kind": "row_unusable",
@@ -93,10 +149,26 @@
    "priority": 0
   },
   {
+   "ticker": "MPCI",
+   "period_end": "2026-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: the attached filing 0C8409A7-23F2-42ED-8389-3D8914C39470 is Memphis Pharmaceuticals' income statement for the six months 1 July 2025 to 31 December 2025 with a comparison-year column; the column value 1,705.93 is that six-month figure, not a three-month quarter (MPCI's financial year ends 30 June). Also a printed-anchor warning: the six-month revenue 1,705.93 does not equal Mubasher's derived calendar-2025 sum 1,675.41, so the 2025 calendar quarters need a separate fiscal-vs-calendar review.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
    "ticker": "MTIE",
    "period_end": "2024-09-30",
    "kind": "row_unusable",
    "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "ORAS",
+   "period_end": "2024-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2024-07-01 to 2024-12-31 (6 months) between the cumulative anchor 1477.40 at 2024-06-30 and 4732.30 at 2024-12-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
    "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
    "priority": 0
   },
@@ -173,93 +245,9 @@
    "priority": 0
   },
   {
-   "ticker": "AMIA",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_unusable_rows: صفوف row_usable=no جوه النافذة: 2026-09-30",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "AMOC",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_missing_quarters: أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
    "ticker": "BONY",
    "kind": "ttm_unavailable",
-   "reason_class": "unavailable_missing_quarters: أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "CIRA",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_unusable_rows: صفوف row_usable=no جوه النافذة: 2025-09-30, 2025-12-31, 2026-03-31, 2026-06-30",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "CPCI",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_missing_quarters: أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "FAIT",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_missing_quarters: أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "ISPH",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_missing_quarters: أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "LCSW",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_missing_quarters: أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "MILS",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_missing_quarters: أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "MPCI",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_missing_quarters: أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "RACC",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_missing_quarters: أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "SWDY",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_unusable_rows: صفوف row_usable=no جوه النافذة: 2025-06-30",
-   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
-   "priority": 1
-  },
-  {
-   "ticker": "__meta__",
-   "kind": "ttm_unavailable",
-   "reason_class": "unavailable_missing_quarters: أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب",
+   "reason_class": "unavailable: مفيش 4 أرباع متجاورة صالحة",
    "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
    "priority": 1
   }

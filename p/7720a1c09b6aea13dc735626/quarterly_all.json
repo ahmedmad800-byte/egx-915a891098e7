@@ -1,10 +1,10 @@
 {
  "__meta__": {
   "canonical": true,
-  "sha256": "9268aa30767b8850c18d249820530358b25a9fc943e939b06ab6fe4e41caa40e",
-  "rows": 1234,
+  "sha256": "b4a9062da162344d2100afe04f6084fc23f993a6053bfecc575a16392a273168",
+  "rows": 1235,
   "at": "2026-12-09",
-  "source_file": "quarterly_series_canonical-579e849f.csv",
+  "source_file": "quarterly_series_canonical-eb315680.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },
  "ADIB": {
@@ -4261,8 +4261,8 @@
     "quarter_label_mubasher": "2Q",
     "status": "reported",
     "column_kind": "three_months",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "the column Mubasher shows as 2026-06-30 / 2Q carries the abbreviated interim income statement for the six months 1 July 2025 to 31 December 2025 (comparative six months 1 July 2024 to 31 December 2024); it is a 6-month cumulative not a 3-month quarter and it sits about two periods after its own period end. Printed: revenue 20,735,725,812 / cost of sales 19,461,550,746 / gross 1,274,175,066 / operating 486,028,457 / net after tax 656,428,711 / owners' share 625,940,461 / NCI 30,488,250 / EPS 0.48. Unit EGP absolute (Mubasher millions). Not usable as a quarter; AMOC has no 3-month data after 2025-06-30.",
     "revenue_cumulative_to": 20735.73,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -70.13,
@@ -4294,7 +4294,7 @@
    }
   ],
   "canonical_rows": 39,
-  "canonical_unusable": 0
+  "canonical_unusable": 1
  },
  "ARCC": {
   "fiscal_year_end_month": 12,
@@ -5962,8 +5962,8 @@
     "quarter_label_mubasher": "4Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-07-01 to 2025-12-31 (6 months) between the cumulative anchor 379.27 at 2025-06-30 and 1235.54 at 2025-12-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
     "revenue_cumulative_to": 1235.54,
     "revenue_cumulative_before": 379.27,
     "depreciation_m": -5.5,
@@ -6106,7 +6106,7 @@
    }
   ],
   "canonical_rows": 6,
-  "canonical_unusable": 0
+  "canonical_unusable": 1
  },
  "CIRA": {
   "fiscal_year_end_month": 8,
@@ -9642,8 +9642,8 @@
     "quarter_label_mubasher": "1Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2022-10-01 to 2023-03-31 (6 months) between the cumulative anchor 252.10 at 2022-09-30 and 917.65 at 2023-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
     "revenue_cumulative_to": 917.65,
     "revenue_cumulative_before": 252.1,
     "depreciation_m": -11.23,
@@ -9741,8 +9741,8 @@
     "quarter_label_mubasher": "1Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2023-10-01 to 2024-03-31 (6 months) between the cumulative anchor 335.32 at 2023-09-30 and 1380.43 at 2024-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
     "revenue_cumulative_to": 1380.43,
     "revenue_cumulative_before": 335.32,
     "depreciation_m": -4.1,
@@ -9889,8 +9889,8 @@
     "quarter_label_mubasher": "2Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-01-01 to 2025-06-30 (6 months) between the cumulative anchor 1053.75 at 2024-12-31 and 3133.09 at 2025-06-30. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
     "revenue_cumulative_to": 3133.09,
     "revenue_cumulative_before": 1053.75,
     "depreciation_m": -31.65,
@@ -10070,7 +10070,7 @@
    }
   ],
   "canonical_rows": 37,
-  "canonical_unusable": 0
+  "canonical_unusable": 3
  },
  "EFID": {
   "fiscal_year_end_month": 12,
@@ -16791,8 +16791,8 @@
     "quarter_label_mubasher": "2Q",
     "status": "reported",
     "column_kind": "three_months",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "the attached filing 33B51784-3012-43D2-AB0D-90E3DD6434A6 carries statements dated 31 December 2025, not the Q2-2026 interim; the column is therefore not a Q2-2026 quarter. Its revenue 8,793.45 matches none of Mubasher's own FAIT 2025 aggregates (derived FY2025 12,874.35; 9M 9,314.46; H1 6,006.31), which points to a different basis (standalone rather than consolidated). Period unresolved; do not use.",
     "revenue_cumulative_to": 8793.45,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": null,
@@ -16853,7 +16853,7 @@
    }
   ],
   "canonical_rows": 42,
-  "canonical_unusable": 1
+  "canonical_unusable": 2
  },
  "ISPH": {
   "fiscal_year_end_month": 12,
@@ -18083,34 +18083,67 @@
     }
    },
    {
+    "period_end": "2026-03-31",
+    "months": 3,
+    "quarter_label_mubasher": "1Q",
+    "status": "derived",
+    "column_kind": "cumulative",
+    "row_usable": true,
+    "row_note": "derived from two printed columns of the same interim 8E404013 (page 6): six months ended 30 Jun 2026 minus the three-month Apr-Jun 2026 column. revenue 41,492,005,562 - 20,991,071,720 = 20,500,933,842; gross 3,332,749,479 - 1,693,185,570 = 1,639,563,909; operating 1,051,551,437 - 860,332,777 = 191,218,660; owners' net 511,299,061 - 255,363,070 = 255,935,991.",
+    "revenue_cumulative_to": 41492.01,
+    "revenue_cumulative_before": 20500.93,
+    "depreciation_m": null,
+    "disclosure_pdf": "https://ir.feedgfm.com/filecontent//8E404013-1C17-4543-8C5D-C25E46BEE15E.pdf",
+    "key_items": {
+     "revenue": {
+      "value": 20500.93,
+      "source": "canonical",
+      "cumulative_to_period": 41492.01,
+      "cumulative_before_period": 20500.93
+     },
+     "gross_profit": {
+      "value": 1639.56,
+      "source": "canonical"
+     },
+     "operating_profit": {
+      "value": 191.22,
+      "source": "canonical"
+     },
+     "net_income": {
+      "value": 255.94,
+      "source": "canonical"
+     }
+    }
+   },
+   {
     "period_end": "2026-06-30",
     "months": 3,
     "quarter_label_mubasher": "2Q",
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "Mubasher's 2026-06-30 column carries the SIX-month figures of the interim (revenue 41,492.01; net 511.30). This row uses instead the three-month column printed on page 6 of the same consolidated interim 8E404013: revenue 20,991,071,720 / gross 1,693,185,570 / operating 860,332,777 / owners' net 255,363,070 (Apr-Jun 2025 comparative: 18,000,297,847 / 1,621,125,494 / 885,573,099 / 206,926,408).",
     "revenue_cumulative_to": 41492.01,
-    "revenue_cumulative_before": 0.0,
+    "revenue_cumulative_before": 20500.93,
     "depreciation_m": -97.26,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//8E404013-1C17-4543-8C5D-C25E46BEE15E.pdf",
     "key_items": {
      "revenue": {
-      "value": 41492.01,
+      "value": 20991.07,
       "source": "disclosure",
       "cumulative_to_period": 41492.01,
-      "cumulative_before_period": 0.0
+      "cumulative_before_period": 20500.93
      },
      "gross_profit": {
-      "value": 3430.01,
+      "value": 1693.19,
       "source": "disclosure"
      },
      "operating_profit": {
-      "value": 1551.55,
+      "value": 860.33,
       "source": "disclosure"
      },
      "net_income": {
-      "value": 511.3,
+      "value": 255.36,
       "source": "disclosure"
      },
      "eps": {
@@ -18157,7 +18190,7 @@
     }
    }
   ],
-  "canonical_rows": 35,
+  "canonical_rows": 36,
   "canonical_unusable": 0
  },
  "JUFO": {
@@ -25478,8 +25511,8 @@
     "quarter_label_mubasher": "1Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-10-01 to 2026-03-31 (6 months) between the cumulative anchor 218.18 at 2025-09-30 and 1079.36 at 2026-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
     "revenue_cumulative_to": 1079.36,
     "revenue_cumulative_before": 218.18,
     "depreciation_m": -10.79,
@@ -25585,7 +25618,7 @@
    }
   ],
   "canonical_rows": 42,
-  "canonical_unusable": 0
+  "canonical_unusable": 1
  },
  "MPCI": {
   "fiscal_year_end_month": 6,
@@ -26795,8 +26828,8 @@
     "quarter_label_mubasher": "2Q",
     "status": "reported",
     "column_kind": "three_months",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "the attached filing 0C8409A7-23F2-42ED-8389-3D8914C39470 is Memphis Pharmaceuticals' income statement for the six months 1 July 2025 to 31 December 2025 with a comparison-year column; the column value 1,705.93 is that six-month figure, not a three-month quarter (MPCI's financial year ends 30 June). Also a printed-anchor warning: the six-month revenue 1,705.93 does not equal Mubasher's derived calendar-2025 sum 1,675.41, so the 2025 calendar quarters need a separate fiscal-vs-calendar review.",
     "revenue_cumulative_to": 1705.93,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -21.2,
@@ -26828,7 +26861,7 @@
    }
   ],
   "canonical_rows": 37,
-  "canonical_unusable": 1
+  "canonical_unusable": 2
  },
  "MTIE": {
   "fiscal_year_end_month": 12,
@@ -31055,8 +31088,8 @@
     "quarter_label_mubasher": "4Q",
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2024-07-01 to 2024-12-31 (6 months) between the cumulative anchor 1477.40 at 2024-06-30 and 4732.30 at 2024-12-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
     "revenue_cumulative_to": 4732.3,
     "revenue_cumulative_before": 1477.4,
     "depreciation_m": -31.4,
@@ -31347,7 +31380,7 @@
    }
   ],
   "canonical_rows": 42,
-  "canonical_unusable": 0
+  "canonical_unusable": 1
  },
  "ORWE": {
   "fiscal_year_end_month": 12,

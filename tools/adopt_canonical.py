@@ -6,11 +6,16 @@
 import csv, hashlib, json, os, sys, collections
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
-SRC = '/downloads/quarterly_series_canonical-579e849f.csv'
-EXPECTED = '9268aa30767b8850'
+SRC = '/downloads/quarterly_series_canonical-eb315680.csv'
+EXPECTED = 'b4a9062da162344d'
 
 def sha(path):
-    return hashlib.sha256(open(path, 'rb').read()).hexdigest()
+    # الملف يتقفل قبل الهاش: هاش على ملف لسه بيتكتب بيطلع صح وهو غلط
+    with open(path, 'rb') as f:
+        h = hashlib.sha256()
+        for chunk in iter(lambda: f.read(1 << 16), b''):
+            h.update(chunk)
+    return h.hexdigest()
 
 h = sha(SRC)
 if not h.startswith(EXPECTED):

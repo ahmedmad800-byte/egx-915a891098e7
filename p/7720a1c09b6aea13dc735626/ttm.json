@@ -94,15 +94,8 @@
    "periods": 6,
    "latest": "2026-09-30",
    "duplicate_periods": false,
-   "state": "ok",
-   "ttm_from": "2025-12-31",
-   "ttm_to": "2026-09-30",
-   "revenue_ttm": 1734.45,
-   "op_ttm": 4581.25,
-   "ni_ttm": 3269.13,
-   "stale_quarters": 0,
-   "stale": false,
-   "stale_note": null
+   "state": "unavailable",
+   "why": "مفيش 4 أرباع متجاورة صالحة"
   },
   "CIRA": {
    "periods": 30,
@@ -273,26 +266,26 @@
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
   },
   "ISPH": {
-   "periods": 35,
+   "periods": 36,
    "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
-   "ttm_from": "2025-03-31",
-   "ttm_to": "2025-12-31",
-   "revenue_ttm": 76597.06,
-   "op_ttm": 3768.41,
-   "ni_ttm": 951.99,
-   "prev_from": "2024-03-31",
-   "prev_to": "2024-12-31",
-   "revenue_prev": 55842.45,
-   "op_prev": 2465.51,
-   "ni_prev": 614.56,
-   "revenue_chg": 37.2,
-   "op_chg": 52.8,
-   "ni_chg": 54.9,
-   "stale_quarters": 3,
-   "stale": true,
-   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
+   "ttm_from": "2025-12-31",
+   "ttm_to": "2026-09-30",
+   "revenue_ttm": 89266.7,
+   "op_ttm": 3046.0,
+   "ni_ttm": 1200.98,
+   "prev_from": "2024-12-31",
+   "prev_to": "2025-09-30",
+   "revenue_prev": 72834.94,
+   "op_prev": 3561.8,
+   "ni_prev": 867.9,
+   "revenue_chg": 22.6,
+   "op_chg": -14.5,
+   "ni_chg": 38.4,
+   "stale_quarters": 0,
+   "stale": false,
+   "stale_note": null
   },
   "JUFO": {
    "periods": 43,
@@ -480,14 +473,6 @@
    "revenue_ttm": 7512.1,
    "op_ttm": 435.3,
    "ni_ttm": 284.5,
-   "prev_from": "2024-12-31",
-   "prev_to": "2025-09-30",
-   "revenue_prev": 5574.8,
-   "op_prev": 209.5,
-   "ni_prev": 205.0,
-   "revenue_chg": 34.8,
-   "op_chg": 107.8,
-   "ni_chg": 38.8,
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null
@@ -677,6 +662,7 @@
  },
  "counts": {
   "ok_current": 25,
-  "stale": 7
+  "stale": 6,
+  "unavailable": 1
  }
 }
