@@ -346,7 +346,7 @@
    "annual_verified": true
   },
   "FAIT": {
-   "status": "corrupt_anomalous_quarter",
+   "status": "basis_unconfirmed",
    "checks": [],
    "anomalies": [
     {
@@ -585,7 +585,7 @@
    "annual_verified": false
   },
   "MFPC": {
-   "status": "verified",
+   "status": "basis_unconfirmed",
    "checks": [
     {
      "fy": "FY2025",
@@ -671,7 +671,7 @@
    "annual_verified": false
   },
   "MPCI": {
-   "status": "corrupt_anomalous_quarter",
+   "status": "basis_unconfirmed",
    "checks": [],
    "anomalies": [
     {
@@ -791,7 +791,7 @@
    "annual_verified": false
   },
   "ORWE": {
-   "status": "internally_consistent_unverified",
+   "status": "basis_unconfirmed",
    "checks": [
     {
      "fy": "FY2025",
@@ -880,7 +880,7 @@
    "annual_verified": false
   },
   "VLMRA": {
-   "status": "internally_consistent_unverified",
+   "status": "basis_unconfirmed",
    "checks": [],
    "anomalies": [],
    "sub_reasons": [],

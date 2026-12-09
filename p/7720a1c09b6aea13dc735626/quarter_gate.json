@@ -606,5 +606,11 @@
   "net_gt_gp": "مجمل > 0 وليس بنكًا و الصافي > المجمل",
   "why": "صف مجمله سالب أو صفر أو بنك مش بيقارن؛ الحارس بيقارن أرقام موجبة بس"
  },
- "source_map_rule": "صف disclosure_rebuilt بيتحسب موروثًا من مبرشر مش إفصاحًا. الإفصاح الحقيقي = صفوف disclosure بس."
+ "source_map_rule": "صف disclosure_rebuilt بيتحسب موروثًا من مبرشر مش إفصاحًا. الإفصاح الحقيقي = صفوف disclosure بس.",
+ "column_kind_rule": {
+  "rule": "كل عمود في المصدر بيتوصف صريح: cumulative · three_months · standalone · annual · period_unknown. الفترة متتخمّنش من شكل التاريخ.",
+  "priority": "الربع المطبوع (three_months) بياخد أولوية على أي مشتق، والمشتق مبيتحسبش أصلاً لو المطبوع موجود.",
+  "no_mixing": "عمود standalone ميتخلطش مع تراكمي في نفس السنة المالية — السنة بتتوسم basis_mixed ومبتتقارنش على سنة واحدة.",
+  "fiscal_year": "كل حساب تراكمي بيمشي على حدود السنة المالية للشركة (fiscal_year_end_month) مش التقويم."
+ }
 }

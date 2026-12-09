@@ -31,6 +31,8 @@ def contaminate(data):
                 cb, ct = num(a.get('cumulative_before_period')), num(a.get('cumulative_to_period'))
                 if bad_from is None and cb is not None and ct is not None and ct < cb:
                     bad_from = p['period_end']
+                    p['column_kind'] = 'standalone'
+                    p['column_note'] = 'العمود ده مش تراكمي على نفس الأساس — الربع اللي بعده بينتفخ فورًا، وده توقيع عمود standalone/فترة بطول مختلف'
                 if bad_from is None:
                     continue
                 if p['period_end'] < bad_from:
@@ -41,6 +43,7 @@ def contaminate(data):
                     stats['reported_kept'] += 1
                     continue
                 if p.get('status') in ('derived', 'derived_partial'):
+                    p.setdefault('column_kind', 'period_unknown')
                     p['status'] = 'unavailable'
                     p['unavailable_reason'] = 'تراكمي غير موثوق — التلوث بدأ من %s' % bad_from
                     p['contaminated_from'] = bad_from
@@ -53,6 +56,40 @@ def contaminate(data):
                     removed.append((t, p['period_end'], bad_from))
                 elif p.get('status') == 'unavailable':
                     p.setdefault('contaminated_from', bad_from)
+    # column_kind لكل صف: المطبوع 3 شهور أولوية، والمشتق تراكمي، والسنوي سنوي
+    kinds = collections.Counter()
+    for t, o in data.items():
+        for p in (o.get('periods') or []):
+            if p.get('column_kind') is None:
+                if p.get('months') == 12 or p.get('status') == 'annual_not_quarter':
+                    p['column_kind'] = 'annual'
+                elif p.get('status') == 'reported':
+                    p['column_kind'] = 'three_months'
+                elif p.get('status') in ('derived', 'derived_partial'):
+                    p['column_kind'] = 'cumulative'
+                elif p.get('status') == 'unavailable':
+                    p['column_kind'] = 'period_unknown'
+                else:
+                    p['column_kind'] = 'period_unknown'
+            kinds[p['column_kind']] += 1
+    print('column_kind:', dict(kinds))
+    # التحقق: ممنوع خلط standalone مع cumulative في نفس السنة المالية
+    mixed = []
+    for t, o in data.items():
+        by = collections.defaultdict(list)
+        for p in (o.get('periods') or []):
+            if p.get('months') == 3:
+                by[p.get('fiscal_year') or str(p['period_end'])[:4]].append(p)
+        for fy, plist in by.items():
+            ks = set(x.get('column_kind') for x in plist)
+            if 'standalone' in ks and 'cumulative' in ks:
+                mixed.append((t, fy, sorted(ks)))
+                for x in plist:
+                    x['basis_mixed'] = True
+                    x['basis_mixed_note'] = 'السنة فيها عمود standalone وعمود تراكمي — الأساسين مختلطين فمفيش مقارنة على سنة واحدة'
+    print('MIXED fiscal years:', len(mixed))
+    for m in mixed:
+        print('  ', m[0], m[1], m[2])
     print('contamination: quarters removed', stats['quarter_removed'], '· reported kept inside the window', stats['reported_kept'])
     per = collections.Counter((r[0], r[2]) for r in removed)
     for k, v in sorted(per.items()):

@@ -167,7 +167,7 @@ def main():
         _annual_clean = bool(res) and all(r['state'] in ('match', 'explained') for r in res)
         if t in (G.get('not_verifiable_by_design') or {}).get('tickers', []):
             st = 'not_verifiable_by_design'
-        elif t in (G.get('basis_unconfirmed') or {}).get('tickers', []):
+        elif t in (G.get('basis_unconfirmed') or {}).get('tickers', []) or any(p.get('basis_mixed') for p in ps):
             st = 'basis_unconfirmed'
         elif o.get('series_invalid') or t in G.get('excluded', {}):
             st = 'unverified_incomplete'
