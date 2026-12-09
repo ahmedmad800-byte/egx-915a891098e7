@@ -18,6 +18,15 @@ NONQ = PB['rows']
 # صف صافيه أكبر من إيراده مقبول لو البنود مفسّرة من المطبوع بند بند؛ وغير كده مرفوض.
 NR = json.load(open(os.path.join(BASE, 'non_recurring.json'), encoding='utf-8'))
 NRROWS = set(NR['rows'].keys())
+# تصنيف تالت: بند متكرر مش من التشغيل (BONY — أرباح تقييم عقاري) ⇒ الصف مقبول ومعلّم،
+# وممنوع يتسمى استثنائي وممنوع يتعرض كربح تشغيلي.
+_RECUR = (NR.get('recurring_non_operating') or {}).get('tickers') or {}
+RECURROWS = set()
+for _t, _v in _RECUR.items():
+    for _pe in (_v.get('rows') or {}):
+        RECURROWS.add(str(_t) + '|' + str(_pe))
+# نافذة «12 شهر — نصّان مطبوعان» (قرار 9 ديسمبر 2026): بديل عن TTM لما تغيير السنة المالية يقطع السلسلة الربعية.
+HW = json.load(open(os.path.join(BASE, 'halves_window.json'), encoding='utf-8'))
 # البنوك (قرار 9 ديسمبر 2026): مفيش عندها «ربح تشغيلي» أصلًا — قائمتها عائد وتكلفة أوعية ومصروفات.
 # النافذة بتتقدم على صافي دخل العائد (gross_profit عند مبرشر) والصافي، والهامش التشغيلي «غير منطبق».
 _MK = json.load(open(os.path.join(BASE, 'market.json'), encoding='utf-8'))
@@ -65,7 +74,8 @@ def ok_row(p, T=None):
             return False
     elif _rv is not None and _ni is not None and _rv > 0 and _ni > _rv:
         # استثناء موثّق: البنود مفسّرة من المطبوع برقمها ⇒ الصف مقبول ومعلّم
-        return (str(T) + '|' + str(p.get('period_end'))) in NRROWS
+        _k = str(T) + '|' + str(p.get('period_end'))
+        return _k in NRROWS or _k in RECURROWS
     return True
 
 def months_between(a, b):
@@ -144,11 +154,44 @@ for t, o in Q.items():
     rec['stale_note'] = 'آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص' if gap_quarters >= 1 else None
     counts['stale' if rec['stale'] else 'ok_current'] += 1
     out['tickers'][t] = rec
-out['counts'] = dict(counts)
+# ===== نافذة النصّين المطبوعين: نوع نافذة مختلف، ومينفعش يختلط مع نوافذ الأرباع =====
+for t, h in HW['tickers'].items():
+    rec = out['tickers'].get(t)
+    if rec is None:
+        continue
+    rec.update({'window_type': 'two_printed_halves', 'state': 'ok', 'stale': False, 'stale_quarters': 0,
+                'stale_note': None,
+                'ttm_from': h['from'], 'ttm_to': h['to'], 'months': h['months'], 'basis': h['basis'],
+                'revenue_ttm': h['totals']['revenue'], 'ni_ttm': h['totals']['ni_attributable'],
+                'op_line': 'operating_profit', 'op_ttm': h['totals']['operating_profit'],
+                'halves': [{'label': x['label'], 'from': x['from'], 'to': x['to'], 'months': x['months']} for x in h['halves']],
+                'window_label': '12 شهر من نصّين مطبوعين (مش أرباع)',
+                'rev_chg': None, 'ni_chg': None, 'op_chg': None,
+                'chg_why': 'مفيش 12 شهر سابق على نفس النوع — مفيش نسبة تغيير',
+                'nonrec_rows': [], 'nonrec_prev': [], 'revenue_trap': h['revenue_trap'], 'card': h['card']})
+for t, rec in out['tickers'].items():
+    rec.setdefault('window_type', 'ttm_quarters')
+# العدّاد: تلات خانات، وبعدين تفصيل بالنوع عشان النوعين ما يختلطوش
+_cur = sorted(t for t, r in out['tickers'].items() if r.get('state') == 'ok' and not r.get('stale'))
+_st = sorted((t, r.get('stale_quarters')) for t, r in out['tickers'].items() if r.get('state') == 'ok' and r.get('stale'))
+_na = sorted(t for t, r in out['tickers'].items() if r.get('state') != 'ok')
+_by = {}
+for t, r in out['tickers'].items():
+    wt = r.get('window_type')
+    b = _by.setdefault(wt, {'current': [], 'stale': [], 'no_window': []})
+    if r.get('state') != 'ok':
+        b['no_window'].append(t)
+    elif r.get('stale'):
+        b['stale'].append(t)
+    else:
+        b['current'].append(t)
+out['counts'] = {'ok_current': len(_cur), 'stale': len(_st), 'unavailable': len(_na)}
 out['period_basis_rule'] = 'صف أساسه ≠ 3m (6m/12m/2q) ممنوع جوّه نافذة TTM حتى لو مطبوع وسليم — period_basis.json'
 # فحص: مفيش نافذة TTM ولا نافذة مقارنة فيها صف مش ربع
 bad = []
 for t, rec in out['tickers'].items():
+    if rec.get('window_type') != 'ttm_quarters':
+        continue  # نافذة النصّين مش نافذة أرباع، وممنوعة تتحاكم بقاعدة الأرباع
     for k in ('ttm_from', 'ttm_to', 'prev_from', 'prev_to'):
         pe = rec.get(k)
         if pe and (str(t) + '|' + str(pe)) in NONQ:
@@ -168,7 +211,7 @@ for t, o in Q.items():
         _hit = (_rv is not None and _ni is not None and _rv > 0 and _ni > _rv and t not in BANKS)
         if key in NRROWS and not ok_row(p, t):
             _doc_missing.append(key)
-        if _hit and key not in NRROWS and ok_row(p, t):
+        if _hit and key not in NRROWS and key not in RECURROWS and ok_row(p, t):
             _undoc_pass.append(key)
 if _doc_missing:
     raise SystemExit('FAIL: صف موثّق غير متكرر ومش مقبول: %r' % (_doc_missing,))
@@ -176,6 +219,7 @@ if _undoc_pass:
     raise SystemExit('FAIL: صف «صافي > إيراد» من غير توثيق وعدّى الحارس: %r' % (_undoc_pass,))
 out['nonrec_rule'] = NR['rule']
 out['nonrec_documented'] = sorted(NRROWS)
+out['recurring_non_operating_documented'] = sorted(RECURROWS)
 out['nonrec_rejected_undocumented'] = NR['rejected_undocumented']
 # فحص: مفيش إيراد سالب ولا صفر دخل أي نافذة
 neg = []
@@ -195,7 +239,12 @@ _st = sorted((t, r.get('stale_quarters')) for t, r in out['tickers'].items() if 
 _na = sorted(t for t, r in out['tickers'].items() if r.get('state') != 'ok')
 out['counter'] = {'current': len(_cur), 'stale': len(_st), 'no_window': len(_na),
                   'current_list': _cur, 'stale_list': _st, 'no_window_list': _na,
-                  'rule': 'حديث = نافذة 4 أرباع متجاورة تنتهي عند أحدث عمود مطبوع. قديم = نافذة تنتهي قبل كده بعدد أعمدة مطبوعة أحدث.'}
+                  'by_window_type': {k: {'current': sorted(v['current']), 'stale': sorted(x[0] for x in v['stale']),
+                                         'no_window': sorted(v['no_window'])} for k, v in _by.items()},
+                  'halves_list': sorted(t for t, r in out['tickers'].items() if r.get('window_type') == 'two_printed_halves'),
+                  'rule': ('حديث = نافذة تنتهي عند أحدث عمود مطبوع. قديم = نافذة تنتهي قبل كده بعدد أعمدة مطبوعة أحدث. '
+                           'نوعان منفصلان: ttm_quarters (4 أرباع متجاورة) وtwo_printed_halves (12 شهر من نصّين مطبوعين) — '
+                           'ومينفعش يتجمعوا في خانة واحدة.')}
 json.dump(out, open(os.path.join(BASE, 'ttm.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for t in ('LCSW', 'POUL', 'CIRA', 'MFPC'):
     print(t, json.dumps({k: v for k, v in out['tickers'][t].items() if k != 'annual_mismatch'}, ensure_ascii=False))

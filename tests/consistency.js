@@ -118,8 +118,8 @@ ok('19 the documented non-recurring row closes to the printed net income and is 
   const ttm=JSON.parse(require('fs').readFileSync(B+'ttm.json','utf8'));
   return Math.abs(calc-r.ni_printed)<0.05&&r.ni_printed>r.revenue_printed
     &&Math.abs(r.core_m-7850.98)<0.005&&Math.abs(r.ni_ex_nonrec+202.77)<0.005
-    &&!!nr.rows['MFPC|2024-03-31'].reason&&Object.keys(nr.rows).length===1
-    &&ttm.nonrec_documented.join(',')==='MFPC|2024-03-31';
+    &&!!nr.rows['MFPC|2024-03-31'].reason&&Object.keys(nr.rows).length===2
+    &&ttm.nonrec_documented.join(',')==='MFPC|2024-03-31,MFPC|2026-03-31';
 })(),'nonrec row');
 ok('20 undocumented net>revenue rows stay rejected (BONY, AMIA) and no window uses them',(function(){
   const B='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/';
@@ -127,16 +127,55 @@ ok('20 undocumented net>revenue rows stay rejected (BONY, AMIA) and no window us
   const ttm=JSON.parse(require('fs').readFileSync(B+'ttm.json','utf8'));
   const tk=nr.rejected_undocumented.map(x=>x.ticker).filter((v,i,a)=>a.indexOf(v)===i).sort().join(',');
   const bony=ttm.tickers.BONY;
-  return tk==='AMIA,BONY'&&nr.rejected_undocumented.length===6
-    &&(!bony||bony.state==='unavailable')&&ttm.counter.current===25&&ttm.counter.stale===6&&ttm.counter.no_window===1;
+  /* 9 ديسمبر 2026: BONY طلعت بياناتها سليمة وبندها متكرر غير تشغيلي، فبقت مقبولة ومعلّمة —
+     المرفوض بلا تفسير بقى AMIA 2019-09-30 (عمود فاسد) بس. */
+  return tk==='AMIA'&&nr.rejected_undocumented.length===1
+    &&!!nr.recurring_non_operating.tickers.BONY
+    &&(!bony||bony.state==='unavailable')&&ttm.counter.current===26&&ttm.counter.stale===5&&ttm.counter.no_window===1
+    &&ttm.counter.by_window_type.ttm_quarters.current.length===25
+    &&ttm.counter.by_window_type.two_printed_halves.current.join(',')==='AMOC';
 })(),'undocumented rows');
+/* 22-24 (قرار 9 ديسمبر 2026): نافذة النصّين المطبوعين لـAMOC + السنة المالية بالتاريخ الساري + BONY */
+ok('22 AMOC is a 12-month two-printed-halves window, not a TTM quarter window',(function(){
+  const B='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/';
+  const h=JSON.parse(require('fs').readFileSync(B+'halves_window.json','utf8')).tickers.AMOC;
+  const t=JSON.parse(require('fs').readFileSync(B+'ttm.json','utf8')).tickers.AMOC;
+  const hs=h.halves;
+  const cont=hs[0].to&&hs[1].from&&(new Date(hs[1].from)-new Date(hs[0].to))/864e5===1;
+  return h.window_type==='two_printed_halves'&&h.months===12&&hs.length===2&&hs.every(x=>x.months===6)&&cont
+    &&Math.abs(h.totals.revenue-46958.76)<0.005&&Math.abs(h.totals.ni_attributable-2507.89)<0.005
+    &&Math.abs(h.totals.operating_profit-2942.27)<0.005
+    &&t.window_type==='two_printed_halves'&&t.state==='ok'&&t.stale===false
+    &&t.ttm_from==='2025-07-01'&&t.ttm_to==='2026-06-30';
+})(),'AMOC halves');
+ok('23 fiscal year is effective-dated: AMOC is June before 2025-07-01 and December after',(function(){
+  const B='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/';
+  const f=JSON.parse(require('fs').readFileSync(B+'fiscal_year_ends.json','utf8')).tickers.AMOC;
+  const at=d=>{let m=f.ends[0];f.ends.forEach(e=>{if(!e.from||e.from<=d)m=e});return m.month};
+  return f.changes===true&&f.ends.length===2&&at('2025-03-31')===6&&at('2025-06-30')===6&&at('2026-03-31')===12
+    &&f.transition.from==='2025-07-01'&&f.transition.to==='2025-12-31'&&f.transition.months===6
+    &&f.card.length>=2&&f.window_type==='two_printed_halves';
+})(),'fiscal year effective date');
+ok('24 BONY is documented as recurring non-operating, not inconsistent data',(function(){
+  const B='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/';
+  const nr=JSON.parse(require('fs').readFileSync(B+'non_recurring.json','utf8'));
+  const b=nr.recurring_non_operating.tickers.BONY;
+  const h=b.halves['2026-H1'];
+  return !!b&&Math.abs(h.reval-1255.44)<0.005&&Math.abs(b.share_of_pretax_pct-88.5)<0.2
+    &&Math.abs((b.quarters['2026-03-31']+b.quarters['2026-06-30'])-h.reval)<0.02
+    &&Math.abs((b.quarters['2025-03-31']+b.quarters['2025-06-30'])-b.halves['2025-H1'].reval)<0.02;
+})(),'BONY recurring non-operating');
 ok('21 the non-recurring flag follows the row: MFPC window does not contain 2024-03-31 and says so',(function(){
   const B='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/';
   const ttm=JSON.parse(require('fs').readFileSync(B+'ttm.json','utf8'));
   const m=ttm.tickers.MFPC;
   if(!m||m.state!=='ok')return false;
   if(m.ttm_from!=='2025-12-31'||m.ttm_to!=='2026-09-30')return false;
-  if((m.nonrec_rows||[]).length||(m.nonrec_prev||[]).length)return false;
+  /* 9 ديسمبر 2026: ربع 2026-03-31 اتوثّق (فروق عملة +1,997.65) وبقى جوه نافذة TTM ⇒ لازم يكون متوسم،
+     وربع 2024-03-31 بره النافذة فمش متوسم. */
+  if((m.nonrec_rows||[]).join(',')!=='2026-03-31')return false;
+  if((m.nonrec_prev||[]).length)return false;
+  if(!m.nonrec_note)return false;
   /* أي صف موثّق لازم يكون متوسم لو دخل نافذة، وأي صف مش ربع ممنوع يدخل */
   return Object.keys(ttm.tickers).every(t=>{const r=ttm.tickers[t];
     const w=[r.ttm_from,r.ttm_to,r.prev_from,r.prev_to].filter(Boolean);

@@ -26,7 +26,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "AMIA": {
    "periods": 42,
@@ -51,32 +52,63 @@
    "nonrec_prev": [],
    "stale_quarters": 1,
    "stale": true,
-   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
+   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
+   "window_type": "ttm_quarters"
   },
   "AMOC": {
    "periods": 38,
    "latest": "2026-06-30",
    "duplicate_periods": false,
    "state": "ok",
-   "ttm_from": "2024-09-30",
-   "ttm_to": "2025-06-30",
+   "ttm_from": "2025-07-01",
+   "ttm_to": "2026-06-30",
    "op_line": "operating_profit",
-   "revenue_ttm": 37622.6,
-   "ni_ttm": 1488.52,
-   "op_ttm": 1422.81,
+   "revenue_ttm": 46958.76,
+   "ni_ttm": 2507.89,
+   "op_ttm": 2942.27,
    "prev_from": "2023-09-30",
    "prev_to": "2024-06-30",
    "revenue_prev": 33767.84,
    "ni_prev": 1699.15,
    "op_prev": 2753.55,
    "revenue_chg": 11.4,
-   "op_chg": -48.3,
-   "ni_chg": -12.4,
+   "op_chg": null,
+   "ni_chg": null,
    "nonrec_rows": [],
    "nonrec_prev": [],
-   "stale_quarters": 1,
-   "stale": true,
-   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
+   "stale_quarters": 0,
+   "stale": false,
+   "stale_note": null,
+   "window_type": "two_printed_halves",
+   "months": 12,
+   "basis": "صافي نصيب الأغلبية",
+   "halves": [
+    {
+     "label": "الفترة الانتقالية (1 يوليو – 31 ديسمبر 2025)",
+     "from": "2025-07-01",
+     "to": "2025-12-31",
+     "months": 6
+    },
+    {
+     "label": "النصف الأول 2026 (1 يناير – 30 يونيو 2026)",
+     "from": "2026-01-01",
+     "to": "2026-06-30",
+     "months": 6
+    }
+   ],
+   "window_label": "12 شهر من نصّين مطبوعين (مش أرباع)",
+   "rev_chg": null,
+   "chg_why": "مفيش 12 شهر سابق على نفس النوع — مفيش نسبة تغيير",
+   "revenue_trap": {
+    "rev_gap_pct": 26.5,
+    "gross_gap_pct": 155.8,
+    "note": "الإيراد مش دليل كافي لوحده — الفرق 26.5%؛ اللي بيفرّق الفترتين المجمل (3,258.95 مقابل 1,274.18، فرق 155.8%) وصافي الأغلبية (1,881.95 مقابل 625.94)."
+   },
+   "card": [
+    "السنة المالية اتغيرت من 30 يونيو لـ31 ديسمبر بموافقة البورصة. الفترة 1/7/2025 – 31/12/2025 انتقالية.",
+    "الأرقام دي 12 شهر من نصّين مطبوعين (يوليو 2025 – يونيو 2026)، مش أرباع TTM.",
+    "الأساس واحد في النصّين: صافي نصيب الأغلبية."
+   ]
   },
   "ARCC": {
    "periods": 42,
@@ -101,14 +133,16 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "BONY": {
    "periods": 5,
    "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "unavailable",
-   "why": "مفيش 4 أرباع متجاورة صالحة"
+   "why": "مفيش 4 أرباع متجاورة صالحة",
+   "window_type": "ttm_quarters"
   },
   "CIRA": {
    "periods": 30,
@@ -133,7 +167,8 @@
    "nonrec_prev": [],
    "stale_quarters": 4,
    "stale": true,
-   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
+   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
+   "window_type": "ttm_quarters"
   },
   "CLHO": {
    "periods": 43,
@@ -158,7 +193,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "CPCI": {
    "periods": 34,
@@ -175,7 +211,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "EFID": {
    "periods": 43,
@@ -200,7 +237,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "EFIH": {
    "periods": 21,
@@ -225,7 +263,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "EGAL": {
    "periods": 42,
@@ -250,7 +289,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "ETEL": {
    "periods": 43,
@@ -275,7 +315,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "FAIT": {
    "periods": 43,
@@ -301,7 +342,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "ISPH": {
    "periods": 36,
@@ -326,7 +368,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "JUFO": {
    "periods": 43,
@@ -351,7 +394,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "LCSW": {
    "periods": 39,
@@ -376,7 +420,8 @@
    "nonrec_prev": [],
    "stale_quarters": 1,
    "stale": true,
-   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
+   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
+   "window_type": "ttm_quarters"
   },
   "MCQE": {
    "periods": 43,
@@ -401,7 +446,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "MFPC": {
    "periods": 40,
@@ -422,11 +468,18 @@
    "revenue_chg": 41.6,
    "op_chg": 42.4,
    "ni_chg": 37.9,
-   "nonrec_rows": [],
+   "nonrec_rows": [
+    "2026-03-31"
+   ],
    "nonrec_prev": [],
+   "nonrec_note": "فيه بند غير متكرر جوه النافذة — النمو مش تشغيلي",
+   "nonrec_why": [
+    "Q1-2026: صافي 5,279.93 مليون مقابل ربح تشغيلي مطبوع 4,156.07 مليون، والفرق +1,997.65 صافي أرباح فروق ترجمة أرصدة بعملات أجنبية في ربع واحد. بدون فروق العملة الصافي 3,282.28 مليون."
+   ],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "MILS": {
    "periods": 41,
@@ -451,7 +504,8 @@
    "nonrec_prev": [],
    "stale_quarters": 3,
    "stale": true,
-   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
+   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
+   "window_type": "ttm_quarters"
   },
   "MPCI": {
    "periods": 36,
@@ -476,7 +530,8 @@
    "nonrec_prev": [],
    "stale_quarters": 1,
    "stale": true,
-   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص"
+   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
+   "window_type": "ttm_quarters"
   },
   "MTIE": {
    "periods": 39,
@@ -493,7 +548,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "OLFI": {
    "periods": 40,
@@ -518,7 +574,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "ORAS": {
    "periods": 41,
@@ -535,7 +592,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "ORWE": {
    "periods": 41,
@@ -560,7 +618,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "PHDC": {
    "periods": 42,
@@ -585,7 +644,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "POUL": {
    "periods": 42,
@@ -610,7 +670,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "RACC": {
    "periods": 38,
@@ -627,7 +688,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "RMDA": {
    "periods": 28,
@@ -652,7 +714,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "SAUD": {
    "periods": 42,
@@ -678,7 +741,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "SWDY": {
    "periods": 43,
@@ -695,7 +759,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "TMGH": {
    "periods": 43,
@@ -720,7 +785,8 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   },
   "VLMRA": {
    "periods": 42,
@@ -745,18 +811,26 @@
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
-   "stale_note": null
+   "stale_note": null,
+   "window_type": "ttm_quarters"
   }
  },
  "counts": {
-  "ok_current": 25,
-  "stale": 6,
+  "ok_current": 26,
+  "stale": 5,
   "unavailable": 1
  },
  "period_basis_rule": "صف أساسه ≠ 3m (6m/12m/2q) ممنوع جوّه نافذة TTM حتى لو مطبوع وسليم — period_basis.json",
  "nonrec_rule": "صف فيه صافي ربح أكبر من الإيراد: مقبول ومعلّم non_recurring لو البنود مفسّرة من المطبوع بند بند وبتجمّع للصافي؛ ومرفوض لو مفيش تفسير موثّق. الوسم بيتبع الصف نفسه، والنمو اللي بيستخدمه ممنوع يتعرض كنمو تشغيلي.",
  "nonrec_documented": [
-  "MFPC|2024-03-31"
+  "MFPC|2024-03-31",
+  "MFPC|2026-03-31"
+ ],
+ "recurring_non_operating_documented": [
+  "BONY|2025-03-31",
+  "BONY|2025-06-30",
+  "BONY|2026-03-31",
+  "BONY|2026-06-30"
  ],
  "nonrec_rejected_undocumented": [
   {
@@ -764,44 +838,15 @@
    "period_end": "2019-09-30",
    "revenue": 13.45,
    "net_income": 16.01
-  },
-  {
-   "ticker": "BONY",
-   "period_end": "2025-03-31",
-   "revenue": 179.86,
-   "net_income": 417.05
-  },
-  {
-   "ticker": "BONY",
-   "period_end": "2025-06-30",
-   "revenue": 199.41,
-   "net_income": 608.83
-  },
-  {
-   "ticker": "BONY",
-   "period_end": "2025-12-31",
-   "revenue": 856.27,
-   "net_income": 2001.36
-  },
-  {
-   "ticker": "BONY",
-   "period_end": "2026-03-31",
-   "revenue": 370.41,
-   "net_income": 593.35
-  },
-  {
-   "ticker": "BONY",
-   "period_end": "2026-06-30",
-   "revenue": 234.88,
-   "net_income": 448.89
   }
  ],
  "counter": {
-  "current": 25,
-  "stale": 6,
+  "current": 26,
+  "stale": 5,
   "no_window": 1,
   "current_list": [
    "ADIB",
+   "AMOC",
    "ARCC",
    "CLHO",
    "CPCI",
@@ -833,10 +878,6 @@
     1
    ],
    [
-    "AMOC",
-    1
-   ],
-   [
     "CIRA",
     4
    ],
@@ -856,6 +897,57 @@
   "no_window_list": [
    "BONY"
   ],
-  "rule": "حديث = نافذة 4 أرباع متجاورة تنتهي عند أحدث عمود مطبوع. قديم = نافذة تنتهي قبل كده بعدد أعمدة مطبوعة أحدث."
+  "by_window_type": {
+   "ttm_quarters": {
+    "current": [
+     "ADIB",
+     "ARCC",
+     "CLHO",
+     "CPCI",
+     "EFID",
+     "EFIH",
+     "EGAL",
+     "ETEL",
+     "FAIT",
+     "ISPH",
+     "JUFO",
+     "MCQE",
+     "MFPC",
+     "MTIE",
+     "OLFI",
+     "ORAS",
+     "ORWE",
+     "PHDC",
+     "POUL",
+     "RACC",
+     "RMDA",
+     "SAUD",
+     "SWDY",
+     "TMGH",
+     "VLMRA"
+    ],
+    "stale": [
+     "A",
+     "C",
+     "L",
+     "M",
+     "M"
+    ],
+    "no_window": [
+     "BONY"
+    ]
+   },
+   "two_printed_halves": {
+    "current": [
+     "AMOC"
+    ],
+    "stale": [],
+    "no_window": []
+   }
+  },
+  "halves_list": [
+   "AMOC"
+  ],
+  "rule": "حديث = نافذة تنتهي عند أحدث عمود مطبوع. قديم = نافذة تنتهي قبل كده بعدد أعمدة مطبوعة أحدث. نوعان منفصلان: ttm_quarters (4 أرباع متجاورة) وtwo_printed_halves (12 شهر من نصّين مطبوعين) — ومينفعش يتجمعوا في خانة واحدة."
  }
 }

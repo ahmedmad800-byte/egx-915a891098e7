@@ -2,708 +2,308 @@
  "at": "2026-12-09",
  "rule": "نقطة هبوط التراكمي = رأس السنة المالية. مفيش هبوط ⇒ التراكمي مش على سنة مالية.",
  "tickers": {
-  "SAUD": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
-  },
-  "PHDC": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
-  },
-  "CLHO": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
-  },
-  "CIRA": {
-   "strength": "within_interval",
-   "inferred_fy_end_month": 6,
-   "stored_fy_end_month": 8,
-   "stored_source": "من الإفصاح — سنة CIRA المالية تنتهي 31 أغسطس؛ تواريخ مبرشر مزحزحة شهر",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-06-30",
-     "at": "2023-12-31"
-    },
-    {
-     "after": "2024-06-30",
-     "at": "2024-12-31"
-    },
-    {
-     "after": "2025-06-30",
-     "at": "2025-12-31"
-    }
-   ],
-   "resets_count": 6
-  },
-  "ISPH": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-09-30"
-    }
-   ],
-   "resets_count": 8
-  },
-  "POUL": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
+  "__meta__": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": null,
+   "stored_source": "",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "ADIB": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
-  },
-  "JUFO": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "AMIA": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "AMOC": {
-   "strength": "within_interval",
-   "inferred_fy_end_month": 6,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "إفصاح AMOC: ميزان 31/12/2025 ص6 وقائمة دخل يناير–سبتمبر ص8",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2022-06-30",
-     "at": "2022-12-31"
-    },
-    {
-     "after": "2023-06-30",
-     "at": "2023-12-31"
-    },
-    {
-     "after": "2024-06-30",
-     "at": "2024-12-31"
-    }
-   ],
-   "resets_count": 8
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "ARCC": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "BONY": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 1
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "CIRA": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 8,
+   "stored_source": "من الإفصاح — سنة CIRA المالية تنتهي 31 أغسطس؛ تواريخ مبرشر مزحزحة شهر",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "CLHO": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "CPCI": {
-   "strength": "exact",
-   "inferred_fy_end_month": 6,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 6,
    "stored_source": "memory: egx-watchlist (June for CPCI, AMOC, MILS, EGAL; CIRA August)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2022-06-30",
-     "at": "2023-03-31"
-    },
-    {
-     "after": "2024-06-30",
-     "at": "2024-12-31"
-    },
-    {
-     "after": "2025-06-30",
-     "at": "2025-12-31"
-    }
-   ],
-   "resets_count": 7
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "EFID": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "EFIH": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 4
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "EGAL": {
-   "strength": "exact",
-   "inferred_fy_end_month": 6,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 6,
    "stored_source": "memory: egx-watchlist (June for CPCI, AMOC, MILS, EGAL; CIRA August)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-06-30",
-     "at": "2023-12-31"
-    },
-    {
-     "after": "2024-06-30",
-     "at": "2024-12-31"
-    },
-    {
-     "after": "2025-06-30",
-     "at": "2025-12-31"
-    }
-   ],
-   "resets_count": 9
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "ETEL": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "FAIT": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2020-12-31",
-     "at": "2021-06-30"
-    },
-    {
-     "after": "2021-12-31",
-     "at": "2022-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    }
-   ],
-   "resets_count": 8
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "ISPH": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "JUFO": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "LCSW": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2022-12-31",
-     "at": "2023-06-30"
-    },
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    }
-   ],
-   "resets_count": 9
-  },
-  "MFPC": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-09-30",
-     "at": "2023-12-31"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 9
-  },
-  "MILS": {
-   "strength": "exact",
-   "inferred_fy_end_month": 6,
-   "stored_fy_end_month": 6,
-   "stored_source": "memory: egx-watchlist (June for CPCI, AMOC, MILS, EGAL; CIRA August)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-06-30",
-     "at": "2023-12-31"
-    },
-    {
-     "after": "2024-06-30",
-     "at": "2024-12-31"
-    },
-    {
-     "after": "2025-06-30",
-     "at": "2026-03-31"
-    }
-   ],
-   "resets_count": 9
-  },
-  "MTIE": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-09-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 9
-  },
-  "OLFI": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 9
-  },
-  "ORAS": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
-  },
-  "ORWE": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
-   "stored_fy_end_month": 12,
-   "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "MCQE": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "MFPC": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "MILS": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 6,
+   "stored_source": "memory: egx-watchlist (June for CPCI, AMOC, MILS, EGAL; CIRA August)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "MPCI": {
-   "strength": "within_interval",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 6,
    "stored_source": "عمود المقارن 30/6/2024 في قائمة المركز المالي — السنة 1 يوليو–30 يونيو",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2022-12-31",
-     "at": "2023-06-30"
-    },
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    }
-   ],
-   "resets_count": 9
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "MTIE": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "OLFI": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "ORAS": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "ORWE": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "PHDC": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "POUL": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "RACC": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-09-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 9
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "RMDA": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 7
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "SAUD": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "SWDY": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "TMGH": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 10
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   },
   "VLMRA": {
-   "strength": "exact",
-   "inferred_fy_end_month": 12,
+   "strength": null,
+   "inferred_fy_end_month": null,
    "stored_fy_end_month": 12,
    "stored_source": "assumed December (not confirmed from a filing)",
-   "class": "confirmed_from_series",
-   "resets": [
-    {
-     "after": "2023-12-31",
-     "at": "2024-06-30"
-    },
-    {
-     "after": "2024-12-31",
-     "at": "2025-06-30"
-    },
-    {
-     "after": "2025-12-31",
-     "at": "2026-06-30"
-    }
-   ],
-   "resets_count": 11
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
   }
  },
  "counts": {
-  "confirmed_from_series": 32
+  "no_cumulative_series": 33
  },
  "strength": {
-  "exact": 29,
-  "within_interval": 3
+  "null": 33
  }
 }

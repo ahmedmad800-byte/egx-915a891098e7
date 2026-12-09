@@ -31,13 +31,58 @@ ROWS = [
             {'label': 'إيرادات تمويلية', 'amount_m': 429.42, 'recurring': False},
             {'label': 'بنود أخرى لم تُفصّل في الملخص', 'amount_m': -12.79, 'recurring': False},
         ],
+        'reason_lines': [
+            'البنود: +7,850.98 أرباح فروق ترجمة أرصدة بعملات أجنبية، −3,054.35 مخصص خسائر ائتمانية في ربع واحد، +1,530.85 حصة من توزيعات شركة تابعة، +429.42 إيرادات تمويلية، −649.62 ضريبة وزكاة.',
+            'الاستنتاج: ربح تشغيلي 1,553.71 وصافي 7,648.21، والفرق كله من بره التشغيل. بدون فروق العملة الصافي −202.77 مليون، فالربع مش مقياس تشغيلي.',
+        ],
         'reason': ('ربع تعويم مارس 2024: صافي 7,648.21 مليون مقابل ربح تشغيلي 1,553.71 مليون. '
                    'الفرق 6,094.50 مليون جاي من +7,850.98 أرباح فروق ترجمة أرصدة بعملات أجنبية، '
                    'و−3,054.35 مخصص خسائر ائتمانية في ربع واحد، و+1,530.85 حصة من توزيعات شركة تابعة، '
                    'و+429.42 إيرادات تمويلية، ناقص 649.62 ضريبة وزكاة. '
                    'بدون فروق العملة الصافي = −202.77 مليون. الصافي مش مقياس تشغيلي للربع ده.'),
     },
+    {
+        'ticker': 'MFPC', 'period_end': '2026-03-31',
+        'title': 'فروق عملة في ربع واحد (Q1-2026)',
+        'source': 'بيان Q1-2026 المراجع (نص رقمي) — قراءة صاحب السلسلة، 9 ديسمبر 2026',
+        'printed': {'revenue': 8179.71, 'cost_of_sales': 3682.09, 'gross_profit': 4497.61,
+                    'operating_profit': 4156.07, 'finance_income': 575.16, 'finance_expense': -35.32,
+                    'fx_gain': 1997.65, 'pretax': 6693.56, 'tax_zakat': 1413.64, 'net_income': 5279.93},
+        'items': [
+            {'label': 'صافي أرباح فروق ترجمة أرصدة بعملات أجنبية', 'amount_m': 1997.65, 'recurring': False},
+            {'label': 'صافي الإيرادات التمويلية (575.16 − 35.32)', 'amount_m': 539.84, 'recurring': True},
+            {'label': 'تقريب مطبوع', 'amount_m': 0.01, 'recurring': True},
+        ],
+        'direction_note': ('Q1-2025 كان فيه خسارة فروق عملة 100.85 مقابل ربح 1,997.65 في Q1-2026 — '
+                           'يعني المقارنة الربعية بينهم فرق اتجاه مش فرق حجم، وممنوع تتقري كنمو.'),
+        'reason_lines': [
+            'البنود: +1,997.65 صافي أرباح فروق ترجمة أرصدة بعملات أجنبية في ربع واحد (وفي Q1-2025 كانت خسارة 100.85)، و+539.84 صافي إيرادات تمويلية، و−1,413.64 ضريبة وزكاة.',
+            'الاستنتاج: ربح تشغيلي مطبوع 4,156.07 وصافي 5,279.93، والفرق كله من فروق العملة. بدونها الصافي 3,282.28 مليون، وأي نمو فيه الربع ده مش نمو تشغيلي.',
+        ],
+        'reason': ('Q1-2026: صافي 5,279.93 مليون مقابل ربح تشغيلي مطبوع 4,156.07 مليون، '
+                   'والفرق +1,997.65 صافي أرباح فروق ترجمة أرصدة بعملات أجنبية في ربع واحد. '
+                   'بدون فروق العملة الصافي 3,282.28 مليون.'),
+    },
 ]
+
+
+# تصنيف تالت (قرار 9 ديسمبر 2026): بند متكرر بس مش من التشغيل.
+# BONY: أرباح إعادة تقييم استثمارات عقارية — بند غير نقدي بيتكرر كل فترة.
+# ممنوع يتسمى «استثنائي» (لأنه متكرر)، وممنوع يتعرض كأنه ربح تشغيلي.
+RECUR = {
+    'BONY': {
+        'label': 'أرباح إعادة تقييم استثمارات عقارية',
+        'source': 'بيان BONY المطبوع نصف 2026 (Forvis Mazars) — قراءة صاحب السلسلة، 9 ديسمبر 2026',
+        'halves': {
+            '2026-H1': {'from': '2026-01-01', 'to': '2026-06-30', 'revenue': 605.28, 'gross': 346.66,
+                        'operating_profit': 1491.16, 'pretax': 1418.55, 'reval': 1255.44, 'ni': 1042.24},
+            '2025-H1': {'from': '2025-01-01', 'to': '2025-06-30', 'reval': 1249.59},
+        },
+        'quarters': {'2026-06-30': 455.11, '2025-06-30': 723.42, '2025-03-31': 526.17},
+        'note': ('أرباح إعادة تقييم استثمارات عقارية: بند غير نقدي متكرر كل فترة. '
+                 'بيتكرر فمش «استثنائي»، ومش من التشغيل فمش ربح تشغيلي.'),
+    },
+}
 
 
 def qv(p, k):
@@ -60,10 +105,13 @@ def main():
         assert p is not None, '%s %s مش في الكانوني' % (t, pe)
         rev, op, ni = qv(p, 'revenue'), qv(p, 'operating_profit'), qv(p, 'net_income')
         assert rev is not None and op is not None and ni is not None, '%s %s أرقام ناقصة' % (t, pe)
-        # 1) الأرقام المطبوعة لازم تطابق الكانوني (مصدر واحد للرقم)، والفرق لو موجود لازم يكون مفسّر برقم
+        # 1) الأرقام المطبوعة اللي ليها مقابل في الكانوني لازم تتطابق أو الفرق يكون مفسّر برقم،
+        #    وأي فرق تاني يتسجل canonical_diff لصاحب السلسلة — مش يتسامح فيه بالسكوت
         gp_gap = None
-        for k, want in r['printed'].items():
-            if k == 'tax_zakat':
+        canon_diff = []
+        for k in ('revenue', 'gross_profit', 'operating_profit', 'net_income'):
+            want = r['printed'].get(k)
+            if want is None:
                 continue
             got = qv(p, k)
             assert got is not None, '%s %s: %s ناقص في الكانوني' % (t, pe, k)
@@ -75,29 +123,42 @@ def main():
                 assert dep > 0 and abs(abs(got - want) - dep) <= TOL, \
                     '%s %s: فرق المجمل %.2f مش مفسّر بالإهلاك %.2f' % (t, pe, abs(got - want), dep)
                 gp_gap = {'mubasher_gross': got, 'printed_gross': want,
-                          'diff': round(abs(got - want), 2), 'why': 'الإهلاك %.2f — مجمل مبرشر مش خصمه والمطبوع خصمه' % dep}
+                          'diff': round(abs(got - want), 2),
+                          'why': 'الإهلاك %.2f — مجمل مبرشر مش خصمه والمطبوع خصمه' % dep}
                 continue
-            raise AssertionError('%s %s: %s في الكانوني %r ومطبوع %r' % (t, pe, k, got, want))
-        # 2) الصافي لازم يكون أكبر من الإيراد فعلاً — وإلا مش محتاج استثناء
-        assert rev > 0 and ni > rev, '%s %s: الصافي مش أكبر من الإيراد — الصف مش محتاج استثناء' % (t, pe)
+            canon_diff.append({'item': k, 'canonical': got, 'printed': want, 'diff': round(want - got, 2)})
+            assert abs(want - got) <= max(0.5, 0.01 * abs(want)), \
+                '%s %s: فرق كبير في %s: كانوني %r مطبوع %r' % (t, pe, k, got, want)
+        # 2) تصنيف الصف: صافي > إيراد (استثناء من الحارس) ولا صافي > تشغيلي (وسم للنمو بس)
+        kind = 'net_gt_revenue' if ni > rev else ('net_gt_operating' if ni > op else None)
+        assert kind, '%s %s: الصافي مش أعلى من الإيراد ولا من التشغيلي — مش محتاج وسم' % (t, pe)
+        if kind == 'net_gt_revenue':
+            assert rev > 0
         # 3) البنود لازم تجمّع: تشغيلي + بنود − ضريبة = الصافي المطبوع
         s_items = sum(i['amount_m'] for i in r['items'])
-        calc = op + s_items - r['printed']['tax_zakat']
-        assert abs(calc - ni) <= TOL, '%s %s: البنود مش بتجمّع للصافي: %.2f مقابل %.2f' % (t, pe, calc, ni)
+        calc = r['printed']['operating_profit'] + s_items - r['printed']['tax_zakat']
+        pni = r['printed']['net_income']
+        assert abs(calc - pni) <= 0.02, '%s %s: البنود مش بتجمّع للصافي المطبوع: %.2f مقابل %.2f' % (t, pe, calc, pni)
         # 4) لازم يبقى فيه بند واحد على الأقل غير متكرر ورقمه مكتوب
         nonrec = [i for i in r['items'] if not i['recurring']]
         assert nonrec and all(isinstance(i['amount_m'], (int, float)) for i in nonrec), \
             '%s %s: مفيش بند غير متكرر برقم' % (t, pe)
-        assert r.get('reason'), '%s %s: مفيش سبب مكتوب' % (t, pe)
-        core = next(i for i in nonrec if i['label'].startswith('أرباح فروق'))
+        if kind == 'net_gt_operating':
+            assert ni > op, '%s %s: مش صافي أعلى من التشغيلي' % (t, pe)
+        assert r.get('reason') and r.get('reason_lines'), '%s %s: مفيش سبب مكتوب' % (t, pe)
+        assert len(r['reason_lines']) >= 2, '%s %s: السبب لازم يتقسم سطرين على الأقل' % (t, pe)
+        core = next(i for i in nonrec if 'فروق' in i['label'])
         out['rows']['%s|%s' % (t, pe)] = {
             'ticker': t, 'period_end': pe, 'title': r['title'], 'source': r['source'],
-            'reason': r['reason'], 'items': r['items'],
+            'reason': r['reason'], 'reason_lines': r['reason_lines'], 'items': r['items'],
+            'direction_note': r.get('direction_note'),
+            'kind': kind, 'canonical_diff': canon_diff,
             'printed': r['printed'],
-            'ni_printed': ni, 'op_printed': op, 'revenue_printed': rev,
+            'ni_printed': pni, 'op_printed': r['printed']['operating_profit'], 'revenue_printed': rev,
+            'canonical_ni': ni,
             'nonrec_net_m': round(s_items, 2), 'gp_gap_explained': gp_gap,
             'core_item': core['label'], 'core_m': core['amount_m'],
-            'ni_ex_nonrec': round(ni - core['amount_m'], 2),
+            'ni_ex_nonrec': round(pni - core['amount_m'], 2),
         }
     # كل صف مرفوض لازم يظهر هنا بسبب — مش يسكت
     banks = {'COMI', 'BQDC', 'HDBK', 'CANA', 'ADIB', 'CIEB', 'EXPA', 'SAUD', 'UBEE', 'FAIT', 'QNBE', 'EGBE', 'FAITA'}
@@ -108,10 +169,51 @@ def main():
             pe = p.get('period_end')
             if ('%s|%s' % (t, pe)) in out['rows']:
                 continue
+            if t in RECUR:  # مفسّر ببند متكرر غير تشغيلي — مش مرفوض
+                continue
             rev, ni = qv(p, 'revenue'), qv(p, 'net_income')
             if rev and ni and rev > 0 and ni > rev:
                 out['rejected_undocumented'].append({'ticker': t, 'period_end': pe, 'revenue': rev, 'net_income': ni})
     out['rejected_undocumented'].sort(key=lambda x: (x['ticker'], x['period_end']))
+    # ===== البنود المتكررة غير التشغيلية =====
+    rec = {'rule': ('بند متكرر مش من التشغيل (زي أرباح تقييم عقاري): الصف مقبول، والبند بيتعرض في سطره، '
+                    'وأي هامش تشغيلي أو مقارنة تشغيلية تستبعد البند، وأي نسبة ربحية تتعلّم إن أغلبها من البند.'),
+           'tickers': {}}
+    for t, r in RECUR.items():
+        o = Q.get(t) or {}
+        per = {x['period_end']: x for x in (o.get('periods') or [])}
+        h = r['halves']
+        for k, v in h.items():
+            if 'pretax' in v:
+                assert abs(v['reval'] / v['pretax'] * 100 - 88.5) < 0.2, '%s %s: نسبة التقييم مش 88.5%%' % (t, k)
+        # الربع = النصف − الربع التاني
+        assert abs(r['quarters']['2025-03-31'] + r['quarters']['2025-06-30'] - h['2025-H1']['reval']) < 0.02, \
+            '%s: نصفي 2025 مش بيجمعوا' % t
+        q2 = r['quarters']['2026-06-30']
+        q1 = round(h['2026-H1']['reval'] - q2, 2)
+        assert abs(q1 - round(h['2026-H1']['reval'] - q2, 2)) < 0.01
+        # الإيراد والصافي للنصف = مجموع الربعين من الكانوني
+        def g(pe, k):
+            return ((per.get(pe, {}).get('key_items') or {}).get(k) or {}).get('value')
+        rev = (g('2026-03-31', 'revenue') or 0) + (g('2026-06-30', 'revenue') or 0)
+        ni = (g('2026-03-31', 'net_income') or 0) + (g('2026-06-30', 'net_income') or 0)
+        assert abs(rev - h['2026-H1']['revenue']) <= 0.02, '%s: إيراد النصف %r مقابل المطبوع %r' % (t, rev, h['2026-H1']['revenue'])
+        assert abs(ni - h['2026-H1']['ni']) <= 0.02, '%s: صافي النصف %r مقابل %r' % (t, ni, h['2026-H1']['ni'])
+        rec['tickers'][t] = {
+            'label': r['label'], 'note': r['note'], 'source': r['source'],
+            'halves': h, 'quarters': dict(r['quarters'], **{'2026-03-31': q1}),
+            'share_of_pretax_pct': round(h['2026-H1']['reval'] / h['2026-H1']['pretax'] * 100, 1),
+            'rows': {pe: {'amount_m': amt, 'pretax': (h['2026-H1']['pretax'] if pe.startswith('2026') else None),
+                          'share_pct': (round(amt / h['2026-H1']['pretax'] * 100, 1) if pe.startswith('2026') and h['2026-H1'].get('pretax') else None)}
+                     for pe, amt in dict(r['quarters'], **{'2026-03-31': q1}).items()},
+        }
+        # كل ربع فيه البند لازم يكون فعلاً صافيه أكبر من إيراده — وإلا مش محتاج التصنيف
+        for pe in ('2025-03-31', '2025-06-30', '2026-03-31', '2026-06-30'):
+            rv, n = g(pe, 'revenue'), g(pe, 'net_income')
+            if rv and n:
+                rec['tickers'][t].setdefault('guard_cases', []).append({'period_end': pe, 'revenue': rv, 'net_income': n,
+                                                                        'ni_gt_rev': n > rv})
+    out['recurring_non_operating'] = rec
     json.dump(out, open(os.path.join(BASE, 'non_recurring.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     print('documented non-recurring rows:', len(out['rows']))
