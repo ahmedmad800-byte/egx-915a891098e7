@@ -1216,23 +1216,26 @@ function ttmOf(tk){
  let o=null;try{o=(window.QALL||{})[tk]}catch(e){}
  if(!o)return (_TTMC[tk]=null);
  const ps=((o.periods||[]).filter(p=>p&&p.months===3)).sort((a,b)=>a.period_end<b.period_end?-1:1);
- const mm=(a,b)=>(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7));
- let overlap=false,gap=false;
- for(let i=1;i<ps.length;i++){const d=mm(ps[i-1].period_end,ps[i].period_end);if(d<3)overlap=true;}
- const l8=ps.slice(-8);
- for(let i=1;i<l8.length;i++)if(mm(l8[i-1].period_end,l8[i].period_end)!==3)gap=true;
  const v=(p,k)=>{const x=((p.key_items||{})[k]||{}).value;return (typeof x==='number')?x:null};
- const sum=(arr,k)=>arr.reduce((a,p)=>{const x=v(p,k);return a+(x==null?0:x)},0);
- const rec={ok:false,why:''};
- const _bad=l8.filter(p=>p.row_usable===false).map(p=>p.period_end);
- if(overlap){rec.why='فترات متداخلة — TTM مستحيل'}
- else if(_bad.length){rec.why='ربع غير صالح في النافذة ('+_bad.join('، ')+') — مفيش تعويض بربع تاني'}
- else if(l8.length<8||gap){rec.why='أرباع ناقصة أو مش متتالية — TTM مش قابل للحساب'}
- else if(l8.some(p=>v(p,'net_income')==null||v(p,'operating_profit')==null)){rec.why='بند ناقص في أحد الأرباع'}
- else{const cur=l8.slice(4),prev=l8.slice(0,4);
-  const R=k=>{const a=sum(cur,k),b=sum(prev,k);return b?a/b-1:null};
-  Object.assign(rec,{ok:true,from:cur[0].period_end,to:cur[3].period_end,pfrom:prev[0].period_end,pto:prev[3].period_end,
-   rev:R('revenue'),op:R('operating_profit'),ni:R('net_income')})}
+ const okRow=p=>p.row_usable!==false&&v(p,'revenue')!=null&&v(p,'operating_profit')!=null&&v(p,'net_income')!=null;
+ const mB=(a,b)=>(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7));
+ /* TTM = آخر 4 أرباع متجاورة كلها صالحة. ممنوع ربع غير متجاور أو غير صالح جوه الحساب. */
+ const runs=[];let cur=[];
+ ps.forEach(p=>{if(okRow(p)&&(!cur.length||mB(cur[cur.length-1].period_end,p.period_end)===3))cur.push(p);else{if(cur.length)runs.push(cur);cur=okRow(p)?[p]:[]}});
+ if(cur.length)runs.push(cur);
+ const good=runs.filter(r=>r.length>=4);
+ if(!good.length)return (_TTMC[tk]={ok:false,why:'مفيش 4 أرباع متجاورة صالحة'});
+ const run=good[good.length-1],ttm=run.slice(-4),prev=run.length>=8?run.slice(-8,-4):null;
+ const sum=(a,k)=>a.reduce((x,p)=>{const y=v(p,k);return x+(y==null?0:y)},0);
+ const rec={ok:true,from:ttm[0].period_end,to:ttm[3].period_end};
+ ['revenue','operating_profit','net_income'].forEach(k=>{rec[k]=sum(ttm,k)});
+ if(prev){rec.pfrom=prev[0].period_end;rec.pto=prev[3].period_end;
+  const R=k=>{const a=sum(ttm,k),b=sum(prev,k);return b?a/b-1:null};
+  rec.rev=R('revenue');rec.op=R('operating_profit');rec.ni=R('net_income')}
+ const latest=ps.length?ps[ps.length-1].period_end:rec.to;
+ rec.gapQuarters=Math.floor(mB(rec.to,latest)/3);
+ rec.stale=rec.gapQuarters>=2;
+ rec.staleNote=rec.gapQuarters>=1?'آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص':null;
  return (_TTMC[tk]=rec)}
 function qRead(tk){
  const Q=window.QALL&&window.QALL[tk];
@@ -1373,7 +1376,7 @@ function qLine(tk){
  const _div=(!r.isBank&&isN(r.niC)&&isN(r.opC)&&((r.niC>0&&r.opC<0)||(r.niC<0&&r.opC>0)));
  const _gapPts=(!r.isBank&&isN(r.niC)&&isN(r.opC))?Math.abs((r.niC-r.opC)*100):null;
  const _t=ttmOf(tk);
- const ttmLine=(!_t)?'':(_t.ok?('<div class="mut" style="font-size:11px;margin-top:3px">الأساس: آخر 4 أرباع (TTM) '+L(dd(_t.from))+' ← '+L(dd(_t.to))+' مقابل '+L(dd(_t.pfrom))+' ← '+L(dd(_t.pto))+': إيراد '+L(_qp(_t.rev))+' · تشغيلي '+L(_qp(_t.op))+' · صافي '+L(_qp(_t.ni))+'</div>')
+ const ttmLine=(!_t)?'':(_t.ok?('<div class="mut" style="font-size:11px;margin-top:3px">الأساس: آخر 4 أرباع (TTM) '+L(dd(_t.from))+' ← '+L(dd(_t.to))+(_t.pfrom?(' مقابل '+L(dd(_t.pfrom))+' ← '+L(dd(_t.pto))):'')+': إيراد '+L(_qp(_t.rev))+' · تشغيلي '+L(_qp(_t.op))+' · صافي '+L(_qp(_t.ni))+(_t.staleNote?(' · <b style="color:var(--am)">'+L(_t.staleNote)+'</b>'):'')+'</div>')
   :('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">TTM غير متاح — '+L(_t.why)+' · مفيش إشارة على فترة أقدم بدل الحالية</div>'));
  const divLine=(!r.isBank&&_gapPts!=null)?('<div class="mut" style="font-size:11px;margin-top:3px">صافي الربح '+L(_qp(r.niC))+' · أرباح التشغيل '+L(_qp(r.opC))+' · الفرق '+L(fmt(_gapPts,1))+' نقطة'+(_div?' — <b style="color:var(--am)">اتجاهين مختلفين: الحالة مراجعة مش تدهور ولا نمو</b>':(_gapPts>10?' — نفس الاتجاه، والفرق معروض مش حكم':''))+'</div>'):'';
  const nrReason=r.nrReason||null;

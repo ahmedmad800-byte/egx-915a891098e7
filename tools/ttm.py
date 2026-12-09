@@ -19,68 +19,65 @@ def qval(p, k):
     v = ((p.get('key_items') or {}).get(k) or {}).get('value')
     return num(v)
 
-out = {'at': '2026-12-09', 'rule': 'TTM = آخر 4 أرباع مقابل الـ4 اللي قبلهم. الربع معلومة مش إشارة.', 'tickers': {}}
+out = {'at': '2026-12-09',
+       'rule': 'TTM = آخر 4 أرباع متجاورة كلها صالحة. لو الأخير غير صالح انزل لفترة أقدم متجاورة، والنافذة تتكتب دايماً، وممنوع ربع غير متجاور أو غير صالح جوه الحساب.',
+       'tickers': {}}
 counts = collections.Counter()
+
+def ok_row(p):
+    if p.get('row_usable') is False:
+        return False
+    for k in ('revenue', 'operating_profit', 'net_income'):
+        if qval(p, k) is None:
+            return False
+    return True
+
+def months_between(a, b):
+    return (int(b[:4]) - int(a[:4])) * 12 + (int(b[5:7]) - int(a[5:7]))
+
 for t, o in Q.items():
+    if str(t).startswith('__'):
+        continue
     ps = sorted([p for p in (o.get('periods') or []) if p.get('months') == 3], key=lambda p: p['period_end'])
-    if any(p.get('row_usable') is False for p in ps):
-        pass
     ends = [p['period_end'] for p in ps]
-    dup = len(ends) != len(set(ends))
-    # تداخل: فترتين بينهم أقل من 3 شهور
-    overlap = False
-    for i in range(1, len(ps)):
-        d1 = ps[i - 1]['period_end']; d2 = ps[i]['period_end']
-        try:
-            m = (int(d2[:4]) - int(d1[:4])) * 12 + (int(d2[5:7]) - int(d1[5:7]))
-        except ValueError:
-            continue
-        if m < 3:
-            overlap = True
-    last8 = ps[-8:]
-    unusable = [p['period_end'] for p in last8 if p.get('row_usable') is False]
-    rec = {'periods': len(ps), 'last': ends[-1] if ends else None, 'duplicate_periods': dup, 'overlapping': overlap}
-    # لازم الأرباع التمانية تكون متتالية فعلًا: أي فجوة أكبر من 3 شهور = ربع ناقص
-    gap = False
-    for i in range(1, len(last8)):
-        d1 = last8[i - 1]['period_end']; d2 = last8[i]['period_end']
-        mm = (int(d2[:4]) - int(d1[:4])) * 12 + (int(d2[5:7]) - int(d1[5:7]))
-        if mm != 3:
-            gap = True
-    complete = len(last8) == 8 and not gap and all(qval(p, 'net_income') is not None and qval(p, 'operating_profit') is not None for p in last8)
-    rec['gap_in_last8'] = gap
-    rec['unusable_rows'] = unusable
-    if overlap:
-        rec['state'] = 'unavailable_overlap'
-    elif unusable:
-        rec['state'] = 'unavailable_unusable_rows'
-        rec['missing_note'] = 'صفوف row_usable=no جوه النافذة: ' + ', '.join(unusable)
-    elif not complete:
-        rec['state'] = 'unavailable_missing_quarters'
-        rec['missing_note'] = 'أرباع مش متتالية أو ناقصة في آخر 8 — TTM مش قابل للحساب' if gap or len(last8) < 8 else 'بند ناقص في أحد الأرباع'
-    else:
-        cur, prev = last8[-4:], last8[:4]
-        s = lambda lst, k: round(sum(qval(p, k) for p in lst), 2)
-        rec.update({'state': 'ok', 'ttm_from': cur[0]['period_end'], 'ttm_to': cur[-1]['period_end'],
-                    'prev_from': prev[0]['period_end'], 'prev_to': prev[-1]['period_end'],
-                    'revenue_ttm': s(cur, 'revenue'), 'revenue_prev': s(prev, 'revenue'),
-                    'op_ttm': s(cur, 'operating_profit'), 'op_prev': s(prev, 'operating_profit'),
-                    'ni_ttm': s(cur, 'net_income'), 'ni_prev': s(prev, 'net_income')})
+    rec = {'periods': len(ps), 'latest': ends[-1] if ends else None,
+           'duplicate_periods': len(ends) != len(set(ends))}
+    # مسارات متجاورة: قسّم السلسلة لمقاطع متجاورة وصالحة (فرق 3 شهور بالظبط)
+    runs, cur = [], []
+    for p in ps:
+        if ok_row(p) and (not cur or months_between(cur[-1]['period_end'], p['period_end']) == 3):
+            cur.append(p)
+        else:
+            if cur:
+                runs.append(cur)
+            cur = [p] if ok_row(p) else []
+    if cur:
+        runs.append(cur)
+    good = [r for r in runs if len(r) >= 4]
+    if not good:
+        rec['state'] = 'unavailable'
+        rec['why'] = 'مفيش 4 أرباع متجاورة صالحة'
+        counts['unavailable'] += 1
+        out['tickers'][t] = rec
+        continue
+    run = good[-1]
+    ttm = run[-4:]
+    prev = run[-8:-4] if len(run) >= 8 else None
+    rec.update({'state': 'ok', 'ttm_from': ttm[0]['period_end'], 'ttm_to': ttm[-1]['period_end']})
+    s_ = lambda lst, k: round(sum(qval(p, k) for p in lst), 2)
+    rec.update({'revenue_ttm': s_(ttm, 'revenue'), 'op_ttm': s_(ttm, 'operating_profit'), 'ni_ttm': s_(ttm, 'net_income')})
+    if prev:
+        rec.update({'prev_from': prev[0]['period_end'], 'prev_to': prev[-1]['period_end'],
+                    'revenue_prev': s_(prev, 'revenue'), 'op_prev': s_(prev, 'operating_profit'), 'ni_prev': s_(prev, 'net_income')})
         for k in ('revenue', 'op', 'ni'):
             a, b = rec[k + '_ttm'], rec[k + '_prev']
             rec[k + '_chg'] = round((a / b - 1) * 100, 1) if b else None
-        # فحص مضاد: مجموع الأرباع مقابل السنوي المطبوع
-        mism = []
-        for fy in (G.get('published_annual', {}).get(t) or []):
-            for k2, printed in (fy.get('items') or {}).items():
-                kk = {'revenue': 'revenue', 'gross_profit': None, 'net_income': 'ni'}.get(k2)
-                if not kk:
-                    continue
-                tot = round(sum(qval(p, 'net_income' if kk == 'ni' else kk) or 0 for p in ps if fy['from'] <= p['period_end'] <= fy['to']), 2)
-                if abs(tot - printed) > 0.1:
-                    mism.append({'fy': fy['label'], 'item': k2, 'sum': tot, 'printed': printed, 'diff': round(tot - printed, 2)})
-        rec['annual_mismatch'] = mism
-    counts[rec['state']] += 1
+    # علامة «قديمة»: النافذة منتهية قبل أحدث فترة بأكتر من ربع
+    gap_quarters = months_between(rec['ttm_to'], ends[-1]) // 3
+    rec['stale_quarters'] = gap_quarters
+    rec['stale'] = gap_quarters >= 2
+    rec['stale_note'] = 'آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص' if gap_quarters >= 1 else None
+    counts['stale' if rec['stale'] else 'ok_current'] += 1
     out['tickers'][t] = rec
 out['counts'] = dict(counts)
 json.dump(out, open(os.path.join(BASE, 'ttm.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
