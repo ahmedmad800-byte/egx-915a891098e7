@@ -35537,36 +35537,38 @@
     "quarter_label_mubasher": "3Q",
     "year_label_mubasher": "2025",
     "months": 3,
-    "status": "comparative",
+    "status": "reported",
     "derivation": null,
     "key_items": {
      "revenue": {
       "label": "الإيرادات",
-      "value": 34.201339,
-      "cumulative_to_period": 34.201339,
-      "cumulative_before_period": 0.0,
-      "source": "disclosure"
+      "value": 549.05,
+      "cumulative_to_period": 1741.88,
+      "cumulative_before_period": 1192.83
      },
      "gross_profit": {
       "label": "مجمل الربح",
-      "value": 23.393397,
-      "cumulative_to_period": 23.393397,
-      "cumulative_before_period": 0.0,
-      "source": "disclosure"
+      "value": 102.03,
+      "cumulative_to_period": 426.72,
+      "cumulative_before_period": 324.69
      },
      "operating_profit": {
-      "label": "الربح التشغيلي",
-      "value": 18.290604,
-      "cumulative_to_period": 18.290604,
-      "cumulative_before_period": 0.0,
-      "source": "disclosure"
+      "label": "الدخل من العمليات التشغيلية",
+      "value": 50.45,
+      "cumulative_to_period": 268.17,
+      "cumulative_before_period": 217.72
      },
      "net_income": {
-      "label": "صافي الربح",
-      "value": 66.540997,
-      "cumulative_to_period": 66.540997,
-      "cumulative_before_period": 0.0,
-      "source": "disclosure"
+      "label": "صافى الربح",
+      "value": 51.82,
+      "cumulative_to_period": 237.13,
+      "cumulative_before_period": 185.31
+     },
+     "eps": {
+      "label": "ربحية السهم الأساسية المعلنة",
+      "value": 0.07,
+      "cumulative_to_period": 0.35,
+      "cumulative_before_period": 0.28
      }
     },
     "disclosure_pdf": "https://foudalens.com/disclosures/AMIA.CA/financial_statement/2026-11-26_298642_1.pdf",
@@ -35583,17 +35585,50 @@
     "verify_src": "إفصاح AMIA المجمع 9M-2026 (26 نوفمبر 2026) ص5 — عمود الربع المطبوع",
     "verified_at": "2026-12-09",
     "unit": "EGP millions (converted from units ÷ 1,000,000)",
-    "basis": "consolidated_restated",
+    "basis": "original_2025",
     "restated": true,
     "restated_note": "العمود المقارن في إفصاح 9M-2026 معلّم «معدلة» على نفس أساس العمليات المستمرة",
-    "verify": "rebuilt_checked",
-    "verify_note": "مبني من الإفصاح المجمع: الإيراد − التكلفة = المجمل بالقرش، والصف فيه ملف وصفحة وعمود",
+    "verify": "pending",
+    "verify_note": "صف مبرشر على أساس 2025 الأصلي — قيد التحقق من إفصاح 2025 (السنة المنشورة 2,439.05 مطابقة لمجموع الأرباع)",
     "chk": {
      "gp_calc": 23393397,
      "gp_ok": true,
      "ni_basis": "unknown"
     },
-    "net_basis": "unknown"
+    "net_basis": "unknown",
+    "restated_continuing": {
+     "note": "النسخة المعاد عرضها في إفصاح 2026 على أساس النشاط المستمر (الشركات المستبعدة اتصنفت عمليات غير مستمرة) — مش نفس أساس باقي أرباع 2025",
+     "items": {
+      "revenue": {
+       "label": "الإيرادات",
+       "value": 34.201339,
+       "cumulative_to_period": 34.201339,
+       "cumulative_before_period": 0.0,
+       "source": "disclosure"
+      },
+      "gross_profit": {
+       "label": "مجمل الربح",
+       "value": 23.393397,
+       "cumulative_to_period": 23.393397,
+       "cumulative_before_period": 0.0,
+       "source": "disclosure"
+      },
+      "operating_profit": {
+       "label": "الربح التشغيلي",
+       "value": 18.290604,
+       "cumulative_to_period": 18.290604,
+       "cumulative_before_period": 0.0,
+       "source": "disclosure"
+      },
+      "net_income": {
+       "label": "صافي الربح",
+       "value": 66.540997,
+       "cumulative_to_period": 66.540997,
+       "cumulative_before_period": 0.0,
+       "source": "disclosure"
+      }
+     }
+    }
    },
    {
     "fiscal_year": "2025-01-01",
@@ -36003,7 +36038,9 @@
    "status": "مبني من إفصاح",
    "why": "الربعين المبنيين من الإفصاح متحققين حسابيًا (إيراد − تكلفة = مجمل) لكنهم لسه محتاجين مراجعة وكيل البيانات صف بصف.",
    "at": "2026-12-09"
-  }
+  },
+  "basis_break": null,
+  "mix_note": "2025Q3 كان مسجل بالنسخة المعاد عرضها (أساس النشاط المستمر، إيراد 34.20) وسط أرباع 2025 على الأساس الأصلي، فمجموع 2025 طلع 1,924.19 بدل 2,439.04. اتصلح: الصف رجع لأساس 2025 (549.05) والنسخة المعاد عرضها محفوظة في restated_continuing."
  },
  "AMOC": {
   "ticker": "AMOC",
