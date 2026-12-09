@@ -1266,7 +1266,7 @@ function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null
  if(an==='تعزيز'){const rg0=reinfConds(tk);if(!rg0.ok){const w0=rg0.failed&&rg0.failed[0]?rg0.failed[0]:(rg0.unk&&rg0.unk[0]?('غير معروف — '+rg0.unk[0]):'شرط ناقص');return Object.assign(base,{act:'موقوف: '+w0,cls:'n',detail:''})}}
  if(z.state==='intraday')return Object.assign(base,{act:'تنبيه: كسر داخل الجلسة (غير مؤكد) + مراجعة',cls:'warn',detail:z.detail+' · لم يتأكد بالإغلاق، فالمراجعة مطلوبة بدون قرار آلي.'});
  const _v=verdictWord(tk),vw=_v.t;
- if(_v.why==='nobuy')return Object.assign(base,{act:'مراجعة: مفيش شراء — تدهور مؤكد',cls:'warn',detail:'تدهور مؤكد في الأرباح ('+(_v.gate.note||'')+')، فالشراء موقوف لحد المراجعة.'});
+ if(_v.why==='nobuy')return Object.assign(base,{act:'مراجعة: مفيش شراء — تدهور مؤكد',cls:'warn',detail:'تدهور مؤكد في الأرباح ('+(_v.gate.note||'')+')، فالدخول والإضافة موقوفين لحد المراجعة.'});
  if(_v.why==='suff')return Object.assign(base,{act:'بيع',cls:'bad',detail:'تدهور مؤكد في الأرباح ('+(_v.gate.rung==='Q'?'ربع':_v.gate.rung==='9M'?'٩ شهور':_v.gate.rung==='H1'?'نصف سنة':'سنة كاملة')+'): '+(_v.gate.note||'')+' · القراءة السائدة: التدهور كافي للبيع مهما كان جانب السعر.'});
  if(_v.gate&&_v.gate.def!=='off'&&_v.gate.flag===true&&vw==='بيع'&&!_v.pre)return Object.assign(base,{act:'بيع',cls:'bad',detail:'تدهور مؤكد في الأرباح: '+(_v.gate.note||'')});
  if(_v.pre&&vw==='مراجعة')return Object.assign(base,{act:'مراجعة: مفيش فترة مقارنة',cls:'warn',detail:'مفيش فترة مقارنة بنفس الفترة السنة اللي فاتت، فالبيع موقوف لحد ما البيانات تكتمل. '+(_v.gate.note||'')});
@@ -2051,7 +2051,13 @@ function sellGateApply(tk,v){const def=sellGateDef();
  if(def==='off')return {v:v,pre:null,why:'',gate:{def:'off',state:'off',flag:null,rung:'',note:''}};
  const d=deterFlag(tk,def);
  if(d.state==='none')return ((v==='بيع'||v==='تقليل')?{v:'مراجعة',pre:v,why:'none',gate:d}:{v:v,pre:null,why:'',gate:d});
+ /* التدهور المؤكد مش بس بيمنع البيع، هو كمان بيمنع الدخول والإضافة ويطلق مراجعة (قرار 9 ديسمبر):
+    غير مملوك + تدهور مؤكد => مراجعة (مفيش شراء ولا انتظار)، ومملوك + تعزيز => مراجعة.
+    ملاحظة مسجّلة لحد ما يوافق على تعريف الشذوذ: رقم ربع واحد شاذ (زي AMOC +243.5% على سنة +3.4%) مايرجّعش احتفاظ، يفضل مراجعة. */
  if(d.flag){if(sellMode()==='suff'&&v!=='بيع')return {v:'بيع',pre:v,why:'suff',gate:d};
+  const own=!!position(tk);
+  if(!own&&(v==='شراء'||v==='انتظار'))return {v:'مراجعة',pre:v,why:'nobuy',gate:d};
+  if(own&&v==='تعزيز')return {v:'مراجعة',pre:v,why:'nobuy',gate:d};
   if(v==='شراء')return {v:'مراجعة',pre:v,why:'nobuy',gate:d};
   return {v:v,pre:null,why:'',gate:d}}
  if(v!=='بيع'&&v!=='تقليل')return {v:v,pre:null,why:'',gate:d};
@@ -2070,7 +2076,7 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
  else {t='مراجعة';cls='am';sub=an}
  if(v.pre&&v.why==='suff'){sub=(sub?sub+' · ':'')+'تدهور مؤكد: '+(v.gate.note||'')}
  if(v.gate&&v.gate.def!=='off'&&v.gate.flag===true&&t==='بيع'&&!sub)sub='تدهور مؤكد: '+(v.gate.note||'')
- if(v.pre&&v.why==='nobuy'){sub=(sub?sub+' · ':'')+'مفيش شراء: تدهور مؤكد في الأرباح ('+(v.gate.note||'')+')'}
+ if(v.pre&&v.why==='nobuy'){sub='مفيش شراء — تدهور مؤكد في الأرباح: '+(v.gate.note||'')}
  if(v.pre&&(v.why==='block'||v.why==='none')){sub=(sub?sub+' · ':'')+'البيع موقوف ('+GATEDEF(v.gate.def)+'): '+(v.gate.state==='none'?'مفيش فترة مقارنة — البيانات تحت الاستكمال، مراجعة مش بيع':'مفيش تدهور مؤكد في الأرباح')}
  return {t,cls,sub,an,owned:!!p}}
 /* ===== شروط التعزيز والأمان: كل شرط يُعرض متحقق / غير متحقق / غير معروف ===== */
