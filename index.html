@@ -1404,6 +1404,30 @@ function rangeLine(tk){const r=rangeOf(tk);if(!r)return '';
  const wide=r.width_5y?` · العرض ${L(p2(r.width_5y))} مرة${r.reliable_5y?' (تحت 1.5)':' <b>(فوق 1.5 = غير موثوق)</b>'}`:'';
  const cmp=(r.range_2y&&r.width_2y)?`<br><span style="font-size:10.5px">على نافذة سنتين: ${L(p2(r.range_2y.low))}–${L(p2(r.range_2y.high))} ج.م · العرض ${L(p2(r.width_2y))} مرة · ${L(r.tag_2y)}</span>`:'';
  return `<div style="margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.85">تقييم المدى (${L(wl)}): ${L(ownTxt)} · ${L(secTxt)}<br>النطاق: <b style="color:var(--ink)">${L(p2(r.range_5y.low))}–${L(p2(r.range_5y.high))} ج.م</b> · ${L(r.tag_5y)}${wide}${r.cap_5y==='مراجعة'?' · السقف مراجعة مش بيع':''}${above}${below}${cmp}<br><span style="font-size:10.5px">عرض بس، مش بيغيّر القرار دلوقتي.</span></div></div>`}
+/* توصية المراجعة: التطبيق بيجهّز التوصية والسبب والموعد، والقرار للمستخدم.
+   تصنيف «مع السوق» مش بيلغي أي قاعدة خسارة. */
+function addDays(d,n){const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
+function revReco(tk){const v=revVerdict(tk,revState(tk).q),lad=ladderOf(tk),rg=rangeOf(tk),sg=sigClass(tk),z=stopStatus(tk);
+ const out={v:'احتفاظ',why:[],next:iso(addDays(TODAY,14))};
+ const det=!!(lad&&lad.flag),brk=!!(z&&z.state==='confirmed');
+ let capPct=null,wPct=null;try{const a=revAutoQ(tk);wPct=a.wPct;capPct=a.capP}catch(e){}
+ const over=(wPct!=null&&capPct!=null&&wPct*100>capPct+1e-9);
+ if(brk&&det){out.v='خروج';out.why.push('كسر مؤكد تحت مستوى المراجعة، وفيه تدهور أساسي على نافذة '+(lad.months===12?'سنة':lad.months+' شهور'))}
+ else if(brk){out.v='تقليل';out.why.push('كسر مؤكد تحت مستوى المراجعة، والأساسيات مش متدهورة')}
+ else if(det){out.v='تقليل';out.why.push('تدهور أساسي على نافذة '+(lad.months===12?'سنة':lad.months+' شهور')+' من غير كسر')}
+ else if(over){out.v='تقليل';out.why.push('وزن السهم '+fmt(wPct*100,1)+'% فوق سقفه '+fmt(capPct,1)+'%')}
+ else{out.why.push('مفيش كسر تحت مستوى المراجعة ومفيش تدهور أساسي')}
+ const r5=(rg&&rg.range_5y)?rg.range_5y:null;
+ if(r5&&rg.px){if(rg.px>r5.high)out.why.push('السعر فوق أعلى نطاق المدى ('+fmt(r5.high,2)+')');else if(rg.px<r5.low)out.why.push('السعر تحت أقل نطاق المدى ('+fmt(r5.low,2)+')')}
+ if(sg&&!sg.na)out.why.push('التصنيف: '+sg.cls+' (مش بيلغي أي قاعدة خسارة)');
+ out.next=iso(addDays(TODAY,out.v==='احتفاظ'?14:7));
+ return out}
+function revRecoLine(tk){const r=revReco(tk);
+ const cls=r.v==='خروج'?'r':(r.v==='تقليل'?'am':'g');
+ return `<div style="margin-top:8px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--soft)"><div style="font-size:12.5px;line-height:1.7">توصية التطبيق: <b class="chip" style="background:var(--${cls});color:#fff">${L(r.v)}</b> <span class="mut" style="font-size:11px">· للتعلم ومقارنة القرار بعدين، والقرار قرارك</span></div>
+ <div class="mut" style="font-size:11.5px;line-height:1.75;margin-top:4px">${L(r.why.join(' · '))}</div>
+ <div class="mut" style="font-size:11.5px;line-height:1.75;margin-top:4px">الخيارات: <b>١</b> احتفاظ بسبب مكتوب + موعد جاي (مقترح ${L(DMY(r.next))}) · <b>٢</b> تقليل = <b>بيع نص الكمية</b> · <b>٣</b> خروج كامل</div>
+ <div class="mut" style="font-size:11px;line-height:1.7;margin-top:4px">كل قرار بيتسجل معاه: التوصية، والسبب اللي بتكتبه، والموعد، ومقياسين للنجاح بعد 63 جلسة — نسبي (مقابل وسيط الـ32) ومطلق (الربح/الخسارة بالجنيه بعد التكاليف، والخروج 0.72%).</div></div>`}
 function reviewLevel(tk){const c=stopCalc(tk),so=storedStop(tk),cv=isN(c.v)?c.v:null;
  const v=(cv!=null&&so!=null)?Math.max(cv,so):(so!=null?so:cv);
  const noLevel=(v==null)||(!!c.fb&&so==null);
