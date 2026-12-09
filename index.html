@@ -1390,6 +1390,43 @@ function ladderLine(tk){const r=ladderOf(tk);if(!r)return '';
  return `<div style="margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.8">سلّم الفترات: أطول نافذة متاحة ${L(wn)} (${L(DMY(r.period_end))} مقابل ${L(DMY(r.prior_end))}) · نمو صافي الربح <b style="color:var(--ink)">${L(nm)}</b> · الوسيط ${L(md)}${r.median_n!=null?' ('+L(String(r.median_n))+' سهم)':''}${r.margin_chg==null?'':' · الهامش '+L(fmt(r.margin_chg,1))+'%'}${r.derived_q?' · منها '+L(String(r.derived_q))+' ربع محسوب':''}<br>قراءة السلّم: <b style="color:var(--ink)">${L(st)}</b>${r.cmp_note?' · '+L(r.cmp_note):''}${r.median_n!=null&&r.median_n<=1?' · الوسيط هنا هو السهم نفسه، فمقارنة الشرط التاني مالهاش معنى':''}<br><span style="font-size:10.5px">ده عرض للنافذة اللي اتقرأت منها الأرقام. القرار الشغال لسه على أساس ٩ شهور زي ما هو.</span></div></div>`}
 /* مستوى المراجعة: رقم واحد لكل سهم = الوقف الفعّال (أعلى القيمتين: المحسوب والمخزّن).
    إغلاق مؤكد تحته = مراجعة بقرار مكتوب. مفيش رقم تاني على الكارت. */
+/* تقييم المدى: مضاعف السهم على النافذة المتاحة + وسيط القطاع من الـ32 سهم. عرض بس، مش بيغيّر القرار. */
+function rangeOf(tk){const R=window.RANGE;if(!R||!R.rows)return null;return R.rows.find(x=>x&&x.tk===tk)||null}
+function rangeLine(tk){const r=rangeOf(tk);if(!r)return '';
+ const W='النافذة: سنتين مش 5';
+ if(!r.range)return `<div class="mut" style="font-size:11.5px;line-height:1.8;margin-top:4px">تقييم المدى: مفيش نطاق للسهم ده (مفيش ربحية موجبة كافية أو مفيش تاريخ أسعار كفاية). <span style="font-size:10.5px">عرض بس.</span></div>`;
+ const own=r.own,sv=r.sector_val,b=r.band,eps=r.eps_ttm,px=r.px;
+ const p2=x=>fmt(x,2);
+ const ownTxt=own?`مضاعف السهم ${L(p2(b.p20))}–${L(p2(b.p80))} (الوسيط ${L(p2(b.p50))}) على ربحية آخر ١٢ شهر ${L(p2(eps))} ج.م → ${L(p2(own.low))}–${L(p2(own.high))} ج.م`:'مضاعف السهم مش متاح';
+ const secTxt=sv?`وسيط القطاع من الـ32 سهم ${L(p2(sv.pe))} (${L(String(sv.n))} ${sv.n>=3&&sv.n<=10?'أسهم':'سهم'}) → ${L(p2(sv.v))} ج.م`:`مفيش مضاعف قطاع (${L(String(r.sector_n||0))} سهم في القطاع، والحد 4)`;
+ const above=(px&&r.range.high&&px>r.range.high)?` · <b style="color:var(--r)">السعر ${L(p2(px))} فوق أعلى النطاق</b>`:'';
+ const below=(px&&r.range.low&&px<r.range.low)?` · <b style="color:var(--g)">السعر ${L(p2(px))} تحت أقل النطاق</b>`:'';
+ const spread=(own&&sv&&sv.v>own.high*2)?' · <b>المضاعفين متباعدين أكتر من الضعف، فالنطاق عريض مش دقيق</b>':'';
+ return `<div style="margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px"><div class="mut" style="font-size:11.5px;line-height:1.85">تقييم المدى (${L(W)} · ${L(String(r.n_sessions))} جلسة): ${L(ownTxt)} · ${L(secTxt)}<br>النطاق: <b style="color:var(--ink)">${L(p2(r.range.low))}–${L(p2(r.range.high))} ج.م</b> · ${L(r.tag)}${r.cap==='مراجعة'?' · السقف مراجعة مش بيع':''}${above}${below}${spread}<br><span style="font-size:10.5px">عرض بس، مش بيغيّر القرار دلوقتي. مضاعف الـ5 سنين محتاج سحب تاريخ أطول.</span></div></div>`}
+/* توصية المراجعة: التطبيق بيجهّز التوصية والسبب والموعد، والقرار للمستخدم.
+   تصنيف «مع السوق» مش بيلغي أي قاعدة خسارة. */
+function addDays(d,n){const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
+function revReco(tk){const v=revVerdict(tk,revState(tk).q),lad=ladderOf(tk),rg=rangeOf(tk),sg=sigClass(tk),z=stopStatus(tk);
+ const out={v:'احتفاظ',why:[],next:iso(addDays(TODAY,14))};
+ const det=!!(lad&&lad.flag),brk=!!(z&&z.state==='confirmed');
+ const pos=(()=>{try{return position(tk)}catch(e){return null}})();
+ let capPct=null,wPct=null;try{const a=revAutoQ(tk);wPct=a.wPct;capPct=a.capP}catch(e){}
+ const over=(wPct!=null&&capPct!=null&&wPct*100>capPct+1e-9);
+ if(brk&&det){out.v='خروج';out.why.push('كسر مؤكد تحت مستوى المراجعة، وفيه تدهور أساسي على نافذة '+(lad.months===12?'سنة':lad.months+' شهور'))}
+ else if(brk){out.v='تقليل';out.why.push('كسر مؤكد تحت مستوى المراجعة، والأساسيات مش متدهورة')}
+ else if(det){out.v='تقليل';out.why.push('تدهور أساسي على نافذة '+(lad.months===12?'سنة':lad.months+' شهور')+' من غير كسر')}
+ else if(over){out.v='تقليل';out.why.push('وزن السهم '+fmt(wPct*100,1)+'% فوق سقفه '+fmt(capPct,1)+'%')}
+ else{out.why.push('مفيش كسر تحت مستوى المراجعة ومفيش تدهور أساسي')}
+ if(rg&&rg.range&&rg.px){if(rg.px>rg.range.high)out.why.push('السعر فوق أعلى نطاق المدى ('+fmt(rg.range.high,2)+')');else if(rg.px<rg.range.low)out.why.push('السعر تحت أقل نطاق المدى ('+fmt(rg.range.low,2)+')')}
+ if(sg&&!sg.na)out.why.push('التصنيف: '+sg.cls+' (مش بيلغي أي قاعدة خسارة)');
+ out.next=iso(addDays(TODAY,out.v==='احتفاظ'?14:7));
+ return out}
+function revRecoLine(tk){const r=revReco(tk);
+ const cls=r.v==='خروج'?'r':(r.v==='تقليل'?'am':'g');
+ return `<div style="margin-top:8px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--soft)"><div style="font-size:12.5px;line-height:1.7">توصية التطبيق: <b class="chip" style="background:var(--${cls});color:#fff">${L(r.v)}</b> <span class="mut" style="font-size:11px">· للتعلم ومقارنة القرار بعدين، والقرار قرارك</span></div>
+ <div class="mut" style="font-size:11.5px;line-height:1.75;margin-top:4px">${L(r.why.join(' · '))}</div>
+ <div class="mut" style="font-size:11.5px;line-height:1.75;margin-top:4px">الخيارات: <b>١</b> احتفاظ بسبب مكتوب + موعد جاي (مقترح ${L(DMY(r.next))}) · <b>٢</b> تقليل = <b>بيع نص الكمية</b> · <b>٣</b> خروج كامل</div>
+ <div class="mut" style="font-size:11px;line-height:1.7;margin-top:4px">كل قرار بيتسجل معاه: التوصية، والسبب اللي بتكتبه، والموعد، ومقياسين للنجاح بعد 63 جلسة — نسبي (مقابل وسيط الـ32) ومطلق (الربح/الخسارة بالجنيه بعد التكاليف، والخروج 0.72%).</div></div>`}
 function reviewLevel(tk){const c=stopCalc(tk),so=storedStop(tk),cv=isN(c.v)?c.v:null;
  const v=(cv!=null&&so!=null)?Math.max(cv,so):(so!=null?so:cv);
  const noLevel=(v==null)||(!!c.fb&&so==null);
@@ -1406,7 +1443,7 @@ function reviewCard(tk){const e=execAction(tk);const _pr=priceReview(tk),_ro=rev
  <div class="h" style="font-size:13px;margin-top:10px">الزيادة في السهم مقابل بديل بالكاش الجديد</div>
  ${h?`<div class="mut">الكاش المتاح ${h.cash!=null?L(fmt(h.cash,0))+' ج.م':'—'}${cashIssuesNote('inline')} · العائد للهدف لو زوّدت: ${f(h.upW)} · لو دخل البديل ${h.to||'—'}: ${f(h.upA)} · فرق العائد للهدف: <b class="${h.net!=null&&h.net>0?'g':'r'}">${h.net!=null?(h.net>0?'+':'')+f(h.net):'—'}</b></div>`:'<div class="mut">لا مركز مملوك.</div>'}
  <div class="mut" style="font-size:11px;margin-top:4px">المقارنة بالكاش الجديد بس: مفيش بيع سهم عشان درجة أعلى، والقرار لك.</div>
- ${ladderLine(tk)}<div id="revDec_${tk}"><div class="h" style="font-size:13px;margin-top:12px">قرار المراجعة</div>
+ ${ladderLine(tk)}${rangeLine(tk)}${revRecoLine(tk)}<div id="revDec_${tk}"><div class="h" style="font-size:13px;margin-top:12px">قرار المراجعة</div>
  ${_pr.need?`<div class="mut" style="font-size:11.5px;line-height:1.7">سبب المراجعة: ${L(_pr.reasons.map(r=>r.txt).join(' · '))}</div>`:''}
  ${_sig&&!_sig.na?`<div class="mut" style="font-size:11.5px;line-height:1.7">التصنيف: <b style="color:var(--ink)">${L(_sig.cls)}</b> — السهم ${fmt(_sig.stock,1)}% مقابل EGX100 ${fmt(_sig.mkt,1)}% على نفس النافذة (${L(DMY(_sig.d0))} → ${L(DMY(_sig.d1))}) · الفرق ${fmt(_sig.diff,1)} نقطة (الحد 10) <span style="font-size:10.5px">· تصنيف للعرض بس، مش بيغيّر القرار دلوقتي</span></div>
  ${_sig.m70!=null?`<div class="mut" style="font-size:11px;line-height:1.7">الأسهم الصغيرة: EGX70 ${fmt(_sig.m70,1)}% مقابل EGX100 ${fmt(_sig.mkt,1)}% على نفس النافذة — الفرق ${fmt(_sig.m70-_sig.mkt,1)} نقطة. لو الموجة على الصغيرة يبان هنا، ومش حكم على السهم.</div>`:`<div class="mut" style="font-size:11px">الأسهم الصغيرة: تاريخ EGX70 مش متاح على النافذة دي.</div>`}`:`<div class="mut" style="font-size:11.5px">التصنيف: ${L(_sig?_sig.why:'مقارنة المؤشر مش متاحة')}</div>`}
@@ -1418,7 +1455,7 @@ function reviewCard(tk){const e=execAction(tk);const _pr=priceReview(tk),_ro=rev
  <div class="mut" style="font-size:11.5px;line-height:1.6">الاحتفاظ لازم سبب مكتوب وموعد مراجعة جاي. التقليل والخروج قرارهم مسجّل في السجل.</div>
  <textarea id="rvr_${tk}" rows="2" placeholder="السبب المكتوب" style="width:100%;margin-top:6px;font-size:12px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-align:right"></textarea>
  <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="mut" style="font-size:11.5px">المراجعة الجاية</span><input id="rvn_${tk}" type="date" style="font-size:12px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></div>
- <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="sec2" onclick="revSaveUI('${tk}','kept')">احتفاظ بسبب</button><button class="sec2" onclick="revSaveUI('${tk}','reduced')">تقليل</button><button class="sec2" onclick="revSaveUI('${tk}','exited')">خروج</button></div>
+ <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="sec2" onclick="revSaveUI('${tk}','kept')">١ احتفاظ بسبب</button><button class="sec2" onclick="revSaveUI('${tk}','reduced')">٢ تقليل (بيع نص الكمية)</button><button class="sec2" onclick="revSaveUI('${tk}','exited')">٣ خروج كامل</button></div>
  <div id="rvmsg_${tk}" class="mut" style="font-size:11.5px;color:var(--r);margin-top:4px"></div>
  ${_fvw?`<div class="mut" style="font-size:11px;margin-top:6px;line-height:1.7">مقارنة القيمة العادلة: معيار "قديمة" تقريبي دلوقتي (مبني على وجود فترة التدهور في الأرباع)، ويتحول لتاريخ نشر حقيقي أول ما ملف الأرباع يوصل.</div>`:''}
  ${_hist.length?`<div class="mut" style="font-size:11px;margin-top:6px;line-height:1.8;word-break:break-word">السجل: ${L(_hist.slice(-3).map(h=>DMY(h.at)+' '+REV_STATUS[h.status]+(h.reason?' — '+h.reason:'')).join(' · '))}</div>`:''}</div></div>`}
@@ -1784,6 +1821,7 @@ function editCert(){const c=certCfg();const v=prompt('سعر عائد شهادة
  S.settings=S.settings||{};S.settings.cert={rate:r,date:iso(TODAY)};save();render()}
 function ratesSrc(){if(window.RATES&&window.RATES.cert&&window.RATES.tbill)return window.RATES;try{const c=JSON.parse(localStorage.getItem('egx_rates_v1')||'null');if(c&&c.cert&&c.tbill)return c}catch(e){}return null}
 window.RATES=null;async function loadRates(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/rates.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ch=JSON.stringify(j)!==JSON.stringify(window.RATES);window.RATES=j;try{localStorage.setItem('egx_rates_v1',JSON.stringify(j))}catch(e){}if(ch){try{route()}catch(e){}}}catch(e){}}
+window.RANGE=null;async function loadRange(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/range_val.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ch=JSON.stringify(j)!==JSON.stringify(window.RANGE);window.RANGE=j;if(ch){try{route()}catch(e){}}}catch(e){}}
 window.LADDER=null;async function loadLadder(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/periods_gate.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ch=JSON.stringify(j)!==JSON.stringify(window.LADDER);window.LADDER=j;if(ch){try{route()}catch(e){}}}catch(e){}}
 window.DIVS=null;async function loadDivs(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/dividends.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ch=JSON.stringify(j)!==JSON.stringify(window.DIVS);window.DIVS=j;if(ch){try{route()}catch(e){}}}catch(e){}}
 function capCfg(){const c=(S.settings||{}).cap||{};return {sav:isN(+c.sav)?+c.sav:6006,mon:isN(+c.mon)?+c.mon:2000}}
@@ -2205,7 +2243,10 @@ function revOpen(tk){const st=revStart(tk);if(!st)return {active:false};
  const reopen=(last.status==='kept'&&(worse||due))||(last.status==='reduced'&&worse);
  return {active:true,start:st,dec:last,missing:false,reopened:reopen,worse:worse,due:due,sess:sess,overdue:sess>10}}
 function revSave(tk,status,reason,next){if(!REV_STATUS[status])return;
- const D=px(tk);revLog().push({id:'rv'+Date.now().toString(36),tk:tk,at:iso(TODAY),status:status,reason:(reason||'').slice(0,400),next:next||null,px:(D>0?D:null)});
+ const D=px(tk);let _rc=null;try{_rc=revReco(tk)}catch(e){}
+ revLog().push({id:'rv'+Date.now().toString(36),tk:tk,at:iso(TODAY),status:status,reason:(reason||'').slice(0,400),next:next||null,px:(D>0?D:null),
+  reco:_rc?_rc.v:null,recoWhy:_rc?_rc.why.join(' · '):null,halfQty:status==='reduced'?(Math.floor(((position(tk)||{}).q||0)/2)):null,
+  measures:{rel:null,abs:null,window_sessions:63,exit_fee_pct:0.72,set_at:iso(TODAY)}});
  /* إعادة تأسيس الوقف: قرار احتفاظ بيرجّع الوقف المخزّن للمستوى المحسوب الحالي. مستوى احتياطي مش بيتأسس عليه. */
  if(status==='kept'){const c=stopCalc(tk);if(isN(c.v)&&!c.fb){S.stopHist=S.stopHist||{};const h=S.stopHist[tk]=S.stopHist[tk]||[];h.push({d:iso(TODAY),v:c.v,txt:'إعادة تأسيس بعد قرار احتفاظ',ev:'rebase_kept'})}}
  S.review=S.review||{};const cur=revState(tk);S.review[tk]={d:iso(TODAY),q:(cur&&cur.q?cur.q:[]).slice()};save();route()}
@@ -3030,7 +3071,7 @@ async function loadPrices(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/
 async function loadLive(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/live.json',{cache:'no-store'});let n=null;if(r.ok){const j=await r.json();const d=String(j.asof||'').slice(0,10),m={};Object.entries(j.s||{}).forEach(([k,v])=>{const p=v&&typeof v=='object'?v.p:v;if(p>0)m[k]=+p});const ok=d==iso(TODAY)&&Object.keys(m).length&&!Object.values(S.hist).some(a=>a.length&&a[a.length-1].d>=d);if(ok)n={d,t:j.asof,s:m}}const ch=JSON.stringify(n)!=JSON.stringify(LIVE);LIVE=n;liveBadge();if(ch){applyHist();try{readyCommit()}catch(e){}route()}}catch(e){}}
 const _pp=loadPrices(),_pl=_pp.then(loadLive),_pf=loadFund(),_po=loadOpens();loadBT();loadMkt();
 // تاريخ 2019 (802 كيلو) مش لازم للشاشة الأولى: بيتحمّل بعد ما بيانات الشاشة تخلص عشان ما يزاحمش على الشبكة
-Promise.all([_pl,_pf,_po]).then(()=>{loadH19();setTimeout(()=>{logSignals();if(/#\/more\/signals/.test(location.hash))route()},500)});loadEvents();loadRates();loadDivs();loadLadder();setInterval(loadEvents,3600000);setInterval(loadLive,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
+Promise.all([_pl,_pf,_po]).then(()=>{loadH19();setTimeout(()=>{logSignals();if(/#\/more\/signals/.test(location.hash))route()},500)});loadEvents();loadRates();loadDivs();loadLadder();loadRange();setInterval(loadEvents,3600000);setInterval(loadLive,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

@@ -1,0 +1,1224 @@
+{
+ "generated": "2026-12-09",
+ "window": {
+  "type": "النافذة المتاحة",
+  "label": "النافذة: سنتين مش 5",
+  "why": "سلاسل الأسعار المتاحة 435 جلسة لكل سهم (من 2025-02-19)، مش 5 سنين. مضاعف الـ5 سنين محتاج سحب تاريخ أطول.",
+  "n_sessions": 435
+ },
+ "method": {
+  "disclosure_lag_days": 45,
+  "percentiles": [
+   20,
+   50,
+   80
+  ],
+  "sector_rule": "وسيط القطاع من الـ32 سهم، والقاعدة 4 أسهم أو أكتر. أقل من كده مفيش مضاعف قطاع.",
+  "naming": "وسيط القطاع من الـ32 سهم — مش مضاعف قطاع رسمي",
+  "eps": "ربحية السهم لكل ربع من الفروق التراكمية المنشورة، وTTM = آخر 4 أرباع متاحة قبل التاريخ"
+ },
+ "sector_table": {
+  "بنوك": {
+   "n": 3,
+   "median_pe": 4.99,
+   "members": [
+    "ADIB",
+    "FAIT",
+    "SAUD"
+   ],
+   "usable": false
+  },
+  "أغذية": {
+   "n": 5,
+   "median_pe": 11.21,
+   "members": [
+    "EFID",
+    "JUFO",
+    "MILS",
+    "OLFI",
+    "POUL"
+   ],
+   "usable": true
+  },
+  "أسمدة وكيماويات": {
+   "n": 1,
+   "median_pe": 6.89,
+   "members": [
+    "MFPC"
+   ],
+   "usable": false
+  },
+  "نسيج": {
+   "n": 1,
+   "median_pe": 7.74,
+   "members": [
+    "ORWE"
+   ],
+   "usable": false
+  },
+  "عقارات": {
+   "n": 3,
+   "median_pe": 8.16,
+   "members": [
+    "BONY",
+    "PHDC",
+    "TMGH"
+   ],
+   "usable": false
+  },
+  "بترول وكيماويات": {
+   "n": 1,
+   "median_pe": 9.06,
+   "members": [
+    "AMOC"
+   ],
+   "usable": false
+  },
+  "اتصالات وتقنية": {
+   "n": 2,
+   "median_pe": 18.0,
+   "members": [
+    "EFIH",
+    "ETEL"
+   ],
+   "usable": false
+  },
+  "هندسة وإنشاءات": {
+   "n": 1,
+   "median_pe": 253.34,
+   "members": [
+    "ORAS"
+   ],
+   "usable": false
+  },
+  "أدوية": {
+   "n": 3,
+   "median_pe": 14.53,
+   "members": [
+    "CPCI",
+    "ISPH",
+    "RMDA"
+   ],
+   "usable": false
+  },
+  "صناعات كهربائية وهندسية": {
+   "n": 1,
+   "median_pe": 13.86,
+   "members": [
+    "SWDY"
+   ],
+   "usable": false
+  },
+  "خدمات مالية غير مصرفية": {
+   "n": 2,
+   "median_pe": 6.83,
+   "members": [
+    "AMIA",
+    "VLMRA"
+   ],
+   "usable": false
+  },
+  "أسمنت": {
+   "n": 1,
+   "median_pe": 6.04,
+   "members": [
+    "ARCC"
+   ],
+   "usable": false
+  },
+  "مواد بناء وخزف": {
+   "n": 1,
+   "median_pe": 8.21,
+   "members": [
+    "LCSW"
+   ],
+   "usable": false
+  },
+  "تجارة وتوزيع": {
+   "n": 1,
+   "median_pe": 13.87,
+   "members": [
+    "MTIE"
+   ],
+   "usable": false
+  },
+  "خدمات أعمال": {
+   "n": 1,
+   "median_pe": 5.48,
+   "members": [
+    "RACC"
+   ],
+   "usable": false
+  },
+  "رعاية صحية": {
+   "n": 1,
+   "median_pe": 41.25,
+   "members": [
+    "CLHO"
+   ],
+   "usable": false
+  },
+  "أخرى": {
+   "n": 1,
+   "median_pe": 23.02,
+   "members": [
+    "CIRA"
+   ],
+   "usable": false
+  }
+ },
+ "rows": [
+  {
+   "tk": "ADIB",
+   "sector": "بنوك",
+   "px": 47.58,
+   "eps_ttm": 9.33,
+   "pe_now": 5.1,
+   "n_sessions": 429,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 429,
+   "band": {
+    "p20": 1.54,
+    "p50": 2.55,
+    "p80": 5.05
+   },
+   "quarters": 23,
+   "sector_n": 3,
+   "sector_median_pe": 4.99,
+   "sector_usable": false,
+   "own": {
+    "low": 14.37,
+    "mid": 23.79,
+    "high": 47.12
+   },
+   "sector_val": null,
+   "range": {
+    "low": 14.37,
+    "high": 47.12,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "AMIA",
+   "sector": "خدمات مالية غير مصرفية",
+   "px": 15.12,
+   "eps_ttm": 1.41,
+   "pe_now": 10.72,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 9.55,
+    "p50": 10.92,
+    "p80": 13.93
+   },
+   "quarters": 38,
+   "sector_n": 2,
+   "sector_median_pe": 6.83,
+   "sector_usable": false,
+   "own": {
+    "low": 13.47,
+    "mid": 15.4,
+    "high": 19.64
+   },
+   "sector_val": null,
+   "range": {
+    "low": 13.47,
+    "high": 19.64,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "AMOC",
+   "sector": "بترول وكيماويات",
+   "px": 11.5,
+   "eps_ttm": 1.27,
+   "pe_now": 9.06,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 6.22,
+    "p50": 6.83,
+    "p80": 7.91
+   },
+   "quarters": 23,
+   "sector_n": 1,
+   "sector_median_pe": 9.06,
+   "sector_usable": false,
+   "own": {
+    "low": 7.9,
+    "mid": 8.67,
+    "high": 10.05
+   },
+   "sector_val": null,
+   "range": {
+    "low": 7.9,
+    "high": 10.05,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "ARCC",
+   "sector": "أسمنت",
+   "px": 65.89,
+   "eps_ttm": 10.9,
+   "pe_now": 6.04,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 5.52,
+    "p50": 6.37,
+    "p80": 7.64
+   },
+   "quarters": 42,
+   "sector_n": 1,
+   "sector_median_pe": 6.04,
+   "sector_usable": false,
+   "own": {
+    "low": 60.17,
+    "mid": 69.43,
+    "high": 83.28
+   },
+   "sector_val": null,
+   "range": {
+    "low": 60.17,
+    "high": 83.28,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "BONY",
+   "sector": "عقارات",
+   "px": 4.08,
+   "eps_ttm": 1.88,
+   "pe_now": 2.17,
+   "n_sessions": 335,
+   "first": "2025-07-21",
+   "last": "2026-12-08",
+   "n_pe": 132,
+   "band": {
+    "p20": 1.96,
+    "p50": 2.06,
+    "p80": 2.17
+   },
+   "quarters": 6,
+   "sector_n": 3,
+   "sector_median_pe": 8.16,
+   "sector_usable": false,
+   "own": {
+    "low": 3.68,
+    "mid": 3.87,
+    "high": 4.08
+   },
+   "sector_val": null,
+   "range": {
+    "low": 3.68,
+    "high": 4.08,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "CIRA",
+   "sector": "أخرى",
+   "px": 37.98,
+   "eps_ttm": 1.65,
+   "pe_now": 23.02,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 22.11,
+    "p50": 26.31,
+    "p80": 32.94
+   },
+   "quarters": 29,
+   "sector_n": 1,
+   "sector_median_pe": 23.02,
+   "sector_usable": false,
+   "own": {
+    "low": 36.48,
+    "mid": 43.41,
+    "high": 54.35
+   },
+   "sector_val": null,
+   "range": {
+    "low": 36.48,
+    "high": 54.35,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "CLHO",
+   "sector": "رعاية صحية",
+   "px": 13.2,
+   "eps_ttm": 0.32,
+   "pe_now": 41.25,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 20.62,
+    "p50": 24.91,
+    "p80": 41.0
+   },
+   "quarters": 32,
+   "sector_n": 1,
+   "sector_median_pe": 41.25,
+   "sector_usable": false,
+   "own": {
+    "low": 6.6,
+    "mid": 7.97,
+    "high": 13.12
+   },
+   "sector_val": null,
+   "range": {
+    "low": 6.6,
+    "high": 13.12,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "CPCI",
+   "sector": "أدوية",
+   "px": 537.5,
+   "eps_ttm": 37.0,
+   "pe_now": 14.53,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 253,
+   "band": {
+    "p20": 4.65,
+    "p50": 6.09,
+    "p80": 14.83
+   },
+   "quarters": 7,
+   "sector_n": 3,
+   "sector_median_pe": 14.53,
+   "sector_usable": false,
+   "own": {
+    "low": 172.05,
+    "mid": 225.33,
+    "high": 548.71
+   },
+   "sector_val": null,
+   "range": {
+    "low": 172.05,
+    "high": 548.71,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "EFID",
+   "sector": "أغذية",
+   "px": 21.41,
+   "eps_ttm": 1.91,
+   "pe_now": 11.21,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 4.4,
+    "p50": 8.12,
+    "p80": 8.91
+   },
+   "quarters": 43,
+   "sector_n": 5,
+   "sector_median_pe": 11.21,
+   "sector_usable": true,
+   "own": {
+    "low": 8.4,
+    "mid": 15.51,
+    "high": 17.02
+   },
+   "sector_val": {
+    "v": 21.41,
+    "pe": 11.21,
+    "n": 5
+   },
+   "range": {
+    "low": 8.4,
+    "high": 21.41,
+    "methods": 2
+   },
+   "tag": "مضاعفين",
+   "cap": "عادي"
+  },
+  {
+   "tk": "EFIH",
+   "sector": "اتصالات وتقنية",
+   "px": 23.57,
+   "eps_ttm": 0.85,
+   "pe_now": 27.73,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 17.91,
+    "p50": 28.93,
+    "p80": 35.94
+   },
+   "quarters": 19,
+   "sector_n": 2,
+   "sector_median_pe": 18.0,
+   "sector_usable": false,
+   "own": {
+    "low": 15.22,
+    "mid": 24.59,
+    "high": 30.55
+   },
+   "sector_val": null,
+   "range": {
+    "low": 15.22,
+    "high": 30.55,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "EGAL",
+   "sector": "معادن وألومنيوم",
+   "px": 289.29,
+   "eps_ttm": null,
+   "pe_now": null,
+   "n_sessions": 429,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 0,
+   "band": {
+    "p20": null,
+    "p50": null,
+    "p80": null
+   },
+   "quarters": 2,
+   "sector_n": 0,
+   "sector_median_pe": null,
+   "sector_usable": false,
+   "own": null,
+   "sector_val": null,
+   "range": null,
+   "tag": "مفيش نطاق",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "ETEL",
+   "sector": "اتصالات وتقنية",
+   "px": 134.75,
+   "eps_ttm": 16.27,
+   "pe_now": 8.28,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 6.9,
+    "p50": 7.65,
+    "p80": 8.55
+   },
+   "quarters": 43,
+   "sector_n": 2,
+   "sector_median_pe": 18.0,
+   "sector_usable": false,
+   "own": {
+    "low": 112.26,
+    "mid": 124.47,
+    "high": 139.11
+   },
+   "sector_val": null,
+   "range": {
+    "low": 112.26,
+    "high": 139.11,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "FAIT",
+   "sector": "بنوك",
+   "px": 48,
+   "eps_ttm": 17.13,
+   "pe_now": 2.8,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 2.58,
+    "p50": 3.42,
+    "p80": 5.02
+   },
+   "quarters": 26,
+   "sector_n": 3,
+   "sector_median_pe": 4.99,
+   "sector_usable": false,
+   "own": {
+    "low": 44.2,
+    "mid": 58.58,
+    "high": 85.99
+   },
+   "sector_val": null,
+   "range": {
+    "low": 44.2,
+    "high": 85.99,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "ISPH",
+   "sector": "أدوية",
+   "px": 10.21,
+   "eps_ttm": 1.18,
+   "pe_now": 8.65,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 13.45,
+    "p50": 15.94,
+    "p80": 17.81
+   },
+   "quarters": 33,
+   "sector_n": 3,
+   "sector_median_pe": 14.53,
+   "sector_usable": false,
+   "own": {
+    "low": 15.87,
+    "mid": 18.81,
+    "high": 21.02
+   },
+   "sector_val": null,
+   "range": {
+    "low": 15.87,
+    "high": 21.02,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "JUFO",
+   "sector": "أغذية",
+   "px": 22,
+   "eps_ttm": 1.92,
+   "pe_now": 11.46,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 7.16,
+    "p50": 14.12,
+    "p80": 16.18
+   },
+   "quarters": 21,
+   "sector_n": 5,
+   "sector_median_pe": 11.21,
+   "sector_usable": true,
+   "own": {
+    "low": 13.75,
+    "mid": 27.11,
+    "high": 31.07
+   },
+   "sector_val": {
+    "v": 21.52,
+    "pe": 11.21,
+    "n": 5
+   },
+   "range": {
+    "low": 13.75,
+    "high": 31.07,
+    "methods": 2
+   },
+   "tag": "مضاعفين",
+   "cap": "عادي"
+  },
+  {
+   "tk": "LCSW",
+   "sector": "مواد بناء وخزف",
+   "px": 39.39,
+   "eps_ttm": 4.8,
+   "pe_now": 8.21,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 4.05,
+    "p50": 5.85,
+    "p80": 6.94
+   },
+   "quarters": 40,
+   "sector_n": 1,
+   "sector_median_pe": 8.21,
+   "sector_usable": false,
+   "own": {
+    "low": 19.44,
+    "mid": 28.08,
+    "high": 33.31
+   },
+   "sector_val": null,
+   "range": {
+    "low": 19.44,
+    "high": 33.31,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "MCQE",
+   "sector": "أسمنت",
+   "px": 175.61,
+   "eps_ttm": null,
+   "pe_now": null,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 0,
+   "band": {
+    "p20": null,
+    "p50": null,
+    "p80": null
+   },
+   "quarters": 0,
+   "sector_n": 1,
+   "sector_median_pe": 6.04,
+   "sector_usable": false,
+   "own": null,
+   "sector_val": null,
+   "range": null,
+   "tag": "مفيش نطاق",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "MFPC",
+   "sector": "أسمدة وكيماويات",
+   "px": 37.6,
+   "eps_ttm": 5.46,
+   "pe_now": 6.89,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 5.61,
+    "p50": 6.85,
+    "p80": 8.82
+   },
+   "quarters": 38,
+   "sector_n": 1,
+   "sector_median_pe": 6.89,
+   "sector_usable": false,
+   "own": {
+    "low": 30.63,
+    "mid": 37.4,
+    "high": 48.16
+   },
+   "sector_val": null,
+   "range": {
+    "low": 30.63,
+    "high": 48.16,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "MILS",
+   "sector": "أغذية",
+   "px": 131.04,
+   "eps_ttm": 4.15,
+   "pe_now": 31.58,
+   "n_sessions": 427,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 427,
+   "band": {
+    "p20": 12.67,
+    "p50": 53.84,
+    "p80": 66.76
+   },
+   "quarters": 16,
+   "sector_n": 5,
+   "sector_median_pe": 11.21,
+   "sector_usable": true,
+   "own": {
+    "low": 52.58,
+    "mid": 223.44,
+    "high": 277.05
+   },
+   "sector_val": {
+    "v": 46.52,
+    "pe": 11.21,
+    "n": 5
+   },
+   "range": {
+    "low": 46.52,
+    "high": 277.05,
+    "methods": 2
+   },
+   "tag": "مضاعفين",
+   "cap": "عادي"
+  },
+  {
+   "tk": "MPCI",
+   "sector": "أدوية",
+   "px": 321.91,
+   "eps_ttm": null,
+   "pe_now": null,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 0,
+   "band": {
+    "p20": null,
+    "p50": null,
+    "p80": null
+   },
+   "quarters": 1,
+   "sector_n": 3,
+   "sector_median_pe": 14.53,
+   "sector_usable": false,
+   "own": null,
+   "sector_val": null,
+   "range": null,
+   "tag": "مفيش نطاق",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "MTIE",
+   "sector": "تجارة وتوزيع",
+   "px": 6.52,
+   "eps_ttm": 0.47,
+   "pe_now": 13.87,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 7.13,
+    "p50": 11.16,
+    "p80": 14.83
+   },
+   "quarters": 37,
+   "sector_n": 1,
+   "sector_median_pe": 13.87,
+   "sector_usable": false,
+   "own": {
+    "low": 3.35,
+    "mid": 5.25,
+    "high": 6.97
+   },
+   "sector_val": null,
+   "range": {
+    "low": 3.35,
+    "high": 6.97,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "OLFI",
+   "sector": "أغذية",
+   "px": 19.79,
+   "eps_ttm": 2.06,
+   "pe_now": 9.61,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 9.36,
+    "p50": 11.11,
+    "p80": 12.03
+   },
+   "quarters": 39,
+   "sector_n": 5,
+   "sector_median_pe": 11.21,
+   "sector_usable": true,
+   "own": {
+    "low": 19.28,
+    "mid": 22.89,
+    "high": 24.78
+   },
+   "sector_val": {
+    "v": 23.09,
+    "pe": 11.21,
+    "n": 5
+   },
+   "range": {
+    "low": 19.28,
+    "high": 24.78,
+    "methods": 2
+   },
+   "tag": "مضاعفين",
+   "cap": "عادي"
+  },
+  {
+   "tk": "ORAS",
+   "sector": "هندسة وإنشاءات",
+   "px": 749.9,
+   "eps_ttm": 2.96,
+   "pe_now": 253.34,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 189.93,
+    "p50": 245.97,
+    "p80": 361.45
+   },
+   "quarters": 42,
+   "sector_n": 1,
+   "sector_median_pe": 253.34,
+   "sector_usable": false,
+   "own": {
+    "low": 562.19,
+    "mid": 728.07,
+    "high": 1069.89
+   },
+   "sector_val": null,
+   "range": {
+    "low": 562.19,
+    "high": 1069.89,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "ORWE",
+   "sector": "نسيج",
+   "px": 23.31,
+   "eps_ttm": 3.01,
+   "pe_now": 7.74,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 7.4,
+    "p50": 7.82,
+    "p80": 8.5
+   },
+   "quarters": 33,
+   "sector_n": 1,
+   "sector_median_pe": 7.74,
+   "sector_usable": false,
+   "own": {
+    "low": 22.27,
+    "mid": 23.54,
+    "high": 25.58
+   },
+   "sector_val": null,
+   "range": {
+    "low": 22.27,
+    "high": 25.58,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "PHDC",
+   "sector": "عقارات",
+   "px": 11.5,
+   "eps_ttm": 1.41,
+   "pe_now": 8.16,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 5.62,
+    "p50": 6.16,
+    "p80": 9.58
+   },
+   "quarters": 42,
+   "sector_n": 3,
+   "sector_median_pe": 8.16,
+   "sector_usable": false,
+   "own": {
+    "low": 7.92,
+    "mid": 8.69,
+    "high": 13.51
+   },
+   "sector_val": null,
+   "range": {
+    "low": 7.92,
+    "high": 13.51,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "POUL",
+   "sector": "أغذية",
+   "px": 6.68,
+   "eps_ttm": 1.31,
+   "pe_now": 5.1,
+   "n_sessions": 425,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 314,
+   "band": {
+    "p20": 5.44,
+    "p50": 5.87,
+    "p80": 6.64
+   },
+   "quarters": 19,
+   "sector_n": 5,
+   "sector_median_pe": 11.21,
+   "sector_usable": true,
+   "own": {
+    "low": 7.13,
+    "mid": 7.69,
+    "high": 8.7
+   },
+   "sector_val": {
+    "v": 14.69,
+    "pe": 11.21,
+    "n": 5
+   },
+   "range": {
+    "low": 7.13,
+    "high": 14.69,
+    "methods": 2
+   },
+   "tag": "مضاعفين",
+   "cap": "عادي"
+  },
+  {
+   "tk": "RACC",
+   "sector": "خدمات أعمال",
+   "px": 8.06,
+   "eps_ttm": 1.47,
+   "pe_now": 5.48,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 5.13,
+    "p50": 6.2,
+    "p80": 6.99
+   },
+   "quarters": 38,
+   "sector_n": 1,
+   "sector_median_pe": 5.48,
+   "sector_usable": false,
+   "own": {
+    "low": 7.54,
+    "mid": 9.11,
+    "high": 10.28
+   },
+   "sector_val": null,
+   "range": {
+    "low": 7.54,
+    "high": 10.28,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "RMDA",
+   "sector": "أدوية",
+   "px": 5.1,
+   "eps_ttm": 0.13,
+   "pe_now": 39.23,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 11.67,
+    "p50": 13.4,
+    "p80": 39.62
+   },
+   "quarters": 28,
+   "sector_n": 3,
+   "sector_median_pe": 14.53,
+   "sector_usable": false,
+   "own": {
+    "low": 1.52,
+    "mid": 1.74,
+    "high": 5.15
+   },
+   "sector_val": null,
+   "range": {
+    "low": 1.52,
+    "high": 5.15,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "SAUD",
+   "sector": "بنوك",
+   "px": 23.5,
+   "eps_ttm": 4.71,
+   "pe_now": 4.99,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 3.04,
+    "p50": 3.51,
+    "p80": 4.79
+   },
+   "quarters": 19,
+   "sector_n": 3,
+   "sector_median_pe": 4.99,
+   "sector_usable": false,
+   "own": {
+    "low": 14.32,
+    "mid": 16.53,
+    "high": 22.56
+   },
+   "sector_val": null,
+   "range": {
+    "low": 14.32,
+    "high": 22.56,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "SWDY",
+   "sector": "صناعات كهربائية وهندسية",
+   "px": 115.87,
+   "eps_ttm": 8.36,
+   "pe_now": 13.86,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 10.96,
+    "p50": 11.45,
+    "p80": 13.11
+   },
+   "quarters": 43,
+   "sector_n": 1,
+   "sector_median_pe": 13.86,
+   "sector_usable": false,
+   "own": {
+    "low": 91.63,
+    "mid": 95.72,
+    "high": 109.6
+   },
+   "sector_val": null,
+   "range": {
+    "low": 91.63,
+    "high": 109.6,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "TMGH",
+   "sector": "عقارات",
+   "px": 90.7,
+   "eps_ttm": 7.6,
+   "pe_now": 11.93,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 191,
+   "band": {
+    "p20": 11.08,
+    "p50": 12.55,
+    "p80": 13.32
+   },
+   "quarters": 7,
+   "sector_n": 3,
+   "sector_median_pe": 8.16,
+   "sector_usable": false,
+   "own": {
+    "low": 84.21,
+    "mid": 95.38,
+    "high": 101.23
+   },
+   "sector_val": null,
+   "range": {
+    "low": 84.21,
+    "high": 101.23,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  },
+  {
+   "tk": "VLMRA",
+   "sector": "خدمات مالية غير مصرفية",
+   "px": 24.5,
+   "eps_ttm": 8.37,
+   "pe_now": 2.93,
+   "n_sessions": 428,
+   "first": "2025-02-19",
+   "last": "2026-12-08",
+   "n_pe": 428,
+   "band": {
+    "p20": 1.6,
+    "p50": 2.62,
+    "p80": 3.02
+   },
+   "quarters": 42,
+   "sector_n": 2,
+   "sector_median_pe": 6.83,
+   "sector_usable": false,
+   "own": {
+    "low": 13.39,
+    "mid": 21.93,
+    "high": 25.28
+   },
+   "sector_val": null,
+   "range": {
+    "low": 13.39,
+    "high": 25.28,
+    "methods": 1
+   },
+   "tag": "طريقة واحدة",
+   "cap": "مراجعة"
+  }
+ ]
+}
