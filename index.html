@@ -1204,11 +1204,26 @@ function addZone(tk,ctx){
 }
 function addZoneRC(tk){const x=getRC()[tk]||{};return addZone(tk,{atr:x.tc&&x.tc.atr,target:x.target,res:x.plan&&x.plan.res,resN:x.plan&&x.plan.resN})}
 function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',prov=false,provD=null,fb=false;
- const ss=supportStop(tk);
- if(ss){const tw=ss.touches===1?'لمسة واحدة':ss.touches===2?'لمستين':(ss.touches<=10?ss.touches+' لمسات':ss.touches+' لمسة');st=ss.level;txt='دعم '+tw+' · '+ss.months+' شهور · آخر لمسة '+DMY(ss.lastDate)}
-  else{const hh=(S.hist[tk]||[]).filter(x=>isN(x.c));const ww=hh.slice(-Math.min(SUP_STOP.windows[0],hh.length));let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
-   if(lo){st=lo.c;txt='وقف احتياطي · أدنى إغلاق في 126 جلسة';prov=true;provD=lo.d;fb=true}
-   else{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);if(pp&&isN(pp.stop)){st=pp.stop;txt='وقف احتياطي (من الخطة)';fb=true}else{st=s.sup;txt='وقف احتياطي (من الحفظ)';fb=true}}}
+ const ss=supportStop(tk),price=px(tk);
+ /* الوقف لازم يكون تحت السعر. مستوى عند السعر أو فوقه مش وقف: بيطلع «كسر مؤكد» في أول جلسة بفجوة صفر من غير أي مستوى حقيقي تحته.
+    (١) الدعم لو تحته · (٢) الاحتياطي لو تحته · (٣) وإلا مرشح الاحتياطي (أدنى قاع في 126 جلسة بدون آخر جلسة ناقص هامش التقلب)،
+    ثم أقرب دعم تحته من نفس المسح، وإلا مفيش وقف خالص — مش هنحط وقف فوق السعر. */
+ const below=lv=>isN(lv)&&isN(price)&&price>0&&lv<price;
+ const tw=t=>t===1?'لمسة واحدة':t===2?'لمستين':(t<=10?t+' لمسات':t+' لمسة');
+ const hh=(S.hist[tk]||[]).filter(x=>isN(x.c));
+ if(ss&&below(ss.level)){st=ss.level;txt='دعم '+tw(ss.touches)+' · '+ss.months+' شهور · آخر لمسة '+DMY(ss.lastDate)}
+  else if(!ss){const ww=hh.slice(-Math.min(SUP_STOP.windows[0],hh.length));let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
+   if(lo&&below(lo.c)){st=lo.c;txt='وقف احتياطي · أدنى إغلاق في 126 جلسة';prov=true;provD=lo.d;fb=true}
+   else{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);
+    if(pp&&isN(pp.stop)&&below(pp.stop)){st=pp.stop;txt='وقف احتياطي (من الخطة)';fb=true}
+    else if(isN(s.sup)&&below(s.sup)){st=s.sup;txt='وقف احتياطي (من الحفظ)';fb=true}}}
+ if(st==null){const w2=hh.slice(-Math.min(SUP_STOP.windows[0],hh.length)).slice(0,-1);let lw=null;
+   w2.forEach(x=>{const l=isN(x.l)?x.l:x.c;if(l!=null&&(lw==null||l<lw.l))lw={l:l,d:x.d}});
+   const atrP=(s&&s.atr>0)?s.atr:null,margin=(isN(price)?price:0)*(atrP!=null?atrP:1)/100;
+   if(lw&&below(lw.l-margin)){st=lw.l-margin;txt='وقف احتياطي · أدنى قاع في 126 جلسة (بدون آخر جلسة) ناقص هامش التقلب '+fmt(margin,2)+' ج.م';prov=true;provD=lw.d;fb=true}
+   else{const cs=supScan(tk,SUP_STOP.windows[0]).filter(c=>below(c.level)).sort((a,b)=>b.level-a.level);
+    if(cs.length){const c0=cs[0];st=c0.level;txt='أقرب دعم تحت السعر · '+tw(c0.touches)+' · آخر لمسة '+DMY(c0.lastDate);prov=true;fb=true}
+    else{txt='مفيش دعم تحت السعر — مفيش وقف محدد';fb=true}}}
  return {v:st,txt,owned:!!p,supp:ss,prov,provD,fb}}
 // القاعدة (أحمد، 8 ديسمبر 2026): الوقف = أقوى دعم في آخر 6 شهور (126 جلسة، قرار 11:03). مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
 function stopFor(tk){const c=stopCalc(tk);return {v:c.v,txt:c.txt}}
@@ -1221,6 +1236,7 @@ function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:fa
  const sess=calDates(),lastS=sess[sess.length-1],stale=!!(cd&&lastS&&cd<lastS),stk=lastS?stockDayState(tk,lastS).state:'bar';
  const closedMkt=!isTrading(TODAY),r={owned:true,stop:sp,close,closeDate:cd,live,q:p.q,sellable:p.sellable||0,nextUnlock:p.nextUnlock?iso(p.nextUnlock):null,stale,stockDay:stk,closedMarket:closedMkt};
  if(close==null)return Object.assign(r,{state:'none',label:'لا يوجد إغلاق مؤكد'});
+ if(sp==null)return Object.assign(r,{state:'none',label:'مفيش وقف محدد',detail:stopCalc(tk).txt||'مفيش دعم تحت السعر'});
  r.gapPct=(close/sp-1)*100;
  const confirmed=close<=sp,intr=!confirmed&&live!=null&&live<=sp,appr=!confirmed&&!intr&&close<=sp*1.03;
  if(!confirmed&&!intr){return Object.assign(r,appr?{state:'approaching',label:'قريب من الوقف',detail:'الإغلاق '+close.toFixed(2)+' فوق الوقف '+sp.toFixed(2)+' بنسبة '+r.gapPct.toFixed(1)+'%'}:{state:'none'})}
