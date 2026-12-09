@@ -172,21 +172,8 @@
    "duplicate_periods": false,
    "overlapping": false,
    "gap_in_last8": false,
-   "state": "ok",
-   "ttm_from": "2025-12-31",
-   "ttm_to": "2026-09-30",
-   "prev_from": "2024-12-31",
-   "prev_to": "2025-09-30",
-   "revenue_ttm": 1988.53,
-   "revenue_prev": 2378.59,
-   "op_ttm": 471.78,
-   "op_prev": 408.25,
-   "ni_ttm": 808.53,
-   "ni_prev": 316.11,
-   "revenue_chg": -16.4,
-   "op_chg": 15.6,
-   "ni_chg": 155.8,
-   "annual_mismatch": []
+   "state": "unavailable_missing_quarters",
+   "missing_note": "بند ناقص في أحد الأرباع"
   },
   "AMOC": {
    "periods": 39,
@@ -574,8 +561,8 @@
   }
  },
  "counts": {
-  "ok": 20,
+  "ok": 19,
   "unavailable_overlap": 1,
-  "unavailable_missing_quarters": 11
+  "unavailable_missing_quarters": 12
  }
 }
