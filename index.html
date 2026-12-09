@@ -1070,7 +1070,10 @@ function revGrowthLatest(tk){const b=(typeof EGXD!=='undefined'&&EGXD&&EGXD.fin&
 // ---- وقف الخسارة: دالة نقية + سجل مؤرخ ----
 // stopCalc/stopFor لا تكتبان شيئاً (لا S ولا localStorage). السجل S.stopHist[tk]=[{d,v,txt,ev}] يُكتب فقط في commitStops() عند حدث صريح (تحميل بيانات جديدة أو تسجيل شراء/بيع).
 function stopHist(tk){return ((S.stopHist||{})[tk])||[]}
-function storedStop(tk){const h=stopHist(tk);if(h.length){const l=h[h.length-1];return isN(l.v)?l.v:null}const lg=(S.stops||{})[tk];return isN(lg)?lg:null}
+function stopGate(tk){try{const p=position(tk);if(!p||!(p.q>0))return {ok:false,why:'مفيش مركز في السهم'};const avg=p.avgNet,price=px(tk);if(!(avg>0)||!(price>0))return {ok:false,avg,why:'التكلفة أو السعر مش متاح'};
+ const gain=price/avg-1;if(gain<0.10)return {ok:false,avg,gain,why:'مفيش وقف محفوظ — المكسب '+fmt(gain*100,1)+'% أقل من 10%'};
+ return {ok:true,avg,gain,floor:avg*1.05,why:'وقف محفوظ مسموح — المكسب '+fmt(gain*100,1)+'% فوق متوسط التكلفة '+fmt(avg)}}catch(e){return {ok:false,why:'مش متاح'}}}
+function storedStop(tk){if(!stopGate(tk).ok)return null;const h=stopHist(tk);if(h.length){const l=h[h.length-1];return isN(l.v)?l.v:null}const lg=(S.stops||{})[tk];return isN(lg)?lg:null}
 const SUP_STOP={windows:[126],cluster:0.015,minTouch:2,recent:20,swingK:3};
 function supScan(tk,win){const W=SUP_STOP,h=(S.hist[tk]||[]).filter(x=>isN(x.l)&&isN(x.h));const N=h.length;if(N<12)return [];
  const w=h.slice(-Math.min(win,N)),n=w.length,k=W.swingK,sw=[];
@@ -1208,7 +1211,7 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',p
  if(ss){const tw=ss.touches===1?'لمسة واحدة':ss.touches===2?'لمستين':(ss.touches<=10?ss.touches+' لمسات':ss.touches+' لمسة');st=ss.level;txt='دعم '+tw+' · '+ss.months+' شهور · آخر لمسة '+DMY(ss.lastDate)}
   else{const hh=(S.hist[tk]||[]).filter(x=>isN(x.c));const ww=hh.slice(-Math.min(SUP_STOP.windows[0],hh.length));let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
    if(lo){st=lo.c;txt='وقف احتياطي · أدنى إغلاق في 126 جلسة';prov=true;provD=lo.d;fb=true}
-   else{const pp=planArg!==undefined?planArg:((getRC()[tk]||{}).plan);if(pp&&isN(pp.stop)){st=pp.stop;txt='وقف احتياطي (من الخطة)';fb=true}else{st=s.sup;txt='وقف احتياطي (من الحفظ)';fb=true}}}
+   else{st=s.sup;txt='وقف احتياطي (من الحفظ)';fb=true}}
  return {v:st,txt,owned:!!p,supp:ss,prov,provD,fb}}
 // القاعدة (أحمد، 8 ديسمبر 2026): الوقف = أقوى دعم في آخر 6 شهور (126 جلسة، قرار 11:03). مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
 function stopFor(tk){const c=stopCalc(tk),so=storedStop(tk),own=!!position(tk),useStored=own&&isN(so)&&(!isN(c.v)||so>c.v),v=useStored?so:c.v;let txt=c.txt;if(useStored){const h=stopHist(tk),last=h.length?h[h.length-1]:null;txt='وقف محفوظ مسجّل'+(last&&last.d&&last.d!=='legacy'?' · '+DMY(last.d):'')+(c.prov?' · مفيش دعم محسوب، وأدنى إغلاق في 126 جلسة '+fmt(c.v):(isN(c.v)?' · أعلى من الدعم المحسوب '+fmt(c.v):' · مفيش دعم محسوب في آخر 126 جلسة'))}return {v,txt,stored:useStored}}
@@ -1253,6 +1256,8 @@ function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.e
  const p0=position(tk),lot0=p0&&p0.lots&&p0.lots.length?p0.lots[0]:null,rr0=lot0&&isN(lot0.rr0)?lot0.rr0.toFixed(2):null;
  let body='<div class="mut" style="font-weight:400">'+role+'</div>';
  const drp=(S.stopDrop||{})[tk];if(drp&&isN(drp.from)&&isN(drp.to))body+='<div class="mut" style="font-weight:400">الوقف المحسوب نزل من '+f(drp.from)+' لـ '+f(drp.to)+' في '+DMY(drp.d)+' — '+(drp.why==='tie'?'الكلستر القديم لسه موجود بنفس عدد اللمسات، والمحرك خد الكلستر الأحدث (تعادل في عدد اللمسات)':'كلستر خرج من نافذة 126 جلسة')+'، فالوقف المحسوب اتحرك لتحت. الوقف المخزّن مش بينزل.</div>';
+ const _g=stopGate(tk);
+ if(z.owned)body+='<div class="mut" style="font-weight:400">'+(_g.ok?(_g.floor!=null&&isN(z.effective)&&Math.abs(z.effective-_g.floor)<1e-6?'وقف محفوظ '+f(z.effective)+' = تكلفة + 5% ('+f(_g.avg)+' × 1.05)':_g.why):_g.why)+'</div>';
  body+=revLogHtml(tk);if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي '+cur+' · R:R عند الشراء '+(rr0!=null?rr0:'غير مسجل')+'</div>';
  return row('الوقف الفعال',f(z.effective),body,'var(--r)')}
 
@@ -1433,7 +1438,8 @@ function commitStops(){const d=calDates().slice(-1)[0],_bl=barDates(),_td=[TODAY
    if(!_sync)return;
    const adjPending=lastEv==='adjust'&&isN(cur)&&c.v>cur*1.05;
    const belowMkt=!(px(tk)>0)||c.v<px(tk);
-   if(!adj[tk]&&!rb.reb[tk]&&!adjPending&&belowMkt&&(!isN(cur)||c.v>cur+1e-9)){h.push({d,v:c.v,txt:c.txt,ev:isN(cur)?'raise':'open'});n++}}
+   const g=stopGate(tk),_v=g.ok?Math.max(c.v,isN(g.floor)?g.floor:c.v):null;
+   if(g.ok&&_v!=null&&(!(px(tk)>0)||_v<px(tk))&&!adj[tk]&&!rb.reb[tk]&&!adjPending&&(!isN(cur)||_v>cur+1e-9)){h.push({d,v:_v,txt:c.txt+(_v>c.v+1e-9?' · الأرضية تكلفة + 5%':''),ev:isN(cur)?'raise':'open'});n++}}
   else if(h.length&&h[h.length-1].v!=null){h.push({d,v:null,txt:'المركز مغلق',ev:'closed'});n++}
   if(!h.length)delete S.stopHist[tk]});
  if(n){delete S.stops;save()}return n}
