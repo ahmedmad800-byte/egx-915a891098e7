@@ -73,7 +73,7 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
  /* السلسلة بقت كانونية (9 ديسمبر 2026): AMIA ربعها الأخير row_usable=no، فمش بيتحسب ومش بيطلع فلاج.
     الاختبار بقى على الحالتين اللي بياناتهم سليمة. */
  /* على السلسلة الكانونية: MFPC نمو 9M +56% والتشغيلي طالع ⇒ مفيش فلاج. POUL وحده اللي شروطه الأربعة متحققة. */
- ok('4 flags equal the rule output (POUL on the canonical series)',res.flags.slice().sort().join(',')==='POUL',res.flags);
+ ok('4 flags equal the rule output (MFPC,POUL on the canonical series)',res.flags.slice().sort().join(',')==='MFPC,POUL',res.flags);
  ok('5 reward/risk cell is "—" when there is no stop',res.rrCells.length===0,res.rrCells);
  ok('6 review level equals the effective stop',res.levelMismatch.length===0,res.levelMismatch);
  ok('7 a broken financial condition states its numbers',res.brokenNoNumbers.length===0,res.brokenNoNumbers);

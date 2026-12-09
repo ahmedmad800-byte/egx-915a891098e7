@@ -32,7 +32,13 @@ for r in rows:
                      ('operating_profit_m', 'operating_profit'), ('net_income_m', 'net_income'), ('eps', 'eps')):
         v = num(r.get(col))
         if v is not None:
-            ki[key] = {'value': v, 'source': 'canonical'}
+            # مصدر الصف: إفصاح لو مطبوع ومعاه ملف، وإلا كانوني (مشتق عند وكيل البيانات)
+            _src = 'disclosure' if (r.get('status_mubasher') == 'reported' and (r.get('disclosure_pdf') or '').strip()) else 'canonical'
+            ki[key] = {'value': v, 'source': _src}
+    _cu, _cb = num(r.get('revenue_cumulative_to')), num(r.get('revenue_cumulative_before'))
+    if 'revenue' in ki and (_cu is not None or _cb is not None):
+        ki['revenue']['cumulative_to_period'] = _cu
+        ki['revenue']['cumulative_before_period'] = _cb
     o['periods'].append({
         'period_end': r['period_end'], 'months': 3,
         'quarter_label_mubasher': r.get('quarter_label_mubasher'),
