@@ -1210,7 +1210,10 @@ function qRead(tk){
  if(!ps.length)return {na:true,why:'مفيش أرباع 3 شهور'};
  const q=ps[ps.length-1],idx=ps.indexOf(q),prev=idx>0?ps[idx-1]:null;
  const y=String(q.period_end).slice(0,4),md=String(q.period_end).slice(4);
- const ly=ps.find(p=>p.period_end===(String(+y-1)+md))||null;
+ let ly=ps.find(p=>p.period_end===(String(+y-1)+md))||null;
+ /* مقارنة الأساس: لو الربع الحالي على أساس النشاط المستمر والربع الموازي معاد عرضه على نفس الأساس، بنقارن بالمعاد عرضه مش بالأصلي. */
+ const lyBasisSwap=!!(ly&&q.basis==='consolidated_continuing'&&ly.restated_continuing&&ly.restated_continuing.items);
+ if(lyBasisSwap)ly={key_items:ly.restated_continuing.items,period_end:ly.period_end,status:'restated',verify:'disclosure'};
  const V=(p,k)=>{const it=p&&p.key_items&&p.key_items[k];return (it&&isN(it.value))?it.value:null};
  const CU=(p,k)=>{const it=p&&p.key_items&&p.key_items[k];return (it&&isN(it.cumulative_to_period))?it.cumulative_to_period:null};
  const CB=(p,k)=>{const it=p&&p.key_items&&p.key_items[k];return (it&&isN(it.cumulative_before_period))?it.cumulative_before_period:null};
@@ -1271,7 +1274,8 @@ function qRead(tk){
  const cur=qLatest();
  /* قاعدة أحمد 9 ديسمبر: الخانة اللي مصدرها مش متحقق على إفصاح بتتعرض «غير متحقق» ومش بتدخل القرار كأنها مؤكدة.
     التحقق بيتكتب في ملف البيانات نفسه (verified:true + المصدر)، ومش بيتخمّن من شكل الصف. */
- const ver=!!(q.verified&&(!ly||ly.verified)),verSrc=(q.verify_src||Q.verify_src||null);
+ const _vq=!!(q.verified||q.verify==='disclosure'||q.verify==='rebuilt_checked'),_vl=!!(!ly||ly.verified||ly.verify==='disclosure'||ly.verify==='rebuilt_checked');
+ const ver=(_vq&&_vl),verSrc=(q.verify_src||Q.verify_src||null);
  const nonrec=q.nonrecurring||null,basisBreak=q.basis_break||null;
  /* فلاج العمليات غير المستمرة: صافي الربح اللي معظمه من بيع/استبعاد أنشطة مش من النشاط المستمر.
     أي نسبة نمو أو هامش صافي بتتحسب على الإجمالي، فلازم تتعلم إنها على الإجمالي. */
