@@ -24,7 +24,9 @@
      "reason": "basis: attributable vs total (حقوق غير مسيطرة 12.39)"
     }
    ],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": true
   },
   "AMIA": {
    "status": "corrupt_anomalous_quarter",
@@ -46,17 +48,26 @@
      "ratio": 0.122,
      "why": "بعيد عن وسيط سنته 0.12× — شاذ ومحتاج تفسير"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2019-09-30 (outlier)",
+    "ربع شاذ: 2026-09-30 (outlier)"
+   ],
+   "annual_verified": false
   },
   "AMOC": {
    "status": "unverified_incomplete",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "ARCC": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "BONY": {
    "status": "corrupt_anomalous_quarter",
@@ -70,7 +81,11 @@
      "ratio": 4.294,
      "why": "بعيد عن وسيط سنته 4.29× — شاذ ومحتاج تفسير"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2025-12-31 (outlier)"
+   ],
+   "annual_verified": false
   },
   "CIRA": {
    "status": "unverified_incomplete",
@@ -100,10 +115,16 @@
      "ratio": 0.328,
      "why": "بعيد عن وسيط سنته 0.33× — شاذ ومحتاج تفسير"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2019-09-30 (outlier)",
+    "ربع شاذ: 2021-09-30 (outlier)",
+    "ربع شاذ: 2024-09-30 (outlier)"
+   ],
+   "annual_verified": false
   },
   "CLHO": {
-   "status": "unexplained_diff",
+   "status": "verified_with_explained_diff",
    "checks": [
     {
      "fy": "FY2025",
@@ -166,7 +187,7 @@
      "printed": 3595.3,
      "diff": -0.01,
      "state": "match",
-     "reason": null
+     "reason": "depreciation: فرق المجمل 152.40 = إهلاك 152.40"
     },
     {
      "fy": "FY2023",
@@ -174,8 +195,8 @@
      "sum": 1361.02,
      "printed": 1208.62,
      "diff": 152.4,
-     "state": "unexplained",
-     "reason": null
+     "state": "explained",
+     "reason": "depreciation: فرق المجمل 152.40 = إهلاك 152.40"
     },
     {
      "fy": "FY2023",
@@ -184,10 +205,12 @@
      "printed": 418.18,
      "diff": 0.0,
      "state": "match",
-     "reason": null
+     "reason": "depreciation: فرق المجمل 152.40 = إهلاك 152.40"
     }
    ],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": true
   },
   "CPCI": {
    "status": "corrupt_anomalous_quarter",
@@ -201,17 +224,25 @@
      "ratio": 3.184,
      "why": "بعيد عن وسيط سنته 3.18× — شاذ ومحتاج تفسير"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2025-06-30 (outlier)"
+   ],
+   "annual_verified": false
   },
   "EFID": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "EFIH": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "EGAL": {
    "status": "corrupt_anomalous_quarter",
@@ -232,7 +263,12 @@
      "year_median": 6843.85,
      "why": "إيراد سالب — مستحيل حسابيًا"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2023-09-30 (outlier)",
+    "ربع شاذ: 2023-12-31 (impossible_number)"
+   ],
+   "annual_verified": false
   },
   "ETEL": {
    "status": "unexplained_diff",
@@ -292,7 +328,12 @@
      "reason": null
     }
    ],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [
+    "FY2024 revenue: unexplained",
+    "FY2024 gross_profit: unexplained"
+   ],
+   "annual_verified": false
   },
   "FAIT": {
    "status": "corrupt_anomalous_quarter",
@@ -321,12 +362,20 @@
      "ratio": 0.319,
      "why": "بعيد عن وسيط سنته 0.32× — شاذ ومحتاج تفسير"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2016-09-30 (outlier)",
+    "ربع شاذ: 2018-12-31 (impossible_number)",
+    "ربع شاذ: 2021-09-30 (outlier)"
+   ],
+   "annual_verified": false
   },
   "ISPH": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "JUFO": {
    "status": "unexplained_diff",
@@ -413,7 +462,13 @@
      "reason": "restated: 2023 معاد عرض؛ مبرشر على الأصلي — سلسلتان منفصلتان والمقارنة من عمود 2024"
     }
    ],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [
+    "FY2025 gross_profit: unexplained",
+    "FY2024 revenue: unexplained",
+    "FY2024 gross_profit: unexplained"
+   ],
+   "annual_verified": false
   },
   "LCSW": {
    "status": "unexplained_diff",
@@ -500,12 +555,20 @@
      "reason": "restated: في ملف 2024 عمود 2023 معاد العرض: تكلفة 3,354,035,361 ومجمل 1,488,895,849 (فرق تكلفة +145,231,586 عن الأصلي)"
     }
    ],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [
+    "FY2025 gross_profit: unexplained",
+    "FY2025 net_income: unexplained",
+    "FY2024 gross_profit: unexplained"
+   ],
+   "annual_verified": false
   },
   "MCQE": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "MFPC": {
    "status": "corrupt_anomalous_quarter",
@@ -580,7 +643,13 @@
      "year_median": 4078.26,
      "why": "إيراد سالب — مستحيل حسابيًا"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2020-09-30 (impossible_number)",
+    "ربع شاذ: 2023-12-31 (impossible_number)",
+    "FY2025 gross_profit: unexplained"
+   ],
+   "annual_verified": false
   },
   "MILS": {
    "status": "corrupt_anomalous_quarter",
@@ -594,7 +663,11 @@
      "ratio": 2.817,
      "why": "بعيد عن وسيط سنته 2.82× — شاذ ومحتاج تفسير"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2026-03-31 (outlier)"
+   ],
+   "annual_verified": false
   },
   "MPCI": {
    "status": "corrupt_anomalous_quarter",
@@ -670,7 +743,14 @@
      "year_median": 43.87,
      "why": "إيراد سالب — مستحيل حسابيًا"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2017-09-30 (outlier)",
+    "ربع شاذ: 2017-12-31 (impossible_number)",
+    "FY2024/25 gross_profit: unexplained",
+    "FY2023/24 gross_profit: unexplained"
+   ],
+   "annual_verified": false
   },
   "MTIE": {
    "status": "corrupt_anomalous_quarter",
@@ -773,17 +853,28 @@
      "ratio": 0.354,
      "why": "بعيد عن وسيط سنته 0.35× — شاذ ومحتاج تفسير"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2024-09-30 (impossible_number)",
+    "ربع شاذ: 2025-06-30 (outlier)",
+    "FY2025 gross_profit: unexplained",
+    "FY2024 gross_profit: unexplained"
+   ],
+   "annual_verified": false
   },
   "OLFI": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "ORAS": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "ORWE": {
    "status": "corrupt_anomalous_quarter",
@@ -791,20 +882,20 @@
     {
      "fy": "FY2025",
      "item": "gross_profit",
-     "sum": 3350.28,
+     "sum": null,
      "printed": 3350.26,
-     "diff": 0.02,
-     "state": "match",
-     "reason": null
+     "diff": null,
+     "state": "circular",
+     "reason": "المرساة من عمود المصدر نفسه — تحقق دائري"
     },
     {
      "fy": "FY2024",
      "item": "gross_profit",
-     "sum": 4263.09,
+     "sum": null,
      "printed": 3103.18,
-     "diff": 1159.91,
-     "state": "unexplained",
-     "reason": null
+     "diff": null,
+     "state": "circular",
+     "reason": "المرساة من عمود المصدر نفسه — تحقق دائري"
     }
    ],
    "anomalies": [
@@ -823,27 +914,42 @@
      "year_median": 365.55,
      "why": "إيراد سالب — مستحيل حسابيًا"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2020-03-31 (outlier)",
+    "ربع شاذ: 2020-09-30 (impossible_number)",
+    "FY2025 gross_profit: circular",
+    "FY2024 gross_profit: circular"
+   ],
+   "annual_verified": false
   },
   "PHDC": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "POUL": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "RACC": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "RMDA": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "SAUD": {
    "status": "corrupt_anomalous_quarter",
@@ -857,7 +963,11 @@
      "ratio": 8.133,
      "why": "بعيد عن وسيط سنته 8.13× — شاذ ومحتاج تفسير"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2021-12-31 (outlier)"
+   ],
+   "annual_verified": false
   },
   "SWDY": {
    "status": "corrupt_anomalous_quarter",
@@ -878,12 +988,19 @@
      "ratio": 2.831,
      "why": "بعيد عن وسيط سنته 2.83× — شاذ ومحتاج تفسير"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2025-06-30 (impossible_number)",
+    "ربع شاذ: 2025-09-30 (outlier)"
+   ],
+   "annual_verified": false
   },
   "TMGH": {
    "status": "internally_consistent_unverified",
    "checks": [],
-   "anomalies": []
+   "anomalies": [],
+   "sub_reasons": [],
+   "annual_verified": false
   },
   "VLMRA": {
    "status": "corrupt_anomalous_quarter",
@@ -971,7 +1088,22 @@
      "ratio": 3.902,
      "why": "بعيد عن وسيط سنته 3.9× — شاذ ومحتاج تفسير"
     }
-   ]
+   ],
+   "sub_reasons": [
+    "ربع شاذ: 2016-06-30 (impossible_number)",
+    "ربع شاذ: 2020-06-30 (impossible_number)",
+    "ربع شاذ: 2020-09-30 (impossible_number)",
+    "ربع شاذ: 2021-06-30 (impossible_number)",
+    "ربع شاذ: 2021-09-30 (outlier)",
+    "ربع شاذ: 2021-12-31 (outlier)",
+    "ربع شاذ: 2022-09-30 (impossible_number)",
+    "ربع شاذ: 2022-12-31 (outlier)",
+    "ربع شاذ: 2024-06-30 (impossible_number)",
+    "ربع شاذ: 2024-09-30 (outlier)",
+    "ربع شاذ: 2024-12-31 (outlier)"
+   ],
+   "annual_verified": false
   }
- }
+ },
+ "total_tickers": 32
 }

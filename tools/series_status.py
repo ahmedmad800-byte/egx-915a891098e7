@@ -83,6 +83,10 @@ def main():
         res = []
         for fy in (pub.get(t) or []):
             for k, printed in (fy.get('items') or {}).items():
+                if k == 'gross_profit' and fy.get('circular_gross'):
+                    res.append({'fy': fy['label'], 'item': k, 'sum': None, 'printed': printed,
+                                'diff': None, 'state': 'circular', 'reason': 'المرساة من عمود المصدر نفسه — تحقق دائري'})
+                    continue
                 s, ok = 0.0, True
                 for p in ps:
                     if fy['from'] <= p['period_end'] <= fy['to']:
@@ -103,6 +107,8 @@ def main():
             st = 'corrupt_anomalous_quarter'
         elif not pub.get(t):
             st = 'internally_consistent_unverified'
+        elif any(r['state'] == 'circular' for r in res):
+            st = 'internally_consistent_unverified'
         elif any(r['state'] == 'unexplained' for r in res):
             st = 'unexplained_diff'
         elif any(r['state'] == 'explained' for r in res) and not any(r['state'] == 'match' for r in res):
@@ -119,6 +125,22 @@ def main():
             rows.append([t, st, a['period'], 'revenue_' + a['kind'], a['revenue'], a.get('year_median', a.get('cumulative_to_period')), '', a['kind'], why])
         if not res and not an:
             rows.append([t, st, '', '', '', '', '', '', ''])
+    # كل سهم في خانة واحدة بس: التصنيف الأساسي هو الأشد، والباقي أسباب تحته.
+    for t, v in out['tickers'].items():
+        subs = []
+        for a in v.get('anomalies') or []:
+            subs.append('ربع شاذ: ' + a['period'] + ' (' + a['kind'] + ')')
+        for c in v.get('checks') or []:
+            if c['state'] in ('unexplained', 'circular'):
+                subs.append(c['fy'] + ' ' + c['item'] + ': ' + c['state'])
+        v['sub_reasons'] = subs
+        # حقيقتان منفصلتان بلا ازدواج: تصنيف واحد للسهم + هل سنويه متحقق على المرساة
+        v['annual_verified'] = any(c['state'] in ('match', 'explained') for c in (v.get('checks') or [])) and not any(
+            c['state'] in ('unexplained', 'circular') for c in (v.get('checks') or []))
+    total = len(out['tickers'])
+    if total != 32:
+        raise SystemExit('التحقق فشل: عدد الأسهم ' + str(total) + ' مش 32 — كل سهم لازم يكون في خانة واحدة')
+    out['total_tickers'] = total
     with open(os.path.join(BASE, 'series_status.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     with open('/downloads/series_audit.csv', 'w', newline='', encoding='utf-8') as f:
