@@ -14,7 +14,8 @@
     "field_rules": "revenue = total revenue / operating revenue as reported (banks: total operating income). gross_profit = reported gross profit; null where the company does not report one (banks, contractors). operating_profit = reported operating profit/EBIT where disclosed, otherwise the aggregator's operating-income line, otherwise null. net_income_attributable = net profit attributable to shareholders where disclosed.",
     "null_policy": "null with a verification of not_applicable / not_reported means the metric does not exist or is not disclosed for that company; no value was invented.",
     "sources_note": "Free sources only. No personal or portfolio data was sent anywhere.",
-    "corrections": "Revised 7 Dec 2026 after the 9M-2026 card's percentage guard found rows where our own arithmetic disagreed with a percentage the company states. Four rows changed - POUL (gross, operating), AMIA (revenue), RMDA (revenue, gross, operating), VLMRA (revenue, gross, operating) - and every changed field carries a note saying what it was, what it now is and which document settles it. Two of the differences are measure changes or restatements rather than errors: AMIA's old revenue was activity revenue on a different basis, and Valmore's 2025 column is restated for the Delta Insurance divestment. POUL's and Rameda's old figures were aggregator sums of quarterly data. No other row was touched. Second pass, 7 Dec 2026: every field that rested on a sum of quarters or an aggregator was replaced by the 9M-2025 comparative printed in the 2026 disclosure where one exists. Fields moved: BONY.gross_profit, BONY.operating_profit, MTIE.gross_profit, MTIE.net_income_attributable, MTIE.revenue, OLFI.operating_profit, ORWE.gross_profit, TMGH.gross_profit, TMGH.operating_profit, ISPH.net_income_attributable, RMDA.net_income_attributable, ARCC.gross_profit, LCSW.gross_profit, LCSW.operating_profit. Fields with no printed comparative were left as they were, with their verification level unchanged."
+    "corrections": "Revised 7 Dec 2026 after the 9M-2026 card's percentage guard found rows where our own arithmetic disagreed with a percentage the company states. Four rows changed - POUL (gross, operating), AMIA (revenue), RMDA (revenue, gross, operating), VLMRA (revenue, gross, operating) - and every changed field carries a note saying what it was, what it now is and which document settles it. Two of the differences are measure changes or restatements rather than errors: AMIA's old revenue was activity revenue on a different basis, and Valmore's 2025 column is restated for the Delta Insurance divestment. POUL's and Rameda's old figures were aggregator sums of quarterly data. No other row was touched. Second pass, 7 Dec 2026: every field that rested on a sum of quarters or an aggregator was replaced by the 9M-2025 comparative printed in the 2026 disclosure where one exists. Fields moved: BONY.gross_profit, BONY.operating_profit, MTIE.gross_profit, MTIE.net_income_attributable, MTIE.revenue, OLFI.operating_profit, ORWE.gross_profit, TMGH.gross_profit, TMGH.operating_profit, ISPH.net_income_attributable, RMDA.net_income_attributable, ARCC.gross_profit, LCSW.gross_profit, LCSW.operating_profit. Fields with no printed comparative were left as they were, with their verification level unchanged.",
+    "period_metadata": "period_type: computed from period_start/period_end (9-month window = interim, 12 = annual), never assumed. assurance: only what the row's own source text states about review/audit (searched reviewed/limited review/audited/unaudited and the Arabic equivalents); a row whose document does not say is 'not_stated' and the card says so instead of guessing. filing_date: date of the most recent non-aggregator document the row was read from (filing_source, primary_source_url); null where the row rests only on an aggregator. comparative_in_filing: the prior-year column printed inside the current filing, so it is the same period type as the period it is compared with."
   },
   "rows": [
     {
@@ -59,7 +60,16 @@
       "net_income_total": 9443.2,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-05",
+      "filing_source": "ADIB Egypt FS 30 Sep 2025 (OCR)",
+      "primary_source_url": "https://www.adib.eg/media/102284/ADIBConsalidatedQ3-2025-English.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "AMIA",
@@ -106,7 +116,18 @@
       "net_income_total": null,
       "estimated": true,
       "estimate_basis": "Revenue and net profit are the disclosed 9M figures; gross and operating profit are Q1+Q3 only because Q2-2025 was not available in the sources checked, so the nine-month gross and operating totals are incomplete. Revenue corrected to the consolidated measure (319.45) on 7 Dec 2026.",
-      "notes": "Corrected 7 Dec 2026: revenue 1,740 -> 319.45, the consolidated activity revenue the 2026 disclosure prints as its 9M2025 comparative. This is a measure change, not a restatement: the 2025 figure reported in November 2025 (1.74bn) was activity revenue on a different basis and is not comparable with the 2026 consolidated line. Net profit (271.67) already matched the comparative exactly. Gross and operating profit remain Q1+Q3 estimates and are flagged."
+      "notes": "Corrected 7 Dec 2026: revenue 1,740 -> 319.45, the consolidated activity revenue the 2026 disclosure prints as its 9M2025 comparative. This is a measure change, not a restatement: the 2025 figure reported in November 2025 (1.74bn) was activity revenue on a different basis and is not comparable with the 2026 consolidated line. Net profit (271.67) already matched the comparative exactly. Gross and operating profit remain Q1+Q3 estimates and are flagged.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-26",
+      "filing_source": "Mubasher report of the 26 Nov 2026 EGX statement (9M2025 comparative), consolidated",
+      "primary_source_url": "https://www.mubasher.info/news/21589544/",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "AMOC",
@@ -151,7 +172,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Fiscal year ends June: 9M-2025 here means Jul 2024 - Mar 2025, the comparable of the Jul 2025 - Mar 2026 nine-month period."
+      "notes": "Fiscal year ends June: 9M-2025 here means Jul 2024 - Mar 2025, the comparable of the Jul 2025 - Mar 2026 nine-month period. الصف ده على أساس السنة المالية القديمة (يوليو 2024 - مارس 2025) ومبقاش بيتقارن بـ 9M-2026؛ المقارنة بقت على عمود المقارنة جوه إفصاح 15/11/2026.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": null,
+      "filing_source": null,
+      "primary_source_url": null,
+      "filing_date_note": "مفيش تاريخ وثيقة شركة مسجل للصف؛ الأرقام من مجمع بيانات"
     },
     {
       "ticker": "ARCC",
@@ -196,7 +226,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 3836 -> 3070. See the field note for the source.  Cash gross profit (3,836) is excluded from this row as a different measure; the gross-profit pair used on the card is 3,680 vs 3,070."
+      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 3836 -> 3070. See the field note for the source.  Cash gross profit (3,836) is excluded from this row as a different measure; the gross-profit pair used on the card is 3,680 vs 3,070.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-12",
+      "filing_source": "AskBorsa summary of the 9M-2026 disclosure",
+      "primary_source_url": "https://askborsa.com/en/company/ARCC/q3-2026",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "BONY",
@@ -241,7 +282,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 466.6 -> 462.1. See the field note for the source.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - operating_profit: None -> 2553.2. See the field note for the source."
+      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 466.6 -> 462.1. See the field note for the source.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - operating_profit: None -> 2553.2. See the field note for the source.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-11",
+      "filing_source": "Bonyan 9M 2026 earnings release",
+      "primary_source_url": "https://bonyanegypt.com/files/Bonyan%20Earnings%20Release%20-%209M%202026%20-%20English%20-%2011112026.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "CPCI",
@@ -285,7 +337,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Fiscal year ends June: 9M-2025 = Jul 2024 - Mar 2025."
+      "notes": "Fiscal year ends June: 9M-2025 = Jul 2024 - Mar 2025.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-04-27",
+      "filing_source": "Mubasher: أرباح القاهرة للأدوية ترتفع 17% خلال 9 أشهر (Apr 2026) - prior-year 9M net EGP 352.04mn, revenue EGP 1.52bn",
+      "primary_source_url": "https://www.mubasher.info/news/4614329/",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "EFID",
@@ -329,7 +392,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-13",
+      "filing_source": "Edita 3Q2025 Earnings Release",
+      "primary_source_url": "https://irfiles.technologyverse.com/efid/Edita-3Q2025-Earnings-Release-E-FINAL.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "EFIH",
@@ -374,7 +446,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-12",
+      "filing_source": "e-finance 3Q25 Earnings Release",
+      "primary_source_url": "https://irfiles.technologyverse.com/ef/e-finance-3Q25-ER-Final.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "EGAL",
@@ -418,7 +499,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Fiscal year ends June: 9M-2025 = Jul 2024 - Mar 2025."
+      "notes": "Fiscal year ends June: 9M-2025 = Jul 2024 - Mar 2025.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-05-03",
+      "filing_source": "Amwal Al Ghad: أرباح مصر للألومنيوم ترتفع 6% خلال 9 أشهر (3 May 2026) - prior-year 9M figure",
+      "primary_source_url": "https://amwalalghad.com/2026/05/03/%d8%a3%d8%b1%d8%a8%d8%a7%d8%ad-%d9%85%d8%b5%d8%b1-%d9%84%d9%84%d8%a3%d9%84%d9%88%d9%85%d9%86%d9%8a%d9%88%d9%85-%d8%aa%d8%b1%d8%aa%d9%81%d8%b9-6-%d8%ae%d9%84%d8%a7%d9%84-9-%d8%a3%d8%b4%d8%b1/",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "ETEL",
@@ -463,7 +555,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-12",
+      "filing_source": "Telecom Egypt consolidated interim statement of income, 9M 2025",
+      "primary_source_url": "https://ir.te.eg/IRMedia/Financial_Information/EAS_Consolidated_Statement/2025/EAS_Consolidated_Statement01c39b23-79f1-4755-a63c-2d6822069ad3.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "FAIT",
@@ -504,7 +605,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Bank: revenue is the aggregator's total-operating-income line and should be re-checked against the FS."
+      "notes": "Bank: revenue is the aggregator's total-operating-income line and should be re-checked against the FS.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-10-12",
+      "filing_source": "بنوكي / جريدة المال: صافي أرباح بنك فيصل الإسلامي 2.474 مليار جنيه في 9 أشهر (12 Oct 2025)",
+      "primary_source_url": "https://www.bnok24.com/2025/10/%d8%a8%d9%86%d9%83-%d9%81%d9%8a%d8%b5%d9%84-%d9%8a%d8%ad%d9%82%d9%82-2-47-%d9%85%d9%84%d9%8a%d8%a7%d8%b1-%d8%ac%d9%86%d9%8a%d9%87-%d8%a3%d8%b1%d8%a8%d8%a7%d8%ad%d8%a7%d9%8b-%d8%b5%d8%a7%d9%81%d9%8a/",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "JUFO",
@@ -548,7 +658,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-10",
+      "filing_source": "Juhayna interim consolidated FS 30 Sep 2025 (values confirmed by the app builder from the FS)",
+      "primary_source_url": "https://www.juhayna.com/app/uploads/2025/11/1762762521_518_3227263_fsjuhaynaq32025eng.cons_-2.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "LCSW",
@@ -594,7 +713,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 1404.93 -> 1404.933. See the field note for the source.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - operating_profit: 688.77 -> 688.781. See the field note for the source."
+      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 1404.93 -> 1404.933. See the field note for the source.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - operating_profit: 688.77 -> 688.781. See the field note for the source.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-15",
+      "filing_source": "Lecico FS 30 Sep 2026",
+      "primary_source_url": "https://dashboard.lecicoegypt.com/public/new-is/public/uploads/reports/attachments/3q-2026-results-financial-statements-11152026113322.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "MFPC",
@@ -639,7 +769,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-12-03",
+      "filing_source": "MOPCO Business Results Report 30 Sep 2025",
+      "primary_source_url": "https://www.mopco-eg.com/images/gallery/files/gallery_file_926630991.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "MILS",
@@ -684,7 +823,18 @@
       "net_income_total": null,
       "estimated": true,
       "estimate_basis": "Gross and operating profit are estimated from the margin of the two quarters the aggregator carries (MILS does not disclose them in its results summary); revenue and net profit are the disclosed prior-year figures.",
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-05-03",
+      "filing_source": "Mubasher: أرباح مطاحن شمال القاهرة تنخفض 11% في 9 أشهر (May 2026) - prior-year 9M sales EGP 902.24mn",
+      "primary_source_url": "https://www.mubasher.info/news/4605559/",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "MTIE",
@@ -730,7 +880,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 1792 -> 1759. See the field note for the source.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - net_income_attributable: 1002 -> 1036. See the field note for the source.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - revenue: 16749.0 -> 16749. See the field note for the source."
+      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 1792 -> 1759. See the field note for the source.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - net_income_attributable: 1002 -> 1036. See the field note for the source.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - revenue: 16749.0 -> 16749. See the field note for the source.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-16",
+      "filing_source": "MM Group 9M2026 earnings release, consolidated summary",
+      "primary_source_url": "https://foudalens.com/disclosures/MTIE.CA/financial_statement/2026-11-16_298016_2.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "OLFI",
@@ -774,7 +935,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - operating_profit: 1027.19 -> 1027.933. See the field note for the source."
+      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - operating_profit: 1027.19 -> 1027.933. See the field note for the source.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-08",
+      "filing_source": "Obour Land 9M 2026 earnings release",
+      "primary_source_url": "https://foudalens.com/disclosures/OLFI.CA/other/2026-11-08_346816_n1abc55469e.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "ORAS",
@@ -814,7 +986,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-13",
+      "filing_source": "Orascom Construction 9M 2025 Results Press Release",
+      "primary_source_url": "https://orascom.com/wp-content/uploads/9M-2025-Results-Press-Release.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "ORWE",
@@ -859,7 +1040,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 2335.25 -> 2340. See the field note for the source."
+      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 2335.25 -> 2340. See the field note for the source.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-16",
+      "filing_source": "AskBorsa summary of the 9M-2026 disclosure",
+      "primary_source_url": "https://askborsa.com/en/company/ORWE/q3-2026",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "POUL",
@@ -905,7 +1097,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026: gross profit 2,810.11 -> 3,661.611 and operating profit 2,426.92 -> 2,542.016, both taken from the 9M25 comparative column of the company's 9M26 earnings release. The old figures were aggregator sums of quarterly data. Revenue (11,978) and net profit (2,360) agreed with the same table and were left alone."
+      "notes": "Corrected 7 Dec 2026: gross profit 2,810.11 -> 3,661.611 and operating profit 2,426.92 -> 2,542.016, both taken from the 9M25 comparative column of the company's 9M26 earnings release. The old figures were aggregator sums of quarterly data. Revenue (11,978) and net profit (2,360) agreed with the same table and were left alone.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-11",
+      "filing_source": "Cairo Poultry 9M26 earnings release, income statement (9M25 column)",
+      "primary_source_url": "https://foudalens.com/disclosures/POUL.CA/financial_statement/2026-11-12_297436_3.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "MCQE",
@@ -949,7 +1152,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-13",
+      "filing_source": "البورصة / المصدرون: مصر للأسمنت قنا 9 أشهر 2025 - مبيعات 6.76 مليار جنيه (13 Nov 2025)",
+      "primary_source_url": "https://www.alborsaanews.com/2025/11/13/1928882",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "MPCI",
@@ -993,7 +1205,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Fiscal year ends June: 9M-2025 = Jul 2024 - Mar 2025."
+      "notes": "Fiscal year ends June: 9M-2025 = Jul 2024 - Mar 2025.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-12-28",
+      "filing_source": "Memphis Pharmaceuticals news release (net profit 375.75mn for the nine months to June 2025)",
+      "primary_source_url": "https://www.memphis.com.eg/Media/NewsDetails/12",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "PHDC",
@@ -1038,7 +1259,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-13",
+      "filing_source": "Palm Hills 3Q2025 Earnings Release",
+      "primary_source_url": "https://preview-assets-us-01.kc-usercontent.com/9d7970fc-dc69-001d-cf10-ddbde8cd2225/02dca288-cffa-4e5a-9310-c99e9c354206/3Q2025%20Earnings%20Release%20-%20English.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "RACC",
@@ -1082,7 +1312,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-12",
+      "filing_source": "Raya Customer Experience 3Q25 Earnings Release",
+      "primary_source_url": "https://rayacx.com/wp-content/uploads/2025/12/RCX-3Q25-Earnings-Release-English.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "RMDA",
@@ -1129,7 +1368,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026: revenue 3,000 -> 2,963.702, gross profit 1,387.62 -> 1,389.151 and operating profit 766.61 -> 770.691, all read from the 9M2025 column of Rameda's consolidated interim statement of profit or loss for 30 Sep 2026. Net profit attributable (268.28) matched the same statement (268,291,300) and was left alone.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - net_income_attributable: 268.28 -> 268.291. See the field note for the source."
+      "notes": "Corrected 7 Dec 2026: revenue 3,000 -> 2,963.702, gross profit 1,387.62 -> 1,389.151 and operating profit 766.61 -> 770.691, all read from the 9M2025 column of Rameda's consolidated interim statement of profit or loss for 30 Sep 2026. Net profit attributable (268.28) matched the same statement (268,291,300) and was left alone.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - net_income_attributable: 268.28 -> 268.291. See the field note for the source.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-11",
+      "filing_source": "Rameda consolidated interim FS, 30 Sep 2026, statement of profit or loss (9M25 column, p.5)",
+      "primary_source_url": "https://foudalens.com/disclosures/RMDA.CA/financial_statement/2026-11-11_297373_2.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "SWDY",
@@ -1174,7 +1424,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-05",
+      "filing_source": "Elsewedy Electric 3Q 2025 Earnings Release",
+      "primary_source_url": "https://irfiles.technologyverse.com/swdy2/Elsewedy-Electric-ER-3Q2025-E-.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "TMGH",
@@ -1220,7 +1479,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 13100 -> 12386.6. See the field note for the source.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - operating_profit: 12583.0 -> 15729.7. See the field note for the source."
+      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - gross_profit: 13100 -> 12386.6. See the field note for the source.  Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - operating_profit: 12583.0 -> 15729.7. See the field note for the source.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-12",
+      "filing_source": "TMG Holding 9M 2026 earnings release",
+      "primary_source_url": "https://talaatmoustafa.com/Upload/TMG%20Holding%209M26%20ER%20-%20EN%20-%20vF.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "VLMRA",
@@ -1267,7 +1537,18 @@
       "net_income_total": 137,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026: revenue 576 -> 518.630, gross profit 236.2 -> 178.332, and operating profit null -> 204.960, from the restated 9M2025 column of Valmore's 9M26 consolidated income statement. The 2025 column in that statement is restated for the 2025 divestment of Delta Insurance (shown under discontinued operations), which is why it differs from the 576 revenue originally reported in November 2025. Attributable net profit (118) and total net profit (137) matched the same statement (117.659 and 136.604 before rounding) and were left alone."
+      "notes": "Corrected 7 Dec 2026: revenue 576 -> 518.630, gross profit 236.2 -> 178.332, and operating profit null -> 204.960, from the restated 9M2025 column of Valmore's 9M26 consolidated income statement. The 2025 column in that statement is restated for the 2025 divestment of Delta Insurance (shown under discontinued operations), which is why it differs from the 576 revenue originally reported in November 2025. Attributable net profit (118) and total net profit (137) matched the same statement (117.659 and 136.604 before rounding) and were left alone.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-15",
+      "filing_source": "Valmore 9M 2026 earnings release, consolidated income statement (9M25 column, restated)",
+      "primary_source_url": "https://irfiles.technologyverse.com/ekh/VLMR-ER-3Q26-vf.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     },
     {
       "ticker": "SAUD",
@@ -1311,7 +1592,16 @@
       "net_income_total": 2950.8,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-10",
+      "filing_source": "Al Baraka Bank Egypt consolidated FS 30 Sep 2025",
+      "primary_source_url": "https://www.albaraka.com.eg/media/xbggn5az/albarakaconsolidatedfinancialssep25english_signed.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "CLHO",
@@ -1356,7 +1646,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": null
+      "notes": null,
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-11-25",
+      "filing_source": "Cleopatra Hospitals Group 3Q2025 Earnings Release",
+      "primary_source_url": "https://cleopatrahospitals.com/media/kpxek5td/cleopatra-earnings-release-3q2025.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "CIRA",
@@ -1399,7 +1698,16 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Fiscal year ends August: 9M-2025 = Sep 2024 - May 2025."
+      "notes": "Fiscal year ends August: 9M-2025 = Sep 2024 - May 2025.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2025-07-31",
+      "filing_source": "CIRA Education 9M 2024/25 Earnings Release",
+      "primary_source_url": "https://irfiles.technologyverse.com/cira/CIRA-Earnings-9M25-E-vFinal.pdf",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)"
     },
     {
       "ticker": "ISPH",
@@ -1445,7 +1753,18 @@
       "net_income_total": null,
       "estimated": false,
       "estimate_basis": null,
-      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - net_income_attributable: 660 -> 605.843. See the field note for the source."
+      "notes": "Corrected 7 Dec 2026 from the 9M-2025 comparative printed in the 2026 disclosure - net_income_attributable: 660 -> 605.843. See the field note for the source.",
+      "period_months": 9,
+      "period_type": "interim",
+      "assurance": "not_stated",
+      "assurance_evidence": null,
+      "assurance_note": "وثائق الصف مش بتقول إن القوائم مراجَعة ولا مدققة، فمتسجلش حاجة ومفيش تخمين",
+      "filing_date": "2026-11-16",
+      "filing_source": "Zawya/Arab Finance: Ibnsina Pharma 9M 2026 results",
+      "primary_source_url": "https://www.zawya.com/en/capital-markets/egypt-ibnsina-pharma-records-50-yoy-consolidated-profit-surge-in-9-months-2278068",
+      "filing_date_note": "تاريخ الوثيقة اللي اتقرأ منها الصف (لو ملخص صحفي فده تاريخ نشره)",
+      "comparative_in_filing": true,
+      "adjacent_to": "9M-2026"
     }
   ]
 }

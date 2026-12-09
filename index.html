@@ -526,9 +526,8 @@ function ttmScore(t,bank){
  const debtT=isN(Q.total_debt_latest)?Q.total_debt_latest:finCell(t,235,5);
  const eq=finCell(t,221,5),totA=finCell(t,153,5),cl=finCell(t,194,5),ca=finCell(t,237,5);
  const g2=o=>o&&isN(o.value)?o.value:null;
- const pick=rows=>{const rs=(rows||[]).filter(r=>r.ticker==t);const ok=rs.filter(r=>!/restated/i.test(r.period_label||''));return (ok[0]||rs[0])||null};
- const r26=pick(window.CMP9M26&&window.CMP9M26.rows),r25=pick(window.CMP9M&&window.CMP9M.rows);
- const rev26=g2(r26&&r26.revenue),rev25=g2(r25&&r25.revenue),ni26=g2(r26&&r26.net_income_attributable),ni25=g2(r25&&r25.net_income_attributable);
+ const PR=cmpPair(t),cmpOk=PR.ok,r26=PR.cur,r25=PR.prev;
+ const rev26=cmpOk?g2(r26&&r26.revenue):null,rev25=cmpOk?g2(r25&&r25.revenue):null,ni26=cmpOk?g2(r26&&r26.net_income_attributable):null,ni25=cmpOk?g2(r25&&r25.net_income_attributable):null;
  const roe=(niT!=null&&eq>0)?niT/eq:null, nm=(niT!=null&&revT>0)?niT/revT:null, ng=(ni26!=null&&ni25>0)?ni26/ni25-1:null,
        rg=(rev26!=null&&rev25>0)?rev26/rev25-1:null, de=(debtT!=null&&eq>0)?debtT/eq:null,
        cr=(cl>0&&ca!=null)?ca/cl:null, cf=(ocfT!=null&&niT>0)?ocfT/niT:null, roa=(niT!=null&&totA>0)?niT/totA:null,
@@ -549,8 +548,8 @@ function ttmScore(t,bank){
  if(n26==null&&ni26!=null){const h1=sum2(120,'Q1-26','Q2-26');if(h1!=null)n26=ni26-h1}
  if(n25==null&&ni25!=null){const h1=sum2(120,'Q1-25','Q2-25');if(h1!=null)n25=ni25-h1}
  const qChg=(n26!=null&&n25>0)?n26/n25-1:null, qEnd=(Q.latest_q_end||(q26>=0?h[q26]:''))||'';
- return {ok,part,nR,nT,comp,missing,qChg,qEnd,revT,niT,ocfT,rg,ng,score:ok?((0.8*sumIt+exP)/(0.8*wAv+exW)*100):null,
-  note:ok?(part?'مالي جزئي على أساس 12 شهر: '+nR+' من '+nT+' بنود ('+comp+'% من الأوزان)':'')+((missing.length)?' · غير مكتمل: '+missing.join(' · '):''):'بيانات مالية ناقصة على أساس 12 شهر: '+(nT-nR)+' من '+nT+' بنود'};
+ return {ok,part,nR,nT,comp,missing,qChg,qEnd,revT,niT,ocfT,rg,ng,cmpOk:cmpOk,cmpWhy:PR.why,score:ok?((0.8*sumIt+exP)/(0.8*wAv+exW)*100):null,
+  note:(ok?(part?'مالي جزئي على أساس 12 شهر: '+nR+' من '+nT+' بنود ('+comp+'% من الأوزان)':'')+((missing.length)?' · غير مكتمل: '+missing.join(' · '):''):'بيانات مالية ناقصة على أساس 12 شهر: '+(nT-nR)+' من '+nT+' بنود')+(!cmpOk?' · مقارنة الفترات مرفوضة: '+PR.why:'')};
 }
 
 function calcAll(){
@@ -2415,12 +2414,55 @@ function tqCard(tk){const q=tradeQuality(tk),c=q.cls=='منتظمة'?'var(--g)':
 
 const CMPV={primary:'من إفصاح الشركة',derived:'مشتق من بنود الشركة',aggregator:'مجمع (StockAnalysis)',estimated:'تقديري',not_applicable:'لا ينطبق',not_reported:'غير مفصح عنه'};
 const CMPCOL={primary:'var(--good)',derived:'var(--bl)',aggregator:'var(--am)',estimated:'var(--am)',not_applicable:'var(--neu)',not_reported:'var(--neu)'};
+/* ===== بوابة مقارنة الفترات: نفس النوع ومتجاورة ===== */
+const PTYPE={interim:'فترة مرحلية',annual:'سنة مالية'};
+const ASSUR={audited:'مدققة',reviewed:'مراجَعة',unaudited:'غير مراجَعة',not_stated:'حالة المراجعة مش مذكورة في المصدر'};
+function isoDays(s){return /^\d{4}-\d\d-\d\d$/.test(String(s||''))?Math.round(Date.parse(String(s)+'T00:00:00Z')/864e5):null}
+function isoAddMonths(s,n){if(isoDays(s)==null)return null;const d=new Date(String(s)+'T00:00:00Z');const day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n);const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(day,last));return d.toISOString().slice(0,10)}
+function cmpGuard(cur,prev){
+ if(!cur)return{ok:false,why:'مفيش فترة حالية مسجلة'};
+ if(!prev)return{ok:false,why:'مفيش فترة مقارنة مسجلة'};
+ if(!cur.period_type||!prev.period_type)return{ok:false,why:'نوع الفترة غير مسجل لأحد الطرفين'};
+ if(cur.period_type!==prev.period_type)return{ok:false,why:'نوع الفترة مختلف: '+(PTYPE[cur.period_type]||cur.period_type)+' مقابل '+(PTYPE[prev.period_type]||prev.period_type)};
+ const ac=cur.assurance||'not_stated',ap=prev.assurance||'not_stated';
+ if(ac!=='not_stated'&&ap!=='not_stated'&&ac!==ap)return{ok:false,why:'حالة المراجعة مختلفة: '+(ASSUR[ac]||ac)+' مقابل '+(ASSUR[ap]||ap)};
+ const want=isoAddMonths(cur.period_end,-12),pe=isoDays(prev.period_end),ce=isoDays(cur.period_end),cs=isoDays(cur.period_start),ps=isoDays(prev.period_start);
+ if(want==null||pe==null||ce==null||cs==null||ps==null)return{ok:false,why:'تواريخ الفترتين ناقصة'};
+ if(Math.abs(pe-isoDays(want))>5)return{ok:false,why:'الفترة المقارنة مش السنة السابقة المباشرة: بتنتهي '+DMY(prev.period_end)+' والمتوقع '+DMY(want)};
+ if(Math.abs((ce-cs)-(pe-ps))>5)return{ok:false,why:'طول الفترتين مختلف'};
+ if(prev.period_end>=cur.period_start)return{ok:false,why:'الفترتان متداخلتان'};
+ return{ok:true,why:'',soft:(ac==='not_stated'||ap==='not_stated')};
+}
+function cmpPair(tk){
+ const C25=window.CMP9M,C26=window.CMP9M26;
+ const rows26=((C26&&C26.rows)||[]).filter(r=>r&&r.ticker==tk);
+ const cur=rows26.filter(r=>!r.comparative_in_filing).sort((a,b)=>String(b.period_end||'').localeCompare(String(a.period_end||'')))[0]||null;
+ const want=cur?isoAddMonths(cur.period_end,-12):null;
+ const comp=rows26.filter(r=>r.comparative_in_filing&&(!want||r.period_end===want))[0]||null;
+ const prev=comp||(((C25&&C25.rows)||[]).find(r=>r&&r.ticker==tk))||null;
+ const g=cmpGuard(cur,prev);
+ return {cur:cur,prev:prev,ok:!!g.ok,why:g.why||'',soft:!!g.soft,comp:!!comp};
+}
+function cmpMeta(r,lab){
+ if(!r)return '<div class="mut" style="font-size:10.5px">'+lab+': مفيش فترة مسجلة</div>';
+ const raw=String(r.period_label||''),pm=raw.match(/^9M-\d{4}/);
+ const lb=r.comparative_in_filing?(pm?pm[0]:raw.replace(/\s*\(.*?\)\s*/g,'')):raw;
+ const b=['<b>'+lb+'</b>',PTYPE[r.period_type]||'نوع غير مسجل'];
+ if(r.period_months)b.push(r.period_months+' شهور');
+ b.push('تنتهي '+DMY(r.period_end));
+ b.push(r.assurance&&r.assurance!=='not_stated'?(ASSUR[r.assurance]||r.assurance):'المراجعة مش مذكورة في المصدر');
+ b.push(r.filing_date?'المصدر بتاريخ '+DMY(r.filing_date):'تاريخ الإفصاح مش مسجل');
+ if(r.primary_source_url)b.push('<a href="'+r.primary_source_url+'" target="_blank" rel="noopener" style="color:inherit">الإفصاح</a>');
+ if(r.comparative_in_filing)b.push('عمود المقارنة جوه إفصاح الفترة الحالية');
+ return '<div class="mut" style="font-size:10.5px;line-height:1.6">'+lab+': '+b.join(' · ')+'</div>';
+}
+/* ===== نهاية بوابة المقارنة ===== */
 function cmpCard(tk){
  const C25=window.CMP9M,C26=window.CMP9M26;
- const mine=((C26&&C26.rows)||[]).filter(r=>r.ticker==tk).sort((a,b)=>String(b.period_end).localeCompare(String(a.period_end)));
- const r26=mine[0]||null;
- const restated=mine.length>1?mine[1]:null;
- const r25=restated||(C25&&C25.rows?(C25.rows||[]).find(r=>r.ticker==tk):null);
+ const PR=cmpPair(tk);
+ const r26=PR.cur;
+ const restated=PR.comp?PR.prev:null;
+ const r25=PR.prev;
  if(!r25&&!r26)return '';
  const F=window.FUND&&window.FUND.s&&window.FUND.s[tk],Q=(F&&F.quarterly)||{},bank=F&&F.kind=='bank';
  const qe=Q.latest_q_end?FQ(Q.latest_q_end):null;
@@ -2438,7 +2480,7 @@ function cmpCard(tk){
   curAlt='مجمع من الأرباع (بديل)';
  }
  const cEnd=curAlt?(qe||''):((r26&&r26.period_end)||'');
- const perMismatch=!!(cEnd&&r25&&r25.period_end&&md(cEnd)&&md(r25.period_end)&&md(cEnd)!==md(r25.period_end));
+ const perMismatch=!PR.ok,cmpWhy=PR.why,cmpSoft=!!PR.soft;
  const NOCMP='';
  let anyEst=false,rn='';
  const rn1=cleanN(r26&&r26.notes),rn2=cleanN(restated&&restated.notes);
@@ -2489,8 +2531,10 @@ function cmpCard(tk){
   ?'المقارنة: '+((r25&&r25.period_start)||'')+' إلى '+((r25&&r25.period_end)||'')+'. الفترة الحالية: '+(ps||(qe||''))+' إلى '+(pe||(qe||''))+'.'
    :L('بالمليون '+curc+' للبنود المالية · كل بند مكتوب بفترته');
  return '<div class="card" style="margin-top:12px"><div class="h"><span>الأداء المالي · 9M-2026 مقابل 9M-2025</span></div>'
-  +(perMismatch?'<div style="margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">تنبيه: الفترتان لا تتطابقان في الموقع أو المدة، فلا تُحسب نسب تغيير. الرقمان معروضان كما هما من المصدر.</div>':'')
+  +(perMismatch?'<div style="margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">تنبيه: مفيش مقارنة بين الفترتين ('+cmpWhy+')، فنسب التغيير مش محسوبة. الرقمان معروضان كما هما من المصدر.</div>':'')
   +'<div class="mut" style="margin-bottom:4px;font-size:11px">'+sub+'</div>'
+  +cmpMeta(r26,'الفترة الحالية')+cmpMeta(r25,'المقارنة')
+  +(cmpSoft&&!perMismatch?'<div class="mut" style="font-size:10px;margin-top:2px">حالة المراجعة (مراجَعة/مدققة) مش مذكورة في وثيقة أحد الطرفين، فالمقارنة مبنية على نفس نوع الفترة ونفس المدة وتتابعها، مش على تصنيف مراجعة.</div>':'')
   +h+rn
   +(NOCMP?'<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">'+NOCMP+'</div>':'')
   +(anyEst?'<div class="mut" style="margin-top:4px;font-size:10.5px">* رقم تقديري، أساسه مذكور أسفل البند، ولا يُقرأ التغيير المبني عليه كنمو حقيقي.</div>':'')
