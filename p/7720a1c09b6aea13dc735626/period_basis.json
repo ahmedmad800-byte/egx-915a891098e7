@@ -1,6 +1,6 @@
 {
  "at": "2026-12-10",
- "canonical_sha256": "1f7eff2626623bd945bb9489d54df2622112283fba9b467e04cda920cb92ceb8",
+ "canonical_sha256": "2a07da7e66253660c216623350b7b489214710814255f3ce29190c8251db2ecb",
  "canonical_rows": 1249,
  "rule": "كل صف ليه أساس: 3m / 6m / 12m / 2q. الصف اللي أساسه ≠ 3m صحيح في نفسه ومطبوع، ومسموح في قراءة السنة/التراكمي، وممنوع في أي حساب ربع أو نافذة TTM. الاسم المعروض بييجي من period_label، مش من خانة مبرشر.",
  "counts": {
@@ -157,7 +157,7 @@
     "stated": 861.18
    },
    "proof_computed": 861.18,
-   "canonical_row_usable": "yes",
+   "canonical_row_usable": "no",
    "canonical_note": "DERIVED, PRINTED MINUS PRINTED. Nine months to 31/3/2026 net 33,922,976 (2026-05-12_338176_1.pdf pp3-4) minus half year to 31/12/2025 net 16,822,367 (northcairomills.com, page 4 of the 31-12-2025 interim set, attached to the 09:51 report) = 17,100,609. The nine-month cumulative no longer sits in a quarterly slot. ORIGINAL NOTE: RELABELLED 10 Dec (v24): this is a NINE-MONTH CUMULATIVE (1/7/2025-31/",
    "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
   },
@@ -188,7 +188,7 @@
     "stated": 750.41
    },
    "proof_computed": 750.41,
-   "canonical_row_usable": "yes",
+   "canonical_row_usable": "no",
    "canonical_note": "v24: the vendor column was a TWELVE-MONTH figure (479.96 = the full-year net; its own arithmetic gives a twelve-month revenue of 1,705.93) sitting in a quarterly slot. The quarter is derived by subtraction: 479.96 - 388.758240 = 91.20. The annual figure is kept here so the derivation stays visible. The audited FY2025/26 statement would confirm it. ORIGINAL NOTE: CORRECTION: the attached filing 0C8",
    "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
   }
@@ -274,15 +274,6 @@
    "canonical": "quarter",
    "canonical_months": 3,
    "arithmetic": "الجدول",
-   "why": "الجدول والعمود مختلفين على أساس الصف"
-  },
-  {
-   "row": "MPCI|2026-06-30",
-   "table": "12m",
-   "table_months": 12,
-   "canonical": "quarter",
-   "canonical_months": 3,
-   "arithmetic": "مش مثبت",
    "why": "الجدول والعمود مختلفين على أساس الصف"
   }
  ]
