@@ -6,8 +6,8 @@
 import csv, hashlib, json, os, sys, collections, datetime
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
-SRC = '/downloads/quarterly_series_canonical_v23-3edfe642.csv'
-EXPECTED = '84955c81c2ae1320'
+SRC = '/downloads/quarterly_series_canonical_v24-e82445aa.csv'
+EXPECTED = '10f1879bd7967650'
 
 def sha(path):
     # الملف يتقفل قبل الهاش: هاش على ملف لسه بيتكتب بيطلع صح وهو غلط
@@ -75,6 +75,9 @@ for r in rows:
         'eps_numerator_basis': (r.get('eps_numerator_basis') or '').strip() or None,
         'eps_numerator_rule': r.get('eps_numerator_rule') or None,
         'count_treasury_basis': (r.get('count_treasury_basis') or '').strip() or None,
+        # v24: نوع الصف (ربع/نصف/تسعة أشهر) وعلم النافذة — اللي بيقول ليه الربع مش قابل للبناء
+        'period_type': (r.get('period_type') or '').strip() or None,
+        'window_flag': (r.get('window_flag') or '').strip() or None,
         'departs_from_printed': (r.get('departs_from_printed') or '').strip() or None,
         'cumulative_scope_break': (r.get('cumulative_scope_break') or '').strip() or None,
         'row_note': r.get('row_note') or None,
