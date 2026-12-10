@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-10",
+ "rule": "سعر تحويل موثق بتاريخه ومصدره. مفيش سعر ⇒ مفيش EPS ولا مكرر لعملة غير الجنيه.",
+ "USD": {
+  "rate": 54.1211,
+  "buy": 54.0711,
+  "sell": 54.1711,
+  "basis": "متوسط البيع والشراء (average market rate)",
+  "asof": "2026-12-09",
+  "src": "البنك المركزي المصري — صفحة أسعار الصرف",
+  "url": "https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates"
+ }
+}

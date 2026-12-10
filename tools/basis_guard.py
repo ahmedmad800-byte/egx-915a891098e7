@@ -3,7 +3,7 @@
 غير كده رقم فترة أطول هيتجمّع في مجموع أرباع (زي MILS وBONY وLCSW)."""
 import csv, json, os, collections
 
-CSV = '/downloads/quarterly_series_canonical_v19-b0b08d48.csv'
+CSV = '/downloads/quarterly_series_canonical_v20-643d3d68.csv'
 BASE = 'p/7720a1c09b6aea13dc735626'
 rows = list(csv.DictReader(open(CSV, encoding='utf-8-sig')))
 bad = [r for r in rows if (r.get('period_basis') or '') in ('six_months', 'nine_months', 'full_year')
