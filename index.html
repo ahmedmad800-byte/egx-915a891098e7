@@ -802,14 +802,22 @@ function evFam(t){const l=evNormL(t);if(/دمج|استحواذ|اندماج/.tes
 /* قرار 10 ديسمبر 2026 (أحمد عبر مين): قفل الدمج بالساعة مش قفل. أي حدث دمج أو استحواذ مش متسجل «منتهي»
    بيقفل الشراء بدون تاريخ نهاية، وبيتشال في حالتين بس: إفصاح رسمي بشروط (يبقى حدث كامل بمعامل)،
    أو إفصاح رسمي إن الدراسة اتقفلت أو اترفضت. معاه مراجعة كل 30 يوم، وبعد 12 شهر القفل بيتحول
-   لمراجعة ظاهرة على الكارت ومابيسقطش لوحده. الحالة بتتسجل في e[11]: applied = تم بشروط، closed = اتقفلت/اترفضت. */
+   لمراجعة ظاهرة على الكارت ومابيسقطش لوحده. الحالة بتتسجل على مستوى الحادثة: المعرّف المشترك في e[12]
+   والحالة في e[11]: applied = تم بشروط، closed = اتقفلت/اترفضت. أي صف في الحادثة بيقفلها كلها، والصفوف
+   التانية بتفضل كمصادر ومابتتشالش. */
 const EV_MG_RE=/دمج|استحواذ|اندماج/,EV_MG_DONE=['applied','closed'];
 const evStat=e=>{const s=e&&e[11];return typeof s==='string'?s:''};
-const evMgOpen=e=>!!e&&EV_MG_RE.test(e[1]||'')&&EV_MG_DONE.indexOf(evStat(e))<0;
-function mgLock(list,t){const rows=(list||[]).filter(e=>e[0]==t&&evMgOpen(e));if(!rows.length)return null;
- const ds=rows.filter(e=>e[2]&&pd(e[2])).map(e=>pd(e[2])).sort((a,b)=>a-b),first=ds.length?ds[0]:null,
+const evCase=e=>{const c=e&&e[12];return (typeof c==='string'&&c)?c:('row:'+(e[1]||'')+'|'+(e[2]||''))};
+const evMgType=e=>!!e&&EV_MG_RE.test(e[1]||'');
+function mgCases(list,t){const rows=(list||[]).filter(e=>e[0]==t&&evMgType(e)),m=new Map();
+ rows.forEach(e=>{const k=evCase(e);if(!m.has(k))m.set(k,[]);m.get(k).push(e)});
+ return Array.from(m.entries()).map(a=>({id:a[0],rows:a[1],open:!a[1].some(r=>EV_MG_DONE.indexOf(evStat(r))>=0)}))}
+function mgLock(list,t){const cs=mgCases(list,t).filter(c=>c.open);if(!cs.length)return null;
+ const rows=cs.reduce((a,c)=>a.concat(c.rows),[]),
+  ds=rows.filter(e=>e[2]&&pd(e[2])).map(e=>pd(e[2])).sort((a,b)=>a-b),first=ds.length?ds[0]:null,
   days=first?Math.floor((TODAY.getTime()-first.getTime())/864e5):null;
- return {open:rows.length,date:first?iso(first):null,days:days,review:days!=null&&days>=365,
+ return {open:cs.length,cases:cs.length,rows:rows.length,date:first?iso(first):null,days:days,
+  review:days!=null&&days>=365,
   next:days!=null?iso(new Date(first.getTime()+(Math.floor(days/30)+1)*30*864e5)):null}};
 function evOff(e){return e[9]==='official'||/افصاح/.test(evNormL(e[1]))}
 function evSameStory(a,b){if(a[0]!==b[0]||!a[2]||!b[2])return false;const fa=evFam(a[1]);if(fa!==evFam(b[1]))return false;if(Math.abs((pd(a[2])-pd(b[2]))/864e5)>21)return false;if(fa!=='MA'&&a[3]!=null&&b[3]!=null&&String(a[3])!==String(b[3]))return false;return true}

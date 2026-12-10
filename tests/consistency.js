@@ -33,10 +33,13 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
   const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],flagExpect:[],flipExpect:[],collapseExpect:[],flipGot:[],collapseGot:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],nearExpect:[],wordSplit:[],atrBad:[],guardHit:[],guardBig:[],guardOver:[],amia2:[],oras:[],settle2027:null,settle2026:null};
   try{out.settle2027=addSessions(new Date('2027-01-05T00:00:00Z'),3);out.settle2026=addSessions(new Date('2026-11-01T00:00:00Z'),3)}catch(e){out.settleErr=String(e)}
   /* 23 (10 ديسمبر 2026): قفل الدمج مابيسقطش بالتاريخ. */
-  try{const EVL=(EGXD.ev||[]).concat(S.evx||[],window.EXTEV||[]),isMG=r=>r[0]==='MFPC'&&/دمج|استحواذ/.test(r[1]||'');
+  try{const EVL=(EGXD.ev||[]).concat(S.evx||[],window.EXTEV||[]),isMG=r=>r[0]==='MFPC'&&/دمج|استحواذ/.test(r[1]||''),off=r=>isMG(r)&&/إفصاح/.test(r[1]||''),setS=(r,v)=>Object.assign(r.slice(),{11:v}),setD=(r,d)=>Object.assign(r.slice(),{2:d});
    out.mgMfpc=mgLock(EVL,'MFPC');out.mgPoul=mgLock(EVL,'POUL');out.mgOras=mgLock(EVL,'ORAS');
-   out.mgClosed=mgLock(EGXD.ev.map(r=>isMG(r)?Object.assign(r.slice(),{11:'closed'}):r),'MFPC');
-   out.mgReview=mgLock(EGXD.ev.map(r=>isMG(r)?Object.assign(r.slice(),{2:'2025-10-01'}):r),'MFPC')}catch(e){out.mgErr=String(e)}
+   out.mgClosed=mgLock(EGXD.ev.map(r=>isMG(r)?setS(r,'closed'):r),'MFPC');
+   out.mgReview=mgLock(EGXD.ev.map(r=>isMG(r)?setD(r,'2025-10-01'):r),'MFPC');
+   out.mgOfficialApplied=mgLock(EGXD.ev.map(r=>off(r)?setS(r,'applied'):r),'MFPC');
+   out.mgOfficialClosed=mgLock(EGXD.ev.map(r=>off(r)?setS(r,'closed'):r),'MFPC');
+   out.mgCases=mgCases(EVL,'MFPC')}catch(e){out.mgErr=String(e)}
   tks.forEach(tk=>{
     const g=reinfGate(tk),x=getRC()[tk]||{},f=addFund(tk),q=qRead(tk);
     if(g&&g.show&&f.state!=='met')out.reinfWhileBroken.push(tk);
@@ -148,10 +151,13 @@ ok('22 a purchase dated 2027-01-05 has no computed settlement date (2027 calenda
  ok('22b a purchase inside the covered calendar still returns a settlement date',!!(res.settle2026&&res.settle2026.d&&!res.settle2026.unknown),res.settle2026);
 /* 23 (10 ديسمبر 2026): أي حدث دمج/استحواذ مش متسجل منتهي بيقفل الشراء بدون تاريخ نهاية،
    وبيتشال بإفصاح بشروط أو إفصاح بإغلاق الدراسة، وبعد 12 شهر بيتحول لمراجعة مش سقوط. */
-ok('23 an open merger study locks the buy with no expiry and a 30-day review date',!!(res.mgMfpc&&res.mgMfpc.open>=1&&res.mgMfpc.next&&!res.mgMfpc.review),res.mgMfpc);
+ok('23 an open merger case locks the buy with no expiry and a 30-day review date',!!(res.mgMfpc&&res.mgMfpc.open>=1&&res.mgMfpc.next&&!res.mgMfpc.review),res.mgMfpc);
  ok('23b a merger already applied does not lock (POUL, ORAS)',res.mgPoul===null&&res.mgOras===null,{poul:res.mgPoul,oras:res.mgOras});
  ok('23c an official closure of the study releases the lock',res.mgClosed===null,res.mgClosed);
  ok('23d after 12 months the lock turns into a review, not a silent drop',!!(res.mgReview&&res.mgReview.review&&res.mgReview.open>=1),res.mgReview);
+ ok('23e the official row applied releases the case even while the press row stays open',res.mgOfficialApplied===null,res.mgOfficialApplied);
+ ok('23f the official row closed releases the case even while the press row stays open',res.mgOfficialClosed===null,res.mgOfficialClosed);
+ ok('23g one open case counts as one lock, not one per row',!!(res.mgMfpc&&res.mgMfpc.open===1&&res.mgMfpc.rows>=2),res.mgMfpc);
 /* 19-21 (قرار 9 ديسمبر 2026): البند غير المتكرر الموثّق بيتقبل ويتوسم، وغير الموثّق بيفضل مرفوض،
    والوسم لازم يتبع الصف جوّه النافذة. MFPC 2024-03-31 هو الحالة المرجعية. */
 ok('19 the documented non-recurring row closes to the printed net income and is accepted with a flag',(function(){
