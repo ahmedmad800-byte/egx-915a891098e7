@@ -24,6 +24,11 @@ PRINTED = {
              {'asof': '2026-09-30', 'shares_m': 1500.0, 'kind': 'outstanding', 'note': 'مطبوع في ملاحظة EPS'}],
     'LCSW': [{'asof': '2026-09-30', 'shares_m': 80.0, 'kind': 'outstanding', 'note': '80,000,000 — «عدد الأسهم القائمة خلال الفترة»، ثابت على أربع أعمدة'}],
     'ISPH': [{'asof': '2026-09-30', 'shares_m': 1008.0, 'kind': 'weighted_average', 'note': 'متوسط وزني (ملاحظات 23 و30) — مينفعش يدخل قيمة سوقية'}],
+    # ORAS: عدد قائم مطبوع - ملاحظة 15 من القوائم المجمعة 30/06/2026، صفحة 25. أسهم بقيمة اسمية دولار،
+    # مدفوعة بالكامل، نفس العدد في 1 يناير وآخر الفترة وعمود 31/12/2025 المقارن. وربحية السهم المطبوعة
+    # بتتعاد من العدد ده في الأربع أعمدة (115.3/110.243935 = 1.046 مقابل مطبوع 1.05).
+    'ORAS': [{'asof': '2026-06-30', 'shares_m': 110.243935, 'kind': 'outstanding',
+              'note': 'ملاحظة 15، قوائم مجمعة 30/06/2026 ص25 — عدد قائم، والأربع أعمدة بتتعاد منه'}],
 }
 NUMERATOR = {
     'ADIB': {'basis': 'none', 'why': 'مفيش ملاحظة EPS أصلًا — EPS المطبوع بتاعه مينفعش يبقى فحص لأي حاجة'},
@@ -71,6 +76,9 @@ def main():
                              'eps_note_why': (NUMERATOR.get(t) or {}).get('why'),
                              'count_second_m': sec['count_m'] if sec else None,
                              'count_second_src': sec['src'] if sec else None,
+                             'count_second_kind': sec.get('kind') if sec else None,
+                             'count_second_status': sec.get('status') if sec else None,
+                             'count_second_note': sec.get('note') if sec else None,
                              'count_second_vs_count_pct': sec_pct}
     json.dump(out, open(os.path.join(BASE, 'share_counts.json'), 'w'), ensure_ascii=False, indent=1)
     print('session', last, 'tickers', len(out['tickers']), 'flags', len(out['flags']))

@@ -18,6 +18,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ABUK": {
@@ -35,6 +38,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ACAMD": {
@@ -52,6 +58,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ACAP": {
@@ -69,6 +78,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ACGC": {
@@ -86,6 +98,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ACTF": {
@@ -103,6 +118,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ADCI": {
@@ -120,6 +138,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ADIB": {
@@ -150,6 +171,9 @@
    "eps_note_why": "مفيش ملاحظة EPS أصلًا — EPS المطبوع بتاعه مينفعش يبقى فحص لأي حاجة",
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ADPC": {
@@ -167,6 +191,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AFDI": {
@@ -184,6 +211,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AFMC": {
@@ -201,6 +231,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AIDC": {
@@ -218,6 +251,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AIFI": {
@@ -235,6 +271,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AJWA": {
@@ -252,6 +291,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ALCN": {
@@ -269,6 +311,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ALUM": {
@@ -286,6 +331,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AMER": {
@@ -303,6 +351,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AMES": {
@@ -320,6 +371,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AMIA": {
@@ -337,6 +391,9 @@
    "eps_note_why": null,
    "count_second_m": 510.570561,
    "count_second_src": "CF.eps: (631.419+90.624)/510.570561",
+   "count_second_kind": "old_divisor",
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": -0.0
   },
   "AMII": {
@@ -354,6 +411,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AMOC": {
@@ -371,6 +431,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "APSW": {
@@ -388,6 +451,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ARAB": {
@@ -405,6 +471,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ARCC": {
@@ -422,6 +491,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AREH": {
@@ -439,6 +511,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ASCM": {
@@ -456,6 +531,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ASPI": {
@@ -473,6 +551,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ATLC": {
@@ -490,6 +571,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ATQA": {
@@ -507,6 +591,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "AXPH": {
@@ -524,6 +611,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "BINV": {
@@ -541,6 +631,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "BIOC": {
@@ -558,6 +651,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "BONY": {
@@ -575,6 +671,9 @@
    "eps_note_why": null,
    "count_second_m": 1874.8,
    "count_second_src": "CF.eps: (219*4/3)/1874.8",
+   "count_second_kind": "old_divisor",
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": 0.0
   },
   "BQDC": {
@@ -592,6 +691,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "BTFH": {
@@ -609,6 +711,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CAED": {
@@ -626,6 +731,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CANA": {
@@ -643,6 +751,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CCAP": {
@@ -660,6 +771,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CCRS": {
@@ -677,6 +791,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CEFM": {
@@ -694,6 +811,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CERA": {
@@ -711,6 +831,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CFGH": {
@@ -728,6 +851,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CICH": {
@@ -745,6 +871,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CIEB": {
@@ -762,6 +891,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CIRA": {
@@ -779,6 +911,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CLHO": {
@@ -796,6 +931,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CNFN": {
@@ -813,6 +951,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "COMI": {
@@ -830,6 +971,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "COPR": {
@@ -847,6 +991,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "COSG": {
@@ -864,6 +1011,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CPCI": {
@@ -881,6 +1031,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CPME": {
@@ -898,6 +1051,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CRST": {
@@ -915,6 +1071,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "CSAG": {
@@ -932,6 +1091,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "DAPH": {
@@ -949,6 +1111,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "DEIN": {
@@ -966,6 +1131,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "DGTZ": {
@@ -983,6 +1151,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "DOMT": {
@@ -1000,6 +1171,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "DSCW": {
@@ -1017,6 +1191,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "DTPP": {
@@ -1034,6 +1211,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EALR": {
@@ -1051,6 +1231,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EASB": {
@@ -1068,6 +1251,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EAST": {
@@ -1085,6 +1271,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EBSC": {
@@ -1102,6 +1291,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ECAP": {
@@ -1119,6 +1311,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EDFM": {
@@ -1136,6 +1331,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EEII": {
@@ -1153,6 +1351,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EFIC": {
@@ -1170,6 +1371,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EFID": {
@@ -1187,6 +1391,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EFIH": {
@@ -1204,6 +1411,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EGAL": {
@@ -1221,6 +1431,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EGAS": {
@@ -1238,6 +1451,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EGBE": {
@@ -1255,6 +1471,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EGCH": {
@@ -1272,6 +1491,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EGREF": {
@@ -1289,6 +1511,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EGSA": {
@@ -1306,6 +1531,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EGTS": {
@@ -1323,6 +1551,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EHDR": {
@@ -1340,6 +1571,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ELEC": {
@@ -1357,6 +1591,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ELKA": {
@@ -1374,6 +1611,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ELNA": {
@@ -1391,6 +1631,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ELSH": {
@@ -1408,6 +1651,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ELWA": {
@@ -1425,6 +1671,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EMFD": {
@@ -1442,6 +1691,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ENGC": {
@@ -1459,6 +1711,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EOSB": {
@@ -1476,6 +1731,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EPCO": {
@@ -1493,6 +1751,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ETEL": {
@@ -1510,6 +1771,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ETRS": {
@@ -1527,6 +1791,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "EXPA": {
@@ -1544,6 +1811,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "FAIT": {
@@ -1561,6 +1831,9 @@
    "eps_note_why": null,
    "count_second_m": 635.83,
    "count_second_src": "CF.eps: 8301/635.83",
+   "count_second_kind": "old_divisor",
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": -64.47
   },
   "FAITA": {
@@ -1578,6 +1851,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "FERC": {
@@ -1595,6 +1871,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "FWRY": {
@@ -1612,6 +1891,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GBCO": {
@@ -1629,6 +1911,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GDWA": {
@@ -1646,6 +1931,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GGCC": {
@@ -1663,6 +1951,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GGRN": {
@@ -1680,6 +1971,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GIHD": {
@@ -1697,6 +1991,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GMCI": {
@@ -1714,6 +2011,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GOUR": {
@@ -1731,6 +2031,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GPIM": {
@@ -1748,6 +2051,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GRCA": {
@@ -1765,6 +2071,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GSSC": {
@@ -1782,6 +2091,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GTEX": {
@@ -1799,6 +2111,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "GTWL": {
@@ -1816,6 +2131,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "HDBK": {
@@ -1833,6 +2151,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "HELI": {
@@ -1850,6 +2171,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "HRHO": {
@@ -1867,6 +2191,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ICFC": {
@@ -1884,6 +2211,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ICID": {
@@ -1901,6 +2231,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "IDRE": {
@@ -1918,6 +2251,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "IEEC": {
@@ -1935,6 +2271,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "IFAP": {
@@ -1952,6 +2291,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "INFI": {
@@ -1969,6 +2311,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "IRON": {
@@ -1986,6 +2331,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ISMA": {
@@ -2003,6 +2351,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ISMQ": {
@@ -2020,6 +2371,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ISPH": {
@@ -2044,6 +2398,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "JUFO": {
@@ -2061,6 +2418,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "KABO": {
@@ -2078,6 +2438,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "KORA": {
@@ -2095,6 +2458,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "KRDI": {
@@ -2112,6 +2478,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "KWIN": {
@@ -2129,6 +2498,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "KZPC": {
@@ -2146,6 +2518,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "LCSW": {
@@ -2170,6 +2545,9 @@
    "eps_note_why": null,
    "count_second_m": 79.991,
    "count_second_src": "CF.eps: (144.3+1.5)/79.991",
+   "count_second_kind": "old_divisor",
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": 0.01
   },
   "LUTS": {
@@ -2187,6 +2565,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MAAL": {
@@ -2204,6 +2585,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MASR": {
@@ -2221,6 +2605,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MBEG": {
@@ -2238,6 +2625,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MBSC": {
@@ -2255,6 +2645,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MCQE": {
@@ -2272,6 +2665,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MCRO": {
@@ -2289,6 +2685,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MENA": {
@@ -2306,6 +2705,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MEPA": {
@@ -2323,6 +2725,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MFPC": {
@@ -2340,6 +2745,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MFSC": {
@@ -2357,6 +2765,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MHOT": {
@@ -2374,6 +2785,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MICH": {
@@ -2391,6 +2805,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MILS": {
@@ -2408,6 +2825,9 @@
    "eps_note_why": null,
    "count_second_m": 10.7,
    "count_second_src": "CF.eps: (49.67+16.9-6.7)/10.7",
+   "count_second_kind": "old_divisor",
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": 0.0
   },
   "MIPH": {
@@ -2425,6 +2845,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MLIC": {
@@ -2442,6 +2865,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MMAT": {
@@ -2459,6 +2885,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MOED": {
@@ -2476,6 +2905,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MOIL": {
@@ -2493,6 +2925,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MOIN": {
@@ -2510,6 +2945,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MOSC": {
@@ -2527,6 +2965,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MPCI": {
@@ -2544,6 +2985,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MPCO": {
@@ -2561,6 +3005,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MPRC": {
@@ -2578,6 +3025,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "MTIE": {
@@ -2595,6 +3045,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "NAHO": {
@@ -2612,6 +3065,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "NARE": {
@@ -2629,6 +3085,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "NCCW": {
@@ -2646,6 +3105,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "NEDA": {
@@ -2663,6 +3125,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "NHPS": {
@@ -2680,6 +3145,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "NINH": {
@@ -2697,6 +3165,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "NIPH": {
@@ -2714,6 +3185,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "OBRI": {
@@ -2731,6 +3205,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "OCDI": {
@@ -2748,6 +3225,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "OCPH": {
@@ -2765,6 +3245,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ODIN": {
@@ -2782,6 +3265,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "OFH": {
@@ -2799,6 +3285,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "OIH": {
@@ -2816,6 +3305,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "OLFI": {
@@ -2833,24 +3325,37 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ORAS": {
    "price": 730.0,
    "price_session": "2026-12-09",
-   "count_m": 116.76,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "cap_ours": 85234.8,
+   "count_m": 110.243935,
+   "count_asof": "2026-06-30",
+   "count_src": "printed_outstanding",
+   "cap_ours": 80478.07,
    "cap_vendor": 87559.36,
    "vendor_session": "2026-12-08",
-   "count_vs_vendor_pct": -0.0,
-   "printed": [],
+   "count_vs_vendor_pct": -5.58,
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "shares_m": 110.243935,
+     "kind": "outstanding",
+     "note": "ملاحظة 15، قوائم مجمعة 30/06/2026 ص25 — عدد قائم، والأربع أعمدة بتتعاد منه"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": 207.445294,
-   "count_second_src": "CF.eps: (218.0+61.5)*53.87/207.445294",
-   "count_second_vs_count_pct": -43.72
+   "count_second_src": "ملاحظة التقدير: 207.4م سهم بعد الدمج",
+   "count_second_kind": "estimate_note",
+   "count_second_status": "wrong",
+   "count_second_note": "أعلى من العدد المطبوع في البيان (110.243935م) بـ88% — ملاحظة غلط، والعدد المعتمد من البيان",
+   "count_second_vs_count_pct": -46.86
   },
   "ORHD": {
    "price": null,
@@ -2867,6 +3372,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ORWE": {
@@ -2884,6 +3392,9 @@
    "eps_note_why": null,
    "count_second_m": 665.107268,
    "count_second_src": "CF.eps: (2711.754538+497.36)/665.107268",
+   "count_second_kind": "old_divisor",
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": 0.0
   },
   "PHAR": {
@@ -2901,6 +3412,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "PHDC": {
@@ -2918,6 +3432,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "PHGC": {
@@ -2935,6 +3452,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "PHTV": {
@@ -2952,6 +3472,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "POUL": {
@@ -2969,6 +3492,9 @@
    "eps_note_why": null,
    "count_second_m": 1789.35,
    "count_second_src": "CF.eps: (520.39+614.3+673.11+151.97)/1789.35",
+   "count_second_kind": "old_divisor",
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": 0.0
   },
   "PRCL": {
@@ -2986,6 +3512,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "PRDC": {
@@ -3003,6 +3532,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "PRMH": {
@@ -3020,6 +3552,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "QNBE": {
@@ -3037,6 +3572,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "RACC": {
@@ -3054,6 +3592,9 @@
    "eps_note_why": null,
    "count_second_m": 199.206202,
    "count_second_src": "CF.eps: (253.2+100.5)/199.206202",
+   "count_second_kind": "old_divisor",
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": 0.0
   },
   "RAKT": {
@@ -3071,6 +3612,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "RAYA": {
@@ -3088,6 +3632,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "RMDA": {
@@ -3105,6 +3652,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ROTO": {
@@ -3122,6 +3672,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "RREI": {
@@ -3139,6 +3692,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "RUBX": {
@@ -3156,6 +3712,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SAUD": {
@@ -3173,6 +3732,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SCEM": {
@@ -3190,6 +3752,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SCFM": {
@@ -3207,6 +3772,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SCTS": {
@@ -3224,6 +3792,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SDTI": {
@@ -3241,6 +3812,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SEIG": {
@@ -3258,6 +3832,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SIPC": {
@@ -3275,6 +3852,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SKPC": {
@@ -3292,6 +3872,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SMFR": {
@@ -3309,6 +3892,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SNFC": {
@@ -3326,6 +3912,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SPIN": {
@@ -3343,6 +3932,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SPMD": {
@@ -3360,6 +3952,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SUGR": {
@@ -3377,6 +3972,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SVCE": {
@@ -3394,6 +3992,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "SWDY": {
@@ -3411,6 +4012,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "TALM": {
@@ -3428,6 +4032,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "TANM": {
@@ -3445,6 +4052,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "TAQA": {
@@ -3462,6 +4072,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "TMGH": {
@@ -3479,6 +4092,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "TWSA": {
@@ -3496,6 +4112,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "TYCN": {
@@ -3513,6 +4132,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "UBEE": {
@@ -3530,6 +4152,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "UEFM": {
@@ -3547,6 +4172,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "UEGC": {
@@ -3564,6 +4192,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "UNIP": {
@@ -3581,6 +4212,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "UNIT": {
@@ -3598,6 +4232,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "VALU": {
@@ -3615,6 +4252,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "VLMR": {
@@ -3632,6 +4272,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "VLMRA": {
@@ -3647,9 +4290,12 @@
    "printed": [],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
-   "count_second_m": 1183.0,
-   "count_second_src": "CF.eps: (131.9*53.87)/1183",
-   "count_second_vs_count_pct": -29.77
+   "count_second_m": 1174.5,
+   "count_second_src": "ملاحظة رأس المال: متوسط وزني 1,174.5م سهم — مفيش عدد قائم مطبوع",
+   "count_second_kind": "printed_weighted_average",
+   "count_second_status": "evidence",
+   "count_second_note": "المورّد 830.84 أقل من المتوسط الوزني بـ29%، ومستحيل مع أسهم مجانية. وخلية EPS بتدل على 1,491م (27% فوق المتوسط الوزني) — يعني بسط الـEPS المطبوع مش صافي الربح المنسوب. سؤالين مفتوحين من البيان.",
+   "count_second_vs_count_pct": -29.26
   },
   "WCDF": {
    "price": null,
@@ -3666,6 +4312,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "WKOL": {
@@ -3683,6 +4332,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ZEOT": {
@@ -3700,6 +4352,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   },
   "ZMID": {
@@ -3717,6 +4372,9 @@
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
+   "count_second_kind": null,
+   "count_second_status": null,
+   "count_second_note": null,
    "count_second_vs_count_pct": null
   }
  },
@@ -3730,6 +4388,17 @@
    "diff_pct": -4.0,
    "count_m": 80.0,
    "count_asof": "2026-09-30",
+   "count_src": "printed_outstanding"
+  },
+  {
+   "ticker": "ORAS",
+   "why": "عدد الأسهم ممكن يكون قديم",
+   "ours_cap": 80478.07,
+   "vendor_cap": 87559.36,
+   "vendor_count_m": 116.76,
+   "diff_pct": -5.58,
+   "count_m": 110.243935,
+   "count_asof": "2026-06-30",
    "count_src": "printed_outstanding"
   }
  ]

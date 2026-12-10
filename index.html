@@ -1275,10 +1275,16 @@ const SECOND_TOL=10.0, CELL_TOL=2.0, PE_FLOOR=3.0;
 function countCheck(tk){try{
   const o=(window.QALL||{})[tk]||{},mc=mcapOf(tk);if(!mc)return null;
   const R=(window.SHARES||{}),r=((R.tickers||{})[tk])||{};
-  const hasSecond=isN(r.count_second_m);
+  const hasSecond=isN(r.count_second_m),kind=r.count_second_kind||null;
   /* انزياح القاسم بين نسختين من كودنا: سطر يتكتب، مش سبب لوقف المكرر. */
-  const drift=(hasSecond&&isN(r.count_second_vs_count_pct)&&Math.abs(r.count_second_vs_count_pct)>SECOND_TOL)
+  const drift=(kind==='old_divisor'&&hasSecond&&isN(r.count_second_vs_count_pct)&&Math.abs(r.count_second_vs_count_pct)>SECOND_TOL)
     ?{count:r.count_second_m,pct:r.count_second_vs_count_pct}:null;
+  /* عدد مكتوب في ملاحظة تقدير: أعداد الملاحظات بقت مش موثوقة (ORAS: 207.45 مقابل 110.24 مطبوع، 88% أعلى).
+     سطر في جودة البيانات، ومش عدد بيتحسب عليه. */
+  const noteCount=(kind==='estimate_note'&&hasSecond)?{count:r.count_second_m,pct:r.count_second_vs_count_pct,note:r.count_second_note||r.count_second_src}:null;
+  /* متوسط وزني مطبوع في ملاحظة رأس المال بيخالف العدد اللي على الكارت: البيان مصدر مستقل، فده وقف. */
+  const waConflict=(kind==='printed_weighted_average'&&hasSecond&&isN(r.count_second_vs_count_pct)&&Math.abs(r.count_second_vs_count_pct)>SECOND_TOL)
+    ?{printed:r.count_second_m,pct:r.count_second_vs_count_pct,kind:kind}:null;
   const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&isN(((p.key_items||{}).eps||{}).value)&&isN(((p.key_items||{}).net_income||{}).value)&&((p.key_items||{}).eps.value>0)).sort((a,b)=>a.period_end<b.period_end?-1:1);
   const p=ps[ps.length-1];let cell=null;
   if(p){
@@ -1294,17 +1300,48 @@ function countCheck(tk){try{
   const contested=!!(drift||cell);
   /* عدد مطبوع من البيان يخالف العدد اللي على الكارت. مكانه هنا ومحتاج أعداد الأسهم المطبوعة من وكيل
      التقارير؛ لحد ما تيجي، مفيش صف بيفعّله. */
-  const printedConflict=null;
+  const printedConflict=waConflict;
   if(printedConflict)return {verdict:'count_contradicted',trusted:mc.count,second:printedConflict,cell:cell,drift:drift,pe:pe};
   if(pe!=null&&pe<PE_FLOOR&&contested)return {verdict:'output_implausible',trusted:mc.count,second:drift,cell:cell,drift:drift,pe:pe};
   if(cell)return {verdict:(drift?'cell_junk_drift':(hasSecond?'cell_junk':'cell_junk_single')),trusted:mc.count,second:drift,cell:cell,drift:drift,pe:pe};
   if(drift)return {verdict:'divisor_drift',trusted:mc.count,second:drift,cell:null,drift:drift,pe:pe};
+  if(noteCount)return {verdict:'note_count',trusted:mc.count,second:noteCount,cell:null,drift:null,pe:pe,noteCount:noteCount};
   return null;
 }catch(e){return null}}
+/* قاعدة أحمد 10 ديسمبر 2026 (بعد ما شاف ORAS): خلاف العدد على المصدر مش دليل على الغلط، لكنه دليل على إننا
+   مش عارفين. ولو مش عارفين، والعددين بيدّوا إشارتين مختلفين على الكارت، السهم يتوقف — مش نختار العدد اللي
+   بيطلع منه شراء. الفحص بيقيس اللي الكارت بيقوله فعلًا: خط الشراء = 80% من القيمة المعتمدة. القيمة المعتمدة
+   خطية في EPS (النموذج الداخلي = EPS × مكرر القطاع × معاملي الربع والنمو)، فالعدد التاني بيعيد تحجيم النموذج
+   بنسبة العددين وبس، من غير ما نعيد بناء المعاملات. البنوك مستبعدة: قيمة البنك من الدفترية مش من EPS.
+   ولما الإشارة متتغيرش، الفرق يتكتب سطر ومش يوقف السهم. */
+function signalFlip(tk){try{
+  const c=countCheck(tk);if(!c||!c.drift)return null;
+  const m=META[tk]||{};if(m.type==='بنك')return null;
+  const FVM=(CF.manualOn==1&&m.fvman>0)?m.fvman:null;if(FVM!=null)return null;
+  const v=((getRC()||{})[tk]||{}).val;if(!v||!isN(v.AH)||!isN(v.L))return null;
+  const core=epsCore(tk);if(!core||core.na||!(core.v>0))return null;
+  const AHB=v.AH*(c.trusted/c.drift.count);
+  const AI=isN(v.AI)?v.AI:null,AJ=isN(v.AJ)?v.AJ:null,AK=(AI!=null)+(AJ!=null);
+  const ALB=AK>0?(AHB+(AI||0)+(AJ||0))/(1+AK):null;
+  const LB=(CF.blendOn==1&&isN(ALB))?ALB:AHB;
+  const p=px(tk);if(!isN(p)||p<=0)return null;
+  const buyA=v.L*CF.vLow,buyB=LB*CF.vLow;
+  if((p<buyA)===(p<buyB))return null;
+  return {price:p,countA:c.trusted,countB:c.drift.count,
+    valA:Math.round(v.L*100)/100,valB:Math.round(LB*100)/100,
+    buyA:Math.round(buyA*100)/100,buyB:Math.round(buyB*100)/100};
+}catch(e){return null}}
 /* اللي بيوقف المكرر: عدد مطبوع بيخالف الكارت، أو مخرَج مستحيل. */
-function epsHold(tk){const c=countCheck(tk);return (c&&(c.verdict==='count_contradicted'||c.verdict==='output_implausible'))?c:null}
+function epsHold(tk){const c=countCheck(tk);
+  if(c&&(c.verdict==='count_contradicted'||c.verdict==='output_implausible'))return c;
+  const f=signalFlip(tk);
+  if(f)return {verdict:'signal_flip',trusted:f.countA,drift:c?c.drift:null,cell:c?c.cell:null,pe:c?c.pe:null,flip:f};
+  return null}
 /* اللي بيفضل في التقييم وبس بيتعلّم: خلية المزوّد جربعة، أو القاسم اختلف بين نسختين من كودنا. */
-function epsCellJunk(tk){const c=countCheck(tk);return (c&&c.verdict!=='count_contradicted'&&c.verdict!=='output_implausible')?c:null}
+function epsCellJunk(tk){const c=countCheck(tk);
+  if(!c||c.verdict==='count_contradicted'||c.verdict==='output_implausible')return null;
+  if(signalFlip(tk))return null;   /* وقف بإشارة مختلفة، مش سطر */
+  return c}
 function qLatest(){let m=null;try{Object.keys(window.QALL||{}).forEach(t=>{((window.QALL[t]||{}).periods||[]).forEach(p=>{if(p&&p.months===3&&p.period_end&&(!m||p.period_end>m))m=p.period_end})})}catch(e){}return m}
 const RGN={px:'السعر مقابل المتوسط',f:'الشرط المالي',v:'خصم القيمة العادلة',r:'سبب النزول',size:'حجم المركز/الكاش',alt:'بديل أعلى'};
 /* تغيّر الهامش بإشارة: القسمة على هامش سالب بتقلب الإشارة، والحارس >0 كان بيرجّع null فيضيّع الفلاج.
@@ -2547,10 +2584,12 @@ function issuesList(){const out=[],rc=getRC(),P=CF.P;
   if(!isN(x.val&&x.val.L)&&f&&f.ok){const bank=META[t].type=='بنك';E(bank?'القيمة الدفترية للسهم أو العائد على الملكية ناقص':'ربحية السهم (EPS) ناقصة أو غير موجبة',bank?'fin_26_0':'k_eps')}
   if(x.blocked)(x.blk||[]).forEach(b=>{if(/مالي|أسعار|تاريخ/.test(b))return;E(b,'k_neg')});
   if(x.est)W('ربحية تقديرية: '+x.est+' (أدخل الرقم المنشور)','k_eps');
-  {const h=epsHold(t);if(h)W(h.verdict==='count_contradicted'
+  {const h=epsHold(t);if(h&&h.verdict==='signal_flip')W('عدد الأسهم مش محسوم، والإشارة بتتغير معاه: شراء تحت '+fmt(h.flip.buyA,2)+' على '+fmt(h.flip.countA,2)+' مليون مقابل '+fmt(h.flip.buyB,2)+' على '+fmt(h.flip.countB,2)+'، والسعر '+fmt(h.flip.price,2)+' — المكرر والقيمة العادلة موقوفين','k_eps')}
+  {const h=epsHold(t);if(h&&h.verdict!=='signal_flip')W(h.verdict==='count_contradicted'
      ?('عدد الأسهم المطبوع في البيان بيخالف الكارت ('+fmt(h.second.printed,2)+' مقابل '+fmt(h.trusted,2)+' مليون) — المكرر والقيمة العادلة موقوفين')
      :('المكرر الناتج '+fmt(h.pe,2)+'x مستحيل على أرباح موجبة — العدد هو المشكوك فيه، والمكرر والقيمة العادلة موقوفين'),'k_eps')}
   {const j=epsCellJunk(t);if(j&&j.cell)W('خلية EPS في المزوّد مش متسقة مع العدد (بتدل على '+fmt(j.cell.implied,1)+' مقابل '+fmt(j.trusted,2)+' مليون) — الخلية مش مستخدمة والعدد '+(j.verdict==='cell_junk'?'متفق عليه من مصدرين':(j.verdict==='cell_junk_single'?'من مصدر واحد':'اختلف بين نسختين من كودنا')),'k_eps')}
+  {const j=epsCellJunk(t);if(j&&j.verdict==='note_count')W('عدد الأسهم في ملاحظة التقدير '+fmt(j.noteCount.count,2)+' مليون مقابل '+fmt(j.trusted,2)+' على الكارت ('+fmt(Math.abs(j.noteCount.pct),1)+'% فرق) — أعداد الملاحظات مش موثوقة، والعدد المعتمد من البيان','k_eps')}
   {const j=epsCellJunk(t);if(j&&j.drift&&!j.cell)W('عدد الأسهم اختلف بين نسختين من كودنا ('+fmt(j.drift.count,2)+' مقابل '+fmt(j.trusted,2)+' مليون) — العدد المستخدم '+fmt(j.trusted,2)+'، والفرق مش دليل على مين الغلط','k_eps')}
   {const _e=epsTTM(t);if(_e&&!_e.na&&_e.ccyRead===false)W('عملة القوائم مفترضة جنيه — مش مقروءة من البيان','k_eps')}
     if(g.ess.length||g.warn.length)out.push(g)});
@@ -3752,8 +3791,12 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  const ncard=`${(()=>{const h=epsHold(tk);if(!h)return '';
   const B=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+L(v)+'</bdi>';
   let body='';
-  if(h.verdict==='count_contradicted'){
-    body=L('عدد الأسهم المطبوع في البيان')+' '+B(fmt(h.second.printed,2))+' '+L('مليون، والعدد اللي على الكارت')+' '+B(fmt(h.trusted,2))+' '+L('مليون — فرق')+' '+B(fmt(Math.abs(h.second.pct),1)+'%')+'. ';
+  if(h.verdict==='signal_flip'){
+    const f=h.flip;
+    body=L('عدد الأسهم مش محسوم، والعددين بيدّوا إشارتين مختلفين. على العدد اللي على الكارت')+' '+B(fmt(f.countA,2))+' '+L('مليون: القيمة العادلة')+' '+B(fmt(f.valA,2))+' '+L('والشراء تحت')+' '+B(fmt(f.buyA,2))+'. '+L('وعلى العدد التاني')+' '+B(fmt(f.countB,2))+' '+L('مليون: القيمة')+' '+B(fmt(f.valB,2))+' '+L('والشراء تحت')+' '+B(fmt(f.buyB,2))+'. '+L('والسعر')+' '+B(fmt(f.price,2))+' '+L('بين الاتنين — يعني نفس الملف بيقول اشتري أو لا، حسب أي عدد هو الصح.')+' ';
+  }else if(h.verdict==='count_contradicted'){
+    const _lbl=(h.second.kind==='printed_weighted_average')?L('المتوسط الوزني المطبوع في ملاحظة رأس المال'):L('عدد الأسهم المطبوع في البيان');
+    body=_lbl+' '+B(fmt(h.second.printed,2))+' '+L('مليون، والعدد اللي على الكارت')+' '+B(fmt(h.trusted,2))+' '+L('مليون — فرق')+' '+B(fmt(Math.abs(h.second.pct),1)+'%')+'. ';
   }else{
     body=L('المكرر اللي بيطلع من العدد اللي على الكارت')+' '+B(fmt(h.trusted,2))+' '+L('مليون سهم هو')+' '+B(fmt(h.pe,2)+'x')+' '+L('على أرباح 12 شهر. مفيش شركة بتتداول عند المكرر ده بأرباح موجبة ثابتة — المكرر مش تقييم، ده عرَض، والمشكوك فيه العدد مش الربح.')+' ';
   }
