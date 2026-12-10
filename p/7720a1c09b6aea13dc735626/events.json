@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-10",
  "events": [
   {
    "t": "AMIA",
@@ -212,6 +212,17 @@
    "src": "https://www.mubasher.info/markets/CASE/stocks/ORAS/calendar"
   },
   {
+   "t": "MFPC",
+   "type": "other",
+   "date": "2026-11-08",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "note": "خفض إمدادات الغاز لمصانع موبكو 33% مستمر، وسعر الغاز المورد +50% حتى 31 ديسمبر 2026 (إفصاح رسمي، لا تمديد مؤكد)",
+   "src": "https://foudalens.com/disclosures/MFPC.CA/other/2026-11-08_297166_1.pdf",
+   "off": true
+  },
+  {
    "t": "ETEL",
    "type": "earnings",
    "date": "2026-11-12",
@@ -250,6 +261,17 @@
    "amount": null,
    "note": "Board meeting: financial results",
    "src": "https://www.mubasher.info/markets/CASE/stocks/ISPH/calendar"
+  },
+  {
+   "t": "MFPC",
+   "type": "other",
+   "date": "2026-11-18",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "note": "تعديل أسعار الغاز المورد لموبكو مؤقتاً حتى 31 ديسمبر 2026",
+   "src": "https://foudalens.com/disclosures/MFPC.CA/other/2026-11-18_298164_1.pdf",
+   "off": true
   },
   {
    "t": "POUL",
@@ -342,6 +364,26 @@
    "src": "https://www.mubasher.info/markets/CASE/stocks/RMDA/calendar"
   },
   {
+   "t": "ARCC",
+   "type": "dividend",
+   "date": "2026-12-23",
+   "ex": "2026-12-20",
+   "pay": "2026-12-23",
+   "amount": null,
+   "note": "Cash dividend (distribution date; ex = 2026-12-20)",
+   "src": "https://www.mubasher.info/markets/CASE/stocks/ARCC/calendar"
+  },
+  {
+   "t": "CIRA",
+   "type": "dividend",
+   "date": "2026-12-24",
+   "ex": "2026-12-21",
+   "pay": "2026-12-24",
+   "amount": null,
+   "note": "Cash dividend (distribution date; ex = 2026-12-21)",
+   "src": "https://www.mubasher.info/markets/CASE/stocks/CIRA/calendar"
+  },
+  {
    "t": "MPCI",
    "type": "agm",
    "date": "2026-12-24",
@@ -370,28 +412,6 @@
    "amount": null,
    "note": "Cash dividend (distribution date; ex = entitlement date as listed; amount not shown)",
    "src": "https://www.mubasher.info/markets/CASE/stocks/ORWE/calendar"
-  },
-  {
-   "t": "MFPC",
-   "type": "other",
-   "date": "2026-11-08",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "خفض إمدادات الغاز لمصانع موبكو 33% مستمر، وسعر الغاز المورد +50% حتى 31 ديسمبر 2026 (إفصاح رسمي، لا تمديد مؤكد)",
-   "src": "https://foudalens.com/disclosures/MFPC.CA/other/2026-11-08_297166_1.pdf",
-   "off": true
-  },
-  {
-   "t": "MFPC",
-   "type": "other",
-   "date": "2026-11-18",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "تعديل أسعار الغاز المورد لموبكو مؤقتاً حتى 31 ديسمبر 2026",
-   "src": "https://foudalens.com/disclosures/MFPC.CA/other/2026-11-18_298164_1.pdf",
-   "off": true
   }
  ]
 }
