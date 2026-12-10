@@ -1,7 +1,7 @@
 {
- "sha256": "5987735a1d134fbb4f2f30c79f19f9a8dee5595ac6d2dbea13203aeb5e4690dc",
+ "sha256": "b55f5fcbf88fdbbbd658b95c840331c5b7a46abc31dce9d3b2dc54fc806d1254",
  "tickers": 33,
- "period_rows": 1237,
+ "period_rows": 1240,
  "at": "2026-12-09",
  "rule": "السلسلة نسخة واحدة؛ التطبيق يقرأها وميخزّنش نسخة. الهاش مختلف = فشل صريح."
 }

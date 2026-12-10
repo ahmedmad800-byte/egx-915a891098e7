@@ -1,10 +1,10 @@
 {
  "__meta__": {
   "canonical": true,
-  "sha256": "7e26235dd56187908119fad806bcd8407f07f91adca377c41a2f25bda47c2187",
-  "rows": 1237,
+  "sha256": "42c53015cf738256acdc17d6383684989b623b1f7029cc8e2ca01726adab9485",
+  "rows": 1240,
   "at": "2026-12-09",
-  "source_file": "quarterly_series_canonical_v3-3a37d14e.csv",
+  "source_file": "quarterly_series_canonical_v4-0cba8c11.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },
  "ADIB": {
@@ -4232,26 +4232,92 @@
     }
    },
    {
+    "period_end": "2025-12-31",
+    "months": 3,
+    "quarter_label_mubasher": "",
+    "status": "reported",
+    "column_kind": "cumulative",
+    "row_usable": false,
+    "row_note": "TRANSITIONAL PERIOD - printed consolidated statements for the six months 1/7/2025 to 31/12/2025 (amoceg.com/reports/investor/financialStatement/80-699ad090a76971771753616.pdf: page 12 profit or loss, page 13 comprehensive income, page 10 balance sheet at 31/12/2025, audit report by Crowe Egypt dated 18-2-2026). Printed: sales 20,735,745,812; cost of sales 19,461,555,746; gross profit 1,274,190,066 (sales minus cost of sales agrees to the piastre); net profit after tax 656,428,711; non-controlling interests 30,488,250; attributable to AMOC 625,940,461; EPS 0.48. Comparative six months to 31/12/2024: sales 18,216,078,901; gross 1,225,552,245; net 641,364,411; majority 609,449,440; EPS 0.47. net_income_m carries the MAJORITY share 625.94 because the feed's convention for AMOC is the majority share (its Q1-2025 net 446.96 equals the printed majority 446,956,772). operating_profit_m is left empty on purpose: the printed operating profit line could not be read reliably from the scan, so nothing is recorded instead of a guess. period_basis is six_months from the printed column headers, which read 'July 2025 to December 2025': one audited six-month stub period that replaced the whole of FY2025/26 after the extraordinary GA of 27-9-2025 amended article 54 to a calendar year, so it is not a quarter and cannot be used as one. cumulative_before is zero because the transitional period opens its own fiscal period (FY2024/25 ended 30/6/2025). The two candidate figures quoted to me were about 21.264bn sales and 844m net; this document prints 20,735.75m sales and 656.43m total net (625.94m majority), and it contains no 21.264bn revenue anywhere in the consolidated statements.",
+    "revenue_cumulative_to": 20735.75,
+    "revenue_cumulative_before": 0.0,
+    "depreciation_m": null,
+    "disclosure_pdf": "https://www.amoceg.com/reports/investor/financialStatement/80-699ad090a76971771753616.pdf",
+    "key_items": {
+     "revenue": {
+      "value": 20735.75,
+      "source": "canonical",
+      "cumulative_to_period": 20735.75,
+      "cumulative_before_period": 0.0
+     },
+     "gross_profit": {
+      "value": 1274.19,
+      "source": "canonical"
+     },
+     "net_income": {
+      "value": 625.94,
+      "source": "canonical"
+     },
+     "eps": {
+      "value": 0.48,
+      "source": "canonical"
+     }
+    }
+   },
+   {
+    "period_end": "2026-03-31",
+    "months": 3,
+    "quarter_label_mubasher": "",
+    "status": "reported",
+    "column_kind": "cumulative",
+    "row_usable": true,
+    "row_note": "ROW WAS MISSING FROM v3. Printed consolidated three months 1 Jan - 31 Mar 2026: sales 10,510,779,160, gross 1,071,034,965, net after tax 630,199,535, majority 612,491,859, EPS 0.47 (86-6a266e186d3581780903448.pdf page 8). First quarter of the calendar year that AMOC adopted from 2026, so cumulative_before is zero by the fiscal year, not by a feed reset.",
+    "revenue_cumulative_to": 10510.78,
+    "revenue_cumulative_before": 0.0,
+    "depreciation_m": null,
+    "disclosure_pdf": null,
+    "key_items": {
+     "revenue": {
+      "value": 10510.78,
+      "source": "canonical",
+      "cumulative_to_period": 10510.78,
+      "cumulative_before_period": 0.0
+     },
+     "gross_profit": {
+      "value": 1071.03,
+      "source": "canonical"
+     },
+     "net_income": {
+      "value": 612.49,
+      "source": "canonical"
+     },
+     "eps": {
+      "value": 0.47,
+      "source": "canonical"
+     }
+    }
+   },
+   {
     "period_end": "2026-06-30",
     "months": 3,
     "quarter_label_mubasher": "2Q",
     "status": "reported",
     "column_kind": "three_months",
-    "row_usable": false,
-    "row_note": "the column Mubasher shows as 2026-06-30 / 2Q carries the abbreviated interim income statement for the six months 1 July 2025 to 31 December 2025 (comparative six months 1 July 2024 to 31 December 2024); it is a 6-month cumulative not a 3-month quarter and it sits about two periods after its own period end. Printed: revenue 20,735,725,812 / cost of sales 19,461,550,746 / gross 1,274,175,066 / operating 486,028,457 / net after tax 656,428,711 / owners' share 625,940,461 / NCI 30,488,250 / EPS 0.48. Unit EGP absolute (Mubasher millions). Not usable as a quarter; AMOC has no 3-month data after 2025-06-30.",
-    "revenue_cumulative_to": 20735.73,
-    "revenue_cumulative_before": 0.0,
+    "row_usable": true,
+    "row_note": "REBUILT from the printed consolidated statement for the period ended 30 June 2026 (amoceg.com financialStatement/93-6a8425a18c8e71787045281.pdf, page 4): six months net sales 26,223,032,454, gross 3,258,947,633, net after tax 1,920,706,543, majority 1,881,950,266, EPS 1.46. Printed consolidated Q1-2026 (1 Jan - 31 Mar 2026, 86-6a266e186d3581780903448.pdf page 8): sales 10,510,779,160, gross 1,071,034,965, majority 612,491,859, EPS 0.47. Quarter = 26,223.03 - 10,510.78 = 15,712.25 revenue; 3,258.95 - 1,071.03 = 2,187.91 gross; 1,881.95 - 612.49 = 1,269.46 net (the feed records the majority share: its Q1-2025 net 446.96 equals the printed majority 446,956,772); EPS 1.46 - 0.47 = 0.99. AMOC is a CALENDAR year from 2026 (extraordinary GA 27-9-2025 amended article 54, EGX filing 2-12-2025), so the 2026 cumulative starts in January and cumulative_before is the printed Q1.",
+    "revenue_cumulative_to": 26223.03,
+    "revenue_cumulative_before": 10510.78,
     "depreciation_m": -70.13,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//A3B0BDDF-F1D6-46DD-A5D8-1E1F60720490.pdf",
     "key_items": {
      "revenue": {
-      "value": 20735.73,
+      "value": 15712.25,
       "source": "disclosure",
-      "cumulative_to_period": 20735.73,
-      "cumulative_before_period": 0.0
+      "cumulative_to_period": 26223.03,
+      "cumulative_before_period": 10510.78
      },
      "gross_profit": {
-      "value": 1344.3,
+      "value": 2187.91,
       "source": "disclosure"
      },
      "operating_profit": {
@@ -4259,17 +4325,17 @@
       "source": "disclosure"
      },
      "net_income": {
-      "value": 625.94,
+      "value": 1269.46,
       "source": "disclosure"
      },
      "eps": {
-      "value": 0.48,
+      "value": 0.99,
       "source": "disclosure"
      }
     }
    }
   ],
-  "canonical_rows": 39,
+  "canonical_rows": 41,
   "canonical_unusable": 1
  },
  "ARCC": {
@@ -5861,7 +5927,7 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "rebuilt from print: printed six months to 30-06-2025 total revenue 379,265,555 minus the printed three months 199,407,213 = 179,860,342 = 179.86 revenue; gross 292,409,327 minus 150,225,134 = 142,184,193 = 142.18 (the feed carried 143.99, a 1.81 difference that equals no printed line item); net 1,025,876,666 minus 608,827,224 = 417,049,442 = 417.05 as the feed had. Source: BONY consolidated interim 9 months to 30-09-2026, comparative columns (bony_9m2026_printed.csv) and the H1 statement (bony_2026_h1_printed.csv).",
     "revenue_cumulative_to": 179.86,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -1.35,
@@ -5874,7 +5940,7 @@
       "cumulative_before_period": 0.0
      },
      "gross_profit": {
-      "value": 143.99,
+      "value": 142.18,
       "source": "disclosure"
      },
      "operating_profit": {
@@ -5898,7 +5964,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": null,
+    "row_note": "rebuilt from print: printed three months to 30-06-2025 total revenue 199,407,213 = 199.41 and gross 150,225,134 = 150.23 (the feed carried 153.42, a 3.19 difference that equals no printed line item); net 608,827,224 = 608.83 as the feed had. Same source columns as the Q1 row.",
     "revenue_cumulative_to": 379.27,
     "revenue_cumulative_before": 179.86,
     "depreciation_m": -1.37,
@@ -5911,7 +5977,7 @@
       "cumulative_before_period": 179.86
      },
      "gross_profit": {
-      "value": 153.42,
+      "value": 150.23,
       "source": "canonical"
      },
      "operating_profit": {
@@ -5929,13 +5995,42 @@
     }
    },
    {
+    "period_end": "2025-09-30",
+    "months": 3,
+    "quarter_label_mubasher": "",
+    "status": "reported",
+    "column_kind": "cumulative",
+    "row_usable": true,
+    "row_note": "ROW WAS MISSING FROM v3 ENTIRELY. Printed three months to 30-09-2025 in the 9M-2026 statement: total revenue 218,791,544 = 218.79, gross 169,910,275 = 169.91, net 779,256,879 = 779.26; printed nine months 598,057,099 = 598.06 and 462,127,602 / 1,805,133,550 for gross and net. 598.06 minus the printed six months 379.27 = 218.79 exactly, so the quarter is proven. EPS not read, left empty. Source bony_9m2026_printed.csv.",
+    "revenue_cumulative_to": 598.06,
+    "revenue_cumulative_before": 379.27,
+    "depreciation_m": null,
+    "disclosure_pdf": null,
+    "key_items": {
+     "revenue": {
+      "value": 218.79,
+      "source": "canonical",
+      "cumulative_to_period": 598.06,
+      "cumulative_before_period": 379.27
+     },
+     "gross_profit": {
+      "value": 169.91,
+      "source": "canonical"
+     },
+     "net_income": {
+      "value": 779.26,
+      "source": "canonical"
+     }
+    }
+   },
+   {
     "period_end": "2025-12-31",
     "months": 3,
     "quarter_label_mubasher": "4Q",
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_note": "Q4-2025 derived: full-year 2025 minus the printed nine months. FY2025 revenue 856.26 and net 2,001.36 (Mubasher 2025-4Q column = the FULL YEAR, proven against the published FY2025 results: 2.001bn net, 856.26m revenue, 2.2bn fair-value gain); 9M-2025 printed revenue 598,057,099 and net 1,805,133,550 (BONY 9M-2026 FS comparative column). 856.26-598.06=258.20 revenue; 2,001.36-1,805.13=196.23 net. Gross and operating profit are left blank because the FY2025 printed gross/operating were not obtained - do not fill them from the 2025-4Q feed column, which is a full year.",
+    "row_note": "Q4 revenue 258.20 is consistent with the feed cumulative: the printed nine months to 30-09-2025 are 598.06 and the feed cumulative to 31-12-2025 is 856.26, so the quarter is 258.20 by subtraction. But the FY2025 total 856.26 is itself a feed cumulative that has NOT been checked against the printed FY2025 statement, and the net 196.23 is unverified the same way - so this row stays unverified, gross stays empty, and the FY2025 print is still needed.",
     "revenue_cumulative_to": 856.26,
     "revenue_cumulative_before": 598.06,
     "depreciation_m": -5.5,
@@ -6065,7 +6160,7 @@
     }
    }
   ],
-  "canonical_rows": 6,
+  "canonical_rows": 7,
   "canonical_unusable": 0
  },
  "CIRA": {
@@ -21151,8 +21246,8 @@
     "quarter_label_mubasher": "2Q",
     "status": "reported",
     "column_kind": "three_months",
-    "row_usable": true,
-    "row_note": null,
+    "row_usable": false,
+    "row_note": "SIX MONTHS IN A QUARTER SLOT. The row carries the printed first half of 2026 (revenue 4,389.87, gross 1,103.93 = printed H1 gross 960,875,490 plus that row depreciation 143.05, net 135.18) with cumulative_to equal to itself and cumulative_before zero, so nothing marks it as a half year. A six-month figure must never be summed with quarters: row_usable is no until the quarter itself is derived from the printed three-month column.",
     "revenue_cumulative_to": 4389.87,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -143.05,
@@ -21184,7 +21279,7 @@
    }
   ],
   "canonical_rows": 40,
-  "canonical_unusable": 0
+  "canonical_unusable": 1
  },
  "MCQE": {
   "fiscal_year_end_month": 12,
