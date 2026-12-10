@@ -15,6 +15,9 @@
 5) `rev`: إيراد الكانوني. الأسهم اللي كل صفوفها القديمة كانت `rev = null` (مالهاش بند إيراد
    في البوابة) تفضل `null` — القايمة دي محسوبة من الملف القديم نفسه، مش مكتوبة بالإيد.
 6) `pdf` = رابط الإفصاح في الكانوني.
+7) كل `null` بيطلع معاه سببه في البيانات نفسها (مش في الكود): `nine_m_<سنة>_why` نص عربي،
+   و`excluded_latest` = الصفوف الأحدث اللي اتشالت وليه. خانة فاضية من غير سبب بتتقري «مفيش بيانات»،
+   والحقيقة إن البيانات موجودة والصف مش صالح.
 
 الاستخدام:
   python3 tools/op_gate.py --check   # يقارن، مبيكتبش
@@ -78,9 +81,36 @@ def build():
 
         n26, c26 = nine(ly)
         n25, c25 = nine(ly - 1)
+
+        def why(y, c):
+            if c == 3:
+                return None
+            have = [r for r in qs if r['_pe'][:4] == str(y) and r['_pe'][5:] <= md]
+            return ('فيه أقل من 3 أرباع صالحة في السنة دي (%d من 3)' % c) if have or c else 'مفيش ولا ربع صالح في السنة دي'
+
+        # الصفوف الأحدث من latest اللي اتشالت: السبب لازم يبان على الشاشة
+        excl = []
+        for p2 in allp:
+            if p2['period_end'] <= latest['_pe']:
+                break
+            k = p2.get('key_items') or {}
+            if not p2.get('row_usable'):
+                rs = p2.get('row_state') or ''
+                pb = p2.get('period_basis') or ''
+                if pb in ('six_months', 'nine_months'):
+                    rsn = 'أساس الفترة %s مش ربع' % pb
+                else:
+                    rsn = 'الصف غير صالح (%s)' % (rs or 'بدون حالة')
+            elif not k.get('operating_profit'):
+                rsn = 'الربح التشغيلي مش مقروء من المصدر'
+            else:
+                continue
+            excl.append({'end': end_fmt(p2['period_end']), 'reason': rsn,
+                         'row_state': p2.get('row_state'), 'period_basis': p2.get('period_basis')})
         built[tk] = {'ticker': tk, 'status': 'ok', 'op_label': label,
-                     'nine_m_2025': n25, 'nine_m_2025_quarters': c25,
-                     'nine_m_2026': n26, 'nine_m_2026_quarters': c26,
+                     'nine_m_2025': n25, 'nine_m_2025_quarters': c25, 'nine_m_2025_why': why(ly - 1, c25),
+                     'nine_m_2026': n26, 'nine_m_2026_quarters': c26, 'nine_m_2026_why': why(ly, c26),
+                     'excluded_latest': excl,
                      'latest': {k: v for k, v in latest.items() if k != '_pe'},
                      'quarters': [{k: v for k, v in r.items() if k != '_pe'} for r in qs]}
     return built
@@ -113,7 +143,10 @@ if __name__ == '__main__':
     print('أسهم:', len(b), '| حقول مختلفة:', len(d))
     for row in d:
         print('   %-6s %-22s قديم %-12s جديد %s' % row)
-    if '--write' in sys.argv:
+    if '--accept-canonical' in sys.argv:
+        json.dump([b[t] for t in sorted(b)], open(OLD_PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('اتكتب op_gate.json من الكانوني (الفرق فوق هو تصحيحات v4 + صفوف غير صالحة اتشالت)')
+    elif '--write' in sys.argv:
         if len(d):
             print('\nمتكتبش: فيه حقول مختلفة محتاجة قرار. الملف زي ما هو.')
             sys.exit(1)
