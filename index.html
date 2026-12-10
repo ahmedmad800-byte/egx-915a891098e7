@@ -1284,18 +1284,27 @@ function nrAdjusted(tk,from,to,key){const q=qsumRange(tk,from,to,key||'net_incom
 /* عزل التوكنات معرّف فوق عند L() — دالة واحدة، ومفيش نسخة تانية هنا. */
 function recOf(tk,pe){try{const r=window.NONREC&&window.NONREC.recurring_non_operating&&window.NONREC.recurring_non_operating.tickers;const x=r&&r[tk];return (x&&x.rows&&x.rows[String(pe)])?{ticker:tk,period_end:String(pe),amount_m:x.rows[String(pe)].amount_m,label:x.label,all:x}:null}catch(e){return null}}
 function recTicker(tk){try{const r=window.NONREC&&window.NONREC.recurring_non_operating&&window.NONREC.recurring_non_operating.tickers;return (r&&r[tk])||null}catch(e){return null}}
-/* المقياس التشغيلي المتماثل: قبل الضريبة − البند المتكرر. النسبة بتتحسب هنا من الرقمين المعروضين
-   على نفس السطر — ممنوع نسبة من غير الرقمين اللي اتقالت منها. */
+/* المقياس التشغيلي المتماثل (قرار 10 ديسمبر 2026): الربح التشغيلي المطبوع − أرباح التقييم المطبوعة.
+   الرقم القديم كان مطروح من الربح قبل الضريبة، وده بيخصم صافي تكاليف التمويل كمان — فبيفضل معروض، بس مسمّى
+   باسمه وتحت المقياس التشغيلي، مش مكانه. الأرقام من البيانات (non_recurring.json) مش محسوبة هنا. */
 function coreBlk(r){
  const co=r&&r.core_operating,rc=r&&r.recurring_ni;
- if(!co||!co['2026-9M']||!co['2025-9M'])return '';
- const a=co['2026-9M'],b=co['2025-9M'],g=(a.core/b.core-1)*100;
+ const o=co&&co.operating,p=co&&co.pretax;
+ if(!o||!o['2026-9M']||!o['2025-9M'])return '';
+ const a=o['2026-9M'],b=o['2025-9M'],g=isN(o.change_pct)?o.change_pct:(a.core/b.core-1)*100;
  let h='<div style="margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)">'
-  +'<div style="font-size:11.5px;font-weight:700;margin-bottom:2px">'+L('المقياس التشغيلي — بعد استبعاد البند المتكرر')+'</div>'
-  +kv('9 أشهر 2026',L(fmt(a.pretax,2))+' − '+L(fmt(a.reval,2))+' = <b>'+L(fmt(a.core,2))+'</b>')
-  +kv('9 أشهر 2025',L(fmt(b.pretax,2))+' − '+L(fmt(b.reval,2))+' = <b>'+L(fmt(b.core,2))+'</b>')
+  +'<div style="font-size:11.5px;font-weight:700;margin-bottom:2px">'+L('الربح التشغيلي بعد استبعاد أرباح التقييم')+'</div>'
+  +kv('9 أشهر 2026',L(fmt(a.ebit,2))+' − '+L(fmt(a.reval,2))+' = <b>'+L(fmt(a.core,2))+'</b>')
+  +kv('9 أشهر 2025',L(fmt(b.ebit,2))+' − '+L(fmt(b.reval,2))+' = <b>'+L(fmt(b.core,2))+'</b>')
   +kv('التغير',(g>=0?'+':'')+L(fmt(g,1))+'%',g>=0?'var(--good)':'var(--bad)')
-  +'<div class="mut" style="font-size:10.5px;line-height:1.75;margin-top:2px">'+numIso(co.note||'')+'</div>';
+  +'<div class="mut" style="font-size:10.5px;line-height:1.75;margin-top:2px">'+numIso(o.note||'')+'</div>';
+ if(p&&p['2026-9M']&&p['2025-9M']){
+  const pa=p['2026-9M'],pb=p['2025-9M'],pg=isN(p.change_pct)?p.change_pct:(pa.core/pb.core-1)*100;
+  const fc=co.finance_cost||{};
+  h+='<div class="mut" style="font-size:10.5px;line-height:1.8;margin-top:3px;padding-top:4px;border-top:1px dotted var(--line)">'
+   +numIso('على أساس الربح قبل الضريبة: '+fmt(pa.pretax,2)+' − '+fmt(pa.reval,2)+' = '+fmt(pa.core,2)+' مقابل '+fmt(pb.pretax,2)+' − '+fmt(pb.reval,2)+' = '+fmt(pb.core,2)+' ('+(pg>=0?'+':'')+fmt(pg,1)+'%). ')
+   +L('الفرق بينه وبين المقياس التشغيلي هو صافي تكاليف التمويل')+' '+numIso((fc['2026-9M']!=null?fmt(fc['2026-9M'],2):'—')+' مقابل '+(fc['2025-9M']!=null?fmt(fc['2025-9M'],2):'—'))+L('، فمش مقياس تشغيلي.')+'</div>';
+ }
  if(rc&&rc['2026']&&rc['2025']){
   h+='<div class="mut" style="font-size:10.5px;line-height:1.8;margin-top:3px">'+numIso('صافي الربح المتكرر حسب الشركة: 9 أشهر 2026 = '+fmt(rc['2026'].ni_9m,2)+' مليون · 9 أشهر 2025 = '+fmt(rc['2025'].ni_9m,2)+' مليون (بدون نسبة — رقم 2025 المطبوع لسه مش موثق).')+'</div>';
  }
@@ -2918,10 +2927,29 @@ function bankOp(tk){const f=(window.OPGATE||[]).filter(x=>x&&x.ticker===tk)[0];
  const M=v=>v/1000;
  return {ok:true,bank:true,op25:c.ppop,op26:a.ppop,down:a.ppop<c.ppop,label:'PPOP (تعريف بنكي)',latest:a.label||null,why:'ok',
   note:' · تعريف بنكي: PPOP 9M '+fmt(M(c.ppop),0)+' ← '+fmt(M(a.ppop),0)+' مليون ('+fmt((a.ppop/c.ppop-1)*100,1)+'%)'}}
+/* مصدر واحد للربح التشغيلي على 9 أشهر (قرار 10 ديسمبر 2026): العمود المطبوع في الإفصاح.
+   كل كارت بيعرض البند ده بياخده من هنا. مجموع الأرباع بيتعرض كفرق مسجّل، مش كرقم تاني لنفس البند. */
+function op9(tk,year){
+ const src=(year==='2026'?window.CMP9M26:window.CMP9M)||{};
+ const rows=(src.rows||[]).filter(x=>x&&x.ticker===tk&&!/restated/i.test(x.period_label||''));
+ const r=rows[0]||null;
+ const v=(r&&r.operating_profit&&isN(r.operating_profit.value))?r.operating_profit.value:null;
+ const g=(window.OPGATE||[]).filter(x=>x&&x.ticker===tk)[0];
+ const q=(g&&isN(g['nine_m_'+year]))?g['nine_m_'+year]:null;
+ return {v:v,src:(r&&r.operating_profit&&r.operating_profit.source_name)||null,qsum:q,
+  gap:(v!=null&&q!=null)?Math.round((q-v)*100)/100:null};
+}
 function opOf(tk){const arr=window.OPGATE||[];const r=arr.filter(x=>x&&x.ticker===tk)[0];
  if(isBankTk(tk)||((META[tk]||{}).type==='بنك'))return bankOp(tk);
  if(!r)return {ok:false,why:'nofile',note:' · مفيش ربح تشغيلي في الملف — مراجعة مش بيع · '+OP_DEF};
  if(tk==='OLFI')return {ok:false,why:'year',note:' · الربح التشغيلي في الملف سنة كاملة مش 9 شهور — معلّق ومش مستخدم · '+OP_DEF};
+ /* العمود المطبوع للفترة يغلب مجموع الأرباع المحسوب (قاعدة 10 ديسمبر 2026) */
+ const p9a=op9(tk,'2026'),p9b=op9(tk,'2025');
+ if(p9a.v!=null&&p9b.v!=null){
+  const gdP=opGuard(tk);
+  return {ok:true,op25:p9b.v,op26:p9a.v,down:p9a.v<p9b.v,label:r.op_label,latest:(r.latest||{}).end||null,why:'ok',guard:gdP,
+   src:'printed',gap26:p9a.gap,gap25:p9b.gap,qsum26:p9a.qsum,qsum25:p9b.qsum,
+   note:' · '+OP_DEF+(gdP.hit?gdP.txt:'')};}
  if(!isN(r.nine_m_2026)||!isN(r.nine_m_2025)){
   /* الخانة الفاضية لازم تقول سببها: إما آخر ربع مسجل مش صالح، وإما أرباع أقل من 3. */
   const ex=(r.excluded_latest||[])[0];
@@ -3612,7 +3640,10 @@ function cmpCard(tk){
  const _isBk=isBankT(tk);
  const naRow=t=>'<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="font-size:12px"><b>'+L(t)+'</b></div><div class="mut" style="font-size:11px">'+L('غير منطبق — بنك: المقياس ده مش مصرفي، والبنك بيتقاس بـPPOP · cost-to-income · NIM · ROE/ROA.')+'</div></div>';
  h+=line('الإيرادات','revenue','الشرط موجب');
- if(_isBk){h+=naRow('إجمالي الربح');h+=naRow('الربح التشغيلي');}else{h+=line('إجمالي الربح','gross_profit');h+=line('الربح التشغيلي','operating_profit');}
+ if(_isBk){h+=naRow('إجمالي الربح');h+=naRow('الربح التشغيلي');}else{h+=line('إجمالي الربح','gross_profit');h+=line('الربح التشغيلي','operating_profit');
+  /* مصدر واحد للبند: المعروض هو العمود المطبوع، ومجموع الأرباع بيتعرض كفرق مسجّل مش كرقم تاني */
+  const _o9a=op9(tk,'2026'),_o9b=op9(tk,'2025');
+  if(_o9a.gap||_o9b.gap)h+='<div class="mut" style="font-size:10.5px;line-height:1.75;padding:0 0 6px">'+numIso('المعروض فوق هو العمود المطبوع. مجموع ثلاثة أرباع مطبوعة: '+( _o9a.qsum!=null?fmt(_o9a.qsum,2):'—')+' مقابل '+(_o9b.qsum!=null?fmt(_o9b.qsum,2):'—')+' في 2025 — فرق '+( _o9a.gap>=0?'+':'')+fmt(_o9a.gap,2)+' و'+( _o9b.gap>=0?'+':'')+fmt(_o9b.gap,2)+' في المصدر نفسه، ومش بيتضاف للرقم المعروض.')+'</div>';}
  h+=line('صافي الربح المنسوب للمساهمين','net_income_attributable','الشرط مش سالب');
  /* رقمين متعاكسين على تعريفين: الإيراد بيطلع والتشغيلي بينزل — لازم سطر يقول السبب، مش يسيب أحمد يسأل «إزاي؟» */
  const _chOf=f=>{const cv=cur[f],pv=r25?gv(r25[f]):null;return (cv!=null&&pv!=null&&!perMismatch&&pv!==0)?(cv/pv-1)*100:null};

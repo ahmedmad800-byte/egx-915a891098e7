@@ -100,10 +100,17 @@ RECUR = {
                         '2025': {'ni': 1805.13}},
         'recurring_ni': {'2026': {'ni_9m': 219.0, 'ni_q2': 110.0}, '2025': {'ni_9m': 94.0}},
         'quarter_ni': {'2026-06-30': 225.53, '2025-06-30': 779.26},
-        # المقياس التشغيلي المتماثل: قبل الضريبة − أرباح التقييم، للفترتين (بيان الشركة، 9 ديسمبر 2026)
-        'core_operating': {'2026-9M': {'pretax': 1708.38, 'reval': 1386.81, 'core': 321.57},
-                           '2025-9M': {'pretax': 2340.97, 'reval': 2204.06, 'core': 136.91},
-                           'note': 'التشغيل بيتحسن +135% والرقم الكلي بينزل 29.8% — الفرق هو التقييم العقاري'},
+        # مصدر واحد للربح التشغيلي على 9 أشهر: عمود EBIT المطبوع في بيان النتائج ص.5 (نفس رقم كارت الأداء المالي)
+        'ebit_9m': {'2026': 1808.30, '2025': 2553.20,
+                    'source': 'Bonyan 9M 2026 earnings release (ص.5) — EBIT 2,553.2 ← 1,808.3'},
+        # المقياس التشغيلي (قرار 10 ديسمبر 2026): EBIT المطبوع − أرباح التقييم المطبوعة.
+        # والرقم القديم (قبل الضريبة − أرباح التقييم) بيفضل معروض ومسمّى صح، لأنه بيخصم تكاليف التمويل كمان.
+        'core_operating': {
+            'operating': {'2026-9M': {'ebit': 1808.30, 'reval': 1386.81},
+                          '2025-9M': {'ebit': 2553.20, 'reval': 2204.06}},
+            'pretax': {'2026-9M': {'pretax': 1708.38, 'reval': 1386.81},
+                       '2025-9M': {'pretax': 2340.97, 'reval': 2204.06}},
+        },
         # تصحيح 9 ديسمبر: الرقم 3,269.13 كان غلط لأن عمود «4Q-2025» في الفيد هو السنة كلها مش الربع
         'twelve_month': {'value': 1464.0, 'revenue': 1136.37, 'as_of': '2026-09-30',
                          'derived_q4_2025': {'revenue': 258.2, 'ni': 196.23},
@@ -132,9 +139,50 @@ assert round(_b['twelve_month']['value'] - _b['nine_months']['2026']['ni'], 2) =
 assert round(_b['twelve_month']['revenue'] - _b['halves']['2026-H1']['revenue'] - 0, 2) > 0
 assert _b['rejected_windows'][0]['value'] > _b['twelve_month']['value'] * 2, 'العمود الغلط ضخّم النافذة'
 _c = _b['core_operating']
-assert round(_c['2026-9M']['pretax'] - _c['2026-9M']['reval'], 2) == _c['2026-9M']['core']
-assert round(_c['2025-9M']['pretax'] - _c['2025-9M']['reval'], 2) == _c['2025-9M']['core']
-assert round((_c['2026-9M']['core'] / _c['2025-9M']['core'] - 1) * 100, 1) == 134.9, 'التشغيل'
+_eb = _b['ebit_9m']
+
+
+def _mn(x):
+    return '{:,.2f}'.format(x)
+
+
+# الربح التشغيلي المطبوع لازم يكون هو نفسه اللي في كارت الأداء المالي (cmp9m) — مصدر واحد للبند
+_cmp = {}
+for _yr, _f in (('2026', 'cmp9m2026.json'), ('2025', 'cmp9m2025.json')):
+    _rows = json.load(open(os.path.join(BASE, _f), encoding='utf-8'))['rows']
+    _row = [x for x in _rows if x.get('ticker') == 'BONY'][0]
+    _cmp[_yr] = _row['operating_profit']['value']
+for _k in ('2026-9M', '2025-9M'):
+    _yr = _k[:4]
+    assert abs(_c['operating'][_k]['ebit'] - _eb[_yr]) < 0.005, '%s: EBIT متعارض' % _k
+    assert abs(_eb[_yr] - _cmp[_yr]) < 0.005, '%s: EBIT المطبوع مش هو رقم كارت الأداء المالي' % _k
+    _c['operating'][_k]['core'] = round(_c['operating'][_k]['ebit'] - _c['operating'][_k]['reval'], 2)
+    _c['pretax'][_k]['core'] = round(_c['pretax'][_k]['pretax'] - _c['pretax'][_k]['reval'], 2)
+    # الفرق بين المقياسين لازم يكون صافي تكاليف التمويل بالظبط (EBIT − EBT)
+    assert abs((_c['operating'][_k]['core'] - _c['pretax'][_k]['core'])
+               - (_c['operating'][_k]['ebit'] - _c['pretax'][_k]['pretax'])) < 0.005, \
+        '%s: هوية تكاليف التمويل مكسورة' % _k
+_c['finance_cost'] = {k: round(_c['operating'][k]['ebit'] - _c['pretax'][k]['pretax'], 2)
+                      for k in ('2026-9M', '2025-9M')}
+_c['operating']['change_pct'] = round(
+    (_c['operating']['2026-9M']['core'] / _c['operating']['2025-9M']['core'] - 1) * 100, 1)
+_c['pretax']['change_pct'] = round(
+    (_c['pretax']['2026-9M']['core'] / _c['pretax']['2025-9M']['core'] - 1) * 100, 1)
+assert _c['operating']['change_pct'] == 20.7, _c['operating']['change_pct']
+assert _c['pretax']['change_pct'] == 134.9, _c['pretax']['change_pct']
+_o = _c['operating']
+_p = _c['pretax']
+_o['note'] = ('الربح التشغيلي بدون أرباح التقييم: %s في 9 أشهر 2026 مقابل %s في 2025 (%+.1f%%). '
+              'صافي الربح بينزل 29.8%% — الفرق كله أرباح تقييم عقاري، مش تشغيل.'
+              % (_mn(_o['2026-9M']['core']), _mn(_o['2025-9M']['core']), _o['change_pct']))
+_p['note'] = ('على أساس الربح قبل الضريبة: %s مقابل %s (%+.1f%%). الفرق بينه وبين المقياس التشغيلي هو '
+              'صافي تكاليف التمويل (%s مقابل %s)، فمش مقياس تشغيلي — وهو سبب الرقم الكبير اللي كان معروض قبل كده.'
+              % (_mn(_p['2026-9M']['core']), _mn(_p['2025-9M']['core']), _p['change_pct'],
+                 _mn(_c['finance_cost']['2026-9M']), _mn(_c['finance_cost']['2025-9M'])))
+_c['ebit_source'] = _eb['source']
+_c['rule'] = ('الربح التشغيلي على 9 أشهر من عمود EBIT المطبوع بس (نفس رقم كارت الأداء المالي)، وأرباح التقييم '
+              'من عمود البيان المالي. المقياس التشغيلي = EBIT − أرباح التقييم. أي طرح من الربح قبل الضريبة '
+              'بيخصم تكاليف التمويل كمان، فلازم يتسمى باسمه وميتعرضش على إنه تشغيلي.')
 
 
 def qv(p, k):
