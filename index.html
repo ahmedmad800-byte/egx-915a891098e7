@@ -1764,7 +1764,11 @@ function qRead(tk){
  const lab='الربع المنتهي '+dd(q.period_end)+(ly?(' مقابل '+dd(ly.period_end)):'')+' · مبرشر: '+qn+'Q-'+y+(ly?(' / '+qn+'Q-'+(+y-1)):'');
  /* قاعدة 9 ديسمبر: مفيش هامش مجمل يدخل القرار. الفلاج على التشغيلي فقط (الهامش التشغيلي مضغوط). */
  /* فرع الهامش المجمل اتشال: الفلاج بيقوم على التشغيلي والهامش التشغيلي بس (قرار 9 ديسمبر). */
- const on=!isBank&&!pend&&!serBad&&colOk===true&&!defect&&!defectLY&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&(omC!=null&&omC<=QF.margin);
+ /* قرار 10 ديسمبر 2026 (11:25): التوسّع التلاتي للفلاج مرفوض. الرِجل الوحيدة اللي بتحكم لوحدها هي
+   انقلاب إشارة الربح التشغيلي من موجب لسالب. هبوط الهامش 20 نقطة فضل معلومة معروضة على الكارت
+   ومش بيغيّر الحكم، وتراجع الإيراد كذلك. */
+ const opFlip=(isN(op)&&isN(opL)&&opL>0&&op<0);
+ const on=!isBank&&!pend&&!serBad&&colOk===true&&!defect&&!defectLY&&revC!=null&&opC!=null&&opFlip;
  const cur=qLatest();
  /* قاعدة أحمد 9 ديسمبر: الخانة اللي مصدرها مش متحقق على إفصاح بتتعرض «غير متحقق» ومش بتدخل القرار كأنها مؤكدة.
     التحقق بيتكتب في ملف البيانات نفسه (verified:true + المصدر)، ومش بيتخمّن من شكل الصف. */
@@ -1941,7 +1945,7 @@ function qLine(tk){
  const _opw=opLineTag(tk);
  const opwLine=('<div class="mut" style="font-size:10.5px;margin-top:3px">'+( _opw.cls==='composite'?'<b style="color:var(--am)">'+_opw.word+'</b>':( _opw.cls==='unknown'?'<b style="color:var(--am)">'+_opw.word+'</b>':_opw.word))+'</div>');
  const noFl=(r.on||r.pend||r.serBad||r.colOk!==true)?'':' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">آخر ربع: مفيش انقلاب</span>';
- const fl=r.on?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب في آخر ربع (مؤقت)</span>'):'';
+ const fl=r.on?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب إشارة الربح التشغيلي (مؤقت)</span>'):'';
  const tmp=((r.stale||r.status!=='reported')?(' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">قراءة اتجاه مؤقتة</span>'):'')+((!r.verified)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">بيانات غير متحقق منها</span>'):'')+((r.pend)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">قيد التحقق — مش داخل في أي قرار</span>'):'')+((r.discOn)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">صافي الربح مدفوع بعمليات غير مستمرة</span>'):'');
  const niTotalNote=(isN(r.netTotal)&&(r.niBasis==='owners'||r.niBasis==='attributable'))?(' <span class="mut" style="font-size:10px">(إجمالي الفترة '+fmt(r.netTotal,2)+' مليون، منها حقوق غير مسيطرة '+fmt(r.netTotal-r.ni,2)+')</span>'):'';
  /* قرار 10 ديسمبر 2026: الوسم بيتقرا من gross_basis على الصفين، مش من وجود صف تكلفة الكانوني مش شايله. */
