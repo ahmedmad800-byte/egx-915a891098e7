@@ -3527,10 +3527,10 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
  const p0=position(tk),cap=stockCapPct(tk),secCap=cfg().capSector,co=x.lv&&isN(x.lv.CO)?x.lv.CO:null;
  if(p0&&co!=null){const add=Math.min(co,Math.max(0,(cap/100)*totals().total-p0.mv));const wAft=(p0.mv+add)/Math.max(totals().total,1)*100;
   const secW=(()=>{const sec={};owned().forEach(t=>{sec[ST[t].sector]=(sec[ST[t].sector]||0)+position(t).mv});return ((sec[ST[tk].sector]||0)+add)/Math.max(totals().total,1)*100})();
-  if(add<CF.P.minTrade){st5='failed';n5='المتاح للإضافة '+fmt(add)+' ج.م أقل من الحد الأدنى '+fmt(CF.P.minTrade)}
+  if(add<CF.P.minTrade){st5='failed';n5='المتاح تحت سقف المركز '+fmt(add)+' ج.م (مش كاش) — أقل من الحد الأدنى للصفقة '+fmt(CF.P.minTrade,0)+' ج.م'}
   else if(wAft>cap){st5='failed';n5='الوزن بعد الإضافة '+fmt(wAft,1)+'% يتجاوز سقف السهم '+cap+'%'}
   else if(secW>secCap){st5='failed';n5='وزن القطاع بعد الإضافة '+fmt(secW,1)+'% يتجاوز سقفه '+secCap+'%'}
-  else{st5='met';n5='المتاح '+fmt(add)+' ج.م · الوزن بعد الإضافة '+fmt(wAft,1)+'% (السقف '+cap+'%)'}}
+  else{st5='met';n5='المتاح تحت سقف المركز '+fmt(add)+' ج.م (مش كاش) · الحد الأدنى للصفقة '+fmt(CF.P.minTrade,0)+' ج.م · الوزن بعد الإضافة '+fmt(wAft,1)+'% (السقف '+cap+'%)'}}
  push('size','حجم المركز ومخاطر المحفظة تسمح بالإضافة',st5,n5,n5);
  // 5) التعزيز أفضل من فرصة تانية أو من الكاش
  let st6='unknown',n6='مفيش درجات محسوبة للأسهم التانية';
