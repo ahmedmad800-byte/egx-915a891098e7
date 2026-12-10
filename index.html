@@ -1254,22 +1254,37 @@ function epsTTM(tk){try{
   return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,fx:fx,sum:sum,shares:mc.count,sharesAsOf:mc.asof,
     from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
  }catch(e){return {na:true,why:'خطأ في الحساب'}}}
-/* قاعدة 10 ديسمبر 2026: العدد اللي بتدل عليه خلية EPS لوحده، مقابل العدد الموثوق.
-   فرق أكتر من الضعف مش تقريب — ده إما تقسيم أسهم أو عدد غلط. السهم بيتشال من الترتيب والمحرك
-   ويروح «بيانات تحت التحقق»، لأن رقم في الاتجاه الغلط أسوأ من مفيش رقم. البوابة واسعة عن قصد. */
-function epsHold(tk){try{
+/* قرار 10 ديسمبر 2026 (بعد مراجعة أحمد): البوابة كانت بتخلط عطلين مختلفين، والفصل بينهم هو الفرق بين
+   ربع الشاشة يطفي وسهمين يطفوا.
+   العطل الأول: العدد نفسه متناقض — مصدرين المفروض يتفقوا على العدد ومش متفقين (فرق > 10%). ده الوحيد اللي
+   بيطلّع السهم من الترتيب والمحرك، لأن القيمة السوقية اللي على الكارت مبنية على العدد ده.
+   العطل التاني: خلية EPS في المزوّد مش متسقة مع عدد موثوق (فرق > 2x). العدد سليم، الخلية هي الجربعة،
+   وبما إننا مش بنستخدم الخلية في أي حساب بقى السهم يفضل في الترتيب والخلية تتكتب في جودة البيانات بس.
+   واللي مالوش مصدر تاني للعدد (الخلية بس هي اللي بتدل على حاجة) بيتعلّم «العدد من مصدر واحد» — مش عطل،
+   بس مش توثيق برضه، وبيبان بدل ما يفضل ساكت. */
+const SECOND_TOL=10.0, CELL_TOL=2.0;
+function countCheck(tk){try{
   const o=(window.QALL||{})[tk]||{},mc=mcapOf(tk);if(!mc)return null;
+  const R=(window.SHARES||{}),r=((R.tickers||{})[tk])||{};
+  const sec=isN(r.count_second_m)?{count:r.count_second_m,pct:r.count_second_vs_count_pct}:null;
   const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&isN(((p.key_items||{}).eps||{}).value)&&isN(((p.key_items||{}).net_income||{}).value)&&((p.key_items||{}).eps.value>0)).sort((a,b)=>a.period_end<b.period_end?-1:1);
-  const p=ps[ps.length-1];if(!p)return null;
-  /* قرار 10 ديسمبر 2026: الوحدة بتتطبع قبل المقارنة. VLMRA EPS بالسنتات والصافي بالدولار — القسمة
-     من غير تطبيع بتطلع 45 ضعف، والفرق الحقيقي 1.9. بوابة بتفتح على وحدة مش عدد بتعلّمك تتجاهلها. */
-  const _u=String(p.eps_unit||'').toLowerCase();
-  const e0=p.key_items.eps.value, e=(_u.indexOf('cents')>=0?e0/100:e0), n=p.key_items.net_income.value, implied=n/e;
-  if(!(implied>0))return null;
-  const r=Math.max(implied/mc.count,mc.count/implied);
-  if(r<=2)return null;
-  return {implied:Math.round(implied*10)/10,trusted:mc.count,period:p.period_end,ratio:Math.round(r*10)/10};
- }catch(e){return null}}
+  const p=ps[ps.length-1];let cell=null;
+  if(p){
+    /* الوحدة بتتطبع قبل المقارنة: VLMRA EPS بالسنتات والصافي بالدولار — القسمة من غير تطبيع بتطلع 45 ضعف. */
+    const _u=String(p.eps_unit||'').toLowerCase();
+    const e0=p.key_items.eps.value, e=(_u.indexOf('cents')>=0?e0/100:e0), n=p.key_items.net_income.value, implied=n/e;
+    if(implied>0){const ratio=Math.max(implied/mc.count,mc.count/implied);
+      if(ratio>CELL_TOL)cell={implied:Math.round(implied*10)/10,ratio:Math.round(ratio*10)/10,period:p.period_end}}
+  }
+  const bad=!!(sec&&sec.pct!=null&&Math.abs(sec.pct)>SECOND_TOL);
+  if(bad)return {verdict:'count_contradicted',trusted:mc.count,second:sec,cell:cell};
+  if(cell)return {verdict:sec?'cell_junk':'cell_junk_single',trusted:mc.count,second:sec,cell:cell};
+  return null;
+}catch(e){return null}}
+/* الاسم اللي بيتشال من الترتيب: العدد متناقض بس. */
+function epsHold(tk){const c=countCheck(tk);return (c&&c.verdict==='count_contradicted')?c:null}
+/* الاسم اللي بيفضل في الترتيب وخلية المزوّد بتتعلّم كجربعة. */
+function epsCellJunk(tk){const c=countCheck(tk);return (c&&c.verdict!=='count_contradicted')?c:null}
 function qLatest(){let m=null;try{Object.keys(window.QALL||{}).forEach(t=>{((window.QALL[t]||{}).periods||[]).forEach(p=>{if(p&&p.months===3&&p.period_end&&(!m||p.period_end>m))m=p.period_end})})}catch(e){}return m}
 const RGN={px:'السعر مقابل المتوسط',f:'الشرط المالي',v:'خصم القيمة العادلة',r:'سبب النزول',size:'حجم المركز/الكاش',alt:'بديل أعلى'};
 /* تغيّر الهامش بإشارة: القسمة على هامش سالب بتقلب الإشارة، والحارس >0 كان بيرجّع null فيضيّع الفلاج.
@@ -2512,7 +2527,8 @@ function issuesList(){const out=[],rc=getRC(),P=CF.P;
   if(!isN(x.val&&x.val.L)&&f&&f.ok){const bank=META[t].type=='بنك';E(bank?'القيمة الدفترية للسهم أو العائد على الملكية ناقص':'ربحية السهم (EPS) ناقصة أو غير موجبة',bank?'fin_26_0':'k_eps')}
   if(x.blocked)(x.blk||[]).forEach(b=>{if(/مالي|أسعار|تاريخ/.test(b))return;E(b,'k_neg')});
   if(x.est)W('ربحية تقديرية: '+x.est+' (أدخل الرقم المنشور)','k_eps');
-  {const h=epsHold(t);if(h)W('عدد الأسهم متناقض ('+fmt(h.implied,1)+' مقابل '+fmt(h.trusted,2)+' مليون) — تحت التحقق، مش في الترتيب','k_eps')}
+  {const h=epsHold(t);if(h)W('عدد الأسهم متناقض بين مصدرين ('+fmt(h.trusted,2)+' مقابل '+fmt(h.second.count,2)+' مليون) — تحت التحقق، المكرر والقيمة العادلة موقوفين','k_eps')}
+  {const j=epsCellJunk(t);if(j)W('خلية EPS في المزوّد مش متسقة مع العدد (بتدل على '+fmt(j.cell.implied,1)+' مقابل '+fmt(j.trusted,2)+' مليون) — الخلية مش مستخدمة والعدد '+(j.verdict==='cell_junk_single'?'من مصدر واحد':'متفق عليه من مصدرين'),'k_eps')}
   {const _e=epsTTM(t);if(_e&&!_e.na&&_e.ccyRead===false)W('عملة القوائم مفترضة جنيه — مش مقروءة من البيان','k_eps')}
     if(g.ess.length||g.warn.length)out.push(g)});
  return out.sort((a,b)=>(b.ess.length>0)-(a.ess.length>0)||(b.ess.length+b.warn.length)-(a.ess.length+a.warn.length))}
@@ -3710,8 +3726,9 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(!s)return `<div class="hd"><div class="t">تحليل السهم</div></div><div class="card">لم أجد هذا السهم. جرّب البحث من الأعلى.</div>${tabs('an')}`;
  const p=position(tk),sg=signalOf(tk),price=px(tk),sc=score(s);
  const ncard=`${(()=>{const h=epsHold(tk);if(!h)return '';
-  return `<div class="card" style="margin-top:12px;border:1px solid var(--am)"><div class="h"><span>${L('بيانات تحت التحقق')}</span><span class="chip" style="background:var(--am);color:#fff">${L('مش في الترتيب')}</span></div>
-  <div class="mut" style="font-size:11.5px;line-height:1.7">${L('العدد اللي بتدل عليه خلية EPS في الربع المنتهي')} <bdi dir="ltr" style="unicode-bidi:isolate">${L(DMY(h.period))}</bdi> ${L('حوالي')} <bdi dir="ltr" style="unicode-bidi:isolate">${L(fmt(h.implied,1))}</bdi> ${L('مليون سهم، والعدد الموثوق')} <bdi dir="ltr" style="unicode-bidi:isolate">${L(fmt(h.trusted,2))}</bdi> ${L('مليون — فرق')} <bdi dir="ltr" style="unicode-bidi:isolate">${L(fmt(h.ratio,0)+'x')}</bdi>. ${L('إما تقسيم أسهم أو عدد غلط، ومينفعش نعرض رقم الاتجاه بتاعه غلط — لحد ما البيان يتقرأ.')}</div></div>`})()}<div class="card" style="margin-top:12px"><div class="shero"><div class="shname"><div class="row" style="border:0;padding:0">${badge(tk)}<div class="grow"><div class="shn">${s.name}${leaderBadge(tk)}</div><div class="mut">${L(tk)} · ${s.sector}${p?' · مملوك':''}${failBadge(tk)}</div>${(()=>{const mc=mcapOf(tk);if(!mc)return '';const ml=mktLeader(tk);
+  const cellTxt=h.cell?(L('وخلية EPS في الربع المنتهي')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(DMY(h.cell.period))+'</bdi> '+L('بتدل على')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(fmt(h.cell.implied,1))+'</bdi> '+L('مليون سهم (فرق')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(fmt(h.cell.ratio,0)+'x')+'</bdi>) '):'';
+  return `<div class="card" style="margin-top:12px;border:1px solid var(--am)"><div class="h"><span>${L('بيانات تحت التحقق')}</span><span class="chip" style="background:var(--am);color:#fff">${L('المكرر والقيمة العادلة موقوفين')}</span></div>
+  <div class="mut" style="font-size:11.5px;line-height:1.7">${L('مصدرين لعدد الأسهم المفروض يتفقوا ومش متفقين: العدد الموثوق')} <bdi dir="ltr" style="unicode-bidi:isolate">${L(fmt(h.trusted,2))}</bdi> ${L('مليون، ومصدر تاني (النسخة القديمة من التطبيق)')} <bdi dir="ltr" style="unicode-bidi:isolate">${L(fmt(h.second.count,2))}</bdi> ${L('مليون — فرق')} <bdi dir="ltr" style="unicode-bidi:isolate">${L(fmt(Math.abs(h.second.pct),1)+'%')}</bdi> ${cellTxt}${L('والعدد هو اللي بيتحسب عليه المكرر والقيمة السوقية، فمينفعش نعرض رقم مبني عليه لحد ما البيان يتقرأ.')}</div></div>`})()}<div class="card" style="margin-top:12px"><div class="shero"><div class="shname"><div class="row" style="border:0;padding:0">${badge(tk)}<div class="grow"><div class="shn">${s.name}${leaderBadge(tk)}</div><div class="mut">${L(tk)} · ${s.sector}${p?' · مملوك':''}${failBadge(tk)}</div>${(()=>{const mc=mcapOf(tk);if(!mc)return '';const ml=mktLeader(tk);
   return `<div class="mut" style="font-size:10.5px;line-height:1.5">${L(fmt(mc.cap/1000,1))} ${L('مليار قيمة سوقية')}${(ml&&ml.ok)?(' · '+L('أكبر وزن في قطاعه')):''}<div style="font-size:10px">${L(fmt(mc.count,2))} ${L('مليون سهم')} · <bdi dir="ltr" style="unicode-bidi:isolate">${L(DMY(mc.asof))}</bdi></div></div>`})()}</div></div><div class="shprice"><div class="shp">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-weight:400">${(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?('سعر لحظي '+L(LIVE.t.slice(11,16))):'عن آخر جلسة'}</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div class="shgauge">${gauge(sg,sc,decSix(tk).t)}<div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div></div>`;
  const head=`<div class="hd" style="padding-bottom:20px"><a class="back" href="#/stocks">‹ الأسهم</a><div style="margin-top:6px"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" style="background:#17355f;border-color:#2a4a7c;color:#fff"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div></div>`+ncard+seg([['overview','القرار'],['fin','المالي'],['val','التقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),tab);
 

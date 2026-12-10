@@ -12,6 +12,11 @@
 import json, os, csv
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
 TOL = 0.02
+# مصدر تاني للعدد (قرار 10 ديسمبر 2026): لو مصدرين للعدد المفروض يتفقوا واختلفوا > 10%، العدد نفسه مش موثوق
+# والسهم يروح «بيانات تحت التحقق». لو اتفقوا، الخلية هي الغلط والسهم يفضل في الترتيب. الحد 10% مش 2%:
+# 2% بتقيس تقريب تقرير، و10% بتقيس إن الاتنين بيتكلموا عن نفس العدد أصلًا.
+SECOND_TOL = 10.0
+SECOND = json.load(open(os.path.join(os.path.dirname(__file__), 'count_second.json'), encoding='utf-8'))['tickers']
 
 # العدد المطبوع: kind = outstanding | weighted_average | issued_and_paid_up
 PRINTED = {
@@ -57,13 +62,26 @@ def main():
                 out['flags'].append({'ticker': t, 'why': 'عدد الأسهم ممكن يكون قديم', 'ours_cap': cap_ours,
                                      'vendor_cap': v['cap_vendor'], 'vendor_count_m': round(vcount, 2), 'diff_pct': diff,
                                      'count_m': count, 'count_asof': casof, 'count_src': csrc})
+        sec = SECOND.get(t)
+        sec_pct = round((count / sec['count_m'] - 1) * 100, 2) if (sec and count) else None
         out['tickers'][t] = {'price': p, 'price_session': last, 'count_m': count, 'count_asof': casof,
                              'count_src': csrc, 'cap_ours': cap_ours, 'cap_vendor': v['cap_vendor'],
                              'vendor_session': mk['asof'], 'count_vs_vendor_pct': diff,
                              'printed': printed, 'eps_note_numerator': (NUMERATOR.get(t) or {}).get('basis', 'unknown'),
-                             'eps_note_why': (NUMERATOR.get(t) or {}).get('why')}
+                             'eps_note_why': (NUMERATOR.get(t) or {}).get('why'),
+                             'count_second_m': sec['count_m'] if sec else None,
+                             'count_second_src': sec['src'] if sec else None,
+                             'count_second_vs_count_pct': sec_pct}
     json.dump(out, open(os.path.join(BASE, 'share_counts.json'), 'w'), ensure_ascii=False, indent=1)
     print('session', last, 'tickers', len(out['tickers']), 'flags', len(out['flags']))
+    print('second-source names', len(SECOND))
+    for t, sec in sorted(SECOND.items()):
+        c = out['tickers'].get(t, {}).get('count_m')
+        pc = out['tickers'].get(t, {}).get('count_second_vs_count_pct')
+        if c is None:
+            print('  ', t, 'no trusted count'); continue
+        verdict = 'contradicted' if (pc is not None and abs(pc) > SECOND_TOL) else 'agrees'
+        print('  SEC', t, 'trusted', c, '| second', sec['count_m'], '|', pc, '%', '->', verdict)
     for f in out['flags'][:10]:
         print('  FLAG', f['ticker'], 'our count', f['count_m'], f['count_asof'], '| vendor-implied', f['vendor_count_m'], '|', f['diff_pct'], '%')
 
