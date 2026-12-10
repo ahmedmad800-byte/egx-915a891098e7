@@ -8,7 +8,7 @@ trap 'kill $SRV 2>/dev/null' EXIT
 sleep 1
 TICKERS=$(python3 -c "
 import json,csv
-rows=list(csv.DictReader(open('/downloads/quarterly_series_canonical_v18-23591029.csv',encoding='utf-8-sig')))
+rows=list(csv.DictReader(open('/downloads/quarterly_series_canonical_v19-b0b08d48.csv',encoding='utf-8-sig')))
 print(' '.join(sorted({r['ticker'] for r in rows})))")
 ok=0; bad=0
 for t in $TICKERS; do

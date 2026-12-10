@@ -1,10 +1,10 @@
 {
  "__meta__": {
   "canonical": true,
-  "sha256": "c8322f87e49589211c22ab6f4b37e15b884ffaaa0d6d3dd10b61a3e5fdd0d649",
+  "sha256": "ab75255edf386273310c6833122cd520f3ebfa4ddadb37d1013a2e91cf0dcf6d",
   "rows": 1248,
   "at": "2026-12-10",
-  "source_file": "quarterly_series_canonical_v18-23591029.csv",
+  "source_file": "quarterly_series_canonical_v19-b0b08d48.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },
  "ADIB": {
@@ -28980,17 +28980,17 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "invalid",
     "period_basis": null,
     "period_source": null,
     "figure_source": "feed",
     "gross_basis": "unknown",
     "operating_profit_basis": "unknown",
-    "eps_basis": "as_printed",
+    "eps_basis": "unknown",
     "reporting_framework": "unknown",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "INTERNALLY MIXED ROW - CELLS EMPTIED IN v19. The row held net_income_m 53.07 and eps 0.97. The 0.97 is the EAS half-year statement's three-month column EPS (Q2-2025) and it divides the EAS attributable profit 77,910,085 by 80,000,000; the 53.07 does not equal that 77.91, and it does not equal the IFRS quarter either. So the two cells cannot be shown to come from the same statement: the EPS is EAS and the profit is neither statement's printed figure. Both are emptied rather than reconciled, because reconciling them would mean choosing one basis for a row that is currently on two. Printed values for reference: EAS Q2-2025 attributable 77,910,085 (EPS 0.97); the IFRS statement prints no half-year column. See V8_QUEUE.md items 17-18 for the EAS/IFRS difference and note 13-1 for the printed count of 80,000,000.",
     "revenue_cumulative_to": 3568.11,
     "revenue_cumulative_before": 1690.56,
     "depreciation_m": -55.33,
@@ -29008,14 +29008,6 @@
      },
      "operating_profit": {
       "value": 173.03,
-      "source": "canonical"
-     },
-     "net_income": {
-      "value": 53.07,
-      "source": "canonical"
-     },
-     "eps": {
-      "value": 0.97,
       "source": "canonical"
      }
     }
