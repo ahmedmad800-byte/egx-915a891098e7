@@ -8,7 +8,7 @@
 الحارس التالت: ربع بإيراد سالب أو شاذ إحصائيًا (أقل من 40% أو أكتر من 250% من وسيط أرباع سنته)
 بيعلّم السلسلة «تالفة — ربع شاذ» وميتحسبش متحقق مهما طابق السنوي (حالة MTIE 2024).
 """
-import json, csv, statistics, sys, os
+import json, csv, statistics, sys, os, calendar
 
 DEP_CSV = '/downloads/dep_annual_complete-d3a8235a.csv'
 
@@ -33,6 +33,38 @@ def num(x):
         return float(x)
     except (TypeError, ValueError):
         return None
+
+def _month_end(y, m):
+    return '%04d-%02d-%02d' % (y, m, calendar.monthrange(y, m)[1])
+
+def _shift_months(pe, k):
+    y, m = int(pe[:4]), int(pe[5:7])
+    m += k
+    y += (m - 1) // 12
+    m = (m - 1) % 12 + 1
+    return _month_end(y, m)
+
+def series_gaps(periods):
+    """الربع الغايب — من رقم الربع في البيانات نفسها (quarter_number)، مش من عدّ التواريخ ولا من قايمة مكتوبة بإيد.
+       الفجوة = رقم ربع بين صفّين مش متتاليين. تاريخ الربع الغايب = آخر صف قبله + 3 شهور (آخر الشهر).
+       السنة المالية بتتقفل عند 4→1، فمفيش فجوة على الحد ده. الصفوف اللي مش ربع (months != 3) مش بتشغل خانة ربع."""
+    rows = sorted([p for p in periods
+                   if p and p.get('period_end') and p.get('months') == 3 and isinstance(p.get('quarter_number'), int)],
+                  key=lambda p: p['period_end'])
+    out = []
+    for a, b in zip(rows, rows[1:]):
+        qa, qb = a['quarter_number'], b['quarter_number']
+        if qb == qa:
+            continue
+        step = (qb - qa) % 4 or 4
+        k = 1
+        while k < step:
+            pe = _shift_months(a['period_end'], 3 * k)
+            out.append({'quarter': pe[:7], 'period_end': pe,
+                        'quarter_number': ((qa - 1 + k) % 4) + 1,
+                        'after': a['period_end'], 'before': b['period_end']})
+            k += 1
+    return out
 
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
@@ -214,6 +246,7 @@ def main():
         else:
             st = 'verified'
         out['tickers'][t] = {'status': st, 'checks': res, 'anomalies': an,
+                             'gaps': series_gaps(Q[t].get('periods') or []),
                              '_all_periods': [p for p in ps if p.get('months') == 3]}
         for r in res:
             rows.append([t, st, r['fy'], r['item'], r['sum'], r['printed'], r['diff'], r['state'], r['reason'] or ''])
@@ -250,6 +283,7 @@ def main():
         w.writerows(rows)
     from collections import Counter
     print(Counter(v['status'] for v in out['tickers'].values()))
+    print('gaps:', {t: [g['quarter'] for g in v['gaps']] for t, v in out['tickers'].items() if v['gaps']})
     kinds = Counter(a['kind'] for v in out['tickers'].values() for a in v['anomalies'])
     print('anomaly kinds:', dict(kinds))
     for t, v in out['tickers'].items():

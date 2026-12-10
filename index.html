@@ -1570,7 +1570,7 @@ function qRead(tk){
  const netGtGp=(gp!=null&&ni!=null&&gp>0&&!isBank&&ni>gp);
  const opWhy=(q.nonrecurring_reason||((q.key_items&&q.key_items.nonrecurring_reason&&q.key_items.nonrecurring_reason.value)||null))||null;
  return {na:false,lab,period:q.period_end,nonQ,cur,verified:ver,verSrc,isBank,bankNote,netTotal:isN(q.net_total)?q.net_total:null,nonrec,discShare,contProfit,discOn,serBad,serWhy:(Q.series_invalid&&Q.series_invalid.why)||null,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,colOk,colWhy,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
-  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on,opGtGp,opWhy,netGtGp,nrReason:opWhy,status:q.status,period:q.period_end,fyEndSrc:(Q.fiscal_year_end_source||null)};
+  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on,opGtGp,opWhy,netGtGp,nrReason:opWhy,status:q.status,period:q.period_end,fyEndSrc:(Q.fiscal_year_end_source||null),revCU:CU(q,'revenue'),revCB:CB(q,'revenue')};
 }
 function qGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
  if(!r||r.na||!r.opGtGp)return '';
@@ -1629,6 +1629,21 @@ function _qp(x,d){if(x==null)return'—';const n=d==null?1:d;const r=Number(fmt(
    يتحط في عنصر منفصل معزول (bdi + direction:ltr)، وممنوع خلط رقم جوّه جملة عربية. */
 function kv(lab,val,cls){const _l=String(lab).split(' ').map(w=>/[A-Za-z0-9]/.test(w)?'<bdi dir="ltr" style="unicode-bidi:isolate">'+w+'</bdi>':w).join(' ');return '<div style="display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-size:11.5px;line-height:1.75'+(cls?';color:'+cls:'')+'"><span>'+_l+'</span><bdi style="unicode-bidi:isolate;direction:ltr;font-weight:600">'+val+'</bdi></div>'}
 function _qm(x){return x==null?'—':fmt(x*100,1)+'%'}
+/* قرار 10 ديسمبر: «الربع ده مصدره مبرشر ولسه ما اتحققش» أقل من الحقيقة لما الربع محسوب بالطرح من رقمين تراكميين.
+   بنقول الطرح بأرقامه: اللي مش مطبوع هو عمود الثلاثة أشهر نفسه، مش مصدره. والشرط هو تطابق الطرح على أرقام الصف نفسه. */
+function subArith(tk,r){
+ const cu=r&&r.revCU,cb=r&&r.revCB,rev=r&&r.rev;
+ return !!(isN(cu)&&isN(cb)&&isN(rev)&&cb>0&&Math.abs((cu-cb)-rev)<=0.1);
+}
+function subNote(tk,r){
+ if(!subArith(tk,r))return 'الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. ';
+ const cu=r.revCU,cb=r.revCB,rev=r.rev;
+ const qn=qNo(tk,r.period),mTo=isN(qn)?3*qn:null,mBef=isN(qn)?3*(qn-1):null;
+ const u=m=>((isN(m)&&m>=3&&m<=10)?' أشهر':' شهر');
+ const lab=m=>isN(m)?('التراكمي المطبوع لـ'+m+u(m)):'التراكمي المطبوع';
+ return L('الربع محسوب بالطرح: '+lab(mTo)+' '+fmt(cu,2)+' − '+lab(mBef)+' '+fmt(cb,2)+' = '+fmt(rev,2)
+  +'. عمود الثلاثة أشهر نفسه مش مطبوع، فالصف غير متحقق — بس الطرح من عمودين تراكميين مطبوعين، مش من رقم فيد خام. ');
+}
 function qLine(tk){
  const r=qRead(tk);
  const dd=x=>String(x).slice(8,10)+'/'+String(x).slice(5,7)+'/'+String(x).slice(0,4);
@@ -1640,7 +1655,10 @@ function qLine(tk){
   return wrap('<b style="color:var(--am)">آخر ربع ('+L(r.lab)+'): بيانات الربع الموازي متعارضة</b> — تراكمي '+L(nm)+' في الربع اللي فات من السنة نازل عن الربع اللي قبله، فمفيش نسبة ولا فلاج من المقارنة دي.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');}
  if(!r.ly)return wrap('<b>آخر ربع ('+L(r.lab)+')</b>: بيانات الربع الموازي ناقصة عندنا — مفيش رقم للربع المقابل في السنة اللي فاتت، فمفيش قراءة اتجاه. ده نقص في بياناتنا، مش ادعاء عن الشركة.<br><span style="font-size:10.5px">حالة الشركة لسه على الفترة الأطول فوق.</span>');
  const _ss=seriesStatus(tk);
- const _ssW=({verified:'',verified_with_explained_diff:'',corrupt_anomalous_quarter:'سلسلة تالفة — ربع شاذ (إيراد سالب أو شاذ إحصائيًا)، مش متحققة مهما طابق السنوي',unexplained_diff:'فرق غير مفسّر بين مجموع الأرباع والسنوي المطبوع — لا PASS ولا FAIL، ومش متحقق',internally_consistent_unverified:'متسق داخليًا وغير متحقق — الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم',unverified_conflict:'غير متحقق — مجموع الأرباع خالف السنوي المطبوع',unverified_incomplete:'غير متحقق — السلسلة ناقصة أو معطوبة'})[_ss.status];
+ /* قرار 10 ديسمبر: «في نقص» مش معلومة — لازم «ناقص فين». الفجوات بتيجي محسوبة من البيانات (series_status.gaps). */
+ const _gapLbl=((_ss&&_ss.gaps)||[]).map(g=>(g&&g.quarter)?g.quarter:String(g)).filter(Boolean);
+ const _gapJoin=_gapLbl.length<2?_gapLbl.join(''):(_gapLbl.slice(0,-1).join('، ')+' و '+_gapLbl[_gapLbl.length-1]);
+ const _ssW=({verified:'',verified_with_explained_diff:'',corrupt_anomalous_quarter:'سلسلة تالفة — ربع شاذ (إيراد سالب أو شاذ إحصائيًا)، مش متحققة مهما طابق السنوي',unexplained_diff:'فرق غير مفسّر بين مجموع الأرباع والسنوي المطبوع — لا PASS ولا FAIL، ومش متحقق',internally_consistent_unverified:'متسق داخليًا وغير متحقق — الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم',unverified_conflict:'غير متحقق — مجموع الأرباع خالف السنوي المطبوع',unverified_incomplete:(_gapJoin?('غير متحقق — السلسلة ناقصة: مش موجود '+_gapJoin):'غير متحقق — السلسلة ناقصة أو معطوبة')})[_ss.status];
  const _ssWv=(_ssW===undefined?'غير متحقق':_ssW);
  const ssLine=(!_ssWv)?'':('<div class="mut" style="font-size:10.5px;margin-top:3px;color:var(--am)"><b>'+L(_ssW)+'</b>'+((_ss.checks&&_ss.checks.length)?(' — '+_ss.checks.map(c=>L(c.fy+' '+c.item)+': أرباع '+fmt(c.sum,2)+' مقابل مطبوع '+fmt(c.printed,2)).join(' · ')):'')+'</div>');
  const _opw=opLineTag(tk);
@@ -1707,7 +1725,7 @@ function qLine(tk){
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
   +((r.fyEndSrc&&/^assumed/.test(r.fyEndSrc))?('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">سنة مالية مؤكدة من السلسلة التراكمية (نقطة رجوعها) — مش من ترويسة إفصاح، فالتأكيد النهائي لسه مطلوب.</div>'):'')
   +ttmLine+fyChgLine(tk)+halvesLine(tk)+nrDocLine(tk)+nonQLine+divLine+nrecLine2+ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+nrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
-  +'<br><span style="font-size:10.5px">'+(r.stale?((r.nonQ?('مؤقتة: آخر ربع كامل هو '+L(dd(r.period))+'، وأحدث فترة منشورة أساسها مش ربع (مكتوبة فوق). '):('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '))):'')+((r.status==='derived'||r.status==='derived_partial')?'الربع ده محسوب بالطرح من التراكمي، مش رقم مقروء من الإفصاح — بيتبني عليه قرار فاعرف الفرق. ':(r.status==='unavailable'?'الربع ده مش متاح من المصدر: العمود التراكمي نزل، فالطرح غير صالح. الرقم محتاج يتقرأ من الإفصاح نفسه — وده مش خطأ في بيانات الشركة. الفجوة دي مؤقتة ومسجلة، ومش معناها إن الشركة غلط. ':'')+(r.status!=='reported'&&r.status!=='derived'&&r.status!=='derived_partial'&&r.status!=='unavailable'?'الربع مُشتق من الإفصاح التراكمي، فالقراءة مؤقتة. ':''))+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
+  +'<br><span style="font-size:10.5px">'+(r.stale?((r.nonQ?('مؤقتة: آخر ربع كامل هو '+L(dd(r.period))+'، وأحدث فترة منشورة أساسها مش ربع (مكتوبة فوق). '):('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '))):'')+(((r.status==='derived'||r.status==='derived_partial')&&!subArith(tk,r))?'الربع ده محسوب بالطرح من التراكمي، مش رقم مقروء من الإفصاح — بيتبني عليه قرار فاعرف الفرق. ':(r.status==='unavailable'?'الربع ده مش متاح من المصدر: العمود التراكمي نزل، فالطرح غير صالح. الرقم محتاج يتقرأ من الإفصاح نفسه — وده مش خطأ في بيانات الشركة. الفجوة دي مؤقتة ومسجلة، ومش معناها إن الشركة غلط. ':'')+(r.status!=='reported'&&r.status!=='derived'&&r.status!=='derived_partial'&&r.status!=='unavailable'?'الربع مُشتق من الإفصاح التراكمي، فالقراءة مؤقتة. ':''))+((r.verified?'':subNote(tk,r))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
 function qFlagLine(tk){const r=qFlag(tk);if(!r)return '';
