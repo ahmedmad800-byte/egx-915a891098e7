@@ -6,8 +6,8 @@
 import csv, hashlib, json, os, sys, collections, datetime
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
-SRC = '/downloads/quarterly_series_canonical_v20-643d3d68.csv'
-EXPECTED = '9ae00c014c833975'
+SRC = '/downloads/quarterly_series_canonical_v23-3edfe642.csv'
+EXPECTED = '84955c81c2ae1320'
 
 def sha(path):
     # الملف يتقفل قبل الهاش: هاش على ملف لسه بيتكتب بيطلع صح وهو غلط
@@ -70,6 +70,11 @@ for r in rows:
         # v20: عملة القوائم ووحدة EPS — VLMRA بيطبع بالدولار وEPS بالسنتات، والافتراضي جنيه خطر
         'reporting_currency': (r.get('reporting_currency') or '').strip() or None,
         'eps_unit': (r.get('eps_unit') or '').strip() or None,
+        # v23: البسط اللي البيان قسمه فعلًا (بعد خصم حصة العاملين/المجلس) — غير net_income_m
+        'eps_numerator_net': num(r.get('eps_numerator_net')),
+        'eps_numerator_basis': (r.get('eps_numerator_basis') or '').strip() or None,
+        'eps_numerator_rule': r.get('eps_numerator_rule') or None,
+        'count_treasury_basis': (r.get('count_treasury_basis') or '').strip() or None,
         'departs_from_printed': (r.get('departs_from_printed') or '').strip() or None,
         'cumulative_scope_break': (r.get('cumulative_scope_break') or '').strip() or None,
         'row_note': r.get('row_note') or None,

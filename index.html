@@ -1244,7 +1244,15 @@ function epsCore(tk){try{
   const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&p.row_usable!==false&&isN(((p.key_items||{}).net_income||{}).value)).sort((a,b)=>a.period_end<b.period_end?-1:1);
   const w=ps.slice(-4);
   if(w.length<4)return {na:true,why:'أقل من أربع أرباع فيها صافي'};
-  const sum=Math.round(w.reduce((a,p)=>a+p.key_items.net_income.value,0)*100)/100;
+  /* v23: البسط هو اللي البيان قسمه فعلًا — بعد خصم حصة العاملين/المجلس لو البيان خصمها.
+     net_income هو الصافي المنسوب، والاتنين مش نفس الحاجة ومينفعش يتستخدموا بالتبادل.
+     الأساس الأسوأ هو اللي يحكم على الربع: مجهول > مشتق > مطبوع. */
+  const numOf=p=>{const bb=p.eps_numerator_basis,vv=p.eps_numerator_net;
+    if((bb==='printed'||bb==='derived')&&isN(vv))return {v:vv,b:bb};
+    return {v:p.key_items.net_income.value,b:'unknown'}};
+  const nums=w.map(numOf);
+  const numBasis=nums.some(x=>x.b==='unknown')?'unknown':(nums.some(x=>x.b==='derived')?'derived':'printed');
+  const sum=Math.round(nums.reduce((a,x)=>a+x.v,0)*100)/100;
   /* عملة النافذة، بأولوية: عمود العملة في الصف، وإلا سجل العملة (currency.json) اللي بيقرا كل إشارة عندنا
      — ملاحظة التقدير، كارت «أسهم بأساس مختلف»، سعر التحويل القديم — وإلا ملاحظة الصف، وإلا جنيه مفترض ومعلّم.
      ORAS فضل مفترضًا جنيه رغم إن التطبيق نفسه كان بيقول دولار في تلات حتت، وطلع مكرر 299x. */
@@ -1263,7 +1271,7 @@ function epsCore(tk){try{
   let v=raw,fx=null;
   if(ccy!=='EGP'){const r=(window.FX||{})[ccy];if(!r||!isN(r.rate))return {na:true,sum:sum,from:from,to:to,ccy:ccy,ccyRead:ccyRead,why:'القوائم بـ'+ccy+' ومفيش سعر تحويل موثق'};
     v=Math.round(raw*r.rate*1000)/1000;fx={rate:r.rate,asof:r.asof,src:r.src}}
-  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
+  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,numBasis:numBasis,shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
     from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
  }catch(e){return {na:true,why:'خطأ في الحساب'}}}
 function epsTTM(tk){const h=epsHold(tk);if(h)return {na:true,hold:h,why:'العدد مش موثوق — المكرر والقيمة العادلة موقوفين'};return epsCore(tk)}
@@ -2966,7 +2974,7 @@ function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const gt=growthText(tk);
  const prof=`<div class="card"><div class="h"><span>الربحية والنمو</span></div>${finBars(tk)}<div class="grid2" style="margin-top:8px"><div class="box">${(()=>{const e=epsTTM(tk);if(!e||e.na||e.v==null)return '<span class="mut">'+L('ربحية السهم')+'</span><b>'+L('—')+'</b><div class="mut" style="font-size:10px">'+L(e&&e.why?e.why:'مفيش رقم')+'</div>';
    const dm=(()=>{try{const a=new Date(e.from),b=new Date(e.to);return Math.round((b-a)/2629800000)}catch(x){return null}})();
-   return '<span class="mut">'+L('ربحية السهم (محسوبة)')+'</span><b>'+L(fmt(e.v,2))+'</b><div class="mut" style="font-size:10px;line-height:1.4">'+L('12 شهر حتى')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(DMY(e.to))+'</bdi>'+(e.stale&&dm!=null?(' · '+L('النافذة متأخرة '+fmt(dm,0)+' شهر')):'')+'</div>'})()}</div><div class="box"><span class="mut">النمو التاريخي للأرباح (مركب سنوي)</span><b class="${gt.g==null?'':(gt.g>0?'g':'r')}">${gt.g==null?L('—'):L(fmt(gt.g,0)+'%')}</b></div></div><div class="mut" style="margin-top:6px">${gt.txt}</div><div class="mut">رقم تاريخي محسوب من القوائم وليس توقعًا مستقبليًا، ويتأثر بالتضخم والبنود الاستثنائية.${s0.est?' الربحية محسوبة بعد الدمج بتقدير وليست رقمًا منشورًا.':''}</div>${M.has?tbl(G[0][1]):''}</div>`;
+   return '<span class="mut">'+L('ربحية السهم (محسوبة)')+'</span><b>'+L(fmt(e.v,2))+'</b><div class="mut" style="font-size:10px;line-height:1.4">'+L('12 شهر حتى')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(DMY(e.to))+'</bdi>'+(e.stale&&dm!=null?(' · '+L('النافذة متأخرة '+fmt(dm,0)+' شهر')):'')+(e.numBasis==='unknown'?(' · '+L('البسط: صافي الربح المنسوب — الأساس غير معروف')):(e.numBasis==='derived'?(' · '+L('البسط: صافي الربح بعد خصم البيان (نسبة مطبّقة على كل ربع)')):''))+'</div>'})()}</div><div class="box"><span class="mut">النمو التاريخي للأرباح (مركب سنوي)</span><b class="${gt.g==null?'':(gt.g>0?'g':'r')}">${gt.g==null?L('—'):L(fmt(gt.g,0)+'%')}</b></div></div><div class="mut" style="margin-top:6px">${gt.txt}</div><div class="mut">رقم تاريخي محسوب من القوائم وليس توقعًا مستقبليًا، ويتأثر بالتضخم والبنود الاستثنائية.${s0.est?' الربحية محسوبة بعد الدمج بتقدير وليست رقمًا منشورًا.':''}</div>${M.has?tbl(G[0][1]):''}</div>`;
  if(!M.has)return prof;
  const rest=G.slice(1).map(([t,ks])=>{const h=tbl(ks);return h?`<div class="card"><div class="h"><span>${t}</span></div>${h}</div>`:''}).join('');
  return prof+rest;}
