@@ -1240,8 +1240,17 @@ function seriesVerified(tk){const st=seriesStatus(tk).status;return st==='verifi
 function ccyOf(tk){try{const c=window.OPLINE&&window.OPLINE.currency;const x=c&&c[tk];return x?x.ccy:'EGP'}catch(e){return 'EGP'}}
 function bankMetrics(tk){try{const b=window.BANKM&&window.BANKM.tickers&&window.BANKM.tickers[tk];return b||null}catch(e){return null}}
 function opLineOf(tk){try{const m=window.OPLINE&&window.OPLINE.tickers;return (m&&m[tk])||{op_line:'unknown'}}catch(e){return {op_line:'unknown'}}}
-function opLineTag(tk){const o=opLineOf(tk),w={printed:'تشغيلي مطبوع',printed_but_mubasher_deducts_DA:'تشغيلي مطبوع (مبرشر بيخصم الإهلاك)',composite:'تشغيلي مُركّب — القائمة مفيهاش بند تشغيلي',unknown:'تعريف التشغيلي غير محدد'}[o.op_line]||'تعريف التشغيلي غير محدد';
- return {word:w,cls:(o.op_line==='printed')?'':(o.op_line==='unknown'?'unknown':'composite'),rec:o}}
+function opLineTag(tk){
+ const o=opLineOf(tk);
+ /* قرار 10 ديسمبر 2026: الصف بيعرف أساسه بنفسه (operating_profit_basis). ملف OPLINE نص قديم،
+    ومينفعش يقول على صف مطبوع «القائمة مفيهاش بند تشغيلي» — JUFO 2026-09-30 مطبوع بالقرش. */
+ let rb=null;
+ try{const ps=(((window.QALL||{})[tk]||{}).periods||[]).filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)).sort((a,b)=>a.period_end<b.period_end?-1:1);
+  const last=ps[ps.length-1];rb=(last&&last.operating_profit_basis)||null}catch(e){}
+ const eff=(rb==='as_printed')?'printed':(rb?(o.op_line==='printed'?'printed':'composite'):o.op_line);
+ const W={printed:'تشغيلي مطبوع',printed_but_mubasher_deducts_DA:'تشغيلي مطبوع (مبرشر بيخصم الإهلاك)',composite:'تشغيلي مركب — مش بند واحد في القائمة',unknown:'تعريف التشغيلي غير محدد'};
+ const w=W[eff]||W.unknown;
+ return {word:w,cls:(eff==='printed')?'':(eff==='unknown'?'unknown':'composite'),rec:o,basis:rb}}
 function opLineMismatch(a,b){const A=opLineOf(a).op_line,B=opLineOf(b).op_line;return !!(A&&B&&A!==B)}
 /* درس مسجّل (9 ديسمبر 2026): قبل ما نحكم على رقم إنه «مشكلة في السوق»، نتأكد إننا بنقارن
    على نفس الأساس اللي التطبيق بيستخدمه. اتحكم على الأداة مرة على أساس سنوي وهي شغالة TTM.
@@ -1535,7 +1544,10 @@ function qRead(tk){
  const gpConf=q.gp_conflict||null;
  const gpChk=q.chk||{};
  const gpOk=(gpChk.gp_ok===true),gpSrc=q.gp_source||(gpOk?'same_source':null);
- const niBasis=q.net_basis||gpChk.ni_basis||'unknown';
+ /* الصف بيجاوب سؤال الصافي: net_income_total موجود ⇒ net_income هو المنسوب (v13). */
+ const _niTot=((q.key_items||{}).net_income_total||{}).value;
+ const niBasis=(()=>{const b=q.net_basis||gpChk.ni_basis||'unknown';
+   return (b==='unknown'&&typeof _niTot==='number')?'attributable':b})();
  /* تعريف المجمل عند مبرشر أعلى من الإفصاح في ORAS — معلّم مش خطأ (قرار 9 ديسمبر) */
  const misItems=Array.isArray(q.mismatch_items)?q.mismatch_items:null;
  const gpDefNote=(misItems&&misItems.indexOf('gross')>=0&&!gpConf)?'تعريف المجمل عند مبرشر أعلى من الإفصاح في كل الأرباع تقريبًا — معلّم مش خطأ':null;
@@ -1777,7 +1789,9 @@ function qLine(tk){
  const fl=r.on?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب في آخر ربع (مؤقت)</span>'):'';
  const tmp=((r.stale||r.status!=='reported')?(' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">قراءة اتجاه مؤقتة</span>'):'')+((!r.verified)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">بيانات غير متحقق منها</span>'):'')+((r.pend)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">قيد التحقق — مش داخل في أي قرار</span>'):'')+((r.discOn)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">صافي الربح مدفوع بعمليات غير مستمرة</span>'):'');
  const niTotalNote=(isN(r.netTotal)&&(r.niBasis==='owners'||r.niBasis==='attributable'))?(' <span class="mut" style="font-size:10px">(إجمالي الفترة '+fmt(r.netTotal,2)+' مليون، منها حقوق غير مسيطرة '+fmt(r.netTotal-r.ni,2)+')</span>'):'';
- const gpTag=(r.gpConf)?' <b style="color:var(--am)">(متعارض)</b>':((r.gpOk)?' <span class="mut" style="font-size:10px">(مجمل المصدر = إيراده − تكلفته ✓)</span>':' <span class="mut" style="font-size:10px">'+L('غير متحقق')+' — '+L('مفيش صف تكلفة عند نفس المصدر')+'</span>');
+ /* قرار 10 ديسمبر 2026: الوسم بيتقرا من gross_basis على الصفين، مش من وجود صف تكلفة الكانوني مش شايله. */
+ const _gpBoth=(r.gbQ==='as_printed'&&r.gbL==='as_printed');
+ const gpTag=(r.gpConf)?' <b style="color:var(--am)">(متعارض)</b>':((_gpBoth||r.gpOk)?' <span class="mut" style="font-size:10px">'+L('المجمل مطبوع في الربعين ✓')+'</span>':' <span class="mut" style="font-size:10px">'+L('المجمل غير متحقق')+' — '+L('تعريفه مش مطبوع على الصفين')+'</span>');
  const niLab=((r.niBasis==='owners'||r.niBasis==='attributable')?'صافي الربح (نصيب مساهمي الشركة الأم)':((r.niBasis==='total')?'صافي الربح (إجمالي الفترة، شامل حقوق غير مسيطرة)':'صافي الربح (الأساس غير محدد)'))+((r.discOn)?' — على الإجمالي':'');
  const gmMixLine=(!r.gmMix)?'':('<div class="mut" style="font-size:10.5px;line-height:1.7;margin-top:2px;color:var(--am)">'+(r.gmMix==='off'?L('المجمل مش بيدخل حكم هامش على السهم ده: أساس رقم الفيد غير مؤكد، والرقمين معروضين للقراءة بس.'):L('الهامش في الربعين على تعريفين: الحالي '+((r.gbQ==='as_printed')?'مطبوع':'فيه إهلاك')+' والمقارن '+((r.gbL==='as_printed')?'مطبوع':'فيه إهلاك')+' — الرقمين معروضين، والنسبة بينهم مش تغيير في الهامش.')+'</div>'));
  const gpDefLine=(!r.gpDefNote)?'':' <span class="mut" style="font-size:10px">('+r.gpDefNote+')</span>';
@@ -1801,7 +1815,7 @@ function qLine(tk){
  const ttmMixLine=(!_tMix)?'':('<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">'+L('إجمالي 12 شهر مختلط — مفيش نسبة تغيير')+'</b><div class="mut" style="font-size:11px;line-height:1.7">'+L('المكوّنات')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+String(_tMix.n)+'</bdi> '+L('أرباع، مصادرها')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(_tMix.src.join(' · '))+'</bdi> '+L('وتعريف المجمل')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(_tMix.bs.join(' · '))+'</bdi> '+L('— الرقم مجموع مش قراءة واحدة، ومفيش نسبة تغيير عليه.')+'</div></div>');
  const ttmLine=(!_t)?'':(_t.ok&&_t.type==='halves'?('<div class="mut" style="font-size:11px;margin-top:3px">'+L('الأساس')+': <b>'+L(_t.label)+'</b> <bdi dir="ltr" style="unicode-bidi:isolate">'+dd(_t.from)+' ← '+dd(_t.to)+'</bdi>: '+L('إيراد')+' '+L(fmt(_t.revenue,2))+' · '+L('تشغيلي')+' '+L(fmt(_t.operating_profit,2))+' · '+L('صافي الأغلبية')+' '+L(fmt(_t.net_income,2))+(_t.chgWhy?(' · <b style="color:var(--am)">'+L(_t.chgWhy)+'</b>'):'')+'</div>'):(_t.ok?('<div class="mut" style="font-size:11px;margin-top:3px">الأساس: آخر 4 أرباع (TTM) '+L(dd(_t.from))+' ← '+L(dd(_t.to))+(_t.pfrom?(' مقابل '+L(dd(_t.pfrom))+' ← '+L(dd(_t.pto))):'')+': إيراد '+(_tMix?'مختلط':L(_qp(_t.rev)))+' · تشغيلي '+(_tMix?'مختلط':L(_qp(_t.op)))+' · صافي '+(_tMix?'مختلط':L(_qp(_t.ni)))+(_t.staleNote?(' · <b style="color:var(--am)">'+L(_t.staleNote)+'</b>'):'')+(_t.nrNote?(' · <b style="color:var(--am)">'+L(_t.nrNote)+'</b>'):'')+'</div>')
   :('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">TTM غير متاح — '+L(_t.why)+' · مفيش إشارة على فترة أقدم بدل الحالية</div>')));
- const divLine=(!r.isBank&&_gapPts!=null)?('<div class="mut" style="font-size:11px;margin-top:3px">صافي الربح '+L(_qp(r.niC))+' · أرباح التشغيل '+L(_qp(r.opC))+' · الفرق '+L(fmt(_gapPts,1))+' نقطة'+(_div?' — <b style="color:var(--am)">اتجاهين مختلفين: الحالة مراجعة مش تدهور ولا نمو</b>':(_gapPts>10?' — نفس الاتجاه، والفرق معروض مش حكم':''))+'</div>'):'';
+ const divLine=(!r.isBank&&_gapPts!=null)?('<div class="mut" style="font-size:11px;margin-top:3px">'+L('آخر ربع (ربع مقابل نفس الربع من السنة اللي فاتت):')+' صافي الربح '+L(_qp(r.niC))+' · أرباح التشغيل '+L(_qp(r.opC))+' · الفرق '+L(fmt(_gapPts,1))+' نقطة'+(_div?' — <b style="color:var(--am)">اتجاهين مختلفين: الحالة مراجعة مش تدهور ولا نمو</b>':(_gapPts>10?' — نفس الاتجاه، والفرق معروض مش حكم':''))+'</div>'):'';
  /* سطر التخطي: المقارنة اتخطت بسبب تعريف، مش بسبب عيب في البيانات (قرار 10 ديسمبر 2026) */
  const dpSkipLine=(!r.dpSkip||!r.dpSkip.length)?'':('<div class="mut" style="font-size:11px;margin-top:3px">'+L('مقارنة المجمل التراكمي اتخطت — تعريف المجمل اتغيّر بين')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+dd(r.dpSkip[0].prev||'')+' ← '+dd(r.dpSkip[0].period)+'</bdi> '+L('من')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(r.dpSkip[0].from||'—')+'</bdi> '+L('إلى')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(r.dpSkip[0].to||'—')+'</bdi> '+L('— مش تعارض في البيانات، ومفيش حكم من الفرق.')+'</div>');
  /* سطر المصدر المختلط (قرار 10 ديسمبر 2026، v11/v12) */

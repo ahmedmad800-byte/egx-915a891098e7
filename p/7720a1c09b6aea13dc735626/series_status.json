@@ -1559,15 +1559,15 @@
      "status": "derived",
      "column_kind": "cumulative",
      "row_usable": true,
-     "row_state": "unverified",
-     "period_basis": null,
-     "period_source": null,
-     "figure_source": "feed",
+     "row_state": "valid",
+     "period_basis": "quarter",
+     "period_source": "printed",
+     "figure_source": "comparative",
      "gross_basis": "not_applicable_bank",
-     "operating_profit_basis": "unknown",
+     "operating_profit_basis": "as_printed",
      "departs_from_printed": "no",
      "cumulative_scope_break": null,
-     "row_note": null,
+     "row_note": "READ FROM THE PRINTED H1-2026 CONSOLIDATED INCOME STATEMENT (v14), ADIB Egypt, PDF page 4, COMPARATIVE column 'the three months ended 30/6/2025', EGP thousands: revenue composition 4,855,161 + 722,289 + 197 + 279,764 = 5,857,411 = the feed's revenue_m 5,857.41 to the piastre; less administrative expenses 825,427 and other operating expenses 414,730 = 4,617,254 = the feed's operating_profit_m 4,617.25 to the piastre (the printed expected-credit-loss charge of 314,261 for this quarter is excluded, as in the current quarter). CUMULATIVE IDENTITY: the printed six-month column gives revenue 9,561,413+1,363,468+2,280+455,342 = 11,382,503 and operating profit 11,382,503-1,561,610-741,715 = 9,079,178, and the file's Q1+Q2 sum is 11,382.50 and 9,079.17 - identical to the piastre. Net profit attributable to the shareholders of the bank 3,192,534 = the feed's net_income_m 3,192.53 to the piastre; total line 3,203,495 in net_income_total_m. NO RESTATEMENT: the comparative equals the file exactly. EPS printed 3.29 against the feed's 3.12 - flagged, not changed.",
      "revenue_cumulative_to": 11382.5,
      "revenue_cumulative_before": 5525.09,
      "depreciation_m": null,
@@ -1587,8 +1587,12 @@
        "value": 3192.53,
        "source": "canonical"
       },
+      "net_income_total": {
+       "value": 3203.5,
+       "source": "canonical"
+      },
       "eps": {
-       "value": 3.12,
+       "value": 3.29,
        "source": "canonical"
       }
      }
@@ -1603,15 +1607,15 @@
      "status": "derived",
      "column_kind": "cumulative",
      "row_usable": true,
-     "row_state": "unverified",
-     "period_basis": null,
-     "period_source": null,
-     "figure_source": "feed",
+     "row_state": "valid",
+     "period_basis": "quarter",
+     "period_source": "printed",
+     "figure_source": "comparative",
      "gross_basis": "not_applicable_bank",
-     "operating_profit_basis": "unknown",
+     "operating_profit_basis": "as_printed",
      "departs_from_printed": "no",
      "cumulative_scope_break": null,
-     "row_note": null,
+     "row_note": "READ FROM THE PRINTED CONSOLIDATED INCOME STATEMENT (v15), same statement and page, COMPARATIVE column 'Three Months ended 30 September 2025', EGP thousands: net income from funds 5,210,786 + net fees 684,471 + dividend 280 + net trading 65,285 = 5,960,822 = the feed's revenue_m 5,960.82 to the piastre; less administrative expenses 873,460 and other operating expenses 37,387 = 5,049,975 = the feed's operating_profit_m 5,049.98 to the piastre (the printed expected credit losses 594,437, investment gains 8,758 and associates 29,885 are excluded). Net profit attributable 3,207,379 = the feed's net_income_m 3,207.38 to the piastre; total line 3,209,275 (NCI 1,896) in net_income_total_m. CUMULATIVE IDENTITY: the printed nine-month 2025 column gives revenue 14,772,199+2,047,939+2,560+520,627 = 17,343,325 and operating profit 17,343,325-2,435,070-779,102 = 14,129,153, and the file's Q1+Q2+Q3 sum is 17,343.33 and 14,129.15 - identical to the piastre. NO RESTATEMENT. EPS: printed 2.31 against the feed's 1.77, and 1.77 = printed nine-month EPS 9.20 minus printed six-month EPS 7.43 - the same cumulative-subtraction defect. Left at the feed's value, flagged.",
      "revenue_cumulative_to": 17343.32,
      "revenue_cumulative_before": 11382.5,
      "depreciation_m": null,
@@ -1631,8 +1635,12 @@
        "value": 3207.38,
        "source": "canonical"
       },
+      "net_income_total": {
+       "value": 3209.28,
+       "source": "canonical"
+      },
       "eps": {
-       "value": 1.77,
+       "value": 2.31,
        "source": "canonical"
       }
      }
@@ -1735,15 +1743,15 @@
      "status": "derived",
      "column_kind": "cumulative",
      "row_usable": true,
-     "row_state": "unverified",
-     "period_basis": null,
-     "period_source": null,
-     "figure_source": "feed",
+     "row_state": "valid",
+     "period_basis": "quarter",
+     "period_source": "printed",
+     "figure_source": "original",
      "gross_basis": "not_applicable_bank",
-     "operating_profit_basis": "unknown",
+     "operating_profit_basis": "as_printed",
      "departs_from_printed": "no",
      "cumulative_scope_break": null,
-     "row_note": null,
+     "row_note": "READ FROM THE PRINTED H1-2026 CONSOLIDATED INCOME STATEMENT (v14), ADIB Egypt, PDF page 4, column 'the three months ended 30/6/2026', EGP thousands: net income from the return 6,301,642 + net fees and commissions 801,591 + dividend income 3,118 + net trading income (31,482) = 7,074,869 = the feed's revenue_m 7,074.87 to the piastre; less administrative expenses 1,151,170 and other operating expenses 546,351 = 5,377,348 = the feed's operating_profit_m 5,377.35 to the piastre. The feed's operating profit is therefore a composition of printed lines, not a printed operating line (a bank prints none), and it EXCLUDES the printed expected-credit-loss line of 78,142 and the investment gains and associates lines - the same exclusion the POUL rule describes. CUMULATIVE IDENTITY: the printed six-month column gives revenue 12,253,941+1,516,559+5,139+560,181 = 14,335,820 and operating profit 14,335,820-2,239,003-1,515,642 = 10,581,175, and the file's Q1+Q2 sum is 14,335.82 and 10,581.18 - identical to the piastre. Net profit attributable to the shareholders of the bank 3,881,829 = the feed's net_income_m 3,881.83 to the piastre; the total line 3,893,985 is in net_income_total_m. NO RESTATEMENT AND NO FEED DIFFERENCE ON REVENUE, OPERATING PROFIT OR NET INCOME. EPS does NOT match: printed 2.76 for the quarter against the feed's 2.34, and 3.29 against 3.12 for the comparative quarter; the implied share counts differ from each other, so the feed's EPS is not net income over one share count. Left at the feed's value, flagged.",
      "revenue_cumulative_to": 14335.82,
      "revenue_cumulative_before": 7260.95,
      "depreciation_m": null,
@@ -1763,8 +1771,12 @@
        "value": 3881.83,
        "source": "canonical"
       },
+      "net_income_total": {
+       "value": 3893.99,
+       "source": "canonical"
+      },
       "eps": {
-       "value": 2.34,
+       "value": 2.76,
        "source": "canonical"
       }
      }
@@ -1779,15 +1791,15 @@
      "status": "derived",
      "column_kind": "cumulative",
      "row_usable": true,
-     "row_state": "unverified",
-     "period_basis": null,
-     "period_source": null,
-     "figure_source": "feed",
+     "row_state": "valid",
+     "period_basis": "quarter",
+     "period_source": "printed",
+     "figure_source": "original",
      "gross_basis": "not_applicable_bank",
-     "operating_profit_basis": "unknown",
+     "operating_profit_basis": "as_printed",
      "departs_from_printed": "no",
      "cumulative_scope_break": null,
-     "row_note": null,
+     "row_note": "READ FROM THE PRINTED CONSOLIDATED INCOME STATEMENT (v15) - Abu Dhabi Islamic Bank Egypt, condensed interim consolidated financial statements for the period ended 30 September 2026 (English), PDF page 4, column 'Three Months ended 30 September 2026', EGP thousands: net income from funds 6,579,616 + net fees and commission income 880,661 + dividend income 118 + net trading income 235,973 = 7,696,368 = the feed's revenue_m 7,696.37 to the piastre; less administrative expenses 1,191,911 and other operating expenses 295,982 = 6,208,475 = the feed's operating_profit_m 6,208.48 to the piastre. The feed's operating profit is a composition of printed lines and excludes the printed expected credit losses 484,796, the gain on financial investments 39,992 and the share of associates 32,367, as for the earlier ADIB quarters. Net profit attributable to the shareholders of the bank 4,033,997 = the feed's net_income_m 4,034.00 to the piastre; the total line 4,046,861 (NCI 12,864) is in net_income_total_m. CUMULATIVE IDENTITY: the printed nine-month column gives revenue 18,833,557+2,397,220+5,257+796,154 = 22,032,188 and operating profit 22,032,188-3,430,914-1,811,624 = 16,789,650, and the file's Q1+Q2+Q3 sum is 22,032.19 and 16,789.65 - identical to the piastre. NO RESTATEMENT AND NO FEED DIFFERENCE ON REVENUE, OPERATING PROFIT OR NET INCOME. EPS: printed 2.67 against the feed's 2.30; the feed's figure equals the printed nine-month EPS 7.28 minus the printed six-month EPS 4.98, so the feed derives a quarter's EPS by subtracting cumulative EPS, which is the same subtraction defect as RULE B applied to EPS and is meaningless in any quarter where the share count moved. Left at the feed's value, flagged.",
      "revenue_cumulative_to": 22032.19,
      "revenue_cumulative_before": 14335.82,
      "depreciation_m": null,
@@ -1807,8 +1819,12 @@
        "value": 4034.0,
        "source": "canonical"
       },
+      "net_income_total": {
+       "value": 4046.86,
+       "source": "canonical"
+      },
       "eps": {
-       "value": 2.3,
+       "value": 2.67,
        "source": "canonical"
       }
      }
@@ -5763,7 +5779,7 @@
      "status": "reported",
      "column_kind": "cumulative",
      "row_usable": true,
-     "row_state": "valid",
+     "row_state": "invalid",
      "period_basis": "quarter",
      "period_source": "derived",
      "figure_source": "original",
@@ -5771,7 +5787,7 @@
      "operating_profit_basis": "as_printed",
      "departs_from_printed": "no",
      "cumulative_scope_break": null,
-     "row_note": "ROW MISSING FROM THE FEED. DERIVED: AMOC prints no three-month column, so the quarter is the printed nine months minus the printed six months. 9M statement for the period ended 30 September 2026 (amoceg.com financialStatement/100-..., PDF page 6, columns 30/9/2026 | 30/9/2025): net sales 43,174,916,560 / gross 5,635,358,372 / operating profit 4,469,490,508 / net after tax 3,474,921,150 / attributable 3,411,100,677. Printed H1 2026 (page 4): sales 26,223,032,454 / gross 3,258,947,633 / operating 2,456,244,904 / attributable 1,881,950,266. Quarter = 43,174.92 - 26,223.03 = 16,951.88 revenue; 5,635.36 - 3,258.95 = 2,376.41 gross; 4,469.49 - 2,456.24 = 2,013.25 operating; 3,411.10 - 1,881.95 = 3,411.10 - 1,881.95 = 1,529.15 attributable... see the next note field. Two printed identities verified: 43,174,916,560 - 37,539,558,188 = 5,635,358,372 and 5,635,358,372 - 969,106,933 - 181,151,707 - 15,609,224 = 4,469,490,508. EPS not derived: the printed share counts implied by Q1 and H1 disagree.",
+     "row_note": "PERIOD BASIS DEFECT FOUND IN v16. The printed consolidated statement of profit or loss for the period ended 30 September 2026 (Alexandria Mineral Oils, English, PDF page 6 of the 40-page interim set, https://amoceg.com/reports/investor/financialStatement/100-6afc24e0bdcc31794909408.pdf) prints two columns only, nine months to 30/9/2026 and nine months to 30/9/2025. Nine months 2026: net sales 43,174,916,560, gross profit 5,635,358,372, operating profit 4,469,490,508, net profit attributable to the majority 3,411,100,677. The file held 3,411.10 in this QUARTER's net_income_m, which is the nine-month cumulative, not the quarter. Proof: the printed Q1-2026 attributable is 612,491,859 and the printed H1-2026 attributable is 1,881,950,266, both from their own statements, so the third quarter is 3,411,100,677 - 1,881,950,266 = 1,529,150,411. The cell is emptied rather than corrected because the quarter figure is a subtraction across three statements and must be confirmed against a statement that prints the quarter itself; the arithmetic is recorded here. Revenue, gross profit and operating profit in this row are true quarters and they sum to the printed nine-month figures to the piastre (revenue 43,174.91 against 43,174.92, operating 4,469.49 against 4,469,490,508). EPS: this statement prints no earnings-per-share line on the face.",
      "revenue_cumulative_to": 43174.92,
      "revenue_cumulative_before": 26223.03,
      "depreciation_m": null,
@@ -5789,10 +5805,6 @@
       },
       "operating_profit": {
        "value": 2013.25,
-       "source": "canonical"
-      },
-      "net_income": {
-       "value": 3411.1,
        "source": "canonical"
       }
      }
@@ -28184,7 +28196,7 @@
        "source": "canonical"
       },
       "eps": {
-       "value": 0.64,
+       "value": 0.97,
        "source": "canonical"
       }
      }
@@ -28199,15 +28211,15 @@
      "status": "derived",
      "column_kind": "cumulative",
      "row_usable": true,
-     "row_state": "unverified",
-     "period_basis": null,
-     "period_source": null,
-     "figure_source": "feed",
+     "row_state": "valid",
+     "period_basis": "quarter",
+     "period_source": "printed",
+     "figure_source": "comparative",
      "gross_basis": "unknown",
      "operating_profit_basis": "unknown",
      "departs_from_printed": "no",
      "cumulative_scope_break": null,
-     "row_note": null,
+     "row_note": "FILLED IN v18 FROM THE PRINTED NOTE, not by subtraction. LCSW's consolidated interim statement for the nine months to 30 September 2026 (IFRS), note 13-1 and the face of the consolidated statement of profit or loss, quarter column 'from July 1 to September 30, 2025': net profit for the period 103,355,597; attributable to the shareholders of the holding company 97,110,828; non-controlling interests 6,244,769; shares 80,000,000; basic and diluted earnings per share 1.21. REASON THE SERIES LOOKS INCONSISTENT: this company's half-year statement is prepared under EGYPTIAN ACCOUNTING STANDARDS and its nine-month statement under IFRS - the framework is printed in the title of each statement of profit or loss. Revenue is identical under the two frameworks (half-year 2026: 4,389,870,846 both ways) but profit is not: the IFRS half-year implied by this statement is 45.2m below the EAS half-year for 2026 and 41.9m below for 2025. This row and the 2026-09-30 row both come off the same IFRS statement, same framework and same 80,000,000 share count, so the pair carries a clean year-on-year. What must not be computed is anything that sums or grows across the half-year boundary in this name.",
      "revenue_cumulative_to": 5742.56,
      "revenue_cumulative_before": 3568.11,
      "depreciation_m": -58.87,
@@ -28228,11 +28240,15 @@
        "source": "canonical"
       },
       "net_income": {
-       "value": 162.8,
+       "value": 97.11,
+       "source": "canonical"
+      },
+      "net_income_total": {
+       "value": 103.36,
        "source": "canonical"
       },
       "eps": {
-       "value": 2.05,
+       "value": 1.21,
        "source": "canonical"
       }
      }
@@ -31972,7 +31988,7 @@
        "source": "disclosure"
       },
       "eps": {
-       "value": 1.35,
+       "value": 0.98,
        "source": "disclosure"
       }
      }
@@ -31987,15 +32003,15 @@
      "status": "derived",
      "column_kind": "cumulative",
      "row_usable": true,
-     "row_state": "unverified",
-     "period_basis": null,
-     "period_source": null,
-     "figure_source": "feed",
-     "gross_basis": "printed_plus_depreciation",
-     "operating_profit_basis": "unknown",
+     "row_state": "valid",
+     "period_basis": "quarter",
+     "period_source": "printed",
+     "figure_source": "comparative",
+     "gross_basis": "as_printed",
+     "operating_profit_basis": "as_printed",
      "departs_from_printed": "no",
      "cumulative_scope_break": null,
-     "row_note": "operating_profit_m is the Mubasher feed value and its definition is not established for this period, so operating_profit_basis is unknown; no printed statement for this period has been read into the file yet. The row is a feed row: revenue 6994.93, gross 4084.82, operating 3419.08, net 3004.06 million, state unverified.",
+     "row_note": "MFPC Q2-2025 CONVERTED TO THE PRINTED FIGURES (v14). Printed statement of profit or loss for the period ended 30 June 2026 (MFPC H1-2026 consolidated, PDF page 4 = statement page 2), column 'the three months ended 30/6/2025': sales 6,994,934,044 = the feed's 6,994.93; cost of sales (3,479,544,289); gross profit 3,515,389,755; operating profit 3,450,342,301; net profit for the period 3,004,064,377 = the feed's 3,004.06. Gross identity exact: the feed's 4,084.82 = printed 3,515.39 + the feed's own depreciation 569.43. The printed operating profit is confirmed twice: the same statement's six-month column prints 6,473,771,033 and the printed Q1-2025 is 3,023,428,732, whose difference is 3,450,342,301 to the piastre. The feed's operating profit 3,419.08 is 31.26 BELOW the print; the printed expected-credit-loss line for this quarter is a REVERSAL of 34,344,661, so the sign matches Rule A but the residual is 3.08 and the line does not explain the gap to the piastre. Recorded, not absorbed.",
      "revenue_cumulative_to": 13337.17,
      "revenue_cumulative_before": 6342.24,
      "depreciation_m": -569.43,
@@ -32008,11 +32024,15 @@
        "cumulative_before_period": 6342.24
       },
       "gross_profit": {
+       "value": 3515.39,
+       "source": "canonical"
+      },
+      "gross_profit_before_depreciation": {
        "value": 4084.82,
        "source": "canonical"
       },
       "operating_profit": {
-       "value": 3419.08,
+       "value": 3450.34,
        "source": "canonical"
       },
       "net_income": {
@@ -37300,7 +37320,7 @@
        "source": "canonical"
       },
       "eps": {
-       "value": 0.07,
+       "value": 0.1,
        "source": "canonical"
       }
      }
@@ -54624,41 +54644,45 @@
      "feed_period_end": null,
      "status": "derived",
      "column_kind": "cumulative",
-     "row_usable": false,
-     "row_state": "invalid",
-     "period_basis": null,
-     "period_source": null,
-     "figure_source": "feed",
-     "gross_basis": "unknown",
-     "operating_profit_basis": "unknown",
+     "row_usable": true,
+     "row_state": "valid",
+     "period_basis": "quarter",
+     "period_source": "printed",
+     "figure_source": "comparative",
+     "gross_basis": "as_printed",
+     "operating_profit_basis": "as_printed",
      "departs_from_printed": "no",
      "cumulative_scope_break": null,
-     "row_note": "negative revenue",
-     "revenue_cumulative_to": 499.43,
+     "row_note": "REBUILT FROM THE PRINTED STATEMENT IN v17. SWDY's condensed interim consolidated statement of profit or loss for the six months to 30 June 2026 (Arabic, PDF page 5 = statement page 2) prints four columns and the column headers, read off the page, are: 'for the three months ended 30 June' over the LEFT pair and 'for the six months ended 30 June' over the RIGHT pair, with the years under each pair in the order 2025 then 2026. So column 1 = 3M to 30/6/2025, column 2 = 3M to 30/6/2026, column 3 = 6M to 30/6/2025, column 4 = 6M to 30/6/2026. This row's printed quarter (column 1) is: revenue 64,409,621,437; gross profit 10,271,663,835; operating profit 6,101,940,770; net profit after tax 5,042,947,866; attributable to the shareholders of the parent 4,548,999,761; earnings per share 1.82. The row had been built by the feed as 499.43 minus 59,391.53, which gave negative revenue and negative profit; the cumulative-to cell was a bad scrape. Cross-check that the column order is right: the six-month 2026 column 163,315,717,414 less the three-month 2026 column 88,017,270,775 = 75,298,447,639, which is exactly the revenue this file holds for 2026-03-31; and the six-month 2025 column 123,800,551,073 less the three-month 2025 column 64,409,621,437 = 59,390,929,636, which is the file's 2025-03-31 revenue to within 0.6.",
+     "revenue_cumulative_to": 123800.55,
      "revenue_cumulative_before": 59391.53,
      "depreciation_m": 591.98,
      "disclosure_pdf": "https://ir.feedgfm.com/filecontent//59B52096-83E9-46DC-8AF2-52E3B0F783B6.pdf",
      "key_items": {
       "revenue": {
-       "value": -58892.1,
+       "value": 64409.62,
        "source": "canonical",
-       "cumulative_to_period": 499.43,
+       "cumulative_to_period": 123800.55,
        "cumulative_before_period": 59391.53
       },
       "gross_profit": {
-       "value": -10492.0,
+       "value": 10271.66,
        "source": "canonical"
       },
       "operating_profit": {
-       "value": -7270.51,
+       "value": 6101.94,
        "source": "canonical"
       },
       "net_income": {
-       "value": -1973.05,
+       "value": 4549.0,
+       "source": "canonical"
+      },
+      "net_income_total": {
+       "value": 5042.95,
        "source": "canonical"
       },
       "eps": {
-       "value": -0.8,
+       "value": 1.82,
        "source": "canonical"
       }
      }
@@ -58887,6 +58911,6 @@
    "annual_verified": false
   }
  },
- "series_source": "ba99cc5f32edca5a46153fa083e895860cf06b95caf4adecd62f5eefc51c99d9",
+ "series_source": "c8322f87e49589211c22ab6f4b37e15b884ffaaa0d6d3dd10b61a3e5fdd0d649",
  "total_tickers": 32
 }

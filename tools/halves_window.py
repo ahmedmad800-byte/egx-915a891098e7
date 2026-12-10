@@ -84,8 +84,11 @@ def main():
         assert abs(sum(x['gross'] for x in q) - hs[1]['gross']) <= TOL
         assert abs(sum(x['ni_attributable'] for x in q) - hs[1]['ni_attributable']) <= TOL
         # 4) الفترة الانتقالية ممنوعة جوّه أي نافذة أرباع
-        nq = PB['rows'].get(t + '|2026-06-30')
-        assert nq and nq['months'] == 6 and tuple(nq['span']) == (hs[0]['from'], hs[0]['to']), \
+        # 10 ديسمبر 2026: المفتاح كان مكتوب بالإيد '2026-06-30' (تاريخ مبرشر للفترة الانتقالية)
+        # والسلسلة بتسميها 2025-12-31، فالفحص كان بيدوّر على صف مش موجود ويفشل على بيانات سليمة.
+        nq = PB['rows'].get(t + '|' + hs[0]['to'])
+        assert nq and nq['months'] == 6 and nq.get('period_basis') == '6m' \
+            and tuple(nq['span']) == (hs[0]['from'], hs[0]['to']), \
             '%s: الفترة الانتقالية مش مسجلة في period_basis بنفس المدى' % t
         # 5) الإيراد مش دليل كافي: الفحص بيفرّق بالمجمل وصافي الأغلبية، والنسبتين بيتكتبوا للعرض
         rev_gap = abs(hs[1]['revenue'] / hs[0]['revenue'] - 1)
