@@ -26,7 +26,10 @@ for tk in sorted(k for k in Q if k != '__meta__'):
     o = Q[tk]
     ps = [p for p in (o.get('periods') or []) if p.get('period_end')]
     for p in ps:
-        if p.get('months') != 12:
+        # الكانوني بيسجّل months=3 على كل صف، فالسنة الكاملة بتتعرف من period_basis مش من months.
+        # (قرار 10 ديسمبر: الحارس ده كان بيرجع checked=0 على كل نسخة من v4 — فحص بيدور على حقل مش موجود.)
+        _annual = (p.get('months') == 12) or ((p.get('period_basis') or '') == 'full_year')
+        if not _annual:
             continue
         end = date.fromisoformat(p['period_end'])
         start = date(end.year - 1, end.month + 1, 1) if end.month < 12 else date(end.year - 1, 1, 1)
