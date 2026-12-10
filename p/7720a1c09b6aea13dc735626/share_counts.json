@@ -4280,22 +4280,29 @@
   "VLMRA": {
    "price": 24.03,
    "price_session": "2026-12-09",
-   "count_m": 830.84,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "cap_ours": 19965.09,
+   "count_m": 1183.229551,
+   "count_asof": "2025-06-25",
+   "count_src": "printed_outstanding",
+   "cap_ours": 28433.01,
    "cap_vendor": 20355.58,
    "vendor_session": "2026-12-08",
-   "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "count_vs_vendor_pct": 42.41,
+   "printed": [
+    {
+     "asof": "2025-06-25",
+     "shares_m": 1183.229551,
+     "kind": "outstanding",
+     "note": "ملاحظة رأس المال، قوائم مجمعة: رأس مال مُصدر 295,807,387.75 دولار / 0.25 = 1,183.23م سهم بعد منحة 5%"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": 1174.5,
-   "count_second_src": "ملاحظة رأس المال: متوسط وزني 1,174.5م سهم — مفيش عدد قائم مطبوع",
-   "count_second_kind": "printed_weighted_average",
-   "count_second_status": "evidence",
-   "count_second_note": "المورّد 830.84 أقل من المتوسط الوزني بـ29%، ومستحيل مع أسهم مجانية. وخلية EPS بتدل على 1,491م (27% فوق المتوسط الوزني) — يعني بسط الـEPS المطبوع مش صافي الربح المنسوب. سؤالين مفتوحين من البيان.",
-   "count_second_vs_count_pct": -29.26
+   "count_second_src": "ملاحظة رأس المال المجمعة: متوسط وزني 1,174.5م — أقل من المُصدر بسبب أسهم خزينة",
+   "count_second_kind": "weighted_average_reference",
+   "count_second_status": "reference",
+   "count_second_note": "يُستخدم فقط لإعادة إنتاج ربحية السهم المطبوعة. القيمة السوقية على العدد المُصدر 1,183.23م.",
+   "count_second_vs_count_pct": 0.74
   },
   "WCDF": {
    "price": null,
@@ -4399,6 +4406,17 @@
    "diff_pct": -5.58,
    "count_m": 110.243935,
    "count_asof": "2026-06-30",
+   "count_src": "printed_outstanding"
+  },
+  {
+   "ticker": "VLMRA",
+   "why": "عدد الأسهم ممكن يكون قديم",
+   "ours_cap": 28433.01,
+   "vendor_cap": 20355.58,
+   "vendor_count_m": 830.84,
+   "diff_pct": 42.41,
+   "count_m": 1183.229551,
+   "count_asof": "2025-06-25",
    "count_src": "printed_outstanding"
   }
  ]
