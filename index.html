@@ -1530,6 +1530,25 @@ function mfpcBasisCard(tk){
   +'<div style="margin-top:8px;padding:7px 9px;border:1px solid var(--am);border-radius:9px"><div style="font-size:11.5px;font-weight:700;color:var(--am)">'+L('التشغيل بيتدهور والرقم النهائي بيتجمّل')+'</div>'
   +'<div class="mut" style="font-size:11px;line-height:1.8">'+numIso(b.warning)+'</div>'
   +Object.keys(b.below_line).map(y=>'<div class="mut" style="font-size:11px;line-height:1.8">'+numIso(y+' — '+b.below_line[y].label+' '+fmt(b.below_line[y].amount_m,2)+' مليون، وتشغيلي −16.8%.')+'</div>').join('')
+  +'</div>'+(()=>{
+   /* قرار 10 ديسمبر 2026 (بند 7): نافذة التدهور من الربع المسوّى، مش التراكمي التسعة شهور.
+      التراكمي 9 أشهر بيسطّح الانهيار لأن الربعين الأولين كانوا قويين. النافذة تبدأ بعد اندماج ENPC
+      (13/12/2023) لأن أرباح ما قبله بمقياس مختلف، وصف 2023-12-31 نفسه غير صالح في الكانوني. */
+   const Q=window.QALL&&window.QALL['MFPC'];if(!Q||!Q.periods)return '';
+   const ps=Q.periods.filter(x=>x.row_usable!==false&&x.period_end>'2023-12-31');
+   const val=(p,k)=>{const v=((p.key_items||{})[k]||{}).value;return (typeof v==='number')?v:null};
+   const rows=ps.map(p=>({d:p.period_end,rev:val(p,'revenue'),op:val(p,'operating_profit')})).filter(r=>r.rev>0&&r.op!=null);
+   if(rows.length<5)return '';
+   const m=r=>r.op/r.rev*100;
+   const last=rows[rows.length-1],q4=rows[rows.length-5];
+   const dm=m(last)-m(q4),opc=(last.op/q4.op-1)*100;
+   const cl=v=>v>=0?'var(--g)':'var(--r)';
+   const iso=t=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+t+'</bdi>';
+   return '<div style="margin-top:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px">'
+    +'<div style="font-size:11.5px;font-weight:700">'+L('نافذة التدهور من الربع المسوّى')+'</div>'
+    +'<div class="mut" style="font-size:11px;line-height:1.85">'+L('آخر ربع')+' '+iso(DMY(last.d))+' — '+L('هامش تشغيلي')+' <b style="color:'+cl(dm)+'">'+iso(fmt(m(last),1)+'%')+'</b> '+L('مقابل')+' '+iso(fmt(m(q4),1)+'%')+' '+L('لنفس الربع قبل سنة')+' ('+iso((dm>=0?'+':'')+fmt(dm,1)+' نقطة')+')، '
+    +L('وتشغيلي')+' <b style="color:'+cl(opc)+'">'+iso((opc>=0?'+':'')+fmt(opc,1)+'%')+'</b>.</div>'
+    +'<div class="mut" style="font-size:10.5px;line-height:1.7">'+L('النافذة من')+' '+iso(DMY(rows[0].d))+' '+L('('+rows.length+' ربع بعد اندماج ENPC)')+' — '+L('أعلى هامش تشغيلي في النافذة')+' '+iso(fmt(Math.max(...rows.map(m)),1)+'%')+'، '+L('وآخر ربع')+' '+iso(fmt(m(last),1)+'%')+'. '+L('التراكمي 9 أشهر بيخفف الصورة لأن أول ربعين كانوا قويين؛ القرار على الربع.')+'</div></div>';})()
   +'</div><div class="mut" style="font-size:10px;margin-top:3px">'+L(b.source)+'</div></div>';
 }
 
