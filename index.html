@@ -693,7 +693,7 @@ function calcAll(){
   const blk=[];if(v.Z!=1)blk.push('بيانات ناقصة ('+(!(tc&&tc.ok)?'فني ':'')+(!f.ok?'مالي ':'')+(v.L==null?'قيمة عادلة':'')+')');if(priceAge>P.priceLag)blk.push('أسعار قديمة');if(r.flag=='نعم')blk.push('علم خطر جوهري');if(isN(I)&&I<P.riskFloor)blk.push('مخاطر استثنائية');
   const blocked=blk.length>0;
   const ev=evs.filter(e=>e[0]==t&&e[7]==1).length>0;
-  const mg=evs.some(e=>e[0]==t&&/دمج|استحواذ|اندماج/.test(e[1]||'')&&(e[7]==1||!e[2]||pd(e[2])>=new Date(TODAY.getTime()-30*864e5)));
+  const mgInfo=mgLock(evs,t),mg=!!mgInfo;
   const evNeg=evs.some(e=>e[0]==t&&evBlocks(e));
   const trendBroken=!!((tc&&(tc.word=='هابط'||tc.word=='هابط قوي'))||(r.AN>0&&D<r.AN)),aboveFV=isN(v.L)&&D>v.L,trim2=aboveFV||trendBroken;
   const trim2why=aboveFV?'السعر '+fmt(D)+' فوق القيمة العادلة '+fmt(v.L):(trendBroken?'الاتجاه '+((tc&&tc.word=='هابط'||tc&&tc.word=='هابط قوي')?tc.word:'تحت الدعم المحوري'):'');
@@ -730,7 +730,7 @@ function calcAll(){
   const pl=(r.Q>0&&r.J>0)?D/r.J-1:null;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
   const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
-  out[t]={posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,GA,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,evNeg};
+  out[t]={posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,GA,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
  });
  out._mk=mk;out._portTotal=portTotal;return out;
 }
@@ -799,6 +799,18 @@ function dedupEv(a){const seen=new Set();return a.filter(e=>{const k=evKey(e);if
 /* ===== الخبر الواحد: نفس الشركة ونفس العملية في نافذة قصيرة = صف واحد ===== */
 function evNormL(t){return String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')}
 function evFam(t){const l=evNormL(t);if(/دمج|استحواذ|اندماج/.test(l))return 'MA';if(/توزيع|كوبون/.test(l))return 'DIV';if(/جمعيه/.test(l))return 'AGM';if(/نتائج|ارباح/.test(l))return 'EARN';if(/زياده|تجزئه|منحه|اسهم مجانيه|تخفيض/.test(l))return 'CAP';return 'X:'+l}
+/* قرار 10 ديسمبر 2026 (أحمد عبر مين): قفل الدمج بالساعة مش قفل. أي حدث دمج أو استحواذ مش متسجل «منتهي»
+   بيقفل الشراء بدون تاريخ نهاية، وبيتشال في حالتين بس: إفصاح رسمي بشروط (يبقى حدث كامل بمعامل)،
+   أو إفصاح رسمي إن الدراسة اتقفلت أو اترفضت. معاه مراجعة كل 30 يوم، وبعد 12 شهر القفل بيتحول
+   لمراجعة ظاهرة على الكارت ومابيسقطش لوحده. الحالة بتتسجل في e[11]: applied = تم بشروط، closed = اتقفلت/اترفضت. */
+const EV_MG_RE=/دمج|استحواذ|اندماج/,EV_MG_DONE=['applied','closed'];
+const evStat=e=>{const s=e&&e[11];return typeof s==='string'?s:''};
+const evMgOpen=e=>!!e&&EV_MG_RE.test(e[1]||'')&&EV_MG_DONE.indexOf(evStat(e))<0;
+function mgLock(list,t){const rows=(list||[]).filter(e=>e[0]==t&&evMgOpen(e));if(!rows.length)return null;
+ const ds=rows.filter(e=>e[2]&&pd(e[2])).map(e=>pd(e[2])).sort((a,b)=>a-b),first=ds.length?ds[0]:null,
+  days=first?Math.floor((TODAY.getTime()-first.getTime())/864e5):null;
+ return {open:rows.length,date:first?iso(first):null,days:days,review:days!=null&&days>=365,
+  next:days!=null?iso(new Date(first.getTime()+(Math.floor(days/30)+1)*30*864e5)):null}};
 function evOff(e){return e[9]==='official'||/افصاح/.test(evNormL(e[1]))}
 function evSameStory(a,b){if(a[0]!==b[0]||!a[2]||!b[2])return false;const fa=evFam(a[1]);if(fa!==evFam(b[1]))return false;if(Math.abs((pd(a[2])-pd(b[2]))/864e5)>21)return false;if(fa!=='MA'&&a[3]!=null&&b[3]!=null&&String(a[3])!==String(b[3]))return false;return true}
 function evStories(list){const out=[];list.forEach(e=>{const s=out.find(o=>evSameStory(o.main,e));if(!s){out.push({main:e,others:[]});return}
@@ -1048,7 +1060,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
   else{if(isN(J)&&J<P.recBuy)dk.push('الدرجة الكلية '+f1(J)+' أقل من حد الشراء '+P.recBuy);
    if(isN(J)&&J>=P.recBuy&&x.GA!='شراء الآن')dk.push('السعر ليس داخل منطقة الدخول الآن');
    if(x.AV==1)dk.push('مصادر القيمة العادلة متباعدة');
-   if(x.mg)dk.push('حدث دمج أو استحواذ غير مؤكد أو حديث (خلال 30 يومًا) — القيمة العادلة غير موثوقة، انتظار حتى تتضح آثاره');
+   if(x.mg)dk.push(x.mgInfo&&x.mgInfo.review?'مراجعة مطلوبة: دراسة دمج مفتوحة من غير شروط عدّت 12 شهر، والقيمة العادلة لسه معلقة':'دراسة دمج مفتوحة بدون شروط — القيمة العادلة معلقة');
    if(x.evNeg)dk.push('خبر سلبي خلال آخر '+EV_BLOCK_DAYS+' أيام — ممنوع الشراء الجديد حتى ينتهي أثره');
    if(!dk.length)dk.push('شروط الدخول لم تكتمل')}
   one=(sig=='شراء'?'مؤهل للدخول':'التوصية '+sig)+' بسبب: '+dk.join(' و');
@@ -3852,7 +3864,7 @@ function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x
  const ti=tgtInfo(tk);
  return `<div class="card" id="decBlock" style="margin-top:12px;border:2px solid ${col}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="mut" style="font-size:12px">القرار</span><span style="background:${col};color:#fff;border-radius:10px;padding:4px 14px;font-weight:700;font-size:19px">${d.t}</span></div>
  ${d.sub&&d.t!=='مراجعة'?`<div class="mut" style="font-size:11px;margin-top:4px;text-align:end">${d.sub}</div>`:''}
- <div style="margin-top:10px;font-weight:700">السبب</div>${R2.map(r=>`<div class="row" style="border:0;padding:3px 0"><div class="grow" style="font-size:13px;line-height:1.6">${r}</div></div>`).join('')}${(()=>{const p0=position(tk);if(!p0)return '';const e0=execAction(tk);if(!e0||!e0.act||e0.act.indexOf('موقوف')!==0)return '';return `<div class="row" style="border:0;padding:3px 0"><div class="grow" style="font-size:13px;line-height:1.6;color:var(--neu)"><b>المنع:</b> ${e0.act}</div></div>`})()}
+ <div style="margin-top:10px;font-weight:700">السبب</div>${R2.map(r=>`<div class="row" style="border:0;padding:3px 0"><div class="grow" style="font-size:13px;line-height:1.6">${r}</div></div>`).join('')}${x.mgInfo?`<div class="mut" style="font-size:11.5px;margin-top:2px">${x.mgInfo.next?('المراجعة الجاية: '+L(DMY(x.mgInfo.next))):''}${x.mgInfo.review?' · عدّت 12 شهر من غير إفصاح جديد، والقفل مستمر لحد ما يوصل إفصاح':' · القفل مستمر لحد إفصاح بشروط أو إفصاح بإغلاق الدراسة'}</div>`:''}${(()=>{const p0=position(tk);if(!p0)return '';const e0=execAction(tk);if(!e0||!e0.act||e0.act.indexOf('موقوف')!==0)return '';return `<div class="row" style="border:0;padding:3px 0"><div class="grow" style="font-size:13px;line-height:1.6;color:var(--neu)"><b>المنع:</b> ${e0.act}</div></div>`})()}
  ${(()=>{const T0=totals(),cp=stockCapPct(tk),rk=sg.risk||'',isState=/^(احتفاظ|راقب|لا تدخل|دخول|تعزيز|بانتظار|جني|مراجعة|ينتظر|انتظر)/.test(rk);
    const FR=(lab,t)=>`<div class="row" style="border:0;padding:3px 0"><div class="grow"><b>${lab}</b><div class="mut" style="font-size:12px;line-height:1.6">${t}</div></div></div>`;
    let o='';if(p){const w=p.mv/T0.total*100,cg=capCol(w,cp),cw=cg=='good'?'داخل السقف':cg=='warn'?'قريب من السقف':'فوق السقف';
