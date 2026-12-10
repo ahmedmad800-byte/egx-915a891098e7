@@ -1819,14 +1819,21 @@
   "FAIT": {
    "price": 48.38,
    "price_session": "2026-12-09",
-   "count_m": 225.91,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "cap_ours": 10929.53,
+   "count_m": 637.845023,
+   "count_asof": "2026-06-30",
+   "count_src": "printed_outstanding",
+   "cap_ours": 30858.94,
    "cap_vendor": 10843.73,
    "vendor_session": "2026-12-08",
-   "count_vs_vendor_pct": -0.0,
-   "printed": [],
+   "count_vs_vendor_pct": 182.34,
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "shares_m": 637.845023,
+     "kind": "outstanding",
+     "note": "ملاحظة رأس المال 29 ص52 — قيمة اسمية دولار واحد للسهم، والعدد ثابت خلال الفترة"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": 635.83,
@@ -1834,7 +1841,7 @@
    "count_second_kind": "old_divisor",
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": -64.47
+   "count_second_vs_count_pct": 0.32
   },
   "FAITA": {
    "price": null,
@@ -4386,6 +4393,17 @@
   }
  },
  "flags": [
+  {
+   "ticker": "FAIT",
+   "why": "عدد الأسهم ممكن يكون قديم",
+   "ours_cap": 30858.94,
+   "vendor_cap": 10843.73,
+   "vendor_count_m": 225.91,
+   "diff_pct": 182.34,
+   "count_m": 637.845023,
+   "count_asof": "2026-06-30",
+   "count_src": "printed_outstanding"
+  },
   {
    "ticker": "LCSW",
    "why": "عدد الأسهم ممكن يكون قديم",
