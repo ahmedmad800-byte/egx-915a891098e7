@@ -18,105 +18,6 @@
    "kind": "cumulative_went_backwards"
   },
   {
-   "ticker": "AMOC",
-   "period_end": "2016-09-30",
-   "fiscal_year_end_month": 12,
-   "cum_before": 0.0,
-   "prev_period": "2016-06-30",
-   "prev_cum_to": 2168.97,
-   "jump": -2168.97,
-   "consecutive_quarters": true,
-   "kind": "cumulative_went_backwards"
-  },
-  {
-   "ticker": "AMOC",
-   "period_end": "2017-09-30",
-   "fiscal_year_end_month": 12,
-   "cum_before": 0.0,
-   "prev_period": "2017-06-30",
-   "prev_cum_to": 9589.69,
-   "jump": -9589.69,
-   "consecutive_quarters": true,
-   "kind": "cumulative_went_backwards"
-  },
-  {
-   "ticker": "AMOC",
-   "period_end": "2018-09-30",
-   "fiscal_year_end_month": 12,
-   "cum_before": 0.0,
-   "prev_period": "2018-06-30",
-   "prev_cum_to": 14136.27,
-   "jump": -14136.27,
-   "consecutive_quarters": true,
-   "kind": "cumulative_went_backwards"
-  },
-  {
-   "ticker": "AMOC",
-   "period_end": "2019-09-30",
-   "fiscal_year_end_month": 12,
-   "cum_before": 0.0,
-   "prev_period": "2019-06-30",
-   "prev_cum_to": 14664.15,
-   "jump": -14664.15,
-   "consecutive_quarters": true,
-   "kind": "cumulative_went_backwards"
-  },
-  {
-   "ticker": "AMOC",
-   "period_end": "2020-09-30",
-   "fiscal_year_end_month": 12,
-   "cum_before": 0.0,
-   "prev_period": "2020-06-30",
-   "prev_cum_to": 8984.04,
-   "jump": -8984.04,
-   "consecutive_quarters": true,
-   "kind": "cumulative_went_backwards"
-  },
-  {
-   "ticker": "AMOC",
-   "period_end": "2021-09-30",
-   "fiscal_year_end_month": 12,
-   "cum_before": 0.0,
-   "prev_period": "2021-06-30",
-   "prev_cum_to": 10182.69,
-   "jump": -10182.69,
-   "consecutive_quarters": true,
-   "kind": "cumulative_went_backwards"
-  },
-  {
-   "ticker": "AMOC",
-   "period_end": "2022-09-30",
-   "fiscal_year_end_month": 12,
-   "cum_before": 0.0,
-   "prev_period": "2022-06-30",
-   "prev_cum_to": 18441.85,
-   "jump": -18441.85,
-   "consecutive_quarters": true,
-   "kind": "cumulative_went_backwards"
-  },
-  {
-   "ticker": "AMOC",
-   "period_end": "2023-09-30",
-   "fiscal_year_end_month": 12,
-   "cum_before": 0.0,
-   "prev_period": "2023-06-30",
-   "prev_cum_to": 24208.34,
-   "jump": -24208.34,
-   "consecutive_quarters": true,
-   "kind": "cumulative_went_backwards"
-  },
-  {
-   "ticker": "AMOC",
-   "period_end": "2024-09-30",
-   "fiscal_year_end_month": 12,
-   "cum_before": 0.0,
-   "prev_period": "2024-06-30",
-   "prev_cum_to": 33767.84,
-   "jump": -33767.84,
-   "consecutive_quarters": true,
-   "kind": "cumulative_went_backwards"
-  },
-  {
    "ticker": "BONY",
    "period_end": "2025-12-31",
    "fiscal_year_end_month": 12,
@@ -250,8 +151,8 @@
   }
  ],
  "counts": {
-  "cumulative_went_backwards": 21,
-  "missing_quarter": 1
+  "confirmed_violations": 13,
+  "pending_verification": 9
  },
  "tickers": 5,
  "basis_rule": {
@@ -312,10 +213,9 @@
  "lcu_note": "LCSW 2026-06-30: التسمية six_months + row_usable=no اتعملت في v4 بعد تسليم v3. v3 مجمّد ومش هيتغير. الحارس صح إنه بلّغ إن الصف مش مغطى في v3.",
  "mpci_decision": "MPCI: تعارض أساس (الملف تقويمي والشركة يوليو-يونيو). لحد ما صاحب السلسلة يأكد السنة المالية من المطبوع: صفوف MPCI تتستخدم كما هي في v3 من غير أي تجميع تراكمي، والتراكمي بتاعها مش مرجع سنة.",
  "bony_decision": "BONY: استخدام الأرباع فقط. التراكمي السنوي (856.26) مش مرجع لحد ما بيان 2025 السنوي يجي. صف ربع 3-2025 (218.79 / 169.91 / 779.26 / تراكمي 598.06) عند صاحب السلسلة.",
- "night_summary": "BONY صف ناقص · MPCI تعارض أساس · AMIA 2026-09-30 تراكمي رجع · MTIE 2024-12-31 صف invalid · LCSW في v4. ولا واحد فيهم محتاج نسخة الليلة.",
+ "night_summary": "مؤكد: MPCI 10 (تعارض أساس) · BONY 1 (صف ناقص 218.79) · AMIA 1 · MTIE 1 = 13. معلّق: AMOC 9.",
  "by_ticker": {
   "AMIA": 1,
-  "AMOC": 9,
   "BONY": 1,
   "MPCI": 10,
   "MTIE": 1
@@ -327,5 +227,121 @@
   "MILS": 6,
   "MPCI": 6
  },
- "amoc_correction": "AMOC سنتها المالية ميلادية (يناير-ديسمبر) — مثبتة من المطبوع: عمود 6/30/2025 = 19,376.53 = ربع1 10,068.47 + ربع2 9,308.06. فصفوف سبتمبر التسعة عيب حقيقي مش حدود سنة مالية. AMOC متشال من مجموعة يونيو. أرباعه غير المتأثرة تفضل مستخدمة، وتراكمياته مش مرجع."
+ "amoc_correction": "ملغاة. حقيقة 2026 مش بتثبت تاريخ 2016. AMOC متشال من القايمة ومعلّق لحد فحص بتاريخ لكل سنة. لا تراكميات AMOC في أي حساب على الشاشة، والأرباع المنفردة تفضل زي ما هي.",
+ "pending_verification": {
+  "ticker": "AMOC",
+  "rows": 9,
+  "status": "pending_verification",
+  "why": "سنة AMOC المالية: يوليو-يونيو لحد 2024/25، ويوليو-ديسمبر 2025 فترة انتقال مدققة، والسنة الميلادية من 2026 — لو صح فصفوف سبتمبر 2016-2024 سليمة (أول ربع). الإثبات المتاح (عمود 6/30/2025 في بيان 2026) بيثبت 2026 مش 2016. محتاج فحص بتاريخ لكل سنة.",
+  "rows_detail": [
+   {
+    "ticker": "AMOC",
+    "period_end": "2016-09-30",
+    "fiscal_year_end_month": 12,
+    "cum_before": 0.0,
+    "prev_period": "2016-06-30",
+    "prev_cum_to": 2168.97,
+    "jump": -2168.97,
+    "consecutive_quarters": true,
+    "kind": "cumulative_went_backwards",
+    "status": "pending_verification"
+   },
+   {
+    "ticker": "AMOC",
+    "period_end": "2017-09-30",
+    "fiscal_year_end_month": 12,
+    "cum_before": 0.0,
+    "prev_period": "2017-06-30",
+    "prev_cum_to": 9589.69,
+    "jump": -9589.69,
+    "consecutive_quarters": true,
+    "kind": "cumulative_went_backwards",
+    "status": "pending_verification"
+   },
+   {
+    "ticker": "AMOC",
+    "period_end": "2018-09-30",
+    "fiscal_year_end_month": 12,
+    "cum_before": 0.0,
+    "prev_period": "2018-06-30",
+    "prev_cum_to": 14136.27,
+    "jump": -14136.27,
+    "consecutive_quarters": true,
+    "kind": "cumulative_went_backwards",
+    "status": "pending_verification"
+   },
+   {
+    "ticker": "AMOC",
+    "period_end": "2019-09-30",
+    "fiscal_year_end_month": 12,
+    "cum_before": 0.0,
+    "prev_period": "2019-06-30",
+    "prev_cum_to": 14664.15,
+    "jump": -14664.15,
+    "consecutive_quarters": true,
+    "kind": "cumulative_went_backwards",
+    "status": "pending_verification"
+   },
+   {
+    "ticker": "AMOC",
+    "period_end": "2020-09-30",
+    "fiscal_year_end_month": 12,
+    "cum_before": 0.0,
+    "prev_period": "2020-06-30",
+    "prev_cum_to": 8984.04,
+    "jump": -8984.04,
+    "consecutive_quarters": true,
+    "kind": "cumulative_went_backwards",
+    "status": "pending_verification"
+   },
+   {
+    "ticker": "AMOC",
+    "period_end": "2021-09-30",
+    "fiscal_year_end_month": 12,
+    "cum_before": 0.0,
+    "prev_period": "2021-06-30",
+    "prev_cum_to": 10182.69,
+    "jump": -10182.69,
+    "consecutive_quarters": true,
+    "kind": "cumulative_went_backwards",
+    "status": "pending_verification"
+   },
+   {
+    "ticker": "AMOC",
+    "period_end": "2022-09-30",
+    "fiscal_year_end_month": 12,
+    "cum_before": 0.0,
+    "prev_period": "2022-06-30",
+    "prev_cum_to": 18441.85,
+    "jump": -18441.85,
+    "consecutive_quarters": true,
+    "kind": "cumulative_went_backwards",
+    "status": "pending_verification"
+   },
+   {
+    "ticker": "AMOC",
+    "period_end": "2023-09-30",
+    "fiscal_year_end_month": 12,
+    "cum_before": 0.0,
+    "prev_period": "2023-06-30",
+    "prev_cum_to": 24208.34,
+    "jump": -24208.34,
+    "consecutive_quarters": true,
+    "kind": "cumulative_went_backwards",
+    "status": "pending_verification"
+   },
+   {
+    "ticker": "AMOC",
+    "period_end": "2024-09-30",
+    "fiscal_year_end_month": 12,
+    "cum_before": 0.0,
+    "prev_period": "2024-06-30",
+    "prev_cum_to": 33767.84,
+    "jump": -33767.84,
+    "consecutive_quarters": true,
+    "kind": "cumulative_went_backwards",
+    "status": "pending_verification"
+   }
+  ]
+ }
 }
