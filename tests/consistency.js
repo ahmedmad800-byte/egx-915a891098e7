@@ -30,7 +30,7 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     S.lots.push({tk,date:'2026-05-01',qty:q,rem:q,price:px(tk)/0.93,fee:0})});
   S.cash.push({type:'إيداع',date:'2026-05-01',amt:60000});
   RCdirty++;
-  const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],flagExpect:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],nearExpect:[],wordSplit:[],atrBad:[],guardHit:[],guardBig:[],guardOver:[],amia2:[],oras:[]};
+  const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],flagExpect:[],flipExpect:[],collapseExpect:[],flipGot:[],collapseGot:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],nearExpect:[],wordSplit:[],atrBad:[],guardHit:[],guardBig:[],guardOver:[],amia2:[],oras:[]};
   tks.forEach(tk=>{
     const g=reinfGate(tk),x=getRC()[tk]||{},f=addFund(tk),q=qRead(tk);
     if(g&&g.show&&f.state!=='met')out.reinfWhileBroken.push(tk);
@@ -40,7 +40,13 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     /* القاعدة الجديدة (قرار 10 ديسمبر 2026): الرِجل الوحيدة اللي بتحكم = انقلاب إشارة التشغيلي موجب→سالب.
        التوقع بيتحسب من أرباع الفرع نفسه، مش مكتوب بالإيد. */
     const _n=v=>typeof v==='number'&&isFinite(v);
-    if(!q.na&&!q.isBank&&!q.pend&&!q.serBad&&q.colOk===true&&!q.defect&&!q.defectLY&&q.revC!=null&&q.opC!=null&&_n(q.op)&&_n(q.opL)&&q.opL>0&&q.op<0)out.flagExpect.push(tk);
+    const _ok=!q.na&&!q.isBank&&!q.pend&&!q.serBad&&q.colOk===true&&!q.defect&&!q.defectLY&&_n(q.op)&&_n(q.opL)&&q.opL>0&&q.opC!=null&&q.rowUsable!==false;
+    if(_ok&&q.op<0)out.flagExpect.push(tk);
+    if(_ok&&q.op>0&&q.op<=0.30*q.opL)out.flagExpect.push(tk);
+    if(!q.na&&q.on&&q.opFlip)out.flipGot.push(tk);
+    if(!q.na&&q.on&&q.opCollapse)out.collapseGot.push(tk);
+    if(_ok&&q.op<0)out.flipExpect.push(tk);
+    if(_ok&&q.op>0&&q.op<=0.30*q.opL)out.collapseExpect.push(tk);
     const lv=x.lv||{},RS=rrShow(tk);
     if(!isN(lv.TS)&&RS.txt!=='—')out.rrCells.push(tk+'='+RS.txt);
     if(!RS.ok&&RS.why==='near')out.nearHide.push(tk);
@@ -95,7 +101,8 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     (مفيش fsMix ومفيش فرق إطار). والفلاج بيتحقق بالمعادلة: إيراد +18.8% (2,582.88/2,174.45)، تشغيلي −27.0%
     (233.74/320.02) وهو تحت حد −25%، وهامش تشغيلي 9.0% مقابل 14.7% ⇒ −38.5%. الفلاج صح، والقائمة القديمة
     كانت متجمدة على حالة بيانات مش موجودة. مش تصحيح للاختبار على مزاج الكود: الأرقام فوق هي اللي بتثبتها. */
- ok('4 flags equal the rule output (operating-profit sign flip positive to negative, derived from the branch\'s own quarters)',res.flags.slice().sort().join(',')===res.flagExpect.slice().sort().join(','),{got:res.flags,expect:res.flagExpect});
+ ok('4 flags equal the rule output (sign flip plus 70% collapse, derived from the branch\'s own quarters)',res.flags.slice().sort().join(',')===res.flagExpect.slice().sort().join(','),{got:res.flags,expect:res.flagExpect});
+ ok('4b each flag carries the right name: flip set and collapse set match the rule separately',res.flipGot.slice().sort().join(',')===res.flipExpect.slice().sort().join(',')&&res.collapseGot.slice().sort().join(',')===res.collapseExpect.slice().sort().join(','),{flip:res.flipGot,flipExp:res.flipExpect,collapse:res.collapseGot,collapseExp:res.collapseExpect});
  ok('5 reward/risk cell is "—" when there is no stop',res.rrCells.length===0,res.rrCells);
  ok('6 review level equals the effective stop',res.levelMismatch.length===0,res.levelMismatch);
  ok('7 a broken financial condition states its numbers',res.brokenNoNumbers.length===0,res.brokenNoNumbers);
