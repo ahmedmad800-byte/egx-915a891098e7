@@ -146,7 +146,7 @@ const DEFAULTS=()=>({
  settings:{sellGate:'yoy',sellMode:'need',commFixed:3.63,commPct:0.13,stampBuy:0.05,stampSell:0.05,stampSame:0.025,divTax:5,lockSessions:2,reinforcePct:5,partialPct:10,capStock:35,capSector:40,holidays:['2025-10-09']},
  lots:[],
  cash:[],
- prices:{},nextId:1});
+ prices:{},dlog:[],nextId:1});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.lots)S=DEFAULTS();
 var SAVEFAIL=0,SAVELAST=null;
@@ -4220,7 +4220,7 @@ function analystLine(tk){const A=typeof ANL!=='undefined'&&ANL.t[tk];if(!A)retur
  const cnt=[ANL_SRC.i&&A.i?'i':null,ANL_SRC.a&&A.a?'a':null].filter(Boolean).map(lab).join('');
  const single=(ANL_SRC.i&&A.i&&A.i[1]==1&&!(ANL_SRC.a&&A.a))||(ANL_SRC.a&&A.a&&A.a[1]==1&&!(ANL_SRC.i&&A.i))?' · <b>محلل واحد فقط</b>':'';
  return `<div class="row" style="border-top:1px dashed var(--line)"><div class="grow"><b>هدف المحللين (معلومة فقط)</b><div class="mut">${cnt}${single?'<div>'+single.replace(' · ','')+'</div>':''}${rng}</div><div class="mut">${note?note+'. ':''}المصادر بتاريخ ${ds}. لا يدخل في أي حساب أو قرار.</div></div><div style="text-align:left;flex:none"><b>${main}</b></div></div>`}
-const MOREITEMS=[['issues','مشاكل البيانات','بيانات ناقصة أو تقديرية، اضغط على أي مشكلة لإدخال القيمة'],['events','الأحداث والأوامر المعلقة','توزيعات وزيادات رأس المال ونتائج، وأوامر الشراء والبيع المعلقة'],['data','إدخال البيانات المالية والمستويات','القوائم المالية والقيم العادلة والدعم والمقاومة لكل سهم'],['update','تحديث البيانات','إدخال أسعار الإغلاق والصفقات وحركات الكاش'],['cash','حركة النقد','كل إيداع وسحب، وتكلفة كل شراء وكل بيع، والرصيد بعد كل سطر'],['reports','التقارير','ملخص الأداء واختبار الضغط وتوزيع القطاعات'],['checks','فحوصات الاتساق','اختبارات آلية على الأرقام: الوقف والتعزيز، الأوزان، السيناريوهات، القرارات'],['backup','النسخ الاحتياطي','تصدير واستيراد JSON'],['settings','الإعدادات','العمولات والضرائب والسقوف ومعايير التقييم'],['signals','سجل الإشارات','قياس صدق التوصيات والمدة المتوقعة: سجل حي واختبار على تاريخ 2019'],['divcycle','دورة التوزيعات','حركة السعر قبل وبعد تاريخ الخروج من التوزيع، لكل سهم من أحداث فعلية'],['sources','حالة المصادر','آخر تحميل ناجح وآخر فشل لكل ملف بيانات، ومصدر أرقام المؤشرات دلوقتي']];
+const MOREITEMS=[['issues','مشاكل البيانات','بيانات ناقصة أو تقديرية، اضغط على أي مشكلة لإدخال القيمة'],['events','الأحداث والأوامر المعلقة','توزيعات وزيادات رأس المال ونتائج، وأوامر الشراء والبيع المعلقة'],['data','إدخال البيانات المالية والمستويات','القوائم المالية والقيم العادلة والدعم والمقاومة لكل سهم'],['update','تحديث البيانات','إدخال أسعار الإغلاق والصفقات وحركات الكاش'],['cash','حركة النقد','كل إيداع وسحب، وتكلفة كل شراء وكل بيع، والرصيد بعد كل سطر'],['reports','التقارير','ملخص الأداء واختبار الضغط وتوزيع القطاعات'],['checks','فحوصات الاتساق','اختبارات آلية على الأرقام: الوقف والتعزيز، الأوزان، السيناريوهات، القرارات'],['backup','النسخ الاحتياطي','تصدير واستيراد JSON'],['settings','الإعدادات','العمولات والضرائب والسقوف ومعايير التقييم'],['dlog','سجل القرارات','قرار المحرك وقرارك والسبب والسعر والكمية والتكاليف وإصدار المحرك والنتيجة — سجل تاريخي ما بيتغيّرش'],['signals','سجل الإشارات','قياس صدق التوصيات والمدة المتوقعة: سجل حي واختبار على تاريخ 2019'],['divcycle','دورة التوزيعات','حركة السعر قبل وبعد تاريخ الخروج من التوزيع، لكل سهم من أحداث فعلية'],['sources','حالة المصادر','آخر تحميل ناجح وآخر فشل لكل ملف بيانات، ومصدر أرقام المؤشرات دلوقتي']];
 const EVT=['توزيع نقدي','كوبون','زيادة رأس مال','أسهم مجانية','تجزئة','دمج','نتائج','جمعية عمومية','أخرى'],CAPT=['زيادة رأس مال','أسهم مجانية','تجزئة','دمج'];
 function EventsPage(hd){const evs=(S.evx||[]),ord=(S.orders||[]),opt=RAW.map(r=>`<option>${r[0]}</option>`).join('');
  return hd+`<div class="card"><div class="h">حدث جديد</div><label>السهم</label><select id="etk">${opt}</select><label>النوع</label><select id="ety">${EVT.map(x=>`<option>${x}</option>`).join('')}</select><div class="grid2"><div><label>التاريخ</label>${DATEIN('edt')}</div><div><label>المبلغ أو النسبة (اختياري)</label><input id="eam" type="number" step="any"></div></div><label>ملاحظة</label><input id="eno" type="text"><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="efl"> حدث غير مؤكد (يوقف القرار حتى يتأكد)</label><button id="eadd" style="margin-top:8px">إضافة</button><div id="emsg" class="mut" style="margin-top:6px"></div><div class="mut" style="margin-top:6px">الكوبون يظهر في الأحداث القادمة ويمنع شراء السهم قبله بأيام التوزيع. زيادة رأس المال والأسهم المجانية والتجزئة والدمج تمنع تقييم السهم بمضاعف القطاع ما لم تُدخل ربحية السهم بنفسك.</div></div>
@@ -4315,6 +4315,7 @@ function More(sub,c){const back=`<a class="back" href="#/more">‹ المزيد<
  if(sub=='data')return DataPage(c,back);
  if(!sub)return `<div class="hd"><div class="t">المزيد</div><div class="s">الأدوات الإدارية والتحليلية</div></div><div class="card up menu">${MOREITEMS.map(i=>`<a href="#/more/${i[0]}"><div class="grow"><b>${i[1]}</b><div class="mut">${i[2]}</div></div><span class="mut">‹</span></a>`).join('')}</div><div class="note">النسخة الثانية · بياناتك ومخزنة على جهازك فقط · الأسهم المقدّرة عليها علامة «تقدير»</div>${tabs('more')}`;
  const it=MOREITEMS.find(i=>i[0]==sub);if(!it)return More('');const hd=`<div class="hd" style="padding-bottom:20px">${back}<div class="t">${it[1]}</div></div>`;
+ if(sub=='dlog')return hd+DlogPage(c)+tabs('more');
  if(sub=='cash')return hd+cashLedgerCard()+tabs('more');
  if(sub=='issues')return IssuesPage(back);
  if(sub=='checks')return ChecksPage(hd);
@@ -4349,6 +4350,147 @@ function More(sub,c){const back=`<a class="back" href="#/more">‹ المزيد<
   <div class="card"><div class="h">الأوزان والعتبات</div><div class="mut" style="margin-bottom:6px">أوزان الدرجة الكلية (مجموعها 100): فني، مالي، جاذبية السعر، أمان.</div><div class="grid2">${[0,1,2,3].map(i=>`<div><label>${['فني','مالي','جاذبية السعر','أمان'][i]}</label><input type="number" data-wt="${i}" value="${CF.wt[i]}" style="direction:ltr"></div>`).join('')}</div>${[['recBuy','حد الشراء (الدرجة الكلية)'],['recReduce','حد التقليل'],['recSell','حد البيع'],['recPartial','حد جني الربح الجزئي (كسر)'],['boost','حد التعزيز تحت المتوسط (كسر)'],['minRR','أقل عائد/مخاطرة'],['zone','عرض منطقة الدخول (كسر)'],['priceLag','أقصى تأخر للأسعار (جلسات)'],['riskFloor','أدنى درجة أمان'],['swGap','أقل فرق درجة للبديل بالكاش'],['swMin','أقل فرق عائد للبديل (كسر)'],['reserve','احتياطي كاش (كسر)'],['rPerStock','مخاطرة السهم من المحفظة (كسر)'],['rTotal','مخاطرة المحفظة الكلية (كسر)'],['stockCap','أقصى وزن للسهم (كسر)'],['secCap','أقصى وزن للقطاع (كسر)']].map(([k,l])=>`<div class="row"><div class="grow">${l}</div><div style="width:100px"><input type="number" step="any" data-e="${k}" value="${CF.P[k]}"></div></div>`).join('')}<button id="eng0" style="margin-top:8px;background:var(--soft);color:var(--ink)">استعادة الافتراضي</button><div class="mut" style="margin-top:6px">تغيير هذه القيم يعيد حساب كل القرارات فورًا.</div></div>
 ${tabs('more')}`}
  return SignalsPage(hd,c)}
+/* ===== سجل القرارات =====
+   إلحاقي: كل بند بيتكتب مرة واحدة. تقييم المحرك وقت القرار بيتجمّد جوه البند (app/stop/snap)،
+   فأي ترقية للمحرك بعد كده مش بتغيّر قراءة قرار قديم. التصحيح (سبب أو ملاحظة) بيتسجل كـ rev
+   جوه البند، والبند الأصلي بيفضل زي ما هو. */
+const ENG_V='v1 · 2026-12-08';
+function engSig(){try{const P=(typeof CF!=='undefined'&&CF&&CF.P)?CF.P:{},c=cfg();
+ const s=[P.recBuy,P.recSell,P.recReduce,P.boost,P.recPartial,c.capStock,c.capSector,c.reinforcePct,c.partialPct,c.lockSessions].join('|');
+ let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return ENG_V+' · '+(h>>>0).toString(36)}catch(e){return ENG_V}}
+const DL_CATS=[['fund','أساسي'],['tech','فني'],['liq','سيولة'],['wt','أوزان']];
+const DL_REASONS={
+ fund:[['value_gap','السعر أقل من القيمة العادلة بهامش الأمان'],['profit_fall','تراجع الأرباح'],['div_cut','خفض التوزيع'],['debt_double','الدين اتضاعف'],['quality_ok','الأساسيات سليمة'],['none','مفيش سبب أساسي']],
+ tech:[['zone','السعر جوه منطقة الدخول أو التعزيز'],['support','وصول لدعم قوي بعدد اللمسات'],['break','كسر مؤكد تحت الدعم'],['trend_up','الاتجاه صاعد'],['trend_down','الاتجاه ضعيف'],['none','مفيش سبب فني']],
+ liq:[['cash_free','كاش حر متاح'],['cash_low','الكاش مش كفاية'],['min_trade','الحجم أقل من الحد الأدنى'],['none','مفيش أثر سيولة']],
+ wt:[['cap_stock','سقف السهم'],['cap_sector','سقف القطاع'],['rebal','إعادة توازن'],['none','مفيش أثر وزن']]};
+const dlCatLab=k=>{const r=DL_CATS.find(x=>x[0]==k);return r?r[1]:k};
+const dlReasonLab=(cat,code)=>{const l=(DL_REASONS[cat]||[]).find(x=>x[0]==code);return l?l[1]:(code||'')};
+function dlDerive(tk,dec){
+ let f=null;try{f=addFund(tk)}catch(e){}
+ const b=(f&&f.state==='failed'&&f.breaks)?f.breaks.join(' · '):'';
+ if(b&&/بيع|تقليل/.test(dec||'')){let code='quality_ok';if(/دين/.test(b))code='debt_double';else if(/توزيع/.test(b))code='div_cut';else if(/أرباح|ربح|صافي/.test(b))code='profit_fall';return {cat:'fund',reason:code}}
+ const x=(getRC()||{})[tk]||{},c=cfg(),cap=(typeof stockCapPct==='function')?stockCapPct(tk):c.capStock;
+ if(dec=='بيع'||dec=='تقليل'){
+  if(x.rein&&x.rein.state==='broken')return {cat:'tech',reason:'break'};
+  if(x.lv&&isN(x.lv.BB)&&x.lv.BB*100>cap)return {cat:'wt',reason:'cap_stock'};
+  return {cat:'tech',reason:'trend_down'};
+ }
+ if(dec=='شراء'||dec=='تعزيز'){
+  const z=x.rein;
+  if(z&&z.state==='zone')return {cat:'tech',reason:'zone'};
+  if(z&&z.sup&&z.sup.level!=null)return {cat:'tech',reason:'support'};
+  if(x.val&&x.val.L!=null&&px(tk)<x.val.L)return {cat:'fund',reason:'value_gap'};
+  let cash=0;try{cash=cashBalance()}catch(e){}
+  if(cash<1000)return {cat:'liq',reason:'cash_low'};
+  return {cat:'tech',reason:'trend_up'};
+ }
+ if(dec=='انتظار'){let cash=0;try{cash=cashBalance()}catch(e){}return cash<1000?{cat:'liq',reason:'cash_low'}:{cat:'tech',reason:'none'}}
+ if(dec=='احتفاظ'){let cash=0;try{cash=cashBalance()}catch(e){}return cash<1000?{cat:'liq',reason:'cash_low'}:{cat:'tech',reason:'none'}}
+ return {cat:'tech',reason:'none'};
+}
+function dlSnap(tk){
+ const p=position(tk),x=(getRC()||{})[tk]||{},pr=px(tk);
+ let sig=null,st=null,T=null,cash=0;
+ try{sig=signalOf(tk)}catch(e){}
+ try{const z=stopStatus(tk);if(z&&z.owned){const k=(z.state&&z.state!=='none')?z.state:'ok';st={state:k,label:(k!=='ok'&&z.label)?z.label:'سليم',sp:isN(z.stop)?z.stop:null,close:isN(z.close)?z.close:null,gap:isN(z.gapPct)?+z.gapPct.toFixed(1):null}}}catch(e){}
+ try{T=totals()}catch(e){}
+ try{cash=cashBalance()}catch(e){}
+ return {app:{dec:x.dec||null,sig:sig?sig.sig:null,conf:sig?sig.conf:null,one:(sig&&sig.why&&sig.why[0])?String(sig.why[0]).slice(0,260):''},
+  stop:st,
+  snap:{px:pr,avg:p?+p.avg.toFixed(4):null,q:p?p.q:null,w:(p&&T&&T.total>0)?p.mv/T.total:null,
+   plPct:p?+p.plNetPct.toFixed(2):null,fv:(x.val&&x.val.L!=null)?x.val.L:null,score:isN(x.J)?Math.round(x.J):null,
+   cash:+(cash||0).toFixed(2),total:T?+T.total.toFixed(2):null}};
+}
+function dlogAdd(o){
+ S.dlog=S.dlog||[];
+ const sn=dlSnap(o.tk);
+ const dr=(o.cat&&o.reason)?{cat:o.cat,reason:o.reason}:dlDerive(o.tk,(o.user&&o.user.dec)?o.user.dec:(sn.app.dec||''));
+ const e={id:'dl'+(S.dlog.length+1)+'-'+Date.now().toString(36),at:new Date().toISOString(),d:o.d||iso(TODAY),tk:o.tk,
+  kind:o.kind,cat:dr.cat,reason:dr.reason,app:sn.app,stop:sn.stop,snap:sn.snap,eng:engSig(),
+  user:o.user,costs:o.costs||null,net:(o.net!=null?o.net:null),exec:o.exec||null,note:o.note||'',rev:[]};
+ S.dlog.push(e);return e;
+}
+function dlogTrade(tk,kind,qty,pxv,dt){
+ const g=qty*pxv,bc=(kind==='sell')?sellCosts(g):buyCosts(g);
+ const e=dlogAdd({tk,kind:kind,d:dt,user:{dec:(kind==='add'?'تعزيز':(kind==='sell'?'بيع':'شراء')),qty:qty,px:pxv},
+  costs:{comm:+bc.comm.toFixed(2),stamp:+bc.stamp.toFixed(2),total:+(bc.comm+bc.stamp).toFixed(2)},
+  net:+((kind==='sell')?(g-bc.comm-bc.stamp):(g+bc.comm+bc.stamp)).toFixed(2),
+  exec:{status:'executed',qty:qty,px:pxv,d:dt}});
+ save();return e;
+}
+function dlEff(e){const r=((e&&e.rev)||[]).filter(x=>x.f==='reason').slice(-1)[0];return r?{cat:r.cat,reason:r.reason}:{cat:e.cat,reason:e.reason}}
+function dlOutcome(e){
+ const px0=(e.user&&isN(e.user.px))?e.user.px:((e.snap&&isN(e.snap.px))?e.snap.px:null);
+ if(!px0)return null;const now=px(e.tk);if(!isN(now))return null;
+ const mv=now/px0-1,dir=(e.kind==='sell'||e.kind==='trim')?-1:1;
+ return {mv:mv,good:mv*dir};
+}
+function dlMatch(e){
+ const a=(e.app&&e.app.dec)?e.app.dec:'',u=(e.user&&e.user.dec)?e.user.dec:'';
+ const fam=d=>/بيع|تقليل/.test(d)?'sell':/شراء|تعزيز/.test(d)?'buy':/احتفاظ|انتظار/.test(d)?'hold':'other';
+ if(!a||!u)return 'unknown';
+ return fam(a)===fam(u)?'match':'override';
+}
+function dlStats(){
+ const all=S.dlog||[],out={n:all.length,match:0,override:0,by:{}};
+ DL_CATS.forEach(([k])=>{out.by[k]={n:0,match:0,sum:0,cnt:0}});
+ all.forEach(e=>{const m=dlMatch(e),c=dlEff(e).cat,b=out.by[c]||(out.by[c]={n:0,match:0,sum:0,cnt:0});
+  b.n++;if(m=='match'){out.match++;b.match++}else if(m=='override')out.override++;
+  const o=dlOutcome(e);if(o&&isFinite(o.good)){b.sum+=o.good;b.cnt++}});
+ return out;
+}
+function dlogEntry(e){
+ const c=dlEff(e),o=dlOutcome(e),m=dlMatch(e);
+ const appChip=(e.app&&e.app.dec)?`<span class="chip" style="background:var(--soft);color:var(--ink)">المحرك: ${e.app.dec}</span>`:'';
+ const uChip=(e.user&&e.user.dec)?`<span class="chip" style="background:var(--acc);color:var(--onacc)">انت: ${e.user.dec}</span>`:'';
+ const mChip=m=='match'?'<span class="chip" style="background:var(--g);color:#fff">متطابق</span>':(m=='override'?'<span class="chip" style="background:var(--or);color:#fff">مخالف للمحرك</span>':'');
+ const engChip=(e.eng!==engSig())?'<span class="chip" style="background:var(--soft);color:var(--ink)" title="القرار اتاخد بإصدار محرك أقدم، وتقييمه متجمّد زي ما هو">إصدار أقدم</span>':'';
+ const px0=(e.user&&isN(e.user.px))?e.user.px:(e.snap?e.snap.px:null);
+ const qtyTxt=(e.user&&isN(e.user.qty))?L(fmt(e.user.qty,0))+' سهم × ':'';
+ const cost=e.costs&&isN(e.costs.total)?` · تكاليف ${L(fmt(e.costs.total,2))}`:'';
+ const stopTxt=e.stop?` · الوقف ${L(fmt(e.stop.sp))} (${e.stop.label||e.stop.state}${e.stop.gap!=null?' '+L(fmt(e.stop.gap,1))+'%':''})`:' · مفيش وقف مسجل';
+ const numTxt=e.snap?((e.snap.avg!=null?' · متوسط '+L(fmt(e.snap.avg)):'')+(e.snap.score!=null?' · درجة '+L(fmt(e.snap.score,0)):'')+(e.snap.fv!=null?' · عادلة '+L(fmt(e.snap.fv)):'')):'';
+ const outTxt=o?`<div class="mut" style="font-size:11.5px;margin-top:2px">السهم من تاريخ القرار: <b class="${o.good>=0?'g':'r'}">${L(pct(o.mv*100,1))}</b>${(e.kind==='sell'||e.kind==='trim')?' (البيع كان '+(o.good>=0?'في محله':'مبكر')+')':''}</div>`:'';
+ const whyTxt=(e.app&&e.app.one)?`<div class="mut" style="font-size:11px;line-height:1.5;margin-top:2px">${e.app.one}</div>`:'';
+ const noteTxt=e.note?`<div class="mut" style="font-size:11px;margin-top:2px">ملاحظة: ${e.note}</div>`:'';
+ return `<div class="row" style="display:block">
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b>${e.tk}</b>${appChip}${uChip}${mChip}${engChip}<span class="mut" style="font-size:11px">${L(DMY(e.d))}</span></div>
+  <div class="mut" style="font-size:11.5px;margin-top:3px">${dlCatLab(c.cat)} · ${dlReasonLab(c.cat,c.reason)} · ${qtyTxt}${px0!=null?L(fmt(px0)):''}${cost}${stopTxt}${numTxt}</div>
+  ${outTxt}${whyTxt}${noteTxt}
+  <div class="mut" style="font-size:10px;margin-top:3px">محرك ${e.eng} · ${e.id}${(e.rev||[]).length?' · '+e.rev.length+' تصحيح':''}</div>
+ </div>`;
+}
+function DlogPage(cat){
+ const all=(S.dlog||[]).slice().reverse(),st=dlStats();
+ const rows=cat?all.filter(e=>dlEff(e).cat==cat):all;
+ const cnt=k=>(S.dlog||[]).filter(e=>dlEff(e).cat==k).length;
+ const chips=[['','الكل'],...DL_CATS].map(([k,t])=>`<a href="#/more/dlog${k?'/'+k:''}" class="chip" style="text-decoration:none;background:${((!cat&&!k)||cat===k)?'var(--acc)':'var(--soft)'};color:${((!cat&&!k)||cat===k)?'var(--onacc)':'var(--ink)'}">${t}${k?' '+L(fmt(cnt(k),0)):''}</a>`).join(' ');
+ const hdRow='<div class="row" style="border-bottom:1px solid var(--line)"><div class="grow mut" style="font-size:11px">النوع</div><div style="width:40px;text-align:left;font-size:11px" class="mut">عدد</div><div style="width:66px;text-align:left;font-size:11px" class="mut">اتفاق</div><div style="width:70px;text-align:left;font-size:11px" class="mut">النتيجة</div></div>';
+ const byRow=DL_CATS.map(([k,t])=>{const b=st.by[k]||{n:0,match:0,sum:0,cnt:0};
+  return `<div class="row"><div class="grow">${t}</div><div style="width:40px;text-align:left">${L(fmt(b.n,0))}</div><div style="width:66px;text-align:left" class="mut">${b.n?Math.round(b.match/b.n*100)+'%':'—'}</div><div style="width:70px;text-align:left" class="mut">${b.cnt?L(pct(b.sum/b.cnt*100,1)):'—'}</div></div>`}).join('');
+ const agree=st.n?Math.round(st.match/st.n*100):0;
+ const list=rows.length?rows.map(dlogEntry).join(''):'<div class="mut" style="padding:10px 0;font-size:12px">لسه مفيش قرارات مسجلة. أي شراء أو بيع بتسجله من «تحديث البيانات» بيتكتب هنا تلقائيًا.</div>';
+ const tkOpts=Object.keys(ST).sort().map(t=>`<option>${t}</option>`).join('');
+ const decOpts=['شراء','تعزيز','احتفاظ','انتظار','تقليل','بيع'].map(d=>`<option>${d}</option>`).join('');
+ const reasonOpts=DL_CATS.map(([k,t])=>`<optgroup label="${t}">${DL_REASONS[k].map(([c,l])=>`<option value="${k}|${c}">${l}</option>`).join('')}</optgroup>`).join('');
+ return `<div class="card"><div class="h">الملخص</div>
+   <div class="mut" style="font-size:11.5px;line-height:1.5">${L(fmt(st.n,0))} قرار · ${agree}% متطابق مع المحرك · ${L(fmt(st.override,0))} مخالف. العمود الأخير متوسط حركة السهم بعد القرار (وللبيع بالنفع).</div>
+   ${hdRow}${byRow}</div>
+  <div class="card"><div class="h">سجل القرارات</div><div class="mut" style="font-size:10.5px;margin-bottom:6px">المحرك الحالي: ${engSig()} · البنود القديمة محفوظة بتقييمها وإصدارها وقت القرار</div><div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap">${chips}</div>${list}</div>
+  <div class="card"><div class="h">تسجيل قرار بدون تنفيذ</div>
+   <div class="mut" style="font-size:11px;line-height:1.5;margin-bottom:8px">لو المحرك قال حاجة وانت عملت غيرها (أو ما عملتش حاجة)، سجّلها هنا. البند بياخد تقييم المحرك ووقف اليوم زي ما هما، والسبب من القائمة المقفولة.</div>
+   <div class="grid2"><div><label>السهم</label><select id="dl_tk">${tkOpts}</select></div><div><label>قرارك</label><select id="dl_dec">${decOpts}</select></div></div>
+   <label>السبب</label><select id="dl_rs">${reasonOpts}</select>
+   <label>ملاحظة (اختياري)</label><input id="dl_nt" placeholder="مثال: مش مرتاح للحجم">
+   <button class="btn" id="dl_sv">تسجيل القرار</button><div id="dl_msg" class="mut" style="font-size:11px;margin-top:4px"></div>
+  </div>`;
+}
+function wireDlog(){const b=$('#dl_sv');if(!b)return;
+ b.onclick=()=>{const tk=$('#dl_tk').value,dec=$('#dl_dec').value,rs=String($('#dl_rs').value||'').split('|'),nt=String($('#dl_nt').value||'').trim();
+  const e=dlogAdd({tk:tk,kind:'manual',cat:rs[0],reason:rs[1],user:{dec:dec,qty:null,px:px(tk)},note:nt,exec:{status:'none'}});
+  save();$('#dl_msg').innerHTML='<b class="g">اتسجل: '+e.id+'</b>';setTimeout(()=>{try{route()}catch(e){}},500)}};
+
 /* ====== التوجيه ====== */
 // كل حقل تاريخ بيتكتب يوم/شهر/سنة، وتحته سطر بيأكد التاريخ اللي اتقرأ قبل الحفظ
 function wireDateEcho(){['tdt','dd','cd','ca_d','hd','edt','finDate','dspd'].forEach(id=>{
@@ -4374,6 +4516,7 @@ function wire(a,b,c){
  const bk=$('#brokerok');if(bk)bk.onclick=()=>{S.brokerNotice=0;save();route()};
  if(a=='more'&&b=='events')wireEvents();
  if(a=='more'&&b=='data')wireData(c);
+ if(a=='more'&&b=='dlog')wireDlog();
  if(!a||a=='home')wireHome();
  const fb=$('#fb');if(fb)fb.onclick=()=>{window.__fo=!window.__fo;$('#fp').hidden=!window.__fo};
  if($('#cmpA')){const fc=()=>{window.__cmp=[$('#cmpA').value,$('#cmpB').value];$('#cmpr').innerHTML=cmpCard(window.__cmp[0],window.__cmp[1])};$('#cmpA').onchange=fc;$('#cmpB').onchange=fc}
@@ -4396,11 +4539,11 @@ function wire(a,b,c){
  if($('#svt'))$('#svt').onclick=()=>{const tk=$('#tk').value,ty=$('#ty').value,qty=+$('#qty').value,prc=+$('#prc').value,dt=dVal('tdt');if(!qty||!prc){m.textContent='اكتب الكمية والسعر';return}if(!dt){m.textContent='اكتب التاريخ بصيغة يوم/شهر/سنة';return}
   if(ty=='شراء'){const fee=+($('#fee')?$('#fee').value:0);const z0=(typeof stopSet=='function')?stopSet(tk):null,x0=getRC()[tk];
    const stop0=z0&&isN(z0.effective)?z0.effective:null,tgt0=z0&&isN(z0.target)?z0.target:null,rr0=(stop0!=null&&tgt0!=null&&prc>stop0)?(tgt0-prc)/(prc-stop0):null;
-   S.lots.push(Object.assign({id:S.nextId++,tk,date:dt,qty,price:prc,rem:qty},fee>0?{fee}:{},{stop0,rr0}));save();m.innerHTML='<b class="g">تم تسجيل الدفعة.</b> يُحسب قفلها من تاريخ الشراء.'}
+   const _had=!!position(tk);S.lots.push(Object.assign({id:S.nextId++,tk,date:dt,qty,price:prc,rem:qty},fee>0?{fee}:{},{stop0,rr0}));try{dlogTrade(tk,_had?'add':'buy',qty,prc,dt)}catch(e){}save();m.innerHTML='<b class="g">تم تسجيل الدفعة.</b> يُحسب قفلها من تاريخ الشراء.'}
   else{const ls=S.lots.filter(l=>l.tk==tk&&l.rem>0).sort((x,y)=>x.date.localeCompare(y.date));let need=qty;const avail=ls.filter(lotSellable).reduce((s,l)=>s+l.rem,0);
    if(avail<qty){m.innerHTML=`<b class="r">مرفوض:</b> المتاح للبيع ${avail} سهم فقط (باقي الدفعات مقفولة).`;return}
    let cost=0;for(const l of ls){if(!need)break;if(!lotSellable(l))continue;const t=Math.min(need,l.rem);l.rem-=t;need-=t;cost+=t*lotCost(l)}
-   const g=qty*prc,sc=sellCosts(g);S.sells=S.sells||[];S.sells.push({tk,date:dt,qty,price:prc,net:g-sc.comm-sc.stamp,pl:g-sc.comm-sc.stamp-cost});save();try{readyCommit()}catch(e){}m.innerHTML='<b class="g">تم تسجيل البيع (من أقدم الدفعات المفتوحة FIFO).</b>'}};
+   const g=qty*prc,sc=sellCosts(g);S.sells=S.sells||[];S.sells.push({tk,date:dt,qty,price:prc,net:g-sc.comm-sc.stamp,pl:g-sc.comm-sc.stamp-cost});try{dlogTrade(tk,'sell',qty,prc,dt)}catch(e){}save();try{readyCommit()}catch(e){}m.innerHTML='<b class="g">تم تسجيل البيع (من أقدم الدفعات المفتوحة FIFO).</b>'}};
  if($('#svc'))$('#svc').onclick=()=>{const a=+$('#ca').value;if(!a)return;S.cash.push({date:dVal('cd'),type:$('#ct').value,amt:a});save();$('#ca').value='';alert('تم التسجيل')};
  if($('#exp'))$('#exp').onclick=()=>{S.lastExport=iso(TODAY);save();const bl=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),u=URL.createObjectURL(bl),el=document.createElement('a');el.href=u;el.download='egx-backup-'+iso(TODAY)+'.json';el.click()};
  if($('#imp'))$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!Array.isArray(o.lots)||!o.settings||typeof o.settings!='object')throw 0;S=Object.assign(DEFAULTS(),o);save();m.innerHTML='<b class="g">تم الاستيراد ('+S.lots.length+' صفقة). جاري إعادة التحميل...</b>';setTimeout(()=>location.reload(),900)}catch(x){m.innerHTML='<b class="r">ملف غير صالح.</b>'}})};
