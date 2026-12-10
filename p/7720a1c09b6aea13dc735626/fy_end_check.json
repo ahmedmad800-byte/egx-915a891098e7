@@ -1,0 +1,309 @@
+{
+ "at": "2026-12-09",
+ "rule": "نقطة هبوط التراكمي = رأس السنة المالية. مفيش هبوط ⇒ التراكمي مش على سنة مالية.",
+ "tickers": {
+  "__meta__": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": null,
+   "stored_source": "",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "ADIB": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "AMIA": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "AMOC": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "إفصاح AMOC: ميزان 31/12/2025 ص6 وقائمة دخل يناير–سبتمبر ص8",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "ARCC": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "BONY": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "CIRA": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 8,
+   "stored_source": "من الإفصاح — سنة CIRA المالية تنتهي 31 أغسطس؛ تواريخ مبرشر مزحزحة شهر",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "CLHO": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "CPCI": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 6,
+   "stored_source": "memory: egx-watchlist (June for CPCI, AMOC, MILS, EGAL; CIRA August)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "EFID": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "EFIH": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "EGAL": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 6,
+   "stored_source": "memory: egx-watchlist (June for CPCI, AMOC, MILS, EGAL; CIRA August)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "ETEL": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "FAIT": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "ISPH": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "JUFO": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "LCSW": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "MCQE": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "MFPC": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "MILS": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 6,
+   "stored_source": "memory: egx-watchlist (June for CPCI, AMOC, MILS, EGAL; CIRA August)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "MPCI": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 6,
+   "stored_source": "عمود المقارن 30/6/2024 في قائمة المركز المالي — السنة 1 يوليو–30 يونيو",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "MTIE": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "OLFI": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "ORAS": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "ORWE": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "PHDC": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "POUL": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "RACC": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "RMDA": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "SAUD": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "SWDY": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "TMGH": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  },
+  "VLMRA": {
+   "strength": null,
+   "inferred_fy_end_month": null,
+   "stored_fy_end_month": 12,
+   "stored_source": "assumed December (not confirmed from a filing)",
+   "class": "no_cumulative_series",
+   "resets": [],
+   "resets_count": 0
+  }
+ },
+ "counts": {
+  "no_cumulative_series": 33
+ },
+ "strength": {
+  "null": 33
+ }
+}

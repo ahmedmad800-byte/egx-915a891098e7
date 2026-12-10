@@ -1,0 +1,311 @@
+{
+ "at": "2026-12-09",
+ "count": 38,
+ "source": "quarterly_series_canonical sha256 b1b60e5120bba8d8",
+ "rule": "الصف غير الصالح ميدخلش أي حساب؛ والسهم يفضل شغال بصفوفه السليمة.",
+ "requests": [
+  {
+   "ticker": "AMIA",
+   "period_end": "2019-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: gross profit greater than revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "AMIA",
+   "period_end": "2026-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: cumulative fell below the prior cumulative; derived revenue and operating profit are negative",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "AMOC",
+   "period_end": "2026-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: the column Mubasher shows as 2026-06-30 / 2Q carries the abbreviated interim income statement for the six months 1 July 2025 to 31 December 2025 (comparative six months 1 July 2024 to 31 December 2024); it is a 6-month cumulative not a 3-month quarter and it sits about two periods after its own period end. Printed: revenue 20,735,725,812 / cost of sales 19,461,550,746 / gross 1,274,175,066 / operating 486,028,457 / net after tax 656,428,711 / owners' share 625,940,461 / NCI 30,488,250 / EPS 0.48. Unit EGP absolute (Mubasher millions). Not usable as a quarter; AMOC has no 3-month data after 2025-06-30.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "BONY",
+   "period_end": "2025-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-07-01 to 2025-12-31 (6 months) between the cumulative anchor 379.27 at 2025-06-30 and 1235.54 at 2025-12-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "CIRA",
+   "period_end": "2025-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: the filing column is the 9 months ended 31 May 2025, not a September quarter",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "CIRA",
+   "period_end": "2025-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: derived from the mis-dated column",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "CIRA",
+   "period_end": "2026-03-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: derived from the mis-dated column",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "CIRA",
+   "period_end": "2026-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: derived from the mis-dated column",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "CPCI",
+   "period_end": "2023-03-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2022-10-01 to 2023-03-31 (6 months) between the cumulative anchor 252.10 at 2022-09-30 and 917.65 at 2023-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "CPCI",
+   "period_end": "2024-03-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2023-10-01 to 2024-03-31 (6 months) between the cumulative anchor 335.32 at 2023-09-30 and 1380.43 at 2024-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "CPCI",
+   "period_end": "2025-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-01-01 to 2025-06-30 (6 months) between the cumulative anchor 1053.75 at 2024-12-31 and 3133.09 at 2025-06-30. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "EGAL",
+   "period_end": "2023-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: 3-month figure derived from fiscal-year cumulatives (Jul-Jun); no printed check yet for this column.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "EGAL",
+   "period_end": "2023-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: The 2023-09-30 column carries cumulative_to 59,980.27 with a fresh-year base (Q1 of FY2023/24), and the next column 2023-12-31 carries 13,386.62 for the same fiscal year, so the cumulative goes backwards by 46,593.65. One of the two cells is wrong in Mubasher feed; the printed statements are needed to say which. Unusable until then.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "EGAL",
+   "period_end": "2023-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Negative residual: FY2023/24 six-month cumulative 13,386.62 minus the previous column 59,980.27. Unusable for the same reason as 2023-09-30: the two cumulative cells contradict each other.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "EGAL",
+   "period_end": "2024-03-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2023-12-31 column, whose cumulative cell is invalid, so this residual inherits the error (9074.07).",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "FAIT",
+   "period_end": "2018-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "MFPC",
+   "period_end": "2020-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "MFPC",
+   "period_end": "2023-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "MILS",
+   "period_end": "2026-03-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-10-01 to 2026-03-31 (6 months) between the cumulative anchor 218.18 at 2025-09-30 and 1079.36 at 2026-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "MPCI",
+   "period_end": "2017-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "MPCI",
+   "period_end": "2026-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: CORRECTION: the attached filing 0C8409A7 (Memphis Pharmaceuticals) is a six-month statement for 1 July to 31 December 2025 and its figures do NOT match this column (printed net profit 281,777,814 against Mubasher's 479.96), so the PDF is a two-period-offset attachment and not the source of the column. The column's own arithmetic shows a TWELVE-MONTH year: 1,705.93 - 497.89 (Sep-25) - 457.63 (Dec-25) = 750.41, and StockAnalysis shows 375.20 for both Mar-26 and Jun-26 = 750.40. So the column is the full year Jul-2025 to Jun-2026 (MPCI's year ends 30 June), not a quarter. Its 479.96 net is the twelve-month net. row_usable=no as a quarter; keep the annual figure separately.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "MTIE",
+   "period_end": "2024-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "MTIE",
+   "period_end": "2024-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2024-09-30 column, whose cumulative cell is invalid, so this residual inherits the error (11540.12).",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "ORAS",
+   "period_end": "2024-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2024-07-01 to 2024-12-31 (6 months) between the cumulative anchor 1477.40 at 2024-06-30 and 4732.30 at 2024-12-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "ORWE",
+   "period_end": "2020-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "SWDY",
+   "period_end": "2025-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "SWDY",
+   "period_end": "2025-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2025-06-30 column, whose cumulative cell is invalid, so this residual inherits the error (199208.24).",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2016-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2016-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2016-06-30 column, whose cumulative cell is invalid, so this residual inherits the error (183.74).",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2020-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2020-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2021-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2021-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: gross profit greater than revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2022-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2022-12-31",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2022-09-30 column, whose cumulative cell is invalid, so this residual inherits the error (792.5).",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2024-06-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: negative revenue",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "VLMRA",
+   "period_end": "2024-09-30",
+   "kind": "row_unusable",
+   "reason_class": "row_unusable: Derived from the 2024-06-30 column, whose cumulative cell is invalid, so this residual inherits the error (33.53).",
+   "ask": "الرقم الصحيح للربع من الإفصاح المنشور، وطول الفترة الفعلي",
+   "priority": 0
+  },
+  {
+   "ticker": "BONY",
+   "kind": "ttm_unavailable",
+   "reason_class": "unavailable: مفيش 4 أرباع متجاورة صالحة",
+   "ask": "الأرباع الناقصة أو غير الصالحة عشان TTM يتحسب على نافذة 12 شهر سليمة",
+   "priority": 1
+  }
+ ]
+}

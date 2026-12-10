@@ -1,0 +1,184 @@
+{
+ "rule": "المجمل الداخلي = مجمل مبرشر − الإهلاك (ف1-ف3) · ف4 = السنوي − (ف1+ف2+ف3) · البنوك غير منطبق",
+ "tickers": {
+  "SAUD": {
+   "na": true,
+   "why": "بنك — مفيش تكلفة مبيعات ولا مجمل"
+  },
+  "PHDC": {
+   "na": false,
+   "years": {}
+  },
+  "CLHO": {
+   "na": false,
+   "years": {}
+  },
+  "CIRA": {
+   "na": false,
+   "years": {}
+  },
+  "ISPH": {
+   "na": false,
+   "years": {}
+  },
+  "POUL": {
+   "na": false,
+   "years": {}
+  },
+  "ADIB": {
+   "na": true,
+   "why": "بنك — مفيش تكلفة مبيعات ولا مجمل"
+  },
+  "JUFO": {
+   "na": false,
+   "years": {}
+  },
+  "AMIA": {
+   "na": false,
+   "years": {}
+  },
+  "AMOC": {
+   "na": false,
+   "years": {}
+  },
+  "ARCC": {
+   "na": false,
+   "years": {}
+  },
+  "BONY": {
+   "na": false,
+   "years": {}
+  },
+  "CPCI": {
+   "na": false,
+   "years": {}
+  },
+  "EFID": {
+   "na": false,
+   "years": {}
+  },
+  "EFIH": {
+   "na": false,
+   "years": {}
+  },
+  "EGAL": {
+   "na": false,
+   "years": {}
+  },
+  "ETEL": {
+   "na": false,
+   "years": {}
+  },
+  "FAIT": {
+   "na": true,
+   "why": "بنك — مفيش تكلفة مبيعات ولا مجمل"
+  },
+  "LCSW": {
+   "na": false,
+   "years": {}
+  },
+  "MFPC": {
+   "na": false,
+   "years": {}
+  },
+  "MILS": {
+   "na": false,
+   "years": {}
+  },
+  "MTIE": {
+   "na": false,
+   "years": {}
+  },
+  "OLFI": {
+   "na": false,
+   "years": {}
+  },
+  "ORAS": {
+   "na": false,
+   "years": {}
+  },
+  "ORWE": {
+   "na": false,
+   "years": {
+    "2025": {
+     "state": "ok",
+     "quarters": {
+      "2025-03-31": {
+       "state": "needs_disclosure",
+       "why": "null"
+      },
+      "2025-06-30": {
+       "state": "needs_disclosure",
+       "why": "null"
+      },
+      "2025-09-30": {
+       "state": "needs_disclosure",
+       "why": "null"
+      },
+      "2025-12-31": {
+       "gross_adj": 3350.27,
+       "derived_from": "annual",
+       "annual_adj": 3350.27,
+       "first3": 0,
+       "mubasher_q4": 1015.02
+      }
+     },
+     "sign_flipped": []
+    },
+    "2024": {
+     "state": "ok",
+     "quarters": {
+      "2024-03-31": {
+       "state": "needs_disclosure",
+       "why": "null"
+      },
+      "2024-06-30": {
+       "state": "needs_disclosure",
+       "why": "null"
+      },
+      "2024-09-30": {
+       "state": "needs_disclosure",
+       "why": "null"
+      },
+      "2024-12-31": {
+       "gross_adj": 3103.17,
+       "derived_from": "annual",
+       "annual_adj": 3103.17,
+       "first3": 0,
+       "mubasher_q4": 852.26
+      }
+     },
+     "sign_flipped": []
+    }
+   }
+  },
+  "MCQE": {
+   "na": false,
+   "years": {}
+  },
+  "MPCI": {
+   "na": false,
+   "years": {}
+  },
+  "RACC": {
+   "na": false,
+   "years": {}
+  },
+  "RMDA": {
+   "na": false,
+   "years": {}
+  },
+  "SWDY": {
+   "na": false,
+   "years": {}
+  },
+  "TMGH": {
+   "na": false,
+   "years": {}
+  },
+  "VLMRA": {
+   "na": false,
+   "years": {}
+  }
+ }
+}

@@ -1,0 +1,279 @@
+{
+ "source": "إفصاح ADIB المجمع Q3-2026، قائمة الدخل ص4 (القيم بألف جنيه)",
+ "url": "https://www.adib.eg/media/102269/ADIBConsalidatedQ32026-English.pdf",
+ "at": "2026-12-09",
+ "rule": "PPOP = صافي دخل العائد + صافي الأتعاب − المصروفات التشغيلية (إدارية + تشغيلية أخرى)، قبل المخصصات. cost-to-income = المصروفات التشغيلية ÷ (صافي دخل العائد + صافي الأتعاب).",
+ "tickers": {
+  "ADIB": {
+   "basis": "consolidated",
+   "periods": {
+    "9M_26": {
+     "label": "9M 2026 (Jan-Sep)",
+     "net_funds": 18833557.0,
+     "net_fees": 2397220.0,
+     "admin": 3430914.0,
+     "other_opex": 1811624.0,
+     "opex": 5242538.0,
+     "ppop": 15988239.0,
+     "ci_pct": 24.7,
+     "ecl": 486972.0,
+     "unit": "EGP thousands",
+     "source": "printed: ADIB Q3-2026 consolidated income statement p.4",
+     "other_provisions": 830000.0,
+     "provisions_total": 1316972,
+     "ppop_before_other_prov": 16818300,
+     "ci_pct_before_other_prov": 20.8,
+     "ci_pct_no_other": 24.7,
+     "nii_m": 18833.557,
+     "fees_m": 2397.22,
+     "opex_m": 5242.538,
+     "nim_pct": 5.18,
+     "roae_pct": 28.21,
+     "roaa_pct": 2.91,
+     "ratios_state": "قيد الاستكمال",
+     "ratios_why": "صفحات المركز المالي في إفصاح Q3-2026 صور مش مقروءة — الأرصدة مش مقروءة، فالنسب مش محسوبة ومش مخمّنة",
+     "ratio_period": "9m",
+     "nim_annual_pct": 6.91,
+     "roae_annual_pct": 37.62,
+     "roaa_annual_pct": 3.88,
+     "annual_note": "سنوي مُسنّى من 9 شهور (×4/3) — مش رقم مطبوع كسنة كاملة",
+     "ppop_incl_other_m": 17004.8,
+     "other_op_income_m": 1016.561,
+     "pretax_m": 16517.828,
+     "ecl_m": 486.972,
+     "ppop_identity": "PPOP = ربح قبل الضريبة + اضمحلال = 16,517.828 + 486.972 = 17,004.800 (مطابق بالقرش)"
+    },
+    "9M_25": {
+     "label": "9M 2025 (comparative)",
+     "net_funds": 14772199.0,
+     "net_fees": 2047939.0,
+     "admin": 2435070.0,
+     "other_opex": 779102.0,
+     "opex": 3214172.0,
+     "ppop": 13605966.0,
+     "ci_pct": 19.1,
+     "ecl": 1326630.0,
+     "unit": "EGP thousands",
+     "source": "printed comparative column, same page",
+     "other_provisions": 28500.0,
+     "provisions_total": 1355130,
+     "ppop_before_other_prov": 13634500,
+     "ci_pct_before_other_prov": 18.9,
+     "net_income": 9443214,
+     "ci_pct_no_other": 19.1,
+     "nii_m": 14772.199,
+     "fees_m": 2047.939,
+     "opex_m": 3214.172
+    },
+    "Q3_26": {
+     "label": "Q3 2026 (Jul-Sep)",
+     "net_funds": 6579616.0,
+     "net_fees": 880661.0,
+     "admin": 1191911.0,
+     "other_opex": 295982.0,
+     "opex": 1487893.0,
+     "ppop": 5972384.0,
+     "ci_pct": 19.9,
+     "ecl": 484796.0,
+     "unit": "EGP thousands",
+     "source": "printed 3-month column, same page"
+    },
+    "Q3_25": {
+     "label": "Q3 2025 (comparative)",
+     "net_funds": 5210786.0,
+     "net_fees": 684471.0,
+     "admin": 873460.0,
+     "other_opex": 37387.0,
+     "opex": 910847.0,
+     "ppop": 4984410.0,
+     "ci_pct": 15.5,
+     "ecl": 594437.0,
+     "unit": "EGP thousands",
+     "source": "printed 3-month comparative, same page"
+    },
+    "note": "الـC/I بتشمل «مصروفات تشغيلية أخرى» زادت 133% (779.1 → 1,811.6 مليون) — ممكن تكون غير متكررة؛ لحد ما الإيضاح 10 يتقري، النسبة تتعرض كـ«تشمل بنودًا غير مفسرة» مش ككفاءة تشغيل.",
+    "flag": {
+     "why": "نمو صافي الربح مدفوع بانخفاض المخصصات: الاضمحلال 1,326.6 → 487.0 مليون (−63%)، ونمو PPOP +17.5% أقل من نمو الصافي. جزء كبير من نمو الربح مش من تحسن التشغيل.",
+     "at": "2026-12-09"
+    },
+    "FY_25": {
+     "label": "FY2025 (Jan-Dec)",
+     "net_funds": 20152335.0,
+     "net_fees": 2729850.0,
+     "opex": 4609267.0,
+     "ppop": 18272918.0,
+     "ci_pct": 20.1,
+     "ecl": 1514062.0,
+     "unit": "EGP thousands",
+     "basis": "consolidated",
+     "verify": "disclosure",
+     "source": "printed: FY2025 Consolidated Income Statement p.5 - https://adib.eg/media/753636/ADIBConsFinancialsDec2025EnglishFull.pdf",
+     "net_income_fy": 12600960,
+     "net_income_shareholders": 12588570,
+     "nii_m": 20152.335,
+     "fees_m": 2729.85,
+     "other_op_income_m": 723.286,
+     "opex_m": 4609.267,
+     "provisions_m": 1514.062,
+     "ppop_incl_other_m": 18996.204,
+     "ppop_ex_other_m": 18272.918,
+     "net_to_shareholders_m": 12588.572,
+     "earning_assets_m": 315259.509,
+     "equity_m": 34596.28,
+     "total_assets_m": 346711.205,
+     "ci_pct_no_other": 20.1,
+     "ci_pct_incl_other": 19.5,
+     "unit_m": "EGP millions",
+     "nim_pct": 7.26,
+     "roae_pct": 43.74,
+     "roaa_pct": 4.22,
+     "balance_basis": "average",
+     "basis_note": "على متوسط أرصدة (أول الفترة = آخر 2024، آخر الفترة = آخر 2025)",
+     "source_m": "إفصاح ADIB المجمع FY2025 ص5 + ص4 (المطبوع بالألف جنيه، هنا بالمليون)"
+    },
+    "FY_24": {
+     "label": "FY2024 (comparative)",
+     "net_funds": 15252648.0,
+     "net_fees": 1895131.0,
+     "opex": 3541520.0,
+     "ppop": 13606259.0,
+     "ci_pct": 20.7,
+     "ecl": 2170571.0,
+     "unit": "EGP thousands",
+     "basis": "consolidated",
+     "verify": "disclosure",
+     "source": "printed comparative column, same page",
+     "verified_note": "السنة الكاملة 2024 = 9 شهور 2024 (10,141,644) + الربع الرابع 2024 (3,464,615) = 13,606,259 — بتتقفل بالجنيه، والعمود المقارن في ملف 2025 سنة كاملة تحت عنوان 31 December 2024",
+     "nii_m": 15252.648,
+     "fees_m": 1895.131,
+     "opex_m": 3541.52,
+     "ci_pct_no_other": 20.7,
+     "ci_pct_incl_other": 19.7,
+     "other_op_income_implied_m": 829.5,
+     "other_op_income_note": "مشتق من نسبة «مع الإيرادات الأخرى» 19.7% — الإيراد الآخر نفسه مش مقروء لسنة 2024",
+     "unit_m": "EGP millions",
+     "nim_pct": 6.36,
+     "roae_pct": 39.24,
+     "roaa_pct": 3.6,
+     "balance_basis": "ending_only",
+     "basis_note": "على آخر رصيد فقط — مفيش ميزانية 2023، فمش على المتوسط ومينفعش تتقارن بـ2025 على نفس الأساس"
+    },
+    "9M_24": {
+     "label": "9M 2024 (Jan-Sep)",
+     "ppop": 10141644,
+     "ci_pct": 19.0,
+     "net_income": 6807514,
+     "basis": "consolidated",
+     "verify": "disclosure",
+     "unit": "EGP thousands"
+    },
+    "Q4_24": {
+     "label": "Q4 2024 (Oct-Dec)",
+     "ppop": 3464615,
+     "ci_pct": 25.2,
+     "basis": "consolidated",
+     "verify": "disclosure",
+     "unit": "EGP thousands"
+    },
+    "H1_26": {
+     "label": "النصف الأول 2026 (يناير – يونيو)",
+     "ci_pct_no_other": 27.3,
+     "basis": "computed",
+     "source": "9M2026 − Q3-2026 (نسبة مجموع)",
+     "unit_m": "EGP millions"
+    },
+    "H1_25": {
+     "label": "النصف الأول 2025 (يناير – يونيو)",
+     "ci_pct_no_other": 21.1,
+     "basis": "computed",
+     "source": "9M2025 − Q3-2025 (نسبة مجموع)",
+     "unit_m": "EGP millions"
+    }
+   },
+   "note": "الإيضاح 10 ص23: «مصروفات تشغيلية أخرى» 1,811.6 مقابل 779.1 والفرق كله تقريبًا بند Other provisions (830.0 مقابل 28.5). المخصصات موزعة على بندين: اضمحلال 487.0 + أخرى 830.0 = 1,317.0 في 2026 مقابل 1,355.1 في 2025 (−2.8% بس). فمقارنة بند واحد بتقلب المعنى: الادخار في المخصصات مش مصدر النمو. الـC/I تتعرض على أساس PPOP قبل المخصصات الأخرى: 20.8% مقابل 18.9%. PPOP قبل المخصصات الأخرى 16,818.3 مقابل 13,634.5 (+23.4%). الرقم 15,988.2 يفضل معروض ومسمّى «بعد المخصصات الأخرى». الربع الثالث: Other provisions 11.8 فقط (اتحطت كلها في النصف الأول 818.2).",
+   "rule_provisions": "أي سهم عنده مخصصات في أكتر من بند: تتجمع كلها قبل أي استنتاج. مقارنة بند واحد ممنوعة.",
+   "basis_rule": "أرقام ADIB كلها مجمّعة (9 شهور 2026 وسنة 2025 وسنة 2024). الفرق بين المجمّع والمستقل مش صغير: صافي الربح المجمّع 12,600.96 مقابل المستقل 12,223.82 (فرق 377 مليون)، وصافي دخل العائد 20,152.3 مقابل 19,692.95. ممنوع تركيب نسبة من قوائم مستقلة على أرقام 9 شهور مجمّعة.",
+   "coincidence_note": "PPOP 9M-2025 ≈ PPOP FY2024 بالصدفة: الربع الرابع 2024 ساهم بـ3.46 مليار، والعمود المقارن سنة كاملة مش 9 شهور. الدخل الأساسي 9M-2025 16,820,138 مقابل 17,147,779 للسنة 2024، والمصروفات 3,214,172 مقابل 3,541,520 — اتحركوا بنفس المقدار تقريبًا فالمحصلة تطابقت.",
+   "series": [
+    "9M-2024",
+    "FY2024",
+    "9M-2025",
+    "FY2025",
+    "9M-2026"
+   ],
+   "ci_definition": "مصروفات تشغيلية ÷ (صافي دخل العائد + صافي الأتعاب) — بدون الإيرادات التشغيلية الأخرى. التعريف التاني بيضيف الإيرادات التشغيلية الأخرى، وأرقامه تحت.",
+   "ci_compare": {
+    "label": "9M2026 مقابل 9M2025",
+    "from_pct": 19.1,
+    "to_pct": 24.7,
+    "delta_pts": 5.6,
+    "same_period": true,
+    "rule": "المقارنة على نفس الفترة. 9 شهور مقابل سنة كاملة مش مقارنة عادلة.",
+    "detail": {
+     "H1": [
+      21.1,
+      27.3
+     ],
+     "Q3": [
+      15.5,
+      19.9
+     ]
+    },
+    "detail_note": "التدهور في التكلفة مش شهر واحد: النصف الأول 21.1% ← 27.3%، والربع الثالث 15.5% ← 19.9% — بيتقلّص في الربع الأخير."
+   },
+   "ratios_rule": "NIM/ROAE/ROAA بتتحسب على متوسط الأرصدة لما يبقى فيه رصيد أول الفترة؛ ولو مفيش، تتحسب على آخر رصيد وتتعلّم «على آخر رصيد فقط» ومتقارنش بنسبة على المتوسط.",
+   "ratios_implied_balances_2024": {
+    "earning_assets_2024": 239901.2,
+    "equity_2024": 22964.6,
+    "total_assets_2024": 249903.6
+   },
+   "ratios_implied_note": "الأرصدة دي مش مطبوعة — مستخرجة من نسب 2025 اللي على المتوسط، وموجودة هنا كفحص حسابي بس، مش كأرقام ميزانية.",
+   "at": "2026-12-09",
+   "ratio_period_rule": "كل نسبة لازم تطلع ومعاها مدتها (9m أو 12m) في نفس العنصر. ممنوع مقارنة نسبة 9 شهور بنسبة سنة كاملة في سطر واحد؛ السنوي المُسنّى يتكتب «سنوي» صريح."
+  }
+ },
+ "adib_disclosure": {
+  "source": "إفصاح ADIB (مش مبرشر) — القيم بألف جنيه",
+  "periods": {
+   "FY_25": {
+    "nii": 20152335,
+    "fees": 2729850,
+    "opex": 4609267,
+    "provisions": 1514062,
+    "ppop": 18272918,
+    "ci_pct": 20.1
+   },
+   "FY_24": {
+    "nii": 15252648,
+    "fees": 1895131,
+    "opex": 3541520,
+    "provisions": 2170571,
+    "ppop": 13606259,
+    "ci_pct": 20.7
+   },
+   "9M_26": {
+    "nii": 18833557,
+    "fees": 2397220,
+    "opex": 5242538,
+    "provisions": 486972,
+    "ppop": 15988239,
+    "ci_pct": 24.7
+   },
+   "Q3_26": {
+    "nii": 6579616,
+    "fees": 880661,
+    "opex": 1487893,
+    "provisions": 484796,
+    "ppop": 5972384,
+    "ci_pct": 19.9
+   }
+  },
+  "missing": [
+   "other_op_income_m مفصول",
+   "الأصول المدرّة",
+   "حقوق الملكية",
+   "إجمالي الأصول (قراءة بصرية)"
+  ],
+  "note": "C/I طلع من 20.1% (FY2025) لـ24.7% (9M2026) — التكلفة بقت نسبة أكبر من الدخل، وده اتجاه على سهم في المحفظة."
+ }
+}

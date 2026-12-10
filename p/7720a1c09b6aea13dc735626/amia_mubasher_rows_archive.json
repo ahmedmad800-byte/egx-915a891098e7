@@ -1,0 +1,218 @@
+{
+"ticker": "AMIA",
+"note": "صفوف مبرشر القديمة للربعين 2025Q3 و2026Q3 محفوظة بعد إعادة البناء من الإفصاح المجمع",
+"periods": [
+{
+"fiscal_year": "2025-01-01",
+"period_start": "2025-07-01",
+"period_end": "2025-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2025",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 1741.88,
+"cumulative_before_period": 1192.83,
+"value": 549.05
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 268.17,
+"cumulative_before_period": 217.72,
+"value": 50.45
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 237.13,
+"cumulative_before_period": 185.31,
+"value": 51.82
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 549.05,
+"cumulative_to_period": 1741.88,
+"cumulative_before_period": 1192.83
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 102.03,
+"cumulative_to_period": 426.72,
+"cumulative_before_period": 324.69
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 50.45,
+"cumulative_to_period": 268.17,
+"cumulative_before_period": 217.72
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 51.82,
+"cumulative_to_period": 237.13,
+"cumulative_before_period": 185.31
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.07,
+"cumulative_to_period": 0.35,
+"cumulative_before_period": 0.28
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//F786B441-B478-4FDA-8BF2-4B00E47D129E.pdf",
+"rows": {
+"الإيرادات": 549.05,
+"إجمالي الإيرادات": 549.05,
+"تكلفة الإيرادات": -447.02,
+"اجمالي تكلفة الايرادات": -447.02,
+"مجمل الربح": 102.03,
+"مصاريف عمومية وإدارية وتوزيعية": -45.56,
+"مصروفات الإعلانات": 0.0,
+"التعويضات ومكافأة أعضاء مجلس الإدارة": -3.24,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -48.8,
+"مصاريف تشغيلية أخرى": null,
+"عائد حصة من شركات زميلة": null,
+"ارباح تشغيلية أخرى": null,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -48.8,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 53.23,
+"الإهلاك": -2.79,
+"الإهلاك/الإستهلاك": -2.79,
+"الدخل من العمليات التشغيلية": 50.45,
+"مخصص ذمم مشكوك في تحصيلها وسيء": 3.62,
+"أحكام أخرى": null,
+"الإفراج عن المخصصات": null,
+"مخصصات": 3.62,
+"الدخل من الفوائد/الاستثمار - غير التشغيلي": null,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 22.97,
+"الملكية في الشركات التابعة": null,
+"الأرباح/الخسائر من بيع الأصول": null,
+"تعديلات العملات الأجنبية": -0.94,
+"غيرها من الإيرادات غير التشغيلية أو نفقات": 13.28,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 38.93,
+"صافي الدخل قبل الضرائب": 89.37,
+"مخصص ضرائب الدخل": -22.83,
+"اجمالي الضرائب على الدخل": -22.83,
+"صافي الربح بعد الضرائب": 66.54,
+"العمليات المتوقفة": null,
+"حقوق الأقلية": -14.72,
+"صافى الربح": 51.82,
+"ربحية السهم الأساسية المعلنة": 0.07
+}
+},
+{
+"fiscal_year": "2026-01-01",
+"period_start": "2026-07-01",
+"period_end": "2026-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2026",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 381.96,
+"cumulative_before_period": 1235.85,
+"value": -853.89
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 214.59,
+"cumulative_before_period": 283.94,
+"value": -69.35
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 658.15,
+"cumulative_before_period": 285.77,
+"value": 372.38
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": -853.89,
+"cumulative_to_period": 381.96,
+"cumulative_before_period": 1235.85
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": -191.79,
+"cumulative_to_period": 246.31,
+"cumulative_before_period": 438.1
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": -69.35,
+"cumulative_to_period": 214.59,
+"cumulative_before_period": 283.94
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 372.38,
+"cumulative_to_period": 658.15,
+"cumulative_before_period": 285.77
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.71,
+"cumulative_to_period": 1.24,
+"cumulative_before_period": 0.53
+}
+},
+"disclosure_pdf": null,
+"rows": {
+"الإيرادات": -853.89,
+"إجمالي الإيرادات": -853.89,
+"تكلفة الإيرادات": 662.11,
+"اجمالي تكلفة الايرادات": 662.11,
+"مجمل الربح": -191.79,
+"مصاريف عمومية وإدارية وتوزيعية": 116.94,
+"مصروفات الإعلانات": -0.51,
+"التعويضات ومكافأة أعضاء مجلس الإدارة": 6.83,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": 123.26,
+"مصاريف تشغيلية أخرى": -3.37,
+"عائد حصة من شركات زميلة": null,
+"ارباح تشغيلية أخرى": null,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": 119.89,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": -71.89,
+"الإهلاك": 2.54,
+"الإهلاك/الإستهلاك": 2.54,
+"الدخل من العمليات التشغيلية": -69.35,
+"مخصص ذمم مشكوك في تحصيلها وسيء": null,
+"أحكام أخرى": null,
+"الإفراج عن المخصصات": null,
+"مخصصات": null,
+"الدخل من الفوائد/الاستثمار - غير التشغيلي": null,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": -21.16,
+"الملكية في الشركات التابعة": null,
+"الأرباح/الخسائر من بيع الأصول": null,
+"تعديلات العملات الأجنبية": -0.53,
+"غيرها من الإيرادات غير التشغيلية أو نفقات": 20.42,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 1.33,
+"صافي الدخل قبل الضرائب": -68.02,
+"مخصص ضرائب الدخل": 490.38,
+"اجمالي الضرائب على الدخل": 490.38,
+"صافي الربح بعد الضرائب": 422.36,
+"العمليات المتوقفة": null,
+"حقوق الأقلية": -49.98,
+"صافى الربح": 372.38,
+"ربحية السهم الأساسية المعلنة": 0.71
+}
+}
+]
+}

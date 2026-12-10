@@ -1,0 +1,280 @@
+{
+ "at": "2026-12-10",
+ "canonical_sha256": "9ae00c014c8339751326b22e67ac73afdcccfd3714f3262784df137f362ec456",
+ "canonical_rows": 1248,
+ "rule": "كل صف ليه أساس: 3m / 6m / 12m / 2q. الصف اللي أساسه ≠ 3m صحيح في نفسه ومطبوع، ومسموح في قراءة السنة/التراكمي، وممنوع في أي حساب ربع أو نافذة TTM. الاسم المعروض بييجي من period_label، مش من خانة مبرشر.",
+ "counts": {
+  "rows_total": 1248,
+  "rows_3m_default": 1241,
+  "rows_non_quarter": 7,
+  "by_basis": {
+   "6m": 3,
+   "2q": 3,
+   "12m": 1
+  }
+ },
+ "rows": {
+  "AMOC|2025-12-31": {
+   "ticker": "AMOC",
+   "period_end": "2025-12-31",
+   "period_basis": "6m",
+   "period_label": "الفترة الانتقالية (1 يوليو – 31 ديسمبر 2025)",
+   "months": 6,
+   "span": [
+    "2025-07-01",
+    "2025-12-31"
+   ],
+   "usable_annual": true,
+   "usable_quarter": false,
+   "in_ttm_window": false,
+   "proof": {
+    "kind": "comparative_6m",
+    "ticker": "AMOC",
+    "parts": [
+     "2024-09-30",
+     "2024-12-31"
+    ],
+    "stated": 18246.08
+   },
+   "proof_computed": 18246.07,
+   "canonical_row_usable": "no",
+   "canonical_note": "TRANSITIONAL PERIOD - printed consolidated statements for the six months 1/7/2025 to 31/12/2025 (amoceg.com/reports/investor/financialStatement/80-699ad090a76971771753616.pdf: page 12 profit or loss, page 13 comprehensive income, page 10 balance sheet at 31/12/2025, audit report by Crowe Egypt dated 18-2-2026). Printed: sales 20,735,745,812; cost of sales 19,461,555,746; gross profit 1,274,190,066",
+   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
+  },
+  "ORAS|2024-12-31": {
+   "ticker": "ORAS",
+   "period_end": "2024-12-31",
+   "period_basis": "6m",
+   "period_label": "النصف الثاني 2024 (يوليو – ديسمبر 2024)",
+   "months": 6,
+   "span": [
+    "2024-07-01",
+    "2024-12-31"
+   ],
+   "usable_annual": true,
+   "usable_quarter": false,
+   "in_ttm_window": false,
+   "proof": {
+    "kind": "residual",
+    "cum_to": 4732.3,
+    "cum_before": 1477.4,
+    "stated": 3254.9
+   },
+   "proof_computed": 3254.9,
+   "canonical_row_usable": "no",
+   "canonical_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2024-07-01 to 2024-12-31 (6 months) between the cumulative anchor 1477.40 at 2024-06-30 and 4732.30 at 2024-12-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
+  },
+  "CPCI|2023-03-31": {
+   "ticker": "CPCI",
+   "period_end": "2023-03-31",
+   "period_basis": "2q",
+   "period_label": "ربعين (أكتوبر 2022 – مارس 2023)",
+   "months": 6,
+   "span": [
+    "2022-10-01",
+    "2023-03-31"
+   ],
+   "usable_annual": true,
+   "usable_quarter": false,
+   "in_ttm_window": false,
+   "proof": {
+    "kind": "residual",
+    "cum_to": 917.65,
+    "cum_before": 252.1,
+    "stated": 665.55
+   },
+   "proof_computed": 665.55,
+   "canonical_row_usable": "no",
+   "canonical_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2022-10-01 to 2023-03-31 (6 months) between the cumulative anchor 252.10 at 2022-09-30 and 917.65 at 2023-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
+  },
+  "CPCI|2024-03-31": {
+   "ticker": "CPCI",
+   "period_end": "2024-03-31",
+   "period_basis": "2q",
+   "period_label": "ربعين (أكتوبر 2023 – مارس 2024)",
+   "months": 6,
+   "span": [
+    "2023-10-01",
+    "2024-03-31"
+   ],
+   "usable_annual": true,
+   "usable_quarter": false,
+   "in_ttm_window": false,
+   "proof": {
+    "kind": "residual",
+    "cum_to": 1380.43,
+    "cum_before": 335.32,
+    "stated": 1045.11
+   },
+   "proof_computed": 1045.11,
+   "canonical_row_usable": "no",
+   "canonical_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2023-10-01 to 2024-03-31 (6 months) between the cumulative anchor 335.32 at 2023-09-30 and 1380.43 at 2024-03-31. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
+  },
+  "CPCI|2025-06-30": {
+   "ticker": "CPCI",
+   "period_end": "2025-06-30",
+   "period_basis": "6m",
+   "period_label": "النصف الأول 2025 (يناير – يونيو 2025)",
+   "months": 6,
+   "span": [
+    "2025-01-01",
+    "2025-06-30"
+   ],
+   "usable_annual": true,
+   "usable_quarter": false,
+   "in_ttm_window": false,
+   "proof": {
+    "kind": "residual",
+    "cum_to": 3133.09,
+    "cum_before": 1053.75,
+    "stated": 2079.34
+   },
+   "proof_computed": 2079.34,
+   "canonical_row_usable": "no",
+   "canonical_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-01-01 to 2025-06-30 (6 months) between the cumulative anchor 1053.75 at 2024-12-31 and 3133.09 at 2025-06-30. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
+   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
+  },
+  "MILS|2026-03-31": {
+   "ticker": "MILS",
+   "period_end": "2026-03-31",
+   "period_basis": "2q",
+   "period_label": "ربعين (أكتوبر 2025 – مارس 2026)",
+   "months": 6,
+   "span": [
+    "2025-10-01",
+    "2026-03-31"
+   ],
+   "usable_annual": true,
+   "usable_quarter": false,
+   "in_ttm_window": false,
+   "proof": {
+    "kind": "residual",
+    "cum_to": 1079.36,
+    "cum_before": 218.18,
+    "stated": 861.18
+   },
+   "proof_computed": 861.18,
+   "canonical_row_usable": "no",
+   "canonical_note": "NINE-MONTH CUMULATIVE ONLY (1 Jul 2025 - 31 Mar 2026), printed: revenue 861,181,523 / gross 150,792,317 / net after tax 33,922,976, pages 3-4 of 2026-05-12_338176_1.pdf. The row carries the nine-month figure in revenue_m because the quarter itself is NOT derivable: the six-month statement to 31 Dec 2025 is neither in the feed nor in the archive. Both cumulative fields are left EMPTY on purpose - t",
+   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
+  },
+  "MPCI|2026-06-30": {
+   "ticker": "MPCI",
+   "period_end": "2026-06-30",
+   "period_basis": "12m",
+   "period_label": "اثنا عشر شهرًا (يوليو 2025 – يونيو 2026)",
+   "months": 12,
+   "span": [
+    "2025-07-01",
+    "2026-06-30"
+   ],
+   "usable_annual": true,
+   "usable_quarter": false,
+   "in_ttm_window": false,
+   "proof": {
+    "kind": "fy_after_three_quarters",
+    "column": 1705.93,
+    "q": [
+     497.89,
+     457.63
+    ],
+    "half": [
+     375.2,
+     375.2
+    ],
+    "stated": 750.41
+   },
+   "proof_computed": 750.41,
+   "canonical_row_usable": "no",
+   "canonical_note": "CORRECTION: the attached filing 0C8409A7 (Memphis Pharmaceuticals) is a six-month statement for 1 July to 31 December 2025 and its figures do NOT match this column (printed net profit 281,777,814 against Mubasher's 479.96), so the PDF is a two-period-offset attachment and not the source of the column. The column's own arithmetic shows a TWELVE-MONTH year: 1,705.93 - 497.89 (Sep-25) - 457.63 (Dec-2",
+   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
+  }
+ },
+ "proofs": [
+  {
+   "row": "AMOC 2025-12-31",
+   "computed": 18246.07,
+   "stated": 18246.08
+  },
+  {
+   "row": "ORAS 2024-12-31",
+   "computed": 3254.9,
+   "stated": 3254.9
+  },
+  {
+   "row": "CPCI 2023-03-31",
+   "computed": 665.55,
+   "stated": 665.55
+  },
+  {
+   "row": "CPCI 2024-03-31",
+   "computed": 1045.11,
+   "stated": 1045.11
+  },
+  {
+   "row": "CPCI 2025-06-30",
+   "computed": 2079.34,
+   "stated": 2079.34
+  },
+  {
+   "row": "MILS 2026-03-31",
+   "computed": 861.18,
+   "stated": 861.18
+  },
+  {
+   "row": "MPCI 2026-06-30",
+   "computed": 750.41,
+   "stated": 750.41
+  }
+ ],
+ "table_vs_canonical": [
+  {
+   "row": "ORAS|2024-12-31",
+   "table": "6m",
+   "table_months": 6,
+   "canonical": "",
+   "canonical_months": 3,
+   "arithmetic": "الجدول",
+   "why": "الجدول والعمود مختلفين على أساس الصف"
+  },
+  {
+   "row": "CPCI|2023-03-31",
+   "table": "2q",
+   "table_months": 6,
+   "canonical": "",
+   "canonical_months": 3,
+   "arithmetic": "الجدول",
+   "why": "الجدول والعمود مختلفين على أساس الصف"
+  },
+  {
+   "row": "CPCI|2024-03-31",
+   "table": "2q",
+   "table_months": 6,
+   "canonical": "",
+   "canonical_months": 3,
+   "arithmetic": "الجدول",
+   "why": "الجدول والعمود مختلفين على أساس الصف"
+  },
+  {
+   "row": "CPCI|2025-06-30",
+   "table": "6m",
+   "table_months": 6,
+   "canonical": "",
+   "canonical_months": 3,
+   "arithmetic": "الجدول",
+   "why": "الجدول والعمود مختلفين على أساس الصف"
+  },
+  {
+   "row": "MILS|2026-03-31",
+   "table": "2q",
+   "table_months": 6,
+   "canonical": "nine_months",
+   "canonical_months": 9,
+   "arithmetic": "الجدول",
+   "why": "الجدول والعمود مختلفين على أساس الصف"
+  }
+ ]
+}
