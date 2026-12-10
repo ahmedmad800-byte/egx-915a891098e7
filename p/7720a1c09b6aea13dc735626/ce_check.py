@@ -29,5 +29,15 @@ for e in sorted(D['ce'],key=lambda x:(x['t'],x['d'])):
     else:
         cpn=e.get('cpn') or 0
         print(f'INFO {t} {d} cpn={cpn} raw {prev}->{cur} ({100*(cur/prev-1):+.2f}%) — تعديل الكوبون من ce')
+# فحص حقول التصنيف: ca_type و comparatives_restated لازم موجودين وقيمهم من القوائم المسموحة
+TYPES={'cash_dividend','stock_dividend_bonus','rights_issue','share_exchange_merger','capital_change'}
+REST={'yes','no','not_applicable','unknown'}
+for e in D['ce']:
+    if e.get('ca_type') not in TYPES: print(f"FAIL {e['t']} {e['d']}: ca_type مش معروف ({e.get('ca_type')})"); bad+=1
+    if e.get('comparatives_restated') not in REST: print(f"FAIL {e['t']} {e['d']}: comparatives_restated مش معروف ({e.get('comparatives_restated')})"); bad+=1
+    if e.get('ca_type')=='cash_dividend' and e.get('comparatives_restated')!='not_applicable':
+        print(f"FAIL {e['t']} {e['d']}: كوبون نقدي لازم comparatives_restated = not_applicable"); bad+=1
+    if e.get('ca_type')=='share_exchange_merger' and e.get('comparatives_restated')=='not_applicable':
+        print(f"FAIL {e['t']} {e['d']}: اندماج مينفعش not_applicable — عدد الأسهم بيتعدّل بأثر رجعي"); bad+=1
 print('FAILS:',bad)
 sys.exit(1 if bad else 0)
