@@ -1260,6 +1260,11 @@ function epsCore(tk){try{
     return {v:p.key_items.net_income.value,b:'unknown'}};
   const nums=w.map(numOf);
   const numBasis=nums.some(x=>x.b==='unknown')?'unknown':(nums.some(x=>x.b==='derived')?'derived':'printed');
+  /* نطاق البسط: «منسوب للوالدة» ولا «إجمالي». الاتنين ممكن يطلعوا derived، فالعلم لوحده مش بيمسك الخلط.
+     القاعدة: لو فيه أرباع نطاقها معروف وبيختلف، النافذة تتوقف — مفيش جمع لنطاقين. ولحد ما العمود يوصل،
+     مفيش نطاق معروف ومفيش فحص (مش بنفترض نطاق). */
+  const scopes=[...new Set(w.map(p=>(p.eps_numerator_scope||'').trim()).filter(Boolean))];
+  if(scopes.length>1)return {na:true,why:'نطاق البسط مختلف بين أرباع النافذة ('+scopes.join(' / ')+') — مفيش جمع لنطاقين'};
   const sum=Math.round(nums.reduce((a,x)=>a+x.v,0)*100)/100;
   /* عملة النافذة، بأولوية: عمود العملة في الصف، وإلا سجل العملة (currency.json) اللي بيقرا كل إشارة عندنا
      — ملاحظة التقدير، كارت «أسهم بأساس مختلف»، سعر التحويل القديم — وإلا ملاحظة الصف، وإلا جنيه مفترض ومعلّم.
@@ -1279,7 +1284,7 @@ function epsCore(tk){try{
   let v=raw,fx=null;
   if(ccy!=='EGP'){const r=(window.FX||{})[ccy];if(!r||!isN(r.rate))return {na:true,sum:sum,from:from,to:to,ccy:ccy,ccyRead:ccyRead,why:'القوائم بـ'+ccy+' ومفيش سعر تحويل موثق'};
     v=Math.round(raw*r.rate*1000)/1000;fx={rate:r.rate,asof:r.asof,src:r.src}}
-  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,numBasis:numBasis,shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
+  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,numBasis:numBasis,numScope:(scopes.length===1?scopes[0]:null),shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
     from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
  }catch(e){return {na:true,why:'خطأ في الحساب'}}}
 function epsTTM(tk){const h=epsHold(tk);if(h)return {na:true,hold:h,why:'العدد مش موثوق — المكرر والقيمة العادلة موقوفين'};return epsCore(tk)}
