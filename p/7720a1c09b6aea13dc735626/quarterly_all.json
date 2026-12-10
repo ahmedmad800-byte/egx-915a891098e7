@@ -3,7 +3,7 @@
   "canonical": true,
   "sha256": "42c53015cf738256acdc17d6383684989b623b1f7029cc8e2ca01726adab9485",
   "rows": 1240,
-  "at": "2026-12-09",
+  "at": "2026-12-10",
   "source_file": "quarterly_series_canonical_v4-0cba8c11.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },

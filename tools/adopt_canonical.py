@@ -3,7 +3,7 @@
 قاعدة 9 ديسمبر 2026: السلسلة نسخة واحدة. التطبيق يقرأ الكانوني، وسلسلته القديمة تتشال.
 الصف غير الصالح (row_usable=no) ميدخلش أي حساب، والسهم نفسه يفضل شغال بصفوفه السليمة.
 """
-import csv, hashlib, json, os, sys, collections
+import csv, hashlib, json, os, sys, collections, datetime
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
 SRC = '/downloads/quarterly_series_canonical_v4-0cba8c11.csv'
@@ -26,7 +26,7 @@ meta = {t: {k: o.get(k) for k in ('fiscal_year_end_month', 'fiscal_year_end_sour
 
 rows = list(csv.DictReader(open(SRC, encoding='utf-8')))
 num = lambda x: (float(x) if x not in (None, '', 'None') else None)
-out = {'__meta__': {'canonical': True, 'sha256': h, 'rows': len(rows), 'at': '2026-12-09',
+out = {'__meta__': {'canonical': True, 'sha256': h, 'rows': len(rows), 'at': datetime.date.today().isoformat(),
                     'source_file': os.path.basename(SRC),
                     'rule': 'الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة.'}}
 for r in rows:
