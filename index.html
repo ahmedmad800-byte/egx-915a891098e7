@@ -1225,6 +1225,25 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
    والإيراد مش نازل. صافي الربح مش داخل في الشرط. الفلاج بيفتح مراجعة معلّمة، مش بيع، ومش بيغيّر الخمس شروط. */
 const QF={op:-0.25,margin:-0.20};
 /* أحدث ربع منشور في الملف كله — أي سهم آخر ربع عنده أقدم من كده، قراءة اتجاهه مؤقتة مش نهائية. */
+/* القيمة السوقية: سعر الجلسة × العدد القائم. مفيش استيراد — والعدد بتاريخه ظاهر جنب الرقم.
+   الموردة (market.json) تفضل فحص جوه قائمة جودة البيانات، بحد 2% على العدد نفسه. */
+function mcapOf(tk){try{const R=(window.SHARES||{}),r=(R.tickers||{})[tk];if(!r||!isN(r.count_m))return null;
+  const p=px(tk);if(!isN(p)||p<=0)return null;
+  return {cap:p*r.count_m,count:r.count_m,asof:r.count_asof,session:R.session,src:r.count_src,price:p}}catch(e){return null}}
+/* EPS 12 شهر بقى رقمنا: مجموع صافي الربح المنسوب لأربع أرباع متصلة ÷ عدد أسهم واحد.
+   عمود EPS في الكانوني مبيتدخلش الحساب — بقى فحص جودة بس (خلية مش مطابقة للعدد الموثوق). */
+function epsTTM(tk){try{
+  const o=(window.QALL||{})[tk]||{};
+  const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&p.row_usable!==false&&isN(((p.key_items||{}).net_income||{}).value)).sort((a,b)=>a.period_end<b.period_end?-1:1);
+  const w=ps.slice(-4);
+  if(w.length<4)return {na:true,why:'أقل من أربع أرباع فيها صافي'};
+  const sum=Math.round(w.reduce((a,p)=>a+p.key_items.net_income.value,0)*100)/100;
+  const mc=mcapOf(tk);
+  const from=w[0].period_end,to=w[3].period_end,last=qLatest();
+  if(!mc)return {na:true,sum:sum,from:from,to:to,why:'مفيش عدد أسهم موثوق'};
+  return {v:Math.round(sum/mc.count*1000)/1000,sum:sum,shares:mc.count,sharesAsOf:mc.asof,
+    from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
+ }catch(e){return {na:true,why:'خطأ في الحساب'}}}
 function qLatest(){let m=null;try{Object.keys(window.QALL||{}).forEach(t=>{((window.QALL[t]||{}).periods||[]).forEach(p=>{if(p&&p.months===3&&p.period_end&&(!m||p.period_end>m))m=p.period_end})})}catch(e){}return m}
 const RGN={px:'السعر مقابل المتوسط',f:'الشرط المالي',v:'خصم القيمة العادلة',r:'سبب النزول',size:'حجم المركز/الكاش',alt:'بديل أعلى'};
 /* تغيّر الهامش بإشارة: القسمة على هامش سالب بتقلب الإشارة، والحارس >0 كان بيرجّع null فيضيّع الفلاج.
@@ -2802,6 +2821,9 @@ function attnCard(){const o=owned(),T=totals(),cap=(cfg().capStock||30),a=[],R=g
 window.FUND=null;
 async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fundamentals.json',{cache:'no-store'});if(!r.ok)return;window.FUND=await r.json();try{const r2=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2025.json',{cache:'no-store'});if(r2.ok)window.CMP9M=await r2.json()}catch(e2){}try{const r3=await fetch('p/7720a1c09b6aea13dc735626/cmp9m2026.json',{cache:'no-store'});if(r3.ok)window.CMP9M26=await r3.json()}catch(e3){}try{const r4=await fetch('p/7720a1c09b6aea13dc735626/op_gate.json',{cache:'no-store'});if(r4.ok)window.OPGATE=await r4.json()}catch(e4){}
   try{const r5=await fetch('p/7720a1c09b6aea13dc735626/quarterly_all.json',{cache:'no-store'});if(r5.ok)window.QALL=await r5.json()}catch(e5){}
+  /* قرار 10 ديسمبر 2026: سجل عدد الأسهم — القيمة السوقية بتتحسب من سعر الجلسة × العدد القائم بتاريخه،
+     والقيمة الموردة بقت فحص على العدد مش مصدر. */
+  try{const rsc=await fetch('p/7720a1c09b6aea13dc735626/share_counts.json',{cache:'no-store'});if(rsc.ok)window.SHARES=await rsc.json()}catch(esc){}
   try{const r6=await fetch('p/7720a1c09b6aea13dc735626/other_op_income.json',{cache:'no-store'});if(r6.ok)window.OOI=await r6.json()}catch(e6){}
   try{const r7=await fetch('p/7720a1c09b6aea13dc735626/quarter_gate.json',{cache:'no-store'});if(r7.ok)window.QGATE=await r7.json()}catch(e7){}
   try{const r8=await fetch('p/7720a1c09b6aea13dc735626/op_line.json',{cache:'no-store'});if(r8.ok)window.OPLINE=await r8.json()}catch(e8){}
@@ -3655,7 +3677,8 @@ ${tabs('st')}`}
 function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(!s)return `<div class="hd"><div class="t">تحليل السهم</div></div><div class="card">لم أجد هذا السهم. جرّب البحث من الأعلى.</div>${tabs('an')}`;
  const p=position(tk),sg=signalOf(tk),price=px(tk),sc=score(s);
- const ncard=`<div class="card" style="margin-top:12px"><div class="shero"><div class="shname"><div class="row" style="border:0;padding:0">${badge(tk)}<div class="grow"><div class="shn">${s.name}${leaderBadge(tk)}</div><div class="mut">${L(tk)} · ${s.sector}${p?' · مملوك':''}${failBadge(tk)}</div>${(()=>{const ml=mktLeader(tk);return ml&&ml.ok?`<div class="mut" style="font-size:10.5px;line-height:1.5">أكبر وزن في قطاعه · ${L(fmt(ml.cap/1000,1))} مليار قيمة سوقية</div>`:''})()}</div></div><div class="shprice"><div class="shp">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-weight:400">${(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?('سعر لحظي '+L(LIVE.t.slice(11,16))):'عن آخر جلسة'}</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div class="shgauge">${gauge(sg,sc,decSix(tk).t)}<div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div></div>`;
+ const ncard=`<div class="card" style="margin-top:12px"><div class="shero"><div class="shname"><div class="row" style="border:0;padding:0">${badge(tk)}<div class="grow"><div class="shn">${s.name}${leaderBadge(tk)}</div><div class="mut">${L(tk)} · ${s.sector}${p?' · مملوك':''}${failBadge(tk)}</div>${(()=>{const mc=mcapOf(tk);if(!mc)return '';const ml=mktLeader(tk);
+  return `<div class="mut" style="font-size:10.5px;line-height:1.5">${L(fmt(mc.cap/1000,1))} ${L('مليار قيمة سوقية')}${(ml&&ml.ok)?(' · '+L('أكبر وزن في قطاعه')):''}<div style="font-size:10px">${L(fmt(mc.count,2))} ${L('مليون سهم')} · <bdi dir="ltr" style="unicode-bidi:isolate">${L(DMY(mc.asof))}</bdi></div></div>`})()}</div></div><div class="shprice"><div class="shp">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-weight:400">${(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?('سعر لحظي '+L(LIVE.t.slice(11,16))):'عن آخر جلسة'}</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div class="shgauge">${gauge(sg,sc,decSix(tk).t)}<div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div></div>`;
  const head=`<div class="hd" style="padding-bottom:20px"><a class="back" href="#/stocks">‹ الأسهم</a><div style="margin-top:6px"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" style="background:#17355f;border-color:#2a4a7c;color:#fff"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div></div>`+ncard+seg([['overview','القرار'],['fin','المالي'],['val','التقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),tab);
 
  const rc0=getRC()[tk]||{},_fm=window.__FINMEM=window.__FINMEM||{};let fx=rc0.fin;
@@ -3675,7 +3698,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   return head+scoreCard(tk)+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">${price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'}</div></div>
   <div class="card"><div class="h">هامش الأمان وسيناريوهات السعر</div><div class="row" style="border:0"><div class="grow">هامش الأمان عن القيمة المعتمدة ${L(fmt(L0))}</div><b class="${mos>=0?'g':'r'}">${L(pct(mos,1))}</b></div><table><tr><th>السيناريو</th><th>القيمة العادلة</th><th>الفرق عن السعر الحالي</th></tr>${sc3.map(([n,vv])=>{const d=(vv/price-1)*100;return `<tr><td>${n}</td><td>${L(fmt(vv))}</td><td class="${d>=0?'g':'r'}">${L(pct(d,1))}</td></tr>`}).join('')}</table></div>
   ${valComp(tk)}
-  <div class="card"><div class="h">المكررات والمقارنة</div><div class="grid2"><div class="box"><span class="mut">مكرر السهم</span><b>${L(fmt(pe,1)+'x')}</b></div><div class="box"><span class="mut">مكرر القطاع (${s.sector})</span><b>${L(fmt(s.spe,1)+'x')}</b>${((S.sectPEd||{})[s.sector])?'<span class="mut" style="display:block">بتاريخ '+L((S.sectPEd||{})[s.sector])+'</span>':''}</div></div><div class="mut" style="margin-top:6px">${pe<s.spe?'السهم أرخص من قطاعه':'السهم أغلى من قطاعه'}. قد يجتمع «أرخص من قطاعه» مع «السعر فوق القيمة العادلة» لأن النموذج يراعي نمو الشركة وجودتها لا متوسط القطاع وحده.</div><div class="mut">المقارنة مع مكرر السهم تاريخيًا: لا مكرر تاريخي مسجل بعد، فلا نعرض رقمًا.</div></div>${tabs('an')}`}
+  <div class="card"><div class="h">المكررات والمقارنة</div><div class="grid2"><div class="box"><span class="mut">مكرر السهم</span><b>${L(fmt(pe,1)+'x')}</b>${(()=>{const mc=mcapOf(tk);return mc?('<div class="mut" style="font-size:9.5px;line-height:1.4">'+L(fmt(mc.count,2))+' '+L('مليون سهم')+' · <bdi dir="ltr" style="unicode-bidi:isolate">'+L(DMY(mc.asof))+'</bdi></div>'):''})()}</div><div class="box"><span class="mut">مكرر القطاع (${s.sector})</span><b>${L(fmt(s.spe,1)+'x')}</b>${((S.sectPEd||{})[s.sector])?'<span class="mut" style="display:block">بتاريخ '+L((S.sectPEd||{})[s.sector])+'</span>':''}</div></div><div class="mut" style="margin-top:6px">${pe<s.spe?'السهم أرخص من قطاعه':'السهم أغلى من قطاعه'}. قد يجتمع «أرخص من قطاعه» مع «السعر فوق القيمة العادلة» لأن النموذج يراعي نمو الشركة وجودتها لا متوسط القطاع وحده.</div><div class="mut">المقارنة مع مكرر السهم تاريخيًا: لا مكرر تاريخي مسجل بعد، فلا نعرض رقمًا.</div></div>${tabs('an')}`}
  if(tab=='tech'){const atr=s.price*s.atr/100,tr3=[['قصير',s.tr[0]],['متوسط',s.tr[1]],['طويل',s.tr[2]]],ups=tr3.filter(z=>z[1]>0).length,dns=tr3.filter(z=>z[1]<0).length,o=S.ohlc[tk];const LDt=(getRC()[tk]&&getRC()[tk].plan&&getRC()[tk].plan.lad)||{S:[],R:[]},PS=LDt.S[0]||null,PR=LDt.R[0]||null;
   const rsc=(()=>{const L2=sectorLeader(tk);return L2&&L2.basis?`<div class="card" style="margin-top:12px"><div class="h">القوة النسبية داخل القطاع</div><div class="mut" style="font-size:11.5px;line-height:1.6">${L(L2.basis)}</div></div>`:''})();
   const SG=(ok,t)=>`<div class="row"><b class="${ok===true?'g':ok===false?'r':'am'}">${ok===true?'✓':ok===false?'✗':'•'}</b><div class="grow">${t}</div></div>`;
