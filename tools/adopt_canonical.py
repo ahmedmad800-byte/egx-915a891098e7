@@ -78,6 +78,8 @@ for r in rows:
         # v24: نوع الصف (ربع/نصف/تسعة أشهر) وعلم النافذة — اللي بيقول ليه الربع مش قابل للبناء
         'period_type': (r.get('period_type') or '').strip() or None,
         'window_flag': (r.get('window_flag') or '').strip() or None,
+        # v26: نطاق البسط — منسوب للوالدة / إجمالي / مش معروف
+        'eps_numerator_scope': (r.get('eps_numerator_scope') or '').strip() or None,
         'departs_from_printed': (r.get('departs_from_printed') or '').strip() or None,
         'cumulative_scope_break': (r.get('cumulative_scope_break') or '').strip() or None,
         'row_note': r.get('row_note') or None,
