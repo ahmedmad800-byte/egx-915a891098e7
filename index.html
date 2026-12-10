@@ -1269,6 +1269,18 @@ function pLabel(tk,pe){const b=pBasis(tk,pe);return b?b.period_label:null}
 function nrOf(tk,pe){try{const r=window.NONREC&&window.NONREC.rows;return (r&&r[String(tk)+'|'+String(pe)])||null}catch(e){return null}}
 function fyEndAt(tk,date){try{const r=window.FYE&&window.FYE.tickers&&window.FYE.tickers[tk];if(!r||!r.ends)return null;let m=r.ends[0];r.ends.forEach(e=>{if(!e.from||!date||String(e.from)<=String(date))m=e});return m}catch(e){return null}}
 function fyChanged(tk){try{const r=window.FYE&&window.FYE.tickers&&window.FYE.tickers[tk];return (r&&r.changes)?r:null}catch(e){return null}}
+/* رقم الربع (قرار 10 ديسمبر 2026): من البيانات — quarter_number المحسوب من period_end على السنة المالية الصح.
+   ممنوع يتقرأ من التسمية quarter_label_mubasher: الفيد بيكتب 3Q على ربع سبتمبر في شركات سنتها يوليو–يونيو،
+   وقبل كده كان الكود بيحسبه من الشهر الميلادي فكان بيطلع غلط على أي سنة مالية مش ديسمبر. */
+function qNo(tk,pe){
+ const o=(window.QALL||{})[tk]||{},ps=o.periods||[];
+ const p=ps.filter(x=>x&&x.period_end===String(pe))[0];
+ if(p&&isN(p.quarter_number)&&p.quarter_number>=1&&p.quarter_number<=4)return p.quarter_number;
+ const m=+String(pe).slice(5,7);
+ const fy=fyEndAt(tk,pe),fe=(fy&&isN(fy.month))?fy.month:12;
+ if(fe===12)return Math.ceil(m/3);
+ const start=(fe%12)+1;return Math.floor(((m-start+12)%12)/3)+1;
+}
 function halvesOf(tk){try{const h=window.HALVES&&window.HALVES.tickers&&window.HALVES.tickers[tk];return h||null}catch(e){return null}}
 /* مجموع صفوف الأرباع المطبوعة في مدى — أساس الحساب المعدّل */
 function qsumRange(tk,from,to,key){try{const q=((window.QALL||{})[tk]||{}).periods||[];let s=0,n=0;
@@ -1304,6 +1316,9 @@ function coreBlk(r){
   h+='<div class="mut" style="font-size:10.5px;line-height:1.8;margin-top:3px;padding-top:4px;border-top:1px dotted var(--line)">'
    +numIso('على أساس الربح قبل الضريبة: '+fmt(pa.pretax,2)+' − '+fmt(pa.reval,2)+' = '+fmt(pa.core,2)+' مقابل '+fmt(pb.pretax,2)+' − '+fmt(pb.reval,2)+' = '+fmt(pb.core,2)+' ('+(pg>=0?'+':'')+fmt(pg,1)+'%). ')
    +L('الفرق بينه وبين المقياس التشغيلي هو صافي تكاليف التمويل')+' '+numIso((fc['2026-9M']!=null?fmt(fc['2026-9M'],2):'—')+' مقابل '+(fc['2025-9M']!=null?fmt(fc['2025-9M'],2):'—'))+L('، فمش مقياس تشغيلي.')+'</div>';
+ }
+ if(co.reval_press_2025!=null&&co.reval_press_2025!==(p?p['2025-9M'].reval:null)){
+  h+='<div class="mut" style="font-size:10px;line-height:1.7;margin-top:2px">'+numIso('بيان النتائج الصحفي بيكتب '+fmt(co.reval_press_2025,1)+' لرقم أرباح التقييم في 2025 — فرق '+fmt((p?p['2025-9M'].reval:0)-co.reval_press_2025,2)+' في المصدر نفسه، ومش مستخدم؛ المستخدم عمود البيان المالي '+fmt((p?p['2025-9M'].reval:0),2)+'.')+'</div>';
  }
  if(rc&&rc['2026']&&rc['2025']){
   h+='<div class="mut" style="font-size:10.5px;line-height:1.8;margin-top:3px">'+numIso('صافي الربح المتكرر حسب الشركة: 9 أشهر 2026 = '+fmt(rc['2026'].ni_9m,2)+' مليون · 9 أشهر 2025 = '+fmt(rc['2025'].ni_9m,2)+' مليون (بدون نسبة — رقم 2025 المطبوع لسه مش موثق).')+'</div>';
@@ -1352,7 +1367,7 @@ function derivNote(key,stored){
     unknown أو مفيش بيانات ⇒ مفيش وسم، لأن الوسم الغلط أسوأ من مفيش وسم. */
  const d=(window.__NRD&&window.__NRD[key])||null;
  if(!d)return '';
- if(d.kind==='printed')return '<div class="mut" style="font-size:9.5px;font-weight:400;line-height:1.6">'+L('مطبوع')+(d.evidence?' · '+L(String(d.evidence).slice(0,90)):'')+'</div>';
+ if(d.kind==='printed')return '<div class="mut" style="font-size:9.5px;font-weight:400;line-height:1.6">'+L('مطبوع')+(d.evidence?' · '+numIso(String(d.evidence)):'')+(d.note?'<br>'+numIso(String(d.note)):'')+'</div>';
  if(d.kind==='sum_of_quarters'&&d.from){
   const parts=d.from.map(x=>L(fmt(x[1],2))).join(' + ');
   return '<div class="mut" style="font-size:9.5px;font-weight:400;line-height:1.6">'+L('مجموع ربعين')+': <bdi dir="ltr" style="unicode-bidi:isolate">'+parts+' = '+L(fmt(stored,2))+'</bdi>'+(d.note?' · '+L(d.note):'')+'</div>';
@@ -1449,6 +1464,8 @@ function qRead(tk){
  if(!Q||!Q.periods)return {na:true,why:'مفيش بيانات ربعية للسهم'};
  const _rv0=p=>{const x=((p.key_items||{}).revenue||{}).value;return (typeof x==='number')?x:null};
  const _bad0=p=>{const rv=_rv0(p),ni=((p.key_items||{}).net_income||{}).value;
+   /* قرار 10 ديسمبر: فحص row_usable الأول — صف غير صالح ناقص الصافي كان بيعدّي ويظهر «آخر ربع» (CIRA 2026-08-31). */
+   if(p.row_usable===false)return true;
    if(typeof rv!=='number'||typeof ni!=='number')return false;
    if(rv<=0)return true;
    /* الكانوني هو الحكم: الصف اللي row_usable=false ميدخلش، والصف الصالح ميتشالش بقاعدة تقديرية.
@@ -1506,7 +1523,7 @@ function qRead(tk){
  const gmC=isBank?null:mChg(gmQ,gmL),omC=isBank?null:mChg(omQ,omL);
  /* العمود الأخير مش دايمًا ربع: ممكن يكون تراكمي أو سنة كاملة (MPCI 12 شهر، LCSW 6 شهور، AMIA أساس غلط).
     التحقق: تراكمي المصدر − التراكمي قبل الفترة = قيمة الفترة ⇒ ربع. ولو القيمة = التراكمي نفسه وفيه أرباع قبله ⇒ عمود تراكمي. */
- const qn=Math.ceil(+md.slice(1,3)/3);
+ const qn=qNo(tk,q.period_end);
  const _cu=CU(q,'revenue'),_cb=CB(q,'revenue');
  let colOk=null;
  const _disc=(q.verify==='disclosure'||q.verify==='rebuilt_checked')||(((q.key_items||{}).revenue||{}).source==='disclosure');
@@ -1557,13 +1574,13 @@ function qRead(tk){
 }
 function qGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
  if(!r||r.na||!r.opGtGp)return '';
- const P=String(r.period),lab='Q'+Math.ceil((+P.slice(5,7))/3)+' '+P.slice(0,4);
+ const P=String(r.period),lab='Q'+qNo(tk,P)+' '+P.slice(0,4);
  const head='التشغيلي '+fmt(r.op,2)+' أعلى من المجمل '+fmt(r.gp,2)+' ('+lab+')';
  return r.opWhy?('<div class="mut" style="font-size:11px;margin-top:3px"><b>بند غير متكرر مسجل</b> · '+L(r.opWhy)+' · '+L(head)+'</div>')
   :('<div style="font-size:11px;margin-top:3px;color:var(--am)"><b>مراجعة بيانات</b> · '+L(head)+' · سبب البند غير المتكرر مش مسجل</div>')}
 function qNetGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
  if(!r||r.na||!r.netGtGp)return '';
- const P=String(r.period),lab='Q'+Math.ceil((+P.slice(5,7))/3)+' '+P.slice(0,4);
+ const P=String(r.period),lab='Q'+qNo(tk,P)+' '+P.slice(0,4);
  const why=(((window.QGATE||{}).net_gt_gp_reason||{})[tk]||{})[String(r.period)]||null;
  const head='<b>الربح مش من التشغيل</b> · صافي '+fmt(r.ni,2)+' أعلى من المجمل '+fmt(r.gp,2)+' ('+lab+')';
  return why?('<div style="font-size:11px;margin-top:3px;color:var(--am)">'+head+' · <b>بند غير تشغيلي مسجل</b>: '+L(why)+'</div>')
@@ -1688,7 +1705,7 @@ function qLine(tk){
   +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
   +((r.fyEndSrc&&/^assumed/.test(r.fyEndSrc))?('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">سنة مالية مؤكدة من السلسلة التراكمية (نقطة رجوعها) — مش من ترويسة إفصاح، فالتأكيد النهائي لسه مطلوب.</div>'):'')
-  +ttmLine+fyChgLine(tk)+halvesLine(tk)+recLine(tk)+nrDocLine(tk)+nonQLine+divLine+nrecLine2+ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+nrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
+  +ttmLine+fyChgLine(tk)+halvesLine(tk)+nrDocLine(tk)+nonQLine+divLine+nrecLine2+ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+nrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
   +'<br><span style="font-size:10.5px">'+(r.stale?((r.nonQ?('مؤقتة: آخر ربع كامل هو '+L(dd(r.period))+'، وأحدث فترة منشورة أساسها مش ربع (مكتوبة فوق). '):('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '))):'')+((r.status==='derived'||r.status==='derived_partial')?'الربع ده محسوب بالطرح من التراكمي، مش رقم مقروء من الإفصاح — بيتبني عليه قرار فاعرف الفرق. ':(r.status==='unavailable'?'الربع ده مش متاح من المصدر: العمود التراكمي نزل، فالطرح غير صالح. الرقم محتاج يتقرأ من الإفصاح نفسه — وده مش خطأ في بيانات الشركة. الفجوة دي مؤقتة ومسجلة، ومش معناها إن الشركة غلط. ':'')+(r.status!=='reported'&&r.status!=='derived'&&r.status!=='derived_partial'&&r.status!=='unavailable'?'الربع مُشتق من الإفصاح التراكمي، فالقراءة مؤقتة. ':''))+((r.verified?'':('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. '))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }

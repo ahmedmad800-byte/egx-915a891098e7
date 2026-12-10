@@ -6,8 +6,8 @@
 import csv, hashlib, json, os, sys, collections, datetime
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
-SRC = '/downloads/quarterly_series_canonical_v6-277d5b4f.csv'
-EXPECTED = '9c4a90931892a13c'
+SRC = '/downloads/quarterly_series_canonical_v7-ceb647c8.csv'
+EXPECTED = '2edf60609d535dbf'
 
 def sha(path):
     # الملف يتقفل قبل الهاش: هاش على ملف لسه بيتكتب بيطلع صح وهو غلط
@@ -47,6 +47,10 @@ for r in rows:
     o['periods'].append({
         'period_end': r['period_end'], 'months': 3,
         'quarter_label_mubasher': r.get('quarter_label_mubasher'),
+        # رقم الربع محسوب من period_end على السنة المالية الصح — هو اللي التطبيق يبني عليه، مش التسمية
+        'quarter_number': (int(float(r['quarter_number'])) if (r.get('quarter_number') or '').strip() not in ('', 'None') else None),
+        'date_basis': (r.get('date_basis') or '').strip() or None,
+        'feed_period_end': (r.get('feed_period_end') or '').strip() or None,
         'status': r.get('status_mubasher') or 'reported',
         'column_kind': 'three_months' if (r.get('status_mubasher') == 'reported') else 'cumulative',
         'row_usable': (r.get('row_usable') or '').strip().lower() == 'yes',

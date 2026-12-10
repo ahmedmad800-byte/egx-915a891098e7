@@ -59,7 +59,7 @@
    "pct": 2.6,
    "source": "mubasher.info income statement rows",
    "canonical_row": null,
-   "canonical_note": "الصف في الكانوني مش صالح للاستخدام (invalid) — الأرقام من الفيد"
+   "canonical_note": "الصف مش موجود في الكانوني — الأرقام من الفيد"
   },
   "ISPH": {
    "period_end": "2026-09-30",

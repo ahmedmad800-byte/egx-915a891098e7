@@ -62,7 +62,7 @@
    "window_type": "ttm_quarters"
   },
   "AMOC": {
-   "periods": 38,
+   "periods": 40,
    "latest": "2026-06-30",
    "duplicate_periods": false,
    "state": "ok",
@@ -143,7 +143,7 @@
    "window_type": "ttm_quarters"
   },
   "BONY": {
-   "periods": 5,
+   "periods": 6,
    "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "unavailable",
@@ -151,27 +151,27 @@
    "window_type": "ttm_quarters"
   },
   "CIRA": {
-   "periods": 30,
-   "latest": "2026-06-30",
+   "periods": 31,
+   "latest": "2026-08-31",
    "duplicate_periods": false,
    "state": "ok",
-   "ttm_from": "2024-09-30",
-   "ttm_to": "2025-06-30",
+   "ttm_from": "2025-08-31",
+   "ttm_to": "2026-05-31",
    "op_line": "operating_profit",
-   "revenue_ttm": 3640.67,
-   "ni_ttm": 256.67,
-   "op_ttm": 1479.88,
-   "prev_from": "2023-09-30",
-   "prev_to": "2024-06-30",
-   "revenue_prev": 3273.96,
-   "ni_prev": 184.89,
-   "op_prev": 1093.33,
-   "revenue_chg": 11.2,
-   "op_chg": 35.4,
-   "ni_chg": 38.8,
+   "revenue_ttm": 5975.98,
+   "ni_ttm": 1005.22,
+   "op_ttm": 2271.53,
+   "prev_from": "2024-08-31",
+   "prev_to": "2025-05-31",
+   "revenue_prev": 3640.67,
+   "ni_prev": 256.67,
+   "op_prev": 1479.88,
+   "revenue_chg": 64.1,
+   "op_chg": 53.5,
+   "ni_chg": 291.6,
    "nonrec_rows": [],
    "nonrec_prev": [],
-   "stale_quarters": 4,
+   "stale_quarters": 1,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
    "window_type": "ttm_quarters"
@@ -883,7 +883,7 @@
   "stale_list": [
    [
     "CIRA",
-    4
+    1
    ],
    [
     "LCSW",

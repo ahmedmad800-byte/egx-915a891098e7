@@ -1831,44 +1831,66 @@
   "nine_m_2026_why": "فيه أقل من 3 أرباع صالحة في السنة دي (2 من 3)",
   "excluded_latest": [
    {
-    "end": "30-Jun-2026",
-    "reason": "الصف غير صالح (invalid)",
-    "row_state": "invalid",
-    "period_basis": null
-   },
-   {
-    "end": "31-Mar-2026",
-    "reason": "الصف غير صالح (invalid)",
-    "row_state": "invalid",
-    "period_basis": null
-   },
-   {
-    "end": "31-Dec-2025",
-    "reason": "الصف غير صالح (invalid)",
-    "row_state": "invalid",
-    "period_basis": null
-   },
-   {
-    "end": "30-Sep-2025",
-    "reason": "الصف غير صالح (invalid)",
-    "row_state": "invalid",
-    "period_basis": null
+    "end": "31-Aug-2026",
+    "reason": "الصف غير صالح (partially_documented)",
+    "row_state": "partially_documented",
+    "period_basis": "quarter"
    }
   ],
   "latest": {
-   "end": "30-Jun-2025",
-   "qlabel": "2Q",
+   "end": "31-May-2026",
+   "qlabel": "3Q",
    "months": "3 أشهر",
    "op_label": "الدخل من العمليات التشغيلية",
-   "op": 522.76,
-   "ni": 188.56,
-   "rev": 1153.57,
-   "pdf": "https://ir.feedgfm.com/filecontent//1B74EA87-B917-4590-A0DA-0A01C9C2BF9E.pdf"
+   "op": 884.99,
+   "ni": 543.9,
+   "rev": 1944.2,
+   "pdf": "https://ir.feedgfm.com/filecontent//EB834C88-EFD5-4402-B58A-775AC06B8DD6.pdf"
   },
   "quarters": [
    {
-    "end": "30-Jun-2025",
+    "end": "31-May-2026",
+    "qlabel": "3Q",
+    "months": "3 أشهر",
+    "op_label": "الدخل من العمليات التشغيلية",
+    "op": 884.99,
+    "ni": 543.9,
+    "rev": 1944.2,
+    "pdf": "https://ir.feedgfm.com/filecontent//EB834C88-EFD5-4402-B58A-775AC06B8DD6.pdf"
+   },
+   {
+    "end": "28-Feb-2026",
     "qlabel": "2Q",
+    "months": "3 أشهر",
+    "op_label": "الدخل من العمليات التشغيلية",
+    "op": 687.07,
+    "ni": 338.43,
+    "rev": 1571.47,
+    "pdf": "https://ir.feedgfm.com/filecontent//937BCA80-5913-4099-9EB0-FD4013413F79.pdf"
+   },
+   {
+    "end": "30-Nov-2025",
+    "qlabel": "1Q",
+    "months": "3 أشهر",
+    "op_label": "الدخل من العمليات التشغيلية",
+    "op": 675.2,
+    "ni": 352.0,
+    "rev": 1396.8,
+    "pdf": "https://ir.feedgfm.com/filecontent//38017133-8B0D-49C1-9E60-5F871840FCB0.pdf"
+   },
+   {
+    "end": "31-Aug-2025",
+    "qlabel": "4Q",
+    "months": "3 أشهر",
+    "op_label": "الدخل من العمليات التشغيلية",
+    "op": 24.27,
+    "ni": -229.11,
+    "rev": 1063.51,
+    "pdf": "https://ir.feedgfm.com/filecontent//A7FA02DE-8881-4C0D-A5A9-C29FCB4ADFBE.pdf"
+   },
+   {
+    "end": "31-May-2025",
+    "qlabel": "3Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 522.76,
@@ -1877,8 +1899,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//1B74EA87-B917-4590-A0DA-0A01C9C2BF9E.pdf"
    },
    {
-    "end": "31-Mar-2025",
-    "qlabel": "1Q",
+    "end": "28-Feb-2025",
+    "qlabel": "2Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 571.06,
@@ -1887,8 +1909,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//94410218-06C4-4E89-9AD6-F8F0C3CBCBB5.pdf"
    },
    {
-    "end": "31-Dec-2024",
-    "qlabel": "4Q",
+    "end": "30-Nov-2024",
+    "qlabel": "1Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 498.44,
@@ -1897,8 +1919,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//BB8620C5-46B3-4573-B346-32EBA812811D.pdf"
    },
    {
-    "end": "30-Sep-2024",
-    "qlabel": "3Q",
+    "end": "31-Aug-2024",
+    "qlabel": "4Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": -112.38,
@@ -1907,8 +1929,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//182643F0-83DF-41C4-9205-5536A3558C8D.pdf"
    },
    {
-    "end": "30-Jun-2024",
-    "qlabel": "2Q",
+    "end": "31-May-2024",
+    "qlabel": "3Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 427.1,
@@ -1917,8 +1939,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//2D0B06B6-2574-43D7-A8A0-A00F1BA4DCEC.pdf"
    },
    {
-    "end": "31-Mar-2024",
-    "qlabel": "1Q",
+    "end": "29-Feb-2024",
+    "qlabel": "2Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 438.1,
@@ -1927,8 +1949,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//8017C518-FC37-4B5A-959C-96AE4A9D0A2F.pdf"
    },
    {
-    "end": "31-Dec-2023",
-    "qlabel": "4Q",
+    "end": "30-Nov-2023",
+    "qlabel": "1Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 321.25,
@@ -1937,8 +1959,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//83D058CB-6E0A-411A-8122-E15223EC9CA6.pdf"
    },
    {
-    "end": "30-Sep-2023",
-    "qlabel": "3Q",
+    "end": "31-Aug-2023",
+    "qlabel": "4Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": -93.12,
@@ -1947,8 +1969,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//5CD9E67E-663B-4385-9B19-C27B0C76D36F.pdf"
    },
    {
-    "end": "30-Jun-2023",
-    "qlabel": "2Q",
+    "end": "31-May-2023",
+    "qlabel": "3Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 305.65,
@@ -1957,8 +1979,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//2B603EAD-A9B8-441F-9693-FF3B078CE183.pdf"
    },
    {
-    "end": "31-Mar-2023",
-    "qlabel": "1Q",
+    "end": "28-Feb-2023",
+    "qlabel": "2Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 282.18,
@@ -1967,8 +1989,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//027AE6D7-C9DC-4B51-B2FE-E6E0A95AD121.pdf"
    },
    {
-    "end": "31-Dec-2022",
-    "qlabel": "4Q",
+    "end": "30-Nov-2022",
+    "qlabel": "1Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 246.77,
@@ -1977,8 +1999,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//A510051B-4A3C-40FF-9ACC-B3078D27F0BF.pdf"
    },
    {
-    "end": "30-Sep-2022",
-    "qlabel": "3Q",
+    "end": "31-Aug-2022",
+    "qlabel": "4Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": -58.45,
@@ -1987,8 +2009,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//645F2635-49A6-47A7-BC0F-BA84E75ACFB8.pdf"
    },
    {
-    "end": "30-Jun-2022",
-    "qlabel": "2Q",
+    "end": "31-May-2022",
+    "qlabel": "3Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 258.57,
@@ -1997,8 +2019,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//893478E0-8FE3-4B3E-8B73-0F6678EDA6CB.pdf"
    },
    {
-    "end": "31-Mar-2022",
-    "qlabel": "1Q",
+    "end": "28-Feb-2022",
+    "qlabel": "2Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 282.81,
@@ -2007,8 +2029,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//8203C89B-BC17-4398-917A-A02FD59EE8A0.pdf"
    },
    {
-    "end": "31-Dec-2021",
-    "qlabel": "4Q",
+    "end": "30-Nov-2021",
+    "qlabel": "1Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 181.41,
@@ -2017,8 +2039,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//D0E86F2B-D86D-4B27-BE3F-371AA2C79D2E.pdf"
    },
    {
-    "end": "30-Sep-2021",
-    "qlabel": "3Q",
+    "end": "31-Aug-2021",
+    "qlabel": "4Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": -93.95,
@@ -2027,8 +2049,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//D4B0C265-7BC2-4FD9-9CE1-0E99CBAEC9EE.pdf"
    },
    {
-    "end": "30-Jun-2021",
-    "qlabel": "2Q",
+    "end": "31-May-2021",
+    "qlabel": "3Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 302.92,
@@ -2037,8 +2059,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//02638589-3120-4E40-AFC7-B28AFCBB23EC.pdf"
    },
    {
-    "end": "31-Mar-2021",
-    "qlabel": "1Q",
+    "end": "28-Feb-2021",
+    "qlabel": "2Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 189.4,
@@ -2047,8 +2069,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//B8766DEA-4913-453F-BD44-CF8D2B81D49B.pdf"
    },
    {
-    "end": "31-Dec-2020",
-    "qlabel": "4Q",
+    "end": "30-Nov-2020",
+    "qlabel": "1Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 181.4,
@@ -2057,8 +2079,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//6ABBE659-6936-4E30-9E28-5EEE410CA5A8.pdf"
    },
    {
-    "end": "30-Sep-2020",
-    "qlabel": "3Q",
+    "end": "31-Aug-2020",
+    "qlabel": "4Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": -54.65,
@@ -2067,8 +2089,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//E3216496-4EF6-4824-BC1A-C7B090BF83DF.pdf"
    },
    {
-    "end": "31-Dec-2019",
-    "qlabel": "4Q",
+    "end": "30-Nov-2019",
+    "qlabel": "1Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 136.42,
@@ -2077,8 +2099,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//1A9A07BD-0175-4291-81C0-2D6E09B7B1D2.pdf"
    },
    {
-    "end": "30-Sep-2019",
-    "qlabel": "3Q",
+    "end": "31-Aug-2019",
+    "qlabel": "4Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": -45.75,
@@ -2087,8 +2109,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//7369DA11-2D63-43F3-AF06-A34C1C69F906.pdf"
    },
    {
-    "end": "30-Jun-2019",
-    "qlabel": "2Q",
+    "end": "31-May-2019",
+    "qlabel": "3Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 103.1,
@@ -2097,8 +2119,8 @@
     "pdf": "https://ir.feedgfm.com/filecontent//9BC37A36-9285-4D87-8E9E-C2D585D2E8C5.pdf"
    },
    {
-    "end": "31-Mar-2019",
-    "qlabel": "1Q",
+    "end": "28-Feb-2019",
+    "qlabel": "2Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 105.71,
@@ -2107,24 +2129,14 @@
     "pdf": "https://ir.feedgfm.com/filecontent//4B5BB45C-D97B-40A8-8A54-2C8FC6A5A928.pdf"
    },
    {
-    "end": "31-Dec-2018",
-    "qlabel": "4Q",
+    "end": "30-Nov-2018",
+    "qlabel": "1Q",
     "months": "3 أشهر",
     "op_label": "الدخل من العمليات التشغيلية",
     "op": 80.72,
     "ni": 61.46,
     "rev": 200.92,
     "pdf": "https://ir.feedgfm.com/filecontent//B5856A49-5D6E-4756-8E74-B81A4F56D800.pdf"
-   },
-   {
-    "end": "30-Sep-2018",
-    "qlabel": "3Q",
-    "months": "3 أشهر",
-    "op_label": "الدخل من العمليات التشغيلية",
-    "op": -44.64,
-    "ni": -37.47,
-    "rev": 29.59,
-    "pdf": null
    }
   ]
  },
