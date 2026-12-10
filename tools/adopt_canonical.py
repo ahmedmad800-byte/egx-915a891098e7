@@ -63,6 +63,10 @@ for r in rows:
         'figure_source': (r.get('figure_source') or '').strip() or None,
         'gross_basis': (r.get('gross_basis') or '').strip() or None,
         'operating_profit_basis': (r.get('operating_profit_basis') or '').strip() or None,
+        # v16: هل EPS الربع مطبوع ولا مستخرج بالطرح — الصف بيعرف، والشاشة بتسأله (12 صف as_printed دلوقتي)
+        'eps_basis': (r.get('eps_basis') or '').strip() or None,
+        # v18: الإطار المحاسبي EAS / IFRS / unknown — أي مجموع أو نمو بيقطع إطارين مش رقم
+        'reporting_framework': (r.get('reporting_framework') or '').strip() or None,
         'departs_from_printed': (r.get('departs_from_printed') or '').strip() or None,
         'cumulative_scope_break': (r.get('cumulative_scope_break') or '').strip() or None,
         'row_note': r.get('row_note') or None,
