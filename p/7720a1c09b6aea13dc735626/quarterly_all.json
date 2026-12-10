@@ -1,10 +1,10 @@
 {
  "__meta__": {
   "canonical": true,
-  "sha256": "1f7eff2626623bd945bb9489d54df2622112283fba9b467e04cda920cb92ceb8",
+  "sha256": "2a07da7e66253660c216623350b7b489214710814255f3ce29190c8251db2ecb",
   "rows": 1249,
   "at": "2026-12-10",
-  "source_file": "quarterly_series_canonical_v27-1f7eff26-5de7e067.csv",
+  "source_file": "quarterly_series_canonical_v28-2a07da7e-45abf4cb.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },
  "ADIB": {
@@ -41712,7 +41712,7 @@
     "feed_period_end": null,
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
+    "row_usable": false,
     "row_state": "derived",
     "period_basis": "quarter",
     "period_source": "printed",
@@ -41732,7 +41732,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "DERIVED, PRINTED MINUS PRINTED. Nine months to 31/3/2026 net 33,922,976 (2026-05-12_338176_1.pdf pp3-4) minus half year to 31/12/2025 net 16,822,367 (northcairomills.com, page 4 of the 31-12-2025 interim set, attached to the 09:51 report) = 17,100,609. The nine-month cumulative no longer sits in a quarterly slot. ORIGINAL NOTE: RELABELLED 10 Dec (v24): this is a NINE-MONTH CUMULATIVE (1/7/2025-31/3/2026) sitting where a quarter belongs, not a quarter. Net 33,922,976 and EPS 1.92 are printed for the nine months. The quarter itself is NOT derivable: the six-month statement to 31/12/2025 is neither in the feed nor in the archive. No quarter has been invented here. ORIGINAL NOTE: NINE-MONTH CUMULATIVE ONLY (1 Jul 2025 - 31 Mar 2026), printed: revenue 861,181,523 / gross 150,792,317 / net after tax 33,922,976, pages 3-4 of 2026-05-12_338176_1.pdf. The row carries the nine-month figure in revenue_m because the quarter itself is NOT derivable: the six-month statement to 31 Dec 2025 is neither in the feed nor in the archive. Both cumulative fields are left EMPTY on purpose - the feed's 1,079.36 cumulative and its 218.18 base were its own false build from treating the nine-month figure as a quarter, and a field known to be wrong is not kept. Fiscal year July-June proven: feed FY2024/25 revenue 1,163.50 minus Q4 261.26 = 902.24 = the printed comparative 902,249,222 exactly. Must not be used in any ratio. | v26: numerator restated to the name's own basis (net x 0.606520 = 10.371492), matching the two older MILS rows; it had been left equal to the full net.",
+    "row_note": "DERIVED, PRINTED MINUS PRINTED. Nine months to 31/3/2026 net 33,922,976 (2026-05-12_338176_1.pdf pp3-4) minus half year to 31/12/2025 net 16,822,367 (northcairomills.com, page 4 of the 31-12-2025 interim set, attached to the 09:51 report) = 17,100,609. The nine-month cumulative no longer sits in a quarterly slot. ORIGINAL NOTE: RELABELLED 10 Dec (v24): this is a NINE-MONTH CUMULATIVE (1/7/2025-31/3/2026) sitting where a quarter belongs, not a quarter. Net 33,922,976 and EPS 1.92 are printed for the nine months. The quarter itself is NOT derivable: the six-month statement to 31/12/2025 is neither in the feed nor in the archive. No quarter has been invented here. ORIGINAL NOTE: NINE-MONTH CUMULATIVE ONLY (1 Jul 2025 - 31 Mar 2026), printed: revenue 861,181,523 / gross 150,792,317 / net after tax 33,922,976, pages 3-4 of 2026-05-12_338176_1.pdf. The row carries the nine-month figure in revenue_m because the quarter itself is NOT derivable: the six-month statement to 31 Dec 2025 is neither in the feed nor in the archive. Both cumulative fields are left EMPTY on purpose - the feed's 1,079.36 cumulative and its 218.18 base were its own false build from treating the nine-month figure as a quarter, and a field known to be wrong is not kept. Fiscal year July-June proven: feed FY2024/25 revenue 1,163.50 minus Q4 261.26 = 902.24 = the printed comparative 902,249,222 exactly. Must not be used in any ratio. | v26: numerator restated to the name's own basis (net x 0.606520 = 10.371492), matching the two older MILS rows; it had been left equal to the full net. | v28 FIX (parent ruling: a row that mixes periods must not be usable for ratios): row_usable set to no. WHAT THE ROW HOLDS, column by column: revenue_m 861.18 = nine-month revenue 861,181,523 and gross_profit_m 157.85 = nine-month gross, both from the income statement for the nine months to 31/3/2026, page 3 of 2026-05-12_338176_1.pdf (that page carries the by-nature table; the by-function table on the same page shows gross 150,792,317 after a further 34,653,123 deduction, which is the gross_basis question, not a period question); net_income_m 17.10 = a THREE-month figure, derived as nine months 33,922,976 minus half year to 31/12/2025 16,822,367. WHY REVENUE AND GROSS COULD NOT BE DERIVED THE SAME WAY: the six-month statement to 31/12/2025 is not available - foudalens MILS.CA lists only 2026-05-12, 2026-05-17, 2026-09-09 and 2026-11-22 financial statements (no filing from the period that ended 31/12/2025), the half-year net 16,822,367 came from a northcairomills.com interim file that is not in the working set and could not be re-fetched, and the nine-month statement gives only nine-month columns (page 3, two columns: 31/3/2026 and the 31/3/2025 comparative) - there is no three-month column to read. So the row cannot be made single-period from printed figures in hand.",
     "revenue_cumulative_to": null,
     "revenue_cumulative_before": null,
     "depreciation_m": -10.79,
@@ -41876,7 +41876,7 @@
    }
   ],
   "canonical_rows": 43,
-  "canonical_unusable": 0
+  "canonical_unusable": 1
  },
  "MPCI": {
   "fiscal_year_end_month": 6,
@@ -43928,9 +43928,9 @@
     "feed_period_end": null,
     "status": "reported",
     "column_kind": "three_months",
-    "row_usable": true,
+    "row_usable": false,
     "row_state": "derived",
-    "period_basis": "quarter",
+    "period_basis": "full_year",
     "period_source": null,
     "figure_source": "feed",
     "gross_basis": "unknown",
@@ -43943,12 +43943,12 @@
     "eps_numerator_basis": "unknown",
     "eps_numerator_rule": "DERIVED QUARTER (Q4 of FY2025/26, Apr-Jun 2026) = full-year net 479.96 (the vendor column, which is a TWELVE-MONTH figure, not a quarter) - printed nine months to 31/3/2026 388.758240 = 91.20m. No printed EPS and no printed deduction for this quarter.",
     "count_treasury_basis": "unknown",
-    "period_type": "quarter",
+    "period_type": "full_year",
     "window_flag": null,
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "v24: the vendor column was a TWELVE-MONTH figure (479.96 = the full-year net; its own arithmetic gives a twelve-month revenue of 1,705.93) sitting in a quarterly slot. The quarter is derived by subtraction: 479.96 - 388.758240 = 91.20. The annual figure is kept here so the derivation stays visible. The audited FY2025/26 statement would confirm it. ORIGINAL NOTE: CORRECTION: the attached filing 0C8409A7 (Memphis Pharmaceuticals) is a six-month statement for 1 July to 31 December 2025 and its figures do NOT match this column (printed net profit 281,777,814 against Mubasher's 479.96), so the PDF is a two-period-offset attachment and not the source of the column. The column's own arithmetic shows a TWELVE-MONTH year: 1,705.93 - 497.89 (Sep-25) - 457.63 (Dec-25) = 750.41, and StockAnalysis shows 375.20 for both Mar-26 and Jun-26 = 750.40. So the column is the full year Jul-2025 to Jun-2026 (MPCI's year ends 30 June), not a quarter. Its 479.96 net is the twelve-month net. row_usable=no as a quarter; keep the annual figure separately. UNCHANGED BY THE REBUILD: this column is the twelve-month figure, not a quarter, so its cumulative stays the annual 1,705.93 with a zero before-value. The fourth quarter would be 1,705.93 - 1,392.91 (printed nine months) = 313.02 if it is ever needed; it is not recorded as a quarter here. LABELS FILLED 10 Dec 05:0x on the parent review: period_basis=full_year.",
+    "row_note": "v24: the vendor column was a TWELVE-MONTH figure (479.96 = the full-year net; its own arithmetic gives a twelve-month revenue of 1,705.93) sitting in a quarterly slot. The quarter is derived by subtraction: 479.96 - 388.758240 = 91.20. The annual figure is kept here so the derivation stays visible. The audited FY2025/26 statement would confirm it. ORIGINAL NOTE: CORRECTION: the attached filing 0C8409A7 (Memphis Pharmaceuticals) is a six-month statement for 1 July to 31 December 2025 and its figures do NOT match this column (printed net profit 281,777,814 against Mubasher's 479.96), so the PDF is a two-period-offset attachment and not the source of the column. The column's own arithmetic shows a TWELVE-MONTH year: 1,705.93 - 497.89 (Sep-25) - 457.63 (Dec-25) = 750.41, and StockAnalysis shows 375.20 for both Mar-26 and Jun-26 = 750.40. So the column is the full year Jul-2025 to Jun-2026 (MPCI's year ends 30 June), not a quarter. Its 479.96 net is the twelve-month net. row_usable=no as a quarter; keep the annual figure separately. UNCHANGED BY THE REBUILD: this column is the twelve-month figure, not a quarter, so its cumulative stays the annual 1,705.93 with a zero before-value. The fourth quarter would be 1,705.93 - 1,392.91 (printed nine months) = 313.02 if it is ever needed; it is not recorded as a quarter here. LABELS FILLED 10 Dec 05:0x on the parent review: period_basis=full_year. | v28 FIX (parent ruling: a row that mixes periods must not be usable for ratios): row_usable set to no; period_type and period_basis set to full_year, which is what the revenue side of the row actually holds. WHAT THE ROW HOLDS: revenue_m 1,705.93, revenue_cumulative_to 1,705.93 and gross_profit_m 706.57 are TWELVE-MONTH figures for the year 1/7/2025-30/6/2026 (MPCI's year ends 30 June); net_income_m 91.20 is a THREE-MONTH figure derived as the twelve-month net 479.96 minus the printed nine-month net 388.758240. The row cannot be honestly labelled one period: revenue and gross are twelve-month, net is a quarter. The fourth quarter's revenue would be 1,705.93 - 1,392.91 (printed nine months) = 313.02, but the quarter's gross is not derivable because no printed nine-month gross figure is in hand. The earlier note said 'period_basis=full_year' but the column still read quarter; that is now applied. No figure changed.",
     "revenue_cumulative_to": 1705.93,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -21.2,
@@ -44031,7 +44031,7 @@
    }
   ],
   "canonical_rows": 39,
-  "canonical_unusable": 1
+  "canonical_unusable": 2
  },
  "MTIE": {
   "fiscal_year_end_month": 12,

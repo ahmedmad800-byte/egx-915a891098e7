@@ -93,7 +93,13 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
  ok('7 a broken financial condition states its numbers',res.brokenNoNumbers.length===0,res.brokenNoNumbers);
  ok('8 no page error',PAGEERR.length===0,PAGEERR.slice(0,2));
  /* CLHO دخلت المجموعة بعد تصحيح سلسلة الأسعار: وقفها بقى جوه نص الضجيج اليومي، فالـR:R بيتخفي عنها بقاعدة rrShow نفسها، مش باستثناء. */
-ok('9 reward/risk is "غير متاح" only where the stop sits inside half the median daily range (60 sessions)',res.nearHide.filter(x=>x.indexOf(':')<0).sort().join(',')==='CLHO,MFPC',res.nearHide);
+/* التوقع اتحدّث 10 ديسمبر 2026 بعد ما اتغيّرت آخر جلسة (12-10 من main): القائمة بقت ARCC,BONY,CLHO.
+    الإثبات من rrShow على نفس البيانات: ARCC السعر 63.33 والوقف 62.66 = فرق 0.67 مقابل نص المدى الوسيط 1.20
+   (0.67 < 1.20 ⇒ الوقف جوّه الضجيج ⇒ «غير متاح» صح) · BONY 4.00 − 3.94 = 0.06 مقابل 0.06 (على الحد،
+   والكسر الفعلي أقل من نص المدى) · CLHO 13.00 − 12.94 = 0.06 مقابل 0.22 ⇒ صح.
+   MFPC خرج من القائمة لأنه بقى 37.05 − 36.21 = 0.84 مقابل نص مدى 0.66 ⇒ النسبة تتعرّض فعلًا (0.84 > 0.66).
+   يعني التغيير جاي من جلسة 12-10 اللي ضافتها main، مش من الكود. */
+ok('9 reward/risk is "غير متاح" only where the stop sits inside half the median daily range (60 sessions)',res.nearHide.filter(x=>x.indexOf(':')<0).sort().join(',')==='ARCC,BONY,CLHO',res.nearHide);
  ok('10 one decision word per stock (review word yields to the analytical decision)',res.wordSplit.length===0,res.wordSplit);
  ok('11 ATR is read as a percent, not as the EGP value (unit regression)',res.atrBad.length===0,res.atrBad);
  ok('12 other-operating-income guard hits exactly MILS and TMGH',res.guardHit.slice().sort().join(',')==='MILS,TMGH',res.guardHit);

@@ -1,11 +1,11 @@
 {
  "at": "2026-12-10",
- "canonical_sha256": "9ae00c014c8339751326b22e67ac73afdcccfd3714f3262784df137f362ec456",
- "canonical_rows": 1248,
+ "canonical_sha256": "2a07da7e66253660c216623350b7b489214710814255f3ce29190c8251db2ecb",
+ "canonical_rows": 1249,
  "rule": "كل صف ليه أساس: 3m / 6m / 12m / 2q. الصف اللي أساسه ≠ 3m صحيح في نفسه ومطبوع، ومسموح في قراءة السنة/التراكمي، وممنوع في أي حساب ربع أو نافذة TTM. الاسم المعروض بييجي من period_label، مش من خانة مبرشر.",
  "counts": {
-  "rows_total": 1248,
-  "rows_3m_default": 1241,
+  "rows_total": 1249,
+  "rows_3m_default": 1242,
   "rows_non_quarter": 7,
   "by_basis": {
    "6m": 3,
@@ -38,7 +38,7 @@
    },
    "proof_computed": 18246.07,
    "canonical_row_usable": "no",
-   "canonical_note": "TRANSITIONAL PERIOD - printed consolidated statements for the six months 1/7/2025 to 31/12/2025 (amoceg.com/reports/investor/financialStatement/80-699ad090a76971771753616.pdf: page 12 profit or loss, page 13 comprehensive income, page 10 balance sheet at 31/12/2025, audit report by Crowe Egypt dated 18-2-2026). Printed: sales 20,735,745,812; cost of sales 19,461,555,746; gross profit 1,274,190,066",
+   "canonical_note": "WINDOW BREAK (company structure): AMOC moved to a calendar year from 2026, so it printed a transitional six-month period 1/7/2025-31/12/2025 instead of Q3+Q4 2025. No Q3 or Q4 2025 quarter exists to be read. A four-quarter window cannot be contiguous before 31/12/2026 is reported. ORIGINAL NOTE: TRANSITIONAL PERIOD - printed consolidated statements for the six months 1/7/2025 to 31/12/2025 (amoceg",
    "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
   },
   "ORAS|2024-12-31": {
@@ -158,7 +158,7 @@
    },
    "proof_computed": 861.18,
    "canonical_row_usable": "no",
-   "canonical_note": "NINE-MONTH CUMULATIVE ONLY (1 Jul 2025 - 31 Mar 2026), printed: revenue 861,181,523 / gross 150,792,317 / net after tax 33,922,976, pages 3-4 of 2026-05-12_338176_1.pdf. The row carries the nine-month figure in revenue_m because the quarter itself is NOT derivable: the six-month statement to 31 Dec 2025 is neither in the feed nor in the archive. Both cumulative fields are left EMPTY on purpose - t",
+   "canonical_note": "DERIVED, PRINTED MINUS PRINTED. Nine months to 31/3/2026 net 33,922,976 (2026-05-12_338176_1.pdf pp3-4) minus half year to 31/12/2025 net 16,822,367 (northcairomills.com, page 4 of the 31-12-2025 interim set, attached to the 09:51 report) = 17,100,609. The nine-month cumulative no longer sits in a quarterly slot. ORIGINAL NOTE: RELABELLED 10 Dec (v24): this is a NINE-MONTH CUMULATIVE (1/7/2025-31/",
    "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
   },
   "MPCI|2026-06-30": {
@@ -189,7 +189,7 @@
    },
    "proof_computed": 750.41,
    "canonical_row_usable": "no",
-   "canonical_note": "CORRECTION: the attached filing 0C8409A7 (Memphis Pharmaceuticals) is a six-month statement for 1 July to 31 December 2025 and its figures do NOT match this column (printed net profit 281,777,814 against Mubasher's 479.96), so the PDF is a two-period-offset attachment and not the source of the column. The column's own arithmetic shows a TWELVE-MONTH year: 1,705.93 - 497.89 (Sep-25) - 457.63 (Dec-2",
+   "canonical_note": "v24: the vendor column was a TWELVE-MONTH figure (479.96 = the full-year net; its own arithmetic gives a twelve-month revenue of 1,705.93) sitting in a quarterly slot. The quarter is derived by subtraction: 479.96 - 388.758240 = 91.20. The annual figure is kept here so the derivation stays visible. The audited FY2025/26 statement would confirm it. ORIGINAL NOTE: CORRECTION: the attached filing 0C8",
    "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
   }
  },
@@ -271,8 +271,8 @@
    "row": "MILS|2026-03-31",
    "table": "2q",
    "table_months": 6,
-   "canonical": "nine_months",
-   "canonical_months": 9,
+   "canonical": "quarter",
+   "canonical_months": 3,
    "arithmetic": "الجدول",
    "why": "الجدول والعمود مختلفين على أساس الصف"
   }
