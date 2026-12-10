@@ -1,7 +1,7 @@
 {
  "at": "2026-12-09",
  "session": "2026-12-09",
- "rule": "قيمة سوقية = سعر الجلسة × العدد القائم؛ الموردة فحص بحد 2%.",
+ "rule": "قيمة سوقية = سعر الجلسة × العدد المُصدر؛ EPS = الربح ÷ المتوسط الوزني. الموردة فحص بحد 2%.",
  "tickers": {
   "AALR": {
    "price": null,
@@ -9,6 +9,10 @@
    "count_m": 6.51,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1451.14,
    "vendor_session": "2026-12-08",
@@ -21,7 +25,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ABUK": {
    "price": null,
@@ -29,6 +34,10 @@
    "count_m": 1261.88,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 86123.31,
    "vendor_session": "2026-12-08",
@@ -41,7 +50,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ACAMD": {
    "price": null,
@@ -49,6 +59,10 @@
    "count_m": 1324.08,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2489.27,
    "vendor_session": "2026-12-08",
@@ -61,7 +75,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ACAP": {
    "price": null,
@@ -69,6 +84,10 @@
    "count_m": 731.26,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 5038.38,
    "vendor_session": "2026-12-08",
@@ -81,7 +100,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ACGC": {
    "price": null,
@@ -89,6 +109,10 @@
    "count_m": 286.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 3823.83,
    "vendor_session": "2026-12-08",
@@ -101,7 +125,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ACTF": {
    "price": null,
@@ -109,6 +134,10 @@
    "count_m": 1142.57,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2319.42,
    "vendor_session": "2026-12-08",
@@ -121,7 +150,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ADCI": {
    "price": null,
@@ -129,6 +159,10 @@
    "count_m": 12.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2745.36,
    "vendor_session": "2026-12-08",
@@ -141,14 +175,19 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ADIB": {
    "price": 46.7,
    "price_session": "2026-12-09",
    "count_m": 1500.0,
    "count_asof": "2026-09-30",
-   "count_src": "printed_outstanding",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 1500.0,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 70050.0,
    "cap_vendor": 71370.0,
    "vendor_session": "2026-12-08",
@@ -156,14 +195,12 @@
    "printed": [
     {
      "asof": "2025-12-31",
-     "shares_m": 1200.0,
-     "kind": "outstanding",
+     "issued_m": 1200.0,
      "note": "مطبوع في ملاحظة EPS"
     },
     {
      "asof": "2026-09-30",
-     "shares_m": 1500.0,
-     "kind": "outstanding",
+     "issued_m": 1500.0,
      "note": "مطبوع في ملاحظة EPS"
     }
    ],
@@ -174,7 +211,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ADPC": {
    "price": null,
@@ -182,6 +220,10 @@
    "count_m": 491.87,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1441.18,
    "vendor_session": "2026-12-08",
@@ -194,7 +236,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AFDI": {
    "price": null,
@@ -202,6 +245,10 @@
    "count_m": 18.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 911.34,
    "vendor_session": "2026-12-08",
@@ -214,7 +261,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AFMC": {
    "price": null,
@@ -222,6 +270,10 @@
    "count_m": 32.89,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 4243.04,
    "vendor_session": "2026-12-08",
@@ -234,7 +286,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AIDC": {
    "price": null,
@@ -242,6 +295,10 @@
    "count_m": null,
    "count_asof": null,
    "count_src": null,
+   "count_basis": null,
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": null,
    "vendor_session": "2026-12-08",
@@ -254,7 +311,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AIFI": {
    "price": null,
@@ -262,6 +320,10 @@
    "count_m": 1151.29,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 3004.87,
    "vendor_session": "2026-12-08",
@@ -274,7 +336,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AJWA": {
    "price": null,
@@ -282,6 +345,10 @@
    "count_m": 20.1,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 6210.45,
    "vendor_session": "2026-12-08",
@@ -294,7 +361,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ALCN": {
    "price": null,
@@ -302,6 +370,10 @@
    "count_m": 2979.51,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 93854.57,
    "vendor_session": "2026-12-08",
@@ -314,7 +386,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ALUM": {
    "price": null,
@@ -322,6 +395,10 @@
    "count_m": 42.39,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 831.27,
    "vendor_session": "2026-12-08",
@@ -334,7 +411,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AMER": {
    "price": null,
@@ -342,6 +420,10 @@
    "count_m": 902.79,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 3403.52,
    "vendor_session": "2026-12-08",
@@ -354,7 +436,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AMES": {
    "price": null,
@@ -362,6 +445,10 @@
    "count_m": 244.58,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 8291.33,
    "vendor_session": "2026-12-08",
@@ -374,7 +461,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AMIA": {
    "price": 14.86,
@@ -382,6 +470,10 @@
    "count_m": 510.57,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 7587.07,
    "cap_vendor": 7719.83,
    "vendor_session": "2026-12-08",
@@ -394,7 +486,8 @@
    "count_second_kind": "old_divisor",
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": -0.0
+   "count_second_vs_count_pct": -0.0,
+   "held_why": null
   },
   "AMII": {
    "price": null,
@@ -402,6 +495,10 @@
    "count_m": 74.94,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 640.76,
    "vendor_session": "2026-12-08",
@@ -414,7 +511,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AMOC": {
    "price": 11.37,
@@ -422,6 +520,10 @@
    "count_m": 1291.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 14684.35,
    "cap_vendor": 14852.25,
    "vendor_session": "2026-12-08",
@@ -434,7 +536,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "APSW": {
    "price": null,
@@ -442,6 +545,10 @@
    "count_m": 93.69,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 687.66,
    "vendor_session": "2026-12-08",
@@ -454,7 +561,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ARAB": {
    "price": null,
@@ -462,6 +570,10 @@
    "count_m": 23811.04,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 6190.87,
    "vendor_session": "2026-12-08",
@@ -474,7 +586,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ARCC": {
    "price": 64.5,
@@ -482,6 +595,10 @@
    "count_m": 374.87,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 24179.12,
    "cap_vendor": 24699.99,
    "vendor_session": "2026-12-08",
@@ -494,7 +611,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AREH": {
    "price": null,
@@ -502,6 +620,10 @@
    "count_m": 400.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 440.0,
    "vendor_session": "2026-12-08",
@@ -514,7 +636,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ASCM": {
    "price": null,
@@ -522,6 +645,10 @@
    "count_m": 55.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2931.5,
    "vendor_session": "2026-12-08",
@@ -534,7 +661,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ASPI": {
    "price": null,
@@ -542,6 +670,10 @@
    "count_m": 3900.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1248.0,
    "vendor_session": "2026-12-08",
@@ -554,7 +686,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ATLC": {
    "price": null,
@@ -562,6 +695,10 @@
    "count_m": 400.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2176.0,
    "vendor_session": "2026-12-08",
@@ -574,7 +711,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ATQA": {
    "price": null,
@@ -582,6 +720,10 @@
    "count_m": 1200.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 11676.0,
    "vendor_session": "2026-12-08",
@@ -594,7 +736,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "AXPH": {
    "price": null,
@@ -602,6 +745,10 @@
    "count_m": 5.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 6468.25,
    "vendor_session": "2026-12-08",
@@ -614,7 +761,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "BINV": {
    "price": null,
@@ -622,6 +770,10 @@
    "count_m": 218.36,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 11252.25,
    "vendor_session": "2026-12-08",
@@ -634,7 +786,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "BIOC": {
    "price": null,
@@ -642,6 +795,10 @@
    "count_m": 83.51,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 29677.61,
    "vendor_session": "2026-12-08",
@@ -654,7 +811,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "BONY": {
    "price": 4.04,
@@ -662,6 +820,10 @@
    "count_m": 1874.84,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 7574.35,
    "cap_vendor": 7649.36,
    "vendor_session": "2026-12-08",
@@ -674,7 +836,8 @@
    "count_second_kind": "old_divisor",
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": 0.0
+   "count_second_vs_count_pct": 0.0,
+   "held_why": null
   },
   "BQDC": {
    "price": null,
@@ -682,6 +845,10 @@
    "count_m": 15191.35,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 78995.0,
    "vendor_session": "2026-12-08",
@@ -694,7 +861,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "BTFH": {
    "price": null,
@@ -702,6 +870,10 @@
    "count_m": 10718.1,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 23472.64,
    "vendor_session": "2026-12-08",
@@ -714,7 +886,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CAED": {
    "price": null,
@@ -722,6 +895,10 @@
    "count_m": 12.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1207.8,
    "vendor_session": "2026-12-08",
@@ -734,7 +911,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CANA": {
    "price": null,
@@ -742,6 +920,10 @@
    "count_m": 1500.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 49800.0,
    "vendor_session": "2026-12-08",
@@ -754,7 +936,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CCAP": {
    "price": null,
@@ -762,6 +945,10 @@
    "count_m": 3216.47,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 17851.41,
    "vendor_session": "2026-12-08",
@@ -774,7 +961,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CCRS": {
    "price": null,
@@ -782,6 +970,10 @@
    "count_m": 210.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 495.6,
    "vendor_session": "2026-12-08",
@@ -794,7 +986,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CEFM": {
    "price": null,
@@ -802,6 +995,10 @@
    "count_m": 14.72,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1752.76,
    "vendor_session": "2026-12-08",
@@ -814,7 +1011,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CERA": {
    "price": null,
@@ -822,6 +1020,10 @@
    "count_m": 1078.13,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1067.35,
    "vendor_session": "2026-12-08",
@@ -834,7 +1036,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CFGH": {
    "price": null,
@@ -842,6 +1045,10 @@
    "count_m": 25244.18,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2776.86,
    "vendor_session": "2026-12-08",
@@ -854,7 +1061,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CICH": {
    "price": null,
@@ -862,6 +1070,10 @@
    "count_m": 1000.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 9940.0,
    "vendor_session": "2026-12-08",
@@ -874,7 +1086,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CIEB": {
    "price": null,
@@ -882,6 +1095,10 @@
    "count_m": 1250.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 29887.5,
    "vendor_session": "2026-12-08",
@@ -894,7 +1111,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CIRA": {
    "price": 38.35,
@@ -902,6 +1120,10 @@
    "count_m": 582.79,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 22350.0,
    "cap_vendor": 22134.36,
    "vendor_session": "2026-12-08",
@@ -914,7 +1136,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CLHO": {
    "price": 13.15,
@@ -922,6 +1145,10 @@
    "count_m": 1467.81,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 19301.7,
    "cap_vendor": 19375.09,
    "vendor_session": "2026-12-08",
@@ -934,7 +1161,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CNFN": {
    "price": null,
@@ -942,6 +1170,10 @@
    "count_m": 1196.97,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 4704.09,
    "vendor_session": "2026-12-08",
@@ -954,7 +1186,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "COMI": {
    "price": null,
@@ -962,6 +1195,10 @@
    "count_m": 3405.14,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 429422.21,
    "vendor_session": "2026-12-08",
@@ -974,7 +1211,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "COPR": {
    "price": null,
@@ -982,6 +1220,10 @@
    "count_m": 1680.57,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 739.45,
    "vendor_session": "2026-12-08",
@@ -994,7 +1236,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "COSG": {
    "price": null,
@@ -1002,6 +1245,10 @@
    "count_m": 624.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 823.68,
    "vendor_session": "2026-12-08",
@@ -1014,7 +1261,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CPCI": {
    "price": 535.5,
@@ -1022,6 +1270,10 @@
    "count_m": 14.93,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 7995.01,
    "cap_vendor": 8059.65,
    "vendor_session": "2026-12-08",
@@ -1034,7 +1286,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CPME": {
    "price": null,
@@ -1042,6 +1295,10 @@
    "count_m": 301.9,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 10865.45,
    "vendor_session": "2026-12-08",
@@ -1054,7 +1311,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CRST": {
    "price": null,
@@ -1062,6 +1320,10 @@
    "count_m": 1122.51,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1100.06,
    "vendor_session": "2026-12-08",
@@ -1074,7 +1336,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "CSAG": {
    "price": null,
@@ -1082,6 +1345,10 @@
    "count_m": 300.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 10500.0,
    "vendor_session": "2026-12-08",
@@ -1094,7 +1361,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "DAPH": {
    "price": null,
@@ -1102,6 +1370,10 @@
    "count_m": 23.52,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2002.7,
    "vendor_session": "2026-12-08",
@@ -1114,7 +1386,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "DEIN": {
    "price": null,
@@ -1122,6 +1395,10 @@
    "count_m": 137.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1423.13,
    "vendor_session": "2026-12-08",
@@ -1134,7 +1411,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "DGTZ": {
    "price": null,
@@ -1142,6 +1420,10 @@
    "count_m": null,
    "count_asof": null,
    "count_src": null,
+   "count_basis": null,
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": null,
    "vendor_session": "2026-12-08",
@@ -1154,7 +1436,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "DOMT": {
    "price": null,
@@ -1162,6 +1445,10 @@
    "count_m": 282.61,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 6955.01,
    "vendor_session": "2026-12-08",
@@ -1174,7 +1461,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "DSCW": {
    "price": null,
@@ -1182,6 +1470,10 @@
    "count_m": 2679.97,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 3725.16,
    "vendor_session": "2026-12-08",
@@ -1194,7 +1486,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "DTPP": {
    "price": null,
@@ -1202,6 +1495,10 @@
    "count_m": 22.4,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1210.72,
    "vendor_session": "2026-12-08",
@@ -1214,7 +1511,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EALR": {
    "price": null,
@@ -1222,6 +1520,10 @@
    "count_m": 5.2,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1511.69,
    "vendor_session": "2026-12-08",
@@ -1234,7 +1536,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EASB": {
    "price": null,
@@ -1242,6 +1545,10 @@
    "count_m": 100.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 551.0,
    "vendor_session": "2026-12-08",
@@ -1254,7 +1561,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EAST": {
    "price": null,
@@ -1262,6 +1570,10 @@
    "count_m": 3000.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 103110.0,
    "vendor_session": "2026-12-08",
@@ -1274,7 +1586,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EBSC": {
    "price": null,
@@ -1282,6 +1595,10 @@
    "count_m": 522.67,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 862.4,
    "vendor_session": "2026-12-08",
@@ -1294,7 +1611,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ECAP": {
    "price": null,
@@ -1302,6 +1620,10 @@
    "count_m": 53.34,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1457.85,
    "vendor_session": "2026-12-08",
@@ -1314,7 +1636,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EDFM": {
    "price": null,
@@ -1322,6 +1645,10 @@
    "count_m": 6.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2138.4,
    "vendor_session": "2026-12-08",
@@ -1334,7 +1661,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EEII": {
    "price": null,
@@ -1342,6 +1670,10 @@
    "count_m": 268.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 549.4,
    "vendor_session": "2026-12-08",
@@ -1354,7 +1686,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EFIC": {
    "price": null,
@@ -1362,6 +1695,10 @@
    "count_m": 100.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 15508.0,
    "vendor_session": "2026-12-08",
@@ -1374,7 +1711,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EFID": {
    "price": 21.3,
@@ -1382,6 +1720,10 @@
    "count_m": 2094.54,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 44613.7,
    "cap_vendor": 44844.1,
    "vendor_session": "2026-12-08",
@@ -1394,7 +1736,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EFIH": {
    "price": 24.0,
@@ -1402,6 +1745,10 @@
    "count_m": 3466.67,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 83200.08,
    "cap_vendor": 81709.33,
    "vendor_session": "2026-12-08",
@@ -1414,7 +1761,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EGAL": {
    "price": 288.39,
@@ -1422,6 +1770,10 @@
    "count_m": 412.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 118960.88,
    "cap_vendor": 119332.13,
    "vendor_session": "2026-12-08",
@@ -1434,7 +1786,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EGAS": {
    "price": null,
@@ -1442,6 +1795,10 @@
    "count_m": 144.22,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 6997.65,
    "vendor_session": "2026-12-08",
@@ -1454,7 +1811,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EGBE": {
    "price": null,
@@ -1462,6 +1820,10 @@
    "count_m": 28752.6,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 14376.3,
    "vendor_session": "2026-12-08",
@@ -1474,7 +1836,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EGCH": {
    "price": null,
@@ -1482,6 +1845,10 @@
    "count_m": 1986.58,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 19667.14,
    "vendor_session": "2026-12-08",
@@ -1494,7 +1861,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EGREF": {
    "price": null,
@@ -1502,6 +1870,10 @@
    "count_m": 18.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 395.18,
    "vendor_session": "2026-12-08",
@@ -1514,7 +1886,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EGSA": {
    "price": null,
@@ -1522,6 +1895,10 @@
    "count_m": 2059.88,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 18374.11,
    "vendor_session": "2026-12-08",
@@ -1534,7 +1911,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EGTS": {
    "price": null,
@@ -1542,6 +1920,10 @@
    "count_m": 1050.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 13398.0,
    "vendor_session": "2026-12-08",
@@ -1554,7 +1936,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EHDR": {
    "price": null,
@@ -1562,6 +1945,10 @@
    "count_m": 672.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1417.92,
    "vendor_session": "2026-12-08",
@@ -1574,7 +1961,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ELEC": {
    "price": null,
@@ -1582,6 +1970,10 @@
    "count_m": 3313.54,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 5135.99,
    "vendor_session": "2026-12-08",
@@ -1594,7 +1986,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ELKA": {
    "price": null,
@@ -1602,6 +1995,10 @@
    "count_m": 1856.76,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2618.03,
    "vendor_session": "2026-12-08",
@@ -1614,7 +2011,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ELNA": {
    "price": null,
@@ -1622,6 +2020,10 @@
    "count_m": 7.87,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 324.68,
    "vendor_session": "2026-12-08",
@@ -1634,7 +2036,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ELSH": {
    "price": null,
@@ -1642,6 +2045,10 @@
    "count_m": 226.88,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2382.19,
    "vendor_session": "2026-12-08",
@@ -1654,7 +2061,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ELWA": {
    "price": null,
@@ -1662,6 +2070,10 @@
    "count_m": 182.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 196.56,
    "vendor_session": "2026-12-08",
@@ -1674,7 +2086,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EMFD": {
    "price": null,
@@ -1682,6 +2095,10 @@
    "count_m": 5446.93,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 69448.36,
    "vendor_session": "2026-12-08",
@@ -1694,7 +2111,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ENGC": {
    "price": null,
@@ -1702,6 +2120,10 @@
    "count_m": 145.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 5357.31,
    "vendor_session": "2026-12-08",
@@ -1714,7 +2136,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EOSB": {
    "price": null,
@@ -1722,6 +2145,10 @@
    "count_m": 24.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 39.45,
    "vendor_session": "2026-12-08",
@@ -1734,7 +2161,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EPCO": {
    "price": null,
@@ -1742,6 +2170,10 @@
    "count_m": 42.57,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 355.46,
    "vendor_session": "2026-12-08",
@@ -1754,7 +2186,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ETEL": {
    "price": 137.99,
@@ -1762,6 +2195,10 @@
    "count_m": 1707.07,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 235558.59,
    "cap_vendor": 230027.68,
    "vendor_session": "2026-12-08",
@@ -1774,7 +2211,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ETRS": {
    "price": null,
@@ -1782,6 +2220,10 @@
    "count_m": 224.95,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2508.19,
    "vendor_session": "2026-12-08",
@@ -1794,7 +2236,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "EXPA": {
    "price": null,
@@ -1802,6 +2245,10 @@
    "count_m": 1800.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 24480.0,
    "vendor_session": "2026-12-08",
@@ -1814,14 +2261,19 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "FAIT": {
    "price": 48.38,
    "price_session": "2026-12-09",
    "count_m": 637.845023,
    "count_asof": "2026-06-30",
-   "count_src": "printed_outstanding",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 637.845023,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 30858.94,
    "cap_vendor": 10843.73,
    "vendor_session": "2026-12-08",
@@ -1829,9 +2281,8 @@
    "printed": [
     {
      "asof": "2026-06-30",
-     "shares_m": 637.845023,
-     "kind": "outstanding",
-     "note": "ملاحظة رأس المال 29 ص52 — قيمة اسمية دولار واحد للسهم، والعدد ثابت خلال الفترة"
+     "issued_m": 637.845023,
+     "note": "ملاحظة 29 ص52 — قيمة اسمية دولار واحد · المجموع الربعي لسه غير متحقق"
     }
    ],
    "eps_note_numerator": "unknown",
@@ -1841,7 +2292,8 @@
    "count_second_kind": "old_divisor",
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": 0.32
+   "count_second_vs_count_pct": 0.32,
+   "held_why": "المجموع الربعي 10,256.31 لسه غير متحقق ربعًا بربع من الأرباع المطبوعة"
   },
   "FAITA": {
    "price": null,
@@ -1849,6 +2301,10 @@
    "count_m": 33027.77,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 33358.05,
    "vendor_session": "2026-12-08",
@@ -1861,7 +2317,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "FERC": {
    "price": null,
@@ -1869,6 +2326,10 @@
    "count_m": 400.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 25472.0,
    "vendor_session": "2026-12-08",
@@ -1881,7 +2342,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "FWRY": {
    "price": null,
@@ -1889,6 +2351,10 @@
    "count_m": 3406.52,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 62339.32,
    "vendor_session": "2026-12-08",
@@ -1901,7 +2367,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GBCO": {
    "price": null,
@@ -1909,6 +2376,10 @@
    "count_m": 1085.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 23121.15,
    "vendor_session": "2026-12-08",
@@ -1921,7 +2392,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GDWA": {
    "price": null,
@@ -1929,6 +2401,10 @@
    "count_m": 5393.15,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2858.37,
    "vendor_session": "2026-12-08",
@@ -1941,7 +2417,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GGCC": {
    "price": null,
@@ -1949,6 +2426,10 @@
    "count_m": 2202.25,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1123.15,
    "vendor_session": "2026-12-08",
@@ -1961,7 +2442,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GGRN": {
    "price": null,
@@ -1969,6 +2451,10 @@
    "count_m": null,
    "count_asof": null,
    "count_src": null,
+   "count_basis": null,
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": null,
    "vendor_session": "2026-12-08",
@@ -1981,7 +2467,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GIHD": {
    "price": null,
@@ -1989,6 +2476,10 @@
    "count_m": 5.63,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 266.18,
    "vendor_session": "2026-12-08",
@@ -2001,7 +2492,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GMCI": {
    "price": null,
@@ -2009,6 +2501,10 @@
    "count_m": 41.62,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 62.01,
    "vendor_session": "2026-12-08",
@@ -2021,7 +2517,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GOUR": {
    "price": null,
@@ -2029,6 +2526,10 @@
    "count_m": 400.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 5348.0,
    "vendor_session": "2026-12-08",
@@ -2041,7 +2542,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GPIM": {
    "price": null,
@@ -2049,6 +2551,10 @@
    "count_m": 1636.36,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2716.36,
    "vendor_session": "2026-12-08",
@@ -2061,7 +2567,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GRCA": {
    "price": null,
@@ -2069,6 +2576,10 @@
    "count_m": 10.4,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 330.3,
    "vendor_session": "2026-12-08",
@@ -2081,7 +2592,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GSSC": {
    "price": null,
@@ -2089,6 +2601,10 @@
    "count_m": 17.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 4062.1,
    "vendor_session": "2026-12-08",
@@ -2101,7 +2617,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GTEX": {
    "price": null,
@@ -2109,6 +2626,10 @@
    "count_m": null,
    "count_asof": null,
    "count_src": null,
+   "count_basis": null,
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": null,
    "vendor_session": "2026-12-08",
@@ -2121,7 +2642,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "GTWL": {
    "price": null,
@@ -2129,6 +2651,10 @@
    "count_m": 50.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2443.45,
    "vendor_session": "2026-12-08",
@@ -2141,7 +2667,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "HDBK": {
    "price": null,
@@ -2149,6 +2676,10 @@
    "count_m": 1062.6,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 105154.9,
    "vendor_session": "2026-12-08",
@@ -2161,7 +2692,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "HELI": {
    "price": null,
@@ -2169,6 +2701,10 @@
    "count_m": 4005.26,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 26154.35,
    "vendor_session": "2026-12-08",
@@ -2181,7 +2717,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "HRHO": {
    "price": null,
@@ -2189,6 +2726,10 @@
    "count_m": 1435.89,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 38625.44,
    "vendor_session": "2026-12-08",
@@ -2201,7 +2742,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ICFC": {
    "price": null,
@@ -2209,6 +2751,10 @@
    "count_m": 116.78,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 3462.38,
    "vendor_session": "2026-12-08",
@@ -2221,7 +2767,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ICID": {
    "price": null,
@@ -2229,6 +2776,10 @@
    "count_m": 100.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1737.0,
    "vendor_session": "2026-12-08",
@@ -2241,7 +2792,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "IDRE": {
    "price": null,
@@ -2249,6 +2801,10 @@
    "count_m": 36.84,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1448.11,
    "vendor_session": "2026-12-08",
@@ -2261,7 +2817,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "IEEC": {
    "price": null,
@@ -2269,6 +2826,10 @@
    "count_m": 1517.16,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1046.84,
    "vendor_session": "2026-12-08",
@@ -2281,7 +2842,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "IFAP": {
    "price": null,
@@ -2289,6 +2851,10 @@
    "count_m": 497.29,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 7941.69,
    "vendor_session": "2026-12-08",
@@ -2301,7 +2867,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "INFI": {
    "price": null,
@@ -2309,6 +2876,10 @@
    "count_m": 20.37,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2759.66,
    "vendor_session": "2026-12-08",
@@ -2321,7 +2892,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "IRON": {
    "price": null,
@@ -2329,6 +2901,10 @@
    "count_m": 976.87,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 24343.65,
    "vendor_session": "2026-12-08",
@@ -2341,7 +2917,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ISMA": {
    "price": null,
@@ -2349,6 +2926,10 @@
    "count_m": 89.86,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1830.38,
    "vendor_session": "2026-12-08",
@@ -2361,7 +2942,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ISMQ": {
    "price": null,
@@ -2369,6 +2951,10 @@
    "count_m": 976.87,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 6642.73,
    "vendor_session": "2026-12-08",
@@ -2381,7 +2967,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ISPH": {
    "price": 10.22,
@@ -2389,18 +2976,15 @@
    "count_m": 1120.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 11446.4,
    "cap_vendor": 11435.2,
    "vendor_session": "2026-12-08",
    "count_vs_vendor_pct": 0.0,
-   "printed": [
-    {
-     "asof": "2026-09-30",
-     "shares_m": 1008.0,
-     "kind": "weighted_average",
-     "note": "متوسط وزني (ملاحظات 23 و30) — مينفعش يدخل قيمة سوقية"
-    }
-   ],
+   "printed": [],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -2408,7 +2992,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": "ثلاث أعداد مرشحة: 1,120 من المورّد · 1,008,000,000 من ملاحظة العدد · 623 مليون من صف ربح 255.36 على EPS 0.41 — مفيش واحد محسوم"
   },
   "JUFO": {
    "price": 21.77,
@@ -2416,6 +3001,10 @@
    "count_m": 1470.95,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 32022.58,
    "cap_vendor": 32360.9,
    "vendor_session": "2026-12-08",
@@ -2428,7 +3017,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "KABO": {
    "price": null,
@@ -2436,6 +3026,10 @@
    "count_m": 564.69,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 4127.91,
    "vendor_session": "2026-12-08",
@@ -2448,7 +3042,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "KORA": {
    "price": null,
@@ -2456,6 +3051,10 @@
    "count_m": null,
    "count_asof": null,
    "count_src": null,
+   "count_basis": null,
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": null,
    "vendor_session": "2026-12-08",
@@ -2468,7 +3067,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "KRDI": {
    "price": null,
@@ -2476,6 +3076,10 @@
    "count_m": 3922.94,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1333.8,
    "vendor_session": "2026-12-08",
@@ -2488,7 +3092,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "KWIN": {
    "price": null,
@@ -2496,6 +3101,10 @@
    "count_m": 10.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 691.74,
    "vendor_session": "2026-12-08",
@@ -2508,7 +3117,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "KZPC": {
    "price": null,
@@ -2516,6 +3126,10 @@
    "count_m": 288.11,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2953.1,
    "vendor_session": "2026-12-08",
@@ -2528,14 +3142,19 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "LCSW": {
    "price": 38.45,
    "price_session": "2026-12-09",
    "count_m": 80.0,
    "count_asof": "2026-09-30",
-   "count_src": "printed_outstanding",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 80.0,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 3076.0,
    "cap_vendor": 3282.5,
    "vendor_session": "2026-12-08",
@@ -2543,8 +3162,7 @@
    "printed": [
     {
      "asof": "2026-09-30",
-     "shares_m": 80.0,
-     "kind": "outstanding",
+     "issued_m": 80.0,
      "note": "80,000,000 — «عدد الأسهم القائمة خلال الفترة»، ثابت على أربع أعمدة"
     }
    ],
@@ -2555,7 +3173,8 @@
    "count_second_kind": "old_divisor",
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": 0.01
+   "count_second_vs_count_pct": 0.01,
+   "held_why": null
   },
   "LUTS": {
    "price": null,
@@ -2563,6 +3182,10 @@
    "count_m": null,
    "count_asof": null,
    "count_src": null,
+   "count_basis": null,
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": null,
    "vendor_session": "2026-12-08",
@@ -2575,7 +3198,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MAAL": {
    "price": null,
@@ -2583,6 +3207,10 @@
    "count_m": 213.88,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1315.34,
    "vendor_session": "2026-12-08",
@@ -2595,7 +3223,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MASR": {
    "price": null,
@@ -2603,6 +3232,10 @@
    "count_m": 2135.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 13578.6,
    "vendor_session": "2026-12-08",
@@ -2615,7 +3248,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MBEG": {
    "price": null,
@@ -2623,6 +3257,10 @@
    "count_m": 202.54,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1342.87,
    "vendor_session": "2026-12-08",
@@ -2635,7 +3273,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MBSC": {
    "price": null,
@@ -2643,6 +3282,10 @@
    "count_m": 52.57,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 17036.32,
    "vendor_session": "2026-12-08",
@@ -2655,7 +3298,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MCQE": {
    "price": 174.25,
@@ -2663,6 +3307,10 @@
    "count_m": 96.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 16728.0,
    "cap_vendor": 16858.56,
    "vendor_session": "2026-12-08",
@@ -2675,7 +3323,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MCRO": {
    "price": null,
@@ -2683,6 +3332,10 @@
    "count_m": 3440.02,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 4368.82,
    "vendor_session": "2026-12-08",
@@ -2695,7 +3348,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MENA": {
    "price": null,
@@ -2703,6 +3357,10 @@
    "count_m": 241.92,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1574.91,
    "vendor_session": "2026-12-08",
@@ -2715,7 +3373,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MEPA": {
    "price": null,
@@ -2723,6 +3382,10 @@
    "count_m": 655.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 851.5,
    "vendor_session": "2026-12-08",
@@ -2735,7 +3398,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MFPC": {
    "price": 36.55,
@@ -2743,6 +3407,10 @@
    "count_m": 2868.14,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 104830.52,
    "cap_vendor": 107842.06,
    "vendor_session": "2026-12-08",
@@ -2755,7 +3423,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MFSC": {
    "price": null,
@@ -2763,6 +3432,10 @@
    "count_m": 93.75,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 3165.0,
    "vendor_session": "2026-12-08",
@@ -2775,7 +3448,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MHOT": {
    "price": null,
@@ -2783,6 +3457,10 @@
    "count_m": 792.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 12355.2,
    "vendor_session": "2026-12-08",
@@ -2795,7 +3473,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MICH": {
    "price": null,
@@ -2803,6 +3482,10 @@
    "count_m": 109.69,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 4905.25,
    "vendor_session": "2026-12-08",
@@ -2815,7 +3498,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MILS": {
    "price": 128.0,
@@ -2823,6 +3507,10 @@
    "count_m": 10.7,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 1369.6,
    "cap_vendor": 1403.31,
    "vendor_session": "2026-12-08",
@@ -2835,7 +3523,8 @@
    "count_second_kind": "old_divisor",
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": 0.0
+   "count_second_vs_count_pct": 0.0,
+   "held_why": null
   },
   "MIPH": {
    "price": null,
@@ -2843,6 +3532,10 @@
    "count_m": 11.27,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 8653.71,
    "vendor_session": "2026-12-08",
@@ -2855,7 +3548,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MLIC": {
    "price": null,
@@ -2863,6 +3557,10 @@
    "count_m": null,
    "count_asof": null,
    "count_src": null,
+   "count_basis": null,
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": null,
    "vendor_session": "2026-12-08",
@@ -2875,7 +3573,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MMAT": {
    "price": null,
@@ -2883,6 +3582,10 @@
    "count_m": 50.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 247.0,
    "vendor_session": "2026-12-08",
@@ -2895,7 +3598,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MOED": {
    "price": null,
@@ -2903,6 +3607,10 @@
    "count_m": 1016.82,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 518.58,
    "vendor_session": "2026-12-08",
@@ -2915,7 +3623,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MOIL": {
    "price": null,
@@ -2923,6 +3632,10 @@
    "count_m": 25341.66,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 17232.33,
    "vendor_session": "2026-12-08",
@@ -2935,7 +3648,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MOIN": {
    "price": null,
@@ -2943,6 +3657,10 @@
    "count_m": 260.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 7399.6,
    "vendor_session": "2026-12-08",
@@ -2955,7 +3673,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MOSC": {
    "price": null,
@@ -2963,6 +3682,10 @@
    "count_m": 6.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1681.2,
    "vendor_session": "2026-12-08",
@@ -2975,7 +3698,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MPCI": {
    "price": 317.19,
@@ -2983,6 +3707,10 @@
    "count_m": 22.75,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 7216.07,
    "cap_vendor": 7323.45,
    "vendor_session": "2026-12-08",
@@ -2995,7 +3723,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MPCO": {
    "price": null,
@@ -3003,6 +3732,10 @@
    "count_m": 1000.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2100.0,
    "vendor_session": "2026-12-08",
@@ -3015,7 +3748,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MPRC": {
    "price": null,
@@ -3023,6 +3757,10 @@
    "count_m": 189.63,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 7370.92,
    "vendor_session": "2026-12-08",
@@ -3035,7 +3773,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "MTIE": {
    "price": 6.48,
@@ -3043,6 +3782,10 @@
    "count_m": 2265.93,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 14683.23,
    "cap_vendor": 14773.86,
    "vendor_session": "2026-12-08",
@@ -3055,7 +3798,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "NAHO": {
    "price": null,
@@ -3063,6 +3807,10 @@
    "count_m": 19906.17,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2388.74,
    "vendor_session": "2026-12-08",
@@ -3075,7 +3823,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "NARE": {
    "price": null,
@@ -3083,6 +3832,10 @@
    "count_m": 127.75,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1769.27,
    "vendor_session": "2026-12-08",
@@ -3095,7 +3848,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "NCCW": {
    "price": null,
@@ -3103,6 +3857,10 @@
    "count_m": 252.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1413.72,
    "vendor_session": "2026-12-08",
@@ -3115,7 +3873,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "NEDA": {
    "price": null,
@@ -3123,6 +3882,10 @@
    "count_m": 63.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 156.2,
    "vendor_session": "2026-12-08",
@@ -3135,7 +3898,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "NHPS": {
    "price": null,
@@ -3143,6 +3907,10 @@
    "count_m": 16.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 928.48,
    "vendor_session": "2026-12-08",
@@ -3155,7 +3923,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "NINH": {
    "price": null,
@@ -3163,6 +3932,10 @@
    "count_m": 300.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 4272.0,
    "vendor_session": "2026-12-08",
@@ -3175,7 +3948,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "NIPH": {
    "price": null,
@@ -3183,6 +3957,10 @@
    "count_m": 50.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 12550.0,
    "vendor_session": "2026-12-08",
@@ -3195,7 +3973,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "OBRI": {
    "price": null,
@@ -3203,6 +3982,10 @@
    "count_m": 40.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 914.4,
    "vendor_session": "2026-12-08",
@@ -3215,7 +3998,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "OCDI": {
    "price": null,
@@ -3223,6 +4007,10 @@
    "count_m": 1289.29,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 32670.61,
    "vendor_session": "2026-12-08",
@@ -3235,7 +4023,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "OCPH": {
    "price": null,
@@ -3243,6 +4032,10 @@
    "count_m": 24.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 4445.52,
    "vendor_session": "2026-12-08",
@@ -3255,7 +4048,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ODIN": {
    "price": null,
@@ -3263,6 +4057,10 @@
    "count_m": 600.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1236.0,
    "vendor_session": "2026-12-08",
@@ -3275,7 +4073,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "OFH": {
    "price": null,
@@ -3283,6 +4082,10 @@
    "count_m": 4441.43,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 3286.66,
    "vendor_session": "2026-12-08",
@@ -3295,7 +4098,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "OIH": {
    "price": null,
@@ -3303,6 +4107,10 @@
    "count_m": 5245.69,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 8235.73,
    "vendor_session": "2026-12-08",
@@ -3315,7 +4123,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "OLFI": {
    "price": 19.7,
@@ -3323,6 +4132,10 @@
    "count_m": 400.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 7880.0,
    "cap_vendor": 7916.0,
    "vendor_session": "2026-12-08",
@@ -3335,14 +4148,19 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ORAS": {
    "price": 730.0,
    "price_session": "2026-12-09",
    "count_m": 110.243935,
    "count_asof": "2026-06-30",
-   "count_src": "printed_outstanding",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 110.243935,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 80478.07,
    "cap_vendor": 87559.36,
    "vendor_session": "2026-12-08",
@@ -3350,9 +4168,8 @@
    "printed": [
     {
      "asof": "2026-06-30",
-     "shares_m": 110.243935,
-     "kind": "outstanding",
-     "note": "ملاحظة 15، قوائم مجمعة 30/06/2026 ص25 — عدد قائم، والأربع أعمدة بتتعاد منه"
+     "issued_m": 110.243935,
+     "note": "ملاحظة 15 ص25 — عدد قائم، ربحية السهم بتتعاد منه في الأربع أعمدة"
     }
    ],
    "eps_note_numerator": "unknown",
@@ -3362,7 +4179,8 @@
    "count_second_kind": "estimate_note",
    "count_second_status": "wrong",
    "count_second_note": "أعلى من العدد المطبوع في البيان (110.243935م) بـ88% — ملاحظة غلط، والعدد المعتمد من البيان",
-   "count_second_vs_count_pct": -46.86
+   "count_second_vs_count_pct": -46.86,
+   "held_why": null
   },
   "ORHD": {
    "price": null,
@@ -3370,6 +4188,10 @@
    "count_m": 3650.13,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 40297.44,
    "vendor_session": "2026-12-08",
@@ -3382,7 +4204,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ORWE": {
    "price": 23.35,
@@ -3390,6 +4213,10 @@
    "count_m": 665.11,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 15530.32,
    "cap_vendor": 15503.64,
    "vendor_session": "2026-12-08",
@@ -3402,7 +4229,8 @@
    "count_second_kind": "old_divisor",
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": 0.0
+   "count_second_vs_count_pct": 0.0,
+   "held_why": null
   },
   "PHAR": {
    "price": null,
@@ -3410,6 +4238,10 @@
    "count_m": 168.76,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 16760.85,
    "vendor_session": "2026-12-08",
@@ -3422,7 +4254,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "PHDC": {
    "price": 11.3,
@@ -3430,6 +4263,10 @@
    "count_m": 2859.91,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 32316.98,
    "cap_vendor": 32888.96,
    "vendor_session": "2026-12-08",
@@ -3442,7 +4279,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "PHGC": {
    "price": null,
@@ -3450,6 +4288,10 @@
    "count_m": null,
    "count_asof": null,
    "count_src": null,
+   "count_basis": null,
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": null,
    "vendor_session": "2026-12-08",
@@ -3462,7 +4304,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "PHTV": {
    "price": null,
@@ -3470,6 +4313,10 @@
    "count_m": 25.35,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 8492.25,
    "vendor_session": "2026-12-08",
@@ -3482,7 +4329,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "POUL": {
    "price": 6.53,
@@ -3490,6 +4338,10 @@
    "count_m": 1789.35,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 11684.46,
    "cap_vendor": 11952.86,
    "vendor_session": "2026-12-08",
@@ -3502,7 +4354,8 @@
    "count_second_kind": "old_divisor",
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": 0.0
+   "count_second_vs_count_pct": 0.0,
+   "held_why": null
   },
   "PRCL": {
    "price": null,
@@ -3510,6 +4363,10 @@
    "count_m": 50.37,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 951.41,
    "vendor_session": "2026-12-08",
@@ -3522,7 +4379,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "PRDC": {
    "price": null,
@@ -3530,6 +4388,10 @@
    "count_m": 1030.49,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 6533.32,
    "vendor_session": "2026-12-08",
@@ -3542,7 +4404,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "PRMH": {
    "price": null,
@@ -3550,6 +4413,10 @@
    "count_m": 350.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 714.0,
    "vendor_session": "2026-12-08",
@@ -3562,7 +4429,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "QNBE": {
    "price": null,
@@ -3570,6 +4438,10 @@
    "count_m": 2154.82,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 121143.98,
    "vendor_session": "2026-12-08",
@@ -3582,7 +4454,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "RACC": {
    "price": 8.06,
@@ -3590,6 +4463,10 @@
    "count_m": 199.21,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": 1605.63,
    "cap_vendor": 1607.59,
    "vendor_session": "2026-12-08",
@@ -3602,7 +4479,8 @@
    "count_second_kind": "old_divisor",
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": 0.0
+   "count_second_vs_count_pct": 0.0,
+   "held_why": null
   },
   "RAKT": {
    "price": null,
@@ -3610,6 +4488,10 @@
    "count_m": 30.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 639.3,
    "vendor_session": "2026-12-08",
@@ -3622,7 +4504,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "RAYA": {
    "price": null,
@@ -3630,6 +4513,10 @@
    "count_m": 4281.3,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 26672.5,
    "vendor_session": "2026-12-08",
@@ -3642,19 +4529,31 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "RMDA": {
    "price": 5.1,
    "price_session": "2026-12-09",
-   "count_m": 2032.82,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "cap_ours": 10367.38,
+   "count_m": 2001.367389,
+   "count_asof": "2026-06-30",
+   "count_src": "printed_weighted_average",
+   "count_basis": "wa_fallback",
+   "count_issued_m": null,
+   "count_wa_m": 2001.367389,
+   "count_wa_vs_issued_pct": null,
+   "cap_ours": 10206.97,
    "cap_vendor": 10387.71,
    "vendor_session": "2026-12-08",
-   "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "count_vs_vendor_pct": -1.55,
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "wa_m": 2001.367389,
+     "diluted_m": 2021.465552,
+     "note": "ملاحظة 30 ص29 — متوسط وزني · المخفف 2,021,465,552 بعد 20,098,163 خيار عمال"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -3662,7 +4561,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ROTO": {
    "price": null,
@@ -3670,6 +4570,10 @@
    "count_m": 17.31,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 541.51,
    "vendor_session": "2026-12-08",
@@ -3682,7 +4586,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "RREI": {
    "price": null,
@@ -3690,6 +4595,10 @@
    "count_m": 246.4,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 652.96,
    "vendor_session": "2026-12-08",
@@ -3702,7 +4611,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "RUBX": {
    "price": null,
@@ -3710,6 +4620,10 @@
    "count_m": 61.52,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 762.85,
    "vendor_session": "2026-12-08",
@@ -3722,27 +4636,40 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SAUD": {
    "price": 23.5,
    "price_session": "2026-12-09",
-   "count_m": 727.14,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "cap_ours": 17087.79,
+   "count_m": 727.139143,
+   "count_asof": "2026-06-30",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 727.139143,
+   "count_wa_m": 727.139143,
+   "count_wa_vs_issued_pct": 0.0,
+   "cap_ours": 17087.77,
    "cap_vendor": 17087.77,
    "vendor_session": "2026-12-08",
-   "count_vs_vendor_pct": 0.0,
-   "printed": [],
-   "eps_note_numerator": "unknown",
-   "eps_note_why": null,
+   "count_vs_vendor_pct": -0.0,
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "issued_m": 727.139143,
+     "wa_m": 727.139143,
+     "note": "ملاحظة 12 ص26 و26 ص40 — 5,089,974 ألف جنيه / 7 = 727.14م · بسط EPS ربح مستقل باستقطاعات قانونية"
+    }
+   ],
+   "eps_note_numerator": "standalone",
+   "eps_note_why": "بسط EPS ربح مستقل باستقطاعات قانونية، مش الربح المنسوب المجمّع",
    "count_second_m": null,
    "count_second_src": null,
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SCEM": {
    "price": null,
@@ -3750,6 +4677,10 @@
    "count_m": 260.81,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 25009.26,
    "vendor_session": "2026-12-08",
@@ -3762,7 +4693,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SCFM": {
    "price": null,
@@ -3770,6 +4702,10 @@
    "count_m": 6.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1147.68,
    "vendor_session": "2026-12-08",
@@ -3782,7 +4718,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SCTS": {
    "price": null,
@@ -3790,6 +4727,10 @@
    "count_m": 90.9,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 46443.54,
    "vendor_session": "2026-12-08",
@@ -3802,7 +4743,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SDTI": {
    "price": null,
@@ -3810,6 +4752,10 @@
    "count_m": 52.99,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 4702.46,
    "vendor_session": "2026-12-08",
@@ -3822,7 +4768,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SEIG": {
    "price": null,
@@ -3830,6 +4777,10 @@
    "count_m": 2.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 543.02,
    "vendor_session": "2026-12-08",
@@ -3842,7 +4793,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SIPC": {
    "price": null,
@@ -3850,6 +4802,10 @@
    "count_m": 250.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1160.0,
    "vendor_session": "2026-12-08",
@@ -3862,7 +4818,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SKPC": {
    "price": null,
@@ -3870,6 +4827,10 @@
    "count_m": 1134.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 16635.78,
    "vendor_session": "2026-12-08",
@@ -3882,7 +4843,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SMFR": {
    "price": null,
@@ -3890,6 +4852,10 @@
    "count_m": 9.6,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2224.42,
    "vendor_session": "2026-12-08",
@@ -3902,7 +4868,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SNFC": {
    "price": null,
@@ -3910,6 +4877,10 @@
    "count_m": 163.93,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1932.7,
    "vendor_session": "2026-12-08",
@@ -3922,7 +4893,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SPIN": {
    "price": null,
@@ -3930,6 +4902,10 @@
    "count_m": 360.72,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 5490.17,
    "vendor_session": "2026-12-08",
@@ -3942,7 +4918,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SPMD": {
    "price": null,
@@ -3950,6 +4927,10 @@
    "count_m": 1658.53,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 530.73,
    "vendor_session": "2026-12-08",
@@ -3962,7 +4943,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SUGR": {
    "price": null,
@@ -3970,6 +4952,10 @@
    "count_m": 142.2,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 7840.8,
    "vendor_session": "2026-12-08",
@@ -3982,7 +4968,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SVCE": {
    "price": null,
@@ -3990,6 +4977,10 @@
    "count_m": 964.51,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 8507.01,
    "vendor_session": "2026-12-08",
@@ -4002,19 +4993,31 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "SWDY": {
    "price": 114.59,
    "price_session": "2026-12-09",
-   "count_m": 2139.36,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "cap_ours": 245149.26,
+   "count_m": 2140.777876,
+   "count_asof": "2026-06-30",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 2140.777876,
+   "count_wa_m": 2139.355716,
+   "count_wa_vs_issued_pct": -0.07,
+   "cap_ours": 245311.74,
    "cap_vendor": 247887.64,
    "vendor_session": "2026-12-08",
-   "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "count_vs_vendor_pct": 0.07,
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "issued_m": 2140.777876,
+     "wa_m": 2139.355716,
+     "note": "ملاحظة 38 ص42 — المُصدر ناقص 1,422,160 سهم عمال غير مخصصة"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -4022,7 +5025,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "TALM": {
    "price": null,
@@ -4030,6 +5034,10 @@
    "count_m": 734.04,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 14688.08,
    "vendor_session": "2026-12-08",
@@ -4042,7 +5050,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "TANM": {
    "price": null,
@@ -4050,6 +5059,10 @@
    "count_m": 145.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 871.54,
    "vendor_session": "2026-12-08",
@@ -4062,7 +5075,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "TAQA": {
    "price": null,
@@ -4070,6 +5084,10 @@
    "count_m": 1352.35,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 17918.69,
    "vendor_session": "2026-12-08",
@@ -4082,19 +5100,30 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "TMGH": {
    "price": 88.3,
    "price_session": "2026-12-09",
-   "count_m": 2060.65,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "cap_ours": 181955.39,
+   "count_m": 2060.653786,
+   "count_asof": "2026-06-30",
+   "count_src": "printed_weighted_average",
+   "count_basis": "wa_fallback",
+   "count_issued_m": null,
+   "count_wa_m": 2060.653786,
+   "count_wa_vs_issued_pct": null,
+   "cap_ours": 181955.73,
    "cap_vendor": 186900.95,
    "vendor_session": "2026-12-08",
    "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "wa_m": 2060.653786,
+     "note": "ملاحظة 38 ص49 — متوسط وزني، والمُصدر مش في الملاحظة"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -4102,7 +5131,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "TWSA": {
    "price": null,
@@ -4110,6 +5140,10 @@
    "count_m": null,
    "count_asof": null,
    "count_src": null,
+   "count_basis": null,
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": null,
    "vendor_session": "2026-12-08",
@@ -4122,7 +5156,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "TYCN": {
    "price": null,
@@ -4130,6 +5165,10 @@
    "count_m": 52.25,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 616.03,
    "vendor_session": "2026-12-08",
@@ -4142,7 +5181,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "UBEE": {
    "price": null,
@@ -4150,6 +5190,10 @@
    "count_m": 1100.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 17171.0,
    "vendor_session": "2026-12-08",
@@ -4162,7 +5206,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "UEFM": {
    "price": null,
@@ -4170,6 +5215,10 @@
    "count_m": 7.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 3261.44,
    "vendor_session": "2026-12-08",
@@ -4182,7 +5231,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "UEGC": {
    "price": null,
@@ -4190,6 +5240,10 @@
    "count_m": 730.06,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1029.39,
    "vendor_session": "2026-12-08",
@@ -4202,7 +5256,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "UNIP": {
    "price": null,
@@ -4210,6 +5265,10 @@
    "count_m": 2284.48,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 753.88,
    "vendor_session": "2026-12-08",
@@ -4222,7 +5281,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "UNIT": {
    "price": null,
@@ -4230,6 +5290,10 @@
    "count_m": 235.42,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 3924.52,
    "vendor_session": "2026-12-08",
@@ -4242,7 +5306,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "VALU": {
    "price": null,
@@ -4250,6 +5315,10 @@
    "count_m": 2106.36,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 18535.94,
    "vendor_session": "2026-12-08",
@@ -4262,7 +5331,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "VLMR": {
    "price": null,
@@ -4270,6 +5340,10 @@
    "count_m": 46067.05,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 29482.91,
    "vendor_session": "2026-12-08",
@@ -4282,14 +5356,19 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "VLMRA": {
    "price": 24.03,
    "price_session": "2026-12-09",
    "count_m": 1183.229551,
    "count_asof": "2025-06-25",
-   "count_src": "printed_outstanding",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 1183.229551,
+   "count_wa_m": 1174.532098,
+   "count_wa_vs_issued_pct": -0.74,
    "cap_ours": 28433.01,
    "cap_vendor": 20355.58,
    "vendor_session": "2026-12-08",
@@ -4297,9 +5376,9 @@
    "printed": [
     {
      "asof": "2025-06-25",
-     "shares_m": 1183.229551,
-     "kind": "outstanding",
-     "note": "ملاحظة رأس المال، قوائم مجمعة: رأس مال مُصدر 295,807,387.75 دولار / 0.25 = 1,183.23م سهم بعد منحة 5%"
+     "issued_m": 1183.229551,
+     "wa_m": 1174.532098,
+     "note": "ملاحظة رأس المال ص15 (منحة 5% مسجلة 25/6/2025) · المتوسط الوزني 1,174.532098"
     }
    ],
    "eps_note_numerator": "unknown",
@@ -4309,7 +5388,8 @@
    "count_second_kind": "weighted_average_reference",
    "count_second_status": "reference",
    "count_second_note": "يُستخدم فقط لإعادة إنتاج ربحية السهم المطبوعة. القيمة السوقية على العدد المُصدر 1,183.23م.",
-   "count_second_vs_count_pct": 0.74
+   "count_second_vs_count_pct": 0.74,
+   "held_why": null
   },
   "WCDF": {
    "price": null,
@@ -4317,6 +5397,10 @@
    "count_m": 7.5,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 3735.9,
    "vendor_session": "2026-12-08",
@@ -4329,7 +5413,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "WKOL": {
    "price": null,
@@ -4337,6 +5422,10 @@
    "count_m": 8.4,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 1393.73,
    "vendor_session": "2026-12-08",
@@ -4349,7 +5438,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ZEOT": {
    "price": null,
@@ -4357,6 +5447,10 @@
    "count_m": 200.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 2570.0,
    "vendor_session": "2026-12-08",
@@ -4369,7 +5463,8 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   },
   "ZMID": {
    "price": null,
@@ -4377,6 +5472,10 @@
    "count_m": 1000.0,
    "count_asof": "2026-12-08",
    "count_src": "vendor_cap_implied",
+   "count_basis": "vendor",
+   "count_issued_m": null,
+   "count_wa_m": null,
+   "count_wa_vs_issued_pct": null,
    "cap_ours": null,
    "cap_vendor": 6800.0,
    "vendor_session": "2026-12-08",
@@ -4389,53 +5488,58 @@
    "count_second_kind": null,
    "count_second_status": null,
    "count_second_note": null,
-   "count_second_vs_count_pct": null
+   "count_second_vs_count_pct": null,
+   "held_why": null
   }
  },
  "flags": [
   {
    "ticker": "FAIT",
-   "why": "عدد الأسهم ممكن يكون قديم",
+   "why": "العدد المستخدم مختلف عن عدد المورّد",
    "ours_cap": 30858.94,
    "vendor_cap": 10843.73,
    "vendor_count_m": 225.91,
    "diff_pct": 182.34,
    "count_m": 637.845023,
    "count_asof": "2026-06-30",
-   "count_src": "printed_outstanding"
+   "count_src": "printed_issued"
   },
   {
    "ticker": "LCSW",
-   "why": "عدد الأسهم ممكن يكون قديم",
+   "why": "العدد المستخدم مختلف عن عدد المورّد",
    "ours_cap": 3076.0,
    "vendor_cap": 3282.5,
    "vendor_count_m": 83.33,
    "diff_pct": -4.0,
    "count_m": 80.0,
    "count_asof": "2026-09-30",
-   "count_src": "printed_outstanding"
+   "count_src": "printed_issued"
   },
   {
    "ticker": "ORAS",
-   "why": "عدد الأسهم ممكن يكون قديم",
+   "why": "العدد المستخدم مختلف عن عدد المورّد",
    "ours_cap": 80478.07,
    "vendor_cap": 87559.36,
    "vendor_count_m": 116.76,
    "diff_pct": -5.58,
    "count_m": 110.243935,
    "count_asof": "2026-06-30",
-   "count_src": "printed_outstanding"
+   "count_src": "printed_issued"
   },
   {
    "ticker": "VLMRA",
-   "why": "عدد الأسهم ممكن يكون قديم",
+   "why": "العدد المستخدم مختلف عن عدد المورّد",
    "ours_cap": 28433.01,
    "vendor_cap": 20355.58,
    "vendor_count_m": 830.84,
    "diff_pct": 42.41,
    "count_m": 1183.229551,
    "count_asof": "2025-06-25",
-   "count_src": "printed_outstanding"
+   "count_src": "printed_issued"
   }
- ]
+ ],
+ "held": {
+  "ISPH": "ثلاث أعداد مرشحة: 1,120 من المورّد · 1,008,000,000 من ملاحظة العدد · 623 مليون من صف ربح 255.36 على EPS 0.41 — مفيش واحد محسوم",
+  "FAIT": "المجموع الربعي 10,256.31 لسه غير متحقق ربعًا بربع من الأرباع المطبوعة"
+ }
 }

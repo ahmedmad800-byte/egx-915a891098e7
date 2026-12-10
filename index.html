@@ -1229,7 +1229,13 @@ const QF={op:-0.25,margin:-0.20};
    الموردة (market.json) تفضل فحص جوه قائمة جودة البيانات، بحد 2% على العدد نفسه. */
 function mcapOf(tk){try{const R=(window.SHARES||{}),r=(R.tickers||{})[tk];if(!r||!isN(r.count_m))return null;
   const p=px(tk);if(!isN(p)||p<=0)return null;
-  return {cap:p*r.count_m,count:r.count_m,asof:r.count_asof,session:R.session,src:r.count_src,price:p}}catch(e){return null}}
+  return {cap:p*r.count_m,count:r.count_m,asof:r.count_asof,session:R.session,src:r.count_src,price:p,
+    basis:r.count_basis||null,issued:isN(r.count_issued_m)?r.count_issued_m:null,wa:isN(r.count_wa_m)?r.count_wa_m:null}}catch(e){return null}}
+/* العدد اللي بيتقسم عليه في EPS: المتوسط الوزني لو مطبوع، لأن EPS المطبوع اتضرب عليه.
+   ولما يبقى مش مطبوع، المُصدر وبيقول كده — مفيش سكوت على أساس رقم. */
+function epsCount(tk){const mc=mcapOf(tk);if(!mc)return null;
+  if(isN(mc.wa))return {count:mc.wa,basis:'wa'};
+  return {count:mc.count,basis:(mc.basis==='vendor')?'vendor':'issued_fallback'}}
 /* EPS 12 شهر بقى رقمنا: مجموع صافي الربح المنسوب لأربع أرباع متصلة ÷ عدد أسهم واحد.
    عمود EPS في الكانوني مبيتدخلش الحساب — بقى فحص جودة بس (خلية مش مطابقة للعدد الموثوق). */
 /* الحساب نفسه من غير بوابة: البوابة بتحتاجه عشان تشوف المكرر الناتج، ومينفعش البوابة تستدعي نفسها. */
@@ -1252,11 +1258,12 @@ function epsCore(tk){try{
   const mc=mcapOf(tk);
   const from=w[0].period_end,to=w[3].period_end,last=qLatest();
   if(!mc)return {na:true,sum:sum,from:from,to:to,why:'مفيش عدد أسهم موثوق'};
-  const raw=Math.round(sum/mc.count*1000)/1000;
+  const ec=epsCount(tk)||{count:mc.count,basis:'issued_fallback'};
+  const raw=Math.round(sum/ec.count*1000)/1000;
   let v=raw,fx=null;
   if(ccy!=='EGP'){const r=(window.FX||{})[ccy];if(!r||!isN(r.rate))return {na:true,sum:sum,from:from,to:to,ccy:ccy,ccyRead:ccyRead,why:'القوائم بـ'+ccy+' ومفيش سعر تحويل موثق'};
     v=Math.round(raw*r.rate*1000)/1000;fx={rate:r.rate,asof:r.asof,src:r.src}}
-  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,shares:mc.count,sharesAsOf:mc.asof,
+  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
     from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
  }catch(e){return {na:true,why:'خطأ في الحساب'}}}
 function epsTTM(tk){const h=epsHold(tk);if(h)return {na:true,hold:h,why:'العدد مش موثوق — المكرر والقيمة العادلة موقوفين'};return epsCore(tk)}
@@ -1276,6 +1283,9 @@ function countCheck(tk){try{
   const o=(window.QALL||{})[tk]||{},mc=mcapOf(tk);if(!mc)return null;
   const R=(window.SHARES||{}),r=((R.tickers||{})[tk])||{};
   const hasSecond=isN(r.count_second_m),kind=r.count_second_kind||null;
+  /* اسم وقفه السجل نفسه: العدد مش محسوم أو المدخل غير متحقق (ISPH، FAIT). */
+  const heldWhy=((window.SHARES||{}).held||{})[tk];
+  if(heldWhy)return {verdict:'held_data',trusted:mc.count,heldWhy:heldWhy,cell:null,drift:null,pe:null};
   /* انزياح القاسم بين نسختين من كودنا: سطر يتكتب، مش سبب لوقف المكرر. */
   const drift=(kind==='old_divisor'&&hasSecond&&isN(r.count_second_vs_count_pct)&&Math.abs(r.count_second_vs_count_pct)>SECOND_TOL)
     ?{count:r.count_second_m,pct:r.count_second_vs_count_pct}:null;
@@ -1333,13 +1343,13 @@ function signalFlip(tk){try{
 }catch(e){return null}}
 /* اللي بيوقف المكرر: عدد مطبوع بيخالف الكارت، أو مخرَج مستحيل. */
 function epsHold(tk){const c=countCheck(tk);
-  if(c&&(c.verdict==='count_contradicted'||c.verdict==='output_implausible'))return c;
+  if(c&&(c.verdict==='count_contradicted'||c.verdict==='output_implausible'||c.verdict==='held_data'))return c;
   const f=signalFlip(tk);
   if(f)return {verdict:'signal_flip',trusted:f.countA,drift:c?c.drift:null,cell:c?c.cell:null,pe:c?c.pe:null,flip:f};
   return null}
 /* اللي بيفضل في التقييم وبس بيتعلّم: خلية المزوّد جربعة، أو القاسم اختلف بين نسختين من كودنا. */
 function epsCellJunk(tk){const c=countCheck(tk);
-  if(!c||c.verdict==='count_contradicted'||c.verdict==='output_implausible')return null;
+  if(!c||c.verdict==='count_contradicted'||c.verdict==='output_implausible'||c.verdict==='held_data')return null;
   if(signalFlip(tk))return null;   /* وقف بإشارة مختلفة، مش سطر */
   return c}
 function qLatest(){let m=null;try{Object.keys(window.QALL||{}).forEach(t=>{((window.QALL[t]||{}).periods||[]).forEach(p=>{if(p&&p.months===3&&p.period_end&&(!m||p.period_end>m))m=p.period_end})})}catch(e){}return m}
@@ -3791,7 +3801,9 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  const ncard=`${(()=>{const h=epsHold(tk);if(!h)return '';
   const B=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+L(v)+'</bdi>';
   let body='';
-  if(h.verdict==='signal_flip'){
+  if(h.verdict==='held_data'){
+    body=L('العدد مش محسوم، فمفيش مكرر ولا قيمة عادلة على الكارت:')+' '+L(h.heldWhy)+'. ';
+  }else if(h.verdict==='signal_flip'){
     const f=h.flip;
     body=L('عدد الأسهم مش محسوم، والعددين بيدّوا إشارتين مختلفين. على العدد اللي على الكارت')+' '+B(fmt(f.countA,2))+' '+L('مليون: القيمة العادلة')+' '+B(fmt(f.valA,2))+' '+L('والشراء تحت')+' '+B(fmt(f.buyA,2))+'. '+L('وعلى العدد التاني')+' '+B(fmt(f.countB,2))+' '+L('مليون: القيمة')+' '+B(fmt(f.valB,2))+' '+L('والشراء تحت')+' '+B(fmt(f.buyB,2))+'. '+L('والسعر')+' '+B(fmt(f.price,2))+' '+L('بين الاتنين — يعني نفس الملف بيقول اشتري أو لا، حسب أي عدد هو الصح.')+' ';
   }else if(h.verdict==='count_contradicted'){
@@ -3805,7 +3817,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   body+=L('لحد ما البيان يتقرأ، المكرر والقيمة العادلة موقوفين.');
   return `<div class="card" style="margin-top:12px;border:1px solid var(--am)"><div class="h"><span>${L('بيانات تحت التحقق')}</span><span class="chip" style="background:var(--am);color:#fff">${L('المكرر والقيمة العادلة موقوفين')}</span></div>
   <div class="mut" style="font-size:11.5px;line-height:1.7">${body}</div></div>`})()}<div class="card" style="margin-top:12px"><div class="shero"><div class="shname"><div class="row" style="border:0;padding:0">${badge(tk)}<div class="grow"><div class="shn">${s.name}${leaderBadge(tk)}</div><div class="mut">${L(tk)} · ${s.sector}${p?' · مملوك':''}${failBadge(tk)}</div>${(()=>{const mc=mcapOf(tk);if(!mc)return '';const ml=mktLeader(tk);
-  return `<div class="mut" style="font-size:10.5px;line-height:1.5">${L(fmt(mc.cap/1000,1))} ${L('مليار قيمة سوقية')}${(ml&&ml.ok)?(' · '+L('أكبر وزن في قطاعه')):''}<div style="font-size:10px">${L(fmt(mc.count,2))} ${L('مليون سهم')} · <bdi dir="ltr" style="unicode-bidi:isolate">${L(DMY(mc.asof))}</bdi></div></div>`})()}</div></div><div class="shprice"><div class="shp">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-weight:400">${(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?('سعر لحظي '+L(LIVE.t.slice(11,16))):'عن آخر جلسة'}</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div class="shgauge">${gauge(sg,sc,decSix(tk).t)}<div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div></div>`;
+  return `<div class="mut" style="font-size:10.5px;line-height:1.5">${L(fmt(mc.cap/1000,1))} ${L('مليار قيمة سوقية')}${(ml&&ml.ok)?(' · '+L('أكبر وزن في قطاعه')):''}<div style="font-size:10px">${L(fmt(mc.count,2))} ${L('مليون سهم')}${mc.basis==='wa_fallback'?(' · '+L('متوسط وزني — المُصدر مش مطبوع')):(mc.basis==='vendor'?(' · '+L('عدد المورّد')):'')} · <bdi dir="ltr" style="unicode-bidi:isolate">${L(DMY(mc.asof))}</bdi></div></div>`})()}</div></div><div class="shprice"><div class="shp">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-weight:400">${(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?('سعر لحظي '+L(LIVE.t.slice(11,16))):'عن آخر جلسة'}</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div class="shgauge">${gauge(sg,sc,decSix(tk).t)}<div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div></div>`;
  const head=`<div class="hd" style="padding-bottom:20px"><a class="back" href="#/stocks">‹ الأسهم</a><div style="margin-top:6px"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" style="background:#17355f;border-color:#2a4a7c;color:#fff"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div></div>`+ncard+seg([['overview','القرار'],['fin','المالي'],['val','التقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),tab);
 
  const rc0=getRC()[tk]||{},_fm=window.__FINMEM=window.__FINMEM||{};let fx=rc0.fin;

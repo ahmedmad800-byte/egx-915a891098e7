@@ -1,48 +1,58 @@
 # -*- coding: utf-8 -*-
-"""سجل عدد الأسهم + القيمة السوقية المحسوبة (قرار 10 ديسمبر 2026).
+"""سجل عدد الأسهم + القيمة السوقية المحسوبة (قرار 10 ديسمبر 2026، نسخة العددين).
 
 قواعد:
-1. القيمة السوقية تتُحسب: سعر الجلسة × عدد الأسهم القائمة، والاتنين بنفس الجلسة. ممنوع استيرادها.
-2. العدد: القائمة (outstanding) بتاريخها، من البيان. الوزني مينفعش يدخل قيمة سوقية — بيستخدم بس
-   لإعادة إنتاج EPS مطبوع.
-3. القيمة السوقية الموردة (market.json) تفضل فحص: اختلاف > 2% ⇒ «عدد الأسهم ممكن يكون قديم» في
-   قائمة جودة البيانات، بالاسم والعددين.
-4. ADIB: مفيش ملاحظة EPS أصلًا ⇒ EPS المطبوع بتاعه مينفعش يبقى فحص لأي حاجة.
+1. القيمة السوقية تتُحسب: سعر الجلسة × العدد المُصدر، والاتنين بنفس الجلسة. ممنوع استيرادها.
+2. عددان لكل سهم، وكل واحد بيسأل سؤال مختلف:
+   - المُصدر (issued): ده اللي السوق بيقيّم عليه ⇒ القيمة السوقية.
+   - المتوسط الوزني (weighted average): ده اللي EPS المطبوع اتضرب عليه ⇒ القسمة في EPS بتاعنا.
+   الفرق بينهم ممكن يكون 0.7% (VLMRA) أو صفر (SAUD)، وممكن يكون أكبر، فمينفعش عدد واحد للاتنين.
+3. لما المتوسط الوزني مش مطبوع، EPS بيستخدم المُصدر وبيقول كده على الشاشة — مفيش سكوت.
+4. القيمة السوقية الموردة (market.json) تفضل فحص: اختلاف > 2% ⇒ سطر في قائمة جودة البيانات.
 """
 import json, os, csv
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
 TOL = 0.02
-# مصدر تاني للعدد (قرار 10 ديسمبر 2026): لو مصدرين للعدد المفروض يتفقوا واختلفوا > 10%، العدد نفسه مش موثوق
-# والسهم يروح «بيانات تحت التحقق». لو اتفقوا، الخلية هي الغلط والسهم يفضل في الترتيب. الحد 10% مش 2%:
-# 2% بتقيس تقريب تقرير، و10% بتقيس إن الاتنين بيتكلموا عن نفس العدد أصلًا.
 SECOND_TOL = 10.0
 SECOND = json.load(open(os.path.join(os.path.dirname(__file__), 'count_second.json'), encoding='utf-8'))['tickers']
 
-# العدد المطبوع: kind = outstanding | weighted_average | issued_and_paid_up
+# الأعداد المطبوعة من البيان: issued_m = المُصدر (للقيمة السوقية)، wa_m = المتوسط الوزني (للـEPS).
+# كل صف بيقول مرجعه. اللي مالوش صف هنا عدده من المورّد ومعلّم.
 PRINTED = {
-    'ADIB': [{'asof': '2025-12-31', 'shares_m': 1200.0, 'kind': 'outstanding', 'note': 'مطبوع في ملاحظة EPS'},
-             {'asof': '2026-09-30', 'shares_m': 1500.0, 'kind': 'outstanding', 'note': 'مطبوع في ملاحظة EPS'}],
-    'LCSW': [{'asof': '2026-09-30', 'shares_m': 80.0, 'kind': 'outstanding', 'note': '80,000,000 — «عدد الأسهم القائمة خلال الفترة»، ثابت على أربع أعمدة'}],
-    'ISPH': [{'asof': '2026-09-30', 'shares_m': 1008.0, 'kind': 'weighted_average', 'note': 'متوسط وزني (ملاحظات 23 و30) — مينفعش يدخل قيمة سوقية'}],
-    # ORAS: عدد قائم مطبوع - ملاحظة 15 من القوائم المجمعة 30/06/2026، صفحة 25. أسهم بقيمة اسمية دولار،
-    # مدفوعة بالكامل، نفس العدد في 1 يناير وآخر الفترة وعمود 31/12/2025 المقارن. وربحية السهم المطبوعة
-    # بتتعاد من العدد ده في الأربع أعمدة (115.3/110.243935 = 1.046 مقابل مطبوع 1.05).
-    # VLMRA: العدد المُصدر من ملاحظة رأس المال في القوائم المجمعة - 295,807,387.75 دولار رأس مال مُصدر
-    # بقيمة اسمية 25 سنت، بعد منحة 5% (56,344,264 سهم) معتمدة 8/4/2025 ومسجلة 25/6/2025، ومفيش تغيير بعدها.
-    # المتوسط الوزني 1,174.5 أقل بسبب أسهم خزينة، وبيستخدم بس لإعادة إنتاج EPS مطبوع.
-    # FAIT: العدد المُصدر من ملاحظة رأس المال 29 ص52 في القوائم - رأس مال مدفوع 7,214,428 ألف جنيه بقيمة
-    # اسمية دولار أمريكي واحد للسهم، 637,845,023 سهم، ثابت خلال الفترة، وأسهم خزينة غير مؤثرة.
-    # العدد اللي كان مستخدم 225.91 جه من قيمة المورّد السوقية ÷ سعره، وكان ناقص 2.82 مرة.
-    'FAIT': [{'asof': '2026-06-30', 'shares_m': 637.845023, 'kind': 'outstanding',
-              'note': 'ملاحظة رأس المال 29 ص52 — قيمة اسمية دولار واحد للسهم، والعدد ثابت خلال الفترة'}],
-    'VLMRA': [{'asof': '2025-06-25', 'shares_m': 1183.229551, 'kind': 'outstanding',
-               'note': 'ملاحظة رأس المال، قوائم مجمعة: رأس مال مُصدر 295,807,387.75 دولار / 0.25 = 1,183.23م سهم بعد منحة 5%'}],
-    'ORAS': [{'asof': '2026-06-30', 'shares_m': 110.243935, 'kind': 'outstanding',
-              'note': 'ملاحظة 15، قوائم مجمعة 30/06/2026 ص25 — عدد قائم، والأربع أعمدة بتتعاد منه'}],
+    'ADIB': [{'asof': '2025-12-31', 'issued_m': 1200.0, 'note': 'مطبوع في ملاحظة EPS'},
+             {'asof': '2026-09-30', 'issued_m': 1500.0, 'note': 'مطبوع في ملاحظة EPS'}],
+    'LCSW': [{'asof': '2026-09-30', 'issued_m': 80.0, 'note': '80,000,000 — «عدد الأسهم القائمة خلال الفترة»، ثابت على أربع أعمدة'}],
+    # ORAS: ملاحظة 15، قوائم مجمعة 30/06/2026 ص25 — عدد قائم، والأربع أعمدة بتتعاد منه.
+    'ORAS': [{'asof': '2026-06-30', 'issued_m': 110.243935, 'note': 'ملاحظة 15 ص25 — عدد قائم، ربحية السهم بتتعاد منه في الأربع أعمدة'}],
+    # VLMRA: ملاحظة رأس المال المجمعة ص15 — رأس مال مُصدر 295,807,387.75 دولار / 0.25 = المُصدر،
+    # والمتوسط الوزني من ملاحظة الأرباح (أسهم خزينة).
+    'VLMRA': [{'asof': '2025-06-25', 'issued_m': 1183.229551, 'wa_m': 1174.532098,
+               'note': 'ملاحظة رأس المال ص15 (منحة 5% مسجلة 25/6/2025) · المتوسط الوزني 1,174.532098'}],
+    # FAIT: ملاحظة 29 ص52 — قيمة اسمية دولار واحد، والعدد ثابت خلال الفترة. المكرر لسه غير محسوم (المجموع).
+    'FAIT': [{'asof': '2026-06-30', 'issued_m': 637.845023,
+              'note': 'ملاحظة 29 ص52 — قيمة اسمية دولار واحد · المجموع الربعي لسه غير متحقق'}],
+    # SAUD: المُصدر = المتوسط الوزني (727,139,143). بس بسط EPS بتاعه ربح مستقل مش منسوب مجمّع،
+    # وعليه خمس استقطاعات قانونية — الصف محتاج فلاج مش عدد.
+    'SAUD': [{'asof': '2026-06-30', 'issued_m': 727.139143, 'wa_m': 727.139143,
+              'note': 'ملاحظة 12 ص26 و26 ص40 — 5,089,974 ألف جنيه / 7 = 727.14م · بسط EPS ربح مستقل باستقطاعات قانونية'}],
+    # SWDY: المُصدر 2,140,777,876 ناقص 1,422,160 سهم عمال غير مخصصة = المتوسط الوزني.
+    'SWDY': [{'asof': '2026-06-30', 'issued_m': 2140.777876, 'wa_m': 2139.355716,
+              'note': 'ملاحظة 38 ص42 — المُصدر ناقص 1,422,160 سهم عمال غير مخصصة'}],
+    # TMGH / RMDA: المتوسط الوزني مطبوع والمُصدر مش في الملاحظة ⇒ القيمة السوقية على المتوسط الوزني ومعلّم.
+    'TMGH': [{'asof': '2026-06-30', 'wa_m': 2060.653786, 'note': 'ملاحظة 38 ص49 — متوسط وزني، والمُصدر مش في الملاحظة'}],
+    'RMDA': [{'asof': '2026-06-30', 'wa_m': 2001.367389, 'diluted_m': 2021.465552,
+              'note': 'ملاحظة 30 ص29 — متوسط وزني · المخفف 2,021,465,552 بعد 20,098,163 خيار عمال'}],
+}
+# أسماء موقوفة بقرار: العدد مش محسوم (أكتر من عدد مرشح) أو المدخل لسه غير متحقق.
+HELD = {
+    'ISPH': 'ثلاث أعداد مرشحة: 1,120 من المورّد · 1,008,000,000 من ملاحظة العدد · 623 مليون من صف ربح 255.36 على EPS 0.41 — مفيش واحد محسوم',
+    'FAIT': 'المجموع الربعي 10,256.31 لسه غير متحقق ربعًا بربع من الأرباع المطبوعة',
 }
 NUMERATOR = {
     'ADIB': {'basis': 'none', 'why': 'مفيش ملاحظة EPS أصلًا — EPS المطبوع بتاعه مينفعش يبقى فحص لأي حاجة'},
+    'SAUD': {'basis': 'standalone', 'why': 'بسط EPS ربح مستقل باستقطاعات قانونية، مش الربح المنسوب المجمّع'},
 }
+
 
 def main():
     mk = json.load(open(os.path.join(BASE, 'market.json'), encoding='utf-8'))
@@ -53,55 +63,57 @@ def main():
     for r in mk['rows']:
         if len(r) > 5:
             rows[r[0]] = {'close_vendor': r[3], 'cap_vendor': r[5]}
-    out = {'at': last, 'session': last, 'rule': 'قيمة سوقية = سعر الجلسة × العدد القائم؛ الموردة فحص بحد 2%.',
-           'tickers': {}, 'flags': []}
+    out = {'at': last, 'session': last,
+           'rule': 'قيمة سوقية = سعر الجلسة × العدد المُصدر؛ EPS = الربح ÷ المتوسط الوزني. الموردة فحص بحد 2%.',
+           'tickers': {}, 'flags': [], 'held': HELD}
     for t in sorted(rows):
         v = rows[t]
         printed = PRINTED.get(t) or []
-        out_l = [p for p in printed if p['kind'] == 'outstanding']
-        last_p = out_l[-1] if out_l else None
-        count, csrc, casof = None, None, None
-        if last_p:
-            count, csrc, casof = last_p['shares_m'], 'printed_outstanding', last_p['asof']
+        p = printed[-1] if printed else None
+        issued = p.get('issued_m') if p else None
+        wa = p.get('wa_m') if p else None
+        count, csrc, casof, basis = None, None, None, None
+        if issued:
+            count, csrc, casof, basis = issued, 'printed_issued', p['asof'], 'issued'
+        elif wa:
+            count, csrc, casof, basis = wa, 'printed_weighted_average', p['asof'], 'wa_fallback'
         elif v['cap_vendor'] and v['close_vendor']:
-            count, csrc, casof = round(v['cap_vendor'] / v['close_vendor'], 2), 'vendor_cap_implied', mk['asof']
-        p = px.get(t)
-        cap_ours = round(p * count, 2) if (p and count) else None
-        # الفحص على العدد مش على السعر: الموردة ÷ إغلاق الجلسة الموردة = العدد اللي ورا القيمة السوقية.
-        # مقارنة القيمة الموردة بقيمتنا بسعر النهارده بتقيس حركة السعر، مش العدد (POUL −2.25% = حركة السعر وخلاص).
+            count, csrc, casof, basis = round(v['cap_vendor'] / v['close_vendor'], 2), 'vendor_cap_implied', mk['asof'], 'vendor'
+        price = px.get(t)
+        cap_ours = round(price * count, 2) if (price and count) else None
         diff = None
         if count and v['cap_vendor'] and v['close_vendor']:
             vcount = v['cap_vendor'] / v['close_vendor']
             diff = round((count / vcount - 1) * 100, 2)
             if abs(diff) > TOL * 100:
-                out['flags'].append({'ticker': t, 'why': 'عدد الأسهم ممكن يكون قديم', 'ours_cap': cap_ours,
+                out['flags'].append({'ticker': t, 'why': 'العدد المستخدم مختلف عن عدد المورّد', 'ours_cap': cap_ours,
                                      'vendor_cap': v['cap_vendor'], 'vendor_count_m': round(vcount, 2), 'diff_pct': diff,
                                      'count_m': count, 'count_asof': casof, 'count_src': csrc})
         sec = SECOND.get(t)
         sec_pct = round((count / sec['count_m'] - 1) * 100, 2) if (sec and count) else None
-        out['tickers'][t] = {'price': p, 'price_session': last, 'count_m': count, 'count_asof': casof,
-                             'count_src': csrc, 'cap_ours': cap_ours, 'cap_vendor': v['cap_vendor'],
-                             'vendor_session': mk['asof'], 'count_vs_vendor_pct': diff,
-                             'printed': printed, 'eps_note_numerator': (NUMERATOR.get(t) or {}).get('basis', 'unknown'),
+        wa_vs_issued = round((wa / issued - 1) * 100, 2) if (wa and issued) else None
+        out['tickers'][t] = {'price': price, 'price_session': last,
+                             'count_m': count, 'count_asof': casof, 'count_src': csrc, 'count_basis': basis,
+                             'count_issued_m': issued, 'count_wa_m': wa, 'count_wa_vs_issued_pct': wa_vs_issued,
+                             'cap_ours': cap_ours, 'cap_vendor': v['cap_vendor'], 'vendor_session': mk['asof'],
+                             'count_vs_vendor_pct': diff, 'printed': printed,
+                             'eps_note_numerator': (NUMERATOR.get(t) or {}).get('basis', 'unknown'),
                              'eps_note_why': (NUMERATOR.get(t) or {}).get('why'),
                              'count_second_m': sec['count_m'] if sec else None,
                              'count_second_src': sec['src'] if sec else None,
                              'count_second_kind': sec.get('kind') if sec else None,
                              'count_second_status': sec.get('status') if sec else None,
                              'count_second_note': sec.get('note') if sec else None,
-                             'count_second_vs_count_pct': sec_pct}
+                             'count_second_vs_count_pct': sec_pct,
+                             'held_why': HELD.get(t)}
     json.dump(out, open(os.path.join(BASE, 'share_counts.json'), 'w'), ensure_ascii=False, indent=1)
     print('session', last, 'tickers', len(out['tickers']), 'flags', len(out['flags']))
-    print('second-source names', len(SECOND))
-    for t, sec in sorted(SECOND.items()):
-        c = out['tickers'].get(t, {}).get('count_m')
-        pc = out['tickers'].get(t, {}).get('count_second_vs_count_pct')
-        if c is None:
-            print('  ', t, 'no trusted count'); continue
-        verdict = 'contradicted' if (pc is not None and abs(pc) > SECOND_TOL) else 'agrees'
-        print('  SEC', t, 'trusted', c, '| second', sec['count_m'], '|', pc, '%', '->', verdict)
-    for f in out['flags'][:10]:
-        print('  FLAG', f['ticker'], 'our count', f['count_m'], f['count_asof'], '| vendor-implied', f['vendor_count_m'], '|', f['diff_pct'], '%')
+    two = [(t, d['count_issued_m'], d['count_wa_m'], d['count_wa_vs_issued_pct']) for t, d in out['tickers'].items() if d['count_wa_m']]
+    print('two-count names:', len(two))
+    for x in two:
+        print('  ', x)
+    print('held:', list(HELD))
+
 
 if __name__ == '__main__':
     main()
