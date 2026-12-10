@@ -3668,15 +3668,7 @@
    "status": "unverified_incomplete",
    "checks": [],
    "anomalies": [],
-   "gaps": [
-    {
-     "quarter": "2025-09",
-     "period_end": "2025-09-30",
-     "quarter_number": 1,
-     "after": "2025-06-30",
-     "before": "2025-12-31"
-    }
-   ],
+   "gaps": [],
    "_all_periods": [
     {
      "period_end": "2016-03-31",
@@ -11264,27 +11256,6 @@
      "quarter_number": 4,
      "after": "2017-12-31",
      "before": "2018-09-30"
-    },
-    {
-     "quarter": "2022-12",
-     "period_end": "2022-12-31",
-     "quarter_number": 2,
-     "after": "2022-09-30",
-     "before": "2023-03-31"
-    },
-    {
-     "quarter": "2023-12",
-     "period_end": "2023-12-31",
-     "quarter_number": 2,
-     "after": "2023-09-30",
-     "before": "2024-03-31"
-    },
-    {
-     "quarter": "2025-03",
-     "period_end": "2025-03-31",
-     "quarter_number": 3,
-     "after": "2024-12-31",
-     "before": "2025-06-30"
     }
    ],
    "_all_periods": [
@@ -25117,13 +25088,6 @@
      "quarter_number": 4,
      "after": "2020-09-30",
      "before": "2021-03-31"
-    },
-    {
-     "quarter": "2026-03",
-     "period_end": "2026-03-31",
-     "quarter_number": 1,
-     "after": "2025-12-31",
-     "before": "2026-06-30"
     }
    ],
    "_all_periods": [
@@ -30640,15 +30604,7 @@
    "status": "internally_consistent_unverified",
    "checks": [],
    "anomalies": [],
-   "gaps": [
-    {
-     "quarter": "2025-12",
-     "period_end": "2025-12-31",
-     "quarter_number": 2,
-     "after": "2025-09-30",
-     "before": "2026-03-31"
-    }
-   ],
+   "gaps": [],
    "_all_periods": [
     {
      "period_end": "2016-03-31",
@@ -37780,15 +37736,7 @@
      "why": "بعيد عن وسيط سنته 2.79× — شاذ ومحتاج تفسير"
     }
    ],
-   "gaps": [
-    {
-     "quarter": "2024-09",
-     "period_end": "2024-09-30",
-     "quarter_number": 3,
-     "after": "2024-06-30",
-     "before": "2024-12-31"
-    }
-   ],
+   "gaps": [],
    "_all_periods": [
     {
      "period_end": "2016-03-31",

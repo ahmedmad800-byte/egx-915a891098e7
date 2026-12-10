@@ -21,14 +21,15 @@ TOL = 0.02  # المطبوع مقرّب لخانة عشرية واحدة في ب
 # الجدول اللي وصل من صاحب السلسلة (9 ديسمبر 2026). الأساس والاسم من عنده، والحساب بيتحقق هنا.
 ROWS = [
     # tk, period_end, basis, label, span, proof parts
-    ('AMOC', '2026-06-30', '6m',
+    ('AMOC', '2025-12-31', '6m',
      'الفترة الانتقالية (1 يوليو – 31 ديسمبر 2025)',
      ('2025-07-01', '2025-12-31'),
      {'kind': 'comparative_6m', 'ticker': 'AMOC', 'parts': ['2024-09-30', '2024-12-31'], 'stated': 18246.08}),
     ('ORAS', '2024-12-31', '6m', 'النصف الثاني 2024 (يوليو – ديسمبر 2024)', ('2024-07-01', '2024-12-31'),
      {'kind': 'residual', 'cum_to': 4732.30, 'cum_before': 1477.40, 'stated': 3254.90}),
-    ('BONY', '2025-12-31', '6m', 'النصف الثاني 2025 (يوليو – ديسمبر 2025)', ('2025-07-01', '2025-12-31'),
-     {'kind': 'residual', 'cum_to': 1235.54, 'cum_before': 379.27, 'stated': 856.27}),
+    # BONY 2025-12-31 اتشال (قرار 10 ديسمبر 2026): على v7 الصف ربع عادي — 258.20 = 856.26 − 598.06،
+    # وperiod_basis فاضي = الافتراضي «ربع من الفيد». الأرقام القديمة هنا (1235.54 / 379.27 / 856.27)
+    # كانت من نسخة قديمة من الكانوني وبتتقال عنها الفترة الغلط.
     ('CPCI', '2023-03-31', '2q', 'ربعين (أكتوبر 2022 – مارس 2023)', ('2022-10-01', '2023-03-31'),
      {'kind': 'residual', 'cum_to': 917.65, 'cum_before': 252.10, 'stated': 665.55}),
     ('CPCI', '2024-03-31', '2q', 'ربعين (أكتوبر 2023 – مارس 2024)', ('2023-10-01', '2024-03-31'),
@@ -156,6 +157,27 @@ def main():
         }
         out_rows[tk + '|' + pe].update(_extra)
 
+    # 3) الجدول ده دليل من صاحب السلسلة، والكانوني بقى فيه عمود period_basis. لازم يتقاطعوا.
+    #    اختلاف مش بيوقف البناء: الجدول مدعوم بحساب على أرقام الكانوني نفسه، والعمود ممكن يوصف
+    #    العمود التراكمي مش الصف. بس بيتكتب في الملف ويتطبع، عشان حد يشوفه بدل ما حد يفترضه.
+    CANON_MONTHS = {'quarter': 3, '': 3, 'six_months': 6, 'nine_months': 9, 'full_year': 12}
+    conflicts = []
+    for k, v in out_rows.items():
+        r = idx.get((v['ticker'], v['period_end']))
+        if r is None:
+            continue
+        cb = (r['period_basis'] or '')
+        cm = CANON_MONTHS.get(cb)
+        if cm is None:
+            conflicts.append({'row': k, 'table': v['period_basis'], 'canonical': cb,
+                              'why': 'قيمة أساس في الكانوني مش معروفة للحراس'})
+        elif cm != v['months']:
+            conflicts.append({'row': k, 'table': v['period_basis'], 'table_months': v['months'],
+                              'canonical': cb, 'canonical_months': cm,
+                              'arithmetic': ('الجدول' if v.get('proof_computed') is not None and
+                                             r['revenue_m'] not in (None, '') and
+                                             close(v['proof_computed'], float(r['revenue_m'])) else 'مش مثبت'),
+                              'why': 'الجدول والعمود مختلفين على أساس الصف'})
     total = len(rows)
     non_q = len(out_rows)
     bases = {}
@@ -165,7 +187,7 @@ def main():
         problems.append('عدد الصفوف المسجلة %d مش %d' % (non_q, len(ROWS)))
 
     doc = {
-        'at': '2026-12-09',
+        'at': '2026-12-10',
         'canonical_sha256': EXPECTED_CSV_SHA,
         'canonical_rows': total,
         'rule': ('كل صف ليه أساس: 3m / 6m / 12m / 2q. الصف اللي أساسه ≠ 3m صحيح في نفسه ومطبوع، '
@@ -174,7 +196,11 @@ def main():
         'counts': {'rows_total': total, 'rows_3m_default': total - non_q, 'rows_non_quarter': non_q, 'by_basis': bases},
         'rows': out_rows,
         'proofs': proofs,
+        'table_vs_canonical': conflicts,
     }
+    for c in conflicts:
+        print('CONFLICT:', c['row'], '— الجدول', c['table'], 'مقابل الكانوني', repr(c['canonical']),
+              '· الحساب بيأيد:', c.get('arithmetic'), '·', c['why'])
     for w in warns:
         print('WARN:', w)
     if problems:

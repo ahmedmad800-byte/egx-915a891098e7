@@ -44,7 +44,7 @@ def _shift_months(pe, k):
     m = (m - 1) % 12 + 1
     return _month_end(y, m)
 
-def series_gaps(periods):
+def series_gaps(periods, tk=None):
     """الربع الغايب — من رقم الربع في البيانات نفسها (quarter_number)، مش من عدّ التواريخ ولا من قايمة مكتوبة بإيد.
        الفجوة = رقم ربع بين صفّين مش متتاليين. تاريخ الربع الغايب = آخر صف قبله + 3 شهور (آخر الشهر).
        السنة المالية بتتقفل عند 4→1، فمفيش فجوة على الحد ده. الصفوف اللي مش ربع (months != 3) مش بتشغل خانة ربع."""
@@ -60,6 +60,9 @@ def series_gaps(periods):
         k = 1
         while k < step:
             pe = _shift_months(a['period_end'], 3 * k)
+            if _is_covered(tk, pe):
+                k += 1
+                continue
             out.append({'quarter': pe[:7], 'period_end': pe,
                         'quarter_number': ((qa - 1 + k) % 4) + 1,
                         'after': a['period_end'], 'before': b['period_end']})
@@ -73,6 +76,34 @@ try:
     NONQ = set(json.load(open(os.path.join(BASE, 'period_basis.json'), encoding='utf-8'))['rows'])
 except FileNotFoundError:
     NONQ = set()
+# قرار 10 ديسمبر 2026: ربع مش موجود ≠ ربع ناقص. الفترة الانتقالية (6 شهور/سنة كاملة) بتملا مكان الربع،
+# فمينفعش الكاشف يعدّ الربع اللي جوّاها «غايب». المدى بيتقرا من period_basis.json (span)، ولو مفيش مدى
+# بنغطي من (نهاية الصف − (الشهور − 3)) لنهاية الصف.
+try:
+    _PBROWS = (json.load(open(os.path.join(os.path.dirname(__file__), '..', 'p',
+                                           '7720a1c09b6aea13dc735626', 'period_basis.json'),
+                              encoding='utf-8')) or {}).get('rows') or {}
+except FileNotFoundError:
+    _PBROWS = {}
+
+def _covered():
+    cov = {}
+    for v in _PBROWS.values():
+        tk, months, pe = v.get('ticker'), v.get('months') or 3, v.get('period_end')
+        if not tk or not pe or months == 3:
+            continue
+        span = v.get('span')
+        if span and len(span) == 2:
+            cov.setdefault(tk, []).append((span[0], span[1]))
+        else:
+            cov.setdefault(tk, []).append((_shift_months(pe, -(months - 3)), pe))
+    return cov
+
+COVER = _covered()
+
+def _is_covered(tk, pe):
+    return any(a <= pe <= b for a, b in COVER.get(tk, []))
+
 TOL = 0.1
 LOW, HIGH = 0.40, 2.50
 
@@ -246,7 +277,7 @@ def main():
         else:
             st = 'verified'
         out['tickers'][t] = {'status': st, 'checks': res, 'anomalies': an,
-                             'gaps': series_gaps(Q[t].get('periods') or []),
+                             'gaps': series_gaps(Q[t].get('periods') or [], t),
                              '_all_periods': [p for p in ps if p.get('months') == 3]}
         for r in res:
             rows.append([t, st, r['fy'], r['item'], r['sum'], r['printed'], r['diff'], r['state'], r['reason'] or ''])

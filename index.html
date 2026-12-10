@@ -1196,7 +1196,9 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
  if(cps.length){const l0=cps[cps.length-1];out.divLast='آخر كوبون '+fmt(l0.cpn)+' ج.م ('+DMY(l0.d)+')'}
  const F=window.FUND&&window.FUND.s&&window.FUND.s[tk],ps=F&&F.periods?F.periods:null;
  if(ps&&ps.length>=2&&isN(ps[0].total_debt)&&isN(ps[1].total_debt)){
-  if(ps[1].total_debt>0){out.debt=ps[0].total_debt/ps[1].total_debt;out.debtLab=DMY(ps[0].end)+' مقابل '+DMY(ps[1].end);out.debtNote='الدين '+fmt(ps[0].total_debt,0)+' مليون مقابل '+fmt(ps[1].total_debt,0)+' مليون ('+String(ps[1].end||'').slice(0,4)+')'}
+  if(ps[1].total_debt>0){out.debt=ps[0].total_debt/ps[1].total_debt;
+  const _d0=pd(ps[0].end),_mo=_d0?((TODAY.getFullYear()-_d0.getFullYear())*12+(TODAY.getMonth()-_d0.getMonth())):null;
+  out.debtLab=DMY(ps[0].end)+' مقابل '+DMY(ps[1].end)+((_mo!=null&&_mo>18)?(' — أحدث سنتين سنويتين متاحتين، وأحدثهما أقدم من '+fmt(_mo,0)+' شهر'):'');out.debtNote='الدين '+fmt(ps[0].total_debt,0)+' مليون مقابل '+fmt(ps[1].total_debt,0)+' مليون ('+String(ps[1].end||'').slice(0,4)+')'}
   else out.debtNote='مفيش دين في سنة المقارنة'}
  else if(F&&F.kind==='bank')out.debtNote='البنوك مش بيتقاس عليها الدين';
  else out.debtNote='مفيش رقمين دين للمقارنة';
@@ -1604,6 +1606,22 @@ function halvesLine(tk){
   +kv('ربح السهم',L(fmt(t.eps,2)))
   +h.halves.map(x=>'<div class="mut" style="font-size:10.5px;line-height:1.7;margin-top:2px">'+L(x.label)+' · '+L(fmt(x.months,0))+' '+L('شهور')+' · '+L('إيراد')+' '+L(fmt(x.revenue,2))+' · '+L('صافي الأغلبية')+' '+L(fmt(x.ni_attributable,2))+'</div>').join('')
   +(h.revenue_trap?('<div class="mut" style="font-size:10.5px;line-height:1.7;margin-top:3px;color:var(--am)">'+numIso(h.revenue_trap.note)+'</div>'):'')
+  +(()=>{
+     /* قرار 10 ديسمبر 2026: رقم تشغيلي في الكارد ومش موجود في صفوف الكانوني لازم يقول من فين، والفرق وسببه. */
+     const op=(t&&isN(t.operating_profit))?t.operating_profit:null;
+     const hs=(h.halves||[]).filter(x=>isN(x.operating_profit));
+     if(op==null||!hs.length)return '';
+     const Q=((window.QALL||{})[tk]||{}).periods||[];
+     const win=Q.filter(x=>x&&x.period_end&&x.period_end>=h.from&&x.period_end<=h.to);
+     const opv=x=>((x.key_items||{}).operating_profit||{}).value;
+     const blanks=win.filter(x=>!isN(opv(x))).map(x=>x.period_end);
+     if(!blanks.length)return '';
+     const sum=win.reduce((a,x)=>a+(isN(opv(x))?opv(x):0),0);
+     return '<div class="mut" style="font-size:10.5px;line-height:1.75;margin-top:3px;color:var(--am)">'
+       +L('التشغيلي هنا مجموع النصّين المطبوعين: '+hs.map(x=>fmt(x.operating_profit,2)).join(' + ')+' = '+fmt(op,2)
+          +'. الكانوني فاضي على '+blanks.map(dd).join(' و ')+'، ومجموعه '+fmt(sum,2)+' — فالرقم ده من البيان المطبوع، مش من صفوف الكانوني.')
+       +'</div>';
+    })()
   +((h.source_note)?('<div class="mut" style="font-size:10px;line-height:1.7;margin-top:2px">'+numIso(h.source_note)+'</div>'):'')
   +'</div>';
 }
@@ -1638,7 +1656,14 @@ function subArith(tk,r){
 function subNote(tk,r){
  if(!subArith(tk,r))return 'الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. ';
  const cu=r.revCU,cb=r.revCB,rev=r.rev;
- const qn=qNo(tk,r.period),mTo=isN(qn)?3*qn:null,mBef=isN(qn)?3*(qn-1):null;
+ /* الشهور بتتحسب من تسلسل الأرباع نفسه (آخر صف cum_before=0 هو أول السنة المالية)، مش من رقم الربع:
+    AMOC غيّرت سنتها لديسمبر وqno=4 على صف نصف سنة، فالرقم كان بيقول «12 شهر» على تراكمي 6 شهور. */
+ const _seq=(()=>{const Q=((window.QALL||{})[tk]||{}).periods||[];
+   const rs=Q.filter(x=>x&&x.period_end&&x.months===3&&x.period_end<=r.period).sort((a,b)=>a.period_end<b.period_end?-1:1);
+   const cb=x=>{const v=((x.key_items||{}).revenue||{}).cumulative_before_period;return isN(v)?v:null};
+   let k=0;for(let i=rs.length-1;i>=0&&k<4;i--){k++;if(cb(rs[i])===0)break}
+   return (k>=1&&k<4&&rs.length&&cb(rs[rs.length-k])===0)?k:null})();
+ const mTo=_seq?3*_seq:null,mBef=_seq?3*(_seq-1):null;
  const u=m=>((isN(m)&&m>=3&&m<=10)?' أشهر':' شهر');
  const lab=m=>isN(m)?('التراكمي المطبوع لـ'+m+u(m)):'التراكمي المطبوع';
  return L('الربع محسوب بالطرح: '+lab(mTo)+' '+fmt(cu,2)+' − '+lab(mBef)+' '+fmt(cb,2)+' = '+fmt(rev,2)
@@ -1658,7 +1683,7 @@ function qLine(tk){
  /* قرار 10 ديسمبر: «في نقص» مش معلومة — لازم «ناقص فين». الفجوات بتيجي محسوبة من البيانات (series_status.gaps). */
  const _gapLbl=((_ss&&_ss.gaps)||[]).map(g=>(g&&g.quarter)?g.quarter:String(g)).filter(Boolean);
  const _gapJoin=_gapLbl.length<2?_gapLbl.join(''):(_gapLbl.slice(0,-1).join('، ')+' و '+_gapLbl[_gapLbl.length-1]);
- const _ssW=({verified:'',verified_with_explained_diff:'',corrupt_anomalous_quarter:'سلسلة تالفة — ربع شاذ (إيراد سالب أو شاذ إحصائيًا)، مش متحققة مهما طابق السنوي',unexplained_diff:'فرق غير مفسّر بين مجموع الأرباع والسنوي المطبوع — لا PASS ولا FAIL، ومش متحقق',internally_consistent_unverified:'متسق داخليًا وغير متحقق — الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم',unverified_conflict:'غير متحقق — مجموع الأرباع خالف السنوي المطبوع',unverified_incomplete:(_gapJoin?('غير متحقق — السلسلة ناقصة: مش موجود '+_gapJoin):'غير متحقق — السلسلة ناقصة أو معطوبة')})[_ss.status];
+ const _ssW=({verified:'',verified_with_explained_diff:'',corrupt_anomalous_quarter:'سلسلة تالفة — ربع شاذ (إيراد سالب أو شاذ إحصائيًا)، مش متحققة مهما طابق السنوي',unexplained_diff:'فرق غير مفسّر بين مجموع الأرباع والسنوي المطبوع — لا PASS ولا FAIL، ومش متحقق',internally_consistent_unverified:'متسق داخليًا وغير متحقق — الأرباع والتراكمي متفقين مع نفسهم ومفيش سنوي مطبوع يثبتهم',unverified_conflict:'غير متحقق — مجموع الأرباع خالف السنوي المطبوع',unverified_incomplete:(_gapJoin?('غير متحقق — السلسلة ناقصة: مش موجود '+_gapJoin):('غير متحقق — '+((((window.QGATE||{}).excluded||{})[tk])||'السلسلة مش صالحة للحساب الربعي')))})[_ss.status];
  const _ssWv=(_ssW===undefined?'غير متحقق':_ssW);
  const ssLine=(!_ssWv)?'':('<div class="mut" style="font-size:10.5px;margin-top:3px;color:var(--am)"><b>'+L(_ssW)+'</b>'+((_ss.checks&&_ss.checks.length)?(' — '+_ss.checks.map(c=>L(c.fy+' '+c.item)+': أرباع '+fmt(c.sum,2)+' مقابل مطبوع '+fmt(c.printed,2)).join(' · ')):'')+'</div>');
  const _opw=opLineTag(tk);
