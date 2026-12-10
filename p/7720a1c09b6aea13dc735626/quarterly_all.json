@@ -1,10 +1,10 @@
 {
  "__meta__": {
   "canonical": true,
-  "sha256": "33fefd3d60b25e2f7c950f034cf70e8c51a294a19a2bbb6cce200d2d896b8b13",
+  "sha256": "ba99cc5f32edca5a46153fa083e895860cf06b95caf4adecd62f5eefc51c99d9",
   "rows": 1248,
   "at": "2026-12-10",
-  "source_file": "quarterly_series_canonical_v12-bcea8255.csv",
+  "source_file": "quarterly_series_canonical_v13-995698de.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },
  "ADIB": {
@@ -25677,8 +25677,8 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
+    "row_state": "valid",
+    "period_basis": "quarter",
     "period_source": "printed",
     "figure_source": "comparative",
     "gross_basis": "as_printed",
@@ -25725,8 +25725,8 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
+    "row_state": "valid",
+    "period_basis": "quarter",
     "period_source": "printed",
     "figure_source": "comparative",
     "gross_basis": "as_printed",
@@ -25773,8 +25773,8 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
+    "row_state": "valid",
+    "period_basis": "quarter",
     "period_source": "printed",
     "figure_source": "comparative",
     "gross_basis": "as_printed",
@@ -25869,15 +25869,15 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
     "figure_source": "original",
     "gross_basis": "as_printed",
-    "operating_profit_basis": "unknown",
+    "operating_profit_basis": "as_printed",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "GROSS CORRECTED IN v9 to the printed figure. Printed CONSOLIDATED statement of profit or loss for the period ended 31 March 2026 (feed disclosure 4FC34ADF, PDF page 6 = statement page 2, column \"31 March 2026\"): net sales 8,599,713,155 / cost of sales (6,431,154,438) / gross profit 2,168,558,717. net sales equals the feed exactly, which fixes the scope: the feed is CONSOLIDATED. The previous gross 2,315.51 was the printed gross plus feed depreciation 146.95 (2,168.56 + 146.95 = 2,315.51 exactly) and is kept in gross_profit_before_depreciation_m. WARNING recorded here: the H1-2026 filing on file for this ticker (CEF8BD11) is the STANDALONE set, where the three months to 30 June 2026 print sales 8,090,664,086 and gross 1,149,424,979, against the feed's 9,078.22 and 2,305.66. That is a scope difference, not a definition, so the printed CONSOLIDATED half-year gross has NOT been read and the 2026-06-30 row keeps the feed figure.",
+    "row_note": "GROSS CORRECTED IN v9 to the printed figure. Printed CONSOLIDATED statement of profit or loss for the period ended 31 March 2026 (feed disclosure 4FC34ADF, PDF page 6 = statement page 2, column \"31 March 2026\"): net sales 8,599,713,155 / cost of sales (6,431,154,438) / gross profit 2,168,558,717. net sales equals the feed exactly, which fixes the scope: the feed is CONSOLIDATED. The previous gross 2,315.51 was the printed gross plus feed depreciation 146.95 (2,168.56 + 146.95 = 2,315.51 exactly) and is kept in gross_profit_before_depreciation_m. WARNING recorded here: the H1-2026 filing on file for this ticker (CEF8BD11) is the STANDALONE set, where the three months to 30 June 2026 print sales 8,090,664,086 and gross 1,149,424,979, against the feed's 9,078.22 and 2,305.66. That is a scope difference, not a definition, so the printed CONSOLIDATED half-year gross has NOT been read and the 2026-06-30 row keeps the feed figure. OPERATING PROFIT ALSO PROVEN FROM THE PRINT: it equals the printed results-from-operating-activities line of the same statement to the piastre, so operating_profit_basis is as_printed and the row is valid, not unverified.",
     "revenue_cumulative_to": 8599.71,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -146.95,
@@ -25921,15 +25921,15 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
     "figure_source": "original",
     "gross_basis": "as_printed",
-    "operating_profit_basis": "unknown",
+    "operating_profit_basis": "as_printed",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "GROSS CORRECTED IN v10 to the printed figure. Printed CONSOLIDATED interim statement of profit or loss for the period ended 30 June 2026 (foudalens 2026-08-05_292485_1.pdf, PDF page 6 = statement page 2, column \"three month period ended 30/6/2026\"): net sales 9,078,222,716 / cost of sales (6,921,009,102) / gross profit 2,157,213,614; the six-month column prints 17,677,935,871 and 4,325,772,331. net sales equals the feed exactly, so this is the same scope. The previous gross 2,305.66 was the printed gross plus feed depreciation 148.44 (2,157.21 + 148.44 = 2,305.65, one piastre under the feed because the feed depreciation is itself rounded) and is kept in gross_profit_before_depreciation_m. The STANDALONE half-year filing on file for this ticker (CEF8BD11) was not used: its three months to 30 June print sales 8,090,664,086, a different scope.",
+    "row_note": "GROSS CORRECTED IN v10 to the printed figure. Printed CONSOLIDATED interim statement of profit or loss for the period ended 30 June 2026 (foudalens 2026-08-05_292485_1.pdf, PDF page 6 = statement page 2, column \"three month period ended 30/6/2026\"): net sales 9,078,222,716 / cost of sales (6,921,009,102) / gross profit 2,157,213,614; the six-month column prints 17,677,935,871 and 4,325,772,331. net sales equals the feed exactly, so this is the same scope. The previous gross 2,305.66 was the printed gross plus feed depreciation 148.44 (2,157.21 + 148.44 = 2,305.65, one piastre under the feed because the feed depreciation is itself rounded) and is kept in gross_profit_before_depreciation_m. The STANDALONE half-year filing on file for this ticker (CEF8BD11) was not used: its three months to 30 June print sales 8,090,664,086, a different scope. OPERATING PROFIT ALSO PROVEN FROM THE PRINT: it equals the printed results-from-operating-activities line of the same statement to the piastre, so operating_profit_basis is as_printed and the row is valid, not unverified.",
     "revenue_cumulative_to": 17677.93,
     "revenue_cumulative_before": 8599.71,
     "depreciation_m": -148.44,
@@ -25973,15 +25973,15 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
     "figure_source": "original",
     "gross_basis": "as_printed",
-    "operating_profit_basis": "unknown",
+    "operating_profit_basis": "as_printed",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "GROSS CORRECTED IN v10 to the printed figure. Printed CONSOLIDATED statement of profit or loss for the period ended 30 September 2026 (foudalens 2026-11-11_297365_1.pdf, PDF page 6 = statement page 2, columns 9M to 30/9/2026 | 9M to 30/9/2025 | three months to 30/9/2026 | three months to 30/9/2025): net sales 9,981,458,044 in the three-month column / cost of sales (7,661,298,644) / gross profit 2,320,159,400; the nine-month column prints 27,659,393,915 and 6,645,931,731. net sales equals the feed exactly. The previous gross 2,474.67 was the printed gross plus feed depreciation 154.51 (2,320.16 + 154.51 = 2,474.67 exactly) and is kept in gross_profit_before_depreciation_m. This quarter has no disclosure row in the feed at all; the statement came from the foudalens archive.",
+    "row_note": "GROSS CORRECTED IN v10 to the printed figure. Printed CONSOLIDATED statement of profit or loss for the period ended 30 September 2026 (foudalens 2026-11-11_297365_1.pdf, PDF page 6 = statement page 2, columns 9M to 30/9/2026 | 9M to 30/9/2025 | three months to 30/9/2026 | three months to 30/9/2025): net sales 9,981,458,044 in the three-month column / cost of sales (7,661,298,644) / gross profit 2,320,159,400; the nine-month column prints 27,659,393,915 and 6,645,931,731. net sales equals the feed exactly. The previous gross 2,474.67 was the printed gross plus feed depreciation 154.51 (2,320.16 + 154.51 = 2,474.67 exactly) and is kept in gross_profit_before_depreciation_m. This quarter has no disclosure row in the feed at all; the statement came from the foudalens archive. OPERATING PROFIT ALSO PROVEN FROM THE PRINT: it equals the printed results-from-operating-activities line of the same statement to the piastre, so operating_profit_basis is as_printed and the row is valid, not unverified.",
     "revenue_cumulative_to": 27659.39,
     "revenue_cumulative_before": 17677.93,
     "depreciation_m": -154.51,
@@ -31568,8 +31568,8 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
+    "row_state": "valid",
+    "period_basis": "quarter",
     "period_source": "printed",
     "figure_source": "comparative",
     "gross_basis": "as_printed",
@@ -31668,8 +31668,8 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
+    "row_state": "valid",
+    "period_basis": "quarter",
     "period_source": "printed",
     "figure_source": "comparative",
     "gross_basis": "as_printed",
@@ -31768,9 +31768,9 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
     "figure_source": "original",
     "gross_basis": "as_printed",
     "operating_profit_basis": "as_printed",
@@ -31820,9 +31820,9 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
     "figure_source": "original",
     "gross_basis": "as_printed",
     "operating_profit_basis": "as_printed",
@@ -31872,7 +31872,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "valid",
     "period_basis": "quarter",
     "period_source": "printed",
     "figure_source": "original",
@@ -47078,15 +47078,15 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
-    "figure_source": "feed",
-    "gross_basis": "unknown",
-    "operating_profit_basis": "unknown",
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
+    "figure_source": "original",
+    "gross_basis": "as_printed",
+    "operating_profit_basis": "as_printed",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "ADOPTED FROM THE PRINTED STATEMENTS IN v13. Printed Q1-2025 statement (foudalens 2026-05-14_338332_2, p5). Gross is the printed face line Revenues less Cost of revenues; gross_profit_before_depreciation_m adds the note-20 line 'Fixed assets depreciation expense and amortization of right of use assets'. D&A in cost of revenues 31,217,503 is DERIVED as H1 63,030,240 less Q2 31,812,737 and is the only derived number on the row. Before biological amortization and D&A: 1,595.21m (37.93%). Replaced the feed's figures: gross 1372.06 -> 1338.25, operating 1180.41 -> 1180.41, net attributable 991.71 -> 991.71; net_income_total_m added (1007.25). The feed's gross equalled the printed gross plus the feed's own depreciation on every one of these quarters.",
     "revenue_cumulative_to": 4205.42,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -33.81,
@@ -47099,7 +47099,11 @@
       "cumulative_before_period": 0.0
      },
      "gross_profit": {
-      "value": 1372.06,
+      "value": 1338.25,
+      "source": "disclosure"
+     },
+     "gross_profit_before_depreciation": {
+      "value": 1369.47,
       "source": "disclosure"
      },
      "operating_profit": {
@@ -47108,6 +47112,10 @@
      },
      "net_income": {
       "value": 991.71,
+      "source": "disclosure"
+     },
+     "net_income_total": {
+      "value": 1007.25,
       "source": "disclosure"
      },
      "eps": {
@@ -47126,15 +47134,15 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
-    "figure_source": "feed",
-    "gross_basis": "unknown",
-    "operating_profit_basis": "unknown",
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
+    "figure_source": "original",
+    "gross_basis": "as_printed",
+    "operating_profit_basis": "as_printed",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "ADOPTED FROM THE PRINTED STATEMENTS IN v13. H1-2025 filing three-month column (foudalens 2026-08-13_293066_2, p5). Printed face line; gross_profit_before_depreciation_m adds the note-20 D&A line. D&A in cost of revenues 31,812,737 and mortality 261,490,256 from note 17. Before biological amortization and D&A: 1,119.71m (30.45%). Replaced the feed's figures: gross 861.18 -> 826.41, operating 715.13 -> 715.13, net attributable 663.29 -> 663.29; net_income_total_m added (672.69). The feed's gross equalled the printed gross plus the feed's own depreciation on every one of these quarters.",
     "revenue_cumulative_to": 7882.74,
     "revenue_cumulative_before": 4205.42,
     "depreciation_m": -34.78,
@@ -47147,7 +47155,11 @@
       "cumulative_before_period": 4205.42
      },
      "gross_profit": {
-      "value": 861.18,
+      "value": 826.41,
+      "source": "canonical"
+     },
+     "gross_profit_before_depreciation": {
+      "value": 858.22,
       "source": "canonical"
      },
      "operating_profit": {
@@ -47156,6 +47168,10 @@
      },
      "net_income": {
       "value": 663.29,
+      "source": "canonical"
+     },
+     "net_income_total": {
+      "value": 672.69,
       "source": "canonical"
      },
      "eps": {
@@ -47174,15 +47190,15 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
-    "figure_source": "feed",
-    "gross_basis": "unknown",
-    "operating_profit_basis": "unknown",
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
+    "figure_source": "original",
+    "gross_basis": "as_printed",
+    "operating_profit_basis": "as_printed",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "ADOPTED FROM THE PRINTED STATEMENTS IN v13. Printed Q3-2025 column of the 9M-2026 statement (foudalens 2026-11-12_297562_2, p5). D&A 32,358,883, mortality 255,231,643, impairment reversal 4,846,679 (note 20). Before biological amortization and D&A: 938.34m (22.91%). Replaced the feed's figures: gross 685.91 -> 650.75, operating 664.60 -> 664.60, net attributable 678.10 -> 678.10; net_income_total_m added (685.47). The feed's gross equalled the printed gross plus the feed's own depreciation on every one of these quarters.",
     "revenue_cumulative_to": 11977.72,
     "revenue_cumulative_before": 7882.74,
     "depreciation_m": -35.16,
@@ -47195,7 +47211,11 @@
       "cumulative_before_period": 7882.74
      },
      "gross_profit": {
-      "value": 685.91,
+      "value": 650.75,
+      "source": "canonical"
+     },
+     "gross_profit_before_depreciation": {
+      "value": 683.11,
       "source": "canonical"
      },
      "operating_profit": {
@@ -47204,6 +47224,10 @@
      },
      "net_income": {
       "value": 678.1,
+      "source": "canonical"
+     },
+     "net_income_total": {
+      "value": 685.47,
       "source": "canonical"
      },
      "eps": {
@@ -47270,15 +47294,15 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
-    "figure_source": "feed",
-    "gross_basis": "unknown",
-    "operating_profit_basis": "unknown",
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
+    "figure_source": "original",
+    "gross_basis": "as_printed",
+    "operating_profit_basis": "as_printed",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "ADOPTED FROM THE PRINTED STATEMENTS IN v13. Printed Q1-2026 statement (foudalens 2026-05-14_338332_2, p5). D&A in cost of revenues 40,883,254 is DERIVED as H1 84,815,540 less Q2 43,932,286 and is the only derived number on the row. Before biological amortization and D&A: 1,052.42m (26.34%). Replaced the feed's figures: gross 769.44 -> 725.53, operating 541.17 -> 541.17, net attributable 614.30 -> 614.30; net_income_total_m added (624.92). The feed's gross equalled the printed gross plus the feed's own depreciation on every one of these quarters.",
     "revenue_cumulative_to": 3995.84,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -43.92,
@@ -47291,7 +47315,11 @@
       "cumulative_before_period": 0.0
      },
      "gross_profit": {
-      "value": 769.44,
+      "value": 725.53,
+      "source": "disclosure"
+     },
+     "gross_profit_before_depreciation": {
+      "value": 766.41,
       "source": "disclosure"
      },
      "operating_profit": {
@@ -47300,6 +47328,10 @@
      },
      "net_income": {
       "value": 614.3,
+      "source": "disclosure"
+     },
+     "net_income_total": {
+      "value": 624.92,
       "source": "disclosure"
      },
      "eps": {
@@ -47318,15 +47350,15 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
-    "figure_source": "feed",
-    "gross_basis": "unknown",
-    "operating_profit_basis": "unknown",
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
+    "figure_source": "original",
+    "gross_basis": "as_printed",
+    "operating_profit_basis": "as_printed",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "ADOPTED FROM THE PRINTED STATEMENTS IN v13. H1-2026 filing three-month column (foudalens 2026-08-13_293066_2, p5). D&A 43,932,286, mortality 305,607,072 (note 17). Before biological amortization and D&A: 851.25m (21.22%). Replaced the feed's figures: gross 547.49 -> 501.71, operating 438.92 -> 438.92, net attributable 656.44 -> 656.44; net_income_total_m added (662.77). The feed's gross equalled the printed gross plus the feed's own depreciation on every one of these quarters.",
     "revenue_cumulative_to": 8007.67,
     "revenue_cumulative_before": 3995.84,
     "depreciation_m": -45.78,
@@ -47339,7 +47371,11 @@
       "cumulative_before_period": 3995.84
      },
      "gross_profit": {
-      "value": 547.49,
+      "value": 501.71,
+      "source": "canonical"
+     },
+     "gross_profit_before_depreciation": {
+      "value": 545.65,
       "source": "canonical"
      },
      "operating_profit": {
@@ -47348,6 +47384,10 @@
      },
      "net_income": {
       "value": 656.44,
+      "source": "canonical"
+     },
+     "net_income_total": {
+      "value": 662.77,
       "source": "canonical"
      },
      "eps": {
@@ -47366,15 +47406,15 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
-    "period_basis": null,
-    "period_source": null,
-    "figure_source": "feed",
-    "gross_basis": "unknown",
-    "operating_profit_basis": "unknown",
+    "row_state": "valid",
+    "period_basis": "quarter",
+    "period_source": "printed",
+    "figure_source": "original",
+    "gross_basis": "as_printed",
+    "operating_profit_basis": "as_printed",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "eps cleared: its sign contradicted the row net income, a leftover feed cell, and the printed EPS has not been read.",
+    "row_note": "ADOPTED FROM THE PRINTED STATEMENTS IN v13. Printed Q3-2026 column (foudalens 2026-11-12_297562_2, p5). D&A 45,752,057, mortality 296,659,656, impairment of poultry wealth 156,942,338 (notes 20 and 7). Before biological amortization and D&A: 430.01m (10.49%), the company release basis. The feed's 134.13 is this row's before-D&A gross (133.35, 0.78m unexplained), NOT a printed gross. The feed's 168.64 is the 9M attributable minus the H1 attributable and double-counts 16,666,271 of NCI reallocation - replaced by the printed attributable 151.97; the total line 152.20 is carried in net_income_total_m. Replaced the feed's figures: gross 134.13 -> 87.60, operating 9.31 -> 9.31, net attributable 168.64 -> 151.97; net_income_total_m added (152.20). The feed's gross equalled the printed gross plus the feed's own depreciation on every one of these quarters.",
     "revenue_cumulative_to": 12104.69,
     "revenue_cumulative_before": 8007.67,
     "depreciation_m": -46.53,
@@ -47387,7 +47427,11 @@
       "cumulative_before_period": 8007.67
      },
      "gross_profit": {
-      "value": 134.13,
+      "value": 87.6,
+      "source": "canonical"
+     },
+     "gross_profit_before_depreciation": {
+      "value": 133.35,
       "source": "canonical"
      },
      "operating_profit": {
@@ -47395,7 +47439,11 @@
       "source": "canonical"
      },
      "net_income": {
-      "value": 168.64,
+      "value": 151.97,
+      "source": "canonical"
+     },
+     "net_income_total": {
+      "value": 152.2,
       "source": "canonical"
      }
     }

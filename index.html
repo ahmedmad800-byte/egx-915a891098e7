@@ -1622,13 +1622,19 @@ function qRead(tk){
  const netGtGp=(gp!=null&&ni!=null&&gp>0&&!isBank&&ni>gp);
  const opWhy=(q.nonrecurring_reason||((q.key_items&&q.key_items.nonrecurring_reason&&q.key_items.nonrecurring_reason.value)||null))||null;
  return {na:false,lab,period:q.period_end,nonQ,cur,verified:ver,verSrc,isBank,bankNote,netTotal:isN(q.net_total)?q.net_total:null,nonrec,discShare,contProfit,discOn,serBad,serWhy:(Q.series_invalid&&Q.series_invalid.why)||null,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,colOk,colWhy,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
-  revC,opC,niC,fsMix,gmQ,gmL,gmC,omQ,omL,omC,gbQ,gbL,gmMix,defect,drop,dpSkip:_dpSkip,defectLY,dropL,on,opGtGp,opWhy,netGtGp,nrReason:opWhy,status:q.status,period:q.period_end,fyEndSrc:(Q.fiscal_year_end_source||null),revCU:CU(q,'revenue'),revCB:CB(q,'revenue'),opConf:_fcOp};
+  revC,opC,niC,fsMix,fsq:(q.figure_source||null),psrc:(q.period_source||null),rnote:(q.row_note||null),gmQ,gmL,gmC,omQ,omL,omC,gbQ,gbL,gmMix,defect,drop,dpSkip:_dpSkip,defectLY,dropL,on,opGtGp,opWhy,netGtGp,nrReason:opWhy,status:q.status,period:q.period_end,fyEndSrc:(Q.fiscal_year_end_source||null),revCU:CU(q,'revenue'),revCB:CB(q,'revenue'),opConf:_fcOp};
 }
 /* تسمية المجمل: أساسه فيه إهلاك أو مش معروف ⇒ «المجمل قبل الإهلاك»، مش «المجمل» (قرار 10 ديسمبر 2026). */
 const gLbl=b=>(b==='printed_plus_depreciation'||b==='unknown')?'المجمل قبل الإهلاك':'المجمل';
 const gLblQ=b=>(b==='printed_plus_depreciation')?'المجمل قبل الإهلاك':(b==='unknown'?'المجمل قبل الإهلاك (الأساس غير مؤكد)':'المجمل');
 /* v11/v12: مصدر الرقم بعربي للمستخدم */
 const FSAR=s=>s==='feed'?'فيد مش متحقق':(s==='original'?'مطبوع وقتها':(s==='comparative'?'عمود مقارنة (معاد عرضه)':String(s||'')));
+/* اتجاه مكتوب بالكلام بدل سهم (قرار 10 ديسمبر 2026): على الموبايل «23.6% ← 23.2%» مش بيقول أي رقم قبل التاني. */
+function dirWord(a,b){const f=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v*100,1)+'%</bdi>';
+ if(a==null||b==null)return '—';
+ const d=b-a;
+ if(Math.abs(d)<0.0005)return L('ثابت عند')+' '+f(a);
+ return L(d>0?'طلع من':'نزل من')+' '+f(a)+' '+L('إلى')+' '+f(b);}
 function qGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
  if(!r||r.na||!r.opGtGp)return '';
  const P=String(r.period),lab='Q'+qNo(tk,P)+' '+P.slice(0,4);
@@ -1672,6 +1678,13 @@ function halvesLine(tk){
   +kv('أرباح التشغيل',L(fmt(t.operating_profit,2))+' '+L('مليون'))
   +kv('صافي نصيب الأغلبية',L(fmt(t.ni_attributable,2))+' '+L('مليون'))
   +kv('ربح السهم',L(fmt(t.eps,2)))
+  +(()=>{/* قرار 10 ديسمبر 2026: الإجمالي مجموع مكوّنات — لو النصّين مختلفين مصدرًا أو أساسًا، الإجمالي مختلط */
+     const _o=(window.QALL||{})[tk]||{};
+     const rows=(h.halves||[]).map(x=>((_o.periods||[]).filter(p=>p&&p.period_end===x.to)[0])||null);
+     if(rows.some(r=>!r))return '';
+     const src=[...new Set(rows.map(r=>r.figure_source||'?'))],bs=[...new Set(rows.map(r=>r.gross_basis||'?'))];
+     if(src.length<2&&bs.length<2)return '';
+     return '<div class="mut" style="font-size:10.5px;line-height:1.7;margin-top:3px;color:var(--am)">'+L('الإجمالي مجموع نصّين، مصدرهما')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(src.join(' · '))+'</bdi> '+L('وتعريف المجمل')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(bs.join(' · '))+'</bdi> '+L('— الإيراد والصافي على أساس واحد، والمجمل مش قراءة واحدة، ومفيش نسبة تغيير على الإجمالي.')+'</div>';})()
   +h.halves.map(x=>'<div class="mut" style="font-size:10.5px;line-height:1.7;margin-top:2px">'+L(x.label)+' · '+L(fmt(x.months,0))+' '+L('شهور')+' · '+L('إيراد')+' '+L(fmt(x.revenue,2))+' · '+L('صافي الأغلبية')+' '+L(fmt(x.ni_attributable,2))+'</div>').join('')
   +(h.revenue_trap?('<div class="mut" style="font-size:10.5px;line-height:1.7;margin-top:3px;color:var(--am)">'+numIso(h.revenue_trap.note)+'</div>'):'')
   +(()=>{
@@ -1722,20 +1735,24 @@ function subArith(tk,r){
  return !!(isN(cu)&&isN(cb)&&isN(rev)&&cb>0&&Math.abs((cu-cb)-rev)<=0.1);
 }
 function subNote(tk,r){
- if(!subArith(tk,r))return 'الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد. ';
+ /* قرار 10 ديسمبر 2026: ممنوع نستنتج إن الرقم «محسوب بالطرح» من وجود أعمدة التراكمي — الأعمدة دي
+    موجودة على الصفوف المطبوعة كمان (JUFO 2026-09-30). المصدر بيتقرا من الصف نفسه: figure_source
+    وperiod_source وملاحظته. صف مقروء من البيان المطبوع ⇒ مفيش حاجة تتشرح. */
+ const _fs=r&&r.fsq,_ps=String((r&&r.psrc)||''),_rn=String((r&&r.rnote)||'');
+ if(_fs==='original'||_fs==='comparative'||/printed|مطبوع/i.test(_ps)||/printed|مطبوع/i.test(_rn))return '';
+ if(!subArith(tk,r))return L('الربع ده مصدره مبرشر ولسه ما اتحققش على إفصاح منشور، فبيتعرض كتعليم بيانات ومش بيتاخد كأنه مؤكد.');
  const cu=r.revCU,cb=r.revCB,rev=r.rev;
- /* الشهور بتتحسب من تسلسل الأرباع نفسه (آخر صف cum_before=0 هو أول السنة المالية)، مش من رقم الربع:
-    AMOC غيّرت سنتها لديسمبر وqno=4 على صف نصف سنة، فالرقم كان بيقول «12 شهر» على تراكمي 6 شهور. */
  const _seq=(()=>{const Q=((window.QALL||{})[tk]||{}).periods||[];
    const rs=Q.filter(x=>x&&x.period_end&&x.months===3&&x.period_end<=r.period).sort((a,b)=>a.period_end<b.period_end?-1:1);
-   const cb=x=>{const v=((x.key_items||{}).revenue||{}).cumulative_before_period;return isN(v)?v:null};
-   let k=0;for(let i=rs.length-1;i>=0&&k<4;i--){k++;if(cb(rs[i])===0)break}
-   return (k>=1&&k<4&&rs.length&&cb(rs[rs.length-k])===0)?k:null})();
+   const cbv=x=>{const v=((x.key_items||{}).revenue||{}).cumulative_before_period;return isN(v)?v:null};
+   let k=0;for(let i=rs.length-1;i>=0&&k<4;i--){k++;if(cbv(rs[i])===0)break}
+   return (k>=1&&k<4&&rs.length&&cbv(rs[rs.length-k])===0)?k:null})();
  const mTo=_seq?3*_seq:null,mBef=_seq?3*(_seq-1):null;
- const u=m=>((isN(m)&&m>=3&&m<=10)?' أشهر':' شهر');
- const lab=m=>isN(m)?('التراكمي المطبوع لـ'+m+u(m)):'التراكمي المطبوع';
- return L('الربع محسوب بالطرح: '+lab(mTo)+' '+fmt(cu,2)+' − '+lab(mBef)+' '+fmt(cb,2)+' = '+fmt(rev,2)
-  +'. عمود الثلاثة أشهر نفسه مش مطبوع، فالصف غير متحقق — بس الطرح من عمودين تراكميين مطبوعين، مش من رقم فيد خام. ');
+ const _num=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2)+'</bdi>';
+ const _m=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+String(v)+'</bdi>';
+ return L('الربع محسوب بالطرح: التراكمي المطبوع لـ')+' '+_m(mTo)+' '+L('أشهر')+' '+_num(cu)
+  +' '+L('ناقص التراكمي لـ')+' '+_m(mBef)+' '+L('أشهر')+' '+_num(cb)+' = '+_num(rev)
+  +'. '+L('عمود الثلاثة أشهر نفسه مش مطبوع، فالصف غير متحقق — بس الطرح من عمودين تراكميين مطبوعين، مش من رقم فيد خام.');
 }
 function qLine(tk){
  const r=qRead(tk);
@@ -1760,7 +1777,7 @@ function qLine(tk){
  const fl=r.on?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">انقلاب في آخر ربع (مؤقت)</span>'):'';
  const tmp=((r.stale||r.status!=='reported')?(' <span class="chip" style="background:var(--neu);color:#fff;font-size:10px">قراءة اتجاه مؤقتة</span>'):'')+((!r.verified)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">بيانات غير متحقق منها</span>'):'')+((r.pend)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">قيد التحقق — مش داخل في أي قرار</span>'):'')+((r.discOn)?(' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">صافي الربح مدفوع بعمليات غير مستمرة</span>'):'');
  const niTotalNote=(isN(r.netTotal)&&(r.niBasis==='owners'||r.niBasis==='attributable'))?(' <span class="mut" style="font-size:10px">(إجمالي الفترة '+fmt(r.netTotal,2)+' مليون، منها حقوق غير مسيطرة '+fmt(r.netTotal-r.ni,2)+')</span>'):'';
- const gpTag=(r.gpConf)?' <b style="color:var(--am)">(متعارض)</b>':((r.gpOk)?' <span class="mut" style="font-size:10px">(مجمل المصدر = إيراده − تكلفته ✓)</span>':' <span class="mut" style="font-size:10px">(غير متحقق: مفيش صف تكلفة عند نفس المصدر)</span>');
+ const gpTag=(r.gpConf)?' <b style="color:var(--am)">(متعارض)</b>':((r.gpOk)?' <span class="mut" style="font-size:10px">(مجمل المصدر = إيراده − تكلفته ✓)</span>':' <span class="mut" style="font-size:10px">'+L('غير متحقق')+' — '+L('مفيش صف تكلفة عند نفس المصدر')+'</span>');
  const niLab=((r.niBasis==='owners'||r.niBasis==='attributable')?'صافي الربح (نصيب مساهمي الشركة الأم)':((r.niBasis==='total')?'صافي الربح (إجمالي الفترة، شامل حقوق غير مسيطرة)':'صافي الربح (الأساس غير محدد)'))+((r.discOn)?' — على الإجمالي':'');
  const gmMixLine=(!r.gmMix)?'':('<div class="mut" style="font-size:10.5px;line-height:1.7;margin-top:2px;color:var(--am)">'+(r.gmMix==='off'?L('المجمل مش بيدخل حكم هامش على السهم ده: أساس رقم الفيد غير مؤكد، والرقمين معروضين للقراءة بس.'):L('الهامش في الربعين على تعريفين: الحالي '+((r.gbQ==='as_printed')?'مطبوع':'فيه إهلاك')+' والمقارن '+((r.gbL==='as_printed')?'مطبوع':'فيه إهلاك')+' — الرقمين معروضين، والنسبة بينهم مش تغيير في الهامش.')+'</div>'));
  const gpDefLine=(!r.gpDefNote)?'':' <span class="mut" style="font-size:10px">('+r.gpDefNote+')</span>';
@@ -1827,7 +1844,7 @@ function qLine(tk){
    +(r.nonQ.span?kv('المدة',L(r.nonQ.span)):'')
    +kv('الأساس',L(r.nonQ.basis))
    +'<div class="mut" style="font-size:11px;line-height:1.7">'+L('مش ربع. الصف مطبوع وصحيح في نفسه، وصالح في قراءة السنة/التراكمي، وممنوع في حساب الربع و TTM.')+'</div></div>');
- const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+((r.isBank)?(' · '+L(gLblQ(r.gbQ))+' '+L(_qm(r.gmQ))):(' · الهامش '+L(gLblQ(r.gbQ))+' '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+(r.gmMix?(' ('+L('تعريف مختلف — مفيش نسبة')+')'):(' ('+L(_qp(r.gmC))+')'))+gpTag+gpDefLine))+((r.isBank)?' · التشغيلي غير منطبق (بنك)':' · التشغيلي '+L(_qp(r.opC)))+' · '+L(niLab)+' '+L(_qp(r.niC))+niTotalNote
+ const t='<b>آخر ربع ('+L(r.lab)+')</b>'+fl+' — الإيراد '+L(_qp(r.revC))+((r.isBank)?(' · '+L(gLblQ(r.gbQ))+' '+L(_qm(r.gmQ))):(' · '+L('الهامش')+' '+L(gLblQ(r.gbQ))+' '+dirWord(r.gmL,r.gmQ)+(r.gmMix?(' ('+L('تعريف مختلف — مفيش نسبة')+')'):(' ('+L(_qp(r.gmC))+')'))+gpTag+gpDefLine))+((r.isBank)?' · التشغيلي غير منطبق (بنك)':' · التشغيلي '+L(_qp(r.opC)))+' · '+L(niLab)+' '+L(_qp(r.niC))+niTotalNote
   +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
   +((r.fyEndSrc&&/^assumed/.test(r.fyEndSrc))?('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">سنة مالية مؤكدة من السلسلة التراكمية (نقطة رجوعها) — مش من ترويسة إفصاح، فالتأكيد النهائي لسه مطلوب.</div>'):'')
@@ -1837,7 +1854,7 @@ function qLine(tk){
 }
 function qFlagLine(tk){const r=qFlag(tk);if(!r)return '';
  return '<div style="margin:6px 0;padding:9px;border:1px solid var(--am);border-radius:10px"><b class="am">مراجعة معلّمة: انقلاب في آخر ربع</b>'
- +'<div class="mut" style="font-size:11.5px;line-height:1.75;margin-top:3px">'+L(r.lab)+': التشغيلي '+L(_qp(r.opC))+' · هامش '+L(gLblQ(r.gbL))+' '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+') · الإيراد '+L(_qp(r.revC))+' · صافي الربح '+L(_qp(r.niC))+'</div>'
+ +'<div class="mut" style="font-size:11.5px;line-height:1.75;margin-top:3px">'+L(r.lab)+': التشغيلي '+L(_qp(r.opC))+' · '+L('هامش')+' '+L(gLblQ(r.gbL))+' '+dirWord(r.gmL,r.gmQ)+' ('+L(_qp(r.gmC))+') · الإيراد '+L(_qp(r.revC))+' · صافي الربح '+L(_qp(r.niC))+'</div>'
  +'<div class="mut" style="font-size:10.5px;line-height:1.6;margin-top:3px">'+(r.stale?('مؤقتة: مبنية على الربع المنتهي '+numIso(String(r.period).slice(8,10)+'/'+String(r.period).slice(5,7)+'/'+String(r.period).slice(0,4))+' لأن مبرشر لسه ما نشرش الأحدث. '):'')+'الفلاج على التشغيلي والهامش التشغيلي بس؛ الهامش المجمل معروض ومش داخل فيه. علامة اتجاه، مش بيع، ومش بتغيّر الخمس شروط. الفترة الأطول (حالة الشركة) هي اللي بتشغّلها زي ما هي.</div></div>';
 }
 /* ATR اليومي كنسبة من السعر. tc.atr رقم بالجنيه (مش نسبة) — tc.atrp كسر، وST[t].atr نسبة.
@@ -3635,7 +3652,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   const _i=head.lastIndexOf('<div class="seg">');
   const headTop=_i>0?head.slice(0,_i):head,headSeg=_i>0?head.slice(_i):'';
   return headTop+headSeg+decBlock(tk)+reviewCard(tk)+gatesCard(tk)+detailsCard(tk)+tabs('an')};
- if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${fx.nc?L('غير قابلة للحساب'):L(Math.round(fx.score)+'%')}</b>${(()=>{const T=fx.ttm||{};let w='غير مكتمل',c='var(--mut)';if(T.rg!=null&&T.ng!=null){const B=0.05,r=T.rg>B?1:(T.rg<-B?-1:0),u=T.ng>0;if(r>0){if(u){w='نمو مستمر';c='var(--good)'}else{w='نمو بلا ربح';c='var(--warn)'}}else if(r===0){if(u){w='تحسن الهوامش';c='var(--good)'}else{w='تراجع';c='var(--bad)'}}else{if(u){w='تحسن الهوامش';c='var(--warn)'}else{w='تراجع';c='var(--bad)'}}}return '<b style="font-size:12px;color:'+c+'">'+w+'</b>'})()}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">غير مكتمل: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال البنود</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">اكتمال الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}</div>`:'';
+ if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${fx.nc?L('غير قابلة للحساب'):L(Math.round(fx.score)+'%')}</b>${trendWord(tk)}${trendWhy(tk)}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">غير مكتمل: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال البنود</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">اكتمال الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}</div>`:'';
   /* بلوك البند المتكرر/غير المتكرر بيظهر دايمًا على تاب المالي، حتى لو السهم مالوش صف 9M في cmpCard */
   const _itemsBlk='<div class="card" style="margin-top:12px"><div class="h"><span>'+L('بنود غير تشغيلية متكررة')+'</span></div>'+recLine(tk)+nrDocLine(tk)+'</div>';
   return head+fcard+cmpCard(tk)+((recTicker(tk)||nrDocRows(tk).length)?_itemsBlk:'')+finTab(tk)+mfpcBasisCard(tk)+notesBlk(fundM(tk),tk)+finInfo(tk)+tabs('an')}
@@ -3725,6 +3742,45 @@ function tqCard(tk){const q=tradeQuality(tk),c=q.cls=='منتظمة'?'var(--g)':
 
 const CMPV={primary:'من إفصاح الشركة',derived:'مشتق من بنود الشركة',aggregator:'مجمع (StockAnalysis)',estimated:'تقديري',not_applicable:'لا ينطبق',not_reported:'غير مفصح عنه'};
 const CMPCOL={primary:'var(--good)',derived:'var(--bl)',aggregator:'var(--am)',estimated:'var(--am)',not_applicable:'var(--neu)',not_reported:'var(--neu)'};
+/* قرار 10 ديسمبر 2026: كلمة الاتجاه بتتقرا من الكانوني، مش من ملفي المقارنة. النافذة تسعة أشهر =
+   مجموع ثلاثة أرباع كانونية في كل سنة، ونفس حارس المكوّنات اللي في بطاقة 12 شهر. */
+function canon9(tk,ps,pe){
+ try{const o=(window.QALL||{})[tk]||{};
+  const qs=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&(!ps||p.period_end>ps)&&(!pe||p.period_end<=pe)&&!pBasis(tk,p.period_end));
+  if(qs.length<3)return null;
+  const K={revenue:'revenue',net_income:'net_income',operating_profit:'operating_profit'},
+   out={n:qs.length,src:[...new Set(qs.map(p=>p.figure_source||'?'))],bs:[...new Set(qs.map(p=>p.gross_basis||'?'))]};
+  Object.keys(K).forEach(f=>{const vs=qs.map(p=>(((p.key_items||{})[K[f]]||{}).value));out[f]=vs.every(v=>typeof v==='number')?vs.reduce((x,y)=>x+y,0):null});
+  return out}catch(e){return null}}
+function trend9m(tk){
+ try{
+  const pick=(src)=>{const rs=((src&&src.rows)||[]).filter(r=>r&&r.ticker===tk);
+   return rs.filter(r=>!/restated/i.test(r.period_label||''))[0]||rs[0]||null};
+  const r26=pick(window.CMP9M26),r25=pick(window.CMP9M);
+  const w26=canon9(tk,(r26&&r26.period_start)||'',(r26&&r26.period_end)||'');
+  const w25=canon9(tk,(r25&&r25.period_start)||'',(r25&&r25.period_end)||'');
+  if(!w26||!w25||w26.revenue==null||w25.revenue==null||w26.net_income==null||w25.net_income==null)
+   return {word:'غير مكتمل',c:'var(--mut)',why:'نافذة تسعة أشهر مش كاملة في الكانوني'};
+  const mix=(w26.src.length>1||w25.src.length>1||w26.bs.length>1||w25.bs.length>1);
+  const rg=w26.revenue/w25.revenue-1,ng=w26.net_income/w25.net_income-1;
+  const opC=(w26.operating_profit!=null&&w25.operating_profit)?(w26.operating_profit/w25.operating_profit-1):null;
+  if(mix)return {word:'غير مكتمل',c:'var(--mut)',why:'مكوّنات النافذة مختلفة المصدر أو أساس المجمل',rg:rg,ng:ng,opC:opC};
+  return {rg:rg,ng:ng,opC:opC};
+ }catch(e){return {word:'غير مكتمل',c:'var(--mut)'}}}
+function trendWord(tk){
+ const T=trend9m(tk);let w=T.word,c=T.c||'var(--mut)';
+ if(!w&&T.rg!=null&&T.ng!=null){const B=0.05,r=T.rg>B?1:(T.rg<-B?-1:0),u=T.ng>0;
+  if(r>0){if(u){w='نمو مستمر';c='var(--good)'}else{w='نمو بلا ربح';c='var(--warn)'}}
+  else if(r===0){if(u){w='تحسن الهوامش';c='var(--good)'}else{w='تراجع';c='var(--bad)'}}
+  else{if(u){w='تحسن الهوامش';c='var(--warn)'}else{w='تراجع';c='var(--bad)'}}}
+ return '<b style="font-size:12px;color:'+c+'">'+L(w)+'</b>'}
+/* سطر واحد: لما التشغيلي والصافي يتحركوا في اتجاهين أو بفرق كبير، السبب بيتقال بالأرقام مش بالكلام */
+function trendWhy(tk){
+ const T=trend9m(tk);if(T.opC==null||T.ng==null)return '';
+ const g=Math.abs(T.opC-T.ng);
+ if(g<0.10&&(T.opC>=0)===(T.ng>=0))return '';
+ const q=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+(v>=0?'+':'−')+fmt(Math.abs(v)*100,1)+'%</bdi>';
+ return '<div class="mut" style="font-size:10.5px;line-height:1.7;margin-top:2px">'+L('التشغيلي')+' '+q(T.opC)+' '+L('والصافي')+' '+q(T.ng)+' '+L('في تسعة أشهر — الفرق')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(g*100,1)+'</bdi> '+L('نقطة، فالحركة مش من التشغيل.')+'</div>'}
 function cmpCard(tk){
  const C25=window.CMP9M,C26=window.CMP9M26;
  const mine=((C26&&C26.rows)||[]).filter(r=>r.ticker==tk).sort((a,b)=>String(b.period_end).localeCompare(String(a.period_end)));
@@ -3788,8 +3844,8 @@ function cmpCard(tk){
   else if(perMismatch)chTxt='<span class="mut" style="white-space:nowrap;font-size:11px">فترة مختلفة</span>';
   else if(NOCMP)chTxt='<span class="mut" style="white-space:nowrap;font-size:11px">لا تُقارن</span>';
   else chTxt='<span class="mut">—</span>';
-  const curTxt=cv!=null?'<b style="white-space:nowrap">'+fmt(cv)+'</b>':'<span class="mut" style="font-size:11px">'+((co&&LBL[co.verification])||'غير متاح')+'</span>';
-  const cmpTxt=pv!=null?'<b style="white-space:nowrap">'+fmt(pv)+'</b>':'<span class="mut" style="font-size:11px">'+((po&&LBL[po.verification])||'غير متاح')+'</span>';
+  const curTxt=cv!=null?'<b style="white-space:nowrap">'+fmt(cv,2)+'</b>':'<span class="mut" style="font-size:11px">'+((co&&LBL[co.verification])||'غير متاح')+'</span>';
+  const cmpTxt=pv!=null?'<b style="white-space:nowrap">'+fmt(pv,2)+'</b>':'<span class="mut" style="font-size:11px">'+((po&&LBL[po.verification])||'غير متاح')+'</span>';
   const chipK=canonOk?'<span style="font-size:10px;color:var(--good);font-weight:600">'+L('الكانوني')+'</span>':null;
   let nt='';
   const cn=cleanN(co&&co.note),pn=cleanN(po&&po.note);

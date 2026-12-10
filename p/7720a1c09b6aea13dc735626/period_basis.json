@@ -1,6 +1,6 @@
 {
  "at": "2026-12-10",
- "canonical_sha256": "33fefd3d60b25e2f7c950f034cf70e8c51a294a19a2bbb6cce200d2d896b8b13",
+ "canonical_sha256": "ba99cc5f32edca5a46153fa083e895860cf06b95caf4adecd62f5eefc51c99d9",
  "canonical_rows": 1248,
  "rule": "كل صف ليه أساس: 3m / 6m / 12m / 2q. الصف اللي أساسه ≠ 3m صحيح في نفسه ومطبوع، ومسموح في قراءة السنة/التراكمي، وممنوع في أي حساب ربع أو نافذة TTM. الاسم المعروض بييجي من period_label، مش من خانة مبرشر.",
  "counts": {

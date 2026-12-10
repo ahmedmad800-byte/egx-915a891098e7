@@ -13,8 +13,8 @@ import csv, hashlib, json, os, sys
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
 CANONICAL = os.path.join(BASE, 'quarterly_all.json')
 OUT = os.path.join(BASE, 'period_basis.json')
-CSV_PATH = '/downloads/quarterly_series_canonical_v12-bcea8255.csv'
-EXPECTED_CSV_SHA = '33fefd3d60b25e2f7c950f034cf70e8c51a294a19a2bbb6cce200d2d896b8b13'
+CSV_PATH = '/downloads/quarterly_series_canonical_v13-995698de.csv'
+EXPECTED_CSV_SHA = 'ba99cc5f32edca5a46153fa083e895860cf06b95caf4adecd62f5eefc51c99d9'
 
 TOL = 0.02  # المطبوع مقرّب لخانة عشرية واحدة في بعض الصفوف
 

@@ -6,8 +6,8 @@
 import csv, hashlib, json, os, sys, collections, datetime
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
-SRC = '/downloads/quarterly_series_canonical_v12-bcea8255.csv'
-EXPECTED = '33fefd3d60b25e2f'
+SRC = '/downloads/quarterly_series_canonical_v13-995698de.csv'
+EXPECTED = 'ba99cc5f32edca5a'
 
 def sha(path):
     # الملف يتقفل قبل الهاش: هاش على ملف لسه بيتكتب بيطلع صح وهو غلط
@@ -36,7 +36,7 @@ for r in rows:
     # v8: gross_profit_m بقى المطبوع، والمجمل اللي فيه الإهلاك اتنقل لعموده. الاتنين بيتخزنا باسمهم.
     for col, key in (('revenue_m', 'revenue'), ('gross_profit_m', 'gross_profit'),
                      ('gross_profit_before_depreciation_m', 'gross_profit_before_depreciation'),
-                     ('operating_profit_m', 'operating_profit'), ('net_income_m', 'net_income'), ('eps', 'eps')):
+                     ('operating_profit_m', 'operating_profit'), ('net_income_m', 'net_income'), ('net_income_total_m', 'net_income_total'), ('eps', 'eps')):
         v = num(r.get(col))
         if v is not None:
             # مصدر الصف: إفصاح لو مطبوع ومعاه ملف، وإلا كانوني (مشتق عند وكيل البيانات)
