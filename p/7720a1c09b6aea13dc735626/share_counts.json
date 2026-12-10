@@ -2293,7 +2293,7 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": 0.32,
-   "held_why": "المجموع الربعي 10,256.31 لسه غير متحقق ربعًا بربع من الأرباع المطبوعة"
+   "held_why": null
   },
   "FAITA": {
    "price": null,
@@ -2973,18 +2973,24 @@
   "ISPH": {
    "price": 10.22,
    "price_session": "2026-12-09",
-   "count_m": 1120.0,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "count_basis": "vendor",
-   "count_issued_m": null,
+   "count_m": 1008.0,
+   "count_asof": "2026-09-30",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 1008.0,
    "count_wa_m": null,
    "count_wa_vs_issued_pct": null,
-   "cap_ours": 11446.4,
+   "cap_ours": 10301.76,
    "cap_vendor": 11435.2,
    "vendor_session": "2026-12-08",
-   "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "count_vs_vendor_pct": -10.0,
+   "printed": [
+    {
+     "asof": "2026-09-30",
+     "issued_m": 1008.0,
+     "note": "ملاحظة عدد الأسهم — 1,008,000,000 · المورّد 1,120,000,000 أعلى 11.1%"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -2993,23 +2999,30 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
-   "held_why": "ثلاث أعداد مرشحة: 1,120 من المورّد · 1,008,000,000 من ملاحظة العدد · 623 مليون من صف ربح 255.36 على EPS 0.41 — مفيش واحد محسوم"
+   "held_why": null
   },
   "JUFO": {
    "price": 21.77,
    "price_session": "2026-12-09",
-   "count_m": 1470.95,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "count_basis": "vendor",
-   "count_issued_m": null,
-   "count_wa_m": null,
-   "count_wa_vs_issued_pct": null,
-   "cap_ours": 32022.58,
+   "count_m": 1470.945441,
+   "count_asof": "2026-09-30",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 1470.945441,
+   "count_wa_m": 1470.945441,
+   "count_wa_vs_issued_pct": 0.0,
+   "cap_ours": 32022.48,
    "cap_vendor": 32360.9,
    "vendor_session": "2026-12-08",
-   "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "count_vs_vendor_pct": -0.0,
+   "printed": [
+    {
+     "asof": "2026-09-30",
+     "issued_m": 1470.945441,
+     "wa_m": 1470.945441,
+     "note": "العدد بعد المنحة، مطبّق بأثر رجعي على 2025 · خلايا EPS لـ2025 على عدد ما قبل المنحة (أعلى 25%)"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -3404,18 +3417,25 @@
   "MFPC": {
    "price": 36.55,
    "price_session": "2026-12-09",
-   "count_m": 2868.14,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "count_basis": "vendor",
-   "count_issued_m": null,
-   "count_wa_m": null,
-   "count_wa_vs_issued_pct": null,
-   "cap_ours": 104830.52,
+   "count_m": 2868.140263,
+   "count_asof": "2026-06-30",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 2868.140263,
+   "count_wa_m": 2868.140263,
+   "count_wa_vs_issued_pct": 0.0,
+   "cap_ours": 104830.53,
    "cap_vendor": 107842.06,
    "vendor_session": "2026-12-08",
    "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "issued_m": 2868.140263,
+     "wa_m": 2868.140263,
+     "note": "متوسط وزني من ملاحظة الأرباح · ملاحظة رأس المال تتفق لحد 40 ألف سهم"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -4336,17 +4356,24 @@
    "price": 6.53,
    "price_session": "2026-12-09",
    "count_m": 1789.35,
-   "count_asof": "2026-12-08",
-   "count_src": "vendor_cap_implied",
-   "count_basis": "vendor",
-   "count_issued_m": null,
-   "count_wa_m": null,
-   "count_wa_vs_issued_pct": null,
+   "count_asof": "2026-09-30",
+   "count_src": "printed_issued",
+   "count_basis": "issued",
+   "count_issued_m": 1789.35,
+   "count_wa_m": 1789.35,
+   "count_wa_vs_issued_pct": 0.0,
    "cap_ours": 11684.46,
    "cap_vendor": 11952.86,
    "vendor_session": "2026-12-08",
    "count_vs_vendor_pct": -0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-09-30",
+     "issued_m": 1789.35,
+     "wa_m": 1789.35,
+     "note": "ملاحظة رأس المال — 1,789 مليون سهم، مطبوع ومتحقق"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": 1789.35,
@@ -5505,6 +5532,17 @@
    "count_src": "printed_issued"
   },
   {
+   "ticker": "ISPH",
+   "why": "العدد المستخدم مختلف عن عدد المورّد",
+   "ours_cap": 10301.76,
+   "vendor_cap": 11435.2,
+   "vendor_count_m": 1120.0,
+   "diff_pct": -10.0,
+   "count_m": 1008.0,
+   "count_asof": "2026-09-30",
+   "count_src": "printed_issued"
+  },
+  {
    "ticker": "LCSW",
    "why": "العدد المستخدم مختلف عن عدد المورّد",
    "ours_cap": 3076.0,
@@ -5538,8 +5576,5 @@
    "count_src": "printed_issued"
   }
  ],
- "held": {
-  "ISPH": "ثلاث أعداد مرشحة: 1,120 من المورّد · 1,008,000,000 من ملاحظة العدد · 623 مليون من صف ربح 255.36 على EPS 0.41 — مفيش واحد محسوم",
-  "FAIT": "المجموع الربعي 10,256.31 لسه غير متحقق ربعًا بربع من الأرباع المطبوعة"
- }
+ "held": {}
 }
