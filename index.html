@@ -3778,7 +3778,7 @@ function evDec(tk,p){const t0=TODAY.getTime(),all=EGXD.ev.concat(S.evx||[],EXTEV
 
 window.EVTC=null;
 async function loadEvtCal(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/events_calendar.json',{cache:'no-store'});if(!r.ok)return;window.EVTC=await r.json();route()}catch(e){}}
-function evtTypeWord(t){return {cash_dividend:'توزيع نقدي',cash_dividend_instalment:'توزيع نقدي',bonus_shares:'أسهم مجانية',ga:'جمعية',ga_ordinary:'جمعية عادية',ga_extraordinary:'جمعية غير عادية',earnings_release:'إفصاح نتائج',employee_stock_options:'خيارات موظفين'}[t]||t}
+function evtTypeWord(t){return {cash_dividend:'توزيع نقدي',cash_dividend_instalment:'توزيع نقدي',bonus_shares:'أسهم مجانية',capital_increase:'زيادة رأس مال',rights_issue:'اكتتاب حقوق',capital_reduction:'تخفيض رأس مال',ga:'جمعية',ga_ordinary:'جمعية عادية',ga_extraordinary:'جمعية غير عادية',earnings_release:'إفصاح نتائج',employee_stock_options:'خيارات موظفين'}[t]||'حدث رأسمالي آخر'}
 function evtDate(r){const s=r.meeting_date||r.release_date||r.ex_date||r.entitlement_date||r.effective_date;return s?pd(s):null}
 /* قسم الأحداث على كارت السهم: أقرب حدثين قادمين + آخر توزيع. الـtentative بيتكتب "متوقع" مش "مؤكد".
    تنبيهات فرق الجلسة داخلية ومابتظهرش للمستخدم. */
