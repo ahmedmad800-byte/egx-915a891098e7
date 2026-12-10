@@ -332,10 +332,11 @@ const EGX_CAL=(()=>{
  const SU=[{d:'2025-07-08',name:'تعليق التداول: حريق سنترال رمسيس',src:'ramses'}];
  const hm={},sm={};H.forEach(x=>hm[x.d]=x);SU.forEach(x=>sm[x.d]=x);
  // cov: تغطية قائمة الإجازات الرسمية لكل سنة. 2025: من 2025-02-19 (بداية التاريخ) فقط، 2026: قائمة EGX كاملة.
- const cov={'2025':{from:'2025-02-19',to:'2025-12-31',note:'من إعلانات EGX المنقولة في الأخبار، لا يوجد جدول 2025 على موقع EGX الآن'},'2026':{from:'2026-01-01',to:'2026-12-31',note:'من صفحة EGX الرسمية، ولا يوجد بعد 8 أكتوبر 2026 إجازات معلنة'}};
+ const cov={'2025':{from:'2025-02-19',to:'2025-12-31',note:'من إعلانات EGX المنقولة في الأخبار، لا يوجد جدول 2025 على موقع EGX الآن'},'2026':{from:'2026-01-01',to:'2026-12-31',note:'من صفحة EGX الرسمية، ولا يوجد بعد 8 أكتوبر 2026 إجازات معلنة'},'2027':{from:null,to:null,note:'تقويم 2027 مش معلن من البورصة (آخر جدول رسمي على موقع EGX هو 2026، اتراجع 10/12/2026)'}};
  const dow=d=>new Date(d+'T00:00:00Z').getUTCDay();
- const kind=d=>{const w=dow(d);if(w===5||w===6)return {k:'weekend'};if(sm[d])return {k:'suspended',name:sm[d].name,src:SRC[sm[d].src]};if(hm[d])return {k:'holiday',name:hm[d].name,src:SRC[hm[d].src]};return {k:'session'}};
- return {SRC,H,SU,cov,kind,isClosed:d=>kind(d).k!=='session',isSession:d=>kind(d).k==='session'};
+ const kind=d=>{const w=dow(d);if(w===5||w===6)return {k:'weekend'};if(sm[d])return {k:'suspended',name:sm[d].name,src:SRC[sm[d].src]};if(hm[d])return {k:'holiday',name:hm[d].name,src:SRC[hm[d].src]};/* قرار 10 ديسمبر 2026: أي سنة مالهاش تقويم معلن أيامها مش جلسات ومش مقفولة — «مش معروف» حالة تالتة. */
+ const c=cov[d.slice(0,4)];if(!c||!c.from||!c.to||d<c.from||d>c.to)return {k:'unknown',name:'تقويم الإجازات لـ'+d.slice(0,4)+' لسه مش معلن',src:null};return {k:'session'}};
+ return {SRC,H,SU,cov,kind,isClosed:d=>['weekend','holiday','suspended'].includes(kind(d).k),isSession:d=>kind(d).k==='session'};
 })();
 
 function techCalc(a,cal,idx100){ // a: [{d,c,h,l,v}] معدّلة؛ cal: تقويم الجلسات
