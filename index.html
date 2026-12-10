@@ -1198,7 +1198,8 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
  if(ps&&ps.length>=2&&isN(ps[0].total_debt)&&isN(ps[1].total_debt)){
   if(ps[1].total_debt>0){out.debt=ps[0].total_debt/ps[1].total_debt;
   const _d0=pd(ps[0].end),_mo=_d0?((TODAY.getFullYear()-_d0.getFullYear())*12+(TODAY.getMonth()-_d0.getMonth())):null;
-  out.debtLab=DMY(ps[0].end)+' مقابل '+DMY(ps[1].end)+((_mo!=null&&_mo>18)?(' — أحدث سنتين سنويتين متاحتين، وأحدثهما أقدم من '+fmt(_mo,0)+' شهر'):'');out.debtNote='الدين '+fmt(ps[0].total_debt,0)+' مليون مقابل '+fmt(ps[1].total_debt,0)+' مليون ('+String(ps[1].end||'').slice(0,4)+')'}
+  out.debtFresh=(_mo==null)?null:(_mo<=18);
+  out.debtLab=DMY(ps[0].end)+' مقابل '+DMY(ps[1].end)+((_mo!=null&&_mo>18)?(' — لا توجد ميزانية حديثة: آخر ميزانية أقدم من '+fmt(_mo,0)+' شهر'):'');out.debtNote='الدين '+fmt(ps[0].total_debt,0)+' مليون مقابل '+fmt(ps[1].total_debt,0)+' مليون ('+String(ps[1].end||'').slice(0,4)+')'}
   else out.debtNote='مفيش دين في سنة المقارنة'}
  else if(F&&F.kind==='bank')out.debtNote='البنوك مش بيتقاس عليها الدين';
  else out.debtNote='مفيش رقمين دين للمقارنة';
@@ -1209,7 +1210,7 @@ function addFund(tk){const out={rev:null,revLab:null,ni:null,niLab:null,divCut:n
  out.review=[];
  out.niBasis='reported';
  if(out.divCut===true)out.breaks.push('التوزيع اتخفض');
- if(out.debt!=null&&out.debt>=2)out.breaks.push('الدين '+fmt(out.debt,2)+'× فوق الحد 2×');
+ if(out.debt!=null&&out.debt>=2&&out.debtFresh!==false)out.breaks.push('الدين '+fmt(out.debt,2)+'× فوق الحد 2×');
  if(out.niMat){out.niCorr=(out.niPersist===true)||out.breaks.length>0;
   const nt='الأرباح نزلت '+fmt(Math.abs(out.ni)*100,1)+'% ('+out.niLab+')'+(out.niBasis==='reported'?' · على الربح المعلن':'');
   if(out.niCorr)out.breaks.unshift(nt);
@@ -1418,7 +1419,9 @@ function ttmOf(tk){
  if(!o)return window.QALL?(_TTMC[tk]=null):null;
  const allps=((o.periods||[]).filter(p=>p&&p.months===3)).sort((a,b)=>a.period_end<b.period_end?-1:1);
  const ps=allps.filter(p=>!pBasis(tk,p.period_end));
- const v=(p,k)=>{const x=((p.key_items||{})[k]||{}).value;return (typeof x==='number')?x:null};
+ const v=(p,k)=>{const _c=((((window.FCONF||{}).rows)||{})[tk+'|'+p.period_end+'|'+k])||null;
+   if(_c&&isN(_c.printed))return _c.printed;
+   const x=((p.key_items||{})[k]||{}).value;return (typeof x==='number')?x:null};
  const _bk=isBankT(tk);
  const _opk=_bk?'gross_profit':'operating_profit';
  /* صافي الربح > الإيراد مستحيل على شركة مش بنك؛ والبنك سقفه صافي دخل العائد + الإيرادات (قرار 9 ديسمبر 2026). */
@@ -1492,7 +1495,10 @@ function qRead(tk){
  const V=(p,k)=>{const it=p&&p.key_items&&p.key_items[k];return (it&&isN(it.value))?it.value:null};
  const CU=(p,k)=>{const it=p&&p.key_items&&p.key_items[k];return (it&&isN(it.cumulative_to_period))?it.cumulative_to_period:null};
  const CB=(p,k)=>{const it=p&&p.key_items&&p.key_items[k];return (it&&isN(it.cumulative_before_period))?it.cumulative_before_period:null};
- const rev=V(q,'revenue'),gp=V(q,'gross_profit'),op=V(q,'operating_profit'),ni=V(q,'net_income');
+ /* قرار 10 ديسمبر 2026: حقل في الكانوني بيخالف مصدرًا مطبوعًا — بنعرض المطبوع ونقول التعارض،
+    مش بنعرض رقم فترة تانية على إنه رقم الربع (AMOC 2026-06-30: الكانوني 486.03 وهو رقم الانتقالي). */
+ const _fcOp=((((window.FCONF||{}).rows)||{})[tk+'|'+q.period_end+'|operating_profit'])||null;
+ const rev=V(q,'revenue'),gp=V(q,'gross_profit'),op=(_fcOp&&isN(_fcOp.printed))?_fcOp.printed:V(q,'operating_profit'),ni=V(q,'net_income');
  const revL=V(ly,'revenue'),gpL=V(ly,'gross_profit'),opL=V(ly,'operating_profit'),niL=V(ly,'net_income');
  const _dp=p=>['revenue','gross_profit','operating_profit'].filter(k=>{const c=CU(p,k),b=CB(p,k);return c!=null&&b!=null&&c<b});
  const drop=_dp(q),dropL=ly?_dp(ly):[];
@@ -1572,7 +1578,7 @@ function qRead(tk){
  const netGtGp=(gp!=null&&ni!=null&&gp>0&&!isBank&&ni>gp);
  const opWhy=(q.nonrecurring_reason||((q.key_items&&q.key_items.nonrecurring_reason&&q.key_items.nonrecurring_reason.value)||null))||null;
  return {na:false,lab,period:q.period_end,nonQ,cur,verified:ver,verSrc,isBank,bankNote,netTotal:isN(q.net_total)?q.net_total:null,nonrec,discShare,contProfit,discOn,serBad,serWhy:(Q.series_invalid&&Q.series_invalid.why)||null,basisBreak,fyEnd,fyLvl,pend,pendWhy,gpConf,gpOk,gpSrc,gpDefNote,niBasis,colOk,colWhy,stale:!!(cur&&q.period_end<cur),status:q.status,ly:!!ly,rev,revL,gp,gpL,op,opL,ni,niL,
-  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on,opGtGp,opWhy,netGtGp,nrReason:opWhy,status:q.status,period:q.period_end,fyEndSrc:(Q.fiscal_year_end_source||null),revCU:CU(q,'revenue'),revCB:CB(q,'revenue')};
+  revC,opC,niC,gmQ,gmL,gmC,omQ,omL,omC,defect,drop,defectLY,dropL,on,opGtGp,opWhy,netGtGp,nrReason:opWhy,status:q.status,period:q.period_end,fyEndSrc:(Q.fiscal_year_end_source||null),revCU:CU(q,'revenue'),revCB:CB(q,'revenue'),opConf:_fcOp};
 }
 function qGtGpNote(tk){let r;try{r=qRead(tk)}catch(e){return ''}
  if(!r||r.na||!r.opGtGp)return '';
@@ -1749,7 +1755,7 @@ function qLine(tk){
   +tmp+noFl
   +((r.fyEnd)?('<div class="mut" style="font-size:11px;margin-top:4px">سنة مالية تنتهي '+L((['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][r.fyEnd]||('شهر '+r.fyEnd)))+' — الأرباع بتتقارن على نفس الفترة، مش على التقويم.'+((r.fyLvl&&!/^disclosure/.test(r.fyLvl))?(' <b style="color:var(--am)">مستوى الدليل: '+L(r.fyLvl)+' — محتاج تأكيد من إفصاح</b>'):'')+'</div>'):'')
   +((r.fyEndSrc&&/^assumed/.test(r.fyEndSrc))?('<div class="mut" style="font-size:11px;margin-top:3px;color:var(--am)">سنة مالية مؤكدة من السلسلة التراكمية (نقطة رجوعها) — مش من ترويسة إفصاح، فالتأكيد النهائي لسه مطلوب.</div>'):'')
-  +ttmLine+fyChgLine(tk)+halvesLine(tk)+nrDocLine(tk)+nonQLine+divLine+nrecLine2+ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+nrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
+  +ttmLine+fyChgLine(tk)+halvesLine(tk)+nrDocLine(tk)+nonQLine+divLine+nrecLine2+((!r.opConf)?'':('<div class="mut" style="font-size:10.5px;line-height:1.75;margin-top:3px;color:var(--am)">'+L('التشغيلي: الكانوني فيه '+fmt(r.opConf.canonical,2)+' على صف الربع ده، وده رقم الفترة الانتقالية مش الربع. المعروض '+fmt(r.opConf.printed,2)+' من البيان المطبوع: '+r.opConf.printed_from+'. التعارض مسجل لصاحب السلسلة.')+'</div>'))+ssLine+bankLine+opwLine+serLine+colLine+gpConfLine+pendLine+nrecLine+bbrLine+nrLine+qGtGpNote(tk)+qNetGtGpNote(tk)
   +'<br><span style="font-size:10.5px">'+(r.stale?((r.nonQ?('مؤقتة: آخر ربع كامل هو '+L(dd(r.period))+'، وأحدث فترة منشورة أساسها مش ربع (مكتوبة فوق). '):('مؤقتة: آخر ربع منشور للسهم هو '+L(dd(r.period))+'، وفيه أرباع أحدث في السوق لسه بتتجمع. '))):'')+(((r.status==='derived'||r.status==='derived_partial')&&!subArith(tk,r))?'الربع ده محسوب بالطرح من التراكمي، مش رقم مقروء من الإفصاح — بيتبني عليه قرار فاعرف الفرق. ':(r.status==='unavailable'?'الربع ده مش متاح من المصدر: العمود التراكمي نزل، فالطرح غير صالح. الرقم محتاج يتقرأ من الإفصاح نفسه — وده مش خطأ في بيانات الشركة. الفجوة دي مؤقتة ومسجلة، ومش معناها إن الشركة غلط. ':'')+(r.status!=='reported'&&r.status!=='derived'&&r.status!=='derived_partial'&&r.status!=='unavailable'?'الربع مُشتق من الإفصاح التراكمي، فالقراءة مؤقتة. ':''))+((r.verified?'':subNote(tk,r))+'قراءة اتجاه بس. حالة الشركة على الفترة الأطول فوق، والشروط الخمسة ما اتغيرتش')+(r.on?'، والفلاج مراجعة معلّمة مش بيع':'')+'.</span>';
  return wrap(t);
 }
@@ -2694,6 +2700,7 @@ async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fu
   try{const r8=await fetch('p/7720a1c09b6aea13dc735626/op_line.json',{cache:'no-store'});if(r8.ok)window.OPLINE=await r8.json()}catch(e8){}
   try{const r9=await fetch('p/7720a1c09b6aea13dc735626/bank_metrics.json',{cache:'no-store'});if(r9.ok)window.BANKM=await r9.json()}catch(e9){}
   try{const ra=await fetch('p/7720a1c09b6aea13dc735626/series_status.json',{cache:'no-store'});if(ra.ok)window.SSTAT=await ra.json()}catch(ea){}
+  try{const rb=await fetch('p/7720a1c09b6aea13dc735626/field_conflicts.json',{cache:'no-store'});if(rb.ok)window.FCONF=await rb.json()}catch(eb){}
   try{const rb=await fetch('p/7720a1c09b6aea13dc735626/period_basis.json',{cache:'no-store'});if(rb.ok)window.PBASIS=await rb.json()}catch(eb){}
   try{const rn=await fetch('p/7720a1c09b6aea13dc735626/non_recurring.json',{cache:'no-store'});if(rn.ok)window.NONREC=await rn.json()}catch(en){}
   try{const rh=await fetch('p/7720a1c09b6aea13dc735626/halves_window.json',{cache:'no-store'});if(rh.ok)window.HALVES=await rh.json()}catch(eh){}
@@ -3734,7 +3741,7 @@ function cmpCard(tk){
  const stg=x=>x===true?'<b style="color:var(--g)">متحقق</b>':x===false?'<b style="color:var(--am)">غير متحقق</b>':'<b class="mut">غير متاح</b>';
  const grow=(t,v,per,cond,ok)=>'<div style="padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="grow"><div style="font-size:12px"><b>'+t+'</b></div><div class="mut" style="font-size:10.5px">'+per+'</div><div class="mut" style="font-size:10.5px">'+cond+'</div></div><div style="text-align:left;min-width:92px"><div style="font-size:12.5px">'+L(v)+'</div><div style="font-size:10.5px">'+stg(ok)+'</div></div></div>';
  h+=grow('التوزيع',(Ff.divCut===true?'اتخفض':(Ff.divCut===false?'مش متخفض':'—')),(Ff.divNote||'مفيش سجل كوبونات'),'الشرط مش متخفض',(Ff.divCut==null?null:!Ff.divCut));
- h+=(_isBk?naRow('الدين'):grow('الدين',(Ff.debt!=null?fmt(Ff.debt,2)+'×':'—'),(Ff.debtLab||'آخر ميزانية سنوية'),'الشرط أقل من 2×',(Ff.debt==null?null:Ff.debt<2)));
+ h+=(_isBk?naRow('الدين'):grow('الدين',(Ff.debt!=null?fmt(Ff.debt,2)+'×':'—'),(Ff.debtLab||'آخر ميزانية'),(Ff.debtFresh===false?'مش داخل في الحكم — ميزانية قديمة':'الشرط أقل من 2×'),(Ff.debt==null?null:((Ff.debtFresh===false)?null:Ff.debt<2))));
  h+=grow('الدرجة المالية',(fsc!=null?fsc+'/100':'—'),'12 شهر','الشرط 55 أو أكتر',(fsc==null?null:fsc>=55));
  if(!h)return '';
  const ps=(r26&&r26.period_start)||'',pe=(r26&&r26.period_end)||'';
