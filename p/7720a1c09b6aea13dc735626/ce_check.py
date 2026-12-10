@@ -20,6 +20,8 @@ for e in sorted(D['ce'],key=lambda x:(x['t'],x['d'])):
     prev=next((C[j] for j in range(k-1,-1,-1) if C[j] and C[j]>0),None)
     cur=C[k]
     if not (prev and cur): print(f'SKIP {t} {d}: سعر ناقص قبل أو بعد ({prev} / {cur})'); continue
+    if abs(prev/cur-1)<0.02:
+        print(f'FAIL {t} {d}: السلسلة متصلة عبر الحدث ({prev}->{cur}) — المصدر معدّله بأثر رجعي، فالمعامل هنا تعديل مزدوج'); bad+=1; continue
     if e.get('k'):
         r=prev/cur; gap=abs(r/e['k']-1)*100
         ok=gap<=0.5; allow=ALLOW.get((t,d))
@@ -29,6 +31,27 @@ for e in sorted(D['ce'],key=lambda x:(x['t'],x['d'])):
     else:
         cpn=e.get('cpn') or 0
         print(f'INFO {t} {d} cpn={cpn} raw {prev}->{cur} ({100*(cur/prev-1):+.2f}%) — تعديل الكوبون من ce')
+# فحص المنح: فجوة ≤ −40% في السلسلة من غير حدث في ce معناها إن المصدر ماعدّلش، فلازم معامل.
+# والعكس: منحة عدّلها المصدر مالهاش فجوة، فتسجيلها كمعامل = تعديل مزدوج.
+ced={(e['t'],e['d']) for e in D['ce']}
+for t,X in D['px'].items():
+    C=X['c']
+    for k in range(1,len(C)):
+        if not (C[k-1] and C[k]): continue
+        mv=C[k]/C[k-1]-1
+        if mv<=-0.40:
+            covered=any((t,dd) in ced for dd in (D['dates'][k-1],D['dates'][k]))
+            print(f"{'INFO' if covered else 'FAIL'} {t} {D['dates'][k]} فجوة {mv*100:.2f}% "+('ومغطاة بحدث ce' if covered else 'من غير حدث ce — المصدر ماعدّلش، لازم معامل'))
+            if not covered: bad+=1
+# فحص تكرار: نفس (السهم، التاريخ) في ce وفي pxadj داخل index.html = تعديل مزدوج
+import re as _re
+hp=os.path.join(os.path.dirname(os.path.abspath(p)),'index.html')
+if os.path.exists(hp):
+    H=open(hp,encoding='utf-8').read()
+    for m in _re.finditer(r"pxadj\.push\(\{t:'([A-Z0-9]+)',d:'([0-9-]{10})'",H):
+        if (m.group(1),m.group(2)) in ced:
+            guarded='D.ce.some(' in H[max(0,m.start()-140):m.start()]
+            print(f"{'INFO' if guarded else 'FAIL'} {m.group(1)} {m.group(2)}: موجود في ce وفي pxadj مع بعض"+(' — محمي بشرط ce.some' if guarded else ' — تعديل مزدوج')); bad+=0 if guarded else 1
 # فحص حقول التصنيف: ca_type و comparatives_restated لازم موجودين وقيمهم من القوائم المسموحة
 TYPES={'cash_dividend','stock_dividend_bonus','rights_issue','share_exchange_merger','capital_change'}
 REST={'yes','no','not_applicable','unknown'}
