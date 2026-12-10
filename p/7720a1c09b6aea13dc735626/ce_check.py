@@ -39,5 +39,12 @@ for e in D['ce']:
         print(f"FAIL {e['t']} {e['d']}: كوبون نقدي لازم comparatives_restated = not_applicable"); bad+=1
     if e.get('ca_type')=='share_exchange_merger' and e.get('comparatives_restated')=='not_applicable':
         print(f"FAIL {e['t']} {e['d']}: اندماج مينفعش not_applicable — عدد الأسهم بيتعدّل بأثر رجعي"); bad+=1
+WEIGHT={'yes','no'}
+for e in D['ce']:
+    if e.get('weighting_effect') not in WEIGHT: print(f"FAIL {e['t']} {e['d']}: weighting_effect مش معروف ({e.get('weighting_effect')})"); bad+=1
+    if e.get('ca_type')=='cash_dividend' and e.get('weighting_effect')!='no':
+        print(f"FAIL {e['t']} {e['d']}: كوبون نقدي مابيغيّرش عدد الأسهم — weighting_effect لازم no"); bad+=1
+    if e.get('ca_type') in ('rights_issue','share_exchange_merger') and e.get('weighting_effect')!='yes':
+        print(f"FAIL {e['t']} {e['d']}: {e.get('ca_type')} بيغيّر عدد الأسهم خلال الفترة — weighting_effect لازم yes"); bad+=1
 print('FAILS:',bad)
 sys.exit(1 if bad else 0)
