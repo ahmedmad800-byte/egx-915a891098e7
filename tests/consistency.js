@@ -30,7 +30,7 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     S.lots.push({tk,date:'2026-05-01',qty:q,rem:q,price:px(tk)/0.93,fee:0})});
   S.cash.push({type:'إيداع',date:'2026-05-01',amt:60000});
   RCdirty++;
-  const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],wordSplit:[],atrBad:[],guardHit:[],guardBig:[],guardOver:[],amia2:[],oras:[]};
+  const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],nearExpect:[],wordSplit:[],atrBad:[],guardHit:[],guardBig:[],guardOver:[],amia2:[],oras:[]};
   tks.forEach(tk=>{
     const g=reinfGate(tk),x=getRC()[tk]||{},f=addFund(tk),q=qRead(tk);
     if(g&&g.show&&f.state!=='met')out.reinfWhileBroken.push(tk);
@@ -42,6 +42,10 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     if(!RS.ok&&RS.why==='near')out.nearHide.push(tk);
     if(RS.ok&&!(RS.txt&&RS.txt.length))out.rrCells.push(tk+'=empty');
     if(RS.why==='near'&&RS.full.indexOf('ضجيج')<0)out.nearHide.push(tk+':full');
+    /* التوقع بيتحسب من نفس القاعدة على بيانات الفرع اللي بيتشغّل عليه الاختبار، مش من قائمة أسماء ثابتة:
+       «غير متاح» صح لو (السعر − الوقف) < نصف المدى اليومي الوسيط (60 جلسة). القائمة الثابتة كانت بتفشل
+       لمجرد إن آخر جلسة اتغيّرت بين فرعين. */
+    if(isN(lv.TS)&&lv.TS>0){const pr0=px(tk),nz0=noisePct(tk),ap0=(nz0!=null&&nz0>0)?nz0:atrPct(tk),half0=pr0*((ap0>0)?ap0:2)/200;if((pr0-lv.TS)<half0)out.nearExpect.push(tk);}
     /* ATR unit: atrPct must be a percent. tc.atr is in EGP, so atrPct must match tc.atr/price*100,
        and it must stay in a sane band against the real median daily range. Reading tc.atr as a
        percent (the bug fixed 9 Dec) makes atrPct equal tc.atr and blows this assertion. */
@@ -93,13 +97,7 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
  ok('7 a broken financial condition states its numbers',res.brokenNoNumbers.length===0,res.brokenNoNumbers);
  ok('8 no page error',PAGEERR.length===0,PAGEERR.slice(0,2));
  /* CLHO دخلت المجموعة بعد تصحيح سلسلة الأسعار: وقفها بقى جوه نص الضجيج اليومي، فالـR:R بيتخفي عنها بقاعدة rrShow نفسها، مش باستثناء. */
-/* التوقع اتحدّث 10 ديسمبر 2026 بعد ما اتغيّرت آخر جلسة (12-10 من main): القائمة بقت ARCC,BONY,CLHO.
-    الإثبات من rrShow على نفس البيانات: ARCC السعر 63.33 والوقف 62.66 = فرق 0.67 مقابل نص المدى الوسيط 1.20
-   (0.67 < 1.20 ⇒ الوقف جوّه الضجيج ⇒ «غير متاح» صح) · BONY 4.00 − 3.94 = 0.06 مقابل 0.06 (على الحد،
-   والكسر الفعلي أقل من نص المدى) · CLHO 13.00 − 12.94 = 0.06 مقابل 0.22 ⇒ صح.
-   MFPC خرج من القائمة لأنه بقى 37.05 − 36.21 = 0.84 مقابل نص مدى 0.66 ⇒ النسبة تتعرّض فعلًا (0.84 > 0.66).
-   يعني التغيير جاي من جلسة 12-10 اللي ضافتها main، مش من الكود. */
-ok('9 reward/risk is "غير متاح" only where the stop sits inside half the median daily range (60 sessions)',res.nearHide.filter(x=>x.indexOf(':')<0).sort().join(',')==='ARCC,BONY,CLHO',res.nearHide);
+ok('9 reward/risk is "غير متاح" exactly where (price - stop) is inside half the 60-session median daily range, computed from the branch\'s own data',res.nearHide.filter(x=>x.indexOf(':')<0).sort().join(',')===res.nearExpect.slice().sort().join(','),{hidden:res.nearHide,expected:res.nearExpect});
  ok('10 one decision word per stock (review word yields to the analytical decision)',res.wordSplit.length===0,res.wordSplit);
  ok('11 ATR is read as a percent, not as the EGP value (unit regression)',res.atrBad.length===0,res.atrBad);
  ok('12 other-operating-income guard hits exactly MILS and TMGH',res.guardHit.slice().sort().join(',')==='MILS,TMGH',res.guardHit);
