@@ -30,7 +30,8 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
     S.lots.push({tk,date:'2026-05-01',qty:q,rem:q,price:px(tk)/0.93,fee:0})});
   S.cash.push({type:'إيداع',date:'2026-05-01',amt:60000});
   RCdirty++;
-  const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],flagExpect:[],flipExpect:[],collapseExpect:[],flipGot:[],collapseGot:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],nearExpect:[],wordSplit:[],atrBad:[],guardHit:[],guardBig:[],guardOver:[],amia2:[],oras:[]};
+  const out={reinfWhileBroken:[],reinfWithTrim:[],flagOnDefect:[],flags:[],flagExpect:[],flipExpect:[],collapseExpect:[],flipGot:[],collapseGot:[],rrCells:[],levelMismatch:[],brokenNoNumbers:[],nearHide:[],nearExpect:[],wordSplit:[],atrBad:[],guardHit:[],guardBig:[],guardOver:[],amia2:[],oras:[],settle2027:null,settle2026:null};
+  try{out.settle2027=addSessions(new Date('2027-01-05T00:00:00Z'),3);out.settle2026=addSessions(new Date('2026-11-01T00:00:00Z'),3)}catch(e){out.settleErr=String(e)}
   tks.forEach(tk=>{
     const g=reinfGate(tk),x=getRC()[tk]||{},f=addFund(tk),q=qRead(tk);
     if(g&&g.show&&f.state!=='met')out.reinfWhileBroken.push(tk);
@@ -137,6 +138,9 @@ ok('18 opLine map covers all 32 with 17 printed / 15 composite / 0 unknown (fina
   return ks.length===32&&(c.printed||0)+(c.printed_but_mubasher_deducts_DA||0)===17&&c.composite===15&&!(c.unknown);
 })(),'opLine counts');
 ok('16 ORAS: quarantined rows never raise the flag and are never shown as verified',res.oras.length===0,res.oras);
+/* 22 (10 ديسمبر 2026): قفل الجلستين قاعدة ثابتة، وسنة بدون تقويم معلن ماتخمنش تاريخ تسوية. */
+ok('22 a purchase dated 2027-01-05 has no computed settlement date (2027 calendar not published)',!!(res.settle2027&&res.settle2027.unknown&&/2027/.test(res.settle2027.why||'')),res.settle2027);
+ ok('22b a purchase inside the covered calendar still returns a settlement date',!!(res.settle2026&&res.settle2026.d&&!res.settle2026.unknown),res.settle2026);
 /* 19-21 (قرار 9 ديسمبر 2026): البند غير المتكرر الموثّق بيتقبل ويتوسم، وغير الموثّق بيفضل مرفوض،
    والوسم لازم يتبع الصف جوّه النافذة. MFPC 2024-03-31 هو الحالة المرجعية. */
 ok('19 the documented non-recurring row closes to the printed net income and is accepted with a flag',(function(){
