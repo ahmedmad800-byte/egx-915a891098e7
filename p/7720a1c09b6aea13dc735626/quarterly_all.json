@@ -1,10 +1,10 @@
 {
  "__meta__": {
   "canonical": true,
-  "sha256": "67408d7c163b58fbb6c46046e8f51e60416bbd690ddf1279e895a547b3ce888c",
+  "sha256": "1f7eff2626623bd945bb9489d54df2622112283fba9b467e04cda920cb92ceb8",
   "rows": 1249,
   "at": "2026-12-10",
-  "source_file": "quarterly_series_canonical_v26-f412b7c0.csv",
+  "source_file": "quarterly_series_canonical_v27-1f7eff26-5de7e067.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },
  "ADIB": {
@@ -16438,7 +16438,7 @@
     "row_usable": true,
     "row_state": "unverified",
     "period_basis": null,
-    "period_source": null,
+    "period_source": "unverified",
     "figure_source": "feed",
     "gross_basis": "unknown",
     "operating_profit_basis": "unknown",
@@ -16455,11 +16455,11 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "LINK WAS WRONG PERIOD (fixed 10 Dec): the feed URL previously in this row pointed to a statement for the year ended 31/12/2025 (cover page 1), not H1-2026. The figures in this row are NOT from that file - figure_source=feed, status_mubasher=derived, i.e. a quarter derived by the feed. Period still UNVERIFIED against a printed H1-2026 income statement. Quarter-size check passes: 143.85m / 14.93m shares = 9.63 vs printed 9.6 (1Q-2026) and 139.73m / 14.93m = 9.36 vs printed 9.4 (2Q-2026), so these are quarter figures, not annual ones. Correct H1-2026 filing: https://foudalens.com/disclosures/CPCI.CA/financial_statement/2026-09-22_295002_2.pdf (13 pp, board report only - no financial statements inside; cover states period ended 30/6/2026).",
     "revenue_cumulative_to": 2517.82,
     "revenue_cumulative_before": 1834.41,
     "depreciation_m": -22.96,
-    "disclosure_pdf": "https://ir.feedgfm.com/filecontent//B824F5AE-3888-4058-93F2-1BE95BF1BDE6.pdf",
+    "disclosure_pdf": "https://foudalens.com/disclosures/CPCI.CA/financial_statement/2026-09-22_295002_2.pdf",
     "key_items": {
      "revenue": {
       "value": 683.41,
@@ -19065,7 +19065,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "CAPITAL EVENT - bonus issue, ex-date 29/09/2026: bonus_rights disclosure published 14/9/2026 (https://foudalens.com/disclosures/EFID.CA/bonus_rights/2026-09-14_294647_1.pdf), per OGMs 16/4/2026 and 13/8/2026: issued capital 280,005,462.4 -> 418,907,576.4 EGP (+138,902,114 funded from the shareholders' share of 2025 profit distributions), 694,510,570 free shares at nominal 0.20, ratio 0.5000000003 per original share after excluding 11,006,173 treasury shares; last cum day 28/9/2026, distribution from 29/9/2026. Price adjustment factor 2/3 = 0.6667 for prices before 29/9/2026. This is a SECOND bonus after the 1:1 that took capital 140,002,731 -> 280,005,462.4 in 2025 (its own ex-date not yet read).",
     "revenue_cumulative_to": 19549.91,
     "revenue_cumulative_before": 12250.4,
     "depreciation_m": -133.15,
@@ -22657,7 +22657,7 @@
     "row_usable": true,
     "row_state": "unverified",
     "period_basis": null,
-    "period_source": null,
+    "period_source": "unverified",
     "figure_source": "feed",
     "gross_basis": "unknown",
     "operating_profit_basis": "unknown",
@@ -22674,11 +22674,11 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "LINK WAS WRONG PERIOD (fixed 10 Dec): the feed URL previously in this row pointed to the transition-period statements for 1/7/2025-31/12/2025 (cover page 1), not H1-2026. The figures in this row are NOT from that file - figure_source=feed, status_mubasher=derived, i.e. a quarter derived by the feed. Period still UNVERIFIED against a printed H1-2026 income statement. Candidate H1-2026 filing: https://foudalens.com/disclosures/EGAL.CA/financial_statement/2026-09-20_294879_3.pdf (29 pp, published 20/9/2026, not yet read).",
     "revenue_cumulative_to": 53137.1,
     "revenue_cumulative_before": 36731.18,
     "depreciation_m": null,
-    "disclosure_pdf": "https://ir.feedgfm.com/filecontent//AE3FA049-32B4-47DF-BFC4-A4F6E363C98A.pdf",
+    "disclosure_pdf": "https://foudalens.com/disclosures/EGAL.CA/financial_statement/2026-09-20_294879_3.pdf",
     "key_items": {
      "revenue": {
       "value": 16405.92,

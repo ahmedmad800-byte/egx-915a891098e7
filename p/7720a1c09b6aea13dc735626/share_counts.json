@@ -1717,18 +1717,24 @@
   "EFID": {
    "price": 21.3,
    "price_session": "2026-12-09",
-   "count_m": 1400.02731,
-   "count_asof": "2026-06-30",
+   "count_m": 2094.537882,
+   "count_asof": "2026-09-29",
    "count_src": "printed_issued",
    "count_basis": "issued",
-   "count_issued_m": 1400.02731,
-   "count_wa_m": null,
-   "count_wa_vs_issued_pct": null,
-   "cap_ours": 29820.58,
+   "count_issued_m": 2094.537882,
+   "count_wa_m": 2094.537882,
+   "count_wa_vs_issued_pct": 0.0,
+   "cap_ours": 44613.66,
    "cap_vendor": 44844.1,
    "vendor_session": "2026-12-08",
-   "count_vs_vendor_pct": -33.16,
+   "count_vs_vendor_pct": -0.0,
    "printed": [
+    {
+     "asof": "2026-09-29",
+     "issued_m": 2094.537882,
+     "wa_m": 2094.537882,
+     "note": "منحة 0.5 لكل سهم انفصالها 29/9/2026 (إفصاح 14/9/2026): 418,907,576.4 جنيه / 0.20 = 2,094,537,882 · مطابق لعدد المورّد المستنتج 2,094.54 · المنحة الأولى 1:1 في 2025 (140,002,731 ← 280,005,462) داخل في الرقم ده"
+    },
     {
      "asof": "2026-06-30",
      "issued_m": 1400.02731,
@@ -5526,17 +5532,6 @@
   }
  },
  "flags": [
-  {
-   "ticker": "EFID",
-   "why": "العدد المستخدم مختلف عن عدد المورّد",
-   "ours_cap": 29820.58,
-   "vendor_cap": 44844.1,
-   "vendor_count_m": 2094.54,
-   "diff_pct": -33.16,
-   "count_m": 1400.02731,
-   "count_asof": "2026-06-30",
-   "count_src": "printed_issued"
-  },
   {
    "ticker": "FAIT",
    "why": "العدد المستخدم مختلف عن عدد المورّد",
