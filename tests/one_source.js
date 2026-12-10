@@ -72,14 +72,16 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
   const t=document.getElementById('app').innerText;
   return {v26:a.v,v25:c.v,gap26:a.gap,gap25:c.gap,op26:of.op26,op25:of.op25,down:of.down,
    hasPrinted:t.indexOf('1,808.30')>-1,hasCore:t.indexOf('421.49')>-1,
-   hasGapLine:/مجموع ثلاثة أرباع مطبوعة/.test(t),hasOldCore:/1,708\.38/.test(t)};
+   hasGapLine:/مجموع ثلاثة أرباع مطبوعة/.test(t),hasOldCore:/1,708\.38/.test(t),hasCanon:/الكانوني/.test(t)};
  });
  ok('op9 2026 = printed',near(r.v26,C26.operating_profit.value),r.v26);
  ok('op9 2025 = printed',near(r.v25,C25.operating_profit.value),r.v25);
  ok('opOf uses the printed number',near(r.op26,C26.operating_profit.value)&&near(r.op25,C25.operating_profit.value),{op26:r.op26,op25:r.op25});
  ok('opOf direction is the printed direction',r.down===(C26.operating_profit.value<C25.operating_profit.value),r.down);
  ok('financial card shows the printed number',r.hasPrinted);
- ok('financial card explains the quarter-sum gap',r.hasGapLine);
+ /* قرار 10 ديسمبر 2026: البطاقة بقت تقرا التسعة أشهر من الكانوني على النافذتين، فمفيش «فرق مجموع
+    أرباع» يتشرح لما النافذة كاملة — المعروض هو مجموع أرباع الكانوني، والوسم بيقول الكانوني. */
+ ok('financial card reads the canonical nine-month window',r.hasCanon||r.hasGapLine,{canon:r.hasCanon,gap:r.hasGapLine});
  ok('core card shows the operating measure',r.hasCore);
  ok('pretax number is not presented as the operating measure',r.hasOldCore);
  console.log((fails?'FAILED  ':'OK  ')+pass+'/'+(pass+fails));

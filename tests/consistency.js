@@ -141,9 +141,11 @@ ok('20 undocumented net>revenue rows stay rejected (BONY, AMIA) and no window us
      المرفوض بلا تفسير بقى AMIA 2019-09-30 (عمود فاسد) بس. */
   return tk==='AMIA'&&nr.unverified.length===1
     &&!!nr.recurring_non_operating.tickers.BONY
-    &&(!bony||bony.state==='unavailable')&&ttm.counter.current===27&&ttm.counter.stale===4&&ttm.counter.no_window===1
-    &&ttm.counter.stale_list.map(x=>x[0]).sort().join(',')==='CIRA,LCSW,MILS,MPCI'
-    &&ttm.counter.by_window_type.ttm_quarters.current.length===26
+    &&(!bony||bony.state==='unavailable')/* v12 (10 ديسمبر 2026): الأرقام اتغيرت مع الكانوني — 25 نافذة حالية، 6 قديمة (CPCI وORWE وPHDC دخلوا)،
+       24 نافذة أرباع + AMOC نصّين مطبوعين. */
+    &&ttm.counter.current===25&&ttm.counter.stale===6&&ttm.counter.no_window===1
+    &&ttm.counter.stale_list.map(x=>x[0]).sort().join(',')==='CIRA,CPCI,MILS,MPCI,ORWE,PHDC'
+    &&ttm.counter.by_window_type.ttm_quarters.current.length===24
     &&ttm.counter.by_window_type.two_printed_halves.current.join(',')==='AMOC';
 })(),'undocumented rows');
 /* 22-24 (قرار 9 ديسمبر 2026): نافذة النصّين المطبوعين لـAMOC + السنة المالية بالتاريخ الساري + BONY */
