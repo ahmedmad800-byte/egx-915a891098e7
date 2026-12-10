@@ -1244,6 +1244,14 @@ function epsCore(tk){try{
   const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&p.row_usable!==false&&isN(((p.key_items||{}).net_income||{}).value)).sort((a,b)=>a.period_end<b.period_end?-1:1);
   const w=ps.slice(-4);
   if(w.length<4)return {na:true,why:'أقل من أربع أرباع فيها صافي'};
+  /* الأرباع الأربعة لازم تكون متصلة: ربع مش صالح في النص مش بيتشال ونجيب اللي قبله —
+     كده بنجمع 15 شهر ونسميه 12. MPCI: الربعين 2026-03 و2026-06 مش صالحين، فالمجموع طلع
+     569.4 مليون على 22.75 مليون سهم = 25.03 بدل نافذة سنة حقيقية. */
+  for(let i=1;i<w.length;i++){
+    const a0=new Date(w[i-1].period_end),b0=new Date(w[i].period_end);
+    const dm=Math.round((b0-a0)/2629800000);
+    if(dm<2.5||dm>3.5)return {na:true,why:'النافذة مش متصلة — ربع ناقص بين '+w[i-1].period_end+' و'+w[i].period_end};
+  }
   /* v23: البسط هو اللي البيان قسمه فعلًا — بعد خصم حصة العاملين/المجلس لو البيان خصمها.
      net_income هو الصافي المنسوب، والاتنين مش نفس الحاجة ومينفعش يتستخدموا بالتبادل.
      الأساس الأسوأ هو اللي يحكم على الربع: مجهول > مشتق > مطبوع. */
