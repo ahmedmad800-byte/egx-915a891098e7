@@ -103,7 +103,21 @@ const i0=D.dates.indexOf('2025-07-21'),X=D.px.BONY;if(i0>0&&X)for(let i=0;i<i0;i
 const $=s=>document.querySelector(s);
 const fmt=(n,d)=>{if(n==null||isNaN(n))return '-';if(d===undefined)d=Math.abs(Number(n))<1000?3:2;return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const pct=(n,d=1)=>(n>0?'+':'')+fmt(n,d)+'%';
-const L=t=>`<span class="l">${t}</span>`;
+/* عزل كل توكن لاتيني/رقمي كوحدة LTR جوه جملة عربي — دالة واحدة للتطبيق كله.
+   ليه: 3Q-2026 جوه نص عربي بيتقسم عند الشرطة، والميل والشرطة المائلة بتتنقل، والقوس بيتقفل في مكانه الغلط.
+   اللي بيتعزل: أي توكن فيه حرف لاتيني أو رقم (عربي/هندي)، ومسموح جواه - _ / : , . + % × −
+   لو النص فيه HTML، الوسوم بتتخطى زي ما هي. */
+function numIso(t){
+ const s=String(t==null?'':t);
+ const TOK=/[+\u2212-]?[A-Za-z0-9\u0660-\u0669][A-Za-z0-9\u0660-\u0669._\/:,\-\u00d7%]*/g;
+ return s.split(/(<[^>]*>)/).map(seg=>seg.charAt(0)==='<'?seg:seg.replace(TOK,m=>{
+  const core=m.replace(/[._\/:,\-]+$/,''),tail=m.slice(core.length);
+  return '<bdi dir="ltr" style="unicode-bidi:isolate">'+core+'</bdi>'+tail;
+ })).join('');
+}
+/* L() بيلف النص في اتجاه LTR — للأرقام واللاتيني بس. لو النص فيه عربي، لفّه LTR كله بيقلب ترتيب الجملة
+   (ده اللي كسر عنوان «آخر ربع»)، فبنسيب العربي في اتجاهه ونعزل التوكنات بس. */
+const L=t=>{const s=String(t==null?'':t);return /[\u0600-\u06FF]/.test(s)?numIso(s):`<span class="l">${s}</span>`};
 const DMY=d=>{const m=String(d||'').match(/^(\d{4})-(\d\d)-(\d\d)/);return m?m[3]+'/'+m[2]+'/'+m[1]:(d?String(d):'بدون تاريخ')};
 const clr=v=>gCol(gradeOf(v,CF.P.recBuy,CF.P.recReduce));
 const bar=(v,h=10,lab=true,col)=>`<div class="bw"><div class="bt" style="height:${h}px"><i style="width:${Math.max(2,Math.min(100,v))}%;background:${col||clr(v)};height:${h}px"></i></div>${lab?`<b style="color:${col||clr(v)}">${Math.round(v)}%${v>100?'+':''}</b>`:''}</div>`;
@@ -1267,8 +1281,7 @@ function nrInRange(tk,from,to){const items=[];let s=0;try{const r=(window.NONREC
 /* الأساس المعدّل: مجموع الأرباع المطبوعة − البنود غير المتكررة، والاتنين مسمّيين */
 function nrAdjusted(tk,from,to,key){const q=qsumRange(tk,from,to,key||'net_income'),nr=nrInRange(tk,from,to);
  if(!q||!nr.sum)return null;return {base:q.sum,sum:nr.sum,adj:Math.round((q.sum-nr.sum)*100)/100,items:nr.items}}
-/* عزل أي رقم جوه جملة عربية: الرقم يتقفل في bdi ltr، وإلا إشارة السالب تطلع بعد الرقم */
-function numIso(t){return String(t==null?'':t).replace(/(\d{4}-\d{2}-\d{2}|Q[1-4]-\d{2,4}|[+\u2212-]?\d[\d,]*(?:\.\d+)?%?)/g,'<bdi dir="ltr" style="unicode-bidi:isolate">$1</bdi>')}
+/* عزل التوكنات معرّف فوق عند L() — دالة واحدة، ومفيش نسخة تانية هنا. */
 function recOf(tk,pe){try{const r=window.NONREC&&window.NONREC.recurring_non_operating&&window.NONREC.recurring_non_operating.tickers;const x=r&&r[tk];return (x&&x.rows&&x.rows[String(pe)])?{ticker:tk,period_end:String(pe),amount_m:x.rows[String(pe)].amount_m,label:x.label,all:x}:null}catch(e){return null}}
 function recTicker(tk){try{const r=window.NONREC&&window.NONREC.recurring_non_operating&&window.NONREC.recurring_non_operating.tickers;return (r&&r[tk])||null}catch(e){return null}}
 /* المقياس التشغيلي المتماثل: قبل الضريبة − البند المتكرر. النسبة بتتحسب هنا من الرقمين المعروضين
@@ -1505,7 +1518,8 @@ function qRead(tk){
  /* سلسلة المصدر باطلة: مفيش أي فلاج ولا نسبة من الأرباع */
  const serBad=!!(Q.series_invalid);
  const dd=(x)=>String(x).slice(8,10)+'/'+String(x).slice(5,7)+'/'+String(x).slice(0,4);
- const lab='الربع المنتهي '+dd(q.period_end)+(ly?(' مقابل '+dd(ly.period_end)):'')+' (مبرشر: '+qn+'Q-'+y+(ly?(' / '+qn+'Q-'+(+y-1)):'')+')';
+ /* التسمية من غير أقواس: القوس جوه جملة عربي بيتقفل في مكانه الغلط لو فيه توكن LTR جنبه. */
+ const lab='الربع المنتهي '+dd(q.period_end)+(ly?(' مقابل '+dd(ly.period_end)):'')+' · مبرشر: '+qn+'Q-'+y+(ly?(' / '+qn+'Q-'+(+y-1)):'');
  /* قاعدة 9 ديسمبر: مفيش هامش مجمل يدخل القرار. الفلاج على التشغيلي فقط (الهامش التشغيلي مضغوط). */
  /* فرع الهامش المجمل اتشال: الفلاج بيقوم على التشغيلي والهامش التشغيلي بس (قرار 9 ديسمبر). */
  const on=!isBank&&!pend&&!serBad&&colOk===true&&!defect&&!defectLY&&revC!=null&&opC!=null&&revC>=0&&opC<=QF.op&&(omC!=null&&omC<=QF.margin);
@@ -1672,7 +1686,7 @@ function qLine(tk){
 function qFlagLine(tk){const r=qFlag(tk);if(!r)return '';
  return '<div style="margin:6px 0;padding:9px;border:1px solid var(--am);border-radius:10px"><b class="am">مراجعة معلّمة: انقلاب في آخر ربع</b>'
  +'<div class="mut" style="font-size:11.5px;line-height:1.75;margin-top:3px">'+L(r.lab)+': التشغيلي '+L(_qp(r.opC))+' · الهامش المجمل '+L(_qm(r.gmL))+' ← '+L(_qm(r.gmQ))+' ('+L(_qp(r.gmC))+') · الإيراد '+L(_qp(r.revC))+' · صافي الربح '+L(_qp(r.niC))+'</div>'
- +'<div class="mut" style="font-size:10.5px;line-height:1.6;margin-top:3px">'+(r.stale?('مؤقتة: مبنية على الربع المنتهي '+String(r.period).slice(8,10)+'/'+String(r.period).slice(5,7)+'/'+String(r.period).slice(0,4)+' لأن مبرشر لسه ما نشرش الأحدث. '):'')+'الفلاج على التشغيلي والهامش التشغيلي بس؛ الهامش المجمل معروض ومش داخل فيه. علامة اتجاه، مش بيع، ومش بتغيّر الخمس شروط. الفترة الأطول (حالة الشركة) هي اللي بتشغّلها زي ما هي.</div></div>';
+ +'<div class="mut" style="font-size:10.5px;line-height:1.6;margin-top:3px">'+(r.stale?('مؤقتة: مبنية على الربع المنتهي '+numIso(String(r.period).slice(8,10)+'/'+String(r.period).slice(5,7)+'/'+String(r.period).slice(0,4))+' لأن مبرشر لسه ما نشرش الأحدث. '):'')+'الفلاج على التشغيلي والهامش التشغيلي بس؛ الهامش المجمل معروض ومش داخل فيه. علامة اتجاه، مش بيع، ومش بتغيّر الخمس شروط. الفترة الأطول (حالة الشركة) هي اللي بتشغّلها زي ما هي.</div></div>';
 }
 /* ATR اليومي كنسبة من السعر. tc.atr رقم بالجنيه (مش نسبة) — tc.atrp كسر، وST[t].atr نسبة.
    أي كود بياخد tc.atr على إنه نسبة بيطلع بمقياس غلط، وده اللي خلّى الأتر يتقارن بالضجيج غلط. */
