@@ -6,8 +6,8 @@
 import csv, hashlib, json, os, sys, collections, datetime
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
-SRC = '/downloads/quarterly_series_canonical_v28-2a07da7e-45abf4cb.csv'
-EXPECTED = '2a07da7e66253660'
+SRC = '/downloads/quarterly_series_canonical_v29-e87b27d0-b52aaa93.csv'
+EXPECTED = 'e87b27d0359744c5'
 
 def sha(path):
     # الملف يتقفل قبل الهاش: هاش على ملف لسه بيتكتب بيطلع صح وهو غلط

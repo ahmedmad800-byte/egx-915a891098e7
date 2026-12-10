@@ -1,10 +1,10 @@
 {
  "__meta__": {
   "canonical": true,
-  "sha256": "2a07da7e66253660c216623350b7b489214710814255f3ce29190c8251db2ecb",
+  "sha256": "e87b27d0359744c52e81132dd6e8536b504a10cbe200f391f9a87c9f771679a8",
   "rows": 1249,
   "at": "2026-12-10",
-  "source_file": "quarterly_series_canonical_v28-2a07da7e-45abf4cb.csv",
+  "source_file": "quarterly_series_canonical_v29-e87b27d0-b52aaa93.csv",
   "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
  },
  "ADIB": {
@@ -60662,7 +60662,7 @@
     "feed_period_end": null,
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
+    "row_usable": false,
     "row_state": "unverified",
     "period_basis": null,
     "period_source": null,
@@ -60682,7 +60682,7 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "v29 FLAG (parent ruling: no unflagged contradiction): row_usable=no. The feed's own eps/net pairs in this file imply a share count far above the capital note: here 51.70/0.22 = 235.0m, and 78.18/0.33 = 236.9m (2026-03-31), 98.77/0.41 = 240.9m (2025-12-31), 117.57/0.51 = 230.5m (2026-09-30). The share-count register derives 199,206,202 shares from paid-in capital 99,603,101.19 / nominal 0.50 (note 20, PDF page 39, three printed lines 4,272,502 and 5,687,498 and 13,331,783, all at 0.50). An 18% gap is not rounding. Unresolved: the printed EPS numerator has not been reconciled with the printed share count; RACC's statements are not in the working set, so this could not be settled from a printed figure. Flagged on all four 2025-12-31 to 2026-09-30 rows because the contradiction is a property of the name's EPS basis, not of one quarter.",
     "revenue_cumulative_to": 2877.13,
     "revenue_cumulative_before": 2078.35,
     "depreciation_m": -27.35,
@@ -60721,7 +60721,7 @@
     "feed_period_end": null,
     "status": "reported",
     "column_kind": "three_months",
-    "row_usable": true,
+    "row_usable": false,
     "row_state": "unverified",
     "period_basis": null,
     "period_source": null,
@@ -60741,7 +60741,7 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "v29 FLAG (parent ruling: no unflagged contradiction): row_usable=no. The feed's own eps/net pairs in this file imply a share count far above the capital note: here 51.70/0.22 = 235.0m, and 78.18/0.33 = 236.9m (2026-03-31), 98.77/0.41 = 240.9m (2025-12-31), 117.57/0.51 = 230.5m (2026-09-30). The share-count register derives 199,206,202 shares from paid-in capital 99,603,101.19 / nominal 0.50 (note 20, PDF page 39, three printed lines 4,272,502 and 5,687,498 and 13,331,783, all at 0.50). An 18% gap is not rounding. Unresolved: the printed EPS numerator has not been reconciled with the printed share count; RACC's statements are not in the working set, so this could not be settled from a printed figure. Flagged on all four 2025-12-31 to 2026-09-30 rows because the contradiction is a property of the name's EPS basis, not of one quarter.",
     "revenue_cumulative_to": 862.16,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -23.48,
@@ -60780,7 +60780,7 @@
     "feed_period_end": null,
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
+    "row_usable": false,
     "row_state": "unverified",
     "period_basis": null,
     "period_source": null,
@@ -60800,7 +60800,7 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "v29 FLAG (parent ruling: no unflagged contradiction): row_usable=no. The feed's own eps/net pairs in this file imply a share count far above the capital note: here 51.70/0.22 = 235.0m, and 78.18/0.33 = 236.9m (2026-03-31), 98.77/0.41 = 240.9m (2025-12-31), 117.57/0.51 = 230.5m (2026-09-30). The share-count register derives 199,206,202 shares from paid-in capital 99,603,101.19 / nominal 0.50 (note 20, PDF page 39, three printed lines 4,272,502 and 5,687,498 and 13,331,783, all at 0.50). An 18% gap is not rounding. Unresolved: the printed EPS numerator has not been reconciled with the printed share count; RACC's statements are not in the working set, so this could not be settled from a printed figure. Flagged on all four 2025-12-31 to 2026-09-30 rows because the contradiction is a property of the name's EPS basis, not of one quarter.",
     "revenue_cumulative_to": 1729.75,
     "revenue_cumulative_before": 862.16,
     "depreciation_m": -23.54,
@@ -60839,7 +60839,7 @@
     "feed_period_end": null,
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": true,
+    "row_usable": false,
     "row_state": "unverified",
     "period_basis": null,
     "period_source": null,
@@ -60859,7 +60859,7 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "v29 FLAG (parent ruling: no unflagged contradiction): row_usable=no. The feed's own eps/net pairs in this file imply a share count far above the capital note: here 51.70/0.22 = 235.0m, and 78.18/0.33 = 236.9m (2026-03-31), 98.77/0.41 = 240.9m (2025-12-31), 117.57/0.51 = 230.5m (2026-09-30). The share-count register derives 199,206,202 shares from paid-in capital 99,603,101.19 / nominal 0.50 (note 20, PDF page 39, three printed lines 4,272,502 and 5,687,498 and 13,331,783, all at 0.50). An 18% gap is not rounding. Unresolved: the printed EPS numerator has not been reconciled with the printed share count; RACC's statements are not in the working set, so this could not be settled from a printed figure. Flagged on all four 2025-12-31 to 2026-09-30 rows because the contradiction is a property of the name's EPS basis, not of one quarter.",
     "revenue_cumulative_to": 2636.06,
     "revenue_cumulative_before": 1729.75,
     "depreciation_m": -26.82,
@@ -60891,7 +60891,7 @@
    }
   ],
   "canonical_rows": 38,
-  "canonical_unusable": 0
+  "canonical_unusable": 4
  },
  "RMDA": {
   "fiscal_year_end_month": 12,
@@ -67072,28 +67072,20 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "Derived from the 2025-06-30 column, whose cumulative cell is invalid, so this residual inherits the error (199208.24).",
+    "row_note": "v29 CORRECTION. The old note ('derived from the 2025-06-30 column, whose cumulative cell is invalid') is stale: 2025-06-30 was rebuilt from the printed statement in v17 and is valid (row_state=valid, printed six months to 30/6/2025 revenue 123,800,551,073). The error was the corrupt before-value 499.43 that the feed used when it built this row. Fixed from figures in hand: nine-month cumulative to 30/9/2025 199,707.67 minus printed six months to 30/6/2025 123,800.55 = 75,907.12 for the third quarter, and revenue_cumulative_before corrected to 123,800.55 (the row held 199,208.24 = 199,707.67 - 499.43). 75,907.12 also sits where it should between the printed 64,409.62 (Q2-2025) and the file's 81,341.41 (Q4-2025), where 199,208.24 does not. gross_profit_m 31,860.24 and net_income_m 10,500.23 were built against the same corrupt base and are emptied, not kept: that net is 2.3x the printed neighbouring quarters (4,549.00 at 30/6/2025, 4,656.66 at 31/12/2025) and the printed six-month gross and net to 30/6/2025 are not in hand to re-derive them. Row stays invalid and unusable. Unblock: the printed nine-month statement to 30/9/2025.",
     "revenue_cumulative_to": 199707.67,
-    "revenue_cumulative_before": 499.43,
+    "revenue_cumulative_before": 123800.55,
     "depreciation_m": -1936.37,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//AC6EA2DD-EA5A-4918-894B-59D44B2D5D51.pdf",
     "key_items": {
      "revenue": {
-      "value": 199208.24,
+      "value": 75907.12,
       "source": "canonical",
       "cumulative_to_period": 199707.67,
-      "cumulative_before_period": 499.43
-     },
-     "gross_profit": {
-      "value": 31860.24,
-      "source": "canonical"
+      "cumulative_before_period": 123800.55
      },
      "operating_profit": {
       "value": 19981.61,
-      "source": "canonical"
-     },
-     "net_income": {
-      "value": 10500.23,
       "source": "canonical"
      },
      "eps": {
