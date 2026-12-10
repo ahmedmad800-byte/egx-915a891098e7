@@ -1,0 +1,1917 @@
+{
+ "at": "2026-12-10",
+ "rule": "العدد: القيمة السوقية ÷ الإغلاق، وإلا المطبوع. اختلاف > 1% ⇒ توقف وبلّغ.",
+ "tickers": {
+  "AALR": {
+   "mcap_shares_m": 6.51,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ABUK": {
+   "mcap_shares_m": 1261.88,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ACAMD": {
+   "mcap_shares_m": 1324.08,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ACAP": {
+   "mcap_shares_m": 731.26,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ACGC": {
+   "mcap_shares_m": 286.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ACTF": {
+   "mcap_shares_m": 1142.57,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ADCI": {
+   "mcap_shares_m": 12.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ADIB": {
+   "mcap_shares_m": 1500.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [
+    {
+     "asof": "2025-12-31",
+     "shares_m": 1200.0,
+     "note": "مطبوع في ملاحظة EPS — العدد اتغيّر خلال 2026"
+    },
+    {
+     "asof": "2026-09-30",
+     "shares_m": 1500.0,
+     "note": "مطبوع في ملاحظة EPS"
+    }
+   ],
+   "numerator_basis": "other",
+   "numerator_why": "Q2-2025: EPS مطبوع 3.29 × 1,200 مليون = 3,948 مقابل صافي منسوب 3,192 (+24%)، وQ3-2026 أقل شوية — بسط مختلف، مش خلية بايظة",
+   "diff_pct": 0.0,
+   "verdict": "مطابق"
+  },
+  "ADPC": {
+   "mcap_shares_m": 491.87,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AFDI": {
+   "mcap_shares_m": 18.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AFMC": {
+   "mcap_shares_m": 32.89,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AIFI": {
+   "mcap_shares_m": 1151.29,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AJWA": {
+   "mcap_shares_m": 20.1,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ALCN": {
+   "mcap_shares_m": 2979.51,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ALUM": {
+   "mcap_shares_m": 42.39,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AMER": {
+   "mcap_shares_m": 902.79,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AMES": {
+   "mcap_shares_m": 244.58,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AMIA": {
+   "mcap_shares_m": 510.57,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AMII": {
+   "mcap_shares_m": 74.94,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AMOC": {
+   "mcap_shares_m": 1291.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "APSW": {
+   "mcap_shares_m": 93.69,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ARAB": {
+   "mcap_shares_m": 23811.04,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ARCC": {
+   "mcap_shares_m": 374.87,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AREH": {
+   "mcap_shares_m": 400.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ASCM": {
+   "mcap_shares_m": 55.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ASPI": {
+   "mcap_shares_m": 3900.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ATLC": {
+   "mcap_shares_m": 400.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ATQA": {
+   "mcap_shares_m": 1200.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "AXPH": {
+   "mcap_shares_m": 5.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "BINV": {
+   "mcap_shares_m": 218.36,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "BIOC": {
+   "mcap_shares_m": 83.51,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "BONY": {
+   "mcap_shares_m": 1874.84,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "BQDC": {
+   "mcap_shares_m": 15191.35,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "BTFH": {
+   "mcap_shares_m": 10718.1,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CAED": {
+   "mcap_shares_m": 12.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CANA": {
+   "mcap_shares_m": 1500.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CCAP": {
+   "mcap_shares_m": 3216.47,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CCRS": {
+   "mcap_shares_m": 210.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CEFM": {
+   "mcap_shares_m": 14.72,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CERA": {
+   "mcap_shares_m": 1078.13,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CFGH": {
+   "mcap_shares_m": 25244.18,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CICH": {
+   "mcap_shares_m": 1000.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CIEB": {
+   "mcap_shares_m": 1250.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CIRA": {
+   "mcap_shares_m": 582.79,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CLHO": {
+   "mcap_shares_m": 1467.81,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CNFN": {
+   "mcap_shares_m": 1196.97,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "COMI": {
+   "mcap_shares_m": 3405.14,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "COPR": {
+   "mcap_shares_m": 1680.57,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "COSG": {
+   "mcap_shares_m": 624.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CPCI": {
+   "mcap_shares_m": 14.93,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CPME": {
+   "mcap_shares_m": 301.9,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CRST": {
+   "mcap_shares_m": 1122.51,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "CSAG": {
+   "mcap_shares_m": 300.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "DAPH": {
+   "mcap_shares_m": 23.52,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "DEIN": {
+   "mcap_shares_m": 137.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "DOMT": {
+   "mcap_shares_m": 282.61,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "DSCW": {
+   "mcap_shares_m": 2679.97,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "DTPP": {
+   "mcap_shares_m": 22.4,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EALR": {
+   "mcap_shares_m": 5.2,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EASB": {
+   "mcap_shares_m": 100.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EAST": {
+   "mcap_shares_m": 3000.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EBSC": {
+   "mcap_shares_m": 522.67,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ECAP": {
+   "mcap_shares_m": 53.34,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EDFM": {
+   "mcap_shares_m": 6.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EEII": {
+   "mcap_shares_m": 268.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EFIC": {
+   "mcap_shares_m": 100.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EFID": {
+   "mcap_shares_m": 2094.54,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EFIH": {
+   "mcap_shares_m": 3466.67,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EGAL": {
+   "mcap_shares_m": 412.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EGAS": {
+   "mcap_shares_m": 144.22,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EGBE": {
+   "mcap_shares_m": 28752.6,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EGCH": {
+   "mcap_shares_m": 1986.58,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EGREF": {
+   "mcap_shares_m": 18.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EGSA": {
+   "mcap_shares_m": 2059.88,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EGTS": {
+   "mcap_shares_m": 1050.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EHDR": {
+   "mcap_shares_m": 672.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ELEC": {
+   "mcap_shares_m": 3313.54,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ELKA": {
+   "mcap_shares_m": 1856.76,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ELNA": {
+   "mcap_shares_m": 7.87,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ELSH": {
+   "mcap_shares_m": 226.88,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ELWA": {
+   "mcap_shares_m": 182.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EMFD": {
+   "mcap_shares_m": 5446.93,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ENGC": {
+   "mcap_shares_m": 145.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EOSB": {
+   "mcap_shares_m": 24.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EPCO": {
+   "mcap_shares_m": 42.57,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ETEL": {
+   "mcap_shares_m": 1707.07,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ETRS": {
+   "mcap_shares_m": 224.95,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "EXPA": {
+   "mcap_shares_m": 1800.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "FAIT": {
+   "mcap_shares_m": 225.91,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "FAITA": {
+   "mcap_shares_m": 33027.77,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "FERC": {
+   "mcap_shares_m": 400.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "FWRY": {
+   "mcap_shares_m": 3406.52,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "GBCO": {
+   "mcap_shares_m": 1085.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "GDWA": {
+   "mcap_shares_m": 5393.15,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "GGCC": {
+   "mcap_shares_m": 2202.25,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "GIHD": {
+   "mcap_shares_m": 5.63,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "GMCI": {
+   "mcap_shares_m": 41.62,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "GOUR": {
+   "mcap_shares_m": 400.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "GPIM": {
+   "mcap_shares_m": 1636.36,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "GRCA": {
+   "mcap_shares_m": 10.4,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "GSSC": {
+   "mcap_shares_m": 17.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "GTWL": {
+   "mcap_shares_m": 50.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "HDBK": {
+   "mcap_shares_m": 1062.6,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "HELI": {
+   "mcap_shares_m": 4005.26,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "HRHO": {
+   "mcap_shares_m": 1435.89,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ICFC": {
+   "mcap_shares_m": 116.78,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ICID": {
+   "mcap_shares_m": 100.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "IDRE": {
+   "mcap_shares_m": 36.84,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "IEEC": {
+   "mcap_shares_m": 1517.16,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "IFAP": {
+   "mcap_shares_m": 497.29,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "INFI": {
+   "mcap_shares_m": 20.37,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "IRON": {
+   "mcap_shares_m": 976.87,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ISMA": {
+   "mcap_shares_m": 89.86,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ISMQ": {
+   "mcap_shares_m": 976.87,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ISPH": {
+   "mcap_shares_m": 1120.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [
+    {
+     "asof": "2026-09-30",
+     "shares_m": 1008.0,
+     "note": "1,008,000,000 مطبوع"
+    }
+   ],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": 11.11,
+   "verdict": "STOP: العدد اللي وراء القيمة السوقية يخالف المطبوع"
+  },
+  "JUFO": {
+   "mcap_shares_m": 1470.95,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "KABO": {
+   "mcap_shares_m": 564.69,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "KRDI": {
+   "mcap_shares_m": 3922.94,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "KWIN": {
+   "mcap_shares_m": 10.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "KZPC": {
+   "mcap_shares_m": 288.11,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "LCSW": {
+   "mcap_shares_m": 83.33,
+   "mcap_asof": "2026-12-08",
+   "printed": [
+    {
+     "asof": "2026-09-30",
+     "shares_m": 80.0,
+     "note": "80,000,000 مطبوع، ثابت على أربع أعمدة"
+    }
+   ],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": 4.16,
+   "verdict": "STOP: العدد اللي وراء القيمة السوقية يخالف المطبوع"
+  },
+  "MAAL": {
+   "mcap_shares_m": 213.88,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MASR": {
+   "mcap_shares_m": 2135.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MBEG": {
+   "mcap_shares_m": 202.54,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MBSC": {
+   "mcap_shares_m": 52.57,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MCQE": {
+   "mcap_shares_m": 96.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MCRO": {
+   "mcap_shares_m": 3440.02,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MENA": {
+   "mcap_shares_m": 241.92,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MEPA": {
+   "mcap_shares_m": 655.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MFPC": {
+   "mcap_shares_m": 2868.14,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MFSC": {
+   "mcap_shares_m": 93.75,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MHOT": {
+   "mcap_shares_m": 792.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MICH": {
+   "mcap_shares_m": 109.69,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MILS": {
+   "mcap_shares_m": 10.7,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MIPH": {
+   "mcap_shares_m": 11.27,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MMAT": {
+   "mcap_shares_m": 50.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MOED": {
+   "mcap_shares_m": 1016.82,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MOIL": {
+   "mcap_shares_m": 25341.66,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MOIN": {
+   "mcap_shares_m": 260.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MOSC": {
+   "mcap_shares_m": 6.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MPCI": {
+   "mcap_shares_m": 22.75,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MPCO": {
+   "mcap_shares_m": 1000.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MPRC": {
+   "mcap_shares_m": 189.63,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "MTIE": {
+   "mcap_shares_m": 2265.93,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "NAHO": {
+   "mcap_shares_m": 19906.17,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "NARE": {
+   "mcap_shares_m": 127.75,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "NCCW": {
+   "mcap_shares_m": 252.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "NEDA": {
+   "mcap_shares_m": 63.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "NHPS": {
+   "mcap_shares_m": 16.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "NINH": {
+   "mcap_shares_m": 300.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "NIPH": {
+   "mcap_shares_m": 50.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "OBRI": {
+   "mcap_shares_m": 40.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "OCDI": {
+   "mcap_shares_m": 1289.29,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "OCPH": {
+   "mcap_shares_m": 24.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ODIN": {
+   "mcap_shares_m": 600.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "OFH": {
+   "mcap_shares_m": 4441.43,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "OIH": {
+   "mcap_shares_m": 5245.69,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "OLFI": {
+   "mcap_shares_m": 400.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ORAS": {
+   "mcap_shares_m": 116.76,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ORHD": {
+   "mcap_shares_m": 3650.13,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ORWE": {
+   "mcap_shares_m": 665.11,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "PHAR": {
+   "mcap_shares_m": 168.76,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "PHDC": {
+   "mcap_shares_m": 2859.91,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "PHTV": {
+   "mcap_shares_m": 25.35,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "POUL": {
+   "mcap_shares_m": 1789.35,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "PRCL": {
+   "mcap_shares_m": 50.37,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "PRDC": {
+   "mcap_shares_m": 1030.49,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "PRMH": {
+   "mcap_shares_m": 350.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "QNBE": {
+   "mcap_shares_m": 2154.82,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "RACC": {
+   "mcap_shares_m": 199.21,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "RAKT": {
+   "mcap_shares_m": 30.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "RAYA": {
+   "mcap_shares_m": 4281.3,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "RMDA": {
+   "mcap_shares_m": 2032.82,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ROTO": {
+   "mcap_shares_m": 17.31,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "RREI": {
+   "mcap_shares_m": 246.4,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "RUBX": {
+   "mcap_shares_m": 61.52,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SAUD": {
+   "mcap_shares_m": 727.14,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SCEM": {
+   "mcap_shares_m": 260.81,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SCFM": {
+   "mcap_shares_m": 6.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SCTS": {
+   "mcap_shares_m": 90.9,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SDTI": {
+   "mcap_shares_m": 52.99,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SEIG": {
+   "mcap_shares_m": 2.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SIPC": {
+   "mcap_shares_m": 250.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SKPC": {
+   "mcap_shares_m": 1134.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SMFR": {
+   "mcap_shares_m": 9.6,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SNFC": {
+   "mcap_shares_m": 163.93,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SPIN": {
+   "mcap_shares_m": 360.72,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SPMD": {
+   "mcap_shares_m": 1658.53,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SUGR": {
+   "mcap_shares_m": 142.2,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SVCE": {
+   "mcap_shares_m": 964.51,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "SWDY": {
+   "mcap_shares_m": 2139.36,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "TALM": {
+   "mcap_shares_m": 734.04,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "TANM": {
+   "mcap_shares_m": 145.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "TAQA": {
+   "mcap_shares_m": 1352.35,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "TMGH": {
+   "mcap_shares_m": 2060.65,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "TYCN": {
+   "mcap_shares_m": 52.25,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "UBEE": {
+   "mcap_shares_m": 1100.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "UEFM": {
+   "mcap_shares_m": 7.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "UEGC": {
+   "mcap_shares_m": 730.06,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "UNIP": {
+   "mcap_shares_m": 2284.48,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "UNIT": {
+   "mcap_shares_m": 235.42,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "VALU": {
+   "mcap_shares_m": 2106.36,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "VLMR": {
+   "mcap_shares_m": 46067.05,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "VLMRA": {
+   "mcap_shares_m": 830.84,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "WCDF": {
+   "mcap_shares_m": 7.5,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "WKOL": {
+   "mcap_shares_m": 8.4,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ZEOT": {
+   "mcap_shares_m": 200.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  },
+  "ZMID": {
+   "mcap_shares_m": 1000.0,
+   "mcap_asof": "2026-12-08",
+   "printed": [],
+   "numerator_basis": "unknown",
+   "numerator_why": null,
+   "diff_pct": null,
+   "verdict": "العدد من القيمة السوقية (مفيش مطبوع للسهم ده لسه)"
+  }
+ },
+ "stops": [
+  {
+   "ticker": "ISPH",
+   "mcap_shares_m": 1120.0,
+   "printed_shares_m": 1008.0,
+   "printed_asof": "2026-09-30",
+   "diff_pct": 11.11
+  },
+  {
+   "ticker": "LCSW",
+   "mcap_shares_m": 83.33,
+   "printed_shares_m": 80.0,
+   "printed_asof": "2026-09-30",
+   "diff_pct": 4.16
+  }
+ ]
+}
