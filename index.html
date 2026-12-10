@@ -3072,8 +3072,12 @@ const MKTW={d:'2026-12-02',n:165,a:62,pct:37.6,nApp:30,rows:[
  ['هابط واتساعه واسع أو وسط',8,[5.3,14.0,41],[0.6,12.7,37],147],
  ['هابط واتساعه ضيق (ضعيف)',20,[0.8,18.9,42],[1.6,14.4,37],1227]]};
 window.MK=null;async function loadMkt(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/market.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ch=JSON.stringify(j)!==JSON.stringify(window.MK);window.MK=j;if(ch){try{route()}catch(e){}}}catch(e){}}
-function mkData(){const M=window.MK;if(!M||!M.rows||!M.rows.length)return null;const rows=M.rows.map(a=>({tk:a[0],nm:a[1],sec:a[2],cl:a[3],ch:a[4],cap:a[5]})),g={};rows.forEach(r=>{if(r.sec)(g[r.sec]=g[r.sec]||[]).push(r.ch)});const secs=Object.entries(g).filter(([k,v])=>v.length>=2).map(([k,v])=>({k,n:v.length,avg:v.reduce((x,y)=>x+y,0)/v.length})).sort((a,b)=>b.avg-a.avg);const lead={};Object.values(rows.reduce((o,r)=>{if(r.sec&&isN(r.cap))(o[r.sec]=o[r.sec]||[]).push(r);return o},{})).forEach(v=>{v.sort((a,b)=>b.cap-a.cap);const top=v[0];if(!top)return;lead[top.sec]=v.filter((r,i)=>i<2&&r.cap>=top.cap*0.9).map(r=>r.tk)});
-return {rows,secs,asof:M.asof,n:M.n,caps:M.caps||0,lead}}
+function mkData(){const M=window.MK;if(!M||!M.rows||!M.rows.length)return null;
+ /* قرار 10 ديسمبر 2026: market.json فيه قائمة excluded بسبب مكتوب (DEIN: تداول حر 4.71% ومتوسط 30 يوم 299 سهم).
+    السهم المستثنى بيخرج من الحساب خالص — مش بيدخل بصفر — قبل متوسطات القطاعات وقبل ترتيب القادة. */
+ const exSet=new Set(((M.excluded)||[]).map(e=>e&&e.tk).filter(Boolean));
+ const rows=M.rows.map(a=>({tk:a[0],nm:a[1],sec:a[2],cl:a[3],ch:a[4],cap:a[5],ex:exSet.has(a[0])})),g={};rows.forEach(r=>{if(r.ex)return;if(r.sec)(g[r.sec]=g[r.sec]||[]).push(r.ch)});const secs=Object.entries(g).filter(([k,v])=>v.length>=2).map(([k,v])=>({k,n:v.length,avg:v.reduce((x,y)=>x+y,0)/v.length})).sort((a,b)=>b.avg-a.avg);const lead={};Object.values(rows.reduce((o,r)=>{if(r.sec&&isN(r.cap)&&!r.ex)(o[r.sec]=o[r.sec]||[]).push(r);return o},{})).forEach(v=>{v.sort((a,b)=>b.cap-a.cap);const top=v[0];if(!top)return;lead[top.sec]=v.filter((r,i)=>i<2&&r.cap>=top.cap*0.9).map(r=>r.tk)});
+return {rows,secs,asof:M.asof,n:M.n,caps:M.caps||0,lead,excluded:(M.excluded||[]).filter(e=>e&&e.tk),nUsed:rows.filter(r=>!r.ex).length}}
 function mktLeader(tk){const D=mkData();if(!D)return {ok:false,why:'مفيش ملف سوق'};const rr=D.rows.find(x=>x.tk===tk);if(rr&&rr.sec&&D.lead[rr.sec])return {ok:D.lead[rr.sec].includes(tk),sc:{k:rr.sec},cap:rr.cap,ch:rr.ch,lead:D.lead[rr.sec]};const r=D.rows.find(x=>x.tk===tk);if(!r||!r.sec)return {ok:false,why:'السهم مش في ملف السوق'};const sc=D.secs.find(x=>x.k===r.sec);if(!sc)return {ok:false,why:'قطاعه أقل من سهمين'};if(!(sc.avg>0))return {ok:false,why:'القطاع نازل',sc,ch:r.ch};const ex=r.ch-sc.avg;if(!(ex>0))return {ok:false,why:'مش هو اللي بيرفع القطاع',sc,ch:r.ch,ex};return {ok:true,sc,ch:r.ch,ex,asof:D.asof}}
 const MKT_SNAP={d:'2026-12-06',s:{'30':-0.19,'70':-0.86,'100':-0.66},src:'EGX indices page'};  // آخر قيمة معروفة للجلسة، تُستخدم فقط لو السلسلة نفسها مش قادرة تحسب، وبتظهر بتاريخها
 function mktStateCalc(arr,h,band,useR,useM){if(!arr||arr.length<h+2)return {cls:null};
@@ -3145,6 +3149,7 @@ function mktStrip(){const a=EGXD.idx.EGX30,n=a.length,w=a.slice(-150).filter(isN
  ${mktStateCards()}
  <div style="font-size:12px;line-height:1.7">المؤشر ${down?'تحت':'فوق'} متوسط 150 يوم بـ <b>${L(fmt(Math.abs(dist)*100,1)+'%')}</b></div>
  <div style="font-size:12px;line-height:1.7"><b>${L(MKTW.a)}</b> من <b>${L(MKTW.n)}</b> سهم سائل فوق متوسط 50 يوم = <b>${L(fmt(pctv,1)+'%')}</b> <span class="mut">(كل السوق حتى ${L(DMY(MKTW.d))})</span></div>
+ ${(()=>{const D=mkData();if(!D||!D.excluded||!D.excluded.length)return '';return '<div class="mut" style="font-size:10.5px;line-height:1.7">'+L('مستثنى من حساب القطاعات: ')+D.excluded.map(e=>L(e.tk)+(e.reason?(' — '+L(String(e.reason).split('؛')[0])):'')).join(' · ')+L(' — بيتشال من الحساب مش بيتحسب بصفر.')+'</div>'})()}
  <div style="font-size:12px;line-height:1.7">الشرط (هابط + ضيق) ${weak?'<b class="r">متحقق</b>':'غير متحقق'}</div>
  <div style="font-size:12px;line-height:1.7;margin-top:6px">${weak?'الخلاصة: الأسهم نزلت 15% أو أكتر في '+L('56')+' من كل 100 يوم ضعيف قبل 2019، و'+L('26')+' من كل 100 يوم ضعيف من 2019.':'الشرط غير متحقق حاليًا.'}</div>
  ${(()=>{const cnt={u:0,f:0,d:0},sm={},MD=mkData();
