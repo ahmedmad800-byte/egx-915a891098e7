@@ -82,7 +82,12 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
  /* كانوني v6 (10 ديسمبر 2026): BONY 2025-09-30 اتضاف بتشغيلي 1,075.48، فبقى لـBONY ربع موازي لأول مرة.
     الحساب: إيراد +24.7% (272.89/218.79)، تشغيلي −70.5% (317.12/1,075.48)، هامش تشغيلي 491.6% ← 116.2%
     أي تغيّر −76.4% ⇒ الفلاج بيتحقق بالمعادلة نفسها، مش باستثناء. */
- ok('4 flags equal the rule output (MFPC,POUL,BONY on the canonical series)',res.flags.slice().sort().join(',')==='BONY,MFPC,POUL',res.flags);
+ /* كانوني v18 (10 ديسمبر 2026): LCSW 2025-09-30 كان فاضي/غير صالح في v17، فمقارنة 3Q-2026 مكانتش موجودة أصلاً.
+    v18 ملأ الصف بالأرقام المطبوعة (صافي 97.11، إطار IFRS)، و3Q-2026 كمان IFRS ⇒ المقارنة سنة-لسنة سليمة
+    (مفيش fsMix ومفيش فرق إطار). والفلاج بيتحقق بالمعادلة: إيراد +18.8% (2,582.88/2,174.45)، تشغيلي −27.0%
+    (233.74/320.02) وهو تحت حد −25%، وهامش تشغيلي 9.0% مقابل 14.7% ⇒ −38.5%. الفلاج صح، والقائمة القديمة
+    كانت متجمدة على حالة بيانات مش موجودة. مش تصحيح للاختبار على مزاج الكود: الأرقام فوق هي اللي بتثبتها. */
+ ok('4 flags equal the rule output (LCSW,MFPC,POUL,BONY on the canonical series)',res.flags.slice().sort().join(',')==='BONY,LCSW,MFPC,POUL',res.flags);
  ok('5 reward/risk cell is "—" when there is no stop',res.rrCells.length===0,res.rrCells);
  ok('6 review level equals the effective stop',res.levelMismatch.length===0,res.levelMismatch);
  ok('7 a broken financial condition states its numbers',res.brokenNoNumbers.length===0,res.brokenNoNumbers);
