@@ -3067,7 +3067,7 @@ function riskLine(tk,pr){const r=riskFx(tk,pr);if(!r||r.n<2)return '';const T=r.
  const rows=row('التذبذب اليومي (ATR)',L(fmt(r.atr*100,1)+'%'),L('5.2%'),r.f[0])+row('السعر فوق متوسط 150 يوم',L(fmt(r.d150*100,0)+'%'),L('31%'),r.f[1])+row('عمر الموجة الحالية',L(wa.age+' جلسة')+(wa.up?'':' <span class="mut">(مش صاعدة)</span>'),L('43 جلسة وصاعدة'),r.f[2]);
  return `<div class="box" style="margin:8px 0;border:1px solid ${T[1]}"><b style="color:${T[1]}">خطر نزلة كبيرة: ${T[0]}</b> <span class="mut">(<span dir="rtl" style="unicode-bidi:isolate">${r.n} من 3</span> عوامل)</span><table style="margin-top:6px;font-size:11px"><tr><th style="font-size:10px">العامل</th><th style="font-size:10px">القيمة دلوقتي</th><th style="font-size:10px">الحد</th><th style="font-size:10px">الحالة</th></tr>${rows}</table><div style="margin-top:6px">في حالات تاريخية مشابهة، <b>${L(T[2])}</b> من كل 100 نزلوا 25% أو أكتر تحت سعر الدخول خلال 3 شهور (${L(T[3])} من كل 100 في 2023–2026)، مقابل ${L('17')} من كل 100 لأي سهم ممتد.</div><div class="mut" style="font-size:10.5px;margin-top:2px">تحذير احتمالي وليس توقعًا، ولا يغيّر الدرجة أو القرار.</div></div>`}
 function mktBreadth(){const a=EGXD.idx.EGX30,n=a.length;const w=a.slice(-150).filter(isN);if(w.length<140)return null;const sm=w.reduce((x,y)=>x+y,0)/w.length,up=a[n-1]>=sm;let k=0,t=0;RAW.forEach(r=>{const h=(S.hist[r[0]]||[]).filter(z=>z.c>0);if(h.length>=50){t++;const m=h.slice(-50).reduce((x,z)=>x+z.c,0)/50;if(h[h.length-1].c>m)k++}});if(t<10)return null;const pctv=k/t*100;return {up,pctv,k,t,weak:!up&&pctv<=40}}
-const MKTW={d:'2026-12-02',n:165,a:62,pct:37.6,nApp:30,rows:[
+const MKTW={d:'2026-12-10',n:247,a:69,pct:27.9,nApp:30,rows:[
  ['صاعد (أي اتساع)',69,[10.2,12.0,29],[12.1,9.7,22],1284],
  ['هابط واتساعه واسع أو وسط',8,[5.3,14.0,41],[0.6,12.7,37],147],
  ['هابط واتساعه ضيق (ضعيف)',20,[0.8,18.9,42],[1.6,14.4,37],1227]]};
@@ -3149,6 +3149,8 @@ function mktStrip(){const a=EGXD.idx.EGX30,n=a.length,w=a.slice(-150).filter(isN
  ${mktStateCards()}
  <div style="font-size:12px;line-height:1.7">المؤشر ${down?'تحت':'فوق'} متوسط 150 يوم بـ <b>${L(fmt(Math.abs(dist)*100,1)+'%')}</b></div>
  <div style="font-size:12px;line-height:1.7"><b>${L(MKTW.a)}</b> من <b>${L(MKTW.n)}</b> سهم سائل فوق متوسط 50 يوم = <b>${L(fmt(pctv,1)+'%')}</b> <span class="mut">(كل السوق حتى ${L(DMY(MKTW.d))})</span></div>
+ <div class="mut" style="font-size:10.5px;line-height:1.7">${L('أسهم EGX اللي بتتداول 20 جلسة من آخر 30 بمتوسط تداول ≥100 ألف جنيه/جلسة، واللي إقفالها فوق متوسط 50 يوم — بدون الأسهم المستثناة لضعف السيولة.')}</div>
+ <div class="mut" style="font-size:10px;line-height:1.6">${L('التعريف مثبت من 10/12/2026؛ أرقام ما قبله مش مقارنة.')}</div>
  ${(()=>{const D=mkData();if(!D||!D.excluded||!D.excluded.length)return '';return '<div class="mut" style="font-size:10.5px;line-height:1.7">'+L('مستثنى من حساب القطاعات: ')+D.excluded.map(e=>L(e.tk)+(e.reason?(' — '+L(String(e.reason).split('؛')[0])):'')).join(' · ')+L(' — بيتشال من الحساب مش بيتحسب بصفر.')+'</div>'})()}
  <div style="font-size:12px;line-height:1.7">الشرط (هابط + ضيق) ${weak?'<b class="r">متحقق</b>':'غير متحقق'}</div>
  <div style="font-size:12px;line-height:1.7;margin-top:6px">${weak?'الخلاصة: الأسهم نزلت 15% أو أكتر في '+L('56')+' من كل 100 يوم ضعيف قبل 2019، و'+L('26')+' من كل 100 يوم ضعيف من 2019.':'الشرط غير متحقق حاليًا.'}</div>
