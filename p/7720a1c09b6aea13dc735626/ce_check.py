@@ -9,7 +9,7 @@ p=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(__file__),'..
 s=open(p,encoding='utf-8').read(); i=s.index('const EGXD=')+len('const EGXD=')
 D,_=json.JSONDecoder().raw_decode(s[i:])
 # تغيّرات قيمة حقيقية مؤكدة من الإفصاح — مش أخطاء معامل
-ALLOW={('POUL','2026-09-27'):'اندماج: صاحب السهم القديم خسر 33% (1×2.688×9.53 مقابل 38.23) — تغيّر قيمة حقيقي مش انقسام',
+ALLOW={('POUL','2026-09-27'):'اندماج: k=3.673145 (مؤقت 10/12/2026) — 1×3.673145×9.53 = 35.01 مقابل 38.23 = -8.4%، تغيّر قيمة حقيقي مش انقسام؛ المعامل القديم 2.6882413586 ملغي',
        ('ADIB','2025-11-10'):'يوم استحقاق اكتتاب 1:4 بسعر 10.10؛ الجلسة فتحت على سعر مرجعي 23.08 وفضلت بين 22.67 و23.34 (مش بيع) — k = 26.50 ÷ 23.08',
        ('EFIH','2025-05-26'):'معامل 1.5 مؤكد (0.5 سهم مجاني لكل سهم، قرار لجنة القيد 15/05/2025)؛ المصدر بدّل الأساس 26/05 قبل المرجعي 02/06 فالفرق 0.69% هو حركة السوق قبل البدل'}
 bad=0
@@ -52,6 +52,17 @@ if os.path.exists(hp):
         if (m.group(1),m.group(2)) in ced:
             guarded='D.ce.some(' in H[max(0,m.start()-140):m.start()]
             print(f"{'INFO' if guarded else 'FAIL'} {m.group(1)} {m.group(2)}: موجود في ce وفي pxadj مع بعض"+(' — محمي بشرط ce.some' if guarded else ' — تعديل مزدوج')); bad+=0 if guarded else 1
+# فحص نسبة الملكية: أي حدث في ce ليه pre_shares و post_shares و holder_pct، النسبة الضمنية
+# (pre_shares × k ÷ post_shares) لازم تطابق النسبة المعلنة في حدود التقريب. الفحص ده عام على السجل كله.
+PCT_TOL=0.001
+for e in D['ce']:
+    if not all(x in e for x in ('pre_shares','post_shares','holder_pct')): continue
+    if not e.get('k'):
+        print(f"FAIL {e['t']} {e['d']}: pre_shares/post_shares/holder_pct موجودين من غير معامل k"); bad+=1; continue
+    imp=e['pre_shares']*e['k']/e['post_shares']; dif=abs(imp-e['holder_pct'])
+    tag='PASS' if dif<=PCT_TOL else 'FAIL'
+    print(f"{tag} {e['t']} {e['d']} نسبة الملكية الضمنية {imp*100:.4f}% مقابل المعلنة {e['holder_pct']*100:.4f}% (فرق {dif*100:.3f} نقطة مئوية)")
+    if dif>PCT_TOL: bad+=1
 # فحص حقول التصنيف: ca_type و comparatives_restated لازم موجودين وقيمهم من القوائم المسموحة
 TYPES={'cash_dividend','stock_dividend_bonus','rights_issue','share_exchange_merger','capital_change'}
 REST={'yes','no','not_applicable','unknown'}
