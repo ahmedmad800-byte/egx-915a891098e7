@@ -1239,11 +1239,16 @@ function epsCore(tk){try{
   const w=ps.slice(-4);
   if(w.length<4)return {na:true,why:'أقل من أربع أرباع فيها صافي'};
   const sum=Math.round(w.reduce((a,p)=>a+p.key_items.net_income.value,0)*100)/100;
-  /* عملة النافذة: من الصفوف لو مكتوبة، وإلا من ملاحظة الصف لو فيها EGP، وإلا جنيه مفترض ومعلّم. */
+  /* عملة النافذة، بأولوية: عمود العملة في الصف، وإلا سجل العملة (currency.json) اللي بيقرا كل إشارة عندنا
+     — ملاحظة التقدير، كارت «أسهم بأساس مختلف»، سعر التحويل القديم — وإلا ملاحظة الصف، وإلا جنيه مفترض ومعلّم.
+     ORAS فضل مفترضًا جنيه رغم إن التطبيق نفسه كان بيقول دولار في تلات حتت، وطلع مكرر 299x. */
   const ccs=[...new Set(w.map(p=>p.reporting_currency).filter(x=>x&&x!=='unknown'))];
   const noteHasEGP=w.some(p=>/EGP/i.test(p.row_note||''));
-  const ccy=ccs.length===1?ccs[0]:'EGP';
-  const ccyRead=(ccs.length===1)||noteHasEGP;
+  const _reg=((window.CCY||{}).tickers||{})[tk]||null;
+  let ccy='EGP',ccyRead=false,ccySrc='assumed';
+  if(ccs.length===1){ccy=ccs[0];ccyRead=true;ccySrc='row'}
+  else if(_reg&&_reg.ccy){ccy=_reg.ccy;ccyRead=true;ccySrc='register:'+(((_reg.evidence||[])[0]||{}).kind||'')}
+  else if(noteHasEGP){ccyRead=true;ccySrc='row_note'}
   const mc=mcapOf(tk);
   const from=w[0].period_end,to=w[3].period_end,last=qLatest();
   if(!mc)return {na:true,sum:sum,from:from,to:to,why:'مفيش عدد أسهم موثوق'};
@@ -1251,7 +1256,7 @@ function epsCore(tk){try{
   let v=raw,fx=null;
   if(ccy!=='EGP'){const r=(window.FX||{})[ccy];if(!r||!isN(r.rate))return {na:true,sum:sum,from:from,to:to,ccy:ccy,ccyRead:ccyRead,why:'القوائم بـ'+ccy+' ومفيش سعر تحويل موثق'};
     v=Math.round(raw*r.rate*1000)/1000;fx={rate:r.rate,asof:r.asof,src:r.src}}
-  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,fx:fx,sum:sum,shares:mc.count,sharesAsOf:mc.asof,
+  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,shares:mc.count,sharesAsOf:mc.asof,
     from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
  }catch(e){return {na:true,why:'خطأ في الحساب'}}}
 function epsTTM(tk){const h=epsHold(tk);if(h)return {na:true,hold:h,why:'العدد مش موثوق — المكرر والقيمة العادلة موقوفين'};return epsCore(tk)}
@@ -2888,6 +2893,7 @@ async function loadFund(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/fu
   try{const rsc=await fetch('p/7720a1c09b6aea13dc735626/share_counts.json',{cache:'no-store'});if(rsc.ok)window.SHARES=await rsc.json()}catch(esc){}
   /* أسعار تحويل موثقة بتاريخها — مفيش سعر ⇒ مفيش EPS لعملة غير الجنيه. */
   try{const rfx=await fetch('p/7720a1c09b6aea13dc735626/fx.json',{cache:'no-store'});if(rfx.ok)window.FX=await rfx.json()}catch(efx){}
+ try{const rccy=await fetch('p/7720a1c09b6aea13dc735626/currency.json',{cache:'no-store'});if(rccy.ok)window.CCY=await rccy.json()}catch(eccy){}
   try{const r6=await fetch('p/7720a1c09b6aea13dc735626/other_op_income.json',{cache:'no-store'});if(r6.ok)window.OOI=await r6.json()}catch(e6){}
   try{const r7=await fetch('p/7720a1c09b6aea13dc735626/quarter_gate.json',{cache:'no-store'});if(r7.ok)window.QGATE=await r7.json()}catch(e7){}
   try{const r8=await fetch('p/7720a1c09b6aea13dc735626/op_line.json',{cache:'no-store'});if(r8.ok)window.OPLINE=await r8.json()}catch(e8){}
