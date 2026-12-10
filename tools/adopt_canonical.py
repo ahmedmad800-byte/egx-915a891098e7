@@ -6,8 +6,8 @@
 import csv, hashlib, json, os, sys, collections, datetime
 
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
-SRC = '/downloads/quarterly_series_canonical_v7-ceb647c8.csv'
-EXPECTED = '2edf60609d535dbf'
+SRC = '/downloads/quarterly_series_canonical_v12-bcea8255.csv'
+EXPECTED = '33fefd3d60b25e2f'
 
 def sha(path):
     # الملف يتقفل قبل الهاش: هاش على ملف لسه بيتكتب بيطلع صح وهو غلط
@@ -33,7 +33,9 @@ for r in rows:
     t = r['ticker']
     o = out.setdefault(t, dict(meta.get(t) or {}, ticker=t, periods=[]))
     ki = {}
+    # v8: gross_profit_m بقى المطبوع، والمجمل اللي فيه الإهلاك اتنقل لعموده. الاتنين بيتخزنا باسمهم.
     for col, key in (('revenue_m', 'revenue'), ('gross_profit_m', 'gross_profit'),
+                     ('gross_profit_before_depreciation_m', 'gross_profit_before_depreciation'),
                      ('operating_profit_m', 'operating_profit'), ('net_income_m', 'net_income'), ('eps', 'eps')):
         v = num(r.get(col))
         if v is not None:
@@ -57,7 +59,10 @@ for r in rows:
         'row_state': (r.get('row_state') or '').strip() or None,
         'period_basis': (r.get('period_basis') or '').strip() or None,
         'period_source': (r.get('period_source') or '').strip() or None,
+        # v11: مصدر الرقم — feed (متحققش من بيان مطبوع) · original (البيان وقتها) · comparative (عمود المقارنة في بيان لاحق)
+        'figure_source': (r.get('figure_source') or '').strip() or None,
         'gross_basis': (r.get('gross_basis') or '').strip() or None,
+        'operating_profit_basis': (r.get('operating_profit_basis') or '').strip() or None,
         'departs_from_printed': (r.get('departs_from_printed') or '').strip() or None,
         'cumulative_scope_break': (r.get('cumulative_scope_break') or '').strip() or None,
         'row_note': r.get('row_note') or None,

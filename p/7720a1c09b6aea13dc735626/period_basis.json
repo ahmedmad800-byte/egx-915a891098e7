@@ -1,14 +1,14 @@
 {
  "at": "2026-12-10",
- "canonical_sha256": "2edf60609d535dbfe24783dafefbd5b864f319d610d5c3ed39afe2cbf24a1bb2",
- "canonical_rows": 1241,
+ "canonical_sha256": "33fefd3d60b25e2f7c950f034cf70e8c51a294a19a2bbb6cce200d2d896b8b13",
+ "canonical_rows": 1248,
  "rule": "كل صف ليه أساس: 3m / 6m / 12m / 2q. الصف اللي أساسه ≠ 3m صحيح في نفسه ومطبوع، ومسموح في قراءة السنة/التراكمي، وممنوع في أي حساب ربع أو نافذة TTM. الاسم المعروض بييجي من period_label، مش من خانة مبرشر.",
  "counts": {
-  "rows_total": 1241,
-  "rows_3m_default": 1233,
-  "rows_non_quarter": 8,
+  "rows_total": 1248,
+  "rows_3m_default": 1241,
+  "rows_non_quarter": 7,
   "by_basis": {
-   "6m": 4,
+   "6m": 3,
    "2q": 3,
    "12m": 1
   }
@@ -161,30 +161,6 @@
    "canonical_note": "NINE-MONTH CUMULATIVE ONLY (1 Jul 2025 - 31 Mar 2026), printed: revenue 861,181,523 / gross 150,792,317 / net after tax 33,922,976, pages 3-4 of 2026-05-12_338176_1.pdf. The row carries the nine-month figure in revenue_m because the quarter itself is NOT derivable: the six-month statement to 31 Dec 2025 is neither in the feed nor in the archive. Both cumulative fields are left EMPTY on purpose - t",
    "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
   },
-  "LCSW|2026-06-30": {
-   "ticker": "LCSW",
-   "period_end": "2026-06-30",
-   "period_basis": "6m",
-   "period_label": "النصف الأول 2026 (يناير – يونيو 2026)",
-   "months": 6,
-   "span": [
-    "2026-01-01",
-    "2026-06-30"
-   ],
-   "usable_annual": true,
-   "usable_quarter": false,
-   "in_ttm_window": false,
-   "proof": {
-    "kind": "twice_max_quarter",
-    "quarter_ticker": "LCSW",
-    "before": "2026-06-30",
-    "stated": 4389.87
-   },
-   "proof_computed": 4348.9,
-   "canonical_row_usable": "no",
-   "canonical_note": "SIX MONTHS IN A QUARTER SLOT. The row carries the printed first half of 2026 (revenue 4,389.87, gross 1,103.93 = printed H1 gross 960,875,490 plus that row depreciation 143.05, net 135.18) with cumulative_to equal to itself and cumulative_before zero, so nothing marks it as a half year. A six-month figure must never be summed with quarters: row_usable is no until the quarter itself is derived from",
-   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
-  },
   "MPCI|2026-06-30": {
    "ticker": "MPCI",
    "period_end": "2026-06-30",
@@ -247,11 +223,6 @@
    "row": "MILS 2026-03-31",
    "computed": 861.18,
    "stated": 861.18
-  },
-  {
-   "row": "LCSW 2026-06-30",
-   "computed": 4348.9,
-   "stated": 4389.87
   },
   {
    "row": "MPCI 2026-06-30",

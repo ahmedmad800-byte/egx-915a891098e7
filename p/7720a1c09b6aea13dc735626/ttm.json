@@ -62,8 +62,8 @@
    "window_type": "ttm_quarters"
   },
   "AMOC": {
-   "periods": 40,
-   "latest": "2026-06-30",
+   "periods": 41,
+   "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
    "ttm_from": "2025-07-01",
@@ -143,7 +143,7 @@
    "window_type": "ttm_quarters"
   },
   "BONY": {
-   "periods": 6,
+   "periods": 7,
    "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "unavailable",
@@ -203,8 +203,8 @@
    "window_type": "ttm_quarters"
   },
   "CPCI": {
-   "periods": 34,
-   "latest": "2026-06-30",
+   "periods": 35,
+   "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
    "ttm_from": "2025-09-30",
@@ -215,9 +215,9 @@
    "op_ttm": 750.31,
    "nonrec_rows": [],
    "nonrec_prev": [],
-   "stale_quarters": 0,
-   "stale": false,
-   "stale_note": null,
+   "stale_quarters": 1,
+   "stale": true,
+   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
    "window_type": "ttm_quarters"
   },
   "EFID": {
@@ -392,9 +392,9 @@
    "prev_to": "2025-09-30",
    "revenue_prev": 28105.44,
    "ni_prev": 1568.93,
-   "op_prev": 3118.55,
+   "op_prev": 2988.46,
    "revenue_chg": 26.3,
-   "op_chg": 46.9,
+   "op_chg": 53.3,
    "ni_chg": 70.4,
    "nonrec_rows": [],
    "nonrec_prev": [],
@@ -404,29 +404,29 @@
    "window_type": "ttm_quarters"
   },
   "LCSW": {
-   "periods": 39,
-   "latest": "2026-06-30",
+   "periods": 42,
+   "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
-   "ttm_from": "2025-03-31",
-   "ttm_to": "2025-12-31",
+   "ttm_from": "2025-12-31",
+   "ttm_to": "2026-09-30",
    "op_line": "operating_profit",
-   "revenue_ttm": 7803.68,
-   "ni_ttm": 340.89,
-   "op_ttm": 842.16,
-   "prev_from": "2024-03-31",
-   "prev_to": "2024-12-31",
-   "revenue_prev": 6644.69,
-   "ni_prev": 890.32,
-   "op_prev": 1158.75,
-   "revenue_chg": 17.4,
-   "op_chg": -27.3,
-   "ni_chg": -61.7,
+   "revenue_ttm": 9033.87,
+   "ni_ttm": 222.09,
+   "op_ttm": 847.93,
+   "prev_from": "2024-12-31",
+   "prev_to": "2025-09-30",
+   "revenue_prev": 7527.14,
+   "ni_prev": 342.9,
+   "op_prev": 875.72,
+   "revenue_chg": 20.0,
+   "op_chg": -3.2,
+   "ni_chg": -35.2,
    "nonrec_rows": [],
    "nonrec_prev": [],
-   "stale_quarters": 1,
-   "stale": true,
-   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
+   "stale_quarters": 0,
+   "stale": false,
+   "stale_note": null,
    "window_type": "ttm_quarters"
   },
   "MCQE": {
@@ -465,14 +465,14 @@
    "op_line": "operating_profit",
    "revenue_ttm": 35639.22,
    "ni_ttm": 15651.89,
-   "op_ttm": 16559.68,
+   "op_ttm": 16569.44,
    "prev_from": "2024-12-31",
    "prev_to": "2025-09-30",
    "revenue_prev": 25161.04,
    "ni_prev": 11348.09,
-   "op_prev": 11632.87,
+   "op_prev": 11589.09,
    "revenue_chg": 41.6,
-   "op_chg": 42.4,
+   "op_chg": 43.0,
    "ni_chg": 37.9,
    "nonrec_rows": [
     "2026-03-31"
@@ -514,8 +514,8 @@
    "window_type": "ttm_quarters"
   },
   "MPCI": {
-   "periods": 37,
-   "latest": "2026-06-30",
+   "periods": 38,
+   "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
    "ttm_from": "2025-03-31",
@@ -534,7 +534,7 @@
    "ni_chg": 37.8,
    "nonrec_rows": [],
    "nonrec_prev": [],
-   "stale_quarters": 2,
+   "stale_quarters": 3,
    "stale": true,
    "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
    "window_type": "ttm_quarters"
@@ -602,8 +602,8 @@
    "window_type": "ttm_quarters"
   },
   "ORWE": {
-   "periods": 41,
-   "latest": "2026-06-30",
+   "periods": 42,
+   "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
    "ttm_from": "2025-09-30",
@@ -622,14 +622,14 @@
    "ni_chg": 53.6,
    "nonrec_rows": [],
    "nonrec_prev": [],
-   "stale_quarters": 0,
-   "stale": false,
-   "stale_note": null,
+   "stale_quarters": 1,
+   "stale": true,
+   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
    "window_type": "ttm_quarters"
   },
   "PHDC": {
-   "periods": 42,
-   "latest": "2026-06-30",
+   "periods": 43,
+   "latest": "2026-09-30",
    "duplicate_periods": false,
    "state": "ok",
    "ttm_from": "2025-09-30",
@@ -648,9 +648,9 @@
    "ni_chg": 1.1,
    "nonrec_rows": [],
    "nonrec_prev": [],
-   "stale_quarters": 0,
-   "stale": false,
-   "stale_note": null,
+   "stale_quarters": 1,
+   "stale": true,
+   "stale_note": "آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص",
    "window_type": "ttm_quarters"
   },
   "POUL": {
@@ -822,8 +822,8 @@
   }
  },
  "counts": {
-  "ok_current": 27,
-  "stale": 4,
+  "ok_current": 25,
+  "stale": 6,
   "unavailable": 1
  },
  "period_basis_rule": "صف أساسه ≠ 3m (6m/12m/2q) ممنوع جوّه نافذة TTM حتى لو مطبوع وسليم — period_basis.json",
@@ -848,8 +848,8 @@
   }
  ],
  "counter": {
-  "current": 27,
-  "stale": 4,
+  "current": 25,
+  "stale": 6,
   "no_window": 1,
   "current_list": [
    "ADIB",
@@ -857,7 +857,6 @@
    "AMOC",
    "ARCC",
    "CLHO",
-   "CPCI",
    "EFID",
    "EFIH",
    "EGAL",
@@ -865,13 +864,12 @@
    "FAIT",
    "ISPH",
    "JUFO",
+   "LCSW",
    "MCQE",
    "MFPC",
    "MTIE",
    "OLFI",
    "ORAS",
-   "ORWE",
-   "PHDC",
    "POUL",
    "RACC",
    "RMDA",
@@ -886,7 +884,7 @@
     1
    ],
    [
-    "LCSW",
+    "CPCI",
     1
    ],
    [
@@ -895,7 +893,15 @@
    ],
    [
     "MPCI",
-    2
+    3
+   ],
+   [
+    "ORWE",
+    1
+   ],
+   [
+    "PHDC",
+    1
    ]
   ],
   "no_window_list": [
@@ -908,7 +914,6 @@
      "AMIA",
      "ARCC",
      "CLHO",
-     "CPCI",
      "EFID",
      "EFIH",
      "EGAL",
@@ -916,13 +921,12 @@
      "FAIT",
      "ISPH",
      "JUFO",
+     "LCSW",
      "MCQE",
      "MFPC",
      "MTIE",
      "OLFI",
      "ORAS",
-     "ORWE",
-     "PHDC",
      "POUL",
      "RACC",
      "RMDA",
@@ -933,9 +937,11 @@
     ],
     "stale": [
      "C",
-     "L",
+     "C",
      "M",
-     "M"
+     "M",
+     "O",
+     "P"
     ],
     "no_window": [
      "BONY"

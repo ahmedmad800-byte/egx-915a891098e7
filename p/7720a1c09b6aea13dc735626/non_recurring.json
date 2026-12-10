@@ -133,12 +133,6 @@
    "kind": "net_gt_operating",
    "canonical_diff": [
     {
-     "item": "operating_profit",
-     "canonical": 4189.11,
-     "printed": 4156.07,
-     "diff": -33.04
-    },
-    {
      "item": "net_income",
      "canonical": 5279.63,
      "printed": 5279.93,
@@ -162,12 +156,7 @@
    "revenue_printed": 8179.71,
    "canonical_ni": 5279.63,
    "nonrec_net_m": 2537.5,
-   "gp_gap_explained": {
-    "mubasher_gross": 5079.17,
-    "printed_gross": 4497.61,
-    "diff": 581.56,
-    "why": "الإهلاك 581.56 — مجمل مبرشر مش خصمه والمطبوع خصمه"
-   },
+   "gp_gap_explained": null,
    "core_item": "صافي أرباح فروق ترجمة أرصدة بعملات أجنبية",
    "core_m": 1997.65,
    "ni_ex_nonrec": 3282.28

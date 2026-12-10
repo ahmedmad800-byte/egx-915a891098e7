@@ -13,8 +13,8 @@ import csv, hashlib, json, os, sys
 BASE = os.path.join(os.path.dirname(__file__), '..', 'p', '7720a1c09b6aea13dc735626')
 CANONICAL = os.path.join(BASE, 'quarterly_all.json')
 OUT = os.path.join(BASE, 'period_basis.json')
-CSV_PATH = '/downloads/quarterly_series_canonical_v7-ceb647c8.csv'
-EXPECTED_CSV_SHA = '2edf60609d535dbfe24783dafefbd5b864f319d610d5c3ed39afe2cbf24a1bb2'
+CSV_PATH = '/downloads/quarterly_series_canonical_v12-bcea8255.csv'
+EXPECTED_CSV_SHA = '33fefd3d60b25e2f7c950f034cf70e8c51a294a19a2bbb6cce200d2d896b8b13'
 
 TOL = 0.02  # المطبوع مقرّب لخانة عشرية واحدة في بعض الصفوف
 
@@ -38,8 +38,8 @@ ROWS = [
      {'kind': 'residual', 'cum_to': 3133.09, 'cum_before': 1053.75, 'stated': 2079.34}),
     ('MILS', '2026-03-31', '2q', 'ربعين (أكتوبر 2025 – مارس 2026)', ('2025-10-01', '2026-03-31'),
      {'kind': 'residual', 'cum_to': 1079.36, 'cum_before': 218.18, 'stated': 861.18}),
-    ('LCSW', '2026-06-30', '6m', 'النصف الأول 2026 (يناير – يونيو 2026)', ('2026-01-01', '2026-06-30'),
-     {'kind': 'twice_max_quarter', 'quarter_ticker': 'LCSW', 'before': '2026-06-30', 'stated': 4389.87}),
+    # LCSW 2026-06-30 اتشال (قرار 10 ديسمبر 2026): v10 بيرجّعه ربع عادي — 2,433.07 + 1,956.80 = 4,389.87
+    # = التراكمي المطبوع، وperiod_basis = quarter. الوسم القديم (نصف سنة) كان بيقفل الصف من الحساب الربعي.
     ('MPCI', '2026-06-30', '12m', 'اثنا عشر شهرًا (يوليو 2025 – يونيو 2026)', ('2025-07-01', '2026-06-30'),
      {'kind': 'fy_after_three_quarters', 'column': 1705.93, 'q': [497.89, 457.63],
       'half': [375.20, 375.20], 'stated': 750.41}),
