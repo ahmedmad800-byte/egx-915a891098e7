@@ -545,6 +545,9 @@ function fundM(t){const F=window.FUND&&window.FUND.s&&window.FUND.s[t],key=t+'|'
    ممنوع صفر بدل رقم غايب: السنة الناقصة بتخلي البند null بسببها. */
 const CF5Y=['2021','2022','2023','2024','2025'];
 const CF5={niMinPctRev:5,alertCf:1.2,alertFcf:0.5,minYears:3};
+/* قرار أحمد 11 ديسمبر 2026: تنبيه الكابكس بيتوقف على ETEL لحد ما رقم الكابكس يتحقق،
+   ومابيتحسبش على أي سهم تاني. البند نفسه (cf) والنسبة التراكمية زي ما هما. */
+const FCFALERT_OFF={ETEL:1};
 function cf5(tk){
  const H=((window.FHIST||{}).tickers||{})[tk]||null;
  const rows=[],miss=[];
@@ -591,7 +594,7 @@ function cf5(tk){
  const fcfRatio=(sumCap!=null&&capNi>0)?(capOcf-sumCap)/capNi:null;
  const weak=(sumRev!=null&&sumRev>0&&sumNi<CF5.niMinPctRev/100*sumRev);
  return {ok:true,ratio:ratio,years:rows,sumOcf:sumOcf,sumNi:sumNi,sumRev:sumRev,sumCap:sumCap,fcfRatio:fcfRatio,weak:weak,
-  nYears:use.length,capYears:capYears,miss:miss,fcfAlert:(ratio>=CF5.alertCf&&fcfRatio!=null&&fcfRatio<CF5.alertFcf)};
+  nYears:use.length,capYears:capYears,miss:miss,fcfAlert:(FCFALERT_OFF[tk]==1)?null:(ratio>=CF5.alertCf&&fcfRatio!=null&&fcfRatio<CF5.alertFcf)};
 }
 /* سطر بند cf على الكارت: النسبة التراكمية + النسب السنوية الخمسة واتجاهها + تعليم «قياس ضعيف»
    + تنبيه الكابكس التفسيري (بلا درجات). الأساس بيتكتب صريح (X من 5) عشان الرقم التراكمي مايداريش سنة وحشة. */
