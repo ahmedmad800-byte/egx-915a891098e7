@@ -573,7 +573,9 @@ function cf5(tk){
    const hit=P.filter(x=>String(x.end||'').slice(0,4)===y)[0];
    if(hit&&isN(hit.capex))cap=Math.abs(hit.capex);
   }
-  if(cap==null){const cp=finCell(tk,248,col);if(isN(cp)&&Math.abs(cp)>=1&&(ocf==null||Math.abs(cp)>=0.01*Math.abs(ocf)))cap=Math.abs(cp)}
+  /* قرار أحمد 11 ديسمبر 2026: صف 248 في مرآة مباشر مش مصدر كابكس (بيطلع نسبة نمو عند بعض الأسهم).
+     الكابكس من fundamentals_history أو من قوائم fundamentals بس؛ السنة اللي مالهاش رقم بتفضل ناقصة
+     وبتتكتب «بيان ناقص» — ممنوع رقم صغير بدل بيان غايب. */
   const r=(ocf!=null&&ni!=null&&ni>0)?ocf/ni:null;
   rows.push({y:y,ocf:ocf,ni:ni,rev:rev,capex:cap,ratio:r,src:src});
   if(ocf==null||ni==null)miss.push(y);
@@ -621,6 +623,8 @@ function cf5Line(tk){
    +'<div style="margin-top:3px">'+an+'</div>';
   if(C.weak)body+='<div style="margin-top:3px;color:var(--am)">قياس ضعيف: صافي الربح التراكمي أقل من '+CF5.niMinPctRev+'% من الإيراد التراكمي — البند محسوب وبياخد درجته، والتعليم للقراءة بس</div>';
   if(tk==='MFPC')body+='<div style="margin-top:3px">أرقام 2022-2023 فيها أثر اندماج مع المصرية للأسمدة، والمقارنة بينهم مش تشغيلية خالصة</div>';
+ if(C.capYears==null||!C.capYears)body+='<div style="margin-top:3px" class="mut">بيان ناقص: كابكس السنين مش متاح — التدفق الحر مش محسوب</div>';
+ else if(C.nYears&&C.capYears<C.nYears)body+='<div style="margin-top:3px" class="mut">بيان ناقص: كابكس '+C.capYears+' من '+C.nYears+' سنين — التدفق الحر محسوب على المتاح بس</div>';
  if(C.fcfAlert)body+='<div style="margin-top:3px;color:var(--am)">التحويل العالي مش نقد تشغيلي: الكابكس بياخد معظمه — التدفق الحر '+fmt(C.sumOcf-(C.sumCap||0),0)+' مقابل صافي ربح '+fmt(C.sumNi,0)+' مليون (حر/صافي '+(C.fcfRatio<0?'−':'')+fmt(Math.abs(C.fcfRatio),2)+'). تنبيه تفسيري بلا درجات</div>';
  }
  return '<div style="margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:10px"><div style="font-size:11.5px">'+head+'</div>'
@@ -687,7 +691,18 @@ function calcAll(){
   const nT=bank?6:7,WT=bank?[30,15,15,15,10,15]:[25,15,15,10,15,10,10],nR=it.slice(0,nT).filter(x=>x!=null).length,minN=bank?4:5,ok=nR>=minN?1:0,part=ok&&nR<nT?1:0;
   const wAv=WT.reduce((a,w,i)=>a+(it[i]!=null?w:0),0),sumIt=it.slice(0,nT).reduce((a,x)=>a+(x||0),0),comp=Math.round(wAv);
   const ex=fundExtra(t,bank),exW=ex.reduce((a,e)=>a+e.w,0),exP=ex.reduce((a,e)=>a+e.w*e.v,0);
-  fin[t]={ok,part,comp,nR,nT,ex,cf5:C5,score:ok?((0.8*sumIt+exP)/(0.8*wAv+exW)*100):null,note:ok?(part?'مالي جزئي: '+nR+' من '+nT+' بنود ('+comp+'% من الأوزان)':''):'بيانات مالية ناقصة: '+(nT-nR)+' من '+nT+' بنود (الحد الأدنى '+minN+')',roe,nm,ng,rg,de,cr,cf,roa,eq,ld,cor,items:it};const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;if(T_.ok){fin[t].scoreY=fin[t].score;fin[t].score=T_.score;fin[t].nR=T_.nR;fin[t].nT=T_.nT;fin[t].comp=T_.comp;fin[t].part=T_.part;fin[t].note=T_.note;fin[t].basis='12m'}}});
+  fin[t]={ok,part,comp,nR,nT,ex,cf5:C5,score:ok?((0.8*sumIt+exP)/(0.8*wAv+exW)*100):null,note:ok?(part?'مالي جزئي: '+nR+' من '+nT+' بنود ('+comp+'% من الأوزان)':''):'بيانات مالية ناقصة: '+(nT-nR)+' من '+nT+' بنود (الحد الأدنى '+minN+')',roe,nm,ng,rg,de,cr,cf,roa,eq,ld,cor,items:it};/* قرار أحمد 11 ديسمبر 2026: الدرجة الكاملة ماتتبدلش أبداً بدرجة جزئية. الكاملة على 12 شهر بتحل محل
+   السنوية الكاملة زي الأول؛ الجزئية بتحل محل كاملة ممنوعة، وبتتحسب بس لو مفيش كاملة أصلاً، وبتتعلم
+   «جزئي» وبتخرج من الترتيب والمقارنة. غياب بند ضعيف مابقاش بيرفع درجة أحد. */
+const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
+ const aFull=!!(fin[t].ok&&!fin[t].part&&fin[t].score!=null),tFull=!!(T_.ok&&!T_.part&&T_.score!=null);
+ if(tFull){fin[t].scoreY=fin[t].score;fin[t].score=T_.score;fin[t].nR=T_.nR;fin[t].nT=T_.nT;fin[t].comp=T_.comp;fin[t].part=0;fin[t].note=T_.note;fin[t].basis='12m'}
+ else if(T_.ok&&T_.score!=null){
+  if(aFull){fin[t].partial12={score:T_.score,comp:T_.comp,nR:T_.nR,nT:T_.nT,note:T_.note};fin[t].note=''}
+  else{fin[t].scoreY=fin[t].score;fin[t].score=T_.score;fin[t].nR=T_.nR;fin[t].nT=T_.nT;fin[t].comp=T_.comp;fin[t].part=1;fin[t].note=T_.note;fin[t].basis='12m'}
+ }
+ if(fin[t].ok&&fin[t].part)fin[t].partial=1;
+}});
  // --- التقييمي (القيمة العادلة)
  const val={};const azs={};
  tk.forEach(t=>{const m=META[t],b=FB(t);if(!b){azs[t]=null;return}const r=o=>finCell(t,120,o),n0=x=>x==null?0:x;
@@ -4358,7 +4373,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   const _i=head.lastIndexOf('<div class="seg">');
   const headTop=_i>0?head.slice(0,_i):head,headSeg=_i>0?head.slice(_i):'';
   return headTop+headSeg+decBlock(tk)+reviewCard(tk)+evtCard(tk)+gatesCard(tk)+detailsCard(tk)+tabs('an')};
- if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${fx.nc?L('غير قابلة للحساب'):L(Math.round(fx.score)+'%')}</b>${trendWord(tk)}${trendWhy(tk)}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">نسب مش محسوبة: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال بنود القوائم الموزونة</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">وزن البنود المتاحة من إجمالي الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">الدرجة محسوبة من البنود المتاحة فقط وموزونة بأوزانها، والثقة في القرار أقل، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}${cf5Line(tk)}</div>`:'';
+ if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${fx.nc?L('جزئي '+Math.round(fx.score)+'%'):L(Math.round(fx.score)+'%')}</b>${trendWord(tk)}${trendWhy(tk)}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">نسب مش محسوبة: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال بنود القوائم الموزونة</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">وزن البنود المتاحة من إجمالي الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">جزئي: الدرجة محسوبة من البنود المتاحة فقط، ومش داخلة في ترتيب الأسهم ولا في المقارنة بينهم، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}${(fx.partial12?'<div class="mut" style="margin-top:4px">12 شهر جزئي (تغطية '+fx.partial12.comp+'%): '+Math.round(fx.partial12.score)+'% — للقراءة بس، مش داخلة في الدرجة ولا في المقارنة.</div>':'')}${cf5Line(tk)}</div>`:'';
   /* بلوك البند المتكرر/غير المتكرر بيظهر دايمًا على تاب المالي، حتى لو السهم مالوش صف 9M في cmpCard */
   const _itemsBlk='<div class="card" style="margin-top:12px"><div class="h"><span>'+L('بنود غير تشغيلية متكررة')+'</span></div>'+recLine(tk)+nrDocLine(tk)+'</div>';
   return head+fcard+cmpCard(tk)+((recTicker(tk)||nrDocRows(tk).length)?_itemsBlk:'')+finTab(tk)+mfpcBasisCard(tk)+notesBlk(fundM(tk),tk)+finInfo(tk)+tabs('an')}
@@ -4608,12 +4623,12 @@ function cmpCard(tk){
   +_nra9.items.map(x=>'<div class="mut" style="font-size:10.5px;line-height:1.7">'+numIso(x.period_end+' · '+x.core_item+' '+fmt(x.core_m,2)+' مليون')+(x.direction_note?('<br>'+numIso(x.direction_note)):'')+'</div>').join('')
   +'</div>';}
  const Ff=addFund(tk),xf=getRC()[tk]||{};
- const fsc=(xf.fin&&xf.fin.ok&&isN(xf.fin.score))?Math.round(xf.fin.score):null;
+ const fscP=!!(xf.fin&&xf.fin.partial),fsc=(xf.fin&&xf.fin.ok&&isN(xf.fin.score))?Math.round(xf.fin.score):null;
  const stg=x=>x===true?'<b style="color:var(--g)">متحقق</b>':x===false?'<b style="color:var(--am)">غير متحقق</b>':(x==='stale'?'<b style="color:var(--am)">قديمة — مش داخل في الحكم</b>':'<b class="mut">غير متاح</b>');
  const grow=(t,v,per,cond,ok)=>'<div style="padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="grow"><div style="font-size:12px"><b>'+t+'</b></div><div class="mut" style="font-size:10.5px">'+per+'</div><div class="mut" style="font-size:10.5px">'+cond+'</div></div><div style="text-align:left;min-width:92px"><div style="font-size:12.5px">'+L(v)+'</div><div style="font-size:10.5px">'+stg(ok)+'</div></div></div>';
  h+=grow('التوزيع',(Ff.divCut===true?'اتخفض':(Ff.divCut===false?'مش متخفض':'—')),(Ff.divNote||'مفيش سجل كوبونات'),'الشرط مش متخفض',(Ff.divCut==null?null:!Ff.divCut));
  h+=(_isBk?naRow('الدين'):grow('الدين',(Ff.debt!=null?fmt(Ff.debt,2)+'×':'—'),(Ff.debtLab||'آخر ميزانية'),'الشرط أقل من 2×',(Ff.debt==null?null:((Ff.debtFresh===false)?'stale':Ff.debt<2))));
- h+=grow('الدرجة المالية',(fsc!=null?fsc+'/100':'—'),'12 شهر','الشرط 55 أو أكتر',(fsc==null?null:fsc>=55));
+ h+=grow('الدرجة المالية',(fscP?'جزئي — مش داخل في الشرط':(fsc!=null?fsc+'/100':'—')),(fscP?'تغطية ناقصة':'12 شهر'),'الشرط 55 أو أكتر',(fscP||fsc==null)?null:(fsc>=55));
  if(!h)return '';
  const ps=(r26&&r26.period_start)||'',pe=(r26&&r26.period_end)||'';
  const curc=(r26&&r26.currency)||(r25&&r25.currency)||'EGP';
