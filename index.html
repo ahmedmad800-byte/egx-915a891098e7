@@ -2930,6 +2930,184 @@ window.DIVS=null;async function loadDivs(){try{const r=await fetch('p/7720a1c09b
 function capCfg(){const c=(S.settings||{}).cap||{};return {sav:isN(+c.sav)?+c.sav:6006,mon:isN(+c.mon)?+c.mon:2000}}
 function SAVX(){try{var s=capCfg().sav;return isFinite(s)&&s>0?s:0}catch(e){return 0}}
 function editCap(k){const c=capCfg(),lab={sav:'الادخار السحابي في حساب الوسيط (ج.م)',mon:'الإضافة الشهرية (ج.م)'}[k];const v=prompt(lab,String(c[k]));if(v==null)return;const r=+String(v).replace(/[^0-9.]/g,'');if(!(r>=0)){alert('رقم غير منطقي');return}S.settings=S.settings||{};S.settings.cap={sav:c.sav,mon:c.mon};S.settings.cap[k]=r;save();render()}
+/* ===== الموزع الشهري (برانش 11 ديسمبر 2026 — شكل للمراجعة، مش منشور) =====
+   القاعدة الحاكمة، منقولة بالحرف من ملف v26 ومسجّلة في الذاكرة:
+   1) أحسن ٢ فرص دخول + أحسن ٢ تعزيز، مش اختيار عشوائي (investing-rules، 28/11/2026).
+   2) تلتين للتعزيز وتلت للدخول الجديد لما السوق هابط والشركة سليمة ماليًا ومفيش أخبار سلبية؛ غير كده نص/نص (investing-rules، 28/11/2026).
+   3) الموزع بيسيب احتياطي كاش ١٠٪ من قيمة المحفظة، وعشان كده المبلغ الموزَّع أقل من الإيداع (egx-smart-analyst-decisions، 27/11/2026، رقم إنسكت قابل للتعديل).
+   4) الإيداع المتوقع مش كاش لحد ما يتأكد، فمش داخل الحساب (investing-rules، 28/11/2026). كلاود بيتحسب كاش متاح (8/12/2026).
+   كل رقم في الشاشة جاي من محرك التطبيق: decSix/signalOf للقرار، reinfGate/addZone لشروط التعزيز، stockCapPct وcfg().minTrade للحدود. */
+function allocCash(){
+ const T=totals(),P=CF.P;
+ const cash=Math.max(0,cashBalance()),sav=Math.max(0,SAVX());
+ const pend=(S.orders||[]).filter(o=>o&&o.side=='شراء').reduce((a,o)=>a+(+o.qty||0)*(+o.price||0),0);
+ const reserve=P.reserve*Math.max(0,T.total);
+ return {cash,sav,now:cash+sav,pend,reserve,free:Math.max(0,cash+sav-pend-reserve),total:T.total};
+}
+function allocEntries(){
+ const o=owned(),out=[];allocErrs=0;
+ RAW.map(r=>r[0]).forEach(t=>{
+  if(o.includes(t))return;
+  try{
+   const x=getRC()[t];if(!x||x.blocked)return;
+   const d=decSix(t);if(!d||d.t!='شراء')return;
+   const sg=signalOf(t),st=ST[t]||{};
+   out.push({t,name:st.name||'',score:isN(x.J)?Math.round(x.J):score(ST[t]),px:px(t),sup:st.sup,why:(sg.why||[])[0]||''});
+  }catch(e){allocErrs++}
+ });
+ out.sort((a,b)=>b.score-a.score);
+ return out;
+}
+let allocErrs=0;
+function allocNear(){ // أقرب مرشح دخول مش مكتمل، للسبب اللي بيتقال بدل ما الشاشة تبقى فاضية بلا تفسير
+ const o=owned(),out=[];
+ RAW.map(r=>r[0]).forEach(t=>{
+  if(o.includes(t))return;
+  try{
+   const x=getRC()[t];if(!x||x.blocked)return;
+   const d=decSix(t);if(!d)return;
+   out.push({t,name:(ST[t]||{}).name||'',dec:d.t,sub:d.sub||'',score:isN(x.J)?Math.round(x.J):score(ST[t]),px:px(t),sup:(ST[t]||{}).sup});
+  }catch(e){}
+ });
+ out.sort((a,b)=>b.score-a.score);
+ return out;
+}
+function allocAdds(){
+ const out=[];
+ owned().forEach(t=>{
+  let g=null;try{g=reinfGate(t)}catch(e){allocErrs++;return}
+  if(!g||!g.ok||!g.az)return;
+  const az=g.az,x=getRC()[t]||{},st=ST[t]||{};
+  let rc=null;try{rc=reinfConds(t)}catch(e){rc=null}
+  const conds=rc&&rc.conds?rc.conds:[];
+  const met=conds.filter(c=>c.state==='met').length;
+  const miss=conds.filter(c=>c.state!=='met'&&c.state!=='unknown').map(c=>c.short||c.name);
+  const fv=x.val&&isN(x.val.L)?x.val.L:null;
+  out.push({t,name:st.name||'',score:isN(x.J)?Math.round(x.J):0,px:px(t),avg:az.avg,top:az.top,bot:az.bot,dd:az.dd,
+   met,tot:conds.length,miss,disc:(fv&&fv>0)?(fv-px(t))/fv:null});
+ });
+ // ترتيب أحمد (10:49، 8 ديسمبر): الدرجة، وبعدها شروط التعزيز المتحققة، وبعدها خصم القيمة العادلة
+ out.sort((a,b)=>(b.score-a.score)||(b.met-a.met)||((b.disc||0)-(a.disc||0)));
+ return out;
+}
+function allocSize(t,amount,isAdd){
+ const p=px(t),c=cfg();
+ if(!(p>0))return {q:0,why:'مفيش سعر للسهم'};
+ if(!(amount>0))return {q:0,why:'مفيش مبلغ'};
+ const fee=g=>c.commFixed+g*c.commPct/100+g*c.stampBuy/100;
+ let q=Math.floor((amount-c.commFixed)/(p*(1+(c.commPct+c.stampBuy)/100)));
+ if(q<1)return {q:0,why:'المبلغ أقل من سهم واحد'};
+ const T=Math.max(0,totals().total),capPct=stockCapPct(t)/100;
+ const posV=(isAdd&&position(t))?position(t).mv:0;
+ const room=Math.max(0,capPct*T-posV);
+ let capped=false;
+ if(room>0){const qc=Math.floor(room/p);if(qc<q){q=qc;capped=true}}
+ else if(isAdd)return {q:0,why:'سقف السهم اتستهلك'};
+ const gross=q*p,cost=gross+fee(gross);
+ if(cost<CF.P.minTrade)return {q:0,gross,fee:fee(gross),cost,why:'أقل من الحد الأدنى للصفقة '+fmt(CF.P.minTrade,0)+' ج.م'};
+ return {q,gross,fee:fee(gross),cost,capped};
+}
+function allocPlan(){
+ const cash=allocCash(),mon=Math.max(0,+capCfg().mon||0),budget=mon+cash.free;
+ const m=marketState(),entries=allocEntries(),adds=allocAdds();
+ const tilt=(m.down===1&&adds.length>0);
+ const addBudget=budget*(tilt?2/3:0.5),entryBudget=budget-addBudget;
+ /* لو نصيب الخانة أقل من الحد الأدنى للصفقة، الناحية تنزل لمرشح واحد بدل اتنين؛ ولو النصيب كله أقل من الحد الأدنى، مفيش تنفيذ والفلوس تفضل كاش. */
+ const slots=(list,slice,isAdd)=>{
+  const per=slice/2,min=CF.P.minTrade||0;
+  let n=2;if(per<min)n=(slice>=min)?1:0;
+  if(list.length===1&&n===2)n=1;   // مرشح واحد في الناحية: نصيبها كله بيروح له، مش نصه يفضل كاش بلا سبب
+  return list.slice(0,n).map((c,i)=>{
+   const amt=slice/n,s=allocSize(c.t,amt,isAdd);
+   return Object.assign({},c,{amt,ord:i+1,n,q:s.q,gross:s.gross,fee:s.fee,cost:s.cost||0,capped:s.capped,skip:s.q?null:s.why});
+  });
+ };
+ const eSlots=slots(entries,entryBudget,false),aSlots=slots(adds,addBudget,true);
+ const used=eSlots.concat(aSlots).reduce((a,x)=>a+(x.cost||0),0);
+ return {cash,mon,budget,m,tilt,addBudget,entryBudget,entries,adds,eSlots,aSlots,used,left:Math.max(0,budget-used),near:allocNear(),dataPending:allocErrs>0};
+}
+function allocSlotRow(s,kind){
+ const isAdd=kind=='add';
+ const head=`<div class="row" style="align-items:flex-start;padding:8px 0">
+  <div style="flex:0 0 22px;height:22px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:11px;display:flex;align-items:center;justify-content:center">${L(String(s.ord))}</div>
+  <div class="grow">
+   <div><b style="font-size:14px">${s.t}</b> <span class="mut" style="font-size:11px">${s.name||''}</span>
+    <span class="chip" style="background:var(--g);color:#fff;font-size:10px;padding:0 7px;margin-inline-start:4px">${L(isAdd?'تعزيز':'شراء')}</span>
+    <span class="mut" style="font-size:10.5px;margin-inline-start:4px">${L('درجة '+s.score)}</span></div>
+   <div class="mut" style="font-size:11px;margin-top:2px">${isAdd
+     ? L('السعر '+fmt(s.px)+' · متوسطك بعد التوزيعات '+fmt(s.avg)+' · نازل '+fmt(s.dd,1)+'%')
+     : L('السعر '+fmt(s.px)+(isN(s.sup)&&s.sup>0?(' · الدخول عند '+fmt(s.sup)+' (نطاق ±'+fmt(CF.P.zone*100,1)+'%)'):''))}</div>`;
+ const body=s.skip
+  ? `<div class="mut" style="font-size:11px;margin-top:3px">${L('مش هيتنفّذ: '+s.skip)}</div></div></div>`
+  : `<div style="margin-top:4px;font-size:12px">${L(fmt(s.amt,0)+' ج.م ← '+s.q+' سهم')} <span class="mut" style="font-size:10.5px">${L('('+fmt(s.cost,0)+' ج.م مع العمولة)')}</span></div>
+     <div class="mut" style="font-size:10.5px;margin-top:1px">${isAdd?L('شروط التعزيز '+s.met+' من '+s.tot):''}${isAdd&&s.miss&&s.miss.length?L(' · ناقص: '+s.miss[0]):''}${s.capped?L(' · محدود بسقف السهم'):''}</div>
+     <div class="mut" style="font-size:10.5px;margin-top:1px">${(s.why||'').slice(0,90)}</div></div></div>`;
+ return head+body;
+}
+function AllocPage(){
+ const A=allocPlan(),money=v=>L(fmt(v,0)),m=A.m,w=mktWord(m);
+ const splitWhy=A.tilt
+  ?'السوق هابط ('+w+' '+m.tot+'/6) وفي مرشح تعزيز مستوفي الشرط المالي — القاعدة تميل للتعزيز'
+  :(m.down===1?'السوق هابط بس مفيش مرشح تعزيز مستوفي الشرط المالي — القاعدة ترجع نص/نص':'السوق '+w+' ('+m.tot+'/6) — القاعدة نص/نص');
+ const nearTxt=(()=>{
+  if(A.entries.length)return '';
+  const n=A.near[0];
+  if(!n)return 'مفيش أسهم غير مملوكة عندها بيانات كافية النهاردة.';
+  return 'أقرب مرشح: '+n.t+' بدرجة '+n.score+' — قراره «'+n.dec+'»'+(n.sub?' ('+n.sub.slice(0,60)+')':'')+'.';
+ })();
+ const addNearTxt=(()=>{
+  if(A.adds.length)return '';
+  if(!owned().length)return 'مفيش مراكز مملوكة في التطبيق، فمفيش تعزيز يتوزّع عليه.';
+  return 'مفيش سهم مملوك مستوفي شروط التعزيز النهاردة (السعر ٥٪ تحت المتوسط + الشرط المالي + سبب النزول).';
+ })();
+ const sect=(title,sub,rows,empty,slice,kind)=>{
+  const body=rows.length?rows.map(s=>allocSlotRow(s,kind)).join(''):'<div class="mut" style="font-size:11.5px;line-height:1.7">'+empty+'</div>';
+  return '<div class="card"><div class="h"><span>'+title+'</span><span class="chip" style="background:var(--soft);color:var(--ink);font-size:10.5px">'+money(slice)+' ج.م</span></div>'
+   +'<div class="mut" style="font-size:10.5px;margin-bottom:2px">'+sub+'</div>'+body+'</div>';
+ };
+ const perLine=(slice,rows)=>slice<=0?'مفيش نصيب يتوزّع':(rows.length?(rows.length===1?('نصيب '+fmt(slice,0)+' ج.م — مرشح واحد، فبياخده كله'):('نصيب '+fmt(slice,0)+' ج.م · كل خانة '+fmt(slice/rows.length,0)+' ج.م')):('نصيب '+fmt(slice,0)+' ج.م — مفيش مرشح، فبيفضل كاش'));
+ const entrySub=L('نصيب الدخول الجديد — '+perLine(A.entryBudget,A.eSlots));
+ const addSub=L('نصيب التعزيز — '+perLine(A.addBudget,A.aSlots));
+ return `
+ <div class="card"><div class="h"><span>المبلغ اللي هيتوزّع</span><button class="btn" style="padding:1px 7px;font-size:11px" onclick="editCap(&quot;mon&quot;)">تعديل الإضافة</button></div>
+  <div style="text-align:center;margin:2px 0 8px"><div style="font-size:30px;font-weight:700;line-height:1.15">${money(A.budget)} <span style="font-size:13px">ج.م</span></div>
+  <div class="mut" style="font-size:11px">${L('إضافة شهرية '+fmt(A.mon,0)+' + كاش متاح بعد الاحتياطي '+fmt(A.cash.free,0))}</div></div>
+  <div class="row" style="padding:4px 0"><div class="grow" style="font-size:12px">كاش متاح <span class="mut" style="font-size:10.5px">· نقد المحفظة + كلاود</span></div><b style="font-size:12.5px">${money(A.cash.now)}</b></div>
+  ${A.cash.pend>0?`<div class="row" style="padding:4px 0"><div class="grow" style="font-size:12px">أوامر شراء معلقة محجوزة</div><b style="font-size:12.5px;color:var(--r)">${L('−'+fmt(A.cash.pend,0))}</b></div>`:''}
+  <div class="row" style="padding:4px 0"><div class="grow" style="font-size:12px">احتياطي ${L(fmt(CF.P.reserve*100,0)+'%')} من إجمالي الثروة <span class="mut" style="font-size:10.5px">${L(fmt(A.cash.total,0)+' ج.م')}</span></div><b style="font-size:12.5px;color:var(--r)">${L('−'+fmt(A.cash.reserve,0))}</b></div>
+  <div class="mut" style="font-size:10.5px;margin-top:4px">الإيداع المتوقع مش داخل الحساب: مش كاش لحد ما تأكده.</div>
+ </div>
+ <div class="card"><div class="h"><span>القسمة</span><span class="chip" style="background:${m.down===1?'var(--r)':'var(--bl)'};color:#fff;font-size:10.5px">${L(w+' '+m.tot+'/6')}</span></div>
+  <div class="grid2" style="gap:8px">
+   <div style="background:var(--tg);border-radius:14px;padding:8px;text-align:center"><div class="mut" style="font-size:10.5px">تعزيز</div><b style="font-size:16px">${money(A.addBudget)}</b><div class="mut" style="font-size:10px">${L(A.tilt?'تلتين':'نص')}</div></div>
+   <div style="background:var(--tbl);border-radius:14px;padding:8px;text-align:center"><div class="mut" style="font-size:10.5px">دخول جديد</div><b style="font-size:16px">${money(A.entryBudget)}</b><div class="mut" style="font-size:10px">${L(A.tilt?'تلت':'نص')}</div></div>
+  </div>
+  <div class="mut" style="font-size:10.5px;margin-top:6px;line-height:1.7">${splitWhy}. وتلتين التعزيز مش بتتفعّل غير لما الشركة سليمة ماليًا ومفيش أخبار سلبية — ده اللي بوابة التعزيز بتشيك عليه قبل ما السهم يظهر هنا.</div>
+ </div>
+ ${A.dataPending?'<div class="card"><div class="mut" style="font-size:11.5px">بيانات السوق لسه بتحمّل، والشاشة بتتحدّث لوحدها لما توصل. المرشحين اللي فوق مش نهائيين.</div></div>':''}
+ ${A.budget>0?'':`<div class="card"><div class="mut" style="font-size:11.5px">مفيش مبلغ يتوزّع النهاردة: الإضافة الشهرية ${money(A.mon)} والكاش بعد الاحتياطي ${money(A.cash.free)}.</div></div>`}
+ ${sect('دخول جديد — أحسن ٢','أعلى درجة بين الأسهم اللي قرارها «شراء» النهاردة',A.eSlots,nearTxt,A.entryBudget,'entry')}
+ ${sect('تعزيز — أحسن ٢','الشرط: السعر 5% تحت متوسطك بعد التوزيعات، من غير كسر للدعم القوي',A.aSlots,addNearTxt,A.addBudget,'add')}
+ <div class="card"><div class="h"><span>الحساب</span></div>
+  <div style="font-size:12px;line-height:2">
+   <div class="row" style="padding:3px 0"><div class="grow">المبلغ الموزَّع</div><b>${money(A.used)}</b></div>
+   <div class="row" style="padding:3px 0"><div class="grow">هيفضل كاش</div><b>${money(A.left)}</b></div>
+  </div>
+  <details style="margin-top:6px"><summary class="mut" style="font-size:11px;cursor:pointer">القاعدة بالحرف وطريقة الحساب</summary>
+   <div class="mut" style="font-size:11px;line-height:1.95;margin-top:6px">
+    1. أحسن ٢ دخول + أحسن ٢ تعزيز، مش اختيار عشوائي. <span style="opacity:.75">(قاعدة أحمد، 28/11/2026)</span><br>
+    2. تلتين للتعزيز وتلت للدخول الجديد لما السوق هابط والشركة سليمة ماليًا ومفيش أخبار سلبية؛ غير كده نص/نص. <span style="opacity:.75">(نفس القاعدة)</span><br>
+    3. احتياطي كاش 10% من قيمة المحفظة قبل التوزيع. <span style="opacity:.75">(إعداد التطبيق، قابل للتعديل)</span><br>
+    4. الإيداع المتوقع مش كاش لحد ما تأكده، وكلاود بيتحسب كاش متاح. <span style="opacity:.75">(28 نوفمبر و8 ديسمبر)</span><br>
+    5. الكميات بأعداد صحيحة، والحد الأدنى للصفقة ${L(fmt(CF.P.minTrade,0))} ج.م، والعمولة ${L(fmt(cfg().commFixed,2))} ج.م + ${L(fmt(cfg().commPct,2)+'%')} + دمغة ${L(fmt(cfg().stampBuy,2)+'%')}.<br>
+    6. الناحية اللي ملهاش مرشح مستوفي بتفضل كاش، مش بتتنقل للناحية التانية.<br>
+    7. التنفيذ واحد ورا التاني: التعزيز الأول بشحنة واحدة لكل سهم، وبعدين الدخول الجديد.
+   </div>
+  </div>
+  </details>
+ </div>`;
+}
+
 function capPlanCard(){
  const c=capCfg(),cb0=cashBalance(),tot=c.sav+cb0,cf=cfg(),min=CF.P.minTrade||0;
  const fv=v=>Math.abs(v-Math.round(v))<0.005?fmt(v,0):fmt(v,2);
@@ -2941,7 +3119,7 @@ function capPlanCard(){
  const rows=ns.map(n=>{const per=tot/n;return '<div class="row" style="padding:2px 0"><div class="grow" style="font-size:12.5px">'+n+(n<=10?' مراكز':' مركز')+'</div><b style="font-size:13px">'+L(fv(per))+'</b><div class="mut" style="font-size:10.5px;min-width:54px;text-align:end">'+L(fmt(rt(per)/per*100,2)+'%')+'</div></div>'}).join('');
  return '<div class="card"><div class="h"><span>خطة رأس المال</span></div>'
   +'<div style="text-align:center;margin:2px 0 10px"><div style="font-size:31px;font-weight:700;line-height:1.1">'+L(fv(tot))+'</div><div class="mut" style="font-size:11px">متاح للشراء الآن</div></div>'
-  +edit('sav','ادخار سحابي',c.sav)+'<a href="#/more/cash" class="row" style="padding:4px 0;text-decoration:none;color:inherit"><div class="grow" style="font-size:12.5px">نقد المحفظة <span class="mut" style="font-size:10.5px">· الحركات</span></div><b style="font-size:13px">'+L(fv(cb0))+'</b><span class="mut" style="margin-inline-start:6px">‹</span></a>'+edit('mon','إضافة شهرية',c.mon)
+  +edit('sav','ادخار سحابي',c.sav)+'<a href="#/more/cash" class="row" style="padding:4px 0;text-decoration:none;color:inherit"><div class="grow" style="font-size:12.5px">نقد المحفظة <span class="mut" style="font-size:10.5px">· الحركات</span></div><b style="font-size:13px">'+L(fv(cb0))+'</b><span class="mut" style="margin-inline-start:6px">‹</span></a>'+edit('mon','إضافة شهرية',c.mon)+'<a href="#/more/alloc" class="row" style="padding:4px 0;text-decoration:none;color:inherit"><div class="grow" style="font-size:12.5px">الموزع الشهري <span class="mut" style="font-size:10.5px">· الإضافة على أحسن دخولين وتعزيزين</span></div><span class="mut" style="margin-inline-start:6px">‹</span></a>'
   +'<div class="mut" style="font-size:11px;margin:8px 0 2px">أقل مركز '+L(fmt(min,0))+' ج.م · تكلفة الدخول والخروج في آخر عمود</div>'
   +rows
   +'</div>';
@@ -4376,7 +4554,7 @@ function analystLine(tk){const A=typeof ANL!=='undefined'&&ANL.t[tk];if(!A)retur
  const cnt=[ANL_SRC.i&&A.i?'i':null,ANL_SRC.a&&A.a?'a':null].filter(Boolean).map(lab).join('');
  const single=(ANL_SRC.i&&A.i&&A.i[1]==1&&!(ANL_SRC.a&&A.a))||(ANL_SRC.a&&A.a&&A.a[1]==1&&!(ANL_SRC.i&&A.i))?' · <b>محلل واحد فقط</b>':'';
  return `<div class="row" style="border-top:1px dashed var(--line)"><div class="grow"><b>هدف المحللين (معلومة فقط)</b><div class="mut">${cnt}${single?'<div>'+single.replace(' · ','')+'</div>':''}${rng}</div><div class="mut">${note?note+'. ':''}المصادر بتاريخ ${ds}. لا يدخل في أي حساب أو قرار.</div></div><div style="text-align:left;flex:none"><b>${main}</b></div></div>`}
-const MOREITEMS=[['issues','مشاكل البيانات','بيانات ناقصة أو تقديرية، اضغط على أي مشكلة لإدخال القيمة'],['events','الأحداث والأوامر المعلقة','توزيعات وزيادات رأس المال ونتائج، وأوامر الشراء والبيع المعلقة'],['data','إدخال البيانات المالية والمستويات','القوائم المالية والقيم العادلة والدعم والمقاومة لكل سهم'],['update','تحديث البيانات','إدخال أسعار الإغلاق والصفقات وحركات الكاش'],['cash','حركة النقد','كل إيداع وسحب، وتكلفة كل شراء وكل بيع، والرصيد بعد كل سطر'],['reports','التقارير','ملخص الأداء واختبار الضغط وتوزيع القطاعات'],['checks','فحوصات الاتساق','اختبارات آلية على الأرقام: الوقف والتعزيز، الأوزان، السيناريوهات، القرارات'],['backup','النسخ الاحتياطي','تصدير واستيراد JSON'],['settings','الإعدادات','العمولات والضرائب والسقوف ومعايير التقييم'],['dlog','سجل القرارات','قرار المحرك وقرارك والسبب والسعر والكمية والتكاليف وإصدار المحرك والنتيجة — سجل تاريخي ما بيتغيّرش'],['signals','سجل الإشارات','قياس صدق التوصيات والمدة المتوقعة: سجل حي واختبار على تاريخ 2019'],['divcycle','دورة التوزيعات','حركة السعر قبل وبعد تاريخ الخروج من التوزيع، لكل سهم من أحداث فعلية'],['sources','حالة المصادر','آخر تحميل ناجح وآخر فشل لكل ملف بيانات، ومصدر أرقام المؤشرات دلوقتي']];
+const MOREITEMS=[['alloc','الموزع الشهري','الإضافة الشهرية على أحسن دخولين وتعزيزين، بقاعدة التلتين/التلت'],['issues','مشاكل البيانات','بيانات ناقصة أو تقديرية، اضغط على أي مشكلة لإدخال القيمة'],['events','الأحداث والأوامر المعلقة','توزيعات وزيادات رأس المال ونتائج، وأوامر الشراء والبيع المعلقة'],['data','إدخال البيانات المالية والمستويات','القوائم المالية والقيم العادلة والدعم والمقاومة لكل سهم'],['update','تحديث البيانات','إدخال أسعار الإغلاق والصفقات وحركات الكاش'],['cash','حركة النقد','كل إيداع وسحب، وتكلفة كل شراء وكل بيع، والرصيد بعد كل سطر'],['reports','التقارير','ملخص الأداء واختبار الضغط وتوزيع القطاعات'],['checks','فحوصات الاتساق','اختبارات آلية على الأرقام: الوقف والتعزيز، الأوزان، السيناريوهات، القرارات'],['backup','النسخ الاحتياطي','تصدير واستيراد JSON'],['settings','الإعدادات','العمولات والضرائب والسقوف ومعايير التقييم'],['dlog','سجل القرارات','قرار المحرك وقرارك والسبب والسعر والكمية والتكاليف وإصدار المحرك والنتيجة — سجل تاريخي ما بيتغيّرش'],['signals','سجل الإشارات','قياس صدق التوصيات والمدة المتوقعة: سجل حي واختبار على تاريخ 2019'],['divcycle','دورة التوزيعات','حركة السعر قبل وبعد تاريخ الخروج من التوزيع، لكل سهم من أحداث فعلية'],['sources','حالة المصادر','آخر تحميل ناجح وآخر فشل لكل ملف بيانات، ومصدر أرقام المؤشرات دلوقتي']];
 const EVT=['توزيع نقدي','كوبون','زيادة رأس مال','أسهم مجانية','تجزئة','دمج','نتائج','جمعية عمومية','أخرى'],CAPT=['زيادة رأس مال','أسهم مجانية','تجزئة','دمج'];
 function EventsPage(hd){const evs=(S.evx||[]),ord=(S.orders||[]),opt=RAW.map(r=>`<option>${r[0]}</option>`).join('');
  return hd+`<div class="card"><div class="h">حدث جديد</div><label>السهم</label><select id="etk">${opt}</select><label>النوع</label><select id="ety">${EVT.map(x=>`<option>${x}</option>`).join('')}</select><div class="grid2"><div><label>التاريخ</label>${DATEIN('edt')}</div><div><label>المبلغ أو النسبة (اختياري)</label><input id="eam" type="number" step="any"></div></div><label>ملاحظة</label><input id="eno" type="text"><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="efl"> حدث غير مؤكد (يوقف القرار حتى يتأكد)</label><button id="eadd" style="margin-top:8px">إضافة</button><div id="emsg" class="mut" style="margin-top:6px"></div><div class="mut" style="margin-top:6px">الكوبون يظهر في الأحداث القادمة ويمنع شراء السهم قبله بأيام التوزيع. زيادة رأس المال والأسهم المجانية والتجزئة والدمج تمنع تقييم السهم بمضاعف القطاع ما لم تُدخل ربحية السهم بنفسك.</div></div>
@@ -4472,6 +4650,7 @@ function More(sub,c){const back=`<a class="back" href="#/more">‹ المزيد<
  if(!sub)return `<div class="hd"><div class="t">المزيد</div><div class="s">الأدوات الإدارية والتحليلية</div></div><div class="card up menu">${MOREITEMS.map(i=>`<a href="#/more/${i[0]}"><div class="grow"><b>${i[1]}</b><div class="mut">${i[2]}</div></div><span class="mut">‹</span></a>`).join('')}</div><div class="note">النسخة الثانية · بياناتك ومخزنة على جهازك فقط · الأسهم المقدّرة عليها علامة «تقدير»</div>${tabs('more')}`;
  const it=MOREITEMS.find(i=>i[0]==sub);if(!it)return More('');const hd=`<div class="hd" style="padding-bottom:20px">${back}<div class="t">${it[1]}</div></div>`;
  if(sub=='dlog')return hd+DlogPage(c)+tabs('more');
+ if(sub=='alloc')return hd+AllocPage()+tabs('more');
  if(sub=='cash')return hd+cashLedgerCard()+tabs('more');
  if(sub=='issues')return IssuesPage(back);
  if(sub=='checks')return ChecksPage(hd);
