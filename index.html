@@ -2944,6 +2944,10 @@ function allocCash(){
  const reserve=P.reserve*Math.max(0,T.total);
  return {cash,sav,now:cash+sav,pend,reserve,free:Math.max(0,cash+sav-pend-reserve),total:T.total};
 }
+/* قرار 11 ديسمبر 2026: الإضافة الشهرية هي الأساس اللي بيتوزع. الكاش المتاح بيتعرض في سطر منفصل ومش داخل التوزيع،
+   ولو أحمد قرر يحسبه، دي خطوة بفلاج واضح (مش الوضع الافتراضي). */
+function allocCfg(){const c=(S.settings||{}).cap||{};return {incCash:c.incCash===true}}
+function toggleAllocCash(){const c=capCfg();S.settings=S.settings||{};S.settings.cap={sav:c.sav,mon:c.mon,incCash:!allocCfg().incCash};save();render()}
 function allocEntries(){
  const o=owned(),out=[];allocErrs=0;
  RAW.map(r=>r[0]).forEach(t=>{
@@ -3008,7 +3012,8 @@ function allocSize(t,amount,isAdd){
  return {q,gross,fee:fee(gross),cost,capped};
 }
 function allocPlan(){
- const cash=allocCash(),mon=Math.max(0,+capCfg().mon||0),budget=mon+cash.free;
+ const cash=allocCash(),mon=Math.max(0,+capCfg().mon||0),inc=allocCfg().incCash;
+ const budget=mon+(inc?cash.free:0);
  const m=marketState(),entries=allocEntries(),adds=allocAdds();
  const tilt=(m.down===1&&adds.length>0);
  const addBudget=budget*(tilt?2/3:0.5),entryBudget=budget-addBudget;
@@ -3024,7 +3029,7 @@ function allocPlan(){
  };
  const eSlots=slots(entries,entryBudget,false),aSlots=slots(adds,addBudget,true);
  const used=eSlots.concat(aSlots).reduce((a,x)=>a+(x.cost||0),0);
- return {cash,mon,budget,m,tilt,addBudget,entryBudget,entries,adds,eSlots,aSlots,used,left:Math.max(0,budget-used),near:allocNear(),dataPending:allocErrs>0};
+ return {cash,mon,inc,budget,m,tilt,addBudget,entryBudget,entries,adds,eSlots,aSlots,used,left:Math.max(0,budget-used),near:allocNear(),dataPending:allocErrs>0,eAvail:entries.length,aAvail:adds.length};
 }
 function allocSlotRow(s,kind){
  const isAdd=kind=='add';
@@ -3065,16 +3070,30 @@ function AllocPage(){
   return '<div class="card"><div class="h"><span>'+title+'</span><span class="chip" style="background:var(--soft);color:var(--ink);font-size:10.5px">'+money(slice)+' ج.م</span></div>'
    +'<div class="mut" style="font-size:10.5px;margin-bottom:2px">'+sub+'</div>'+body+'</div>';
  };
- const perLine=(slice,rows)=>slice<=0?'مفيش نصيب يتوزّع':(rows.length?(rows.length===1?('نصيب '+fmt(slice,0)+' ج.م — مرشح واحد، فبياخده كله'):('نصيب '+fmt(slice,0)+' ج.م · كل خانة '+fmt(slice/rows.length,0)+' ج.م')):('نصيب '+fmt(slice,0)+' ج.م — مفيش مرشح، فبيفضل كاش'));
- const entrySub=L('نصيب الدخول الجديد — '+perLine(A.entryBudget,A.eSlots));
- const addSub=L('نصيب التعزيز — '+perLine(A.addBudget,A.aSlots));
+ const perLine=(slice,rows,avail)=>{
+  if(slice<=0)return 'مفيش نصيب يتوزّع';
+  if(!rows.length)return 'نصيب '+fmt(slice,0)+' ج.م — مفيش مرشح، فبيفضل كاش';
+  if(rows.length===1){
+   if(avail>1)return 'نصيب '+fmt(slice,0)+' ج.م — نصيبه لاتنين ('+fmt(slice/2,0)+' لكل سهم) أقل من الحد الأدنى '+fmt(CF.P.minTrade,0)+'، فبقى مرشح واحد بياخده كله';
+   return 'نصيب '+fmt(slice,0)+' ج.م — مرشح واحد مستوفي، فبياخده كله';
+  }
+  return 'نصيب '+fmt(slice,0)+' ج.م · كل خانة '+fmt(slice/rows.length,0)+' ج.م';
+ };
+ const entrySub=L(perLine(A.entryBudget,A.eSlots,A.eAvail));
+ const addSub=L(perLine(A.addBudget,A.aSlots,A.aAvail));
  return `
  <div class="card"><div class="h"><span>المبلغ اللي هيتوزّع</span><button class="btn" style="padding:1px 7px;font-size:11px" onclick="editCap(&quot;mon&quot;)">تعديل الإضافة</button></div>
   <div style="text-align:center;margin:2px 0 8px"><div style="font-size:30px;font-weight:700;line-height:1.15">${money(A.budget)} <span style="font-size:13px">ج.م</span></div>
-  <div class="mut" style="font-size:11px">${L('إضافة شهرية '+fmt(A.mon,0)+' + كاش متاح بعد الاحتياطي '+fmt(A.cash.free,0))}</div></div>
-  <div class="row" style="padding:4px 0"><div class="grow" style="font-size:12px">كاش متاح <span class="mut" style="font-size:10.5px">· نقد المحفظة + كلاود</span></div><b style="font-size:12.5px">${money(A.cash.now)}</b></div>
-  ${A.cash.pend>0?`<div class="row" style="padding:4px 0"><div class="grow" style="font-size:12px">أوامر شراء معلقة محجوزة</div><b style="font-size:12.5px;color:var(--r)">${L('−'+fmt(A.cash.pend,0))}</b></div>`:''}
-  <div class="row" style="padding:4px 0"><div class="grow" style="font-size:12px">احتياطي ${L(fmt(CF.P.reserve*100,0)+'%')} من إجمالي الثروة <span class="mut" style="font-size:10.5px">${L(fmt(A.cash.total,0)+' ج.م')}</span></div><b style="font-size:12.5px;color:var(--r)">${L('−'+fmt(A.cash.reserve,0))}</b></div>
+  <div class="mut" style="font-size:11px">${A.inc?'الإضافة الشهرية + الكاش اللي دخلته للتوزيع':'الإضافة الشهرية لوحدها'}</div></div>
+  ${A.inc?`
+   <div class="row" style="padding:4px 0"><div class="grow" style="font-size:12px">كاش متاح <span class="mut" style="font-size:10.5px">· نقد المحفظة + كلاود</span></div><b style="font-size:12.5px">${money(A.cash.now)}</b></div>
+   ${A.cash.pend>0?`<div class="row" style="padding:4px 0"><div class="grow" style="font-size:12px">أوامر شراء معلقة محجوزة</div><b style="font-size:12.5px;color:var(--r)">${L('−'+fmt(A.cash.pend,0))}</b></div>`:''}
+   <div class="row" style="padding:4px 0"><div class="grow" style="font-size:12px">احتياطي ${L(fmt(CF.P.reserve*100,0)+'%')} من إجمالي الثروة <span class="mut" style="font-size:10.5px">${L(fmt(A.cash.total,0)+' ج.م')}</span></div><b style="font-size:12.5px;color:var(--r)">${L('−'+fmt(A.cash.reserve,0))}</b></div>
+   <button class="btn" style="width:100%;margin-top:6px;background:var(--soft);color:var(--ink)" onclick="toggleAllocCash()">شيل الكاش من التوزيع</button>`
+  :`
+   <div class="row" style="padding:4px 0;border:0"><div class="grow" style="font-size:12px">كاش متاح <span class="mut" style="font-size:10.5px">· نقد المحفظة + كلاود</span></div><b style="font-size:12.5px">${money(A.cash.now)}</b></div>
+   <div class="mut" style="font-size:10.5px;line-height:1.6;margin-top:2px">مش داخل التوزيع. لو عايز تحسبه الشهر ده، ده اختيار صريح.</div>
+   <button class="btn" style="width:100%;margin-top:6px;background:var(--soft);color:var(--ink)" onclick="toggleAllocCash()">أضِف الكاش للتوزيع</button>`}
   <div class="mut" style="font-size:10.5px;margin-top:4px">الإيداع المتوقع مش داخل الحساب: مش كاش لحد ما تأكده.</div>
  </div>
  <div class="card"><div class="h"><span>القسمة</span><span class="chip" style="background:${m.down===1?'var(--r)':'var(--bl)'};color:#fff;font-size:10.5px">${L(w+' '+m.tot+'/6')}</span></div>
@@ -3085,19 +3104,19 @@ function AllocPage(){
   <div class="mut" style="font-size:10.5px;margin-top:6px;line-height:1.7">${splitWhy}. وتلتين التعزيز مش بتتفعّل غير لما الشركة سليمة ماليًا ومفيش أخبار سلبية — ده اللي بوابة التعزيز بتشيك عليه قبل ما السهم يظهر هنا.</div>
  </div>
  ${A.dataPending?'<div class="card"><div class="mut" style="font-size:11.5px">بيانات السوق لسه بتحمّل، والشاشة بتتحدّث لوحدها لما توصل. المرشحين اللي فوق مش نهائيين.</div></div>':''}
- ${A.budget>0?'':`<div class="card"><div class="mut" style="font-size:11.5px">مفيش مبلغ يتوزّع النهاردة: الإضافة الشهرية ${money(A.mon)} والكاش بعد الاحتياطي ${money(A.cash.free)}.</div></div>`}
- ${sect('دخول جديد — أحسن ٢','أعلى درجة بين الأسهم اللي قرارها «شراء» النهاردة',A.eSlots,nearTxt,A.entryBudget,'entry')}
- ${sect('تعزيز — أحسن ٢','الشرط: السعر 5% تحت متوسطك بعد التوزيعات، من غير كسر للدعم القوي',A.aSlots,addNearTxt,A.addBudget,'add')}
+ ${A.budget>0?'':`<div class="card"><div class="mut" style="font-size:11.5px">مفيش مبلغ يتوزّع النهاردة: الإضافة الشهرية ${money(A.mon)}${A.inc?(' والكاش بعد الاحتياطي '+money(A.cash.free)):''}.</div></div>`}
+ ${sect('دخول جديد — أحسن ٢','أعلى درجة بين الأسهم اللي قرارها «شراء». '+entrySub,A.eSlots,nearTxt,A.entryBudget,'entry')}
+ ${sect('تعزيز — أحسن ٢','السعر 5% تحت متوسطك بعد التوزيعات، من غير كسر للدعم القوي. '+addSub,A.aSlots,addNearTxt,A.addBudget,'add')}
  <div class="card"><div class="h"><span>الحساب</span></div>
   <div style="font-size:12px;line-height:2">
    <div class="row" style="padding:3px 0"><div class="grow">المبلغ الموزَّع</div><b>${money(A.used)}</b></div>
-   <div class="row" style="padding:3px 0"><div class="grow">هيفضل كاش</div><b>${money(A.left)}</b></div>
+   <div class="row" style="padding:3px 0"><div class="grow">${A.inc?'هيفضل كاش':'هيفضل من الإضافة'}</div><b>${money(A.left)}</b></div>
   </div>
   <details style="margin-top:6px"><summary class="mut" style="font-size:11px;cursor:pointer">القاعدة بالحرف وطريقة الحساب</summary>
    <div class="mut" style="font-size:11px;line-height:1.95;margin-top:6px">
     1. أحسن ٢ دخول + أحسن ٢ تعزيز، مش اختيار عشوائي. <span style="opacity:.75">(قاعدة أحمد، 28/11/2026)</span><br>
     2. تلتين للتعزيز وتلت للدخول الجديد لما السوق هابط والشركة سليمة ماليًا ومفيش أخبار سلبية؛ غير كده نص/نص. <span style="opacity:.75">(نفس القاعدة)</span><br>
-    3. احتياطي كاش 10% من قيمة المحفظة قبل التوزيع. <span style="opacity:.75">(إعداد التطبيق، قابل للتعديل)</span><br>
+    3. احتياطي كاش 10% من قيمة المحفظة بيتخصم قبل التوزيع لما الكاش يدخل مع الإضافة. <span style="opacity:.75">(إعداد التطبيق، قابل للتعديل)</span><br>
     4. الإيداع المتوقع مش كاش لحد ما تأكده، وكلاود بيتحسب كاش متاح. <span style="opacity:.75">(28 نوفمبر و8 ديسمبر)</span><br>
     5. الكميات بأعداد صحيحة، والحد الأدنى للصفقة ${L(fmt(CF.P.minTrade,0))} ج.م، والعمولة ${L(fmt(cfg().commFixed,2))} ج.م + ${L(fmt(cfg().commPct,2)+'%')} + دمغة ${L(fmt(cfg().stampBuy,2)+'%')}.<br>
     6. الناحية اللي ملهاش مرشح مستوفي بتفضل كاش، مش بتتنقل للناحية التانية.<br>
