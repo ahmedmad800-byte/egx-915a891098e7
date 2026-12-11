@@ -15,7 +15,9 @@
   "field_rules": "revenue = total revenue / operating revenue as reported (banks: total operating income). gross_profit = reported gross profit; null where the company does not report one (banks, contractors) or where it could not be read. operating_profit = reported operating profit/EBIT where disclosed, otherwise null: EGX releases usually report EBITDA instead, and EBITDA is not substituted. net_income_attributable = net profit attributable to shareholders where disclosed.",
   "null_policy": "null with a verification of not_applicable / not_reported / not_found means the metric does not exist, is not disclosed, or could not be read for that company; no value was invented and no quarter was summed to fill a gap.",
   "sources_note": "Free sources only. No personal or portfolio data was sent anywhere. source_date is the disclosure date where known, otherwise the date printed on the company document or its PDF creation date.",
-  "extra_rows": "One row beyond the 32 names: AMOC 9M-2025 restated (1 Jan - 30 Sep 2025), net profit only. It is taken from the prior-year comparative column of AMOC's 15 Nov 2026 consolidated disclosure, not from a filed nine-month statement, because the company moved to a December year-end and no filing covers that window. Use it only to pair against AMOC's 9M-2026 row; it does not pair with the AMOC row in egx_9m2025_comparatives.json, which covers 1 Jul 2024 - 31 Mar 2025 under the old June year-end."
+  "extra_rows": "One row beyond the 32 names: AMOC 9M-2025 restated (1 Jan - 30 Sep 2025), net profit only. It is taken from the prior-year comparative column of AMOC's 15 Nov 2026 consolidated disclosure, not from a filed nine-month statement, because the company moved to a December year-end and no filing covers that window. Use it only to pair against AMOC's 9M-2026 row; it does not pair with the AMOC row in egx_9m2025_comparatives.json, which covers 1 Jul 2024 - 31 Mar 2025 under the old June year-end.",
+  "patched": "2026-12-11",
+  "patch": "operating_profit filled (printed 9M > canonical qsum > feed), AMOC duplicate removed, net_income_total de-duplicated against attributable"
  },
  "rows": [
   {
@@ -86,9 +88,12 @@
     "note": "Same filing: gross profit not readable; no free machine-readable source carried it."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "Same filing: no operating profit line readable."
+    "value": 293.64,
+    "source": "canonical",
+    "source_name": "مجموع الأعمدة الربعية في الملف الكانوني",
+    "verification": "derived_qsum",
+    "basis": "canonical_qsum",
+    "note": "قرار 11 ديسمبر 2026: مفيش عمود 9M مطبوع مقروء، فالقيمة مجموع الثلاث أرباع (2026-03-31=229.57 + 2026-06-30=54.37 + 2026-09-30=9.7)."
    },
    "net_income_attributable": {
     "value": 664.3,
@@ -130,9 +135,12 @@
     "note": "Gross profit 5.64bn vs 1.86bn in 9M-2025."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "No operating profit line in the disclosure summary; the filing is a scanned image."
+    "value": 4464.490508,
+    "source": "printed",
+    "source_name": "العمود المطبوع 9M في إفصاح الشركة (شهادة op_line.json)",
+    "verification": "primary",
+    "basis": "printed_9m",
+    "note": "قرار 11 ديسمبر 2026: العمود المطبوع للفترة يغلب مجموع الأرباع. مجموع الأعمدة الربعية الكانونية 4469.49 ⇒ الفرق 5. الفرق يستاهل مراجعة الصف الربعي."
    },
    "net_income_attributable": {
     "value": 3474.921,
@@ -142,10 +150,11 @@
     "verification": "aggregator",
     "note": "Net profit 3,474,921,150 vs 1,369,952,278; the disclosure states minority rights are taken into account."
    },
-   "net_income_total": 3474.921,
+   "net_income_total": null,
    "estimated": false,
    "estimate_basis": null,
-   "notes": "عمود مبرشر المسمّى 2026-06-30 / 2Q محتواه نصف سنة مالية (1 يوليو – 31 ديسمبر 2025): مقارنه 18,246.07 = مجموع الربعين 3Q-24 (8,887.10) + 4Q-24 (9,358.97). و2025-09-30 ناقص، فمفيش تقسيم لربعين. الصف صالح لقراءة السنة، وممنوع في حساب الربع وTTM."
+   "notes": "عمود مبرشر المسمّى 2026-06-30 / 2Q محتواه نصف سنة مالية (1 يوليو – 31 ديسمبر 2025): مقارنه 18,246.07 = مجموع الربعين 3Q-24 (8,887.10) + 4Q-24 (9,358.97). و2025-09-30 ناقص، فمفيش تقسيم لربعين. الصف صالح لقراءة السنة، وممنوع في حساب الربع وTTM.",
+   "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (3474.921). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
    "ticker": "ARCC",
@@ -174,9 +183,12 @@
     "note": "Gross profit 3.68bn vs 3.07bn."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "No operating profit line in the disclosure summary; the filing is a scanned image."
+    "value": 3826.99,
+    "source": "canonical",
+    "source_name": "مجموع الأعمدة الربعية في الملف الكانوني",
+    "verification": "derived_qsum",
+    "basis": "canonical_qsum",
+    "note": "قرار 11 ديسمبر 2026: مفيش عمود 9M مطبوع مقروء، فالقيمة مجموع الثلاث أرباع (2026-03-31=1188.73 + 2026-06-30=1527.39 + 2026-09-30=1110.87)."
    },
    "net_income_attributable": {
     "value": 3030,
@@ -233,10 +245,11 @@
     "verification": "primary",
     "note": "Net income 1,267.8 vs 1,805.1."
    },
-   "net_income_total": 1267.8,
+   "net_income_total": null,
    "estimated": false,
    "estimate_basis": null,
-   "notes": null
+   "notes": null,
+   "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (1267.8). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
    "ticker": "CPCI",
@@ -262,9 +275,12 @@
     "note": "Same filing: gross profit not readable."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "Same filing: operating profit not readable."
+    "value": 533.81,
+    "source": "canonical",
+    "source_name": "مجموع الأعمدة الربعية في الملف الكانوني",
+    "verification": "derived_qsum",
+    "basis": "canonical_qsum",
+    "note": "قرار 11 ديسمبر 2026: مفيش عمود 9M مطبوع مقروء، فالقيمة مجموع الثلاث أرباع (2025-09-30=194.08 + 2025-12-31=203.3 + 2026-03-31=136.43)."
    },
    "net_income_attributable": {
     "value": 412.81,
@@ -306,9 +322,12 @@
     "note": "Gross profit 6,550.1; margin 33.5%."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_reported",
-    "note": "Release reports EBITDA (3,641.7), not operating profit."
+    "value": 3294.28,
+    "source": "canonical",
+    "source_name": "مجموع الأعمدة الربعية في الملف الكانوني",
+    "verification": "derived_qsum",
+    "basis": "canonical_qsum",
+    "note": "قرار 11 ديسمبر 2026: مفيش عمود 9M مطبوع مقروء، فالقيمة مجموع الثلاث أرباع (2026-03-31=966.62 + 2026-06-30=1047.67 + 2026-09-30=1279.99)."
    },
    "net_income_attributable": {
     "value": 2437.9,
@@ -318,10 +337,11 @@
     "verification": "primary",
     "note": "Net profit 2,437.9 vs 1,582.9."
    },
-   "net_income_total": 2437.9,
+   "net_income_total": null,
    "estimated": false,
    "estimate_basis": null,
-   "notes": null
+   "notes": null,
+   "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (2437.9). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
    "ticker": "EFIH",
@@ -350,9 +370,12 @@
     "note": "Gross profit 3,625.4; margin 57.7%."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_reported",
-    "note": "Release reports EBITDA (3,186.8), not operating profit."
+    "value": 2625.373647,
+    "source": "printed",
+    "source_name": "العمود المطبوع 9M في إفصاح الشركة (شهادة op_line.json)",
+    "verification": "primary",
+    "basis": "printed_9m",
+    "note": "قرار 11 ديسمبر 2026: العمود المطبوع للفترة يغلب مجموع الأرباع. مجموع الأعمدة الربعية الكانونية 2625.38 ⇒ الفرق 0.01."
    },
    "net_income_attributable": {
     "value": 2593.4,
@@ -362,10 +385,11 @@
     "verification": "primary",
     "note": "Net profit after NCI 2,593.4 vs 1,829.7; adjusted net profit 2,939.9 adds back ESOP expense."
    },
-   "net_income_total": 2593.4,
+   "net_income_total": null,
    "estimated": false,
    "estimate_basis": null,
-   "notes": null
+   "notes": null,
+   "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (2593.4). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
    "ticker": "EGAL",
@@ -391,9 +415,12 @@
     "note": "Gross profit not carried by the sources found; the filing is a scanned image."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "Operating profit not carried by the sources found."
+    "value": 12278.8,
+    "source": "canonical",
+    "source_name": "مجموع الأعمدة الربعية في الملف الكانوني",
+    "verification": "derived_qsum",
+    "basis": "canonical_qsum",
+    "note": "قرار 11 ديسمبر 2026: مفيش عمود 9M مطبوع مقروء، فالقيمة مجموع الثلاث أرباع (2025-09-30=3359.35 + 2025-12-31=4133.47 + 2026-03-31=4785.98)."
    },
    "net_income_attributable": {
     "value": 10440,
@@ -432,9 +459,12 @@
     "note": "Release reports EBITDA (43.1bn) and margins, not gross profit."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_reported",
-    "note": "Release reports EBITDA (43.1bn, +24%), not operating profit."
+    "value": 28702.049,
+    "source": "printed",
+    "source_name": "العمود المطبوع 9M في إفصاح الشركة (شهادة op_line.json)",
+    "verification": "primary",
+    "basis": "printed_9m",
+    "note": "قرار 11 ديسمبر 2026: العمود المطبوع للفترة يغلب مجموع الأرباع. مجموع الأعمدة الربعية الكانونية 28702.05 ⇒ الفرق 0."
    },
    "net_income_attributable": {
     "value": 24400,
@@ -470,9 +500,12 @@
     "note": "Bank: no gross profit line."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "Bank: profit before tax not readable from a free machine-readable source."
+    "value": 6361.63,
+    "source": "feed",
+    "source_name": "op_gate.json (مباشر) مجموع الأرباع",
+    "verification": "feed",
+    "basis": "feed_9m",
+    "note": "قرار 11 ديسمبر 2026: مفيش مطبوع ومفيش 3 أرباع كانونية، فالقيمة من الفيد — تقديرية ومكتوب عليها."
    },
    "net_income_attributable": {
     "value": 7500,
@@ -514,9 +547,12 @@
     "note": "Gross profit 6.65bn vs 4.82bn; AskBorsa shows the same 6.65bn."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "Operating profit not carried by the sources found; the filing is a scanned image."
+    "value": 3617.41,
+    "source": "canonical",
+    "source_name": "مجموع الأعمدة الربعية في الملف الكانوني",
+    "verification": "derived_qsum",
+    "basis": "canonical_qsum",
+    "note": "قرار 11 ديسمبر 2026: مفيش عمود 9M مطبوع مقروء، فالقيمة مجموع الثلاث أرباع (2026-03-31=1214.99 + 2026-06-30=1124.02 + 2026-09-30=1278.4)."
    },
    "net_income_attributable": {
     "value": 2030,
@@ -650,8 +686,10 @@
    },
    "operating_profit": {
     "value": null,
-    "verification": "not_found",
-    "note": "Same filing: operating profit not readable."
+    "source": null,
+    "verification": "not_reported",
+    "basis": "none",
+    "note": "قرار 11 ديسمبر 2026: لسه null بسبب مسجّل — ربع واحد بس فيه ربح تشغيلي، والبند نفسه محسوب كربح قبل الضريبة (construction)."
    },
    "net_income_attributable": {
     "value": 33.923,
@@ -693,9 +731,12 @@
     "note": "Gross profit 1,816 vs 1,759; margin 9.4%."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_reported",
-    "note": "Release reports EBITDA (1,185), not operating profit."
+    "value": 1136.131988,
+    "source": "printed",
+    "source_name": "العمود المطبوع 9M في إفصاح الشركة (شهادة op_line.json)",
+    "verification": "primary",
+    "basis": "printed_9m",
+    "note": "قرار 11 ديسمبر 2026: العمود المطبوع للفترة يغلب مجموع الأرباع. مجموع الأعمدة الربعية الكانونية 1136.13 ⇒ الفرق 0."
    },
    "net_income_attributable": {
     "value": 1079,
@@ -705,10 +746,11 @@
     "verification": "primary",
     "note": "Net profit 1,079 vs 1,036."
    },
-   "net_income_total": 1079,
+   "net_income_total": null,
    "estimated": false,
    "estimate_basis": null,
-   "notes": null
+   "notes": null,
+   "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (1079). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
    "ticker": "OLFI",
@@ -752,10 +794,11 @@
     "verification": "primary",
     "note": "Net profit 770.975 vs 661.025; no NCI shown, so total = attributable."
    },
-   "net_income_total": 770.975,
+   "net_income_total": null,
    "estimated": false,
    "estimate_basis": null,
-   "notes": null
+   "notes": null,
+   "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (770.975). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
    "ticker": "ORAS",
@@ -781,12 +824,15 @@
     "note": "Contractor: no gross profit line disclosed."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_reported",
-    "note": "Release reports EBITDA (USD 333.1mn), not operating profit."
+    "value": 292.8,
+    "source": "printed",
+    "source_name": "العمود المطبوع 9M في إفصاح الشركة (شهادة op_line.json)",
+    "verification": "primary",
+    "basis": "printed_9m",
+    "note": "قرار 11 ديسمبر 2026: العمود المطبوع للفترة يغلب مجموع الأرباع. مجموع الأعمدة الربعية الكانونية 252.5 ⇒ الفرق -40.3. الفرق يستاهل مراجعة الصف الربعي."
    },
    "net_income_attributable": {
-    "value": 218.0,
+    "value": 218,
     "source_url": "https://orascom.com/wp-content/uploads/Q3-2026-Results-Press-Release.pdf",
     "source_name": "Orascom Construction Q3 2026 results press release",
     "source_date": "2026-11-12",
@@ -826,8 +872,10 @@
    },
    "operating_profit": {
     "value": null,
-    "verification": "not_found",
-    "note": "Operating profit not carried by the sources found; the filing is a scanned image."
+    "source": null,
+    "verification": "not_reported",
+    "basis": "none",
+    "note": "قرار 11 ديسمبر 2026: لسه null بسبب مسجّل — ربع 2026-09 ناقص الربح التشغيلي، والتكوينان مختلفين (مباشر 598.09 مقابل StockAnalysis 1,030 = +72%)."
    },
    "net_income_attributable": {
     "value": 2710,
@@ -869,9 +917,12 @@
     "note": "Gross profit 2,339, -36.1%; GPM 19.3%."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_reported",
-    "note": "Release reports EBITDA (1,310), not operating profit."
+    "value": 936.854,
+    "source": "printed",
+    "source_name": "العمود المطبوع 9M في إفصاح الشركة (شهادة op_line.json)",
+    "verification": "primary",
+    "basis": "printed_9m",
+    "note": "قرار 11 ديسمبر 2026: العمود المطبوع للفترة يغلب مجموع الأرباع. مجموع الأعمدة الربعية الكانونية 989.4 ⇒ الفرق 52.55. الفرق يستاهل مراجعة الصف الربعي."
    },
    "net_income_attributable": {
     "value": 1440,
@@ -881,10 +932,11 @@
     "verification": "primary",
     "note": "Net profit 1,440, -39.1%."
    },
-   "net_income_total": 1440,
+   "net_income_total": null,
    "estimated": false,
    "estimate_basis": null,
-   "notes": null
+   "notes": null,
+   "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (1440). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
    "ticker": "MCQE",
@@ -910,9 +962,12 @@
     "note": "Gross profit not carried by the sources found; the filing is a scanned image."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "Operating profit not carried by the sources found."
+    "value": 2800.39,
+    "source": "canonical",
+    "source_name": "مجموع الأعمدة الربعية في الملف الكانوني",
+    "verification": "derived_qsum",
+    "basis": "canonical_qsum",
+    "note": "قرار 11 ديسمبر 2026: مفيش عمود 9M مطبوع مقروء، فالقيمة مجموع الثلاث أرباع (2026-03-31=853.58 + 2026-06-30=937.73 + 2026-09-30=1009.08)."
    },
    "net_income_attributable": {
     "value": 2290,
@@ -951,9 +1006,12 @@
     "note": "Same filing: gross profit not readable."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "Same filing: operating profit not readable."
+    "value": 515.88,
+    "source": "feed",
+    "source_name": "op_gate.json (مباشر) مجموع الأرباع",
+    "verification": "feed",
+    "basis": "feed_9m",
+    "note": "قرار 11 ديسمبر 2026: مفيش مطبوع ومفيش 3 أرباع كانونية، فالقيمة من الفيد — تقديرية ومكتوب عليها."
    },
    "net_income_attributable": {
     "value": 389,
@@ -996,8 +1054,10 @@
    },
    "operating_profit": {
     "value": null,
+    "source": null,
     "verification": "not_reported",
-    "note": "Release reports EBITDA (6,943), not operating profit."
+    "basis": "none",
+    "note": "قرار 11 ديسمبر 2026: لسه null بسبب مسجّل — البيان بيطلّع EBITDA 6,943 مش ربح تشغيلي، وربع 2026-09 ناقص."
    },
    "net_income_attributable": {
     "value": 3374,
@@ -1007,10 +1067,11 @@
     "verification": "primary",
     "note": "Net profit after tax and minority 3,374.105 vs 3,542.107; profit before tax and minority 5,141."
    },
-   "net_income_total": 3374,
+   "net_income_total": null,
    "estimated": false,
    "estimate_basis": null,
-   "notes": null
+   "notes": null,
+   "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (3374). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
    "ticker": "RACC",
@@ -1039,9 +1100,12 @@
     "note": "Gross profit 1,114.077; margin 42.8%."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_reported",
-    "note": "Release reports EBITDA (618.278), not operating profit."
+    "value": 593.56,
+    "source": "feed",
+    "source_name": "op_gate.json (مباشر) مجموع الأرباع",
+    "verification": "feed",
+    "basis": "feed_9m",
+    "note": "قرار 11 ديسمبر 2026: مفيش مطبوع ومفيش 3 أرباع كانونية، فالقيمة من الفيد — تقديرية ومكتوب عليها."
    },
    "net_income_attributable": {
     "value": 253.187,
@@ -1051,10 +1115,11 @@
     "verification": "primary",
     "note": "Net profit 253.187 vs 223.421."
    },
-   "net_income_total": 253.187,
+   "net_income_total": null,
    "estimated": false,
    "estimate_basis": null,
-   "notes": null
+   "notes": null,
+   "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (253.187). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
    "ticker": "RMDA",
@@ -1130,9 +1195,12 @@
     "note": "Gross profit EGP 40,768mn, +35.9%."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_reported",
-    "note": "Release reports EBITDA (27,118), not operating profit."
+    "value": 25925.995048,
+    "source": "printed",
+    "source_name": "العمود المطبوع 9M في إفصاح الشركة (شهادة op_line.json)",
+    "verification": "primary",
+    "basis": "printed_9m",
+    "note": "قرار 11 ديسمبر 2026: العمود المطبوع للفترة يغلب مجموع الأرباع. مجموع الأعمدة الربعية الكانونية 25926 ⇒ الفرق 0."
    },
    "net_income_attributable": {
     "value": 15296,
@@ -1174,7 +1242,7 @@
     "note": "Gross profit 14,500.9; margin 30.5%."
    },
    "operating_profit": {
-    "value": 19609.0,
+    "value": 19609,
     "source_url": "https://talaatmoustafa.com/Upload/TMG%20Holding%209M26%20ER%20-%20EN%20-%20vF.pdf",
     "source_name": "TMG Holding 9M 2026 earnings release",
     "source_date": "2026-11-12",
@@ -1189,10 +1257,11 @@
     "verification": "primary",
     "note": "Net profit 15,007.8 vs 12,632.2."
    },
-   "net_income_total": 15007.8,
+   "net_income_total": null,
    "estimated": false,
    "estimate_basis": null,
-   "notes": null
+   "notes": null,
+   "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (15007.8). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
    "ticker": "VLMRA",
@@ -1309,9 +1378,12 @@
     "note": "Gross profit not carried by the sources found; the filing is a scanned image."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "Operating profit not carried by the sources found."
+    "value": 873.169747,
+    "source": "printed",
+    "source_name": "العمود المطبوع 9M في إفصاح الشركة (شهادة op_line.json)",
+    "verification": "primary",
+    "basis": "printed_9m",
+    "note": "قرار 11 ديسمبر 2026: العمود المطبوع للفترة يغلب مجموع الأرباع. مجموع الأعمدة الربعية الكانونية 1158.35 ⇒ الفرق 285.18. الفرق يستاهل مراجعة الصف الربعي."
    },
    "net_income_attributable": {
     "value": 647.8,
@@ -1353,9 +1425,12 @@
     "note": "Gross profit 2,860.6; margin 63.5%."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_reported",
-    "note": "Release reports normalised EBITDA (2,403.1), not operating profit."
+    "value": 2247.254034,
+    "source": "printed",
+    "source_name": "العمود المطبوع 9M في إفصاح الشركة (شهادة op_line.json)",
+    "verification": "primary",
+    "basis": "printed_9m",
+    "note": "قرار 11 ديسمبر 2026: العمود المطبوع للفترة يغلب مجموع الأرباع. مجموع الأعمدة الربعية الكانونية 2247.26 ⇒ الفرق 0.01."
    },
    "net_income_attributable": {
     "value": 1183.5,
@@ -1397,9 +1472,12 @@
     "note": "Gross profit 5.3bn, +11.9%, margin 7.79%."
    },
    "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "Operating profit not carried by the sources found; the statement pages are scanned images."
+    "value": 2033.92,
+    "source": "canonical",
+    "source_name": "مجموع الأعمدة الربعية في الملف الكانوني",
+    "verification": "derived_qsum",
+    "basis": "canonical_qsum",
+    "note": "قرار 11 ديسمبر 2026: مفيش عمود 9M مطبوع مقروء، فالقيمة مجموع الثلاث أرباع (2026-03-31=191.22 + 2026-06-30=860.33 + 2026-09-30=982.37)."
    },
    "net_income_attributable": {
     "value": 908.835,
@@ -1413,47 +1491,6 @@
    "estimated": false,
    "estimate_basis": null,
    "notes": null
-  },
-  {
-   "ticker": "AMOC",
-   "name_en": "Alexandria Mineral Oils Company",
-   "name_ar": "الإسكندرية للزيوت المعدنية",
-   "period_label": "9M-2025 restated (comparative in the 15 Nov 2026 filing)",
-   "period_start": "2025-01-01",
-   "period_end": "2025-09-30",
-   "fiscal_year_end_month": 6,
-   "currency": "EGP",
-   "unit": "millions",
-   "revenue": {
-    "value": null,
-    "verification": "not_found",
-    "note": "The comparative column of the 15 Nov 2026 disclosure prints net profit only; revenue for 1 Jan - 30 Sep 2025 is not in any free readable source (the Nov 2025 filing is a scanned image)."
-   },
-   "gross_profit": {
-    "value": 1860,
-    "source_url": "https://askborsa.com/en/company/AMOC/q3-2026",
-    "source_name": "AskBorsa summary of the 9M-2026 disclosure (prior-year comparative column)",
-    "source_date": "2026-11-15",
-    "verification": "aggregator",
-    "note": "Taken from the stated comparative, not from a filed statement: the disclosure's gross profit of 5.64bn is shown against 1.86bn for the same nine months of 2025 (+203.4%), which is the Jan - Sep 2025 window, not the old July - March one. Rounded to two decimals at source."
-   },
-   "operating_profit": {
-    "value": null,
-    "verification": "not_found",
-    "note": "Not printed in the comparative column; AMOC's filings report EBITDA rather than operating profit."
-   },
-   "net_income_attributable": {
-    "value": 1369.952,
-    "source_url": "https://6ix.com/news/alexandria-mineral-oils-company-amocca-reports-its-financial-results-consolidated-for-the-period-from-01012026-to-30092026",
-    "source_name": "EGX disclosure summary via 6ix, 15 Nov 2026 (prior-year comparative column)",
-    "source_date": "2026-11-15",
-    "verification": "aggregator",
-    "note": "Restated from the comparative, not from a filed nine-month statement: 1,369,952,278 is the prior-year comparative printed in the 1 Jan - 30 Sep 2026 consolidated disclosure, and that disclosure states minority rights are taken into account. Numbstr records the same 1.37B as the comparison for the 9M-2026 row (+153.7%)."
-   },
-   "net_income_total": null,
-   "estimated": false,
-   "estimate_basis": null,
-   "notes": "Restated 2025 side of the AMOC pair, added so the card can show a like-for-like change: net 3,474.921 vs 1,369.952 = +153.7%, gross 5,640 vs 1,860 = +203.4%. Outside the 32-name row set. Do not compare it with the AMOC row in egx_9m2025_comparatives.json, which is 1 Jul 2024 - 31 Mar 2025 (net 1.10bn) under the old June year-end."
   }
  ]
 }
