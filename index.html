@@ -3475,25 +3475,80 @@ function med9(){const k=(window.CMP9M26?1:0)+(window.CMP9M?1:0);if(_MED9!=null&&
  const gs=[];(typeof RAW!=='undefined'?RAW:[]).map(r=>r[0]).forEach(tk=>{const a=_ni9('CMP9M26',tk),b=_ni9('CMP9M',tk);
   if(a.v!=null&&b.v!=null&&b.v>0)gs.push((a.v/b.v-1)*100)});
  gs.sort((x,y)=>x-y);_MED9=gs.length?(gs.length%2?gs[(gs.length-1)/2]:(gs[gs.length/2-1]+gs[gs.length/2])/2):null;_MED9K=k;return _MED9}
+/* ==== فلاج التدهور: نسبي على نفس الربع سنة لسنة (قرار 11 ديسمبر 2026) ====
+   السبب: العتبة القديمة كانت هامش 9 شهور تراكمي نازل 20% نسبي، فالربعين الأولين بيخففوا انهيار ربع
+   واحد، ومابتقولش حاجة عن شركة هامشها أصلاً قليل. القاعدة بقت ثلاث فروع على نفس الربع:
+   أ) الربح التشغيلي ≤ 50% من نفس الربع سنة فاتت، والهامش القديم ≥ 5%.
+   ب) الهامش نزل ≥ 10 نقطة مئوية، والهامش القديم ≥ 10%.
+   ج) تحوّل من ربح تشغيلي موجب لسالب.
+   أي فرع يفعّل ⇒ فلاج. الكارت بيعرض الربع و9M جنب بعض لأن «ربع وحش» و«سنة تدهور» قرارين مختلفين،
+   والقرار على الربع؛ 9M معروض للمقارنة بس. */
+const DEG={ratio:0.5,minOldA:5,pts:10,minOldB:10};
+function degRule(mO,mN,opO,opN){const a=(opN<=DEG.ratio*opO&&mO>=DEG.minOldA);const b=((mO-mN)>=DEG.pts&&mO>=DEG.minOldB);const c=(opO>0&&opN<0);return {a:a,b:b,c:c,flag:(a||b||c)}}
+function _degNum(v){return (typeof v==='number'&&isFinite(v))?v:null}
+function degQ(tk){
+ const Q=(window.QALL||{})[tk];
+ if(!Q||!Q.periods||!Q.periods.length)return {why:'مفيش صفوف ربعية للسهم'};
+ const all=Q.periods.filter(p=>p.row_usable!==false&&p.months===3);
+ const rows=all.map(p=>({d:p.period_end,op:_degNum(((p.key_items||{}).operating_profit||{}).value),rev:_degNum(((p.key_items||{}).revenue||{}).value),st:p.row_state||null}))
+  .filter(r=>r.op!=null&&r.rev>0);
+ if(!rows.length)return {why:'مفيش ربع فيه ربح تشغيلي وإيراد'};
+ const last=rows[rows.length-1];
+ const newest=all.length?all[all.length-1].period_end:last.d;
+ const pd0=(()=>{const d=new Date(last.d+'T00:00:00Z');d.setUTCFullYear(d.getUTCFullYear()-1);return d.toISOString().slice(0,10)})();
+ const prev=rows.filter(r=>r.d===pd0)[0]||null;
+ if(!prev){
+  const rp=(Q.periods||[]).filter(p=>p.period_end===pd0)[0]||null;
+  let why='مفيش نفس الربع سنة فاتت ('+pd0+')';
+  if(rp){
+   if(rp.months!==3)why='الربع المقابل ('+pd0+') مش ربع 3 شهور ('+rp.months+' شهور)';
+   else if(rp.row_usable===false)why='الربع المقابل ('+pd0+') موجود بس مش صالح للاستخدام: '+String(rp.row_note||rp.row_state||'').slice(0,160);
+   else why='الربع المقابل ('+pd0+') موجود بس من غير ربح تشغيلي مقروء';
+  }
+  return {why:why,last:last};
+ }
+ const ageD=(typeof TODAY!=='undefined')?((TODAY.getTime()-new Date(last.d+'T00:00:00Z').getTime())/864e5):null;
+ return {last:last,prev:prev,newest:newest,stale:newest>last.d,old:(ageD!=null&&ageD>300)};
+}
 function deterFlag(tk,def){def=def||sellGateDef();
  if(def==='off')return {def:'off',state:'off',flag:null,rung:'',note:'',derived:false,cond4:'unread'};
  const _mtb=(typeof META!=='undefined'&&META[tk])||{};
- if((_mtb.type==='بنك')||(_mtb.sector==='بنوك'))return {def:def,state:'opna',flag:false,rung:'9M',
+ if((_mtb.type==='بنك')||(_mtb.sector==='بنوك'))return {def:def,state:'opna',flag:false,rung:'Q',
   note:'بنك: مفيش مجمل ربح ولا هامش تشغيلي — المقاييس المصرفية PPOP · cost-to-income · NIM · ROE/ROA · الحالة غير منطبق مش متخذة',
   derived:false,cond4:'na',bank:true};
+ /* 9M بيتحسب هنا للعرض جنب الربع، ومش داخل في القرار */
  const a=_ni9('CMP9M26',tk),b=_ni9('CMP9M',tk);
- if(a.v==null||b.v==null||!(b.v>0))return {def:def,state:'none',flag:false,rung:'9M',note:'أرقام ٩ شهور مش متاحة',derived:false,cond4:'unread'};
- if(a.rev==null||b.rev==null||!(a.rev>0)||!(b.rev>0))return {def:def,state:'none',flag:false,rung:'9M',note:'الإيراد مش متاح — مراجعة مش بيع',derived:false,cond4:'unread'};
- const g=(a.v/b.v-1)*100,med=med9(),m9=a.v/a.rev*100,m0=b.v/b.rev*100,mg=(m9-m0)/m0*100;
- const c1=g<-10,c2=(med!=null&&(g-med)<=-10),c3=mg<=-20;
- const note='9M-2026 مقابل 9M-2025: نمو '+fmt(g,1)+'% · الوسيط '+fmt(med,1)+'% · الهامش '+fmt(mg,1)+'%';
- const op=opOf(tk);
- /* الحالة «غير منطبق» منفصلة عن «البيانات ناقصة»: الأولى مبتوقفش المراجعة ولا بتدعي نقص بيانات،
-    والتانية بتوقف (قرار 9 ديسمبر). */
- if(!op.ok&&op.why==='bank_na')return {def:def,state:'opna',flag:(c1&&c2&&c3),rung:'9M',note:note+' · الشرط الرابع غير منطبق — بنك (PPOP مش متاح)، الفلاج على 3 شروط بس',derived:false,cond4:'na',c1:c1,c2:c2,c3:c3,op:op};
- if(!op.ok)return {def:def,state:'opmiss',flag:false,rung:'9M',note:note+op.note,derived:false,cond4:'missing',c1:c1,c2:c2,c3:c3,op:op};
- const c4=op.down;
- return {def:def,state:'ok',flag:(c1&&c2&&c3&&c4),rung:'9M',note:note+' · الربح التشغيلي '+fmt(op.op25,0)+' ← '+fmt(op.op26,0),derived:false,cond4:c4?'down':'up',c1:c1,c2:c2,c3:c3,c4:c4,op:op};
+ /* 9M بيتعرض بنفس مقياس الربع (هامش تشغيل) عشان المقارنة تبقى على نفس البند، ومش داخل في القرار */
+ const _sg1=v=>((v>=0?'+':'−')+fmt(Math.abs(v),1));
+ let m9='9M: مفيش مقارنة متاحة';
+ const o9=opOf(tk);
+ if(o9&&o9.ok&&isN(o9.op25)&&isN(o9.op26)&&a.rev>0&&b.rev>0){
+  const mN9=o9.op26/a.rev*100,mO9=o9.op25/b.rev*100;
+  m9='9M: هامش تشغيل '+fmt(mO9,1)+'% ← '+fmt(mN9,1)+'% ('+_sg1(mN9-mO9)+' نقطة) · تشغيلي '+fmt(o9.op25,0)+' ← '+fmt(o9.op26,0)+' مليون'+(o9.op25>0?(' ('+_sg1((o9.op26/o9.op25-1)*100)+'%)'):'');
+ }
+ if(a.v!=null&&b.v!=null&&b.v>0)m9+=' · صافي الربح '+_sg1((a.v/b.v-1)*100)+'%';
+ const q=degQ(tk);
+ if(q.why)return {def:def,state:'none',flag:false,rung:'Q',note:'الربع: '+q.why+' — الفلاج مش محسوب · '+m9,derived:false,q:null,m9:m9};
+ const last=q.last,prev=q.prev;
+ const mN=last.op/last.rev*100,mO=prev.op/prev.rev*100,g=(prev.op>0)?(last.op/prev.op-1)*100:null;
+ const _r=degRule(mO,mN,prev.op,last.op);
+ const a1=_r.a,b1=_r.b,c1=_r.c;
+ const why=[];if(a1)why.push('أ');if(b1)why.push('ب');if(c1)why.push('ج');
+ const dpts=mN-mO;
+ const qtxt='الربع '+DMY(last.d)+' مقابل '+DMY(prev.d)+': هامش تشغيل '+fmt(mO,1)+'% ← '+fmt(mN,1)+'% ('+_sg1(dpts)+' نقطة) · تشغيلي '+fmt(prev.op,0)+' ← '+fmt(last.op,0)+' مليون'+(g!=null?(' ('+_sg1(g)+'%)'):'');
+ const staleTxt=(q.stale?(' · آخر ربع مسجل أحدث ('+DMY(q.newest)+') بس الربح التشغيلي مش مقروء فيه'):'')+(q.old?(' · آخر ربع في الملف ('+DMY(last.d)+') — مفيش أرباع أحدث متسجلة'):'');
+ return {def:def,state:'ok',flag:(a1||b1||c1),rung:'Q',
+  note:qtxt+staleTxt+' · '+m9+(why.length?(' · السبب: '+why.join('+')):' · مفيش فرع اتحقق'),
+  derived:false,a:a1,b:b1,c:c1,qa:last.op,qb:prev.op,qaM:mN,qbM:mO,qg:g,qend:last.d,qprev:prev.d,why:why};
+}
+function degFlagLine(tk){const d=deterFlag(tk);if(!d||d.def==='off')return '';
+ if(d.state==='opna')return '<div class="mut" style="font-size:10.5px;margin-top:6px">فلاج التدهور: غير منطبق — بنك</div>';
+ if(d.state==='none')return '<div style="margin-top:8px;padding:8px;border:1px solid var(--am);border-radius:10px"><div style="font-size:11.5px;font-weight:700">فلاج التدهور — مش محسوب</div><div class="mut" style="font-size:11px;line-height:1.8">'+L(d.note)+'</div></div>';
+ const col=d.flag?'var(--am)':'var(--line)';
+ return '<div style="margin-top:8px;padding:8px;border:1px solid '+col+';border-radius:10px">'
+  +'<div style="font-size:11.5px;font-weight:700">فلاج التدهور · '+L(d.flag?'متحقق':'مش متحقق')+'</div>'
+  +'<div class="mut" style="font-size:11px;line-height:1.85">'+L(d.note)+'</div>'
+  +'<div class="mut" style="font-size:10px;line-height:1.7">القاعدة: الربع مقابل نفس الربع — أ) تشغيلي 50% أو أقل والهامش القديم 5% أو أكتر · ب) الهامش نزل 10 نقاط أو أكتر والهامش القديم 10% أو أكتر · ج) تحوّل من موجب لسالب. 9M معروض للمقارنة ومش داخل في القرار.</div></div>';
 }
 function sellGateApply(tk,v){const def=sellGateDef();
  if(def==='off')return {v:v,pre:null,why:'',gate:{def:'off',state:'off',flag:null,rung:'',note:''}};
@@ -4238,7 +4293,7 @@ function cmpCard(tk){
  return '<div class="card" style="margin-top:12px"><div class="h"><span>الأداء المالي · 9M-2026 مقابل 9M-2025</span></div>'
   +(perMismatch?'<div style="margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">تنبيه: الفترتان لا تتطابقان في الموقع أو المدة، فلا تُحسب نسب تغيير. الرقمان معروضان كما هما من المصدر.</div>':'')
   +'<div class="mut" style="margin-bottom:4px;font-size:11px">'+sub+'</div>'
-  +h+rn+qLine(tk)+opGuardLine(tk)
+  +h+rn+qLine(tk)+opGuardLine(tk)+degFlagLine(tk)
   +(NOCMP?'<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(200,140,0,.12);font-size:11px">'+NOCMP+'</div>':'')
   +(anyEst?'<div class="mut" style="margin-top:4px;font-size:10.5px">* رقم تقديري، أساسه مذكور أسفل البند، ولا يُقرأ التغيير المبني عليه كنمو حقيقي.</div>':'')
   +'<details style="margin-top:6px"><summary class="mut" style="font-size:10.5px;cursor:pointer">تفاصيل الإفصاح الكامل</summary>'+(()=>{const ns=((C26&&C26.rows)||[]).filter(r=>!/restated/i.test(r.period_label||''));if(!ns.length)return '';const nOp=ns.filter(r=>!isN((r.operating_profit||{}).value)).length,nGp=ns.filter(r=>!isN((r.gross_profit||{}).value)).length;return '<div class="mut" style="margin-top:6px;font-size:10.5px">الصفوف التي لا قيمة لها في الجانب الحالي لا تُعرض أصلًا. الربح التشغيلي غير مُفصح عنه في '+nOp+' من '+ns.length+' اسمًا لأن إفصاحات البورصة تنشر EBITDA وليس الربح التشغيلي، وإجمالي الربح في '+nGp+' لأن البنك أو المقاول لا ينشر بندًا له أو لأن الإفصاح صورة ممسوحة لا تُقرأ. لا يُستبدل أي بند بتقدير ولا بمجاميع أرباع.</div>'})()

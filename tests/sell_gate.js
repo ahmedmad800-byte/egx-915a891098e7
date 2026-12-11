@@ -30,7 +30,9 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
   const y=r.defs.yoy;
   if((y.t==='بيع'||y.t==='تقليل')&&y.flag!==true)f.push('yoy sell without flag '+r.tk);
   if(y.flag===true&&y.t!==r.pre)f.push('yoy flagged but gated '+r.tk);
-  if(y.state==='none'&&y.t!=='مراجعة')f.push('yoy none not review '+r.tk);
+  // 11 ديسمبر 2026: الحالة none بقت تغطي كمان «مفيش نفس الربع سنة فاتت» بعد ما الفلاج اتحوّل لربع مقابل ربع.
+  // الضمان المطلوب زي ما هو: مفيش بيع من غير فلاج — الكلمة تتحول لمراجعة لو كانت بيع/تقليل، وتفضل زي ما هي لو مش بيع.
+  if(y.state==='none'&&(r.pre==='بيع'||r.pre==='تقليل')&&y.t!=='مراجعة')f.push('yoy none not review '+r.tk);
   if((r.pre==='بيع'||r.pre==='تقليل')&&y.flag!==true&&y.t!=='احتفاظ'&&y.t!=='مراجعة')f.push('yoy bad word '+r.tk+' '+y.t);
   // القراءة الثانية: التدهور كافي => أي سهم علمه متحقق يظهر بيع، وأي سهم علمه مش متحقق مايتحوّلش لبيع
   const su=r.suff;
