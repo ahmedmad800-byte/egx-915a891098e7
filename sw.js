@@ -1,4 +1,5 @@
-const V='103',P='egx-real-',C=P+V,ST=C+'-stg',FILES=['./','./index.html','./data.js?v='+V,'./manifest.json','./icon.png'];self.addEventListener('install',e=>{e.waitUntil((async()=>{
+const V='104',P='egx-real-',C=P+V,ST=C+'-stg',FILES=['./','./index.html','./data.js?v='+V,'./manifest.json','./icon.png'];
+self.addEventListener('install',e=>{e.waitUntil((async()=>{
  const rs=await Promise.all(FILES.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(!r.ok)throw new Error('precache '+u+' '+r.status);return r})));
  await caches.delete(ST);const st=await caches.open(ST);
  for(let i=0;i<FILES.length;i++)await st.put(FILES[i],rs[i]);
