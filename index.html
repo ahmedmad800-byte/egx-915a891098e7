@@ -2948,24 +2948,24 @@ function allocCash(){
  return {cash,sav,now:cash+sav,pend,reserve,free:Math.max(0,cash+sav-pend-reserve),total:T.total};
 }
 function allocCfg(){const c=(S.settings||{}).cap||{};
- return {incCash:c.incCash===true,minPos:(isN(+c.minPos)&&+c.minPos>0)?+c.minPos:3000,minN:(isN(+c.minN)&&+c.minN>=2)?+c.minN:5}}
+ return {incCash:c.incCash===true,minPos:(isN(+c.minPos)&&+c.minPos>0)?+c.minPos:1500,minN:(isN(+c.minN)&&+c.minN>=2)?+c.minN:5}}
 function saveAllocCap(o){const c=capCfg(),a=allocCfg();S.settings=S.settings||{};
  S.settings.cap={sav:c.sav,mon:c.mon,incCash:a.incCash,minPos:a.minPos,minN:a.minN};
  Object.keys(o||{}).forEach(k=>S.settings.cap[k]=o[k]);save();render()}
 function toggleAllocCash(){saveAllocCap({incCash:!allocCfg().incCash})}
-function editMinPos(){const a=allocCfg();const v=prompt('الحد الأدنى للصفقة (ج.م). تحته الصفقة مش مجدية بعد العمولة والدمغة',String(a.minPos));
+function editMinPos(){const a=allocCfg();const v=prompt('الحد الأدنى للصفقة (ج.م). المواصفة بتاعتك: صفقة معقولة 1,500 إلى 2,000',String(a.minPos));
  if(v==null)return;const r=+String(v).replace(/[^0-9.]/g,'');if(!(r>0)){alert('رقم غير منطقي');return}saveAllocCap({minPos:r})}
-function editMinN(){const a=allocCfg();const v=prompt('أقل عدد مراكز مسموح. العدد من السقوف ممكن يطلع أقل منه، والحد ده بيمنع التمركز',String(a.minN));
+function editMinN(){const a=allocCfg();const v=prompt('عدد المراكز المستهدف للمحفظة. الوزن المستهدف للسهم = الأقل من (1 ÷ الرقم) وسقفه',String(a.minN));
  if(v==null)return;const r=+String(v).replace(/[^0-9.]/g,'');if(!(r>=2&&r<=30)){alert('رقم غير منطقي');return}saveAllocCap({minN:r})}
 /* عدد المراكز المناسب: أقل عدد أسهم تغطي 100% لو كل سهم واقف على سقفه، والسقوف من stockCapPct.
    العدد المطبّق = الأكبر بين اللي طالع من السقوف والحد الأدنى في الإعدادات. */
+/* عدد المراكز المستهدف رقم بيحدده أحمد في الإعدادات (5 افتراضي)، مش محسوب من السقوف.
+   الوزن المستهدف للسهم = الأقل من (1 ÷ العدد) وسقفه. أقصى وزن ممكن بمراكزه الحالية = مجموع أوزانهم المستهدفة،
+   والفرق عن 100% كاش بنيوي (سقوف الأسهم بتمنعه). */
 function allocTargets(){
- const caps=RAW.map(r=>r[0]).map(t=>({t,cap:stockCapPct(t)/100})).sort((a,b)=>b.cap-a.cap);
- let acc=0,capN=null,sum=0;
- for(let i=0;i<caps.length;i++){acc+=caps[i].cap;if(acc>=1-1e-9){capN=i+1;sum=acc;break}}
- const minN=allocCfg().minN;
- const N=Math.max(capN||minN,minN);
- return {capN,capSum:sum,minN,N,capsTop:caps.slice(0,Math.max(capN||0,3))};
+ const N=allocCfg().minN;
+ const maxW=owned().reduce((a,t)=>a+Math.min(1/(N||1),stockCapPct(t)/100),0);
+ return {N,maxW,struct:Math.max(0,1-maxW)};
 }
 function allocEntries(){
  const o=owned(),out=[];allocErrs=0;
@@ -3046,7 +3046,9 @@ function allocPlan(){
  const dropE=entries.filter(c=>roomOf(c.t,false)<min),dropA=adds.filter(c=>roomOf(c.t,true)<min);
  const entriesX=entries.filter(c=>roomOf(c.t,false)>=min),addsX=adds.filter(c=>roomOf(c.t,true)>=min);
  const mode=full?'full':((m.down===1&&adds.length>0)?'tilt':'half');const tilt=(mode!=='half');
- const addBudget=budget*(mode==='full'?1:(mode==='tilt'?2/3:0.5)),entryBudget=budget-addBudget;
+ /* مبلغ أقل من صفقتين بالحد الأدنى: بيروح لصفقة واحدة بدل ما يتقسم لنصين مش مجديين */
+ const oneSide=(budget>0&&budget<2*min);
+ let addBudget=budget*(mode==='full'?1:(mode==='tilt'?2/3:0.5)),entryBudget=budget-addBudget;
  const slots=(list,slice,isAdd)=>{
   const per=slice/2;
   let n=2;if(per<min)n=(slice>=min)?1:0;
@@ -3062,10 +3064,19 @@ function allocPlan(){
    return Object.assign({},c,{amt,ord:i+1,n,target,room,q:s.q,gross:s.gross,fee:s.fee,cost:s.cost||0,capped:s.capped,skip:s.q?null:s.why});
   });
  };
+ let side='both';
+ if(oneSide){
+  if(mode==='full'&&addsX.length)side='add';
+  else if(addsX.length&&(m.down===1||!entriesX.length))side='add';
+  else if(entriesX.length)side='entry';
+  else if(addsX.length)side='add';
+  else side='none';
+  addBudget=(side==='add')?budget:0;entryBudget=(side==='entry')?budget:0;
+ }
  const eSlots=slots(entriesX,entryBudget,false),aSlots=slots(addsX,addBudget,true);
  const used=eSlots.concat(aSlots).reduce((a,x)=>a+(x.cost||0),0);
  return {cash,mon,inc,budget,m,tilt,mode,full,tg,N,nOwn,min,addBudget,entryBudget,entries,adds,eSlots,aSlots,
-  used,left:Math.max(0,budget-used),near:allocNear(),dataPending:allocErrs>0,eAvail:entriesX.length,aAvail:addsX.length,
+  used,left:Math.max(0,budget-used),near:allocNear(),dataPending:allocErrs>0,eAvail:entriesX.length,aAvail:addsX.length,oneSide,side,
   dropE:dropE.map(c=>c.t),dropA:dropA.map(c=>c.t)};
 }
 function allocSlotRow(s,kind){
@@ -3132,10 +3143,12 @@ function AllocPage(){
  };
  const cloudWhy=(()=>{
   if(A.budget<=0)return 'مفيش مبلغ يتوزّع النهاردة.';
-  if(A.budget<A.min)return 'المبلغ أقل من الحد الأدنى للصفقة '+fmt(A.min,0)+' ج.م، فمش مجدي يفتح صفقة لوحده.';
-  if(!A.aSlots.length&&A.dropA.length)return 'نصيب التعزيز ملقاش سهم عنده مساحة للزيادة على وزنه المستهدف';
-  if(!A.eSlots.length&&A.dropE.length)return 'نصيب الدخول ملقاش مركز جديد مسموح بيه';
-  if(!A.eSlots.length&&!A.aSlots.length)return 'مفيش مرشح مؤهل النهاردة، فالمبلغ كله يتراكم.';
+  if(!A.used){
+   if(A.budget<A.min)return 'المبلغ أقل من الحد الأدنى للصفقة '+fmt(A.min,0)+' ج.م، فمش مجدي يفتح صفقة لوحده';
+   if(A.addBudget>0&&!A.aSlots.length&&A.dropA.length)return 'نصيب التعزيز ملقاش سهم عنده مساحة للزيادة على وزنه المستهدف';
+   if(A.entryBudget>0&&!A.eSlots.length&&A.dropE.length)return 'نصيب الدخول ملقاش مركز جديد مسموح بيه';
+   return 'مفيش مرشح مؤهل النهاردة، فالمبلغ كله يتراكم';
+  }
   if(A.left<A.min)return 'الباقي بعد الصفقات أقل من حد صفقة جديدة';
   return 'الباقي بعد الصفقات';
  })();
@@ -3155,23 +3168,29 @@ function AllocPage(){
   <div class="mut" style="font-size:10.5px;margin-top:4px">الإيداع المتوقع مش داخل الحساب: مش كاش لحد ما تأكده.</div>
  </div>
  <div class="card"><div class="h"><span>القسمة</span><span class="chip" style="background:${m.down===1?'var(--r)':'var(--bl)'};color:#fff;font-size:10.5px">${L(w+' '+m.tot+'/6')}</span></div>
-  <div class="row" style="padding:2px 0;border:0"><div class="grow" style="font-size:12px">عدد المراكز المناسب <span class="mut" style="font-size:10.5px">· أقل عدد يغطي 100% بسقوفك${A.tg.capN&&A.tg.capN<A.N?'، والحد الأدنى '+A.tg.minN:''}</span></div><b style="font-size:12.5px">${L(A.N+' · عندك '+A.nOwn)}</b><button class="btn" style="padding:1px 7px;font-size:11px;margin-inline-start:6px" onclick="editMinN()">تعديل</button></div>
-  <div class="mut" style="font-size:10.5px;line-height:1.7;margin:2px 0 6px">${L('السقوف بتدّي '+A.tg.capN+(A.tg.capN>2?' مراكز':' مركز')+' (أكبر '+A.tg.capsTop.length+' سقوف: '+A.tg.capsTop.map(c=>Math.round(c.cap*100)+'%').join(' + ')+' = '+Math.round(A.tg.capSum*100)+'%)، والحد الأدنى المطبّق '+A.tg.minN+'. الوزن المستهدف للسهم = الأقل من '+(100/A.N).toFixed(0)+'% وسقفه.')}</div>
+  <div class="row" style="padding:2px 0;border:0"><div class="grow" style="font-size:12px">عدد المراكز المستهدف <span class="mut" style="font-size:10.5px">· بتحدده في الإعدادات</span></div><b style="font-size:12.5px">${L(A.N+' · عندك '+A.nOwn)}</b><button class="btn" style="padding:1px 7px;font-size:11px;margin-inline-start:6px" onclick="editMinN()">تعديل</button></div>
+  <div class="mut" style="font-size:10.5px;line-height:1.7;margin:2px 0 4px">${L('الوزن المستهدف للسهم = الأقل من '+(100/A.N).toFixed(0)+'% وسقفه.')}</div>
+  <div class="row" style="padding:2px 0;border:0"><div class="grow" style="font-size:12px">أقصى وزن ممكن بمراكزك الحالية</div><b style="font-size:12.5px">${L(fmt(A.tg.maxW*100,0)+'%')}</b></div>
+  ${A.tg.struct>0.005?`<div class="mut" style="font-size:10.5px;line-height:1.7;margin:0 0 6px">${L('الفرق '+fmt(A.tg.struct*100,0)+'% كاش بنيوي: سقوف الأسهم بتمنع إن الوزن يوصل 100% بالمراكز الحالية، ومش عيب في التوزيع.')}</div>`:''}
   ${A.full
    ? `<div style="background:var(--tg);border-radius:14px;padding:10px;text-align:center;margin-top:6px"><div class="mut" style="font-size:10.5px">تعزيز</div><b style="font-size:18px">${money(A.addBudget)}</b><div class="mut" style="font-size:10px">كله تعزيز</div></div>
       <div class="mut" style="font-size:10.5px;margin-top:6px;line-height:1.75">${L('الدخول الجديد واقف: عندك '+A.nOwn+' مركز، والمناسب '+A.N+'. نصيبه راح للتعزيز عشان الفلوس ماتتشتتش على عدد أسهم كبير.')}</div>`
-   : `<div class="grid2" style="gap:8px">
+   : (A.oneSide
+     ? `<div style="background:${A.side==='add'?'var(--tg)':'var(--tbl)'};border-radius:14px;padding:10px;text-align:center;margin-top:6px"><div class="mut" style="font-size:10.5px">${A.side==='add'?'تعزيز':'دخول جديد'}</div><b style="font-size:18px">${money(A.budget)}</b><div class="mut" style="font-size:10px">صفقة واحدة</div></div>
+        <div class="mut" style="font-size:10.5px;margin-top:6px;line-height:1.7">${L('المبلغ '+fmt(A.budget,0)+' ج.م أقل من صفقتين بالحد الأدنى ('+fmt(A.min,0)+' × 2)، فبيروح لصفقة واحدة: '+(A.side==='add'?'تعزيز':'دخول جديد')+'.')}</div>`
+     : `<div class="grid2" style="gap:8px">
    <div style="background:var(--tg);border-radius:14px;padding:8px;text-align:center"><div class="mut" style="font-size:10.5px">تعزيز</div><b style="font-size:16px">${money(A.addBudget)}</b><div class="mut" style="font-size:10px">${L(A.tilt?'تلتين':'نص')}</div></div>
    <div style="background:var(--tbl);border-radius:14px;padding:8px;text-align:center"><div class="mut" style="font-size:10.5px">دخول جديد</div><b style="font-size:16px">${money(A.entryBudget)}</b><div class="mut" style="font-size:10px">${L(A.tilt?'تلت':'نص')}</div></div>
   </div>
-  <div class="mut" style="font-size:10.5px;margin-top:6px;line-height:1.7">${splitWhy}. وتلتين التعزيز مش بتتفعّل غير لما الشركة سليمة ماليًا ومفيش أخبار سلبية — ده اللي بوابة التعزيز بتشيك عليه قبل ما السهم يظهر هنا.</div>`}
+  <div class="mut" style="font-size:10.5px;margin-top:6px;line-height:1.7">${splitWhy}. وتلتين التعزيز مش بتتفعّل غير لما الشركة سليمة ماليًا ومفيش أخبار سلبية — ده اللي بوابة التعزيز بتشيك عليه قبل ما السهم يظهر هنا.</div>`)}
+
  </div>
  ${A.dataPending?'<div class="card"><div class="mut" style="font-size:11.5px">بيانات السوق لسه بتحمّل، والشاشة بتتحدّث لوحدها لما توصل. المرشحين اللي فوق مش نهائيين.</div></div>':''}
  ${A.full
    ? `<div class="card"><div class="h"><span>دخول جديد</span><span class="chip" style="background:var(--soft);color:var(--ink);font-size:10.5px">واقف</span></div>
       <div class="mut" style="font-size:11.5px;line-height:1.75">${L('مش هيفتح النهاردة: عدد مراكزك '+A.nOwn+' والمناسب '+A.N+'. نصيبه اتحول للتعزيز.')}</div></div>`
-   : sect('دخول جديد — أحسن ٢','أعلى درجة بين الأسهم اللي قرارها «شراء». '+entrySub,A.eSlots,nearTxt,A.entryBudget,'entry',A.entries)}
- ${sect('تعزيز — أحسن ٢','السعر 5% تحت متوسطك بعد التوزيعات، من غير كسر للدعم القوي، ومش فوق سقفه. '+addSub,A.aSlots,addNearTxt,A.addBudget,'add',A.addsX)}
+   : (A.oneSide&&A.side!=='entry')?'':sect('دخول جديد — أحسن ٢','أعلى درجة بين الأسهم اللي قرارها «شراء». '+entrySub,A.eSlots,nearTxt,A.entryBudget,'entry',A.entries)}
+ ${(A.oneSide&&A.side!=='add')?'':sect('تعزيز — أحسن ٢','السعر 5% تحت متوسطك بعد التوزيعات، من غير كسر للدعم القوي، ومش فوق سقفه. '+addSub,A.aSlots,addNearTxt,A.addBudget,'add',A.addsX)}
 
  ${A.left>0?`<div class="card" style="border:1px solid var(--am)"><div class="h"><span>الباقي يروح كلاود الشرعي</span><span class="chip" style="background:var(--am);color:#fff;font-size:10.5px">${money(A.left)} ج.م</span></div>
    <div class="mut" style="font-size:11.5px;line-height:1.75">${L(cloudWhy+' — المبلغ ده يتجمّع في كلاود لحد ما يكفي صفقة أو يفتح مرشح مؤهل.')}</div></div>`:''}
@@ -3183,12 +3202,12 @@ function AllocPage(){
   <details style="margin-top:6px"><summary class="mut" style="font-size:11px;cursor:pointer">القاعدة بالحرف وطريقة الحساب</summary>
    <div class="mut" style="font-size:11px;line-height:1.95;margin-top:6px">
     1. أحسن ٢ دخول + أحسن ٢ تعزيز، مش اختيار عشوائي. <span style="opacity:.75">(قاعدة أحمد، 28/11/2026)</span><br>
-    2. عدد المراكز المناسب = أقل عدد يغطي 100% بسقوف الأسهم، والوزن المستهدف للسهم = الأقل من (1 ÷ العدد) وسقفه. <span style="opacity:.75">(قرار أحمد، 11/12/2026 مساءً)</span><br>
+    2. عدد المراكز رقم مستهدف بتحدده (5 افتراضي)، والوزن المستهدف للسهم = الأقل من (1 ÷ العدد) وسقفه. أقصى وزن ممكن = مجموع أوزان مراكزك الحالية، والفرق عن 100% كاش بنيوي. <span style="opacity:.75">(قرار أحمد، 11/12/2026 مساءً)</span><br>
     3. السهم اللي فوق سقفه مابياخدش فلوس جديدة، والسهم اللي عليه مراجعة مفتوحة مابياخدش فلوس جديدة، ومفيش بيع لتخفيض وزن. <span style="opacity:.75">(نفس القرار)</span><br>
     4. مفيش تبديل لمجرد إن سهم تاني ترتيبه أعلى — البيع لسبب. <span style="opacity:.75">(نفس القرار)</span><br>
     5. تلتين للتعزيز وتلت للدخول الجديد لما السوق هابط والشركة سليمة ماليًا ومفيش أخبار سلبية؛ غير كده نص/نص، وده لما الدخول يكون مفتوح. <span style="opacity:.75">(قاعدة 28/11/2026)</span><br>
     6. الإضافة الشهرية هي اللي بتتوزع، والاحتياطي 10% بيتخصم قبل التوزيع لما الكاش يدخل معاها. <span style="opacity:.75">(إعداد التطبيق)</span><br>
-    7. الحد الأدنى للصفقة ${L(fmt(A.min,0))} ج.م (تحته الصفقة مش مجدية)، والعمولة ${L(fmt(cfg().commFixed,2))} ج.م + ${L(fmt(cfg().commPct,2)+'%')} + دمغة ${L(fmt(cfg().stampBuy,2)+'%')}.<br>
+    7. الحد الأدنى للصفقة ${L(fmt(A.min,0))} ج.م (صفقة معقولة 1,500 إلى 2,000)، والفحص على المبلغ قبل تقريب الأسهم، والعمولة ${L(fmt(cfg().commFixed,2))} ج.م + ${L(fmt(cfg().commPct,2)+'%')} + دمغة ${L(fmt(cfg().stampBuy,2)+'%')}.<br>
     8. لو مفيش مرشح مؤهل أو المتبقي أقل من الحد الأدنى، المبلغ يروح كلاود الشرعي ويتراكم.<br>
     9. التنفيذ واحد ورا التاني: التعزيز الأول بشحنة واحدة لكل سهم، وبعدين الدخول الجديد.
    </div>
