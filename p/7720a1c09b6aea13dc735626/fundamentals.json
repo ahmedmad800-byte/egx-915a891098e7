@@ -18,7 +18,14 @@
      "cost_to_income_pct": 19.67,
      "roe_pct": 36.39,
      "gross_loans": 159499.09,
-     "loan_loss_allowance": 7450.53
+     "loan_loss_allowance": 7450.53,
+     "total_debt": 16153.763,
+     "cash": 19086.612,
+     "ocf": 20536.069,
+     "capex": 420.578,
+     "dep": 178.849,
+     "ebit": 17482.142,
+     "net_debt": -2932.849
     },
     {
      "end": "2024-12-31",
@@ -34,7 +41,7 @@
      "loan_loss_allowance": 6664.92
     }
    ],
-   "src": "https://www.mubasher.info/markets/CASE/stocks/ADIB/fundamental-analysis",
+   "src": "https://www.mubasher.info/markets/CASE/stocks/ADIB/fundamental-analysis | + ADIB consolidated FS FY2025 (adib.eg/media/753636/ADIBConsFinancialsDec2025EnglishFull.pdf): BS p.4, CF p.7-8",
    "missing": [],
    "flags": [],
    "capital_adequacy": {
@@ -110,7 +117,57 @@
     "ocf_k_egp": 21160377,
     "cross_check": "Mubasher quarterly sum FY2025 net income before extraordinary items 12,601m vs audited net profit 12,224m (different line); NII FY2025 quarterly sum equals annual 20,152.34m exactly. Interim Dec 2025 stage 3 ratio 2.67% vs audited NPL 2.58%: different base, keep audited."
    },
-   "nim_check": "ADIB NIM approx 6.91% FY2025 re-verified: NII 20,152m / average of year-end earning assets (net loans + securities + cash) 331.5bn and 251.6bn = 6.91%. It is an approximation on year-end balances; ADIB does not publish NIM."
+   "nim_check": "ADIB NIM approx 6.91% FY2025 re-verified: NII 20,152m / average of year-end earning assets (net loans + securities + cash) 331.5bn and 251.6bn = 6.91%. It is an approximation on year-end balances; ADIB does not publish NIM.",
+   "fills": [
+    {
+     "field": "total_debt",
+     "value_m": 16153.763,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "ADIB consolidated FS FY2025 (adib.eg/media/753636/ADIBConsFinancialsDec2025EnglishFull.pdf): BS p.4, CF p.7-8",
+     "note": "الدين = أرصدة مستحقة للبنوك 5,921,757 + تمويلات مساندة وتمويلات إسلامية أخرى 10,232,006 (ألف جنيه). الودائع 277,864,370 مش داخلة. الإيجارات مش بند ظاهر لوحده (جوه الالتزامات الأخرى)."
+    },
+    {
+     "field": "cash",
+     "value_m": 19086.612,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "ADIB consolidated FS FY2025 (adib.eg/media/753636/ADIBConsFinancialsDec2025EnglishFull.pdf): BS p.4, CF p.7-8",
+     "note": "نقدية وأرصدة لدى البنك المركزي 19,086,612. أرصدة لدى البنوك 57,433,131 بند منفصل ومش داخلة."
+    },
+    {
+     "field": "ocf",
+     "value_m": 20536.069,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "ADIB consolidated FS FY2025 (adib.eg/media/753636/ADIBConsFinancialsDec2025EnglishFull.pdf): BS p.4, CF p.7-8",
+     "note": "صافي التدفقات النقدية من أنشطة التشغيل 20,536,069 (ألف جنيه)."
+    },
+    {
+     "field": "capex",
+     "value_m": 420.578,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "ADIB consolidated FS FY2025 (adib.eg/media/753636/ADIBConsFinancialsDec2025EnglishFull.pdf): BS p.4, CF p.7-8",
+     "note": "مدفوعات شراء أصول ثابتة وتجهيزات فروع 420,578 (ألف جنيه)."
+    },
+    {
+     "field": "dep",
+     "value_m": 178.849,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "ADIB consolidated FS FY2025 (adib.eg/media/753636/ADIBConsFinancialsDec2025EnglishFull.pdf): BS p.4, CF p.7-8",
+     "note": "إهلاك واستهلاك أصول ثابتة وغير ملموسة 177,748 + إهلاك عقارات استثمارية 1,101 = 178,849 (ألف جنيه)."
+    },
+    {
+     "field": "ebit",
+     "value_m": 17482.142,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "ADIB consolidated FS FY2025 (adib.eg/media/753636/ADIBConsFinancialsDec2025EnglishFull.pdf): BS p.4, CF p.7-8",
+     "note": "الربح قبل الضريبة 17,482,142 (ألف جنيه). بنك: مفيش فوائد تمويل تُضاف، فده الدخل التشغيلي قبل الضريبة."
+    }
+   ]
   },
   "AMIA": {
    "kind": "nonbank",
@@ -886,7 +943,9 @@
      "cost_to_income_pct": 37.49,
      "roe_pct": 10.67,
      "gross_loans": 19173.48,
-     "loan_loss_allowance": 3676.07
+     "loan_loss_allowance": 3676.07,
+     "total_debt": 10724.634,
+     "ebit": 6635.191
     },
     {
      "end": "2024-12-31",
@@ -902,7 +961,7 @@
      "loan_loss_allowance": 175.92
     }
    ],
-   "src": "https://www.mubasher.info/markets/CASE/stocks/FAIT/fundamental-analysis",
+   "src": "https://www.mubasher.info/markets/CASE/stocks/FAIT/fundamental-analysis | + Faisal Islamic Bank annual report 2025 EN, separate FS (faisalbank.com.eg/-/media/Files/Reports/annual_report2025_en.ashx): BS p.21, CF/IS p.23",
    "missing": [],
    "flags": [],
    "capital_adequacy": null,
@@ -941,7 +1000,25 @@
     "rwa_k_egp": 157895828,
     "src": "https://www.faisalbank.com.eg/-/media/Files/Reports/English-Cons-signed-30-9-2026.ashx (note 3/4, scanned pages read by OCR; arithmetic cross-checked 44,647,644 / 157,895,828 = 28.28%); Dec 2025 26.8% from Annual Report 2025 text"
    },
-   "nim_check": "FAIT NIM approx (4.86% FY2025) is on year-end earning assets and is an approximation; Mubasher quarterly columns skip Q1 2026 so a TTM NIM is not derived."
+   "nim_check": "FAIT NIM approx (4.86% FY2025) is on year-end earning assets and is an approximation; Mubasher quarterly columns skip Q1 2026 so a TTM NIM is not derived.",
+   "fills": [
+    {
+     "field": "total_debt",
+     "value_m": 10724.634,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "Faisal Islamic Bank annual report 2025 EN, separate FS (faisalbank.com.eg/-/media/Files/Reports/annual_report2025_en.ashx): BS p.21, CF/IS p.23",
+     "note": "الدين = أرصدة مستحقة للبنوك 10,724,634 (ألف جنيه). الودائع وحصص الادخار 195,473,600 مش داخلة. مفيش بند اقتراض آخر أو إيجار ظاهر لوحده."
+    },
+    {
+     "field": "ebit",
+     "value_m": 6635.191,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "Faisal Islamic Bank annual report 2025 EN, separate FS (faisalbank.com.eg/-/media/Files/Reports/annual_report2025_en.ashx): BS p.21, CF/IS p.23",
+     "note": "الربح قبل الضريبة 6,635,191 (ألف جنيه) من القوائم المستقلة. بنك: مفيش فوائد تمويل تُضاف."
+    }
+   ]
   },
   "JUFO": {
    "kind": "nonbank",
@@ -2457,7 +2534,13 @@
      "end": "2025-12-31",
      "months": 12,
      "gross_loans": 65825.15,
-     "loan_loss_allowance": null
+     "loan_loss_allowance": null,
+     "total_debt": 4292.838,
+     "cash": 9187.055,
+     "ocf": 8974.579,
+     "capex": 1134.086,
+     "dep": 192.058,
+     "net_debt": -4894.217
     },
     {
      "interest_income": 18904.3,
@@ -2473,7 +2556,7 @@
      "loan_loss_allowance": null
     }
    ],
-   "src": "Al Baraka consolidated statements: FY2025 annual (https://www.albaraka.com.eg/media/5rjhua42/albaraka_consolidated_financial-statement_dec-25_arabic.pdf) and 9M2026 interim (https://www.albaraka.com.eg/media/2gdmj5rb/condensedconsolidatedinterimfinancialstatementsat30september2026ar.pdf)",
+   "src": "Al Baraka consolidated statements: FY2025 annual (https://www.albaraka.com.eg/media/5rjhua42/albaraka_consolidated_financial-statement_dec-25_arabic.pdf) and 9M2026 interim (https://www.albaraka.com.eg/media/2gdmj5rb/condensedconsolidatedinterimfinancialstatementsat30september2026ar.pdf) | + Al Baraka consolidated FS Dec-2025 (albaraka.com.eg/media/5rjhua42/albaraka_consolidated_financial-statement_dec-25_arabic.pdf): BS p.4, CF p.7-8",
    "missing": [
     "loan_loss_allowance",
     "capital_adequacy",
@@ -2506,7 +2589,49 @@
     "nim_ttm_pct": 4.38
    },
    "quarterly_note": "complete (FY2025 annual minus 9M2025 plus 9M2026)",
-   "asset_quality": null
+   "asset_quality": null,
+   "fills": [
+    {
+     "field": "total_debt",
+     "value_m": 4292.838,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "Al Baraka consolidated FS Dec-2025 (albaraka.com.eg/media/5rjhua42/albaraka_consolidated_financial-statement_dec-25_arabic.pdf): BS p.4, CF p.7-8",
+     "note": "الدين = أرصدة مستحقة للبنوك 28,341 + تمويلات مساندة وتمويلات أخرى 4,264,497 (ألف جنيه). ودائع العملاء 122,633,988 مش داخلة."
+    },
+    {
+     "field": "cash",
+     "value_m": 9187.055,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "Al Baraka consolidated FS Dec-2025 (albaraka.com.eg/media/5rjhua42/albaraka_consolidated_financial-statement_dec-25_arabic.pdf): BS p.4, CF p.7-8",
+     "note": "نقدية وأرصدة لدى البنك المركزي 9,187,055 (ألف جنيه). أرصدة لدى البنوك 18,439,917 بند منفصل ومش داخلة."
+    },
+    {
+     "field": "ocf",
+     "value_m": 8974.579,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "Al Baraka consolidated FS Dec-2025 (albaraka.com.eg/media/5rjhua42/albaraka_consolidated_financial-statement_dec-25_arabic.pdf): BS p.4, CF p.7-8",
+     "note": "صافي التدفقات النقدية من أنشطة التشغيل 8,974,579 (ألف جنيه) — مطابق للي عندنا من مباشر (8,974.58)."
+    },
+    {
+     "field": "capex",
+     "value_m": 1134.086,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "Al Baraka consolidated FS Dec-2025 (albaraka.com.eg/media/5rjhua42/albaraka_consolidated_financial-statement_dec-25_arabic.pdf): BS p.4, CF p.7-8",
+     "note": "مدفوعات لشراء أصول ثابتة وإعداد وتجهيز الفروع 1,134,086 (ألف جنيه)."
+    },
+    {
+     "field": "dep",
+     "value_m": 192.058,
+     "unit": "million EGP",
+     "period": "2025-12-31",
+     "source": "Al Baraka consolidated FS Dec-2025 (albaraka.com.eg/media/5rjhua42/albaraka_consolidated_financial-statement_dec-25_arabic.pdf): BS p.4, CF p.7-8",
+     "note": "إهلاك واستهلاك أصول ثابتة وأصول غير ملموسة 192,058 (ألف جنيه)."
+    }
+   ]
   }
  },
  "sources_tried_note": "Used: Mubasher (annual, quarterly, calendar and fiscal views), the banks' own statements (adib.eg, faisalbank.com.eg), EGX disclosures via numbstr, company IR pages (ir.te.eg, amoceg.com), news/data pages (zawya, askborsa, stockanalysis, technotime), and public Investing.com cash-flow and income pages (allowed by Ahmed on 1 Dec 11:55 as an exception until the data is complete; each field names its source). Still proxy or null: TTM for AMOC, MILS, MCQE, OLFI, LCSW, MPCI (quarters missing at Mubasher, Investing shows annual only); FAIT TTM NIM (Q1 2026 missing); interest cover for CPCI/MILS/AMOC/MPCI (no interest expense reported); CPCI/MILS net debt (balance sheet not aligned on Mubasher); OLFI capex conflict. | Added 2026-12-03: SAUD bank block from Al Baraka own consolidated statements (FY2025, FY2024, 9M2026); cost-to-income 27.4% FY2025 vs 30.4% FY2024, TTM 22.2%."
