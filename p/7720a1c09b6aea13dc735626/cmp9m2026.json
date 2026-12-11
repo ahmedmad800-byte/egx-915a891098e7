@@ -157,6 +157,47 @@
    "net_income_total_note": "11 ديسمبر 2026: الحقل كان نسخة من المنسوب (3474.921). الإجمالي مش منشور بشكل منفصل، فالحقل null لحد ما يتقرأ من سطره."
   },
   {
+   "ticker": "AMOC",
+   "name_en": "Alexandria Mineral Oils Company",
+   "name_ar": "الإسكندرية للزيوت المعدنية",
+   "period_label": "9M-2025 restated (comparative in the 15 Nov 2026 filing)",
+   "period_start": "2025-01-01",
+   "period_end": "2025-09-30",
+   "fiscal_year_end_month": 6,
+   "currency": "EGP",
+   "unit": "millions",
+   "revenue": {
+    "value": null,
+    "verification": "not_found",
+    "note": "The comparative column of the 15 Nov 2026 disclosure prints net profit only; revenue for 1 Jan - 30 Sep 2025 is not in any free readable source (the Nov 2025 filing is a scanned image)."
+   },
+   "gross_profit": {
+    "value": 1860,
+    "source_url": "https://askborsa.com/en/company/AMOC/q3-2026",
+    "source_name": "AskBorsa summary of the 9M-2026 disclosure (prior-year comparative column)",
+    "source_date": "2026-11-15",
+    "verification": "aggregator",
+    "note": "Taken from the stated comparative, not from a filed statement: the disclosure's gross profit of 5.64bn is shown against 1.86bn for the same nine months of 2025 (+203.4%), which is the Jan - Sep 2025 window, not the old July - March one. Rounded to two decimals at source."
+   },
+   "operating_profit": {
+    "value": null,
+    "verification": "not_found",
+    "note": "Not printed in the comparative column; AMOC's filings report EBITDA rather than operating profit."
+   },
+   "net_income_attributable": {
+    "value": 1369.952,
+    "source_url": "https://6ix.com/news/alexandria-mineral-oils-company-amocca-reports-its-financial-results-consolidated-for-the-period-from-01012026-to-30092026",
+    "source_name": "EGX disclosure summary via 6ix, 15 Nov 2026 (prior-year comparative column)",
+    "source_date": "2026-11-15",
+    "verification": "aggregator",
+    "note": "Restated from the comparative, not from a filed nine-month statement: 1,369,952,278 is the prior-year comparative printed in the 1 Jan - 30 Sep 2026 consolidated disclosure, and that disclosure states minority rights are taken into account. Numbstr records the same 1.37B as the comparison for the 9M-2026 row (+153.7%)."
+   },
+   "net_income_total": null,
+   "estimated": false,
+   "estimate_basis": null,
+   "notes": "Restated 2025 side of the AMOC pair, added so the card can show a like-for-like change: net 3,474.921 vs 1,369.952 = +153.7%, gross 5,640 vs 1,860 = +203.4%. Outside the 32-name row set. Do not compare it with the AMOC row in egx_9m2025_comparatives.json, which is 1 Jul 2024 - 31 Mar 2025 (net 1.10bn) under the old June year-end."
+  },
+  {
    "ticker": "ARCC",
    "name_en": "Arabian Cement Company",
    "name_ar": "العربية للأسمنت",

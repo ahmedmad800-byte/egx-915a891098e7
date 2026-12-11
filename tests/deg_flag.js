@@ -16,13 +16,15 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
   const tks=RAW.map(x=>x[0]),flags={};
   tks.forEach(tk=>{const d=deterFlag(tk);flags[tk]={state:d.state,flag:d.flag,rung:d.rung,a:d.a,b:d.b,c:d.c,note:d.note||''}});
   const c26=(window.CMP9M26&&window.CMP9M26.rows)||[],c25=(window.CMP9M&&window.CMP9M.rows)||[];
-  const nullOp=c26.filter(r=>!r.operating_profit||r.operating_profit.value==null).map(r=>r.ticker);
+  /* صف AMOC 9M-2025 restated صف مقارنة موثّق في meta.extra_rows ومش من الـ32 — بيتستثنى من عدّ الناقص */
+  const restated=c26.filter(r=>/restated/i.test(r.period_label||'')).map(r=>r.ticker);
+  const nullOp=c26.filter(r=>!/restated/i.test(r.period_label||'')).filter(r=>!r.operating_profit||r.operating_profit.value==null).map(r=>r.ticker);
   const basis={};c26.forEach(r=>{const o=r.operating_profit||{};if(o.basis)basis[o.basis]=(basis[o.basis]||0)+1});
   const nitBad=c26.filter(r=>{const a=(r.net_income_attributable||{}).value,t=(r.net_income_total&&r.net_income_total.value!==undefined)?r.net_income_total.value:r.net_income_total;
     return t!=null&&a!=null&&Math.abs(a-t)<0.005}).map(r=>r.ticker);
   const poul25=c25.filter(r=>r.ticker==='POUL')[0];
   const synth={poul:degRule(16.2,0.2,664.6,9.31),small3:degRule(3,1.5,100,50),lcs:degRule(14.7,9.0,320.02,233.74),big:degRule(45.3,19.8,2384.13,1422.59),turn:degRule(5,2,10,-3)};
-  return {n:tks.length,flags:flags,nullOp:nullOp,rows26:c26.length,basis:basis,nitBad:nitBad,poul25:(poul25.net_income_attributable||{}).value,synth:synth};
+  return {n:tks.length,flags:flags,nullOp:nullOp,restated:restated,rows26:c26.length,basis:basis,nitBad:nitBad,poul25:(poul25.net_income_attributable||{}).value,synth:synth};
  });
  await b.close();sv.close();
  const f=[];
@@ -42,7 +44,8 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
   if(d.flag===true&&!(d.a||d.b||d.c))f.push('flag without branch '+tk);
  });
  // البيانات
- if(out.rows26!==32)f.push('cmp9m2026 rows != 32: '+out.rows26);
+ if(out.rows26!==33)f.push('cmp9m2026 rows != 33 (32 + the documented AMOC restated comparative row): '+out.rows26);
+ if(out.restated.length!==1||out.restated[0]!=='AMOC')f.push('AMOC restated comparative row missing: '+JSON.stringify(out.restated));
  if(out.nullOp.length!==3)f.push('operating_profit still null on '+out.nullOp.length+': '+out.nullOp.join(','));
  if(JSON.stringify(out.nullOp.slice().sort())!==JSON.stringify(['MILS','ORWE','PHDC']))f.push('unexpected nulls '+out.nullOp.join(','));
  if(out.basis.printed_9m!==9||out.basis.canonical_qsum!==8||out.basis.feed_9m!==3)f.push('basis counts '+JSON.stringify(out.basis));
