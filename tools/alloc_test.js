@@ -140,7 +140,7 @@ function run(opts){
   const i0=cal.indexOf(startDate), end=N_CAL-1;
   const decide=decisionSet(i0,end);
   let cash=0,hold={},trades=[],cashMonths=0,months=0,deposits=0,lastAccr=i0;
-  let twr=1,peak=1,dd=0,prevEq=null,cashShareSum=0,cashShareN=0;
+  let twr=1,peak=1,dd=0,prevEq=null,cashShareSum=0,cashShareN=0,ddDate=null,ddPeak=null,peakDate=null;
   const log=[];
 
   for(let i=i0;i<=end;i++){
@@ -226,7 +226,9 @@ function run(opts){
 
     const eq=val();
     cashShareSum+=eq>0?cash/eq:0;cashShareN++;
-    if(prevEq!=null){const r=(eq-dep)/prevEq-1;twr*=(1+r);if(twr>peak)peak=twr;const v=1-twr/peak;if(v>dd)dd=v;}
+    if(prevEq!=null){const r=(eq-dep)/prevEq-1;twr*=(1+r);if(twr>peak)peak=twr;const v=1-twr/peak;
+      if(v>dd){dd=v;ddDate=d;ddPeak=peakDate;}}
+    if(twr>=peak)peakDate=d;
     prevEq=eq;
   }
 
@@ -248,7 +250,7 @@ function run(opts){
     avgCashPct:+(cashShareSum/cashShareN*100).toFixed(1),
     invested:+trades.reduce((s,x)=>s+x.amt,0).toFixed(0),
     fees:+trades.reduce((s,x)=>s+x.fee,0).toFixed(0),
-    blockedReview,blockedCap,holdEnd,tradeLog:trades,log};
+    blockedReview,blockedCap,ddDate,ddPeak,holdEnd,tradeLog:trades,log};
 }
 
 /* ---------- المراجع ---------- */

@@ -29,6 +29,8 @@
    "fees": 213,
    "blockedReview": 0,
    "blockedCap": 0,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-08-11",
    "holdEnd": [
     {
      "t": "ARCC",
@@ -501,6 +503,8 @@
    "fees": 212,
    "blockedReview": 2,
    "blockedCap": 0,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-08-11",
    "holdEnd": [
     {
      "t": "ARCC",
@@ -989,6 +993,8 @@
    "fees": 253,
    "blockedReview": 4,
    "blockedCap": 0,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-09-01",
    "holdEnd": [
     {
      "t": "LCSW",
@@ -1547,6 +1553,8 @@
    "fees": 199,
    "blockedReview": 0,
    "blockedCap": 0,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-08-11",
    "holdEnd": [
     {
      "t": "ARCC",
@@ -2019,6 +2027,8 @@
    "fees": 229,
    "blockedReview": 4,
    "blockedCap": 0,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-09-01",
    "holdEnd": [
     {
      "t": "LCSW",
@@ -2577,6 +2587,8 @@
    "fees": 151,
    "blockedReview": 0,
    "blockedCap": 71,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-09-01",
    "holdEnd": [
     {
      "t": "ARCC",
@@ -2986,6 +2998,8 @@
    "fees": 245,
    "blockedReview": 1,
    "blockedCap": 45,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-09-07",
    "holdEnd": [
     {
      "t": "ARCC",
@@ -3535,6 +3549,8 @@
    "fees": 213,
    "blockedReview": 0,
    "blockedCap": 0,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-08-11",
    "holdEnd": [
     {
      "t": "ARCC",
@@ -4007,6 +4023,8 @@
    "fees": 253,
    "blockedReview": 0,
    "blockedCap": 0,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-09-01",
    "holdEnd": [
     {
      "t": "LCSW",
@@ -4565,6 +4583,8 @@
    "fees": 228,
    "blockedReview": 0,
    "blockedCap": 0,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-08-11",
    "holdEnd": [
     {
      "t": "ARCC",
@@ -5064,6 +5084,8 @@
    "fees": 253,
    "blockedReview": 4,
    "blockedCap": 0,
+   "ddDate": "2026-10-26",
+   "ddPeak": "2026-09-01",
    "holdEnd": [
     {
      "t": "LCSW",
