@@ -381,10 +381,13 @@ function techCalc(a,cal,idx100){ // a: [{d,c,h,l,v}] معدّلة؛ cal: تقو�
  return {ser:{C,H,L:L_},avgv:sv,ok,cnt,e3ok:cnt>=TP.e3,F,e1,e2,e3,word,rsi,macd,sig,atr,atrp,obvd,vr,roc,W,X,brk,pos,pT,pM,pF,pS,pR,sum,retS,retM,rsAdj,score:ok?Math.max(0,Math.min(100,sum+rsAdj)):null};
 }
 /* JUFO: منحتا 28/10/2025 و28/07/2026 ممنوع إضافتهما هنا — السلسلة معدّلة أصلاً في المصدر (شوف التحذير عند pxadj). */
-function ceLn(t){const D=EGXD,out=[];D.ce.concat(D.pxadj||[]).filter(e=>e.t==t).forEach(e=>{let ln=0;if(e.cpn>0){let P=null;for(let i=D.dates.length-1;i>=0;i--)if(D.dates[i]<e.d&&D.px[t].c[i]>0){P=D.px[t].c[i];break}ln=P?Math.log(P/(P-e.cpn)):0}else if(e.k>0)ln=Math.log(e.k);out.push({d:e.d,ln})});return out}
+function ceLn(t){const D=EGXD,out=[];D.ce.concat(D.pxadj||[]).filter(e=>e.t==t).forEach(e=>{let ln=0;if(e.cpn>0){let P=null;for(let i=D.dates.length-1;i>=0;i--)if(D.dates[i]<e.d&&D.px[t].c[i]>0){P=D.px[t].c[i];break}ln=P?Math.log(P/(P-e.cpn)):0}else if(e.k>0)ln=Math.log(e.k);out.push({d:e.d,ln,voladj:e.voladj!==false})});return out}
+/* الحجم مايتضربش في معامل الحدث إلا لو الأسهم الجديدة كانت بتتداول من تاريخ الحدث نفسه.
+   ADIB 2025-11-10: الأسهم المكتتبة ماتقيدتش غير 11/05/2026، فحجم ما قبل 10/11 هو العدد المتداول الحقيقي ومابيتضربش في 1.1482. */
 function baseHist(t){const D=EGXD,X=D.px[t],ev=ceLn(t),out=[];
  for(let i=0;i<D.dates.length;i++){if(!(X.c[i]>0))continue;const R=Math.exp(ev.reduce((s,e)=>s+(e.d>D.dates[i]?e.ln:0),0));
-  const c=rnd4(X.c[i]/R);out.push({d:D.dates[i],o:(X.o&&X.o[i]>0)?rnd4(X.o[i]/R):null,c,h:X.h[i]>0?rnd4(X.h[i]/R):c,l:X.l[i]>0?rnd4(X.l[i]/R):c,v:(X.v[i]||0)*R})}return out}
+  const Rv=Math.exp(ev.reduce((s,e)=>s+((e.d>D.dates[i]&&e.voladj)?e.ln:0),0));
+  const c=rnd4(X.c[i]/R);out.push({d:D.dates[i],o:(X.o&&X.o[i]>0)?rnd4(X.o[i]/R):null,c,h:X.h[i]>0?rnd4(X.h[i]/R):c,l:X.l[i]>0?rnd4(X.l[i]/R):c,v:(X.v[i]||0)*Rv})}return out}
 
 /* ====== المحركات المالية والتقييمية والتوصيات: منقولة من الشيت (المحرك المالي / التقييمي / حسابات / محرك التوصيات) ====== */
 const CF={supT:{JUFO:[20.58,4],MFPC:[34.84,4],TMGH:[74.7,8],MCQE:[166.7,5],CPCI:[528.34,3],MILS:[125.61,4],MTIE:[6.22,7],OLFI:[19.75,5]},lvl:{win:126,tol:.015,minT:2,stopBuf:0,exec:.01,K:5,bounce:.03,strong:3,full:390,gap:10},fs:{C:{roe:[25,0,.2],nm:[15,0,.15],ng:[15,-.2,.25],rg:[10,0,.25],de:[15,1,0],cr:[10,.8,2],cf:[10,0,1]},B:{roe:[30,0,.25],roa:[15,0,.025],ng:[15,-.2,.25],eq:[15,.05,.12],ld:[10,1.1,.8],cor:[15,.03,.005]}},
@@ -2479,16 +2482,21 @@ function caNote(){const A=Object.entries(S.caApplied||{}).filter(([k,v])=>v&&v.b
 // ---- إعادة تأسيس الوقف المحفوظ على تعديلات رأس المال من نفس مصدر البيانات اللي بيعدّل التاريخ ----
 // كل حدث بيتطبّق مرة واحدة، ومتسجّل بمفتاح ثابت، والحدث اللي قبل تاريخ الوقف المحفوظ بيتخطى لأنه منعكس في السلسلة المعدّلة أصلاً.
 /* JUFO: منحتاه ممنوع تدخل هنا كمان — ده المسار اللي بيعدّل الوقف المحفوظ، والسلسلة معدّلة أصلاً. */
-function caEvents(tk){if(typeof EGXD==='undefined'||!EGXD)return [];return (EGXD.ce||[]).concat(EGXD.pxadj||[]).filter(e=>e&&e.t===tk).map(e=>({d:e.d,cpn:e.cpn,k:e.k,type:e.ca_type||null,txt:e.txt||'',verify:e.verify||null,why:e.verify_why||null}))}
+/* قرار 11 ديسمبر 2026: الحدث الواحد ممكن يكون له أكتر من تاريخ وبأساس مختلف:
+   d = تطبيع السلسلة المعدّلة (البائع/إعادة التسعير)، d_ex = ex البورصة وأساس الوقف الحقيقي،
+   d_list = إصدار وقيد الأسهم. keyD = تاريخ الهوية للـdedup ومابيتغيرش لو التاريخ الفعلي اتغيّر. */
+function caEvents(tk){if(typeof EGXD==='undefined'||!EGXD)return [];return (EGXD.ce||[]).concat(EGXD.pxadj||[]).filter(e=>e&&e.t===tk).map(e=>({d:e.d,keyD:e.d,ex:e.d_ex||null,list:e.d_list||null,voladj:e.voladj!==false,cpn:e.cpn,k:e.k,type:e.ca_type||null,txt:e.txt||'',verify:e.verify||null,why:e.verify_why||null}))}
+/* للوقف: التاريخ الفعلي هو ex البورصة لو موجود، والهوية تفضل تاريخ السلسلة */
+function caEventsForStops(tk){return caEvents(tk).map(e=>Object.assign({},e,{d:(e.ex||e.d)}))}
 function cePend(tk){return caEvents(tk).filter(e=>e.verify==='pending')}
-function caKey(tk,e){return tk+'|'+(e.d||'nodate')+'|'+(isN(e.cpn)?'d'+e.cpn:(isN(e.k)?'k'+e.k:'x'))}
+function caKey(tk,e){return tk+'|'+(e.keyD||e.d||'nodate')+'|'+(isN(e.cpn)?'d'+e.cpn:(isN(e.k)?'k'+e.k:'x'))}
 function autoRebaseStops(){
  const flags={},feed=[];
  S.caApplied=S.caApplied||{};S.caFlags=S.caFlags||{};
  Object.keys(S.stopHist||{}).forEach(tk=>{
   const h=S.stopHist[tk];if(!h||!h.length)return;
   const last=h[h.length-1];if(!isN(last.v))return;
-  caEvents(tk).slice().sort((a,b)=>(a.d||'')<(b.d||'')?-1:1).forEach(e=>{
+  caEventsForStops(tk).slice().sort((a,b)=>(a.d||'')<(b.d||'')?-1:1).forEach(e=>{
    const key=caKey(tk,e);
    if(S.caApplied[key])return;
    if(!/^\d{4}-\d\d-\d\d$/.test(e.d||'')){flags[key]='تعديل بدون تاريخ في المصدر — لم يُطبَّق على الوقف';return}
