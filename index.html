@@ -3040,7 +3040,7 @@ function allocSlotRow(s,kind){
  const body=s.skip
   ? `<div class="mut" style="font-size:11px;margin-top:3px">${L('مش هيتنفّذ: '+s.skip)}</div></div></div>`
   : `<div style="margin-top:4px;font-size:12px">${L(fmt(s.amt,0)+' ج.م ← '+s.q+' سهم')} <span class="mut" style="font-size:10.5px">${L('('+fmt(s.cost,0)+' ج.م مع العمولة)')}</span></div>
-     <div class="mut" style="font-size:10.5px;margin-top:1px">${isAdd?L('شروط التعزيز '+s.met+' من '+s.tot):''}${isAdd&&s.miss&&s.miss.length?L(' · ناقص: '+s.miss[0]):''}${s.capped?L(' · محدود بسقف السهم'):''}</div>
+     <div class="mut" style="font-size:10.5px;margin-top:1px">${isAdd?L('شروط التعزيز '+s.met+' من '+s.tot+' · القرار من بوابة التعزيز'):''}${s.capped?L(' · محدود بسقف السهم'):''}</div>
      <div class="mut" style="font-size:10.5px;margin-top:1px">${(s.why||'').slice(0,90)}</div></div></div>`;
  return head+body;
 }
