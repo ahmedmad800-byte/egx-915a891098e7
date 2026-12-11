@@ -630,6 +630,23 @@ function cf5Line(tk){
  return '<div style="margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:10px"><div style="font-size:11.5px">'+head+'</div>'
   +'<div class="mut" style="font-size:10.5px;line-height:1.8">'+body+'</div></div>';
 }
+/* قرار أحمد 12 ديسمبر 2026: سطر تنبيه للبنود اللي بره التشغيل — بلا درجات وبلا خصم نقاط.
+   لو الربح التشغيلي EBIT أقل من 70% من الربح قبل الضريبة EBT (أرباح من بره النشاط: فوائد وديعة ·
+   فروق عملة · بنود غير متكررة)، أو أكتر من 130% (بنود سالبة بره التشغيل خدت من الربح) — سطر واحد
+   بالنسبة والاتجاه. المصدر: صف 136 (EBIT) وصف 113 (EBT) في مرآة القوائم، السنة المالية 2025. */
+const NONOP={low:0.7,high:1.3};
+function nonOpLine(tk){
+ const m=(typeof META!=='undefined'&&META[tk])||{};
+ if((m.type==='بنك')||(m.sector==='بنوك'))return '';
+ const eb=finCell(tk,136,5),ebt=finCell(tk,113,5);
+ if(!isN(eb)||!isN(ebt)||!(ebt>0))return '';
+ const r=eb/ebt;if(r>=NONOP.low&&r<=NONOP.high)return '';
+ const pc=fmt(r*100,0)+'%',gap=fmt(Math.abs(ebt-eb),0);
+ const body=r<NONOP.low
+  ?'الربح قبل الضريبة '+fmt(ebt,0)+' مليون، والتشغيلي (EBIT) '+fmt(eb,0)+' = '+pc+' منه. الفرق '+gap+' مليون جاي من بره التشغيل — فوائد وديعة · فروق عملة · بنود غير متكررة. تنبيه تفسيري بلا درجات.'
+  :'الربح التشغيلي (EBIT) '+fmt(eb,0)+' = '+pc+' من الربح قبل الضريبة '+fmt(ebt,0)+' مليون — يعني بنود سالبة بره التشغيل (فوائد أو خسائر فروق عملة) خدت '+gap+' مليون من الربح. تنبيه تفسيري بلا درجات.';
+ return '<div style="margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:10px"><div style="font-size:11.5px"><b>الربح التشغيلي مقابل الربح قبل الضريبة · 2025</b></div><div class="mut" style="font-size:10.5px;line-height:1.8">'+body+'</div></div>';
+}
 function ttmScore(t,bank){
  const b=EGXD.fin.blocks[t]||[],h=b[1]||[],ix=l=>h.indexOf(l);
  const Q=((window.FUND&&window.FUND.s&&window.FUND.s[t])||{}).quarterly||{};
@@ -4373,7 +4390,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   const _i=head.lastIndexOf('<div class="seg">');
   const headTop=_i>0?head.slice(0,_i):head,headSeg=_i>0?head.slice(_i):'';
   return headTop+headSeg+decBlock(tk)+reviewCard(tk)+evtCard(tk)+gatesCard(tk)+detailsCard(tk)+tabs('an')};
- if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${fx.nc?L('جزئي '+Math.round(fx.score)+'%'):L(Math.round(fx.score)+'%')}</b>${trendWord(tk)}${trendWhy(tk)}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">نسب مش محسوبة: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال بنود القوائم الموزونة</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">وزن البنود المتاحة من إجمالي الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">جزئي: الدرجة محسوبة من البنود المتاحة فقط، ومش داخلة في ترتيب الأسهم ولا في المقارنة بينهم، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}${(fx.partial12?'<div class="mut" style="margin-top:4px">12 شهر جزئي (تغطية '+fx.partial12.comp+'%): '+Math.round(fx.partial12.score)+'% — للقراءة بس، مش داخلة في الدرجة ولا في المقارنة.</div>':'')}${cf5Line(tk)}</div>`:'';
+ if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${fx.nc?L('جزئي '+Math.round(fx.score)+'%'):L(Math.round(fx.score)+'%')}</b>${trendWord(tk)}${trendWhy(tk)}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">نسب مش محسوبة: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال بنود القوائم الموزونة</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">وزن البنود المتاحة من إجمالي الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">جزئي: الدرجة محسوبة من البنود المتاحة فقط، ومش داخلة في ترتيب الأسهم ولا في المقارنة بينهم، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}${(fx.partial12?'<div class="mut" style="margin-top:4px">12 شهر جزئي (تغطية '+fx.partial12.comp+'%): '+Math.round(fx.partial12.score)+'% — للقراءة بس، مش داخلة في الدرجة ولا في المقارنة.</div>':'')}${cf5Line(tk)}${nonOpLine(tk)}</div>`:'';
   /* بلوك البند المتكرر/غير المتكرر بيظهر دايمًا على تاب المالي، حتى لو السهم مالوش صف 9M في cmpCard */
   const _itemsBlk='<div class="card" style="margin-top:12px"><div class="h"><span>'+L('بنود غير تشغيلية متكررة')+'</span></div>'+recLine(tk)+nrDocLine(tk)+'</div>';
   return head+fcard+cmpCard(tk)+((recTicker(tk)||nrDocRows(tk).length)?_itemsBlk:'')+finTab(tk)+mfpcBasisCard(tk)+notesBlk(fundM(tk),tk)+finInfo(tk)+tabs('an')}
