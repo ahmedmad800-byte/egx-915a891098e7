@@ -13,6 +13,9 @@ const src=fs.readFileSync(path.join(ROOT,'data.js'),'utf8');
 const {EGXD}=new Function(src+';return {EGXD,ANL,PAT,CND};')();
 const prices=JSON.parse(fs.readFileSync(path.join(P,'prices.json'),'utf8'));
 const h19=JSON.parse(fs.readFileSync(path.join(P,'hist2019.json'),'utf8'));
+const CMS=JSON.parse(fs.readFileSync(path.join(P,'cms_nav.json'),'utf8'));
+const CMSD=Object.keys(CMS.nav).sort();
+function cmsAt(d){let lo=0,hi=CMSD.length-1,best=null;while(lo<=hi){const m=(lo+hi)>>1;if(CMSD[m]<=d){best=CMSD[m];lo=m+1}else hi=m-1}return best?CMS.nav[best]:null;}
 
 const TKS=EGXD.stocks.map(s=>s.t);
 const SECTOR={},CAP={};
@@ -133,7 +136,7 @@ function decisionSet(i0,end){
 function run(opts){
   const N=opts.N, startDate=opts.start||'2025-02-19', proxyAll=!!opts.proxyAll;
   const feeFix=opts.feeFix!=null?opts.feeFix:FEE_FIX, feePct=opts.feePct!=null?opts.feePct:FEE_PCT;
-  const useAppCaps=!!opts.useAppCaps, cloud=opts.cloud!==false;
+  const useAppCaps=opts.useAppCaps!==false, cloud=opts.cloud!==false;
   const reviewMode=opts.reviewMode||'low126', entryCap=opts.entryCap||null;
   let blockedReview=0, blockedCap=0;
   const feeOf=a=>feeFix+feePct*a;
@@ -157,20 +160,21 @@ function run(opts){
     if(decide.has(i)){
       dep=(i===i0)?10000:2000;
       cash+=dep;deposits+=dep;months++;
-      const targetW=Math.min(1/N,STOCK_CAP);
+      const targetOf=t=>Math.min(1/N,(useAppCaps&&CAP[t])?CAP[t]:STOCK_CAP);
+      const targetW=1/N;
       // 1) تعزيز المراكز تحت الوزن المستهدف
       for(let pass=0;pass<N+2;pass++){
         const Vc0=val();
-        const rows=Object.keys(hold).map(t=>({t,gap:targetW-hold[t]*mark[t][i]/Vc0}))
+        const rows=Object.keys(hold).map(t=>({t,gap:targetOf(t)-hold[t]*mark[t][i]/Vc0}))
           .filter(r=>r.gap>0).sort((a,b)=>b.gap-a.gap);
         let done=false;
         for(const r of rows){
           if(!eligible(r.t,i))continue;
           if(reviewMode!=='none'&&inReview(r.t,i)){blockedReview++;continue;}
           const Vc=val(),px=adj[r.t][i];
-          let amt=Math.min(cash,targetW*Vc-hold[r.t]*px);
-          if(amt<MIN_TRADE)continue;
           const capT=useAppCaps&&CAP[r.t]?CAP[r.t]:STOCK_CAP;
+          let amt=Math.min(cash,targetOf(r.t)*Vc-hold[r.t]*px);
+          if(amt<MIN_TRADE)continue;
           const before=amt;
           amt=Math.min(amt,capT*Vc-hold[r.t]*px);
           if(amt<before)blockedCap++;
@@ -208,7 +212,7 @@ function run(opts){
         if(!best)break;
         const px=adj[best.t][i];
         const capT=useAppCaps&&CAP[best.t]?CAP[best.t]:STOCK_CAP;
-        let amt=Math.min(cash,targetW*Vc,capT*Vc);
+        let amt=Math.min(cash,targetOf(best.t)*Vc,capT*Vc);
         if(entryCap)amt=Math.min(amt,entryCap);
         const sec=SECTOR[best.t];let secVal=0;
         Object.keys(hold).forEach(t2=>{if(SECTOR[t2]===sec)secVal+=hold[t2]*mark[t2][i]});
@@ -243,14 +247,16 @@ function run(opts){
   const holdEnd=Object.keys(hold).map(t=>({t,q:hold[t],val:+(hold[t]*mark[t][end]).toFixed(0),
     w:+(hold[t]*mark[t][end]/finalEq*100).toFixed(1)})).sort((a,b)=>b.val-a.val);
   return {N,startDate,proxyAll,deposits,final:+finalEq.toFixed(0),profit:+(finalEq-deposits).toFixed(0),
-    retPct:+((finalEq/deposits-1)*100).toFixed(1),irr:irr==null?null:+(irr*100).toFixed(1),
+    retPct:+((finalEq/deposits-1)*100).toFixed(1),twrPct:+((twr-1)*100).toFixed(1),irr:irr==null?null:+(irr*100).toFixed(1),
     maxDD:+(dd*100).toFixed(1),trades:trades.length,entries:trades.filter(x=>x.kind==='دخول').length,
     adds:trades.filter(x=>x.kind==='تعزيز').length,cashMonths,months,
     cashEnd:+cash.toFixed(0),cashEndPct:+(cash/finalEq*100).toFixed(1),
     avgCashPct:+(cashShareSum/cashShareN*100).toFixed(1),
     invested:+trades.reduce((s,x)=>s+x.amt,0).toFixed(0),
     fees:+trades.reduce((s,x)=>s+x.fee,0).toFixed(0),
-    blockedReview,blockedCap,ddDate,ddPeak,holdEnd,tradeLog:trades,log};
+    blockedReview,blockedCap,ddDate,ddPeak,
+    capSum:+(Object.keys(hold).reduce((s,t)=>s+(useAppCaps&&CAP[t]?CAP[t]:STOCK_CAP),0)*100).toFixed(0),
+    holdEnd,tradeLog:trades,log};
 }
 
 /* ---------- المراجع ---------- */
@@ -261,15 +267,22 @@ function bench(kind,startDate){
   for(let i=i0;i<=end;i++){
     const d=cal[i];let dep=0;
     if(kind==='cloud'&&cash>0&&i>i0){const days=(new Date(d)-new Date(cal[i-1]))/86400000;cash*=Math.pow(1+CLOUD_ANNUAL,days/365);}
-    if(decide.has(i)){dep=(i===i0)?10000:2000;deposits+=dep;cash+=dep;if(kind==='idx'){if(idx100[i]>0){u+=dep/idx100[i];cash-=dep;}else{u+=0;}}if(kind==='ew32'){u+=dep;cash-=dep;}}
+    if(decide.has(i)){
+      dep=(i===i0)?10000:2000;deposits+=dep;
+      if(kind==='cloud')cash+=dep;
+      else if(kind==='idx'){if(idx100[i]>0)u+=dep/idx100[i];else cash+=dep;}
+      else if(kind==='cms'){const nav=cmsAt(d);if(nav>0)u+=dep/nav;else cash+=dep;}
+      else {u+=dep;} // ew32
+    }
     let eq;
     if(kind==='cloud')eq=cash;
     else if(kind==='idx')eq=u*(idx100[i]||0)+cash;
+    else if(kind==='cms'){const nav=cmsAt(d);eq=u*(nav||0)+cash;}
     else{
       let r=0,c=0;
       if(i>i0){TKS.forEach(t=>{const a=adj[t][i],b=adj[t][i-1];if(a>0&&b>0){r+=a/b-1;c++;}});}
       const rr=c?r/c:0;
-      u*= (1+rr);
+      u*=(1+rr);
       eq=u;
     }
     if(prevEq!=null){const r2=(eq-dep)/prevEq-1;twr*=(1+r2);if(twr>peak)peak=twr;const v=1-twr/peak;if(v>dd)dd=v;}
@@ -277,7 +290,7 @@ function bench(kind,startDate){
   }
   const finalEq=prevEq;
   return {kind,deposits,final:+finalEq.toFixed(0),profit:+(finalEq-deposits).toFixed(0),
-    retPct:+((finalEq/deposits-1)*100).toFixed(1),maxDD:+(dd*100).toFixed(1)};
+    retPct:+((finalEq/deposits-1)*100).toFixed(1),twrPct:+((twr-1)*100).toFixed(1),maxDD:+(dd*100).toFixed(1)};
 }
 
 const i0=cal.indexOf('2025-02-19');
@@ -285,15 +298,15 @@ const depCount=decisionSet(i0,N_CAL-1).size;
 const out={period:[cal[i0],cal[N_CAL-1]],sessions:N_CAL-i0,
   deposits:10000+2000*(depCount-1),depCount,runs:{},bench:{}};
 [3,4,5].forEach(N=>{out.runs['N'+N]=run({N})});
+[3,5].forEach(N=>{out.runs['N'+N+'_flatcap']=run({N,useAppCaps:false})});
 [3,5].forEach(N=>{out.runs['N'+N+'_appfee']=run({N,feeFix:3.63,feePct:0.0018})});
-[3,5].forEach(N=>{out.runs['N'+N+'_appcaps']=run({N,useAppCaps:true})});
 [3,5].forEach(N=>{out.runs['N'+N+'_noreview']=run({N,reviewMode:'none'})});
 [3,5].forEach(N=>{out.runs['N'+N+'_entry2000']=run({N,entryCap:2000})});
-out.bench.cloud=bench('cloud');out.bench.idx=bench('idx');out.bench.ew32=bench('ew32');
+out.bench.cms=bench('cms');out.bench.cloud=bench('cloud');out.bench.idx=bench('idx');out.bench.ew32=bench('ew32');
 fs.writeFileSync(path.join(ROOT,'alloc_test_results.json'),JSON.stringify(out,null,1));
 
 const row=r=>`${String(r.N||r.kind).padEnd(12)} | ${String(r.retPct+'%').padStart(7)} | ${String(r.profit).padStart(7)} | ${String(r.irr==null?'-':r.irr+'%').padStart(6)} | ${String(r.maxDD+'%').padStart(6)} | ${String(r.trades==null?'-':r.trades).padStart(3)} | ${String(r.cashMonths==null?'-':r.cashMonths+'/'+r.months).padStart(6)} | ${String(r.avgCashPct==null?'-':r.avgCashPct+'%').padStart(6)}`;
 console.log('الفترة',out.period.join(' → '),'| جلسات',out.sessions,'| إيداعات',out.deposits,'| قرارات',depCount);
 console.log('name         | return  |  profit |    IRR |  maxDD | trd | cashMo | avgCash');
 Object.entries(out.runs).forEach(([k,v])=>console.log(row(Object.assign({N:k},v))));
-['cloud','idx','ew32'].forEach(k=>console.log(row(out.bench[k])));
+['cms','cloud','idx','ew32'].forEach(k=>console.log(row(out.bench[k])));
