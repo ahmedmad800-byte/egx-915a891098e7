@@ -871,18 +871,18 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   if(cq.pct<50)conf='منخفضة';
 
   /* قرار 12 ديسمبر 2026: حكم واحد على الكارت — حالة التنفيذ ماتقولش «مسموح» وفيه مانع في القرار. */
-  if(dec!=='شراء'&&/^(دخول أولي مسموح|تعزيز مسموح)/.test(String(FO||''))){
-   FO=_degBlock?'ممنوع — تدهور مؤكد في الأرباح'
+  if(dec!=='شراء'){
+   const _blk=_degBlock?'ممنوع — تدهور مؤكد في الأرباح'
     :mg?'مراجعة — دراسة دمج مفتوحة'
     :evNeg?'ممنوع — خبر سلبي قريب'
     :(AV==1)?'مراجعة — مصادر القيمة العادلة متباعدة'
-    :(f.part)?'مراجعة — القوائم المالية جزئية'
-    :(isN(J)&&J<P.recBuy)?('انتظار — الدرجة '+fmt(J,1)+' أقل من حد الشراء '+P.recBuy)
-    :'مراجعة — شروط التنفيذ مش مكتملة';}
+    :(f.part)?'مراجعة — القوائم المالية جزئية':null;
+   if(_blk)FO=_blk;
+   else if(/^(دخول أولي مسموح|تعزيز مسموح)/.test(String(FO||'')))FO=(isN(J)&&J<P.recBuy)?('انتظار — الدرجة '+fmt(J,1)+' أقل من حد الشراء '+P.recBuy):'مراجعة — شروط التنفيذ مش مكتملة';}
   const pl=(r.Q>0&&r.J>0)?D/r.J-1:null;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
   const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
-  out[t]={degBlock:_degBlock,degNote:(_df&&_df.note)||'',posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,GA,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
+  out[t]={degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
  });
  out._mk=mk;out._portTotal=portTotal;return out;
 }
