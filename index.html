@@ -2423,7 +2423,8 @@ function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null
  if(z.state==='blocked')return Object.assign(base,{act:'كسر مؤكد على الإغلاقات · جلسة اليوم مش مسجلة',cls:'warn',detail:z.detail+' · القرار قرارك بعد المراجعة، ولا يصدر التطبيق أمر بيع تلقائي. '+BREAK_FUND});
  if(z.state==='confirmed')return Object.assign(base,{act:'تنبيه: كسر مؤكد بالإغلاق + مراجعة إلزامية',cls:'warn',detail:z.detail+' · الكسر تنبيه ومراجعة، وليس أمر بيع آلي. الحماية الآن من حدود المخاطر أدناه. '+BREAK_FUND});
  if(stale)return Object.assign(base,{act:'لا قرار تنفيذ جديد (أسعار قديمة)',cls:'warn',detail:'آخر إغلاق فعلي '+(z.close!=null?z.close.toFixed(2):'غير متاح')+' بتاريخ '+(z.closeDate||'غير متاح')+' (عمره '+age+' جلسة). آخر وقف فعال '+(z.stop!=null?z.stop.toFixed(2):'غير متاح')+'. المخاطر والتنبيهات المعروفة ظاهرة.'});
- const map={'بيع':'بيع','تقليل':'تقليل','تعزيز':'تعزيز','احتفاظ':'احتفاظ'};
+ /* قرار 12 ديسمبر 2026: البانر بياخد كلمة البوابة نفسها — مفيش رجوع للقرار التحليلي لو البوابة قالت مراجعة. */
+ const map={'بيع':'بيع','تقليل':'تقليل','تعزيز':'تعزيز','احتفاظ':'احتفاظ','مراجعة':'مراجعة المركز','انتظار':'انتظار','شراء':'شراء'};
  if(an==='تعزيز'){const rg0=reinfConds(tk);if(!rg0.ok){const w0=rg0.failed&&rg0.failed[0]?rg0.failed[0]:(rg0.unk&&rg0.unk[0]?('غير معروف — '+rg0.unk[0]):'شرط ناقص');return Object.assign(base,{act:'موقوف: '+w0,cls:'n',detail:''})}
   let rv0=null;try{rv0=revReco(tk)}catch(e){rv0=null}
   if(rv0&&(rv0.v==='تقليل'||rv0.v==='خروج'))return Object.assign(base,{act:'موقوف: توصية المراجعة '+(rv0.v==='خروج'?'خروج':'تقليل')+(rv0.why&&rv0.why[0]?' — '+rv0.why[0]:''),cls:'n',detail:'ممنوع تعزيز وتقليل على نفس السهم في نفس الوقت (قاعدة 9 ديسمبر 2026): التقليل هو اللي يظهر.'})}
