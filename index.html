@@ -2875,6 +2875,66 @@ function switchVerdict(t){const o=owned(),rc=getRC(),P=CF.P;
  return {txt:'الكاش الجديد أولى بالبديل: '+y+' — أعلى بـ '+fmt(gap,0)+' نقطة، وفرق العائد للهدف '+fmt(net*100,1)+'%',ok:true,to:y};
 }
 
+/* ====== تنبيه «يحتاج مراجعة — عائد أقل من كلاود شريعة» — عرض فقط (قرار أحمد 12 ديسمبر 2026) ======
+   الشرط: سهم مملوك، عائده بعد الرسوم أقل من مرجع كلاود شريعة في 6 شهور و12 شهر مع بعض،
+   ومن غير حدث مؤسسي في الفترة، والقطاع مش هو التفسير (الاستثناء ما ينفعش لو السهم أسوأ من وسيط قطاعه).
+   مفيش أي أثر على الدرجة أو القرار أو كلمة الكارت أو الوزن أو القيمة العادلة. */
+const DEADREF={y:17.03,m6:8.1804,m12:17.03};
+function deadRet(tk,days){try{
+ const h=(S.hist[tk]||[]).filter(x=>x&&x.c>0);if(h.length<2)return null;
+ const last=h[h.length-1],cut=iso(new Date(pd(last.d)-days*864e5));
+ let i=-1;for(let k=h.length-1;k>=0;k--){if(h[k].d<=cut){i=k;break}}
+ if(i<0)return null;
+ const evs=(EXTEV||[]).concat(S.evx||[],EGXD.ev||[]).filter(e=>e&&e[0]===tk&&e[2]);
+ const inWin=evs.filter(e=>e[2]>h[i].d&&e[2]<=last.d);
+ let div=0;inWin.forEach(e=>{if(isN(e[3])&&e[3]>0&&/توزيع/.test(String(e[1]||'')))div+=e[3]});
+ return {from:h[i].d,to:last.d,tot:(last.c+div)/h[i].c-1,ev:inWin};
+}catch(e){return null}}
+function deadNet(r,A){if(!r)return null;return (1+r.tot)*((1-0.0013)/(1+0.0013))-10/Math.max(A,1)-1}
+/* أنواع الأحداث اللي بتستثني التنبيه بس: توزيعات · إجراء رأسمالي (تجزئة/منحة/زيادة أو تخفيض رأس مال/حقوق) · دمج أو استحواذ · إفصاح جوهري.
+   نتائج دورية · جمعية عمومية عادية · أخرى · أي نوع مش مصنّف = مش استثناء (الأصل إن التنبيه يظهر). */
+const DEAD_EV=/توزيع|منحة|أسهم مجانية|تجزئة|زيادة رأس مال|تخفيض رأس مال|حقوق|دمج|اندماج|استحواذ|إفصاح جوهري/;
+function deadEvExcl(e){return !!(e&&DEAD_EV.test(String(e[1]||'')))}
+/* استثناء القطاع: ينفع بس لو القطاع نفسه تحت المرجع في النافذتين، والسهم مش أسوأ من وسيط قطاعه.
+   السهم أسوأ من قطاعه = الاستثناء مرفوض والتنبيه يظهر. */
+function deadSectorExcl(g6,g12,s6,s12){
+ if(s6==null||s12==null)return false;
+ if(!(s6*100<DEADREF.m6&&s12*100<DEADREF.m12))return false;
+ if(g6<s6||g12<s12)return false;
+ return true}
+function deadCheck(tk){try{
+ const p=position(tk);if(!p||!(p.mv>0))return null;
+ const r6=deadRet(tk,182),r12=deadRet(tk,365);if(!r6||!r12)return null;
+ const n6=deadNet(r6,p.mv),n12=deadNet(r12,p.mv);
+ if(!(n6*100<DEADREF.m6&&n12*100<DEADREF.m12))return null;
+ const evX=(r12.ev||[]).filter(deadEvExcl);              // حدث مؤسسي معتبر في النافذة
+ if(evX.length)return null;
+ const sec=(ST[tk]||{}).sector||'';
+ const peers=RAW.map(x=>x[0]).filter(x=>x!==tk&&((ST[x]||{}).sector||'')===sec);
+ /* الوسيط بيتحسب على القراءات الحقيقية بس (عائد رقم فعلي)، لكل نافذة على حدة.
+   أقل من 3 قراءات حقيقية = مفيش وسيط، مفيش سطر قطاع، ومفيش استثناء قطاع. */
+ const rets=d=>peers.map(x=>deadRet(x,d)).filter(Boolean).map(x=>x.tot).filter(v=>typeof v==='number'&&isFinite(v)).sort((a,b)=>a-b);
+ const med=a=>a.length?(a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2):null;
+ const a6=rets(182),a12=rets(365);
+ const s6=a6.length>=3?med(a6):null,s12=a12.length>=3?med(a12):null;
+ if(deadSectorExcl(r6.tot,r12.tot,s6,s12))return null;
+ return {tk,r6:n6,r12:n12,g6:r6.tot,g12:r12.tot,s6,s12,sec,mv:p.mv,peers:a12.length};
+}catch(e){return null}}
+function deadNote(){try{
+ const rows=owned().map(deadCheck).filter(Boolean);if(!rows.length)return '';
+ const pc=x=>x==null?'—':(x<0?('−'+fmt(-x*100,2)+'%'):('+'+fmt(x*100,2)+'%'));
+ const line=r=>{const sell=5+0.0013*r.mv,buy=5+0.0013*r.mv;
+  let secTxt='';
+  if(r.s12!=null){const d=(r.g12-r.s12)*100;secTxt='القطاع ('+r.sec+'): '+pc(r.s12)+' في 12 شهر — السهم '+(d<0?('أسوأ من قطاعه بـ'+fmt(-d,1)+' نقطة، فالضعف مش تفسير القطاع'):('أفضل من قطاعه بـ'+fmt(d,1)+' نقطة'))}
+  return '<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px">'
+   +'<div><b>'+L(r.tk)+'</b> <span class="mut" style="font-size:11px">'+L((ST[r.tk]||{}).name||'')+'</span></div>'
+   +'<div class="mut" style="font-size:11.5px;line-height:1.7">'+L('6 شهور: '+pc(r.r6)+' مقابل '+pc(DEADREF.m6/100)+' · 12 شهر: '+pc(r.r12)+' مقابل '+pc(DEADREF.m12/100))+'</div>'
+   +(secTxt?'<div class="mut" style="font-size:11px;line-height:1.6">'+L(secTxt)+'</div>':'')
+   +'<div class="mut" style="font-size:11px;line-height:1.6">'+L('تكلفة التبديل على مركزك: بيع '+fmt(sell,1)+' ج.م + شراء تاني '+fmt(buy,1)+' ج.م (5 ج.م + 0.13% لكل طرف)')+'</div></div>'};
+ return '<div style="margin-top:8px;border-top:1px solid var(--line);padding-top:6px"><b style="font-size:12.5px">'+L('يحتاج مراجعة — عائد أقل من كلاود شريعة')+'</b>'
+  +'<div class="mut" style="font-size:10.5px;line-height:1.6;margin-top:2px">'+L('الشرطين مع بعض: أقل من المرجع في 6 شهور و12 شهر، بعد الرسوم، ومن غير حدث مؤسسي أو حركة قطاع تفسّره.')+'</div>'
+  +rows.map(line).join('')+'</div>';
+}catch(e){return ''}}
 function homeDecCard(){const o=owned(),all=RAW.map(r=>r[0]);
  const rank={'مراجعة':0,'بيع':1,'تقليل':2,'شراء':3,'تعزيز':4};
  const rows=all.map(t=>{const d=decSix(t);if(!d||rank[d.t]==null)return null;if(d.t==='شراء'&&!o.includes(t)&&entryLock(t))return null;const sg=signalOf(t);
@@ -2885,7 +2945,7 @@ function homeDecCard(){const o=owned(),all=RAW.map(r=>r[0]);
  const col=c=>c==='g'?'var(--g)':c==='r'?'var(--r)':c==='am'?'var(--am)':'var(--bl)';
  return `<div class="card" id="homeDec"><div class="h"><span>المطلوب منك اليوم</span><span class="chip" style="background:${rows.length?'var(--bl)':'var(--g)'};color:#fff">${rows.length?(rows.length==1?'قرار واحد':rows.length==2?'قرارين':(rows.length>=3&&rows.length<=10?rows.length+' قرارات':rows.length+' قرار')):'لا شيء'}</span></div>
  ${rows.length?rows.map(r=>{const sw=r.own?switchVerdict(r.t):null;return `<details style="border-bottom:1px solid var(--line)"><summary class="row sk" style="flex-wrap:wrap;align-items:flex-start;row-gap:2px;list-style:none;cursor:pointer"><span class="chip" style="background:${col(r.d.cls)};color:#fff;min-width:58px;text-align:center;flex:0 0 auto">${r.d.t}</span><b style="width:46px;margin-inline-start:6px;color:var(--ink);flex:0 0 auto">${r.t}</b><span class="mut" style="font-size:10px;margin-inline-start:4px;flex:0 0 auto">${L(condsLine(r.t))}</span><span class="mut" style="margin-inline-start:auto;font-size:14px">‹</span></summary><div style="padding:2px 4px 8px 4px;font-size:11.5px;line-height:1.8"><div class="mut" style="font-size:12px;margin-bottom:4px">${r.why}</div>${r.own?(()=>{const p0=position(r.t),T0=totals().total,w=p0.mv/Math.max(T0,1)*100;return `<div class="mut" style="font-size:11px;margin-bottom:4px">وزن المركز ${L(fmt(w,1)+'%')} من المحفظة · سقف السهم ${L(stockCapPct(r.t)+'%')} · سقف القطاع ${L(cfg().capSector+'%')}</div>`})():''}${sw&&sw.txt?`<div style="font-size:11px;margin-bottom:4px;color:${sw.ok===true?'var(--g)':'var(--mut)'}">${sw.ok===true?'⇄ ':''}${sw.txt}</div>`:''}${(changeConds(r.t)||[]).filter(c=>{const k=c.replace(/\s+/g,' ').trim().slice(0,22);return !r.why.replace(/\s+/g,' ').includes(k)}).map(c=>'• '+c).join('<br>')}${r.d.sub?'<div class="mut">'+r.d.sub+'</div>':''}<div style="margin-top:4px"><a class="mut" href="#/stock/${r.t}/overview">الصفحة الكاملة ›</a></div></div></details>`}).join(''):'<div class="mut">لا شيء مطلوب اليوم. الانتظار قرار سليم.</div>'}
- ${warns.length?`<div class="mut" style="font-size:11px;margin-top:4px">تنبيهات مجمّعة: ${warns.length} بند في صفحة الأسهم</div>`:''}</div>`}
+ ${warns.length?`<div class="mut" style="font-size:11px;margin-top:4px">تنبيهات مجمّعة: ${warns.length} بند في صفحة الأسهم</div>`:''}${deadNote()}</div>`}
 function _Home(tab){tab=tab||'today';
  const m=marketStatus(),mst=marketState(),o=owned(),all=RAW.map(r=>r[0]);const sg={};all.forEach(t=>sg[t]=signalOf(t));
  const sorted=(f)=>all.filter(f).sort((a,b)=>score(ST[b])-score(ST[a]));
