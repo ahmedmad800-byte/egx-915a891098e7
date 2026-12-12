@@ -663,12 +663,13 @@ function debtPair(tk){
 function expLine(tk){
  const E=((window.EXPO&&window.EXPO.tickers)||{})[tk];
  if(!E||!E.length)return '';
- const V=((window.EXPO||{}).vars)||{},M=((window.MACRO||{}).vars)||{};
+ const V=((window.EXPO||{}).vars)||{},M=((window.MACRO||{}).m)||{};
  const rows=E.map(x=>{
   const v=V[x.v]||{},m=M[x.v]||null,lbl=v.label||x.v;
+  /* الـalert بيتقرا من macro.json زي ما هو — وكيل الأسعار هو المسؤول عن حسابه، مش التطبيق. */
   let al='';
-  if(m&&isN(m.chg_pct)&&isN(m.vol_pct)&&m.vol_pct>0&&Math.abs(m.chg_pct)>m.vol_pct)
-   al=' · <b style="color:var(--am)">تنبيه: تحرك '+fmt(Math.abs(m.chg_pct),2)+'% مقابل تقلب '+fmt(m.vol_pct,2)+'%</b>';
+  if(m&&m.alert===true)
+   al=' · <b style="color:var(--am)">تنبيه: '+fmt(Math.abs(m.chg_pct),2)+'% اليوم مقابل تقلب 20 جلسة '+fmt(m.vol20_pct,2)+'%</b>';
   return '<div>'+L(lbl)+' — '+L(x.dir)+(x.note?(' · '+L(x.note)):'')+' · دليل '+L(x.ev||'—')+(isN(x.strength)?(' '+fmt(x.strength,2)):'')+' · <b>أولي</b>'+al+'</div>';
  }).join('');
  return '<div style="margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:10px">'
