@@ -1179,7 +1179,10 @@ function syncST(){const R=getRC();RAW.forEach(r=>{const t=r[0],s=ST[t],x=R[t];if
  if(x.val.E!=null)s.eps=x.val.E;if(x.val.AZ!=null)s.gr=x.val.AZ*200;if(x.val.pe!=null)s.spe=x.val.pe;if(x.val.beta!=null)s.beta=x.val.beta;
  s.est=x.est?1:0;s.estWhy=x.est;s.piv=x.lv.AN;s.sup=x.lv.AO;s.r1=x.lv.AP;s.r2=Math.max(s.r2||0,x.lv.AP*1.001);s.lvSrc=x.lv.lvSrc})}
 function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {sig:'معلق: راجع البيانات',conf:0,why:['سهم مضاف يدويًا: لا توجد له بيانات كافية'],risk:'',ct:''};
- const P=CF.P,sig=x.dec,conf=Math.round(isN(x.J)?x.J:0),r=x.lv,g=x.g,why=[],f1=v=>v==null?'غير متاح':Math.round(v),fm=v=>fmt(v,2);
+ /* قرار 12 ديسمبر 2026: حكم واحد — سطر السبب بياخد كلمة البوابة (نفس اللي البانر وبلوك القرار بيقروا منها)،
+   مش القرار التحليلي الخام. لو البوابة وقفت البيع، السطر يقول «احتفاظ» وتحته «البيع موقوف». */
+ let _vwG=null;try{_vwG=verdictWord(tk)}catch(e){}
+ const sig=(_vwG&&(_vwG.dw||_vwG.t))||x.dec,conf=Math.round(isN(x.J)?x.J:0),r=x.lv,g=x.g,why=[],f1=v=>v==null?'غير متاح':Math.round(v),fm=v=>fmt(v,2);
  const J=x.J,D=px(tk),pl=x.plan;
  if(p){const e=execAction(tk);if(e&&(e.cls==='bad'||e.cls==='warn'))why.unshift(e.act+(e.detail?' — '+e.detail:'')+' (التقييم التحليلي لم يتغير: '+e.analytic+')');const z=stopStatus(tk);if(z.state==='approaching')why.push('وقف الخسارة: '+z.label+'. '+z.detail)}
  if(x.blocked&&!x.posBlocked){x.blk.forEach(b=>why.push('القرار موقوف: '+b))}
