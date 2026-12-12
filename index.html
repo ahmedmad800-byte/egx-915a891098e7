@@ -913,7 +913,8 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
 }
 
 let RC=null,RCkey='',RCdirty=0;
-function getRC(){const k=RCdirty+'|'+JSON.stringify(S.inp||{}).length+JSON.stringify(S.settings.eng||{})+(S.evx||[]).length+JSON.stringify(S.sectPEo||{}).length+'|'+S.lots.map(l=>l.id+':'+l.rem).join(',')+'|'+S.cash.length+'|'+(S.sells||[]).length+'|'+Object.values(S.stopHist||{}).reduce((a,h)=>a+h.length,0)+'|'+TODAY.getTime()+'|'+(window.FUND?1:0)+(window.CMP9M26?1:0)+(window.CMP9M?1:0)+(window.OPGATE?1:0);if(RC&&k==RCkey)return RC;RC=calcAll();RCkey=k;return RC}
+function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أي مسار مبكر يرجع فاضي بدل ما يحسب ويدفن قيم */
+ const k=RCdirty+'|'+JSON.stringify(S.inp||{}).length+JSON.stringify(S.settings.eng||{})+(S.evx||[]).length+JSON.stringify(S.sectPEo||{}).length+'|'+S.lots.map(l=>l.id+':'+l.rem).join(',')+'|'+S.cash.length+'|'+(S.sells||[]).length+'|'+Object.values(S.stopHist||{}).reduce((a,h)=>a+h.length,0)+'|'+TODAY.getTime()+'|'+(window.FUND?1:0)+(window.CMP9M26?1:0)+(window.CMP9M?1:0)+(window.OPGATE?1:0)+(window.DEBT?1:0)+(window.FHIST?1:0)+(window.EXPO?1:0)+(window.MACRO?1:0);if(RC&&k==RCkey)return RC;RC=calcAll();RCkey=k;return RC}
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
 /* تصحيح 9 ديسمبر 2026: BONY = «بنيان للتنمية والتجارة» شركة مساهمة مصرية (مراجع Forvis Mazars)،
    مش بنك. تصنيف القطاع في البيانات غلط، والمسار المصرفي بيتشال في الكود مش في ملف الأسعار. */
@@ -5073,10 +5074,22 @@ function wireDateEcho(){['tdt','dd','cd','ca_d','hd','edt','finDate','dspd'].for
  const upd=()=>{if(!String(el.value).trim()){sp.textContent='';sp.style.color='';return}const v=pdmy(el.value);
   if(v){sp.textContent='= '+DMY(v);sp.style.color=''}else{sp.textContent='تاريخ غير صالح — اكتب يوم/شهر/سنة';sp.style.color='var(--r)'}};
  el.addEventListener('input',upd);upd()})}
-function route(){applyIdxH();applyInp();syncST();const h=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);let html;const [a,b,c,d]=h;window.__focus=d||'';
+/* بوابة التحميل: الحساب ما يبدأش قبل ما ملفات البيانات تخلص — نجاح أو فشل.
+   اللي بيتغير هو إمتى بيتنادى calcAll، مش إيه اللي بيحسب. */
+window.DGATE_OK=0;window.DGATE_MISS=[];
+function dgateSplash(){return '<div class="card" style="margin:16px 12px"><div class="h"><span>بيانات السوق بتحمّل</span></div><div class="mut" style="font-size:12px;line-height:1.8">الحساب بيبدأ بعد ما كل الملفات توصل — عشان الدرجة تطلع واحدة في كل مرة.</div></div>'}
+function dgateNote(){if(!(window.DGATE_MISS||[]).length)return '';return '<div class="card" style="margin:8px 12px;border:1px solid var(--am)"><div class="mut" style="font-size:11.5px;line-height:1.7">بيانات ناقصة: '+L(window.DGATE_MISS.join(' · '))+' — الدرجات محسوبة على المتاح، وهتتحدّث لو الملف وصل.</div></div>'}
+function dgateRecompute(){try{RC=null;RCkey='';RCdirty++;
+ try{Object.keys(_TTMC).forEach(k=>delete _TTMC[k])}catch(e){}
+ try{Object.keys(FUNDM).forEach(k=>delete FUNDM[k])}catch(e){}
+ try{Object.keys(RGATE).forEach(k=>delete RGATE[k])}catch(e){}
+ try{Object.keys(BETAC).forEach(k=>delete BETAC[k])}catch(e){}
+ route()}catch(e){}}
+function route(){if(!window.DGATE_OK){try{$('#app').innerHTML=dgateSplash()}catch(e){}return}
+ applyIdxH();applyInp();syncST();const h=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);let html;const [a,b,c,d]=h;window.__focus=d||'';
  const _rk=location.hash,_same=_rk===window.__routeKey,_prevY=window.scrollY||0;window.__routeKey=_rk;
  if(a=='portfolio')html=Portfolio(b||'overview');else if(a=='stocks')html=Stocks('',b,c);else if(a=='stock')html=Analysis(b,c||'overview');else if(a=='more')html=More(b,c);else html=Home(a=='home'?b:'');
- $('#app').innerHTML=html;wire(a,b,c);try{wireDateEcho()}catch(e){}try{themeBtn()}catch(e){}
+ $('#app').innerHTML=html;try{if(window.DGATE_MISS&&window.DGATE_MISS.length)$('#app').insertAdjacentHTML('afterbegin',dgateNote())}catch(e){}wire(a,b,c);try{wireDateEcho()}catch(e){}try{themeBtn()}catch(e){}
  // التمركز: هدف معلن من رابط (زي بنود المراجعة) يتقدّم، وإلا إعادة رسم نفس الصفحة بتحافظ على المكان، والصفحة الجديدة بتبدأ من فوق
  const _tgt=window.__openTarget;window.__openTarget=null;
  if(_tgt){requestAnimationFrame(()=>{const el=document.getElementById(_tgt);if(!el)return;const dt=el.closest('details');if(dt)dt.open=true;requestAnimationFrame(()=>{try{el.scrollIntoView({block:'start'})}catch(e){}})})}
@@ -5134,12 +5147,20 @@ function themeBtn(){let b=document.getElementById('thm');if(!b){b=document.creat
 window.addEventListener('hashchange',route);try{readyCommit()}catch(e){}window.FINRDY=!(typeof EGXD!=='undefined'&&EGXD.split&&EGXD.split.fin);route();themeBtn();
 // قسمة الملف الثقيل: لو data.js خفيف وبيعلن عن ملف البلوكات، بنجيبه بعد الشاشة الأولى وندمج
 async function loadFinSplit(){try{const u=(EGXD.split&&EGXD.split.fin)||'';if(!u)return;const r=await fetch(u,{cache:'no-store'});if(!r.ok)return;const j=await r.json(),b=(j&&(j.b||j.blocks))||{};let n=0;if(EGXD.fin&&EGXD.fin.blocks)Object.keys(b).forEach(t=>{if(b[t]){EGXD.fin.blocks[t]=b[t];n++}});window.FINRDY=1;if(!n)return;RCdirty++;route()}catch(e){window.FINRDY=1}}
-if(!window.FINRDY)setTimeout(loadFinSplit,0);
+const _pfs=window.FINRDY?Promise.resolve():loadFinSplit();
 async function loadPrices(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/prices.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json(),ds=Object.keys(j.days||{}).sort();let ch=0;for(const d of ds){const x=j.days[d];Object.entries(x.s||{}).forEach(([t,v])=>{if(!v||!(v.c>0))return;const a=(S.hist[t]=S.hist[t]||[]);const o=a.find(q=>q.d==d);const co=!(v.h>0);if(o&&o.c==v.c&&(co?(o.co||!(o.h==o.c&&o.l==o.c&&!o.v)):o.h==v.h))return;const row=co?{d,c:v.c,h:null,l:null,v:null,co:1}:{d,c:v.c,h:v.h,l:v.l>0?v.l:v.c,v:v.v||0};S.hist[t]=a.filter(q=>q.d!=d).concat([row]).sort((p,q)=>p.d<q.d?-1:1);ch++});Object.entries(x.i||{}).forEach(([k,c])=>{if(!(c>0))return;S.idxH=S.idxH||{};S.idxH[k]=S.idxH[k]||{};if(S.idxH[k][d]!=c){S.idxH[k][d]=c;ch++}})}if(ch){save();applyHist();applyIdxH();try{readyCommit()}catch(e){}route()}}catch(e){}}
 async function loadLive(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/live.json',{cache:'no-store'});let n=null;if(r.ok){const j=await r.json();const d=String(j.asof||'').slice(0,10),m={};Object.entries(j.s||{}).forEach(([k,v])=>{const p=v&&typeof v=='object'?v.p:v;if(p>0)m[k]=+p});const ok=d==iso(TODAY)&&Object.keys(m).length&&!Object.values(S.hist).some(a=>a.length&&a[a.length-1].d>=d);if(ok)n={d,t:j.asof,s:m}}const ch=JSON.stringify(n)!=JSON.stringify(LIVE);LIVE=n;liveBadge();if(ch){applyHist();try{readyCommit()}catch(e){}route()}}catch(e){}}
-const _pp=loadPrices(),_pl=_pp.then(loadLive),_pf=loadFund(),_po=loadOpens();loadBT();loadMkt();
+const _pp=loadPrices(),_pl=_pp.then(loadLive),_pf=loadFund(),_po=loadOpens(),_pbt=loadBT(),_pmk=loadMkt();
 // تاريخ 2019 (802 كيلو) مش لازم للشاشة الأولى: بيتحمّل بعد ما بيانات الشاشة تخلص عشان ما يزاحمش على الشبكة
-loadEvtCal();Promise.all([_pl,_pf,_po]).then(()=>{loadH19();setTimeout(()=>{logSignals();if(/#\/more\/signals/.test(location.hash))route()},500)});loadEvents();loadRates();loadDivs();loadLadder();loadRange();setInterval(loadEvents,3600000);setInterval(loadLive,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
+const _pec=loadEvtCal(),_pev=loadEvents(),_prt=loadRates(),_pdv=loadDivs(),_pld=loadLadder(),_prg=loadRange();
+Promise.all([_pl,_pf,_po]).then(()=>{loadH19();setTimeout(()=>{logSignals();if(/#\/more\/signals/.test(location.hash))route()},500)});
+/* البوابة: حساب واحد بعد ما كل الملفات تخلص — نجاح أو فشل. */
+Promise.allSettled([_pl,_pf,_po,_pbt,_pmk,_pec,_pev,_prt,_pdv,_pld,_prg,_pfs]).then(rs=>{
+ const nm=['prices','live','fundamentals','opens','bt','mkt','events_calendar','events','rates','divs','ladder','range','fin_blocks'],miss=[];
+ rs.forEach((r,i)=>{if(r.status==='rejected')miss.push(nm[i]||('file'+(i+1)))});
+ [['fundamentals_history',window.FHIST],['debt_latest',window.DEBT],['exposures',window.EXPO],['macro',window.MACRO]].forEach(f=>{if(!f[1])miss.push(f[0])});
+ window.DGATE_MISS=miss;window.DGATE_OK=1;dgateRecompute();
+});setInterval(loadEvents,3600000);setInterval(loadLive,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
