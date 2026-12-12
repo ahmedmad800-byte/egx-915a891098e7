@@ -1199,7 +1199,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  /* قرار 12 ديسمبر 2026: حكم واحد — سطر السبب بياخد كلمة البوابة (نفس اللي البانر وبلوك القرار بيقروا منها)،
    مش القرار التحليلي الخام. لو البوابة وقفت البيع، السطر يقول «احتفاظ» وتحته «البيع موقوف». */
  let _vwG=null;try{_vwG=verdictWord(tk)}catch(e){}
- const sig=(_vwG&&(_vwG.dw||_vwG.t))||x.dec,conf=Math.round(isN(x.J)?x.J:0),r=x.lv,g=x.g,why=[],f1=v=>v==null?'غير متاح':Math.round(v),fm=v=>fmt(v,2);
+ const P=CF.P,sig=(_vwG&&(_vwG.dw||_vwG.t))||x.dec,conf=Math.round(isN(x.J)?x.J:0),r=x.lv,g=x.g,why=[],f1=v=>v==null?'غير متاح':Math.round(v),fm=v=>fmt(v,2);
  const J=x.J,D=px(tk),pl=x.plan;
  if(p){const e=execAction(tk);if(e&&(e.cls==='bad'||e.cls==='warn'))why.unshift(e.act+(e.detail?' — '+e.detail:'')+' (التقييم التحليلي لم يتغير: '+e.analytic+')');const z=stopStatus(tk);if(z.state==='approaching')why.push('وقف الخسارة: '+z.label+'. '+z.detail)}
  if(x.blocked&&!x.posBlocked){x.blk.forEach(b=>why.push('القرار موقوف: '+b))}
