@@ -5079,6 +5079,24 @@ function wireDateEcho(){['tdt','dd','cd','ca_d','hd','edt','finDate','dspd'].for
 window.DGATE_OK=0;window.DGATE_MISS=[];
 function dgateSplash(){return '<div class="card" style="margin:16px 12px"><div class="h"><span>بيانات السوق بتحمّل</span></div><div class="mut" style="font-size:12px;line-height:1.8">الحساب بيبدأ بعد ما كل الملفات توصل — عشان الدرجة تطلع واحدة في كل مرة.</div></div>'}
 function dgateNote(){if(!(window.DGATE_MISS||[]).length)return '';return '<div class="card" style="margin:8px 12px;border:1px solid var(--am)"><div class="mut" style="font-size:11.5px;line-height:1.7">بيانات ناقصة: '+L(window.DGATE_MISS.join(' · '))+' — الدرجات محسوبة على المتاح، وهتتحدّث لو الملف وصل.</div></div>'}
+/* بانر سلسلة المؤشر: يظهر بس لو EGX100 أقصر من اللي نافذة القوة النسبية محتاجاه، أو ناقص فيه بار
+   مقابل سلسلة المرجع (التواريخ + إضافات EGX30)، أو آخر بار فيه أقدم من آخر جلسة. إظهار نقص البيانات بس. */
+function idxAxis(){const d=(EGXD.dates||[]).slice();const last=d[d.length-1];const add=Object.keys((S.idxH||{}).EGX30||{}).filter(x=>x>last).sort();return d.concat(add)}
+function idxWarnCheck(){
+ window.IDXWARN=null;
+ try{
+  const a=(EGXD.idx&&EGXD.idx.EGX100)||[],need=1+(TP.rsw||125);
+  let n=a.length;while(n>0&&!(a[n-1]>0))n--;
+  const ax=idxAxis(),ref=ax.length,lastSes=String(mktLastSession()||'');
+  const lastIdx=String(n?ax[Math.min(n,ref)-1]:'');
+  if(n<need)window.IDXWARN={kind:'short',text:'سلسلة مؤشر EGX100 فيها '+n+' بار، ونافذة القوة النسبية محتاجة '+need+' على الأقل (rsw = '+TP.rsw+') — القوة النسبية محسوبة على الأقل المتاح، وده بيأثر على الدرجة الفنية.'};
+  else if(n<ref)window.IDXWARN={kind:'gap',text:'سلسلة مؤشر EGX100 فيها '+n+' بار مقابل '+ref+' في سلسلة المرجع (التواريخ + إضافات EGX30) — ناقص '+(ref-n)+' بار، وآخر بار في المرجع جلسة '+DMY(ax[ref-1])+'. القوة النسبية محسوبة على سلسلة ناقصة.'};
+  else if(lastIdx&&lastSes&&lastIdx<lastSes)window.IDXWARN={kind:'stale',text:'سلسلة مؤشر EGX100 واقفة عند '+DMY(lastIdx)+'، وآخر جلسة في تقويم السوق '+DMY(lastSes)+' — القوة النسبية محسوبة على سلسلة أقدم من آخر جلسة.'};
+ }catch(e){window.IDXWARN=null}
+ return window.IDXWARN;
+}
+function idxNote(w){w=w||window.IDXWARN;if(!w)return '';
+ return '<div class="card" style="margin:8px 12px;border:1px solid var(--am)"><div class="mut" style="font-size:11.5px;line-height:1.7">'+L(w.text)+'</div></div>'}
 function dgateRecompute(){try{RC=null;RCkey='';RCdirty++;
  try{Object.keys(_TTMC).forEach(k=>delete _TTMC[k])}catch(e){}
  try{Object.keys(FUNDM).forEach(k=>delete FUNDM[k])}catch(e){}
@@ -5089,7 +5107,7 @@ function route(){if(!window.DGATE_OK){try{$('#app').innerHTML=dgateSplash()}catc
  applyIdxH();applyInp();syncST();const h=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);let html;const [a,b,c,d]=h;window.__focus=d||'';
  const _rk=location.hash,_same=_rk===window.__routeKey,_prevY=window.scrollY||0;window.__routeKey=_rk;
  if(a=='portfolio')html=Portfolio(b||'overview');else if(a=='stocks')html=Stocks('',b,c);else if(a=='stock')html=Analysis(b,c||'overview');else if(a=='more')html=More(b,c);else html=Home(a=='home'?b:'');
- $('#app').innerHTML=html;try{if(window.DGATE_MISS&&window.DGATE_MISS.length)$('#app').insertAdjacentHTML('afterbegin',dgateNote())}catch(e){}wire(a,b,c);try{wireDateEcho()}catch(e){}try{themeBtn()}catch(e){}
+ $('#app').innerHTML=html;try{if(window.DGATE_MISS&&window.DGATE_MISS.length)$('#app').insertAdjacentHTML('afterbegin',dgateNote());try{var _iw=idxWarnCheck();if(_iw)$('#app').insertAdjacentHTML('afterbegin',idxNote(_iw))}catch(e){}}catch(e){}wire(a,b,c);try{wireDateEcho()}catch(e){}try{themeBtn()}catch(e){}
  // التمركز: هدف معلن من رابط (زي بنود المراجعة) يتقدّم، وإلا إعادة رسم نفس الصفحة بتحافظ على المكان، والصفحة الجديدة بتبدأ من فوق
  const _tgt=window.__openTarget;window.__openTarget=null;
  if(_tgt){requestAnimationFrame(()=>{const el=document.getElementById(_tgt);if(!el)return;const dt=el.closest('details');if(dt)dt.open=true;requestAnimationFrame(()=>{try{el.scrollIntoView({block:'start'})}catch(e){}})})}
@@ -5160,7 +5178,7 @@ Promise.allSettled([_pl,_pf,_po,_pbt,_pmk,_pec,_pev,_prt,_pdv,_pld,_prg,_pfs]).t
  rs.forEach((r,i)=>{if(r.status==='rejected')miss.push(nm[i]||('file'+(i+1)))});
  [['fundamentals_history',window.FHIST],['debt_latest',window.DEBT],['exposures',window.EXPO],['macro',window.MACRO]].forEach(f=>{if(!f[1])miss.push(f[0])});
  window.DGATE_MISS=miss;
- applyIdxH();applyHist();
+ applyIdxH();applyHist();try{idxWarnCheck()}catch(e){}
  window.DGATE_OK=1;dgateRecompute();
 });setInterval(loadEvents,3600000);setInterval(loadLive,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
 
