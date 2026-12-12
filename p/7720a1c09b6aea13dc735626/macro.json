@@ -1,0 +1,44 @@
+{
+ "asof": "2026-12-12T12:16:31+02:00",
+ "session": "2026-12-11",
+ "method": "value = آخر إغلاق/تسوية يومية. chg_pct = آخر قيمة مقابل السابقة. vol20_pct = الانحراف المعياري (عينة، n-1) للتغيرات اليومية في آخر 20 جلسة مكتملة قبل جلسة النهاردة. alert = true لما |chg_pct| > vol20_pct.",
+ "sources": "برنت ودولار/جنيه: Yahoo Finance chart API (query1.finance.yahoo.com) — مجاني بدون مفتاح. الألومنيوم: LME Aluminium Cash-Settlement من westmetall.com (مجاني) — https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Al_cash",
+ "m": {
+  "brent": {
+   "name": "برنت",
+   "sym": "BZ=F",
+   "unit": "USD/barrel",
+   "date": "2026-12-11",
+   "value": 84.77,
+   "prev_close": 90.18,
+   "chg_pct": -5.999,
+   "vol20_pct": 1.942,
+   "alert": true,
+   "source": "yahoo:BZ=F"
+  },
+  "aluminium": {
+   "name": "الألومنيوم",
+   "sym": "LME_Al_cash",
+   "unit": "USD/ton",
+   "date": "2026-12-11",
+   "value": 2975.0,
+   "prev_close": 3080.0,
+   "chg_pct": -3.409,
+   "vol20_pct": 3.588,
+   "alert": false,
+   "source": "westmetall:LME_Al_cash"
+  },
+  "usdegp": {
+   "name": "دولار/جنيه",
+   "sym": "EGP=X",
+   "unit": "EGP per USD",
+   "date": "2026-12-11",
+   "value": 54.2159,
+   "prev_close": 53.9838,
+   "chg_pct": 0.43,
+   "vol20_pct": 0.892,
+   "alert": false,
+   "source": "yahoo:EGP=X"
+  }
+ }
+}
