@@ -647,6 +647,17 @@ function nonOpLine(tk){
   :'الربح التشغيلي (EBIT) '+fmt(eb,0)+' = '+pc+' من الربح قبل الضريبة '+fmt(ebt,0)+' مليون — يعني بنود سالبة بره التشغيل (فوائد أو خسائر فروق عملة) خدت '+gap+' مليون من الربح. تنبيه تفسيري بلا درجات.';
  return '<div style="margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:10px"><div style="font-size:11.5px"><b>الربح التشغيلي مقابل الربح قبل الضريبة · 2025</b></div><div class="mut" style="font-size:10.5px;line-height:1.8">'+body+'</div></div>';
 }
+/* قرار 12 ديسمبر 2026: ممنوع أي نسبة تجمع تاريخين. الدين وحقوق الملكية لازم من نفس تاريخ الميزانية.
+   الترتيب: debt_latest.json (فيه equity بنفس التاريخ) ← fundamentals.periods سنة مالية كاملة.
+   صفوف المرآة 204/205/209 ممنوعة في أي نسبة (طلعت غلط)، وصف 235 مش مستخدم برضه. */
+function debtPair(tk){
+ const D=((window.DEBT&&window.DEBT.tickers)||{})[tk]||null;
+ if(D&&isN(D.total_debt)&&isN(D.equity)&&D.as_of)return {debt:D.total_debt,eq:D.equity,as_of:String(D.as_of),src:'debt_latest',cash:isN(D.cash)?D.cash:null};
+ const P=((window.FUND&&window.FUND.s&&window.FUND.s[tk])||{}).periods||[];
+ const p0=P[0]||null,eq=finCell(tk,221,5);
+ if(p0&&isN(p0.total_debt)&&isN(eq)&&String(p0.end||'').slice(0,4)==='2025')return {debt:p0.total_debt,eq:eq,as_of:String(p0.end),src:'fundamentals',cash:isN(p0.cash)?p0.cash:null};
+ return null;
+}
 function ttmScore(t,bank){
  const b=EGXD.fin.blocks[t]||[],h=b[1]||[],ix=l=>h.indexOf(l);
  const Q=((window.FUND&&window.FUND.s&&window.FUND.s[t])||{}).quarterly||{};
@@ -655,7 +666,7 @@ function ttmScore(t,bank){
  const revT=isN(Q.revenue_ttm)?Q.revenue_ttm:sumQ(137);
  const niT=isN(Q.net_income_ttm)?Q.net_income_ttm:sumQ(120);
  const ocfT=(sumQ(238)!=null)?sumQ(238):(isN(Q.ocf_ttm)?Q.ocf_ttm:null);
- const debtT=isN(Q.total_debt_latest)?Q.total_debt_latest:finCell(t,235,5);
+ const DP=debtPair(t),debtT=DP?DP.debt:null,eqD=DP?DP.eq:null;
  const eq=finCell(t,221,5),totA=finCell(t,153,5),cl=finCell(t,194,5),ca=finCell(t,237,5);
  const g2=o=>o&&isN(o.value)?o.value:null;
  const pick=rows=>{const rs=(rows||[]).filter(r=>r.ticker==t);const ok=rs.filter(r=>!/restated/i.test(r.period_label||''));return (ok[0]||rs[0])||null};
@@ -663,7 +674,7 @@ function ttmScore(t,bank){
  const rev26=g2(r26&&r26.revenue),rev25=g2(r25&&r25.revenue),ni26=g2(r26&&r26.net_income_attributable),ni25=g2(r25&&r25.net_income_attributable);
  const C5=cf5(t);
  const roe=(niT!=null&&eq>0)?niT/eq:null, nm=(niT!=null&&revT>0)?niT/revT:null, ng=(ni26!=null&&ni25>0)?ni26/ni25-1:null,
-       rg=(rev26!=null&&rev25>0)?rev26/rev25-1:null, de=(debtT!=null&&eq>0)?debtT/eq:null,
+       rg=(rev26!=null&&rev25>0)?rev26/rev25-1:null, de=(debtT!=null&&eqD>0)?debtT/eqD:null,
        cr=(cl>0&&ca!=null)?ca/cl:null, cf=C5.ratio, roa=(niT!=null&&totA>0)?niT/totA:null,
        eqr=(totA>0&&eq!=null)?eq/totA:null, ld=(finCell(t,199,5)>0&&finCell(t,164,5)!=null)?finCell(t,164,5)/finCell(t,199,5):null,
        cor=(finCell(t,165,5)>0&&finCell(t,101,5)!=null)?finCell(t,101,5)/finCell(t,165,5):null;
@@ -683,8 +694,8 @@ function ttmScore(t,bank){
  const sum2=(row,a,b)=>{const x=fq(row,ix(a)),y=fq(row,ix(b));return (x!=null&&y!=null)?x+y:null};
  if(n26==null&&ni26!=null){const h1=sum2(120,'Q1-26','Q2-26');if(h1!=null)n26=ni26-h1}
  if(n25==null&&ni25!=null){const h1=sum2(120,'Q1-25','Q2-25');if(h1!=null)n25=ni25-h1}
- const qChg=(n26!=null&&n25>0)?n26/n25-1:null, qEnd=(Q.latest_q_end||(q26>=0?h[q26]:''))||'';
- return {ok,part,nR,nT,comp,missing,qChg,qEnd,revT,niT,ocfT,rg,ng,cf5:C5,cf:cf,items:it,score:ok?((0.8*sumIt+exP)/(0.8*wAv+exW)*100):null,
+ const qChg=(n26!=null&&n25>0)?n26/n25-1:null, deAsOf=DP?DP.as_of:null, deSrc=DP?DP.src:null, qEnd=(Q.latest_q_end||(q26>=0?h[q26]:''))||'';
+ return {ok,part,nR,nT,comp,missing,qChg,qEnd,deAsOf,deSrc,revT,niT,ocfT,rg,ng,cf5:C5,cf:cf,items:it,score:ok?((0.8*sumIt+exP)/(0.8*wAv+exW)*100):null,
   nc:(ok&&part)?1:0,missingX:missingX,
   note:(ok&&part)?('الدرجة غير قابلة للحساب — بند ناقص: '+missing.join(' · '))
       :(ok?(missingX.length?('مقاييس إضافية غير متاحة (مش داخلة في الدرجة): '+missingX.join(' · ')):'')
@@ -699,7 +710,7 @@ function calcAll(){
  // --- المالي
  const fin={};tk.forEach(t=>{const m=META[t],bank=m.type=='بنك',b=FB(t),o=5;if(!b){fin[t]={ok:0,note:'لا توجد بيانات مالية للسهم'};return}
   const D=finCell(t,120,o),E=finCell(t,120,o-1),F=finCell(t,137,o),G=finCell(t,137,o-1),H=finCell(t,153,o),I=finCell(t,221,o),K=finCell(t,237,o),Lc=finCell(t,194,o),M=finCell(t,238,o),NI=finCell(t,99,o),OP=finCell(t,101,o),PL=finCell(t,165,o),Q=finCell(t,199,o),R=finCell(t,164,o);
-  let J=finCell(t,235,o);if(J==null){const s=finRaw(t,29,0);if(typeof s=='string'){const u=s.slice(-1),n=parseFloat(s.slice(0,-1).replace(/,/g,''));if(!isNaN(n)){if(u=='B')J=n*1000;else if(u=='M')J=n}}}
+  const DP0=debtPair(t);let J=(DP0&&String(DP0.as_of||'').slice(0,4)==='2025')?DP0.debt:null;if(J==null){const s=finRaw(t,29,0);if(typeof s=='string'){const u=s.slice(-1),n=parseFloat(s.slice(0,-1).replace(/,/g,''));if(!isNaN(n)){if(u=='B')J=n*1000;else if(u=='M')J=n}}}
   const C5=cf5(t);
  const g=(c,d)=>c!=null&&d>0?c/d:null,roe=I>0&&D!=null?D/I:null,nm=F>0&&D!=null?D/F:null,ng=E>0&&D!=null?D/E-1:null,rg=G>0&&F!=null?F/G-1:null,de=I>0&&J!=null?J/I:null,cr=Lc>0&&K!=null?K/Lc:null,cf=C5.ratio,roa=H>0&&D!=null?D/H:null,eq=H>0&&I!=null?I/H:null,ld=Q>0&&R!=null?R/Q:null,cor=PL>0&&OP!=null?OP/PL:null;
   const F_=CF.fs[bank?'B':'C'];let it;
