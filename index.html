@@ -670,7 +670,7 @@ function expLine(tk){
   let al='';
   if(m&&m.alert===true)
    al=' · <b style="color:var(--am)">تنبيه: '+fmt(Math.abs(m.chg_pct),2)+'% اليوم مقابل تقلب 20 جلسة '+fmt(m.vol20_pct,2)+'%</b>';
-  return '<div>'+L(lbl)+' — '+L(x.dir)+(x.note?(' · '+L(x.note)):'')+' · دليل '+L(x.ev||'—')+(isN(x.strength)?(' '+fmt(x.strength,2)):'')+' · <b>أولي</b>'+al+'</div>';
+  return '<div>'+L(lbl)+' — '+L(x.dir)+(x.note?(' · '+L(x.note)):'')+' · دليل '+L(x.ev||'—')+(isN(x.strength)?(' '+fmt(x.strength,2)):'')+' · <b>'+(x.basis?L(x.basis):'أولي')+'</b>'+al+'</div>';
  }).join('');
  return '<div style="margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:10px">'
   +'<div style="font-size:11.5px"><b>تعرض اقتصادي</b> <span class="mut" style="font-size:10px">استرشادي — مش داخل في القرار ولا في القيمة العادلة</span></div>'
