@@ -667,8 +667,15 @@ function expLine(tk){
  const rows=E.map(x=>{
   const v=V[x.v]||{},m=M[x.v]||null,lbl=v.label||x.v;
   /* الـalert بيتقرا من macro.json زي ما هو — وكيل الأسعار هو المسؤول عن حسابه، مش التطبيق. */
+  /* لو حصل رول على العقد، السطر بيقول الرول بدل ما يوري حركة كاذبة بين عقدين.
+     الرول ممكن ييجي في macro.roll (لكل المتغيرات أو لمتغير واحد) أو جوه m[v].roll. */
+  const RL0=((window.MACRO||{}).roll)||null;
+  const rl=(RL0&&(RL0.v==null||RL0.v===x.v||RL0.var===x.v))?RL0:((m&&m.roll)?m.roll:null);
   let al='';
-  if(m&&m.alert===true)
+  if(rl){
+   const a1=rl.from||rl.from_label||'',b1=rl.to||rl.to_label||'';
+   al=' · <b style="color:var(--am)">تم الرول'+(a1&&b1?(' من '+L(a1)+' لـ'+L(b1)):'')+(rl.note?(' — '+L(rl.note)):'')+'</b>';
+  } else if(m&&m.alert===true)
    al=' · <b style="color:var(--am)">تنبيه: '+fmt(Math.abs(m.chg_pct),2)+'% اليوم مقابل تقلب 20 جلسة '+fmt(m.vol20_pct,2)+'%</b>';
   return '<div>'+L(lbl)+' — '+L(x.dir)+(x.note?(' · '+L(x.note)):'')+' · دليل '+L(x.ev||'—')+(isN(x.strength)?(' '+fmt(x.strength,2)):'')+' · <b>'+(x.basis?L(x.basis):'أولي')+'</b>'+al+'</div>';
  }).join('');

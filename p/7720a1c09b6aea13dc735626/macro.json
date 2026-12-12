@@ -1,25 +1,33 @@
 {
- "asof": "2026-12-12T12:16:31+02:00",
+ "asof": "2026-12-12T13:49:54+02:00",
  "session": "2026-12-11",
- "method": "value = آخر إغلاق/تسوية يومية. chg_pct = آخر قيمة مقابل السابقة. vol20_pct = الانحراف المعياري (عينة، n-1) للتغيرات اليومية في آخر 20 جلسة مكتملة قبل جلسة النهاردة. alert = true لما |chg_pct| > vol20_pct.",
- "sources": "برنت ودولار/جنيه: Yahoo Finance chart API (query1.finance.yahoo.com) — مجاني بدون مفتاح. الألومنيوم: LME Aluminium Cash-Settlement من westmetall.com (مجاني) — https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Al_cash",
+ "method": "value = آخر إغلاق/تسوية يومية. chg_pct = آخر قيمة مقابل السابقة، محسوب جوه نفس العقد (مفيش انتقال بين عقدين). vol20_pct = الانحراف المعياري (عينة، n-1) للتغيرات اليومية في آخر 20 جلسة مكتملة قبل جلسة النهاردة، من نفس العقد. alert = true لما |chg_pct| > vol20_pct.",
+ "sources": "برنت: عقد ICE Brent الأمامي بالاسم — السلسلة من quote.cnbc.com (@LCO.n)، الإغلاقات اليومية من Yahoo Finance chart API. الألومنيوم: LME Aluminium Cash-Settlement من westmetall.com. دولار/جنيه: Yahoo Finance chart API (EGP=X). كلها مجانية بدون مفتاح.",
  "m": {
   "brent": {
    "name": "برنت",
-   "sym": "BZ=F",
    "unit": "USD/barrel",
+   "instrument": "ICE Brent future — الشهر الأمامي بالاسم (مش الرمز المستمر)",
+   "contract": "ICE Brent Crude (Feb'27)",
+   "ice_sym": "LCOG7",
+   "yahoo_sym": "BZG27.NYM",
+   "expiry": "2026-12-30",
+   "sessions_left": 13,
+   "next_contract": "ICE Brent Crude (Mar'27)",
+   "next_expiry": "2027-01-29",
    "date": "2026-12-11",
    "value": 84.77,
    "prev_close": 90.18,
    "chg_pct": -5.999,
-   "vol20_pct": 1.942,
+   "vol20_pct": 2.106,
+   "vol20_contract": "BZG27.NYM",
    "alert": true,
-   "source": "yahoo:BZ=F"
+   "source": "cnbc:@LCO.n + yahoo:BZG27.NYM"
   },
   "aluminium": {
    "name": "الألومنيوم",
-   "sym": "LME_Al_cash",
    "unit": "USD/ton",
+   "instrument": "LME Aluminium Cash-Settlement — تقييم سبوت، مالوش عقد ولا رول",
    "date": "2026-12-11",
    "value": 2975.0,
    "prev_close": 3080.0,
@@ -30,8 +38,8 @@
   },
   "usdegp": {
    "name": "دولار/جنيه",
-   "sym": "EGP=X",
    "unit": "EGP per USD",
+   "instrument": "سبوت دولار/جنيه",
    "date": "2026-12-11",
    "value": 54.2159,
    "prev_close": 53.9838,
@@ -40,5 +48,6 @@
    "alert": false,
    "source": "yahoo:EGP=X"
   }
- }
+ },
+ "roll": null
 }
