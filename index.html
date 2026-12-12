@@ -1195,6 +1195,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
    else if(J<P.recBuy)why.push(`الدرجة الكلية ${f1(J)} أقل من حد الشراء ${P.recBuy}`);else why.push(`الدرجة الكلية ${f1(J)} فوق حد الشراء ${P.recBuy} لكن شروط الدخول لم تكتمل بعد`)}
   const names=entryNames(r);
   const fails=Object.keys(names).filter(i=>g[i]===0&&!(i==6&&r.Q>0));if(x.fin&&x.fin.part&&!p&&J>=P.recBuy&&x.GA=='شراء الآن')why.push('عائق: القوائم المالية جزئية ('+x.fin.comp+'%)، لا شراء قبل اكتمالها');
+  if(x.degBlock&&(sig=='انتظار'||sig=='احتفاظ'))why.push('عائق: تدهور مؤكد في الأرباح'+(x.degNote?(' — '+String(x.degNote).split(' · ')[0]):''));
   if(fails.length&&(sig=='انتظار'||sig=='احتفاظ'||x.GA=='أمر معلق'))fails.slice(0,3).forEach(i=>why.push('عائق: '+names[i]));
   if(sig=='شراء'&&x.GA)why.push(x.GA=='شراء الآن'?'السعر داخل منطقة الدخول الآن':'ينتظر السعر منطقة الدخول');
  }
@@ -1209,7 +1210,14 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  if(!x.blocked&&!p){const dk=[];
   if(sig=='شراء'){dk.push('الدرجة الكلية '+f1(J)+' بلغت حد الشراء '+P.recBuy+' أو أعلى');dk.push('السعر داخل منطقة الدخول الآن')}
   else{if(isN(J)&&J<P.recBuy)dk.push('الدرجة الكلية '+f1(J)+' أقل من حد الشراء '+P.recBuy);
-   if(isN(J)&&J>=P.recBuy&&x.GA!='شراء الآن')dk.push('السعر ليس داخل منطقة الدخول الآن');
+   /* قرار 12 ديسمبر 2026: سطر السبب يعدّد كل الموانع الفعلية، مش أول واحد. التدهور المؤكد بيتكتب
+      باسمه لأنه هو اللي قافل الشراء، ومنطقة الدخول ماتتكتبش إلا لو شرط المنطقة نفسه فاشل. */
+    if(x.degBlock)dk.push('تدهور مؤكد في الأرباح'+(x.degNote?(' ('+String(x.degNote).split(' · ')[0]+')'):''));
+    if(isN(J)&&J>=P.recBuy&&x.GA!=='شراء الآن'&&!x.degBlock){
+     const _fo=String(x.FO||''),_foOk=_fo&&!/^(راقب — أمر معلق مقترح|بانتظار السعر|بانتظار المستويات)$/.test(_fo);
+     if(x.GA==='أمر معلق')dk.push('السعر في منطقة الدخول وشروط التنفيذ لسه مش مكتملة'+(_foOk?(' — '+_fo):''));
+     else dk.push('السعر مش في منطقة الدخول'+(_foOk?(' — '+_fo):''))}
+    if(x.fin&&x.fin.part&&!p)dk.push('القوائم المالية جزئية ('+x.fin.comp+'%)');
    if(x.AV==1)dk.push('مصادر القيمة العادلة متباعدة');
    if(x.mg)dk.push(x.mgInfo&&x.mgInfo.review?'مراجعة مطلوبة: دراسة دمج مفتوحة من غير شروط عدّت 12 شهر، والقيمة العادلة لسه معلقة':'دراسة دمج مفتوحة بدون شروط — القيمة العادلة معلقة');
    if(x.evNeg)dk.push('خبر سلبي خلال آخر '+EV_BLOCK_DAYS+' أيام — ممنوع الشراء الجديد حتى ينتهي أثره');
