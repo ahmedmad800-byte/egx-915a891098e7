@@ -836,7 +836,12 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const trendBroken=!!((tc&&(tc.word=='هابط'||tc.word=='هابط قوي'))||(r.AN>0&&D<r.AN)),aboveFV=isN(v.L)&&D>v.L,trim2=aboveFV||trendBroken;
   const trim2why=aboveFV?'السعر '+fmt(D)+' فوق القيمة العادلة '+fmt(v.L):(trendBroken?'الاتجاه '+((tc&&tc.word=='هابط'||tc&&tc.word=='هابط قوي')?tc.word:'تحت الدعم المحوري'):'');
   let dec;
-  const FX=(m.sector&&r.AR==1&&D>0&&g[1]!==0&&g[2]!==0&&g[7]!==0&&g[8]!==0&&g[9]!==0&&g[11]!==0&&g[12]!==0&&v.Z==1&&isN(J)&&J>=P.recBuy)?1:0;
+  /* قرار 12 ديسمبر 2026: فلاج التدهور المؤكد يمنع الشراء في القرار نفسه، مش في العرض بس.
+     نفس الدالة اللي بترسم سطر «تدهور مؤكد» (deterFlag) هي اللي بتقفل الشراء، فالسطر والقرار مايتناقضوش. */
+  const _sgd=(typeof sellGateDef==='function')?sellGateDef():'off';
+  const _df=(_sgd==='off')?null:(()=>{try{return deterFlag(t,_sgd)}catch(e){return null}})();
+  const _degBlock=!!(_df&&_df.state==='ok'&&_df.flag===true);
+  const FX=(m.sector&&r.AR==1&&D>0&&g[1]!==0&&g[2]!==0&&g[7]!==0&&g[8]!==0&&g[9]!==0&&g[11]!==0&&g[12]!==0&&v.Z==1&&isN(J)&&J>=P.recBuy&&!_degBlock)?1:0;
   const GA=FX?((g[3]===1&&g[4]===1&&g[5]===1&&g[6]===1)?'شراء الآن':'أمر معلق'):'';
   const AV=(CF.manualOn==1&&v.AN)?1:0;
   // إدارة المركز منفصلة عن بوابة الدخول: نقص أو قدم البيانات يمنع الدخول والتعزيز فقط، ولا يخفي بيع/تقليل/احتفاظ لسهم مملوك طالما الدرجة المركبة محسوبة.
@@ -848,7 +853,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
    else if(frev)dec='مراجعة';
    else if(J<P.recReduce)dec='مراجعة';
    else if((()=>{if(blocked)return false;const az=addZone(t,{atr:atrPct(t),target:(isN(v.L)?v.L:r.AP)});r.rein=az;return !!az.ok})())dec='تعزيز';else dec='احتفاظ'}
-  else dec=(J>=P.recBuy&&GA=='شراء الآن'&&AV!=1&&!mg&&!evNeg&&!f.part)?'شراء':'انتظار';
+  else dec=(J>=P.recBuy&&GA=='شراء الآن'&&AV!=1&&!mg&&!evNeg&&!f.part&&!_degBlock)?'شراء':'انتظار';
   const cq=(()=>{let q=0;const pts=[];if(f.ok){q+=f.part?Math.round(25*f.comp/100)-3:25;if(f.part)pts.push('القوائم المالية جزئية ('+f.comp+'% من الأوزان) والدرجة المالية محسوبة من المتاح')}else pts.push('القوائم المالية ناقصة');
    if(priceAge<=P.priceLag){q+=20}else pts.push('الأسعار قديمة');
    if(tc&&tc.ok){q+=10+10*Math.min(1,tc.cnt/400)}else pts.push('تاريخ الأسعار غير كافٍ');
@@ -868,7 +873,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const pl=(r.Q>0&&r.J>0)?D/r.J-1:null;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
   const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
-  out[t]={posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,GA,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
+  out[t]={degBlock:_degBlock,degNote:(_df&&_df.note)||'',posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,GA,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
  });
  out._mk=mk;out._portTotal=portTotal;return out;
 }
