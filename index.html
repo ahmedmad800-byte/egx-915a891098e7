@@ -143,7 +143,7 @@ const TODAY=new Date(new Date().getFullYear(),new Date().getMonth(),new Date().g
 /* ====== الحالة المحلية ====== */
 const KEY='egx_real_v1';
 const DEFAULTS=()=>({
- settings:{sellGate:'yoy',sellMode:'need',commFixed:3.63,commPct:0.13,stampBuy:0.05,stampSell:0.05,stampSame:0.025,divTax:5,lockSessions:2,reinforcePct:5,partialPct:10,capStock:35,capSector:40,holidays:['2025-10-09']},
+ settings:{sellGate:'yoy',sellMode:'need',commFixed:5,commPct:0.13,stampBuy:0,stampSell:0,stampSame:0.025,divTax:5,lockSessions:2,reinforcePct:5,partialPct:10,capStock:35,capSector:40,holidays:['2025-10-09']},
  lots:[],
  cash:[],
  prices:{},dlog:[],nextId:1});
@@ -166,6 +166,21 @@ const save=()=>{try{RCdirty++}catch(e){}
   if(typeof dv==='number'){if(cv==null||cv===''){S.settings[k]=dv;return}const n=Number(cv);S.settings[k]=isFinite(n)?n:dv;return}
   if(cv==null)S.settings[k]=dv});
  save();
+}catch(e){}})();
+/* ====== هجرة 2026-12-12: نموذج عمولة البروكر (صور شاشات ثاندر، 8 ديسمبر 2026) ======
+   النموذج الصح: 5 ج.م ثابت + 0.13% لكل طرف، والدمغة داخلة في الرسوم دي (مفيش سطر دمغة منفصل).
+   القديم كان 3.63 + 0.13% + دمغة 0.05%. الهجرة بتشتغل مرة واحدة، وبس لو القيم المحفوظة
+   لسه على القديم بالظبط (3.63 / 0.05 / 0.05) — أي قيمة اتعدلت يدوي بتتسيب زي ما هي. */
+(function feeModelMig(){try{
+ if(typeof S==='undefined'||!S||!S.settings||typeof S.settings!=='object')return;
+ const K='egx_fee_model_v1';
+ let done=null;try{done=JSON.parse(localStorage.getItem(K)||'null')}catch(e){done=null}
+ if(done&&done.ok)return;
+ const c=S.settings;
+ /* مقارنة تامة على الأربعة: أي فرق ولو 0.001 في أي واحد معناه إن المستخدم عدّل الإعدادات بنفسه. */
+ const isOld=(c.commFixed===3.63)&&(c.commPct===0.13)&&(c.stampBuy===0.05)&&(c.stampSell===0.05);
+ if(isOld){c.commFixed=5;c.commPct=0.13;c.stampBuy=0;c.stampSell=0;save();try{applyInp()}catch(e){}}
+ try{localStorage.setItem(K,JSON.stringify({ok:1,at:new Date().toISOString(),applied:isOld?1:0,kept:{commFixed:c.commFixed,commPct:c.commPct,stampBuy:c.stampBuy,stampSell:c.stampSell}}))}catch(e){}
 }catch(e){}})();
 /* ====== هجرة 2026-12-07: حركتان ناقصتان في سجل النقد ======
    إيداع 7,000 يوم 02/12/2026، وتحويل 6,000 يوم 05/12/2026 إلى حساب الادخار السحابي.
