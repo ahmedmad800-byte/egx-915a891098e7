@@ -5159,7 +5159,9 @@ Promise.allSettled([_pl,_pf,_po,_pbt,_pmk,_pec,_pev,_prt,_pdv,_pld,_prg,_pfs]).t
  const nm=['prices','live','fundamentals','opens','bt','mkt','events_calendar','events','rates','divs','ladder','range','fin_blocks'],miss=[];
  rs.forEach((r,i)=>{if(r.status==='rejected')miss.push(nm[i]||('file'+(i+1)))});
  [['fundamentals_history',window.FHIST],['debt_latest',window.DEBT],['exposures',window.EXPO],['macro',window.MACRO]].forEach(f=>{if(!f[1])miss.push(f[0])});
- window.DGATE_MISS=miss;window.DGATE_OK=1;dgateRecompute();
+ window.DGATE_MISS=miss;
+ applyIdxH();applyHist();
+ window.DGATE_OK=1;dgateRecompute();
 });setInterval(loadEvents,3600000);setInterval(loadLive,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
