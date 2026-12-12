@@ -904,10 +904,14 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
     :(f.part)?'مراجعة — القوائم المالية جزئية':null;
    if(_blk)FO=_blk;
    else if(/^(دخول أولي مسموح|تعزيز مسموح)/.test(String(FO||'')))FO=(isN(J)&&J<P.recBuy)?('انتظار — الدرجة '+fmt(J,1)+' أقل من حد الشراء '+P.recBuy):'مراجعة — شروط التنفيذ مش مكتملة';}
+  /* قاعدة إعادة الدخول (قرار أحمد 12 ديسمبر): القفل على الدخول الجديد بس. التعزيز مسموح،
+     لأن صاحب السهم اللي باع جزء منه لسه مالك. */
+  const _rl=reentryLock(t);
+  if(_rl&&r.Q<=0&&/^(دخول أولي مسموح|بانتظار الإدخال|راقب)/.test(String(FO||'')))FO='ممنوع — اتباع في نفس الشهر · يتأهل من '+_rl.unlockLabel;
   const pl=(r.Q>0&&r.J>0)?D/r.J-1:null;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
   const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
-  out[t]={degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
+  out[t]={rl:_rl,degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
  });
  out._mk=mk;out._portTotal=portTotal;return out;
 }
@@ -1081,6 +1085,25 @@ function position(tk){const ls=S.lots.filter(l=>l.tk==tk&&l.rem>0);if(!ls.length
   fx=cfg().commPct/100+cfg().stampSell/100,dvL=dvE.filter(c=>c.date>last.date).reduce((a,c)=>a+c.amt,0);
  return {tk,q,cost,div:dv,divDates:dvE.map(c=>c.date),costNet:costN,avgNet:costN/q,plNet:mv-costN,plNetPct:costN>0?(mv-costN)/costN*100:null,plNetPctWhy:costN>0?null:'غير متاح — صافي التكلفة صفر أو سالب (التوزيعات غطّت التكلفة)',beNet:costN/q,beNetSell:(costN+cfg().commFixed)/(q*(1-fx)),avg:cost/q,mv,pl:mv-cost,plPct:(mv-cost)/cost*100,net:mv-sc.comm-sc.stamp-cost,sellable:sq,lotsN:ls.length,lastDate:last.date,lastPrice:last.price,lastPxNet:last.price-dvL/q,be,lots:ls,nextUnlock:(()=>{const rs=ls.filter(l=>!lotSellable(l)).map(l=>sellableFrom(l.date)).filter(r=>r&&r.d).map(r=>r.d);return rs.sort((a,b)=>a-b)[0]||null})(),unlockUnknown:(()=>{const r=ls.filter(l=>!lotSellable(l)).map(l=>sellableFrom(l.date)).find(x=>x&&x.unknown);return r?r.why:null})()}}
 const owned=()=>[...new Set(S.lots.filter(l=>l.rem>0).map(l=>l.tk))];
+/* قرار أحمد 11 ديسمبر 2026 (20:05)، واتنفّذ 12 ديسمبر: السهم اللي اتباع مايدخلش تاني في نفس الشهر،
+   ولازم يتأهل من جديد: أول يوم من الشهر اللي بعد البيع، وبعدها سعره يرجع لمنطقة الدخول وشروطه تتحقق.
+   تاريخ البيع من S.sells (سجل البيع)، ولو مش موجود من S.dlog (نوع sell). */
+function lastSaleDate(tk){
+ const ss=(S.sells||[]).filter(s=>s&&s.tk===tk&&s.date).map(s=>String(s.date).slice(0,10)).sort();
+ if(ss.length)return ss[ss.length-1];
+ const dl=(S.dlog||[]).filter(e=>e&&e.tk===tk&&e.kind==='sell'&&e.d).map(e=>String(e.d).slice(0,10)).sort();
+ return dl.length?dl[dl.length-1]:null;
+}
+/* قفل الدخول الجديد: يخص الأسهم اللي مش مملوكة. المملوك اللي اتباع منه جزء مسموح له بالتعزيز. */
+function entryLock(tk){const rl=reentryLock(tk);return (rl&&!owned().includes(tk))?rl:null}
+function reentryLock(tk){
+ const d=lastSaleDate(tk);if(!d||d.length<7)return null;
+ const sm=d.slice(0,7),now=iso(TODAY).slice(0,7);
+ if(now>sm)return null;                                  // الشهر اللي بعد البيع بدأ: القفل خلص
+ const y=+d.slice(0,4),mo=+d.slice(5,7),ny=(mo===12)?y+1:y,nm=(mo===12)?1:mo+1;
+ const un=ny+'-'+String(nm).padStart(2,'0')+'-01';
+ return {date:d,month:sm,unlock:un,unlockLabel:DMY(un)};
+}
 /* brokerSync migration removed: it carried real position data */
 const brokerNoticeCard=()=>{const b=S.brokerSync1;if(!S.brokerNotice||!b||!(b.diffs||[]).length)return '';
  const NM={POUL:'القاهرة للدواجن',ADIB:'مصرف أبوظبي الإسلامي',MFPC:'موبكو',JUFO:'جهينة'};
@@ -1212,6 +1235,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  const J=x.J,D=px(tk),pl=x.plan;
  if(p){const e=execAction(tk);if(e&&(e.cls==='bad'||e.cls==='warn'))why.unshift(e.act+(e.detail?' — '+e.detail:'')+' (التقييم التحليلي لم يتغير: '+e.analytic+')');const z=stopStatus(tk);if(z.state==='approaching')why.push('وقف الخسارة: '+z.label+'. '+z.detail)}
  if(x.blocked&&!x.posBlocked){x.blk.forEach(b=>why.push('القرار موقوف: '+b))}
+ if(x.rl&&!p)why.push('إعادة الدخول: اتباع في '+DMY(x.rl.date)+' — الدخول الجديد ممنوع في نفس الشهر، ويتأهل من '+x.rl.unlockLabel+' (التعزيز مسموح لأن المركز لسه مفتوح)');
  else{
   if(x.posBlocked)x.posBlocked.forEach(b=>why.push('تنبيه بيانات: '+b+' (قرار المركز محسوب، والدخول والتعزيز موقوفان)'));
   if(p){
@@ -1252,7 +1276,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
       باسمه لأنه هو اللي قافل الشراء، ومنطقة الدخول ماتتكتبش إلا لو شرط المنطقة نفسه فاشل. */
     if(x.degBlock)dk.push('تدهور مؤكد في الأرباح'+(x.degNote?(' — '+String(x.degNote)):''));
     if(isN(J)&&J>=P.recBuy&&x.GA!=='شراء الآن'&&!x.degBlock){
-     const _fo=String(x.FO||''),_foOk=_fo&&!/^(راقب — أمر معلق مقترح|بانتظار السعر|بانتظار المستويات)$/.test(_fo);
+     const _fo=String(x.FO||''),_foOk=_fo&&!(x.rl&&!p)&&!/^(راقب — أمر معلق مقترح|بانتظار السعر|بانتظار المستويات)$/.test(_fo);
      if(x.GA==='أمر معلق')dk.push('السعر في منطقة الدخول وشروط التنفيذ لسه مش مكتملة'+(_foOk?(' — '+_fo):''));
      else dk.push('السعر مش في منطقة الدخول'+(_foOk?(' — '+_fo):''))}
     if(x.fin&&x.fin.part&&!p)dk.push('القوائم المالية جزئية ('+x.fin.comp+'%)');
@@ -1268,7 +1292,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  why.unshift(one);
  why.push(`فني ${f1(x.F)} · مالي ${f1(x.G)} · جاذبية السعر ${f1(x.H)} · أمان ${f1(x.I)} → إجمالي ${f1(J)}`);
  if(x.est)why.push('تنبيه: يعتمد على مدخل تقديري ('+x.est+')');
- const risk=x.blocked?x.blk.join('، '):(x.val&&x.val.AN?'مصادر القيمة العادلة متباعدة، لا تعتمد على الرقم وحده':(x.FO||''));
+ const risk=x.blocked?x.blk.join('، '):(x.rl&&!p?('ممنوع الدخول الجديد في نفس شهر البيع (اتباع '+DMY(x.rl.date)+') — يتأهل من '+x.rl.unlockLabel):(x.val&&x.val.AN?'مصادر القيمة العادلة متباعدة، لا تعتمد على الرقم وحده':(x.FO||'')));
  const gd=[],bd=[];if(isN(x.F)){if(x.F>=70)gd.push('أداء فني جيد');else if(x.F<45)bd.push('أداء فني ضعيف')}
  if(FBK){FBK.forEach(b=>bd.push(b))}else if(isN(x.G)){if(x.G>=70)gd.push('أداء مالي جيد');else if(x.G<45)bd.push('أداء مالي ضعيف')}
  if(isN(x.H)){if(x.H>=70)gd.push('سعر جذاب');else if(x.H<45)bd.push('سعر غير جذاب')}
@@ -1281,7 +1305,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
 // 1) البديل بالكاش الجديد: الكاش المتاح يدخل أفضل سهم غير مملوك ولا يزوّد أضعف مملوك — مفيش بيع سهم عشان درجة أعلى
 function swapEval(){const o=owned(),rc=getRC(),P=CF.P;
  const cash=Math.max(0,cashBalance()),minT=P.minTrade||0;
- const alts=RAW.map(r=>r[0]).filter(t=>!o.includes(t)&&rc[t]&&!rc[t].blocked&&isN(rc[t].J)).sort((a,b)=>rc[b].J-rc[a].J);
+ const alts=RAW.map(r=>r[0]).filter(t=>!o.includes(t)&&!entryLock(t)&&rc[t]&&!rc[t].blocked&&isN(rc[t].J)).sort((a,b)=>rc[b].J-rc[a].J);
  if(!alts.length)return null;
  const y=alts[0];
  if(!o.length)return {ok:false,why:['مفيش أسهم مملوكة للمقارنة معاها'],cash,amt:cash,to:ST[y],from:null};
@@ -2565,7 +2589,7 @@ function revVerdict(tk,q){const a=revAutoQ(tk),ov=i=>q[i]!==a.q[i],fv=a.fv,price
  if(!q[3])return {t:'مراجعة',cls:'am',num:fv!=null?fmt(fv):'—',why:'القيمة العادلة '+(fv!=null?fmt(fv):'—')+' تحت السعر '+fmt(price)+'، والبيع مش بيتقرر على السعر: البيع بس على كسر في الأساسيات (أرباح نازلة، توزيع اتخفض، أو دين اتضاعف). المستوى ده للمراجعة'};
  if(q[0]&&q[2])return {t:'احتفاظ بشرط',cls:'am',num:a.lo60!=null?fmt(a.lo60):'—',why:'كسر مؤكد والأساسيات نزلت، فالشرط إغلاق فوق أقل سعر 60 جلسة'};
  return {t:'احتفاظ',cls:'g',num:fv!=null?fmt(fv):'—',why:(ov(0)||ov(2))?'انت شلت الكسر أو نزول الأساسيات، فمفيش شرط معلّق، والقيمة العادلة فوق السعر':'القيمة العادلة فوق السعر والمركز صغير'}}
-function holdVsSwitch(tk){const rc=getRC(),p=position(tk);if(!p)return null;const o=owned(),alts=RAW.map(r=>r[0]).filter(t=>!o.includes(t)&&rc[t]&&!rc[t].blocked&&isN(rc[t].J)).sort((a,b)=>rc[b].J-rc[a].J);
+function holdVsSwitch(tk){const rc=getRC(),p=position(tk);if(!p)return null;const o=owned(),alts=RAW.map(r=>r[0]).filter(t=>!o.includes(t)&&!entryLock(t)&&rc[t]&&!rc[t].blocked&&isN(rc[t].J)).sort((a,b)=>rc[b].J-rc[a].J);
  const cash=Math.max(0,cashBalance());const y=alts[0];const upW=isN(rc[tk].target)&&px(tk)>0?rc[tk].target/px(tk)-1:null;if(!y)return {upW,upA:null,net:null,cash,to:null};
  const upA=isN(rc[y].target)&&px(y)>0?rc[y].target/px(y)-1:null;
  return {upW,upA,net:(upA==null||upW==null)?null:upA-upW,cash,to:y}}
@@ -2818,7 +2842,7 @@ function switchVerdict(t){const o=owned(),rc=getRC(),P=CF.P;
  const me=rc[t];if(!me||me.blocked||!isN(me.J))return {txt:'مقارنة الكاش الجديد مش متاحة: بيانات السهم ناقصة',ok:null};
  const cash=Math.max(0,cashBalance());
  if(cash<(P.minTrade||0))return {txt:'مفيش كاش جديد يكفي للمقارنة (المتاح '+fmt(cash,0)+' ج.م)',ok:false};
- const alts=RAW.map(r=>r[0]).filter(x=>!o.includes(x)&&rc[x]&&!rc[x].blocked&&isN(rc[x].J)).sort((a,b)=>rc[b].J-rc[a].J);
+ const alts=RAW.map(r=>r[0]).filter(x=>!o.includes(x)&&!entryLock(x)&&rc[x]&&!rc[x].blocked&&isN(rc[x].J)).sort((a,b)=>rc[b].J-rc[a].J);
  if(!alts.length)return {txt:'مفيش بديل أحسن دلوقتي: كل الأسهم التانية درجتها أقل',ok:false};
  const y=alts[0],gap=rc[y].J-me.J;
  if(gap<P.swGap)return {txt:'مفيش بديل أحسن بالكاش الجديد: أعلى بديل '+y+' أعلى بـ '+fmt(gap,0)+' نقطة فقط، والحد '+P.swGap,ok:false};
@@ -2838,7 +2862,7 @@ function switchVerdict(t){const o=owned(),rc=getRC(),P=CF.P;
 
 function homeDecCard(){const o=owned(),all=RAW.map(r=>r[0]);
  const rank={'مراجعة':0,'بيع':1,'تقليل':2,'شراء':3,'تعزيز':4};
- const rows=all.map(t=>{const d=decSix(t);if(!d||rank[d.t]==null)return null;const sg=signalOf(t);
+ const rows=all.map(t=>{const d=decSix(t);if(!d||rank[d.t]==null)return null;if(d.t==='شراء'&&!o.includes(t)&&entryLock(t))return null;const sg=signalOf(t);
   let why='';if(d.t==='مراجعة'){const e=execAction(t),z=stopStatus(t);why=(e&&e.act?e.act:(d.sub||'مراجعة مطلوبة'))+(z&&z.stop!=null&&z.close!=null?' · الوقف '+fmt(z.stop)+' والإغلاق '+fmt(z.close):'')}
   else why=(sg&&sg.why&&sg.why[0]||'').slice(0,90);
   return {t,d,why,own:o.includes(t)}}).filter(Boolean).sort((a,b)=>rank[a.d.t]-rank[b.d.t]||a.t.localeCompare(b.t));
@@ -2850,7 +2874,7 @@ function homeDecCard(){const o=owned(),all=RAW.map(r=>r[0]);
 function _Home(tab){tab=tab||'today';
  const m=marketStatus(),mst=marketState(),o=owned(),all=RAW.map(r=>r[0]);const sg={};all.forEach(t=>sg[t]=signalOf(t));
  const sorted=(f)=>all.filter(f).sort((a,b)=>score(ST[b])-score(ST[a]));
- const buys=sorted(t=>sg[t].sig=='شراء'),reinf=sorted(t=>sg[t].sig=='تعزيز'),red=sorted(t=>sg[t].sig=='تقليل'||sg[t].sig=='بيع');
+ const buys=sorted(t=>sg[t].sig=='شراء'&&!entryLock(t)),reinf=sorted(t=>sg[t].sig=='تعزيز'),red=sorted(t=>sg[t].sig=='تقليل'||sg[t].sig=='بيع');
  const sw=switchPair(),near=(f)=>all.filter(t=>!o.includes(t)&&f(t));
  const nSup=near(t=>px(t)<=ST[t].sup*1.03),nRes=near(t=>px(t)>=ST[t].r1*0.97),nFv=near(t=>Math.abs(px(t)-ST[t].fv.b)/ST[t].fv.b<=0.03);
  const grp=(id,title,list,extra)=>({id,title,list,extra});
@@ -2858,7 +2882,7 @@ function _Home(tab){tab=tab||'today';
  const mv=l=>l.map(x=>`<a class="row sk mv" href="#/stock/${x.t}/overview">${badge(x.t)}<b>${x.t}</b><div class="grow mut">${px(x.t)>0?fmt(px(x.t)):''}</div><span class="${x.c>0?'g':'r'}">${L(pct(x.c))}</span></a>`).join('');
  const ev=(()=>{const nk=new Set(evNear().map(evKey));const rows=evStories(dedupEv(EGXD.ev.concat(S.evx||[],EXTEV).filter(e=>e[2]&&pd(e[2])>=TODAY&&(pd(e[2])-TODAY)/864e5<=60)).filter(e=>!nk.has(evKey(e)))).map(s=>s.main).sort((a,b)=>a[2]<b[2]?-1:1).slice(0,5);return rows.length?rows.map(e=>{const n=Math.round((pd(e[2])-TODAY)/864e5);return `<div class="row"><div style="width:62px" class="mut">${L(DMY(e[2]))}</div><div class="grow"><b>${e[0]}</b> ${e[1]}${evCls(e)}${evPol(e)=='neg'?' <span class="chip" style="background:'+CL.bad+';color:#fff;font-size:10px;padding:0 8px">سلبي</span>':''}${e[7]==1?' <span class="est">غير مؤكد</span>':''}${srcLink(e)}</div><span class="chip" style="background:${dueBg(n)};color:${dueInk(n)}">${n} يوم</span></div>`}).join(''):'<div class="mut">لا أحداث قادمة خلال 60 يومًا. أضفها من المزيد > الأحداث.</div>'})();
   const mkt=`<div class="card"><div class="grid3">${IDX.map(i=>`<div class="idx" style="padding:5px;background:${i[2]>0?'var(--tg)':'var(--tr)'}"><div class="mut" style="font-size:10.5px">${i[0]}</div><b style="font-size:14px">${L(fmt(i[1],0))}</b><div class="${i[2]>0?'g':'r'}" style="font-size:11px">${L((i[2]>0?'▲ ':'▼ ')+Math.abs(i[2]).toFixed(2)+'%')}</div></div>`).join('')}</div><div style="margin-top:6px;font-size:12px">حالة السوق: <b class="${m[1]}">${m[0]}</b> <span class="mut">(${mst.tot}/6)</span></div></div>`;
-  const bt=buys[0]||all.filter(t=>!o.includes(t)&&sg[t].x&&!sg[t].x.blocked).sort((x,y)=>score(ST[y])-score(ST[x]))[0];
+  const bt=buys[0]||all.filter(t=>!o.includes(t)&&!entryLock(t)&&sg[t].x&&!sg[t].x.blocked).sort((x,y)=>score(ST[y])-score(ST[x]))[0];
   const se=swapEval();
   const frC=`<div class="card"><div class="h" style="font-size:13px">أفضل فرصة</div><div class="mut" style="font-size:10px;margin-top:2px">دخول</div>${bt?`<a class="row sk" style="border:0;padding:4px 0" href="#/stock/${bt}/overview">${badge(bt)}<div class="grow"><b>${bt}</b> <span class="mut">${ST[bt].name}</span><div class="mut" style="font-size:11.5px">${buys.length?(sg[bt].why[0]||'').replace(/^مؤهل للدخول بسبب:\s*/,'').slice(0,58):'لا فرصة مكتملة. أقرب مرشح بدرجة <b style="color:'+gCol(gradeOf(score(ST[bt]),CF.P.recBuy,CF.P.recReduce))+'">'+score(ST[bt])+'%</b>'}</div></div>${chip(sg[bt].sig)}</a>`:'<div class="mut">لا فرصة شراء الآن</div>'}<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><div class="mut" style="font-size:10px">الكاش الجديد</div>${se?(se.ok?`<div class="row tg" data-tg="sw1" style="border:0;padding:3px 0"><div class="grow"><b style="font-size:12px">${se.to.tk}${se.from?' بدل زيادة '+se.from.tk:''}</b> <span class="mut">فرق العائد للهدف ${L(fmt((se.net||0)*100,1)+'%')}</span><div class="mut" style="font-size:10.5px">${L((se.why&&se.why[0])||'')}</div></div><span class="mut">‹</span></div><div id="sw1" hidden style="margin-top:6px">${swapCard(se)}</div>`:`<div class="mut" style="font-size:11px">الكاش الجديد مش أحسن في بديل النهاردة${se.why&&se.why.length?' · '+L(se.why[0]):''}</div>`):'<div class="mut" style="font-size:11px">لا أسهم مملوكة قابلة للمقارنة</div>'}</div></div>`;
   const need=o.filter(t=>['تقليل','بيع','تعزيز','شراء'].includes(sg[t].sig)),warns=attnList();
@@ -3157,8 +3181,9 @@ function allocEntries(){
   try{
    const x=getRC()[t];if(!x||x.blocked)return;
    const d=decSix(t);if(!d||d.t!='شراء')return;
+   if(entryLock(t))return;   // اتقفل: مش مرشح دخول خالص، وسببه ظاهر على كارت السهم
    const sg=signalOf(t),st=ST[t]||{};
-   out.push({t,name:st.name||'',score:isN(x.J)?Math.round(x.J):score(ST[t]),px:px(t),sup:st.sup,why:(sg.why||[])[0]||''});
+   out.push({t,name:st.name||'',score:isN(x.J)?Math.round(x.J):score(ST[t]),px:px(t),sup:st.sup,why:(sg.why||[])[0]||'',blk:null});
   }catch(e){allocErrs++}
  });
  out.sort((a,b)=>b.score-a.score);
@@ -3171,6 +3196,7 @@ function allocNear(){
   if(o.includes(t))return;
   try{
    const x=getRC()[t];if(!x||x.blocked)return;
+   if(reentryLock(t))return;
    const d=decSix(t);if(!d)return;
    out.push({t,name:(ST[t]||{}).name||'',dec:d.t,sub:d.sub||'',score:isN(x.J)?Math.round(x.J):score(ST[t]),px:px(t),sup:(ST[t]||{}).sup});
   }catch(e){}
@@ -3191,8 +3217,8 @@ function allocAdds(){
   const fv=x.val&&isN(x.val.L)?x.val.L:null;
   /* السهم اللي عليه مراجعة مفتوحة مابياخدش فلوس جديدة، وكذلك اللي على سقفه.
      بيتعرض في الليستة بسببه مكتوب، عشان يبان ليه اتخطى مش يسيب فراغ. */
-  const blk=dec=='مراجعة'?'عليه مراجعة مفتوحة — مابياخدش فلوس جديدة'
-   :(T>0&&mv/T>=cap-1e-9?'السهم على سقفه '+fmt(cap*100,0)+'% (وزنه '+fmt(mv/T*100,1)+'%)':null);
+  const blk=(dec=='مراجعة'?'عليه مراجعة مفتوحة — مابياخدش فلوس جديدة'
+   :(T>0&&mv/T>=cap-1e-9?'السهم على سقفه '+fmt(cap*100,0)+'% (وزنه '+fmt(mv/T*100,1)+'%)':null));
   out.push({t,name:st.name||'',score:isN(x.J)?Math.round(x.J):0,px:px(t),avg:az.avg,top:az.top,bot:az.bot,dd:az.dd,
    met,tot:conds.length,mv,w:(T>0?mv/T*100:0),cap:cap*100,disc:(fv&&fv>0)?(fv-px(t))/fv:null,blk});
  });
@@ -4119,7 +4145,7 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
  push('size','حجم المركز ومخاطر المحفظة تسمح بالإضافة',st5,n5,n5);
  // 5) التعزيز أفضل من فرصة تانية أو من الكاش
  let st6='unknown',n6='مفيش درجات محسوبة للأسهم التانية';
- const others=RAW.map(r=>r[0]).filter(t=>!owned().includes(t)&&getRC()[t]&&!getRC()[t].blocked&&isN(getRC()[t].J));
+ const others=RAW.map(r=>r[0]).filter(t=>!owned().includes(t)&&!entryLock(t)&&getRC()[t]&&!getRC()[t].blocked&&isN(getRC()[t].J));
  if(isN(x.J)&&others.length){const best=others.sort((a,b)=>getRC()[b].J-getRC()[a].J)[0],bj=getRC()[best].J;
   if(bj-x.J>=P.swGap){st6='failed';n6='في بديل أعلى بفارق '+fmt(bj-x.J,0)+' نقطة ('+best+') — أولى بالكاش'}
   else{st6='met';n6='أعلى بديل ('+best+') أعلى بـ '+fmt(Math.max(0,bj-x.J),0)+' نقطة فقط، أقل من حد البديل بالكاش '+P.swGap}}
