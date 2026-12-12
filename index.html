@@ -870,6 +870,15 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   let conf=cq.capd||cq.comp<60?'منخفضة':(cq.comp>=80&&!f.part&&cq.pct>=75)?'عالية':'متوسطة';
   if(cq.pct<50)conf='منخفضة';
 
+  /* قرار 12 ديسمبر 2026: حكم واحد على الكارت — حالة التنفيذ ماتقولش «مسموح» وفيه مانع في القرار. */
+  if(dec!=='شراء'&&/^(دخول أولي مسموح|تعزيز مسموح)/.test(String(FO||''))){
+   FO=_degBlock?'ممنوع — تدهور مؤكد في الأرباح'
+    :mg?'مراجعة — دراسة دمج مفتوحة'
+    :evNeg?'ممنوع — خبر سلبي قريب'
+    :(AV==1)?'مراجعة — مصادر القيمة العادلة متباعدة'
+    :(f.part)?'مراجعة — القوائم المالية جزئية'
+    :(isN(J)&&J<P.recBuy)?('انتظار — الدرجة '+fmt(J,1)+' أقل من حد الشراء '+P.recBuy)
+    :'مراجعة — شروط التنفيذ مش مكتملة';}
   const pl=(r.Q>0&&r.J>0)?D/r.J-1:null;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
   const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
@@ -1209,10 +1218,10 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  let one=x.blocked?'لا توصية الآن: '+x.blk.join('، '):((pos.length?pos.join(' و'):'لا مزايا واضحة الآن')+(neg.length?'، لكن '+neg.join(' و'):'')+(verdict?'، '+verdict:''));
  if(!x.blocked&&!p){const dk=[];
   if(sig=='شراء'){dk.push('الدرجة الكلية '+f1(J)+' بلغت حد الشراء '+P.recBuy+' أو أعلى');dk.push('السعر داخل منطقة الدخول الآن')}
-  else{if(isN(J)&&J<P.recBuy)dk.push('الدرجة الكلية '+f1(J)+' أقل من حد الشراء '+P.recBuy);
+  else{if(isN(J)&&J<P.recBuy)dk.push('الدرجة الكلية '+fmt(J,1)+' أقل من حد الشراء '+P.recBuy);
    /* قرار 12 ديسمبر 2026: سطر السبب يعدّد كل الموانع الفعلية، مش أول واحد. التدهور المؤكد بيتكتب
       باسمه لأنه هو اللي قافل الشراء، ومنطقة الدخول ماتتكتبش إلا لو شرط المنطقة نفسه فاشل. */
-    if(x.degBlock)dk.push('تدهور مؤكد في الأرباح'+(x.degNote?(' ('+String(x.degNote).split(' · ')[0]+')'):''));
+    if(x.degBlock)dk.push('تدهور مؤكد في الأرباح'+(x.degNote?(' — '+String(x.degNote)):''));
     if(isN(J)&&J>=P.recBuy&&x.GA!=='شراء الآن'&&!x.degBlock){
      const _fo=String(x.FO||''),_foOk=_fo&&!/^(راقب — أمر معلق مقترح|بانتظار السعر|بانتظار المستويات)$/.test(_fo);
      if(x.GA==='أمر معلق')dk.push('السعر في منطقة الدخول وشروط التنفيذ لسه مش مكتملة'+(_foOk?(' — '+_fo):''));
