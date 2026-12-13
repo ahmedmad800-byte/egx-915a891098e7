@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-12T13:49:54+02:00",
+ "asof": "2026-12-13T11:35:26+02:00",
  "session": "2026-12-11",
  "method": "value = آخر إغلاق/تسوية يومية. chg_pct = آخر قيمة مقابل السابقة، محسوب جوه نفس العقد (مفيش انتقال بين عقدين). vol20_pct = الانحراف المعياري (عينة، n-1) للتغيرات اليومية في آخر 20 جلسة مكتملة قبل جلسة النهاردة، من نفس العقد. alert = true لما |chg_pct| > vol20_pct.",
  "sources": "برنت: عقد ICE Brent الأمامي بالاسم — السلسلة من quote.cnbc.com (@LCO.n)، الإغلاقات اليومية من Yahoo Finance chart API. الألومنيوم: LME Aluminium Cash-Settlement من westmetall.com. دولار/جنيه: Yahoo Finance chart API (EGP=X). كلها مجانية بدون مفتاح.",
