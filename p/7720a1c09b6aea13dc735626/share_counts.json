@@ -26,6 +26,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ABUK": {
@@ -51,6 +54,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ACAMD": {
@@ -76,6 +82,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ACAP": {
@@ -101,6 +110,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ACGC": {
@@ -126,6 +138,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ACTF": {
@@ -151,6 +166,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ADCI": {
@@ -176,6 +194,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ADIB": {
@@ -212,6 +233,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ADPC": {
@@ -237,6 +261,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AFDI": {
@@ -262,6 +289,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AFMC": {
@@ -287,6 +317,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AIDC": {
@@ -312,6 +345,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AIFI": {
@@ -337,6 +373,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AJWA": {
@@ -362,6 +401,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ALCN": {
@@ -387,6 +429,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ALUM": {
@@ -412,6 +457,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AMER": {
@@ -437,6 +485,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AMES": {
@@ -462,6 +513,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AMIA": {
@@ -487,6 +541,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": -0.0,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AMII": {
@@ -512,6 +569,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AMOC": {
@@ -537,6 +597,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "APSW": {
@@ -562,6 +625,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ARAB": {
@@ -587,6 +653,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ARCC": {
@@ -612,6 +681,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AREH": {
@@ -637,6 +709,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ASCM": {
@@ -662,6 +737,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ASPI": {
@@ -687,6 +765,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ATLC": {
@@ -712,6 +793,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ATQA": {
@@ -737,6 +821,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "AXPH": {
@@ -762,6 +849,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "BINV": {
@@ -787,6 +877,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "BIOC": {
@@ -812,6 +905,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "BONY": {
@@ -837,6 +933,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": 0.0,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "BQDC": {
@@ -862,6 +961,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "BTFH": {
@@ -887,6 +989,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CAED": {
@@ -912,6 +1017,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CANA": {
@@ -937,6 +1045,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CCAP": {
@@ -962,6 +1073,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CCRS": {
@@ -987,6 +1101,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CEFM": {
@@ -1012,6 +1129,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CERA": {
@@ -1037,6 +1157,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CFGH": {
@@ -1062,6 +1185,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CICH": {
@@ -1087,6 +1213,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CIEB": {
@@ -1112,6 +1241,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CIRA": {
@@ -1137,6 +1269,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CLHO": {
@@ -1162,6 +1297,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CNFN": {
@@ -1187,6 +1325,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "COMI": {
@@ -1212,6 +1353,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "COPR": {
@@ -1237,6 +1381,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "COSG": {
@@ -1262,6 +1409,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CPCI": {
@@ -1287,6 +1437,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CPME": {
@@ -1312,6 +1465,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CRST": {
@@ -1337,6 +1493,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "CSAG": {
@@ -1362,6 +1521,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "DAPH": {
@@ -1387,6 +1549,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "DEIN": {
@@ -1412,6 +1577,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "DGTZ": {
@@ -1437,6 +1605,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "DOMT": {
@@ -1462,6 +1633,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "DSCW": {
@@ -1487,6 +1661,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "DTPP": {
@@ -1512,6 +1689,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EALR": {
@@ -1537,6 +1717,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EASB": {
@@ -1562,6 +1745,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EAST": {
@@ -1587,6 +1773,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EBSC": {
@@ -1612,6 +1801,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ECAP": {
@@ -1637,6 +1829,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EDFM": {
@@ -1662,6 +1857,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EEII": {
@@ -1687,6 +1885,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EFIC": {
@@ -1712,6 +1913,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EFID": {
@@ -1749,23 +1953,31 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EFIH": {
    "price": 23.1,
    "price_session": "2026-12-13",
-   "count_m": 3612.749005,
-   "count_asof": "2026-12-14",
+   "count_m": 3466.666667,
+   "count_asof": "2026-12-09",
    "count_src": "printed_issued",
    "count_basis": "issued",
-   "count_issued_m": 3612.749005,
+   "count_issued_m": 3466.666667,
    "count_wa_m": null,
    "count_wa_vs_issued_pct": null,
-   "cap_ours": 83454.5,
+   "cap_ours": 80080.0,
    "cap_vendor": 80080.0,
    "vendor_session": "2026-12-13",
-   "count_vs_vendor_pct": 4.21,
+   "count_vs_vendor_pct": 0.0,
    "printed": [
+    {
+     "asof": "2026-12-09",
+     "issued_m": 3466.666667,
+     "note": "العدد قبل قيد زيادة المبادلة — مستخرج من القيمة السوقية الموردة ÷ إقفال 09/12 (80,080.0 ÷ 23.10)"
+    },
     {
      "asof": "2026-12-14",
      "issued_m": 3612.749005,
@@ -1780,6 +1992,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": 3612.749005,
+   "count_next_from": "2026-12-14",
+   "count_next_note": "قيد أسهم زيادة بالمبادلة (لجنة القيد 13/12/2026، خبر 299392) — 146,082,338 سهم، والمقيد من 14/12/2026",
    "held_why": null
   },
   "EGAL": {
@@ -1805,6 +2020,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EGAS": {
@@ -1830,6 +2048,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EGBE": {
@@ -1855,6 +2076,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EGCH": {
@@ -1880,6 +2104,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EGREF": {
@@ -1905,6 +2132,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EGSA": {
@@ -1930,6 +2160,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EGTS": {
@@ -1955,6 +2188,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EHDR": {
@@ -1980,6 +2216,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ELEC": {
@@ -2005,6 +2244,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ELKA": {
@@ -2030,6 +2272,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ELNA": {
@@ -2055,6 +2300,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ELSH": {
@@ -2080,6 +2328,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ELWA": {
@@ -2105,6 +2356,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EMFD": {
@@ -2130,6 +2384,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ENGC": {
@@ -2155,6 +2412,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EOSB": {
@@ -2180,6 +2440,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EPCO": {
@@ -2205,6 +2468,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ETEL": {
@@ -2230,6 +2496,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ETRS": {
@@ -2255,6 +2524,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "EXPA": {
@@ -2280,6 +2552,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "FAIT": {
@@ -2311,6 +2586,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": 0.32,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "FAITA": {
@@ -2336,6 +2614,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "FERC": {
@@ -2361,6 +2642,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "FWRY": {
@@ -2386,6 +2670,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GBCO": {
@@ -2411,6 +2698,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GDWA": {
@@ -2436,6 +2726,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GGCC": {
@@ -2461,6 +2754,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GGRN": {
@@ -2486,6 +2782,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GIHD": {
@@ -2511,6 +2810,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GMCI": {
@@ -2536,6 +2838,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GOUR": {
@@ -2561,6 +2866,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GPIM": {
@@ -2586,6 +2894,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GRCA": {
@@ -2611,6 +2922,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GSSC": {
@@ -2636,6 +2950,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GTEX": {
@@ -2661,6 +2978,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "GTWL": {
@@ -2686,6 +3006,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "HDBK": {
@@ -2711,6 +3034,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "HELI": {
@@ -2736,6 +3062,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "HRHO": {
@@ -2761,6 +3090,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ICFC": {
@@ -2786,6 +3118,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ICID": {
@@ -2811,6 +3146,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "IDRE": {
@@ -2836,6 +3174,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "IEEC": {
@@ -2861,6 +3202,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "IFAP": {
@@ -2886,6 +3230,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "INFI": {
@@ -2911,6 +3258,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "IRON": {
@@ -2936,6 +3286,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ISMA": {
@@ -2961,6 +3314,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ISMQ": {
@@ -2986,6 +3342,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ISPH": {
@@ -3017,6 +3376,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "JUFO": {
@@ -3049,6 +3411,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "KABO": {
@@ -3074,6 +3439,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "KORA": {
@@ -3099,6 +3467,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "KRDI": {
@@ -3124,6 +3495,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "KWIN": {
@@ -3149,6 +3523,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "KZPC": {
@@ -3174,6 +3551,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "LCSW": {
@@ -3205,6 +3585,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": 0.01,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "LUTS": {
@@ -3230,6 +3613,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MAAL": {
@@ -3255,6 +3641,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MASR": {
@@ -3280,6 +3669,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MBEG": {
@@ -3305,6 +3697,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MBSC": {
@@ -3330,6 +3725,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MCQE": {
@@ -3355,6 +3753,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MCRO": {
@@ -3380,6 +3781,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MENA": {
@@ -3405,6 +3809,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MEPA": {
@@ -3430,6 +3837,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MFPC": {
@@ -3462,6 +3872,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MFSC": {
@@ -3487,6 +3900,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MHOT": {
@@ -3512,6 +3928,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MICH": {
@@ -3537,6 +3956,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MILS": {
@@ -3562,6 +3984,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": 0.0,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MIPH": {
@@ -3587,6 +4012,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MLIC": {
@@ -3612,6 +4040,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MMAT": {
@@ -3637,6 +4068,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MOED": {
@@ -3662,6 +4096,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MOIL": {
@@ -3687,6 +4124,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MOIN": {
@@ -3712,6 +4152,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MOSC": {
@@ -3737,6 +4180,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MPCI": {
@@ -3762,6 +4208,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MPCO": {
@@ -3787,6 +4236,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MPRC": {
@@ -3812,6 +4264,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "MTIE": {
@@ -3837,6 +4292,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "NAHO": {
@@ -3862,6 +4320,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "NARE": {
@@ -3887,6 +4348,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "NCCW": {
@@ -3912,6 +4376,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "NEDA": {
@@ -3937,6 +4404,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "NHPS": {
@@ -3962,6 +4432,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "NINH": {
@@ -3987,6 +4460,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "NIPH": {
@@ -4012,6 +4488,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "OBRI": {
@@ -4037,6 +4516,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "OCDI": {
@@ -4062,6 +4544,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "OCPH": {
@@ -4087,6 +4572,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ODIN": {
@@ -4112,6 +4600,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "OFH": {
@@ -4137,6 +4628,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "OIH": {
@@ -4162,6 +4656,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "OLFI": {
@@ -4187,6 +4684,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ORAS": {
@@ -4218,6 +4718,9 @@
    "count_second_status": "wrong",
    "count_second_note": "أعلى من العدد المطبوع في البيان (110.243935م) بـ88% — ملاحظة غلط، والعدد المعتمد من البيان",
    "count_second_vs_count_pct": -46.86,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ORHD": {
@@ -4243,6 +4746,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ORWE": {
@@ -4268,6 +4774,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": 0.0,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "PHAR": {
@@ -4293,6 +4802,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "PHDC": {
@@ -4318,6 +4830,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "PHGC": {
@@ -4343,6 +4858,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "PHTV": {
@@ -4368,6 +4886,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "POUL": {
@@ -4400,6 +4921,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": 0.0,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "PRCL": {
@@ -4425,6 +4949,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "PRDC": {
@@ -4450,6 +4977,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "PRMH": {
@@ -4475,6 +5005,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "QNBE": {
@@ -4500,6 +5033,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "RACC": {
@@ -4525,6 +5061,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": 0.0,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "RAKT": {
@@ -4550,6 +5089,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "RAYA": {
@@ -4575,6 +5117,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "RMDA": {
@@ -4607,6 +5152,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ROTO": {
@@ -4632,6 +5180,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "RREI": {
@@ -4657,6 +5208,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "RUBX": {
@@ -4682,6 +5236,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SAUD": {
@@ -4714,6 +5271,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SCEM": {
@@ -4739,6 +5299,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SCFM": {
@@ -4764,6 +5327,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SCTS": {
@@ -4789,6 +5355,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SDTI": {
@@ -4814,6 +5383,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SEIG": {
@@ -4839,6 +5411,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SIPC": {
@@ -4864,6 +5439,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SKPC": {
@@ -4889,6 +5467,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SMFR": {
@@ -4914,6 +5495,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SNFC": {
@@ -4939,6 +5523,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SPIN": {
@@ -4964,6 +5551,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SPMD": {
@@ -4989,6 +5579,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SUGR": {
@@ -5014,6 +5607,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SVCE": {
@@ -5039,6 +5635,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "SWDY": {
@@ -5071,6 +5670,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "TALM": {
@@ -5096,6 +5698,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "TANM": {
@@ -5121,6 +5726,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "TAQA": {
@@ -5146,6 +5754,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "TMGH": {
@@ -5177,6 +5788,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "TWSA": {
@@ -5202,6 +5816,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "TYCN": {
@@ -5227,6 +5844,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "UBEE": {
@@ -5252,6 +5872,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "UEFM": {
@@ -5277,6 +5900,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "UEGC": {
@@ -5302,6 +5928,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "UNIP": {
@@ -5327,6 +5956,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "UNIT": {
@@ -5352,6 +5984,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "VALU": {
@@ -5377,6 +6012,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "VLMR": {
@@ -5402,6 +6040,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "VLMRA": {
@@ -5434,6 +6075,9 @@
    "count_second_status": "reference",
    "count_second_note": "يُستخدم فقط لإعادة إنتاج ربحية السهم المطبوعة. القيمة السوقية على العدد المُصدر 1,183.23م.",
    "count_second_vs_count_pct": 0.74,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "WCDF": {
@@ -5459,6 +6103,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "WKOL": {
@@ -5484,6 +6131,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ZEOT": {
@@ -5509,6 +6159,9 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   },
   "ZMID": {
@@ -5534,21 +6187,13 @@
    "count_second_status": null,
    "count_second_note": null,
    "count_second_vs_count_pct": null,
+   "count_next_m": null,
+   "count_next_from": null,
+   "count_next_note": null,
    "held_why": null
   }
  },
  "flags": [
-  {
-   "ticker": "EFIH",
-   "why": "العدد المستخدم مختلف عن عدد المورّد",
-   "ours_cap": 83454.5,
-   "vendor_cap": 80080.0,
-   "vendor_count_m": 3466.67,
-   "diff_pct": 4.21,
-   "count_m": 3612.749005,
-   "count_asof": "2026-12-14",
-   "count_src": "printed_issued"
-  },
   {
    "ticker": "FAIT",
    "why": "العدد المستخدم مختلف عن عدد المورّد",

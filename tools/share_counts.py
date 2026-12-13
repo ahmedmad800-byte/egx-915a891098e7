@@ -21,7 +21,11 @@ SECOND = json.load(open(os.path.join(os.path.dirname(__file__), 'count_second.js
 PRINTED = {
     # EFIH: قيد أسهم زيادة رأس المال المصدر والمدفوع بالمبادلة (استحواذ على 99.32% من «تمويلي»)
     # — لجنة القيد 13/12/2026 خبر 299392: 146,082,338 سهم × 0.5 ج، والمقيد من افتتاح 14/12/2026.
-    'EFIH': [{'asof': '2026-12-14', 'issued_m': 3612.749005,
+    # العدد قبل قيد زيادة المبادلة — مستخرج من القيمة الموردة (80,080.0 ÷ إقفال 09/12 = 3,466.666667م)،
+    # وبيفضل هو عدد السقف لحد جلسة 13/12، وهو نفسه مقام EPS لفترات ما قبل 14/12/2026.
+    'EFIH': [{'asof': '2026-12-09', 'issued_m': 3466.666667,
+              'note': 'العدد قبل قيد زيادة المبادلة — مستخرج من القيمة السوقية الموردة ÷ إقفال 09/12 (80,080.0 ÷ 23.10)'},
+             {'asof': '2026-12-14', 'issued_m': 3612.749005,
               'note': 'قيد أسهم زيادة بالمبادلة (لجنة القيد 13/12/2026، خبر 299392) — 146,082,338 سهم، والمقيد من 14/12/2026'}],
     'ADIB': [{'asof': '2025-12-31', 'issued_m': 1200.0, 'note': 'مطبوع في ملاحظة EPS'},
              {'asof': '2026-09-30', 'issued_m': 1500.0, 'note': 'مطبوع في ملاحظة EPS'}],
@@ -99,7 +103,11 @@ def main():
         v = rows[t]
         printed = PRINTED.get(t) or []
         # الأحدث بالتاريخ هو المستخدم — ترتيب السطور في السجل مالوش معنى (قرار 10 ديسمبر 2026).
-        p = max(printed, key=lambda r: r['asof']) if printed else None
+        # فحص تاريخ السريان (13 ديسمبر 2026): العدد لا يُستخدم قبل تاريخ سريانه — السقف يفضل على
+        # العدد القديم لحد جلسة سريانه، والعدد الجديد بيتسجل في count_next_* للعرض والتنبيه.
+        _due = [r for r in printed if r['asof'] <= last]
+        _nxt = sorted([r for r in printed if r['asof'] > last], key=lambda r: r['asof'])
+        p = max(_due, key=lambda r: r['asof']) if _due else None
         issued = p.get('issued_m') if p else None
         wa = p.get('wa_m') if p else None
         count, csrc, casof, basis = None, None, None, None
@@ -135,6 +143,9 @@ def main():
                              'count_second_status': sec.get('status') if sec else None,
                              'count_second_note': sec.get('note') if sec else None,
                              'count_second_vs_count_pct': sec_pct,
+                             'count_next_m': _nxt[0].get('issued_m') if _nxt else None,
+                             'count_next_from': _nxt[0].get('asof') if _nxt else None,
+                             'count_next_note': _nxt[0].get('note') if _nxt else None,
                              'held_why': HELD.get(t)}
     json.dump(out, open(os.path.join(BASE, 'share_counts.json'), 'w'), ensure_ascii=False, indent=1)
     print('session', last, 'tickers', len(out['tickers']), 'flags', len(out['flags']))
