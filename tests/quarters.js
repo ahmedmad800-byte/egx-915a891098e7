@@ -1,8 +1,11 @@
 /* الاختبار الدائم للبيانات المالية: مجموع 4 أرباع = السنة المنشورة، ومجموع 3 أرباع = 9 شهور المنشورة.
    بيكشف: العمود المكرر، عمود السنة الكاملة مسجل كربع، الربع المفقود، والطرح من عمود غلط.
    المقارنة بتتم على التراكمي المطبوع عند المصدر (cumulative_to_period) للأرباع من نفس السنة المالية. */
+const path0=require('path');const ROOT=process.env.ROOT||path0.resolve(__dirname,'..');
 const fs=require('fs');
-const P='/home/sandbox/egx/p/7720a1c09b6aea13dc735626/quarterly_all.json';
+const P=ROOT+'/p/7720a1c09b6aea13dc735626/quarterly_all.json';
+const PF=ROOT+'/p/7720a1c09b6aea13dc735626/fiscal_year_ends.json';
+let FYE=null;try{FYE=JSON.parse(fs.readFileSync(PF,'utf8'))}catch(e){}
 const Q=JSON.parse(fs.readFileSync(P,'utf8'));
 const ITEMS=[['revenue','الإيراد'],['gross_profit','مجمل الربح'],['operating_profit','التشغيلي'],['net_income','صافي الربح']];
 const tol=(x)=>Math.max(0.6,Math.abs(x)*0.005);
@@ -10,9 +13,14 @@ const out=[];let checked=0,skipped=0;
 for(const t of Object.keys(Q)){
   const o=Q[t];
   if(o.series_invalid){out.push([t,'series_invalid','السلسلة معلّمة باطلة — مستبعدة']);continue}
-  const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end).slice().sort((a,b)=>a.period_end<b.period_end?-1:1);
-  const fyEnd=o.fiscal_year_end_month||12;
-  const fyOf=(p)=>{const y=+p.period_end.slice(0,4),m=+p.period_end.slice(5,7);return m<=fyEnd?y:y+1};
+  /* إصلاح 13 ديسمبر 2026: (١) الصفوف اللي التطبيق بيستبعدها (row_usable:false) ماكانتش بتستبعد هنا،
+     فكانت بتولّد «مخالفات» مش موجودة في التطبيق. (٢) نهاية السنة المالية كانت ثابتة من الملف،
+     لكن AMOC كانت سنتها تنتهي 30 يونيو لحد 2025-07-01 — فالتجميع بالسنة الميلادية كان بيخلط سنتين ماليتين. */
+  const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&p.row_usable!==false).slice().sort((a,b)=>a.period_end<b.period_end?-1:1);
+  const _fye=((FYE&&FYE.tickers&&FYE.tickers[t])||null);
+  const fyEndFor=p=>{const d=o.fiscal_year_end_month||12;if(!_fye||!_fye.ends||!_fye.ends.length)return d;
+   let m=_fye.ends[0].month;_fye.ends.forEach(e=>{if(!e.from||!p.period_end||p.period_end>=e.from)m=e.month});return m};
+  const fyOf=(p)=>{const y=+p.period_end.slice(0,4),m=+p.period_end.slice(5,7),fe=fyEndFor(p);return m<=fe?y:y+1};
   const groups={};
   ps.forEach(p=>{const y=fyOf(p);(groups[y]=groups[y]||[]).push(p)});
   for(const y of Object.keys(groups)){
@@ -44,7 +52,7 @@ for(const t of Object.keys(Q)){
 /* تنبيه مهم: الاختبار ده بيقيس اتساق المصدر مع نفسه، مش صحته.
    لو المصدر غلط بنفس الطريقة في الأرباع والتراكمي، الاختبار هيعدّي (زي مجمل ORWE 2025).
    عشان كده فيه جزء تاني: السنة لازم تطابق الرقم السنوي المطبوع في الإفصاح (quarter_gate.published_annual). */
-const GATE=JSON.parse(fs.readFileSync('/home/sandbox/egx/p/7720a1c09b6aea13dc735626/quarter_gate.json','utf8'));
+const GATE=JSON.parse(fs.readFileSync(ROOT+'/p/7720a1c09b6aea13dc735626/quarter_gate.json','utf8'));
 const PUB=(GATE&&GATE.published_annual)||{};
 const need=[];
 for(const t of Object.keys(Q)){
@@ -63,7 +71,9 @@ const ann=[];
 Object.keys(PUB).forEach(t=>{
   if(t==='at')return;
   const o=Q[t];if(!o)return;
-  const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end);
+  /* 13 ديسمبر 2026: صف بنصف سنة (months:6) بيغطي ربعين، فبيتحسب كده في مجموع السنة —
+     من غير كده سنة فيها نصف سنة مشتقة كانت بتتحسب ناقصة. */
+  const ps=(o.periods||[]).filter(p=>p&&(p.months===3||p.months===6)&&p.period_end&&p.row_usable!==false);
   (PUB[t]||[]).forEach(fy=>{
     Object.keys(fy.items||{}).forEach(k=>{
       let sum=0,ok=true;

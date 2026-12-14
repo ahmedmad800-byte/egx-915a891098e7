@@ -18,7 +18,8 @@ const ok=(n,c,g)=>{console.log((c?'PASS  ':'FAIL  ')+n+(c?'':'   got: '+JSON.str
 const eq=(n,a,b)=>ok(n,JSON.stringify(a)===JSON.stringify(b),{got:a,want:b});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res)=>{let f=path.join(dir,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end()}else{res.writeHead(200,{'content-type':f.endsWith('.html')?'text/html;charset=utf-8':f.endsWith('.json')?'application/json':'text/javascript'});res.end(d)}})}).listen(port,()=>r(s))})}
-const LOTS=[{id:1,tk:'POUL',date:'2026-11-08',qty:100,price:10.1,rem:100,fee:4.77},{id:2,tk:'ADIB',date:'2026-11-12',qty:20,price:47.55,rem:20,fee:4.77}];
+const LOTS=[{id:1,tk:'JUFO',date:'2026-11-08',qty:100,price:22.0,rem:100,fee:4.77},{id:2,tk:'ADIB',date:'2026-11-12',qty:20,price:47.55,rem:20,fee:4.77}];
+/* ملاحظة 13 ديسمبر 2026: دفعة الاختبار بقت JUFO عشان ما تتعارضش مع أي هجرة خاصة بسهم بعينه. */
 const CASH=[{date:'2026-11-04',type:'إيداع',amt:9153.55}];
 const SETTINGS={commFixed:3.63,commPct:0.13,stampBuy:0.05,stampSell:0.05,stampSame:0.025,divTax:5,lockSessions:2,reinforcePct:5,partialPct:10,capStock:35,capSector:40,holidays:[]};
 const A={d:'2026-12-03',c:6.92,o:7.01,h:7.02,l:6.90,v:5909790};

@@ -14,7 +14,7 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
   names.forEach(tk=>{const pr=px(tk);S.lots=[{tk:tk,rem:100,date:'2026-11-02',price:pr*0.97,fee:0}];RCdirty++;
    const x=getRC()[tk]||{},an=x.dec,tt=TGT(tk),pre=(isN(tt)&&px(tk)>=tt)?'تقليل':an;
    const rec={tk:tk,pre:pre,an:an,acts:{},defs:{}};
-   ['off','yoy'].forEach(d=>{S.settings.sellGate=d;const g=sellGateApply(tk,pre);rec.defs[d]={t:g.v,state:g.gate.state,flag:g.gate.flag,rung:g.gate.rung,note:g.gate.note};
+   ['off','yoy'].forEach(d=>{S.settings.sellGate=d;const g=sellGateApply(tk,pre);rec.defs[d]={t:g.v,state:g.gate.state,flag:g.gate.flag,rung:g.gate.rung,note:g.gate.note,why:g.why};
     const e=execAction(tk);rec.acts[d]={act:e&&e.act,cls:e&&e.cls}});
    S.settings.sellGate='yoy';S.settings.sellMode='suff';{const g=sellGateApply(tk,pre);rec.suff={t:g.v,state:g.gate.state,flag:g.gate.flag,why:g.why,note:g.gate.note};const e2=execAction(tk);rec.suffAct=e2&&e2.act;rec.suffState=e2&&e2.state}
    S.settings.sellMode='need';
@@ -28,16 +28,19 @@ function serve(dir,port){return new Promise(r=>{const s=http.createServer((q,res
   if(r.defs.off.t!==r.pre)f.push('off not passthrough '+r.tk+' '+r.defs.off.t+' vs '+r.pre);
   if(r.defs.off.state!=='off')f.push('off state '+r.tk);
   const y=r.defs.yoy;
-  if((y.t==='بيع'||y.t==='تقليل')&&y.flag!==true)f.push('yoy sell without flag '+r.tk);
-  if(y.flag===true&&y.t!==r.pre)f.push('yoy flagged but gated '+r.tk);
+  /* استثناء موثّق في الكود: البنوك حالتها opna (اختبار التدهور سنة-لسنة مش منطبق على البنوك)،
+     فالقرار بيفضل زي ما هو عن قصد — مش نقص بيانات. الاختبار القديم ماكانش بيفرّق. */
+  if((y.t==='بيع'||y.t==='تقليل')&&y.flag!==true&&y.state!=='opna')f.push('yoy sell without flag '+r.tk);
+  /* قرار 9 ديسمبر: تباعد صافي الربح والتشغيلي => مراجعة مش تدهور ولا نمو، فالتحويل مقصود. */
+  if(y.flag===true&&y.t!==r.pre&&y.why!=='divergence')f.push('yoy flagged but gated '+r.tk);
   // 11 ديسمبر 2026: الحالة none بقت تغطي كمان «مفيش نفس الربع سنة فاتت» بعد ما الفلاج اتحوّل لربع مقابل ربع.
   // الضمان المطلوب زي ما هو: مفيش بيع من غير فلاج — الكلمة تتحول لمراجعة لو كانت بيع/تقليل، وتفضل زي ما هي لو مش بيع.
   if(y.state==='none'&&(r.pre==='بيع'||r.pre==='تقليل')&&y.t!=='مراجعة')f.push('yoy none not review '+r.tk);
-  if((r.pre==='بيع'||r.pre==='تقليل')&&y.flag!==true&&y.t!=='احتفاظ'&&y.t!=='مراجعة')f.push('yoy bad word '+r.tk+' '+y.t);
+  if((r.pre==='بيع'||r.pre==='تقليل')&&y.flag!==true&&y.state!=='opna'&&y.t!=='احتفاظ'&&y.t!=='مراجعة')f.push('yoy bad word '+r.tk+' '+y.t);
   // القراءة الثانية: التدهور كافي => أي سهم علمه متحقق يظهر بيع، وأي سهم علمه مش متحقق مايتحوّلش لبيع
   const su=r.suff;
-  if(su.flag===true&&su.t!=='بيع')f.push('suff flagged not sell '+r.tk+' '+su.t);
-  if(su.flag!==true&&(su.t==='بيع'||su.t==='تقليل'))f.push('suff sell without flag '+r.tk);
+  if(su.flag===true&&su.t!=='بيع'&&su.why!=='divergence')f.push('suff flagged not sell '+r.tk+' '+su.t);
+  if(su.flag!==true&&su.state!=='opna'&&(su.t==='بيع'||su.t==='تقليل'))f.push('suff sell without flag '+r.tk);
   if(su.state==='none'&&su.t==='بيع')f.push('suff none sold '+r.tk);
   // على الفرع ده (من غير إصلاح الوقف) المراكز اللي وقفها عند السعر أو فوقه بتطلع تنبيه كسر قبل البيع، فبنستثنيها هنا ونعدّها
   const masked=(r.suffState==='blocked'||r.suffState==='confirmed');
