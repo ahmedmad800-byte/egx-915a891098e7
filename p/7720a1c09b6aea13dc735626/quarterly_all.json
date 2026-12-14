@@ -38784,7 +38784,7 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "corrected",
     "period_basis": null,
     "period_source": null,
     "figure_source": "original",
@@ -38803,7 +38803,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "operating_profit_basis = as_printed because the feed value 1,553.71 ties the printed operating profit 1,553,714,619 exactly (printed Q1-2024 income statement, mfpc_2024q1_printed.csv), so the feed and the print agree on this quarter.",
+    "row_note": "operating_profit_basis = as_printed because the feed value 1,553.71 ties the printed operating profit 1,553,714,619 exactly (printed Q1-2024 income statement, mfpc_2024q1_printed.csv), so the feed and the print agree on this quarter. | مصحح 13 ديسمبر 2026 (مجمل الربح 2689.82 ← 2139.73): مطبوع: قائمة الدخل ربع مارس 2024 ص7 — مجمل الربح 2,139,732,415",
     "revenue_cumulative_to": 4796.73,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -550.09,
@@ -38816,7 +38816,7 @@
       "cumulative_before_period": 0.0
      },
      "gross_profit": {
-      "value": 2689.82,
+      "value": 2139.73,
       "source": "disclosure"
      },
      "operating_profit": {
@@ -38843,7 +38843,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "corrected",
     "period_basis": null,
     "period_source": null,
     "figure_source": "feed",
@@ -38862,7 +38862,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "operating_profit_m is the Mubasher feed value and its definition is not established for this period, so operating_profit_basis is unknown; no printed statement for this period has been read into the file yet. The row is a feed row: revenue 5136.11, gross 3017.89, operating 2497.67, net 2556.12 million, state unverified.",
+    "row_note": "operating_profit_m is the Mubasher feed value and its definition is not established for this period, so operating_profit_basis is unknown; no printed statement for this period has been read into the file yet. The row is a feed row: revenue 5136.11, gross 3017.89, operating 2497.67, net 2556.12 million, state unverified. | مصحح 13 ديسمبر 2026 (مجمل الربح 3017.89 ← 2465.62): مشتق من مطبوعين: 9 أشهر 5,504.79 (إفصاح سبتمبر ص7) − الربع الثالث 899.44 − الربع الأول 2,139.73",
     "revenue_cumulative_to": 9932.84,
     "revenue_cumulative_before": 4796.73,
     "depreciation_m": -552.87,
@@ -38875,8 +38875,8 @@
       "cumulative_before_period": 4796.73
      },
      "gross_profit": {
-      "value": 3017.89,
-      "source": "canonical"
+      "value": 2465.62,
+      "source": "disclosure"
      },
      "operating_profit": {
       "value": 2497.67,
@@ -38902,7 +38902,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "corrected",
     "period_basis": null,
     "period_source": null,
     "figure_source": "feed",
@@ -38921,7 +38921,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "operating_profit_m is the Mubasher feed value and its definition is not established for this period, so operating_profit_basis is unknown; no printed statement for this period has been read into the file yet. The row is a feed row: revenue 3152.11, gross 1457.69, operating 774.10, net 1351.81 million, state unverified.",
+    "row_note": "operating_profit_m is the Mubasher feed value and its definition is not established for this period, so operating_profit_basis is unknown; no printed statement for this period has been read into the file yet. The row is a feed row: revenue 3152.11, gross 1457.69, operating 774.10, net 1351.81 million, state unverified. | مصحح 13 ديسمبر 2026 (مجمل الربح 1457.69 ← 899.44): مطبوع: قائمة الدخل 3 أشهر المنتهية 30/9/2024 ص7 — مجمل الربح 899,437,075",
     "revenue_cumulative_to": 13084.95,
     "revenue_cumulative_before": 9932.84,
     "depreciation_m": -557.65,
@@ -38934,8 +38934,8 @@
       "cumulative_before_period": 9932.84
      },
      "gross_profit": {
-      "value": 1457.69,
-      "source": "canonical"
+      "value": 899.44,
+      "source": "disclosure"
      },
      "operating_profit": {
       "value": 774.1,
@@ -38961,7 +38961,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "corrected",
     "period_basis": null,
     "period_source": null,
     "figure_source": "feed",
@@ -38980,7 +38980,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "operating_profit_m is the Mubasher feed value and its definition is not established for this period, so operating_profit_basis is unknown; no printed statement for this period has been read into the file yet. The row is a feed row: revenue 6565.37, gross 3901.29, operating 2762.45, net 3563.60 million, state unverified.",
+    "row_note": "operating_profit_m is the Mubasher feed value and its definition is not established for this period, so operating_profit_basis is unknown; no printed statement for this period has been read into the file yet. The row is a feed row: revenue 6565.37, gross 3901.29, operating 2762.45, net 3563.60 million, state unverified. | مصحح 13 ديسمبر 2026 (مجمل الربح 3901.29 ← 3342.65): مشتق من مطبوعين: السنوي 8,847.44 (قائمة الدخل 31/12/2024 ص6) − 9 أشهر 5,504.79 (ص7)",
     "revenue_cumulative_to": 19650.32,
     "revenue_cumulative_before": 13084.95,
     "depreciation_m": -558.64,
@@ -38993,8 +38993,8 @@
       "cumulative_before_period": 13084.95
      },
      "gross_profit": {
-      "value": 3901.29,
-      "source": "canonical"
+      "value": 3342.65,
+      "source": "disclosure"
      },
      "operating_profit": {
       "value": 2762.45,
@@ -39083,7 +39083,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "valid",
+    "row_state": "corrected",
     "period_basis": "quarter",
     "period_source": "printed",
     "figure_source": "comparative",
@@ -39102,7 +39102,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "MFPC Q2-2025 CONVERTED TO THE PRINTED FIGURES (v14). Printed statement of profit or loss for the period ended 30 June 2026 (MFPC H1-2026 consolidated, PDF page 4 = statement page 2), column 'the three months ended 30/6/2025': sales 6,994,934,044 = the feed's 6,994.93; cost of sales (3,479,544,289); gross profit 3,515,389,755; operating profit 3,450,342,301; net profit for the period 3,004,064,377 = the feed's 3,004.06. Gross identity exact: the feed's 4,084.82 = printed 3,515.39 + the feed's own depreciation 569.43. The printed operating profit is confirmed twice: the same statement's six-month column prints 6,473,771,033 and the printed Q1-2025 is 3,023,428,732, whose difference is 3,450,342,301 to the piastre. The feed's operating profit 3,419.08 is 31.26 BELOW the print; the printed expected-credit-loss line for this quarter is a REVERSAL of 34,344,661, so the sign matches Rule A but the residual is 3.08 and the line does not explain the gap to the piastre. Recorded, not absorbed.",
+    "row_note": "MFPC Q2-2025 CONVERTED TO THE PRINTED FIGURES (v14). Printed statement of profit or loss for the period ended 30 June 2026 (MFPC H1-2026 consolidated, PDF page 4 = statement page 2), column 'the three months ended 30/6/2025': sales 6,994,934,044 = the feed's 6,994.93; cost of sales (3,479,544,289); gross profit 3,515,389,755; operating profit 3,450,342,301; net profit for the period 3,004,064,377 = the feed's 3,004.06. Gross identity exact: the feed's 4,084.82 = printed 3,515.39 + the feed's own depreciation 569.43. The printed operating profit is confirmed twice: the same statement's six-month column prints 6,473,771,033 and the printed Q1-2025 is 3,023,428,732, whose difference is 3,450,342,301 to the piastre. The feed's operating profit 3,419.08 is 31.26 BELOW the print; the printed expected-credit-loss line for this quarter is a REVERSAL of 34,344,661, so the sign matches Rule A but the residual is 3.08 and the line does not explain the gap to the piastre. Recorded, not absorbed. | مصحح 13 ديسمبر 2026 (مجمل الربح 3515.39 ← 3516.39): مشتق من مطبوعين: 9 أشهر 9,467.09 (إفصاح سبتمبر 2025 ص5) − Q1 3,347.10 (ص5 من إفصاح مارس) − Q3 2,603.60",
     "revenue_cumulative_to": 13337.17,
     "revenue_cumulative_before": 6342.24,
     "depreciation_m": -569.43,
@@ -39115,8 +39115,8 @@
       "cumulative_before_period": 6342.24
      },
      "gross_profit": {
-      "value": 3515.39,
-      "source": "canonical"
+      "value": 3516.39,
+      "source": "derived_printed"
      },
      "gross_profit_before_depreciation": {
       "value": 4084.82,
@@ -39209,7 +39209,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "corrected",
     "period_basis": null,
     "period_source": null,
     "figure_source": "feed",
@@ -39228,7 +39228,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "operating_profit_m is the Mubasher feed value and its definition is not established for this period, so operating_profit_basis is unknown; no printed statement for this period has been read into the file yet. The row is a feed row: revenue 8248.41, gross 4653.68, operating 4089.91, net 3512.05 million, state unverified.",
+    "row_note": "operating_profit_m is the Mubasher feed value and its definition is not established for this period, so operating_profit_basis is unknown; no printed statement for this period has been read into the file yet. The row is a feed row: revenue 8248.41, gross 4653.68, operating 4089.91, net 3512.05 million, state unverified. | مصحح 13 ديسمبر 2026 (مجمل الربح 4653.68 ← 4069.9): مشتق من مطبوعين: السنوي 13,536.99 (قائمة الدخل 31/12/2025 ص6) − 9 أشهر 9,467.09 (ص5 من إفصاح سبتمبر)",
     "revenue_cumulative_to": 26844.08,
     "revenue_cumulative_before": 18595.67,
     "depreciation_m": -583.27,
@@ -39241,8 +39241,8 @@
       "cumulative_before_period": 18595.67
      },
      "gross_profit": {
-      "value": 4653.68,
-      "source": "canonical"
+      "value": 4069.9,
+      "source": "derived_printed"
      },
      "operating_profit": {
       "value": 4089.91,
@@ -45748,15 +45748,15 @@
    },
    {
     "period_end": "2024-06-30",
-    "months": 3,
+    "months": 6,
     "quarter_label_mubasher": "2Q",
     "quarter_number": 2,
     "date_basis": null,
     "feed_period_end": null,
     "status": "reported",
-    "column_kind": "three_months",
+    "column_kind": "cumulative_half",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "corrected",
     "period_basis": null,
     "period_source": null,
     "figure_source": "feed",
@@ -45770,12 +45770,12 @@
     "eps_numerator_basis": "unknown",
     "eps_numerator_rule": "name not yet read from its filing",
     "count_treasury_basis": "unknown",
-    "period_type": "quarter",
+    "period_type": "half",
     "window_flag": null,
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "مصحح 13 ديسمبر 2026: الرقم 6,235.95 تراكمي نصف سنة 2024 (cumulative_before = 0)، مش ربع مستقل. الإثبات: مجمل ربح 9 أشهر المطبوع 1,320.66 = 846.58 (هذا الصف) + 474.08 (الربع الثالث).",
     "revenue_cumulative_to": 6235.95,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -3.66,
@@ -45873,8 +45873,8 @@
     "feed_period_end": null,
     "status": "derived",
     "column_kind": "cumulative",
-    "row_usable": false,
-    "row_state": "invalid",
+    "row_usable": true,
+    "row_state": "derived",
     "period_basis": null,
     "period_source": null,
     "figure_source": "feed",
@@ -45893,29 +45893,33 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "STAYS INVALID. The row's cumulative pair is not a continuation of the 2024-09-30 row: that row carries the printed nine months 10,781.39, while this row's before-value is 2,768.03, so its residual revenue 11,540.12 is a subtraction from an unrelated base. THE CONSOLIDATED FY2024 STATEMENT IS REQUIRED: the FY2024 file on disk (/downloads/mtie_fy2024.pdf) holds the STANDALONE annual statements only (sales 9,332,904,035), which is smaller than the consolidated nine months 10,781.39, so it cannot produce a consolidated fourth quarter. Not estimated and not guessed.",
+    "row_note": "مصحح 13 ديسمبر 2026: الصف كان row_usable=false لأن زوج التراكمي مش استمرار (before 2,768.03 مقابل 9 أشهر مطبوعة 10,781.39). الربع الرابع بقى مشتق من مطبوعين: السنوي 14,308.16 (MM-Group-Consolidateden31-12-2024.pdf ص6) − 9 أشهر 10,781.39 (2024Q3.pdf ص5) = 3,526.77 إيراد؛ ومجمل الربح 1,747.92 − 1,320.66 = 427.26؛ وصافي الربح 1,063.01 − 782.17 = 280.84.",
     "revenue_cumulative_to": 14308.15,
     "revenue_cumulative_before": 2768.03,
     "depreciation_m": -18.28,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//8906E067-9311-46B4-8FA3-7536CC473CE0.pdf",
     "key_items": {
      "revenue": {
-      "value": 11540.12,
-      "source": "canonical",
-      "cumulative_to_period": 14308.15,
-      "cumulative_before_period": 2768.03
+      "value": 3526.77,
+      "source": "derived_printed",
+      "cumulative_to_period": 14308.16,
+      "cumulative_before_period": 10781.39
      },
      "gross_profit": {
-      "value": 1364.45,
-      "source": "canonical"
+      "value": 427.26,
+      "source": "derived_printed",
+      "cumulative_to_period": 1747.92,
+      "cumulative_before_period": 1320.66
      },
      "operating_profit": {
       "value": 959.35,
       "source": "canonical"
      },
      "net_income": {
-      "value": 815.16,
-      "source": "canonical"
+      "value": 280.84,
+      "source": "derived_printed",
+      "cumulative_to_period": 1063.01,
+      "cumulative_before_period": 782.17
      },
      "eps": {
       "value": 0.41,
