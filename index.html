@@ -1176,6 +1176,35 @@ function hasStockCap(tk){return stockCapDef(tk)!=null}
 function stockCapPct(tk){const c=stockCapDef(tk);return c>0?Math.round(c*100):(cfg().capStock||30)}
 function capTxt(tk){const c=stockCapDef(tk);return c!=null?Math.round(c*100)+'%':'السقف غير محدد'}
 function capNumTxt(tk){const c=stockCapDef(tk);return c!=null?Math.round(c*100)+'%':'غير محدد'}
+/* قرار أحمد 14 ديسمبر 2026 (S3): سقف متدرج حسب جودة الشركة — **ظل فقط، صفر تفعيل**.
+   المستويات: أ 35% · ب 25% · ج 15%. المكوّنات كلها موجودة، مفيش مؤشر جديد:
+     الجودة        = ST[tk].fin            (نفس الدرجة اللي داخلة في wFin)
+     الأرباح       = qRead(tk).niC        (صافي الربح، تاريخي سنة/سنة)
+     التشغيلي      = qRead(tk).opC        (الربح التشغيلي، تاريخي سنة/سنة)
+   القاعدة: أ = جودة ≥70 وأرباح ≥+10% وتشغيلي ≥0 (التلاتة موجودة).
+            ب = جودة ≥55 وأرباح >−10% (والتشغيلي مش شرط).
+            ج = الباقي. مكوّن ناقص: اتجاه الأرباح غير متاح ⇒ ب كحد أقصى لو الجودة ≥70 وإلا ج؛
+            التشغيلي غير متاح ⇒ ينزل من أ لـب بس.
+   الدالة دي **قراءة بس**: مابتلمسش stockCapDef ولا stockCapPct ولا أي قرار. */
+function tierCap(tk){
+ const fin=(ST[tk]&&isN(ST[tk].fin))?ST[tk].fin:null;
+ let q=null;try{q=qRead(tk)}catch(e){q=null}
+ const ni=(q&&isN(q.niC))?q.niC*100:null, op=(q&&isN(q.opC))?q.opC*100:null;
+ const f=v=>fmt(v,1)+'%';
+ const miss=[];
+ if(fin==null)miss.push('الجودة غير متاحة');
+ if(ni==null)miss.push('اتجاه الأرباح غير متاح');
+ if(op==null)miss.push('الربح التشغيلي غير متاح');
+ let level,why;
+ if(fin==null){level=3;why='جودة الشركة غير متاحة — أقل مستوى'}
+ else if(ni==null){level=(fin>=70)?2:3;why='الجودة '+fmt(fin,1)+' · اتجاه الأرباح غير متاح'+(level===2?' (ب كحد أقصى)':'')}
+ else if(fin>=70&&ni>=10&&op!=null&&op>=0){level=1;why='الجودة '+fmt(fin,1)+' ≥ 70 · الأرباح التاريخية (سنة/سنة) '+f(ni)+' ≥ +10% · التشغيلي '+f(op)+' ≥ 0'}
+ else if(fin>=55&&ni>-10){level=2;why='الجودة '+fmt(fin,1)+' ≥ 55 · الأرباح التاريخية (سنة/سنة) '+f(ni)+' > −10%'+(op==null?' · التشغيلي غير متاح (مش شرط في ب)':'')}
+ else {level=3;why='الجودة '+fmt(fin,1)+(fin<55?' < 55':'')+' · الأرباح التاريخية (سنة/سنة) '+f(ni)+(ni<=-10?' ≤ −10%':'')}
+ const cap={1:35,2:25,3:15}[level];
+ return {level:level,cap:cap,why:why,missing:miss};
+}
+function tierCapTxt(tk){const t=tierCap(tk);return 'ظل (تدرج الجودة): '+t.cap+'% — غير مفعّل'}
 function buyCosts(gross){const c=cfg();return {comm:c.commFixed+gross*c.commPct/100,stamp:gross*c.stampBuy/100}}
 function sellCosts(gross){const c=cfg();return {comm:c.commFixed+gross*c.commPct/100,stamp:gross*c.stampSell/100}}
 const isHoliday=d=>cfg().holidays.includes(iso(d))||(EGX_CAL.kind(iso(d)).k==='holiday'||EGX_CAL.kind(iso(d)).k==='suspended');
@@ -2729,7 +2758,7 @@ function breakClassTxt(tk){const z=stopStatus(tk);if(!z.owned||z.state==='none'|
 function execBanner(tk){const e=execAction(tk);if(!e)return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';
  const P=CF.P,tot=wBase(),rk=riskOf(tk),w=position(tk);
  return `<div style="margin-top:10px;border:2px solid ${c};border-radius:12px;padding:10px"><div style="font-weight:700;color:${c};font-size:15px">التنفيذ</div>${(e.act&&e.act!==e.analytic)?`<div style="font-size:13px;font-weight:600;margin-top:4px">${e.act}</div>`:''}${e.detail?`<div style="font-size:12px;margin-top:4px">${e.detail}</div>`:''}
- ${breakClassTxt(tk)?`<div class="mut" style="font-size:11.5px;margin-top:4px"><b>${breakClassTxt(tk)}</b></div>`:''}<div class="mut" style="font-size:11px;margin-top:6px">الحماية الآن من حدود المخاطر: المخاطرة الفعلية لو الستوب اتنفذ ${(()=>{const rr=realRisk(tk);return rr?fmt(rr.risk*100,2)+'% من المحفظة (وزن '+fmt(rr.w*100,1)+'% × مسافة الستوب '+fmt(rr.dist*100,2)+'%)':'—'})()} · أقصى وزن للسهم ${capNumTxt(tk)} · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%. هذا المركز: مخاطرته ${rk&&rk.riskPct!=null?fmt(rk.riskPct*100,2)+'%':'غير متاحة'} ووزنه ${tot>0?fmt(w.mv/tot*100,1)+'%':'—'}.</div>
+ ${breakClassTxt(tk)?`<div class="mut" style="font-size:11.5px;margin-top:4px"><b>${breakClassTxt(tk)}</b></div>`:''}<div class="mut" style="font-size:11px;margin-top:6px">الحماية الآن من حدود المخاطر: المخاطرة الفعلية لو الستوب اتنفذ ${(()=>{const rr=realRisk(tk);return rr?fmt(rr.risk*100,2)+'% من المحفظة (وزن '+fmt(rr.w*100,1)+'% × مسافة الستوب '+fmt(rr.dist*100,2)+'%)':'—'})()} · أقصى وزن للسهم ${capNumTxt(tk)} · ${tierCapTxt(tk)} · أقصى وزن للقطاع ${Math.round(P.secCap*100)}%. هذا المركز: مخاطرته ${rk&&rk.riskPct!=null?fmt(rk.riskPct*100,2)+'%':'غير متاحة'} ووزنه ${tot>0?fmt(w.mv/tot*100,1)+'%':'—'}.</div>
 </div>`}
 function addCorpAction(){const tk=(document.getElementById('ca_tk')||{}).value,d=pdmy((document.getElementById('ca_d')||{}).value),k=(document.getElementById('ca_k')||{}).value,v=parseFloat((document.getElementById('ca_v')||{}).value);
  if(!tk||!d||!isFinite(v)||v<=0){alert('أكمل السهم والتاريخ والقيمة (قيمة أكبر من صفر)');return}
