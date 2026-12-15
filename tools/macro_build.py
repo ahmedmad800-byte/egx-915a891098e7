@@ -66,22 +66,58 @@ def yahoo_symbol(mon, yy):
 
 
 def load_series(path):
-    """Yahoo chart result -> [(date, close)] مرتبة بالتاريخ."""
+    """Yahoo chart result -> [(date, open, high, low, close)] مرتبة بالتاريخ."""
     raw = json.load(open(path, encoding='utf-8'))
     if 'chart' in raw:
         raw = raw['chart']['result'][0]
-    quote = raw['indicators']['quote'][0]
-    rows = [(dt.datetime.utcfromtimestamp(t).date(), c)
-            for t, c in zip(raw['timestamp'], quote['close']) if c is not None]
+    q = raw['indicators']['quote'][0]
+    rows = []
+    for t, o, h, l, c in zip(raw['timestamp'], q['open'], q['high'], q['low'], q['close']):
+        if c is None:
+            continue
+        rows.append((dt.datetime.utcfromtimestamp(t).date(), o, h, l, c))
     rows.sort()
     if len(rows) < 3:
         raise SystemExit('سلسلة قصيرة أوي في %s' % path)
     return rows
 
 
-def stats(rows):
+def bad_print_indices(rows):
+    """فهارس البارات اللي فيها بصمة طبعة فاسدة: open == close بالضبط، والمدى أعلى من 1%،
+    والإغلاق بعيد أكتر من 1% عن الإغلاق اللي قبله. آخر بار عمره ما يتحسب."""
+    idx = []
+    for i in range(1, len(rows) - 1):
+        d, o, h, l, c = rows[i]
+        prev_c = rows[i - 1][-1]
+        if (o is not None and abs(o - c) < 1e-9 and h is not None
+                and abs(h - c) > 0.01 * c and abs(c / prev_c - 1) > 0.01):
+            idx.append(i)
+    return idx
+
+
+def drop_bad_prints(rows, days=30):
+    """يرجّع (rows, dropped, unfiltered).
+    طبعة واحدة في الشهر تتشال وتتسجل؛ لو ظهرت طبعة تانية في نفس الشهر مانفلترش
+    خالص ونرجّعها في unfiltered عشان تتقرر من main."""
+    idx = bad_print_indices(rows)
+    last = rows[-1][0]
+    recent = [i for i in idx if rows[i][0] >= last - dt.timedelta(days=days)]
+    rec = lambda i: {'date': rows[i][0].isoformat(), 'open': rows[i][1], 'high': rows[i][2],
+                     'low': rows[i][3], 'close': rows[i][4]}
+    if len(recent) >= 2:
+        return rows, [], [dict(rec(i), reason='طبعة تانية في نفس الشهر — متفلترتش، محتاجة قرار') for i in recent]
+    out, dropped = [rows[0]], []
+    for i in range(1, len(rows) - 1):
+        if i in idx:
+            dropped.append(dict(rec(i), reason='open == close والمدى أوسع من 1% والإغلاق بعيد >1% عن السابق — طبعة فاسدة، اتشالت من حساب التغير والتقلب'))
+            continue
+        out.append(rows[i])
+    out.append(rows[-1])
+    return out, dropped, []
+
+
+def stats(closes):
     """(value, prev, chg_pct, vol20, n_used) — التقلب من التغيرات المكتملة قبل النهاردة."""
-    closes = [c for _, c in rows]
     changes = [(closes[i] / closes[i - 1] - 1) * 100 for i in range(1, len(closes))]
     today = changes[-1]
     hist = changes[-21:-1]
@@ -123,7 +159,8 @@ def build(raw_dir, out_path):
     mon, yy = parse_contract(active['name'])
     ysym = yahoo_symbol(mon, yy)
     rows = load_series(os.path.join(raw_dir, 'brent_%s.json' % ysym.split('.')[0]))
-    value, prev, chg, vol, n_used = stats(rows)
+    rows, brent_dropped, brent_unfiltered = drop_bad_prints(rows)
+    value, prev, chg, vol, n_used = stats([r[-1] for r in rows])
     vol_contract = ysym
 
     if n_used < 20:
@@ -138,7 +175,8 @@ def build(raw_dir, out_path):
                 raise SystemExit('العقد الحالي عنده %d جلسة بس، ومحتاج سلسلة العقد السابق: %s'
                                  % (n_used, prev_path))
             prows = load_series(prev_path)
-            _, _, _, vol, pn = stats(prows)
+            prows = drop_bad_prints(prows)[0]
+            _, _, _, vol, pn = stats([r[-1] for r in prows])
             vol_contract = ('%s (العقد السابق — العقد الحالي عنده %d جلسة مكتملة بس)'
                             % (prev_sym, n_used))
 
@@ -146,11 +184,12 @@ def build(raw_dir, out_path):
 
     # الألومنيوم: سبوت LME، مفيش عقد
     al_rows = parse_aluminium(os.path.join(raw_dir, 'al.html'))
-    al_value, al_prev, al_chg, al_vol, al_n = stats(al_rows)
+    al_value, al_prev, al_chg, al_vol, al_n = stats([v for _, v in al_rows])
 
     # دولار/جنيه
     fx_rows = load_series(os.path.join(raw_dir, 'usdegp.json'))
-    fx_value, fx_prev, fx_chg, fx_vol, fx_n = stats(fx_rows)
+    fx_rows, fx_dropped, fx_unfiltered = drop_bad_prints(fx_rows)
+    fx_value, fx_prev, fx_chg, fx_vol, fx_n = stats([r[-1] for r in fx_rows])
 
     # الرول: نقارن العقد النشط بالمكتوب في الملف القديم
     old = None
@@ -166,9 +205,10 @@ def build(raw_dir, out_path):
                 'to': active['name'], 'date': session.isoformat(),
                 'note': 'اتغيّر العقد 5 جلسات قبل الانتهاء؛ التغير محسوب جوه العقد الجديد.'}
 
+    latest = max(rows[-1][0], al_rows[-1][0], fx_rows[-1][0])
     out = {
         'asof': dt.datetime.now().astimezone().replace(microsecond=0).isoformat(),
-        'session': session.isoformat(),
+        'session': latest.isoformat(),
         'method': METHOD,
         'sources': ("برنت: عقد ICE Brent الأمامي بالاسم — السلسلة من quote.cnbc.com (@LCO.n)، "
                     "الإغلاقات اليومية من Yahoo Finance chart API. "
@@ -193,6 +233,8 @@ def build(raw_dir, out_path):
                 'vol20_pct': None if vol is None else round(vol, 3),
                 'vol20_contract': vol_contract,
                 'alert': (vol is not None and abs(chg) > vol),
+                **({'dropped_bars': brent_dropped} if brent_dropped else {}),
+                **({'bad_prints_unfiltered': brent_unfiltered} if brent_unfiltered else {}),
                 'source': 'cnbc:@LCO.n + yahoo:%s' % ysym,
             },
             'aluminium': {
@@ -218,6 +260,8 @@ def build(raw_dir, out_path):
                 'vol20_pct': None if fx_vol is None else round(fx_vol, 3),
                 'alert': (fx_vol is not None and abs(fx_chg) > fx_vol),
                 'source': 'yahoo:EGP=X',
+                **({'dropped_bars': fx_dropped} if fx_dropped else {}),
+                **({'bad_prints_unfiltered': fx_unfiltered} if fx_unfiltered else {}),
             },
         },
         'roll': roll,
