@@ -1532,7 +1532,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  if(!x.blocked&&x.conf=='منخفضة')one+=' (الثقة منخفضة: '+x.cq.pts.slice(0,2).join('، ')+')';
  if(!x.blocked&&p&&x.g&&x.g[6]===0){const _dr=(1-D0/x.lv.lastPx)*100;why.push('تنبيه: '+(_dr>0?'السعر أقل من آخر شراء بـ '+Math.round(_dr)+'% بس':'السعر لسه فوق آخر شراء بـ '+Math.round(-_dr)+'%')+'، والحد المطلوب '+Math.round(x.lv.stepE*100)+'% — تنبيه مش مانع')}
  why.unshift(one);
- why.push(`فني ${f1(x.F)} · مالي ${f1(x.G)} · ${isN(x.H)?'جاذبية السعر '+f1(x.H):'تقييم ناقص (صفر)'} · أمان ${f1(x.I)} → إجمالي ${f1(isN(x.Jr)?x.Jr:J)}${(isN(x.J)&&isN(x.Jr)&&Math.abs(x.J-x.Jr)>0.05)?' · المكوّن الناقص محسوب صفر':''}`);
+ why.push(`فني ${f1(x.F)} · مالي ${f1(x.G)} · ${isN(x.H)?'جاذبية السعر '+f1(x.H):'تقييم ناقص (صفر)'} · أمان ${f1(x.I)} → إجمالي ${f1(isN(x.Jr)?x.Jr:J)}${(isN(x.J)&&isN(x.Jr)&&Math.abs(x.J-x.Jr)>0.05)?' · مكون ناقص':''}`);
  if(x.est)why.push('تنبيه: يعتمد على مدخل تقديري ('+x.est+')');
  const risk=x.blocked?x.blk.join('، '):(x.rl&&!p?('ممنوع الدخول الجديد في نفس شهر البيع (اتباع '+DMY(x.rl.date)+') — يتأهل من '+x.rl.unlockLabel):(x.val&&x.val.AN?'مصادر القيمة العادلة متباعدة، لا تعتمد على الرقم وحده':(x.FO||'')));
  const gd=[],bd=[];if(isN(x.F)){if(x.F>=70)gd.push('أداء فني جيد');else if(x.F<45)bd.push('أداء فني ضعيف')}
@@ -2655,7 +2655,7 @@ function addZone(tk,ctx){
    ATR فضل بس في هامش تأكيد الكسر. الدالة دي هي المصدر الوحيد لمرجع الضجيج. */
 function rrShow(tk){const x=getRC()[tk]||{},lv=x.lv||{},pr=px(tk),nzP=noisePct(tk),atrP=(nzP!=null&&nzP>0)?nzP:atrPct(tk),atr=pr*((atrP>0)?atrP:2)/100;
  if(!isN(lv.TS)||!(lv.TS>0)||!isN(lv.RR)||!(lv.RR>0))return {ok:false,why:'nostop',txt:'—',full:'غير متاح',note:'لا وقف صفقة مؤكد، فلا يمكن حساب العائد مقابل المخاطرة'};
- if((pr-lv.TS)<0.5*atr)return {ok:false,why:'near',txt:'غير متاح',full:'غير متاح — الوقف أقرب من ضجيج اليوم',
+ if((pr-lv.TS)<0.5*atr)return {ok:false,why:'near',txt:'غير متاح',full:'الوقف أقرب من نص ATR',
   note:'السعر واقف على الدعم، فالوقف أقرب من نصف المدى اليومي الوسيط لآخر 60 جلسة ('+fmt(pr-lv.TS,2)+' ج.م مقابل '+fmt(0.5*atr,2)+'): النسبة مش معروضة لأنها مش مكافأة/مخاطرة حقيقية، والشرط الخامس بيتحسب على الأرقام الفعلية.'};
  return {ok:true,why:'ok',txt:fmt(lv.RR,1),full:fmt(lv.RR,2),note:''}}
 function addZoneRC(tk){const x=getRC()[tk]||{};return addZone(tk,{atr:atrPct(tk),target:x.target,res:x.plan&&x.plan.res,resN:x.plan&&x.plan.resN})}
@@ -4633,7 +4633,7 @@ function reinfRank(){const out=[];owned().forEach(t=>{const rg=reinfConds(t);if(
  return out}
 function reinfPick(){return reinfRank()[0]||null}
 function entryNames(r){const P=CF.P,fm=v=>fmt(v,2),min=P.minTrade;return {1:'السعر تحت حد نطاق التوقيت (الدعم اللي تحت الأول)',2:'جودة السهم (مخاطر/مالية/سيولة)',3:'السعر جوه نطاق التوقيت (الدعم الأول)',4:'السعر تحت القيمة العادلة المرجّحة',5:(r.TS==null?'العائد مقابل المخاطرة: مفيش وقف صفقة مؤكد':(()=>{const P0=(isN(r.AP)&&isN(r.RR)&&r.RR>0)?(r.AP+r.RR*r.TS)/(1+r.RR):null,atrP=(r.tc&&isN(r.tc.atrp)&&r.tc.atrp>0)?r.tc.atrp*100:null,atr=P0?P0*((atrP>0)?atrP:2)/100:null;
-  if(P0&&atr&&(P0-r.TS)<0.5*atr)return 'العائد مقابل المخاطرة: الوقف أقرب من نص ATR يومي فالنسبة مش معروضة (المستهدف '+fm(r.AP)+' والوقف '+fm(r.TS)+' والحد المطلوب '+r.rrE.toFixed(1)+')';
+  if(P0&&atr&&(P0-r.TS)<0.5*atr)return 'الوقف أقرب من نص ATR — النسبة مش معروضة ومش بتتحسب لا نجاح ولا فشل (المستهدف '+fm(r.AP)+' والوقف '+fm(r.TS)+' والحد المطلوب '+r.rrE.toFixed(1)+')';
   return 'العائد مقابل المخاطرة '+r.RR.toFixed(2)+' والحد المطلوب '+r.rrE.toFixed(1)+' (المستهدف '+fm(r.AP)+' والوقف '+fm(r.TS)+')'})()),6:'النزول عن آخر شراء بالنسبة المطلوبة',7:'عدد الدفعات تحت الحد الأقصى',8:'وزن السهم تحت سقفه',9:'وزن القطاع تحت سقفه',10:('الكاش المتاح '+fm(r.CO)+' ج.م والحد الأدنى للصفقة '+fm(min)+' ج.م'),11:'مفيش توزيع نقدي قريب',12:'حجم الدخول فوق الحد الأدنى للصفقة'};}
 function entryConds(tk){const x=getRC()[tk],r=x&&x.lv;if(!x||!r||!x.g)return {ok:false,conds:[],failed:[],unknown:true};
  const names=entryNames(r);
@@ -4665,6 +4665,7 @@ function bandCard(tk){const x=getRC()[tk];if(!x)return '';const pr=x.lv.D,b=x.ba
  ${row('نطاق التوقيت',t,(t?('من '+fmtP(b.lo)+' لـ '+fmtP(b.hi)):''),tTxt)}
  ${row('نطاق القيمة',v,(v?('من '+fmtP(FVL*CF.vLow)+' لـ '+fmtP(FVL)):''),vTxt)}
  ${(x.val&&isN(x.val.AM)&&x.val.AM>=CF.blendDiv&&isN(x.val.AI))?`<div class="mut" style="font-size:10.5px;margin-top:2px">القيمة متفاوتة: من ${fmtP(Math.min(...[x.val.AH,x.val.AI,x.val.AJ].filter(isN)))} إلى ${fmtP(Math.max(...[x.val.AH,x.val.AI,x.val.AJ].filter(isN)))}</div>`:''}
+ ${(!isN(x.H))?'<div style="margin:2px 0 4px"><span class="chip" style="background:var(--am);color:#fff;font-size:10px;padding:0 8px">مكون ناقص</span> <span class="mut" style="font-size:10.5px">التقييم مش محسوب، فالدرجة أقل من حقيقتها بمكوّن كامل</span></div>':''}
  <div class="mut" style="font-size:10.5px;margin-top:6px">النطاقين للعرض بس — الدخول لسه محتاج الدرجة وشرط العائد/المخاطرة. القرب من حد مش إذن شراء.</div></div>`;
 }
 /* سطر واحد: مقفول بسبب كذا — يفتح لو كذا. (النصف الأول موجود في why؛ ده بيضيف الرقم اللي بيفتح) */
