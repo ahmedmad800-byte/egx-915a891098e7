@@ -435,6 +435,8 @@ const CF={supT:{JUFO:[20.58,4],MFPC:[34.84,4],TMGH:[74.7,8],MCQE:[166.7,5],CPCI:
  estList:{SAUD:'ربحية السهم المنشورة للبنك 2025 = 4.78 (بعد حصة العاملين). أرباح 9ش-26 ≈ 9ش-25 فالرقم يقارب آخر 12 شهرًا، لم تُراجع صفوف 9 أشهر',CLHO:'منشورة عبر مباشر (آخر 12 شهرًا)، لم تُراجع على القوائم الأصلية؛ إفصاح 9 أشهر متأخر',ORWE:'محسوبة: 9ش-26 منشور (2,711.75م بعد الأقلية) + Q4-25 مشتق (سنوي 2025 − 9ش-25)',LCSW:'محسوبة: 9ش-26 منشور من الشركة + Q4-25 منشور (1.5م)، مجموع أجزاء منشورة',AMIA:'محسوبة: 9ش-26 منشور (631.4م مجمع) + Q4-25 مشتق (سنوي 2025 − 9ش-25)',MILS:'محسوبة: ربح السنة المالية يونيو-26 من محضر الجمعية (49.67م) + ربع أول 26/27 (16.9م) − ربع أول 25/26 (6.7م). مصدر آخر يذكر 52.27م (يعطي 5.84)',ORAS:'محسوبة: 9ش-26 منشور 218.0م$ + Q4-25 منشور 61.5م$ (بيان الشركة)، تحويل بسعر 53.87 للجنيه، على 207.4م سهم بعد الدمج (أرباح OCI غير مضمّنة)',RACC:'محسوبة: 9ش-26 منشور من الشركة + Q4-25 مشتق (2025: 323.9م − 9ش-25: 223.4م)',VLMRA:'محسوبة: 9ش-26 منشور من الشركة 88.4م$ + Q4-25 مشتق، سعر صرف 53.87، 1183م سهم',BONY:'محسوبة: ربحية تشغيلية 9ش-26 منشورة 219م سنوية تقديرية (×4/3)، 2025 يتضمن أرباحًا استثنائية'},
  ext:{ADIB:[39.16,46.6],JUFO:[27.1,28],MFPC:[54.51,43],POUL:[7.51,null],ORWE:[30.85,33.5],TMGH:[92.23,130],AMOC:[15.14,15.14],EFIH:[26.51,26.65],EGAL:[345.39,343.84],ETEL:[136.65,135.61],MCQE:[182.07,182.05],MPCI:[263.89,272.17],ORAS:[1126,1040],RMDA:[5.47,5.35],SWDY:[122.79,121.57],ARCC:[78.49,70],CPCI:[548.02,574.4],EFID:[24.29,25.7],OLFI:[27.76,23.5],ISPH:[18.79,null],CLHO:[11.6,null]},
  blendOn:1,blendDiv:.4,manualOn:1,coe:.25,vLow:.8,vHigh:1.25,wt:[30,30,20,20],
+/* قرار 15 ديسمبر 2026: ميكانيكا القيمة المتفاوتة — الرقمين دول مقفولين (fvTierOn=0) لحد اعتماد أحمد. */
+fvSpreadMax:.40,fvMos:.15,fvTierOn:0,
  P:{zone:.015,watch:.04,minRR:2,step:.04,maxTr:4,reserve:0,secCap:.4,r1:.4,r2:.3,r3:.3,mos:.1,smallBand:.1,entrySmall:.5,midSize:.7,t1:.1,trim:.33,mStep:1.5,mRR:.5,mSize:.6,divDays:7,gHi:.2,gMid:.05,peA:.7,peB:1,peC:1.3,deA:.3,deB:.6,deC:1,roeHi:.2,roeMid:.15,roeLo:.1,nplA:.03,nplB:.05,nplC:.08,finStrong:70,finMid:45,wFin:50,wTrend:35,wLiq:15,strStrong:70,strMid:45,liqA:5e6,liqB:1e6,liqC:25e4,ladder:3,autoSup:.2,recBuy:65,recReduce:45,recSell:30,recPartial:.1,boost:.05,riskFloor:25,confMin:50,priceLag:3,stockCap:.35,swGap:10,swMin:.05}};
 
 /* العمولة وأقل صفقة: مافيش أرقام حرفية قديمة في CF.P — بتتحسب من الإعدادات هنا وفي applyInp(). */
@@ -880,9 +882,17 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const AR=(AN>0&&AO>AN&&AP>AO)?1:0,lvSrc=AR==0?'ناقصة':(Qm>0&&Rm>0&&Sm>0)?'يدوية':(Qm==0&&Rm==0&&Sm==0)?'تلقائية':'مختلطة';
   const word=tc?tc.word:null,trS={'صاعد قوي':100,'صاعد':75,'محايد':50,'هابط':25,'هابط قوي':0}[word],dn=(mk.down==1||word=='هابط قوي')?1:0;
   const stepE=P.step*(dn?P.mStep:1),rrE=P.minRR,BB=portTotal>0?Lmv/portTotal:0,BC=secVal[m.sector]||0,BD=portTotal>0?BC/portTotal:0;
-  const plan0=(tc&&D>0)?planCalc(t,D,AN,AO,AP,hi42,tc):null,TS=(plan0&&isN(plan0.stop)&&plan0.stop>0)?plan0.stop:null;
-  // وقف الصفقة الفعلي: للمركز المملوك الوقف الفعال (أقوى دعم في آخر 6 شهور = 126 جلسة)، ولغير المملوك وقف الخطة. الدعم المحوري AN مستوى منفصل ولا يحل محل الوقف.
-  const TSe=p?(()=>{let v=null;try{v=stopCalc(t,plan0).v}catch(e){}const so=storedStop(t);return isN(so)&&(!isN(v)||so>v)?so:v})():TS;
+  const plan0=(tc&&D>0)?planCalc(t,D,AN,AO,AP,hi42,tc):null;
+  /* قرار 15 ديسمبر 2026 (أحمد): وقف واحد لكل سهم — نفس الرقم في الكارت وفي حساب العائد/المخاطرة.
+     الرقم المعتمد هو وقف القاعدة: أقوى دعم في آخر 126 جلسة، ولو مفيش دعم تحت السعر بيرجع لأدنى إغلاق
+     في 126 جلسة (وقف احتياطي). ده تنبيه كسر دعم ومش أمر بيع — مفيش بيع تلقائي (قرار 5 ديسمبر 2026). */
+  const _SC=(()=>{try{return stopCalc(t,plan0)}catch(e){return null}})();
+  const TS0=(_SC&&isN(_SC.v)&&_SC.v>0&&D>_SC.v)?_SC.v:null;
+  const TSe=p?(()=>{const so=storedStop(t);return isN(so)&&(!isN(TS0)||so>TS0)?so:TS0})():TS0;
+  const TS=TSe;
+  /* حارس العرض (15 ديسمبر 2026): وقف أقرب من نص ضجيج اليوم بيطلع عائد/مخاطرة رقم بلا معنى (PHDC 156).
+     الحساب بيفضل زي ما هو، لكن الرقم المعروض بيتشال والبوابة بتفضل معلقة زي g[5]. */
+  const _nzP=noisePct(t),_nzPct=(_nzP!=null&&_nzP>0)?_nzP:(atrPct(t)||2),_tooClose=(TS!=null&&D>TS&&(D-TS)<0.5*(D*_nzPct/100));
   const RR=(AR==1&&TS!=null&&D>TS&&AP>D)?(AP-D)/(D-TS):0,RRnet=(AR==1&&TS!=null&&D>TS&&AP>D)?((AP-D)-D*(P.feeE+P.feeSE))/((D-TS)+D*(P.feeE+P.feeSE)):0;
   const netPL=Q>0?((Q*D-(P.feeFixS+P.feeSE*Q*D))-K)/K:null;
   const BI=sectorPE(m.sector)||0,gIn=m.gr!=null?m.gr:(isN(azs[t])?azs[t]*2:null),epsIn=(function(){const _e=epsTTM(t);return (_e&&_e.v!=null)?_e.v:null})(),deIn=m.de!=null?m.de:(fin[t]&&isN(fin[t].de)?fin[t].de:null),roeIn=m.roe!=null?m.roe:(fin[t]&&isN(fin[t].roe)?fin[t].roe:null),nplIn=m.npl==null?null:m.npl,ocf=m.cfo||'';
@@ -902,7 +912,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   // سلم الدخول
   const V=m.cap>0?m.cap:0,CL=V>0?V*portTotal:0,CM=Math.max(0,CL-Lmv),CN=Math.max(0,P.secCap*portTotal-BC),CO=Math.max(0,cashFree-P.reserve*portTotal);
   const CH=(Q>0&&TSe!=null)?Q*Math.max(0,D-TSe)+P.feeFixS+P.feeSE*Q*TSe:0;
-  rows[t]={t,TS,TSe,plan0,RRnet,bank,Q,J,K,Lmv,Mn,lastPx,AN,AO,AP,AR,lvSrc,word,trS,dn,stepE,rrE,BB,BC,BD,RR,netPL,BJ,BI,BQ,BR,BS,BV,BW,flag,posUse:AU,CD,V,CM,CN,CO,CH,D,hi42,lo42,Mkt:mk};
+  rows[t]={t,TS,TSe,plan0,RRnet,tooClose:_tooClose,bank,Q,J,K,Lmv,Mn,lastPx,AN,AO,AP,AR,lvSrc,word,trS,dn,stepE,rrE,BB,BC,BD,RR,netPL,BJ,BI,BQ,BR,BS,BV,BW,flag,posUse:AU,CD,V,CM,CN,CO,CH,D,hi42,lo42,Mkt:mk};
  });
  tk.forEach(t=>{const r=rows[t],v=val[t],f=fin[t],s=ST[t],tc=s.tc,D=r.D,m=META[t];
   const Prr=(r.AR==1&&r.TS!=null)?(r.AP+r.rrE*r.TS)/(1+r.rrE):0,CQ=(r.Q>0&&r.Mn>0&&r.lastPx>0)?r.lastPx*(1-r.stepE):1e6;
@@ -920,7 +930,14 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const f3=DM,f2=DJ+((DM==0&&DJ>0)?DN:0),f1=DG+((DM==0&&DJ==0&&DG>0)?DN:0),DR=f1+f2+f3;
   const EC=f1>0?f1:f2>0?f2:f3,ED=(EC>0&&D>0)?(()=>{const k=Math.floor((EC-P.feeFix)/(D*(1+P.feeE)));return (k*D<P.minTrade&&(k+1)*D*(1+P.feeE)+P.feeFix<=Math.min(r.CO,CW))?k+1:k})():0;
   const EL=r.Q>0?(r.netPL>=P.t1?1:0):0,EM=(r.Q>0&&r.AR==1)?((D>=r.AP*(1-P.zone)&&r.netPL>0)?1:0):0,EN=r.Q>0?Math.floor(r.Q*P.trim):0,EO=EN*D,EP=(EN>0&&EO>=P.minTrade)?1:0;
-  const g=[];g[1]=r.AR==0?2:(D>=r.AN?1:0);g[2]=r.flag=='نعم'?0:(r.BQ<2?2:(r.BW=='ضعيف'?0:1));g[3]=r.AR==0?2:(D<=r.AO*(1+P.zone)?1:0);g[4]=r.BJ<=0?2:(D>r.BJ?0:1);g[5]=(r.AR==0||r.TS==null||(()=>{/* قرار 13 ديسمبر 2026: كان noisePct(tk) وatrPct(tk) وtk هنا مصفوفة الرموز مش السهم،
+  /* قرار 15 ديسمبر 2026 (أحمد): بوابة الدخول بتقرا سلم المستويات (الدعم الأول واللي تحته) بدل نطاق 42 جلسة.
+     نطاق التوقيت = من الدعم اللي تحت الدعم الأول لحد الدعم الأول × (1+zone) — «من دعم لدعم».
+     لو السلم فاضي (السعر تحت كل الدعوم) بيرجع للدعم المحوري القديم، والنتيجة وقتها منع زي الأول. */
+  const _LDS=(r.plan0&&r.plan0.lad&&r.plan0.lad.S)?r.plan0.lad.S.slice().sort((a,b)=>b.lv-a.lv):[];
+  const _LV0=(_LDS.length&&isN(_LDS[0].lv)&&_LDS[0].lv>0)?_LDS[0].lv:null,_LV1=(_LDS.length>1&&isN(_LDS[1].lv)&&_LDS[1].lv>0)?_LDS[1].lv:null;
+  const BHI=(_LV0>0)?_LV0*(1+P.zone):((r.AO>0)?r.AO*(1+P.zone):null);
+  const BLO=(_LV1>0)?_LV1:((_LV0>0)?_LV0*(1-2*P.zone):((r.AN>0)?r.AN:null));
+  const g=[];g[1]=r.AR==0?2:(BLO>0?((D>=BLO*(1-1e-9))?1:0):2);g[2]=r.flag=='نعم'?0:(r.BQ<2?2:(r.BW=='ضعيف'?0:1));g[3]=r.AR==0?2:(BHI>0?((D<=BHI*(1+1e-9))?1:0):2);g[4]=r.BJ<=0?2:(D>r.BJ?0:1);g[5]=(r.AR==0||r.TS==null||(()=>{/* قرار 13 ديسمبر 2026: كان noisePct(tk) وatrPct(tk) وtk هنا مصفوفة الرموز مش السهم،
    فالاتنين بيرجعوا null والشرط بيتقاس على 2% ثابتة دايمًا. الصح السهم t. */const _nz=noisePct(t),_pct=(_nz!=null&&_nz>0)?_nz:(atrPct(t)||2);return (D-r.TS)<0.5*(D*_pct/100)})())?2:(r.RR>=r.rrE?1:0);
   g[6]=(r.Q<=0||r.Mn==0||r.lastPx<=0)?1:(((r.lastPx-D)/r.lastPx>=r.stepE)?1:0);g[7]=r.Q<=0?1:(r.Mn<P.maxTr?1:0);g[8]=r.V<=0?2:(r.CM>=P.minTrade?1:0);g[9]=r.CN>=P.minTrade?1:0;
   g[10]=r.V<=0?2:(r.CO<P.minTrade?0:(CW<P.minTrade?1:(DR>0?1:0)));g[11]=(r.CD>0&&(r.CD-TODAY.getTime())/864e5<=P.divDays)?0:1;g[12]=r.V<=0?2:(r.AR==0?2:(CW>=P.minTrade?1:0));
@@ -932,7 +949,17 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   else if(hard){if(hardCnt==1&&g[10]===0&&r.CO<P.minTrade)FO='ينتظر كاشاً كافياً';else if(hardCnt==1&&g[10]===0)FO=r.Q>0?'حجم التعزيز المقترح أقل من الحد الأدنى':'حجم الشراء المقترح أقل من الحد الأدنى';else if(hardCnt==1&&g[11]===0)FO='انتظر ما بعد الحدث';else FO=r.Q>0?'احتفاظ — التعزيز ممنوع':'لا تدخل — ممنوع'}
   else FO=r.Q>0?'احتفاظ — أمر معلق مقترح':'راقب — أمر معلق مقترح';
   // التوصية
-  const F=tc&&tc.ok?tc.score:null,G=f.ok?f.score:null,H=v.O,I=v.Y;
+  /* القيمة المتفاوتة (قرار 15 ديسمبر 2026 — مبنية ومقفولة):
+     لو التباعد أكبر من fvSpreadMax: الأساس = أقل قيمة عادلة سليمة (مش المتوسط)، والأعلى = أعلى قيمة.
+     تحت الأساس×(1−هامش الأمان) ⇒ دفعة أولى · بين الأساس والأعلى ⇒ مراقبة فقط · فوق الأعلى ⇒ ممنوع.
+     ولما تتقفل، مكوّن السعر بيتقاس على الأساس بدل المتوسط (خصم في ركن القيمة بدل إلغاء القرار).
+     وهي مقفولة (fvTierOn=0) كل ده مش شغّال والسلوك زي 15 ديسمبر بالحرف. */
+  const _fvN=[v.AH,v.AI,v.AJ].filter(isN),_fvSpread=(_fvN.length>=2&&isN(v.L)&&v.L>0)?((Math.max(..._fvN)-Math.min(..._fvN))/v.L):null;
+  const _fvOn=!!(CF.P.fvTierOn==1&&_fvSpread!=null&&_fvSpread>CF.P.fvSpreadMax);
+  const _fvBase=_fvOn?Math.min(..._fvN):null,_fvHigh=_fvOn?Math.max(..._fvN):null;
+  const _fvTier=_fvOn?((D<=_fvBase*(1-CF.P.fvMos))?'buy_small':(D<=_fvHigh?'watch':'block')):null;
+  const _HO=_fvOn?100*clamp01((D-_fvBase*CF.vHigh)/(_fvBase*CF.vLow-_fvBase*CF.vHigh)):v.O;
+  const F=tc&&tc.ok?tc.score:null,G=f.ok?f.score:null,H=_HO,I=v.Y;
   /* قرار 13 ديسمبر 2026: المقام دايمًا مجموع الأوزان الأربعة (100)، والمكوّن الغائب بياخد صفر.
      قبل كده كان الغائب بيتشال من المقام (80 بدل 100) فالدرجة بتترفع لما البيانات تنقص —
      نفس المبدأ المكتوب في الدرجة المالية: غياب بند ضعيف مابقاش بيرفع درجة أحد. */
@@ -970,7 +997,9 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
      الناقصة، فسهم بلا كاش كافٍ كان يطلع «شراء» وفوقه «حجم الشراء المقترح أقل من الحد الأدنى». */
   const FX=(m.sector&&r.AR==1&&D>0&&g[1]!==0&&g[2]!==0&&g[7]!==0&&g[8]!==0&&g[9]!==0&&g[10]!==0&&g[11]!==0&&g[12]!==0&&v.Z==1&&isN(Jr)&&Jr>=P.recBuy&&!_degBlock)?1:0;
   const GA=FX?((g[3]===1&&g[4]===1&&g[5]===1&&g[6]===1)?'شراء الآن':'أمر معلق'):'';
-  const AV=(CF.manualOn==1&&v.AN)?1:0;
+  /* لما ميكانيكا القيمة المتفاوتة تشتغل، التباعد مايلغيش القرار — بيتحوّل لخصم في مكوّن السعر + بوابة دفع.
+     وهي مقفولة: AV زي ما كان بالحرف. */
+  const AV=(CF.manualOn==1&&v.AN&&!_fvOn)?1:0;
   // إدارة المركز منفصلة عن بوابة الدخول: نقص أو قدم البيانات يمنع الدخول والتعزيز فقط، ولا يخفي بيع/تقليل/احتفاظ لسهم مملوك طالما الدرجة المركبة محسوبة.
   if(blocked&&(r.Q<=0||!isN(Jr)))dec='معلق: راجع البيانات';
   else if(r.Q>0){const fbrk=(()=>{try{const f=addFund(t);return !!(f.state==='failed'&&f.breaks&&f.breaks.length)}catch(e){return false}})();
@@ -980,7 +1009,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
    else if(frev)dec='مراجعة';
    else if(Jr<P.recReduce)dec='مراجعة';
    else if((()=>{if(blocked)return false;const az=addZone(t,{atr:atrPct(t),target:(isN(v.L)?v.L:r.AP)});r.rein=az;return !!az.ok})())dec='تعزيز';else dec='احتفاظ'}
-  else dec=(Jr>=P.recBuy&&GA=='شراء الآن'&&AV!=1&&!mg&&!evNeg&&!f.part&&!_degBlock)?(isN(H)?'شراء':VALREVIEW):'انتظار';
+  else dec=(Jr>=P.recBuy&&GA=='شراء الآن'&&AV!=1&&!mg&&!evNeg&&!f.part&&!_degBlock&&(!_fvOn||_fvTier==='buy_small'))?(isN(H)?'شراء':VALREVIEW):'انتظار';
   const cq=(()=>{let q=0;const pts=[];if(f.ok){q+=f.part?Math.round(25*f.comp/100)-3:25;if(f.part)pts.push('القوائم المالية جزئية ('+f.comp+'% من الأوزان) والدرجة المالية محسوبة من المتاح')}else pts.push('القوائم المالية ناقصة');
    if(priceAge<=P.priceLag){q+=20}else pts.push('الأسعار قديمة');
    if(tc&&tc.ok){q+=10+10*Math.min(1,tc.cnt/400)}else pts.push('تاريخ الأسعار غير كافٍ');
@@ -1017,7 +1046,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const pl=(r.Q>0&&r.J>0)?D/r.J-1:null;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
   const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
-  out[t]={rl:_rl,degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,Jr,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
+  out[t]={band:{lo:BLO,hi:BHI,s0:_LV0,s1:_LV1},fvTier:_fvTier,fvBase:_fvBase,fvHigh:_fvHigh,fvSpread:_fvSpread,tooClose:!!r.tooClose,rl:_rl,degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,Jr,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.L)?v.L:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
  });
  out._mk=mk;out._portTotal=portTotal;return out;
 }
@@ -1426,11 +1455,13 @@ function stressDetail(){const lv=stressLv(),pc=lv.includes(10)?10:lv[0],st=stres
 function stress(pc){let loss=0;const rows=[];const T=totals();owned().forEach(t=>{const p=position(t),b=betaH(t),bt=b.used!=null?b.used:null,l=bt!=null?p.mv*Math.max(bt,0)*pc/100:0;loss+=l;rows.push({t,mv:p.mv,beta:bt,src:b.src,loss:l,w:p.mv/wBase(T),atr:ST[t].atr})});
  rows.forEach(r=>{r.share=loss>0?r.loss/loss:0;r.risk=r.w*(r.beta||0)});return {loss,pctOfPortfolio:loss/wBase(T)*100,rows}}
 /* الدرجة والإشارة */
-const score=s=>s.total!=null?Math.round(s.total):Math.round(.3*s.tech+.3*s.fin+.2*s.pa+.2*s.safe);
+/* قرار 15 ديسمبر 2026 (أحمد): الرقم اللي بيتعرض هو رقم القرار — المكوّن الغائب محسوب صفر —
+   مش الرقم المطبَّع الأعلى. المصدر RC المخزّن (مش getRC) عشان مفيش استدعاء متداخل. */
+const score=s=>{if(!s)return null;try{const _c=(typeof RC!=='undefined'&&RC&&s.tk&&RC[s.tk]&&isN(RC[s.tk].Jr))?RC[s.tk].Jr:null;if(_c!=null)return Math.round(_c)}catch(e){}return s.total!=null?Math.round(s.total):Math.round(.3*s.tech+.3*s.fin+.2*s.pa+.2*s.safe)};
 /* قرار أحمد 14 ديسمبر 2026: رقمين بقصد — jDisp للعرض (تطبيع على الأوزان المتاحة)، jKey للترتيب
    (المكوّن الغائب صفر من 100) عشان السهم ناقص التقييم ماياخدش أفضلية من التطبيع. */
 const jKey=t=>{const x=getRC()[t];return (x&&isN(x.Jr))?x.Jr:score(ST[t])};
-const jDisp=t=>{const x=getRC()[t];return (x&&isN(x.J))?x.J:score(ST[t])};
+const jDisp=t=>{const x=getRC()[t];return (x&&isN(x.Jr))?x.Jr:score(ST[t])};
 /* قرار أحمد 14 ديسمبر 2026: كلمة «تقييم ناقص» تفضل جنب أي رقم معروض لسهم ناقص التقييم. */
 const valTag=t=>{const x=getRC()[t];return (x&&!isN(x.H))?' <span class="chip" style="background:var(--am);color:#fff;font-size:9px;padding:1px 5px;vertical-align:middle">تقييم ناقص</span>':''};
 function syncST(){const R=getRC();RAW.forEach(r=>{const t=r[0],s=ST[t],x=R[t];if(!x)return;
@@ -1501,7 +1532,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  if(!x.blocked&&x.conf=='منخفضة')one+=' (الثقة منخفضة: '+x.cq.pts.slice(0,2).join('، ')+')';
  if(!x.blocked&&p&&x.g&&x.g[6]===0){const _dr=(1-D0/x.lv.lastPx)*100;why.push('تنبيه: '+(_dr>0?'السعر أقل من آخر شراء بـ '+Math.round(_dr)+'% بس':'السعر لسه فوق آخر شراء بـ '+Math.round(-_dr)+'%')+'، والحد المطلوب '+Math.round(x.lv.stepE*100)+'% — تنبيه مش مانع')}
  why.unshift(one);
- why.push(`فني ${f1(x.F)} · مالي ${f1(x.G)} · ${isN(x.H)?'جاذبية السعر '+f1(x.H):'تقييم ناقص'} · أمان ${f1(x.I)} → إجمالي ${f1(J)}`);
+ why.push(`فني ${f1(x.F)} · مالي ${f1(x.G)} · ${isN(x.H)?'جاذبية السعر '+f1(x.H):'تقييم ناقص (صفر)'} · أمان ${f1(x.I)} → إجمالي ${f1(isN(x.Jr)?x.Jr:J)}${(isN(x.J)&&isN(x.Jr)&&Math.abs(x.J-x.Jr)>0.05)?' · المكوّن الناقص محسوب صفر':''}`);
  if(x.est)why.push('تنبيه: يعتمد على مدخل تقديري ('+x.est+')');
  const risk=x.blocked?x.blk.join('، '):(x.rl&&!p?('ممنوع الدخول الجديد في نفس شهر البيع (اتباع '+DMY(x.rl.date)+') — يتأهل من '+x.rl.unlockLabel):(x.val&&x.val.AN?'مصادر القيمة العادلة متباعدة، لا تعتمد على الرقم وحده':(x.FO||'')));
  const gd=[],bd=[];if(isN(x.F)){if(x.F>=70)gd.push('أداء فني جيد');else if(x.F<45)bd.push('أداء فني ضعيف')}
@@ -4590,10 +4621,57 @@ function entryConds(tk){const x=getRC()[tk],r=x&&x.lv;if(!x||!r||!x.g)return {ok
  return {ok:out.every(c=>c.state==='met'),conds:out,failed:out.filter(c=>c.state==='failed').map(c=>c.name),unknown:out.some(c=>c.state==='unknown')}}
 function condsLine(tk){const p0=position(tk);const c=p0?reinfConds(tk):entryConds(tk);if(!c.conds.length)return '';
  const cB=c.conds.filter(z=>!z.shadow),n=cB.filter(z=>z.state==='met').length;return (p0?'شروط التعزيز ':'شروط الدخول ')+n+' من '+cB.length}
+
+/* ===== نطاق الاهتمام (قرار أحمد 15 ديسمبر 2026) — عرض فقط، ما بيفتحش شراء لوحده =====
+   نطاق التوقيت = [الدعم اللي تحت الدعم الأول … الدعم الأول × (1+zone)] — «من دعم لدعم».
+   نطاق القيمة = [0.8 × القيمة العادلة … القيمة العادلة] (0.8 هو خط الشراء اللي بياخد عليه مكوّن السعر 100).
+   الحالة: جوه / قريب (جوّه 5% من حد) / بعيد. الحالة لوحدها مش إذن دخول. */
+function _bState(pr,lo,hi){if(!isN(lo)||!isN(hi)||hi<=0||lo<=0||hi<lo)return null;
+ const inside=pr>=lo&&pr<=hi,far=inside?0:(pr<lo?(lo-pr)/lo:(pr-hi)/hi);
+ return {inside,near:!inside&&far<=0.05,d:far*100,word:inside?'جوه':(far<=0.05?'قريب':'بعيد')};}
+function bandCard(tk){const x=getRC()[tk];if(!x)return '';const pr=x.lv.D,b=x.band||{},FVL=(x.val&&isN(x.val.L)&&x.val.L>0)?x.val.L:null;
+ const t=_bState(pr,b.lo,b.hi),v=FVL?_bState(pr,FVL*CF.vLow,FVL):null;
+ const col=z=>z?(!z.inside?(z.near?'var(--am)':'var(--mut)'):'var(--g)'):'var(--mut)';
+ const fmtD=z=>z?(z.inside?'داخل النطاق':(z.d>0?('أعلى بـ '+fmt(z.d,1)+'%'):('تحت النطاق بـ '+fmt(-z.d,1)+'%'))):'';
+ const row=(lab,z,rng,txt)=>`<div class="row" style="border:0;padding:4px 0;align-items:flex-start"><div class="grow"><div style="font-size:12px"><b>${lab}</b> <span class="mut">${rng}</span></div><div class="mut" style="font-size:10.5px">${txt||''}</div></div><span class="chip" style="background:${col(z)};color:#fff;font-size:10px;min-width:52px;text-align:center">${z?z.word:'—'}</span></div>`;
+ const tTxt=t?(L(fmtD(t))+' · السعر '+fmtP(pr)):'السلم مش فيه دعمين تحت السعر، فالنطاق مش محسوب';
+ const vTxt=v?L(fmtD(v)):'مفيش قيمة عادلة معتمدة، فنطاق القيمة مش موجود';
+ return `<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:2px 0 8px">
+ <div class="h" style="font-size:12.5px;margin:0 0 2px">نطاق الاهتمام</div>
+ ${row('نطاق التوقيت',t,(t?('من '+fmtP(b.lo)+' لـ '+fmtP(b.hi)):''),tTxt)}
+ ${row('نطاق القيمة',v,(v?('من '+fmtP(FVL*CF.vLow)+' لـ '+fmtP(FVL)):''),vTxt)}
+ ${(x.val&&isN(x.val.AM)&&x.val.AM>=CF.blendDiv&&isN(x.val.AI))?`<div class="mut" style="font-size:10.5px;margin-top:2px">القيمة متفاوتة: من ${fmtP(Math.min(...[x.val.AH,x.val.AI,x.val.AJ].filter(isN)))} إلى ${fmtP(Math.max(...[x.val.AH,x.val.AI,x.val.AJ].filter(isN)))}</div>`:''}
+ <div class="mut" style="font-size:10.5px;margin-top:6px">النطاقين للعرض بس — الدخول لسه محتاج الدرجة وشرط العائد/المخاطرة. القرب من حد مش إذن شراء.</div></div>`;
+}
+/* سطر واحد: مقفول بسبب كذا — يفتح لو كذا. (النصف الأول موجود في why؛ ده بيضيف الرقم اللي بيفتح) */
+function openLine(tk){const x=getRC()[tk];if(!x)return '';const P=CF.P,p=position(tk),pr=x.lv.D,J=x.Jr,why=[],op=[];
+ if(p){const az=x.rein;
+  if(az&&az.state==='review'){why.push('التعزيز وقف عند منطقة الدعم القوي');op.push('دعم قوي جديد يتكوّن')}
+  else if(az&&az.state==='above'){why.push('السعر لسه مش أقل من متوسط التكلفة بـ '+Math.round(P.boost)+'%');op.push('السعر ينزل لـ '+fmtP((az.avg||x.lv.J)*(1-P.boost/100)))}
+  else if(!az||!az.ok){why.push('شروط التعزيز مش مكتملة');op.push('السعر يدخل منطقة التعزيز والأساسيات تفضل سليمة')}}
+ else{
+  const b=x.band||{},above=isN(b.hi)&&pr>b.hi,below=isN(b.lo)&&pr<b.lo;
+  const rrFail=!!(x.g&&x.g[5]===0&&isN(x.lv.TS)&&isN(x.lv.AP)&&x.lv.AP>pr);
+  const rrNeed=rrFail?((x.lv.AP+P.minRR*x.lv.TS)/(1+P.minRR)):null;
+  if(!isN(J)||J<P.recBuy){why.push('الدرجة '+(isN(J)?fmt(J,1):'—')+' أقل من '+P.recBuy);op.push('الدرجة توصل '+P.recBuy)}
+  if(above)why.push('السعر فوق نطاق التوقيت بـ '+fmt((pr/b.hi-1)*100,1)+'%');
+  if(below){why.push('السعر تحت نطاق التوقيت');op.push('السعر يرجع فوق '+fmtP(b.lo))}
+  if(rrFail)why.push('العائد/المخاطرة '+fmt(x.lv.RR,2)+' أقل من '+P.minRR);
+  const drops=[above?b.hi:null,rrNeed].filter(isN);
+  if(drops.length)op.push('السعر ينزل لـ '+fmtP(Math.max(...drops))+(drops.length>1?' (يفتح الاتنين)':''));
+  if(rrFail&&!isN(b.hi))op.push('أو الهدف يبعد');
+  if(!isN(x.val&&x.val.L)){why.push('مفيش قيمة عادلة معتمدة');op.push('القيمة العادلة تتحسب')}
+  if(x.AV==1)why.push('القيمة العادلة متفاوتة');
+ }
+ if(!why.length)return '';
+ return `<div style="margin:6px 0 2px;padding:6px 8px;border-radius:8px;background:var(--soft);font-size:11.5px;line-height:1.7"><b>مقفول بسبب:</b> ${L(why.join(' · '))}${op.length?`<br><b>يفتح لو:</b> ${L(op.join(' · '))}`:''}</div>`;
+}
+
 function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
  if(!position(tk)){const ec=entryConds(tk);if(!ec.conds.length)return '';
   const pass=ec.conds.filter(z=>z.state==='met').length;
   return `<div class="card" id="gatesCard"><div class="h"><span>شروط الدخول</span><span class="mut" style="font-size:10.5px">قواعد 8 ديسمبر 2026</span></div>
+ ${bandCard(tk)}${openLine(tk)}
  ${ec.conds.map(gateRow).join('')}
  <div class="mut" style="font-size:11px;margin-top:4px">${pass} من ${ec.conds.length} متحققة.</div>
  <details style="margin-top:8px"><summary class="mut" style="font-size:11.5px;cursor:pointer">شروط الأمان في السهم</summary><div style="margin-top:6px">${sf.conds.map(gateRow).join('')}</div></details></div>`}
