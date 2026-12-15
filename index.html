@@ -858,8 +858,10 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const FVM=(CF.manualOn==1&&m.fvman>0)?m.fvman:null;
   /* قرار 15 ديسمبر 2026 (أحمد): لما تباعد المصادر يتعدى الحد، القيمة المعتمدة نفسها بتبقى أقل قيمة سليمة —
      مش المتوسط — عشان الكارت والبوابة والدفعة الأولية بيتكلموا بنفس الرقم. القيمة اليدوية لو موجودة بتغلب. */
-  const _fvNums=[AH,AI,AJ].filter(isN);
-  const _spread0=(_fvNums.length>=2&&isN(AL)&&AL>0)?((Math.max(..._fvNums)-Math.min(..._fvNums))/AL):null;
+  const _fvNums=[AH,AI,AJ].filter(isN),_fvMn=_fvNums.length?Math.min(..._fvNums):null;
+  /* قرار 16 ديسمبر 2026 (أحمد): التباعد بيتقاس على الأساس (أقل قيمة سليمة) مش على المتوسط —
+     عشان التصنيف والقيمة المعروضة يطلعوا من نفس النسبة، ومفيش اسم يتصنف بنسبة والقيمة اللي شايفها بنسبة تانية. */
+  const _spread0=(_fvNums.length>=2&&isN(_fvMn)&&_fvMn>0)?((Math.max(..._fvNums)-_fvMn)/_fvMn):null;
   const _tierOn0=!!(CF.P.fvTierOn==1&&_spread0!=null&&_spread0>CF.P.fvSpreadMax);
   const L=FVM!=null?FVM:(_tierOn0?Math.min(..._fvNums):((CF.blendOn==1&&isN(AL))?AL:(isN(AT_)?AT_:AH))),Mv=L!=null?L*CF.vLow:null,Nv=L!=null?L*CF.vHigh:null;
   const O=(L!=null&&price!=null)?100*clamp01((price-Nv)/(Mv-Nv)):null;
@@ -870,7 +872,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const comps=[S1,T1,U1,V1].filter(isN),W=comps.reduce((a,b)=>a+b,0),X=comps.length>=3;
   const Y=X?100*W/(R.atr[0]+R.dd[0]+R.liq[0]+(isN(U1)?R.beta[0]:0)):null;
   const Z=(tc&&tc.ok&&f.ok)?1:0;
-  val[t]={E,BV,beta,pe,roe,collapsed,AG,AY,AX,AZ:az,AH,AI,AJ,AL,AM,AN,L,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:AK}});
+  val[t]={E,BV,beta,pe,roe,collapsed,AG,AY,AX,AZ:az,AH,AI,AJ,AL,AM,AN,L,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:AK,fvSpread0:_spread0,fvTierOn:_tierOn0}});
  // --- حسابات: المستويات والمراكز والبوابات
  const rows={};let portMV=0;
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t)>0?px(t):ST[t].price;const q=p?p.q:0;portMV+=q*d});
@@ -959,7 +961,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
      تحت الأساس×(1−هامش الأمان) ⇒ دفعة أولى · بين الأساس والأعلى ⇒ مراقبة فقط · فوق الأعلى ⇒ ممنوع.
      ولما تتقفل، مكوّن السعر بيتقاس على الأساس بدل المتوسط (خصم في ركن القيمة بدل إلغاء القرار).
      وهي مقفولة (fvTierOn=0) كل ده مش شغّال والسلوك زي 15 ديسمبر بالحرف. */
-  const _fvN=[v.AH,v.AI,v.AJ].filter(isN),_fvSpread=(_fvN.length>=2&&isN(v.L)&&v.L>0)?((Math.max(..._fvN)-Math.min(..._fvN))/v.L):null;
+  const _fvN=[v.AH,v.AI,v.AJ].filter(isN),_fvSpread=isN(v.fvSpread0)?v.fvSpread0:null;
   const _fvOn=!!(CF.P.fvTierOn==1&&_fvSpread!=null&&_fvSpread>CF.P.fvSpreadMax);
   const _fvBase=_fvOn?Math.min(..._fvN):null,_fvHigh=_fvOn?Math.max(..._fvN):null;
   const _fvTier=_fvOn?((D<=_fvBase*(1-CF.P.fvMos))?'buy_small':(D<=_fvHigh?'watch':'block')):null;
@@ -1524,7 +1526,11 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
     if(x.degBlock)dk.push('تدهور مؤكد في الأرباح'+(x.degNote?(' — '+String(x.degNote)):''));
     if(isN(J)&&J>=P.recBuy&&x.GA!=='شراء الآن'&&!x.degBlock){
      const _fo=String(x.FO||''),_foOk=_fo&&!(x.rl&&!p)&&!/^(راقب — أمر معلق مقترح|بانتظار السعر|بانتظار المستويات)$/.test(_fo);
-     if(x.GA==='أمر معلق')dk.push('السعر في منطقة الدخول وشروط التنفيذ لسه مش مكتملة'+(_foOk?(' — '+_fo):''));
+     /* قرار 16 ديسمبر 2026 (أحمد): سطر السبب يسمّي الشرط اللي فشل فعلاً. قبل كده كان بيقول
+        «السعر مش في منطقة الدخول» حتى والسعر جوه المنطقة والناقص شرط تاني (حجم الدخول مثلاً). */
+     const _fl=(()=>{try{const _c=entryConds(tk);return (_c&&_c.failed)||[]}catch(e){return []}})();
+     if(x.GA==='أمر معلق')dk.push('السعر في منطقة الدخول وشروط التنفيذ لسه مش مكتملة'+(_fl.length?(' — ناقص: '+_fl.slice(0,2).join(' · ')):(_foOk?(' — '+_fo):'')));
+     else if(_fl.length)dk.push('ناقص: '+_fl.slice(0,2).join(' · '));
      else dk.push('السعر مش في منطقة الدخول'+(_foOk?(' — '+_fo):''))}
     if(x.fin&&x.fin.part&&!p)dk.push('القوائم المالية جزئية ('+x.fin.comp+'%)');
    if(x.AV==1)dk.push('مصادر القيمة العادلة متباعدة');
@@ -4656,12 +4662,14 @@ function condsLine(tk){const p0=position(tk);const c=p0?reinfConds(tk):entryCond
    نطاق القيمة = [0.8 × القيمة العادلة … القيمة العادلة] (0.8 هو خط الشراء اللي بياخد عليه مكوّن السعر 100).
    الحالة: جوه / قريب (جوّه 5% من حد) / بعيد. الحالة لوحدها مش إذن دخول. */
 function _bState(pr,lo,hi){if(!isN(lo)||!isN(hi)||hi<=0||lo<=0||hi<lo)return null;
- const inside=pr>=lo&&pr<=hi,far=inside?0:(pr<lo?(lo-pr)/lo:(pr-hi)/hi);
- return {inside,near:!inside&&far<=0.05,d:far*100,word:inside?'جوه':(far<=0.05?'قريب':'بعيد')};}
+ /* قرار 16 ديسمبر 2026 (أحمد): المسافة بتحمل ناحيتها. تحت الحد الأدنى = خصم، فوق الأعلى = غالي.
+    قبل كده الاتنين كانوا بيطلعوا «أعلى بـ» فالسعر اللي تحت النطاق كان بيتقري كأنه فوقه. */
+ const inside=pr>=lo&&pr<=hi,far=inside?0:(pr<lo?(-(lo-pr)/lo):((pr-hi)/hi));
+ return {inside,near:!inside&&Math.abs(far)<=0.05,d:far*100,word:inside?'جوه':(Math.abs(far)<=0.05?'قريب':'بعيد')};}
 function bandCard(tk){const x=getRC()[tk];if(!x)return '';const pr=x.lv.D,b=x.band||{},FVL=(x.val&&isN(x.val.L)&&x.val.L>0)?x.val.L:null;
  const t=_bState(pr,b.lo,b.hi),v=FVL?_bState(pr,FVL*CF.vLow,FVL):null;
  const col=z=>z?(!z.inside?(z.near?'var(--am)':'var(--mut)'):'var(--g)'):'var(--mut)';
- const fmtD=z=>z?(z.inside?'داخل النطاق':(z.d>0?('أعلى بـ '+fmt(z.d,1)+'%'):('تحت النطاق بـ '+fmt(-z.d,1)+'%'))):'';
+ const fmtD=z=>z?(z.inside?'داخل النطاق':(z.d<0?('تحت النطاق بـ '+fmt(-z.d,1)+'%'):('فوق النطاق بـ '+fmt(z.d,1)+'%'))):'';
  const row=(lab,z,rng,txt)=>`<div class="row" style="border:0;padding:4px 0;align-items:flex-start"><div class="grow"><div style="font-size:12px"><b>${lab}</b> <span class="mut">${rng}</span></div><div class="mut" style="font-size:10.5px">${txt||''}</div></div><span class="chip" style="background:${col(z)};color:#fff;font-size:10px;min-width:52px;text-align:center">${z?z.word:'—'}</span></div>`;
  const tTxt=t?(L(fmtD(t))+' · السعر '+fmtP(pr)):'السلم مش فيه دعمين تحت السعر، فالنطاق مش محسوب';
  const vTxt=v?L(fmtD(v)):'مفيش قيمة عادلة معتمدة، فنطاق القيمة مش موجود';
