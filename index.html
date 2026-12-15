@@ -437,7 +437,7 @@ const CF={supT:{JUFO:[20.58,4],MFPC:[34.84,4],TMGH:[74.7,8],MCQE:[166.7,5],CPCI:
  blendOn:1,blendDiv:.4,manualOn:1,coe:.25,vLow:.8,vHigh:1.25,wt:[30,30,20,20],
  P:{zone:.015,watch:.04,minRR:2,step:.04,maxTr:4,reserve:0,secCap:.4,r1:.4,r2:.3,r3:.3,mos:.1,smallBand:.1,entrySmall:.5,midSize:.7,t1:.1,trim:.33,mStep:1.5,mRR:.5,mSize:.6,divDays:7,gHi:.2,gMid:.05,peA:.7,peB:1,peC:1.3,deA:.3,deB:.6,deC:1,roeHi:.2,roeMid:.15,roeLo:.1,nplA:.03,nplB:.05,nplC:.08,finStrong:70,finMid:45,wFin:50,wTrend:35,wLiq:15,strStrong:70,strMid:45,liqA:5e6,liqB:1e6,liqC:25e4,ladder:3,autoSup:.2,recBuy:65,recReduce:45,recSell:30,recPartial:.1,boost:.05,riskFloor:25,confMin:50,priceLag:3,stockCap:.35,swGap:10,swMin:.05,
 /* قرار 15 ديسمبر 2026: ميكانيكا القيمة المتفاوتة — مقفولة (fvTierOn=0) لحد ما أحمد يعتمد الرقمين. */
-fvSpreadMax:.40,fvMos:.15,fvTierOn:0}};
+fvSpreadMax:.40,fvMos:.15,fvTierOn:1}};
 
 /* العمولة وأقل صفقة: مافيش أرقام حرفية قديمة في CF.P — بتتحسب من الإعدادات هنا وفي applyInp(). */
 (function initFees(){try{const c=cfg(),P=CF.P;P.feeFix=P.feeFixS=c.commFixed;P.feeE=(c.commPct+c.stampBuy)/100;P.feeSE=(c.commPct+c.stampSell)/100;P.minTrade=1000}catch(e){}})();
