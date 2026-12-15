@@ -856,7 +856,12 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const nums=[AH,AI,AJ].filter(isN),AM=AL!=null?(Math.max(...nums)-Math.min(...nums))/AL:null,AN=AM!=null&&AM>CF.blendDiv;
   // القيمة العادلة المعتمدة: القيمة اليدوية لو موجودة ومفعّلة، وإلا متوسط المصادر، وإلا النموذج الداخلي. رقم واحد بس بيعتمد عليه التطبيق كله.
   const FVM=(CF.manualOn==1&&m.fvman>0)?m.fvman:null;
-  const L=FVM!=null?FVM:((CF.blendOn==1&&isN(AL))?AL:(isN(AT_)?AT_:AH)),Mv=L!=null?L*CF.vLow:null,Nv=L!=null?L*CF.vHigh:null;
+  /* قرار 15 ديسمبر 2026 (أحمد): لما تباعد المصادر يتعدى الحد، القيمة المعتمدة نفسها بتبقى أقل قيمة سليمة —
+     مش المتوسط — عشان الكارت والبوابة والدفعة الأولية بيتكلموا بنفس الرقم. القيمة اليدوية لو موجودة بتغلب. */
+  const _fvNums=[AH,AI,AJ].filter(isN);
+  const _spread0=(_fvNums.length>=2&&isN(AL)&&AL>0)?((Math.max(..._fvNums)-Math.min(..._fvNums))/AL):null;
+  const _tierOn0=!!(CF.P.fvTierOn==1&&_spread0!=null&&_spread0>CF.P.fvSpreadMax);
+  const L=FVM!=null?FVM:(_tierOn0?Math.min(..._fvNums):((CF.blendOn==1&&isN(AL))?AL:(isN(AT_)?AT_:AH))),Mv=L!=null?L*CF.vLow:null,Nv=L!=null?L*CF.vHigh:null;
   const O=(L!=null&&price!=null)?100*clamp01((price-Nv)/(Mv-Nv)):null;
   // مخاطر
   const cl=S.hist[t].slice(-400).map(z=>z.c),mx=Math.max(...cl);
