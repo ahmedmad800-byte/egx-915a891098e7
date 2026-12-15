@@ -1745,6 +1745,24 @@ function epsCount(tk){const mc=mcapOf(tk);if(!mc)return null;
 /* EPS 12 شهر بقى رقمنا: مجموع صافي الربح المنسوب لأربع أرباع متصلة ÷ عدد أسهم واحد.
    عمود EPS في الكانوني مبيتدخلش الحساب — بقى فحص جودة بس (خلية مش مطابقة للعدد الموثوق). */
 /* الحساب نفسه من غير بوابة: البوابة بتحتاجه عشان تشوف المكرر الناتج، ومينفعش البوابة تستدعي نفسها. */
+/* قرار 15 ديسمبر 2026 (أحمد): العدد المطبوع موجود جوه بيان الشركة نفسه — الصف 129 لكل فترة — بس
+   مسار الـEPS مكانش بيقراه. الدالة دي بتقرا العدد لكل ربع في النافذة من الصف 129، بشرطين:
+   (1) الأرباع الأربعة كلها لها عدد — ربع ناقص = وقف، مش استعارة عدد الربع اللي جنبه؛
+   (2) مفيش ربع شاذ (أكتر من 20% بعيد عن وسيط النافذة) — خلية غلط في البيان بتوقف السهم بدل ما تتصلح لوحدها.
+   القاسم = متوسط أعداد الأرباع الأربعة. المصدر بيتكتب في sharesBasis عشان يبان. */
+function _colOfEnd(e){const m=String(e||'').match(/^(\d{4})-(\d{2})/);if(!m)return -1;const y=+m[1],mo=+m[2];
+ const q=mo===3?'Q1':mo===6?'Q2':mo===9?'Q3':mo===12?'Q4':null;if(!q)return -1;
+ const lab=q+'-'+String(y).slice(2),i=FLAB.indexOf(lab);return i>=0?i:FLAB.indexOf(String(y));}
+function sharesFromRow129(tk,w){const out=[],bad=[];
+ for(const p of w){const c=_colOfEnd(p.period_end),v=(c>=0)?finCell(tk,129,c):null;
+  if(!isN(v)||v<=0){bad.push(String(p.period_end||'—'));continue} out.push({d:p.period_end,v:v})}
+ if(bad.length||out.length!==w.length)return {ok:false,missing:bad};
+ const vals=out.map(x=>x.v).slice().sort((a,b)=>a-b);
+ const med=vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2;
+ const off=out.filter(x=>med>0&&Math.abs(x.v/med-1)>0.2);
+ if(off.length)return {ok:false,odd:off,med:med};
+ const mean=out.reduce((a,x)=>a+x.v,0)/out.length;
+ return {ok:true,count:Math.round(mean*10000)/10000,parts:out};}
 function epsCore(tk){try{
   const o=(window.QALL||{})[tk]||{};
   const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&p.row_usable!==false&&isN(((p.key_items||{}).net_income||{}).value)).sort((a,b)=>a.period_end<b.period_end?-1:1);
@@ -1799,6 +1817,12 @@ function epsCore(tk){try{
     const le=_pr.filter(x=>String(x.asof).slice(0,10)<=String(to).slice(0,10));
     if(le.length){const x=le[le.length-1];ec={count:x.issued_m,basis:'printed@'+String(x.asof).slice(0,10)}}
     else{const x=_pr[0];ec={count:x.issued_m,basis:'printed@'+String(x.asof).slice(0,10)+' (أقدم عدد مسجل)'}}
+  }
+  if(!ec){
+    const _r9=sharesFromRow129(tk,w);
+    if(_r9.ok)ec={count:_r9.count,basis:'printed_rows@'+from+'..'+to};
+    else if(_r9.missing&&_r9.missing.length)return {na:true,sum:sum,from:from,to:to,why:'عدد الأسهم المطبوع ناقص في '+_r9.missing.join(' · ')+' — مش بنستعير عدد ربع تاني'};
+    else if(_r9.odd&&_r9.odd.length)return {na:true,sum:sum,from:from,to:to,why:'عدد الأسهم المطبوع شاذ في '+_r9.odd.map(x=>String(x.d)+' = '+fmt(x.v,2)+' مليون والوسيط '+fmt(_r9.med,2)).join(' · ')};
   }
   if(!ec){
     if(mc.asof&&String(mc.asof).slice(0,10)>String(to).slice(0,10))return {na:true,sum:sum,from:from,to:to,why:'عدد الأسهم غير متطابق مع الفترة — العدد بتاريخ '+String(mc.asof).slice(0,10)+' ونهاية الفترة '+String(to).slice(0,10)+' ومفيش سجل أعداد مطبوع'};
