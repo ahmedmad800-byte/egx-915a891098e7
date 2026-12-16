@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-16T11:34:15+02:00",
+ "asof": "2026-12-16T11:35:56+02:00",
  "session": "2026-12-16",
  "method": "value = آخر إغلاق/تسوية يومية. chg_pct = آخر قيمة مقابل السابقة، محسوب جوه نفس العقد (مفيش انتقال بين عقدين). vol20_pct = الانحراف المعياري (عينة، n-1) للتغيرات اليومية في آخر 20 جلسة مكتملة قبل جلسة النهاردة، من نفس العقد. alert = true لما |chg_pct| > vol20_pct.",
  "sources": "برنت: عقد ICE Brent الأمامي بالاسم — السلسلة من quote.cnbc.com (@LCO.n)، الإغلاقات اليومية من Yahoo Finance chart API. الألومنيوم: LME Aluminium Cash-Settlement من westmetall.com. دولار/جنيه: Yahoo Finance chart API (EGP=X). كلها مجانية بدون مفتاح.",
@@ -27,14 +27,30 @@
   "aluminium": {
    "name": "الألومنيوم",
    "unit": "USD/ton",
-   "instrument": "LME Aluminium Cash-Settlement — تقييم سبوت، مالوش عقد ولا رول",
+   "instrument": "LME Aluminium 3-month هو أساس القيمة والتغير والتنبيه؛ التسوية النقدية مسجلة جنبه",
+   "alert_basis": "LME Aluminium 3-month",
    "date": "2026-12-15",
-   "value": 2770.0,
-   "prev_close": 3071.0,
-   "chg_pct": -9.801,
-   "vol20_pct": 3.487,
+   "value": 2669.0,
+   "prev_close": 2714.5,
+   "chg_pct": -1.676,
+   "vol20_pct": 1.254,
    "alert": true,
-   "source": "westmetall:LME_Al_cash"
+   "cash": {
+    "date": "2026-12-15",
+    "value": 2770.0,
+    "prev_close": 3071.0,
+    "chg_pct": -9.801,
+    "vol20_pct": 3.487
+   },
+   "cash_premium": 101.0,
+   "cash_premium_prev": 356.5,
+   "basis_change": {
+    "date": "2026-12-16",
+    "from": "LME Aluminium Cash-Settlement",
+    "to": "LME Aluminium 3-month",
+    "reason": "التسوية النقدية بيتحركها السكويز (15/12: −9.80% كاش مقابل −1.68% على الـ3 شهور)؛ التنبيه بقى على الـ3 شهور والكاش والعلاوة لسه مسجلين"
+   },
+   "source": "westmetall:LME_Al_3m (cash also recorded)"
   },
   "usdegp": {
    "name": "دولار/جنيه",

@@ -126,15 +126,16 @@ def stats(closes):
 
 
 def parse_aluminium(path):
-    """جدول westmetall -> [(date, LME Aluminium cash-settlement)]."""
+    """جدول westmetall -> [(date, cash_settlement, three_month)].
+    الأساس بقى عقد الـ3 شهور (16/12) والتسوية النقدية بتتسجل جنبه عشان السكويز يفضل ظاهر."""
     html = open(path, encoding='utf-8', errors='replace').read()
     out = []
     for row in re.findall(r'<tr[^>]*>(.*?)</tr>', html, re.S):
         cells = [re.sub(r'<[^>]+>', '', c).strip()
                  for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', row, re.S)]
-        if len(cells) >= 2 and re.match(r'^\d{2}\. \w+ \d{4}$', cells[0]):
+        if len(cells) >= 3 and re.match(r'^\d{2}\. \w+ \d{4}$', cells[0]):
             d = dt.datetime.strptime(cells[0], '%d. %B %Y').date()
-            out.append((d, float(cells[1].replace(',', ''))))
+            out.append((d, float(cells[1].replace(',', '')), float(cells[2].replace(',', ''))))
     out.sort()
     if len(out) < 25:
         raise SystemExit('جدول الألومنيوم فيه %d صف بس' % len(out))
@@ -184,7 +185,10 @@ def build(raw_dir, out_path):
 
     # الألومنيوم: سبوت LME، مفيش عقد
     al_rows = parse_aluminium(os.path.join(raw_dir, 'al.html'))
-    al_value, al_prev, al_chg, al_vol, al_n = stats([v for _, v in al_rows])
+    al_cash = [r[1] for r in al_rows]
+    al_3m = [r[2] for r in al_rows]
+    al_value, al_prev, al_chg, al_vol, al_n = stats(al_3m)
+    cash_value, cash_prev, cash_chg, cash_vol, _ = stats(al_cash)
 
     # دولار/جنيه
     fx_rows = load_series(os.path.join(raw_dir, 'usdegp.json'))
@@ -240,14 +244,30 @@ def build(raw_dir, out_path):
             'aluminium': {
                 'name': 'الألومنيوم',
                 'unit': 'USD/ton',
-                'instrument': 'LME Aluminium Cash-Settlement — تقييم سبوت، مالوش عقد ولا رول',
+                'instrument': 'LME Aluminium 3-month هو أساس القيمة والتغير والتنبيه؛ التسوية النقدية مسجلة جنبه',
+                'alert_basis': 'LME Aluminium 3-month',
                 'date': al_rows[-1][0].isoformat(),
                 'value': round(al_value, 4),
                 'prev_close': round(al_prev, 4),
                 'chg_pct': round(al_chg, 3),
                 'vol20_pct': None if al_vol is None else round(al_vol, 3),
                 'alert': (al_vol is not None and abs(al_chg) > al_vol),
-                'source': 'westmetall:LME_Al_cash',
+                'cash': {
+                    'date': al_rows[-1][0].isoformat(),
+                    'value': round(cash_value, 4),
+                    'prev_close': round(cash_prev, 4),
+                    'chg_pct': round(cash_chg, 3),
+                    'vol20_pct': None if cash_vol is None else round(cash_vol, 3),
+                },
+                'cash_premium': round(cash_value - al_value, 2),
+                'cash_premium_prev': round(cash_prev - al_prev, 2),
+                'basis_change': {
+                    'date': '2026-12-16',
+                    'from': 'LME Aluminium Cash-Settlement',
+                    'to': 'LME Aluminium 3-month',
+                    'reason': 'التسوية النقدية بيتحركها السكويز (15/12: −9.80% كاش مقابل −1.68% على الـ3 شهور)؛ التنبيه بقى على الـ3 شهور والكاش والعلاوة لسه مسجلين',
+                },
+                'source': 'westmetall:LME_Al_3m (cash also recorded)',
             },
             'usdegp': {
                 'name': 'دولار/جنيه',
