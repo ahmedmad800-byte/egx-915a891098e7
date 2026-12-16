@@ -5,7 +5,16 @@
   "rows": 1249,
   "at": "2026-12-10",
   "source_file": "quarterly_series_canonical_v29-e87b27d0-b52aaa93.csv",
-  "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة."
+  "rule": "الصف row_usable=no ميدخلش أي حساب؛ السهم يفضل شغال بصفوفه السليمة.",
+  "manual_additions": [
+   {
+    "ticker": "EGAL",
+    "period_end": "2026-09-30",
+    "added": "2026-12-16",
+    "source": "disclosure 299566 - 2026-12-16_299566_1.pdf (English statements) and 299567_3 (board report)",
+    "rule": "read from the printed statement; canonical sha256 and row count below still describe the 10 Dec CSV import"
+   }
+  ]
  },
  "ADIB": {
   "fiscal_year_end_month": 12,
@@ -22490,10 +22499,10 @@
     "status": "reported",
     "column_kind": "three_months",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "valid",
     "period_basis": null,
     "period_source": null,
-    "figure_source": "feed",
+    "figure_source": "comparative",
     "gross_basis": "unknown",
     "operating_profit_basis": "unknown",
     "eps_basis": "unknown",
@@ -22509,7 +22518,7 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "verified 16 Dec 2026 against the printed comparative column of the Q1 FY2027 filing (2026-12-16_299566_1.pdf, income statement, statement page 7, PDF p.11): net sales 11,326,397,162; cost of sales -7,865,843,513; distribution and selling -62,291,530; gross profit 3,398,262,119; administrative -38,916,353; net income 2,415,725,216. Figures unchanged from the feed row; only the provenance changed, so the year-on-year comparison against the printed Q1 FY2027 quarter is same-basis.",
     "revenue_cumulative_to": 11326.4,
     "revenue_cumulative_before": 0.0,
     "depreciation_m": -0.22,
@@ -22533,7 +22542,8 @@
       "value": 2415.73,
       "source": "disclosure"
      }
-    }
+    },
+    "verify": "disclosure"
    },
    {
     "period_end": "2025-12-31",
@@ -22697,6 +22707,61 @@
      "net_income": {
       "value": 5043.92,
       "source": "canonical"
+     }
+    }
+   },
+   {
+    "period_end": "2026-09-30",
+    "months": 3,
+    "quarter_label_mubasher": "1Q",
+    "quarter_number": 1,
+    "date_basis": null,
+    "feed_period_end": null,
+    "status": "reported",
+    "column_kind": "three_months",
+    "row_usable": true,
+    "row_state": "valid",
+    "period_basis": null,
+    "period_source": null,
+    "figure_source": "disclosure",
+    "gross_basis": "unknown",
+    "operating_profit_basis": "unknown",
+    "eps_basis": "printed",
+    "reporting_framework": "unknown",
+    "reporting_currency": "EGP",
+    "eps_unit": "unknown",
+    "eps_numerator_net": 4928.63,
+    "eps_numerator_basis": "printed",
+    "eps_numerator_rule": "net income (loss) after income tax and deferred tax, printed: 2026-12-16_299566_1.pdf page 12 = statement page 8, line 'Net income'",
+    "count_treasury_basis": "unknown",
+    "period_type": "quarter",
+    "window_flag": null,
+    "eps_numerator_scope": "not_known",
+    "departs_from_printed": "no",
+    "cumulative_scope_break": null,
+    "row_note": "Q1 FY2027 (1/7/2026-30/9/2026) read from the printed statements, not from the feed: disclosure 299566, English statements 2026-12-16_299566_1.pdf. Income statement statement-page 7-8 (PDF pp. 11-12): net sales 12,046,143,875; cost of goods sold -6,846,710,894; distribution -94,556,419; gross profit 5,104,876,562; administrative expenses -49,605,700; net income before tax 6,291,809,753; tax -1,362,733,022; deferred -444,165; net income 4,928,632,566 (comparative 1/7/2025-30/9/2025: 2,415,725,216). Issued and paid in capital 1,650,000,000 unchanged (statement page 3, PDF p. 7). Limited review report attached to the same disclosure.",
+    "revenue_cumulative_to": 12046.14,
+    "revenue_cumulative_before": 0.0,
+    "depreciation_m": null,
+    "disclosure_pdf": "https://foudalens.com/disclosures/EGAL.CA/financial_statement/2026-12-16_299566_1.pdf",
+    "key_items": {
+     "revenue": {
+      "value": 12046.14,
+      "source": "disclosure",
+      "cumulative_to_period": 12046.14,
+      "cumulative_before_period": 0.0
+     },
+     "gross_profit": {
+      "value": 5104.88,
+      "source": "disclosure"
+     },
+     "operating_profit": {
+      "value": 5055.27,
+      "source": "disclosure"
+     },
+     "net_income": {
+      "value": 4928.63,
+      "source": "disclosure"
      }
     }
    }

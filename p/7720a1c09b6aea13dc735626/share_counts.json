@@ -2011,7 +2011,13 @@
    "cap_vendor": 111849.37,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-09-30",
+     "issued_m": 412.5,
+     "src": "disclosure 299566, statement page 3 (PDF p.7): issued and paid in capital EGP 1,650,000,000, unchanged from 30/06/2026; 412.5m shares = capital / EGP 4 par, same count as row 129 of the Q2-26 mirror"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
