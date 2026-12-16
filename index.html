@@ -4677,6 +4677,14 @@ function bandCard(tk){const x=getRC()[tk];if(!x)return '';const pr=x.lv.D,b=x.ba
  <div class="h" style="font-size:12.5px;margin:0 0 2px">نطاق الاهتمام</div>
  ${row('نطاق التوقيت',t,(t?('من '+fmtP(b.lo)+' لـ '+fmtP(b.hi)):''),tTxt)}
  ${row('نطاق القيمة',v,(v?('من '+fmtP(FVL*CF.vLow)+' لـ '+fmtP(FVL)):''),vTxt)}
+ ${(()=>{if(!isN(FVL))return '';
+   const _ah=isN(x.val&&x.val.AH)?x.val.AH:null,_br=[isN(x.val&&x.val.AI)?x.val.AI:null,isN(x.val&&x.val.AJ)?x.val.AJ:null].filter(isN),_bm=_br.length?Math.min(..._br):null;
+   const _isM=_ah!=null&&Math.abs(FVL-_ah)<1e-6,_isB=_bm!=null&&Math.abs(FVL-_bm)<1e-6;
+   let _t;
+   if(_isM)_t='الأساس '+fmtP(FVL)+' من النموذج الداخلي'+(isN(_bm)?(' · أقل مستهدف محلل '+fmtP(_bm)+' (أعلى بـ '+fmt(100*(_bm/FVL-1),1)+'%)'):' · مفيش مستهدف محلل مسجل');
+   else if(_isB)_t='الأساس '+fmtP(FVL)+' من أقل مستهدف محلل'+(isN(_ah)?(' · النموذج الداخلي '+fmtP(_ah)+' (أعلى بـ '+fmt(100*(_ah/FVL-1),1)+'%)'):'');
+   else _t='الأساس '+fmtP(FVL)+' متوسط المصادر';
+   return '<div class="mut" style="font-size:10.5px;margin-top:2px">'+L(_t)+'</div>'})()}
  ${(x.val&&isN(x.val.AM)&&x.val.AM>=CF.blendDiv&&isN(x.val.AI))?`<div class="mut" style="font-size:10.5px;margin-top:2px">القيمة متفاوتة: من ${fmtP(Math.min(...[x.val.AH,x.val.AI,x.val.AJ].filter(isN)))} إلى ${fmtP(Math.max(...[x.val.AH,x.val.AI,x.val.AJ].filter(isN)))}</div>`:''}
  ${(!isN(x.H))?'<div style="margin:2px 0 4px"><span class="chip" style="background:var(--am);color:#fff;font-size:10px;padding:0 8px">مكون ناقص</span> <span class="mut" style="font-size:10.5px">التقييم مش محسوب، فالدرجة أقل من حقيقتها بمكوّن كامل</span></div>':''}
  <div class="mut" style="font-size:10.5px;margin-top:6px">النطاقين للعرض بس — الدخول لسه محتاج الدرجة وشرط العائد/المخاطرة. القرب من حد مش إذن شراء.</div></div>`;
