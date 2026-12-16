@@ -37,10 +37,12 @@ import statistics
 MONTH_CODE = {'Jan': 'F', 'Feb': 'G', 'Mar': 'H', 'Apr': 'J', 'May': 'K', 'Jun': 'M',
               'Jul': 'N', 'Aug': 'Q', 'Sep': 'U', 'Oct': 'V', 'Nov': 'X', 'Dec': 'Z'}
 
+ALERT_MULT = 1.5   # عتبة التنبيه = 1.5 × تقلب 20 جلسة (قرار main 16/12)
+
 METHOD = ("value = آخر إغلاق/تسوية يومية. chg_pct = آخر قيمة مقابل السابقة، محسوب جوه نفس العقد "
           "(مفيش انتقال بين عقدين). vol20_pct = الانحراف المعياري (عينة، n-1) للتغيرات اليومية "
           "في آخر 20 جلسة مكتملة قبل جلسة النهاردة، من نفس العقد. alert = true لما "
-          "|chg_pct| > vol20_pct.")
+          "alert = true لما |chg_pct| > 1.5 × vol20_pct.")
 
 
 def business_days_between(start, end):
@@ -214,6 +216,11 @@ def build(raw_dir, out_path):
         'asof': dt.datetime.now().astimezone().replace(microsecond=0).isoformat(),
         'session': latest.isoformat(),
         'method': METHOD,
+        'alert_rule': {
+            'multiplier': ALERT_MULT,
+            'since': '2026-12-16',
+            'reason': 'التنبيه على 1.5× تقلب 20 جلسة بدل 1× — حركة عادية في أداة هادية كانت بتطلّع تنبيه وتعلّم المستخدم يتجاهل الكارت',
+        },
         'sources': ("برنت: عقد ICE Brent الأمامي بالاسم — السلسلة من quote.cnbc.com (@LCO.n)، "
                     "الإغلاقات اليومية من Yahoo Finance chart API. "
                     "الألومنيوم: LME Aluminium Cash-Settlement من westmetall.com. "
@@ -236,7 +243,8 @@ def build(raw_dir, out_path):
                 'chg_pct': round(chg, 3),
                 'vol20_pct': None if vol is None else round(vol, 3),
                 'vol20_contract': vol_contract,
-                'alert': (vol is not None and abs(chg) > vol),
+                'alert_threshold_pct': None if vol is None else round(ALERT_MULT * vol, 3),
+                'alert': (vol is not None and abs(chg) > ALERT_MULT * vol),
                 **({'dropped_bars': brent_dropped} if brent_dropped else {}),
                 **({'bad_prints_unfiltered': brent_unfiltered} if brent_unfiltered else {}),
                 'source': 'cnbc:@LCO.n + yahoo:%s' % ysym,
@@ -251,7 +259,8 @@ def build(raw_dir, out_path):
                 'prev_close': round(al_prev, 4),
                 'chg_pct': round(al_chg, 3),
                 'vol20_pct': None if al_vol is None else round(al_vol, 3),
-                'alert': (al_vol is not None and abs(al_chg) > al_vol),
+                'alert_threshold_pct': None if al_vol is None else round(ALERT_MULT * al_vol, 3),
+                'alert': (al_vol is not None and abs(al_chg) > ALERT_MULT * al_vol),
                 'cash': {
                     'date': al_rows[-1][0].isoformat(),
                     'value': round(cash_value, 4),
@@ -278,7 +287,8 @@ def build(raw_dir, out_path):
                 'prev_close': round(fx_prev, 4),
                 'chg_pct': round(fx_chg, 3),
                 'vol20_pct': None if fx_vol is None else round(fx_vol, 3),
-                'alert': (fx_vol is not None and abs(fx_chg) > fx_vol),
+                'alert_threshold_pct': None if fx_vol is None else round(ALERT_MULT * fx_vol, 3),
+                'alert': (fx_vol is not None and abs(fx_chg) > ALERT_MULT * fx_vol),
                 'source': 'yahoo:EGP=X',
                 **({'dropped_bars': fx_dropped} if fx_dropped else {}),
                 **({'bad_prints_unfiltered': fx_unfiltered} if fx_unfiltered else {}),
