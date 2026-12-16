@@ -1802,6 +1802,11 @@ function epsCore(tk){try{
     if(le.length){const x=le[le.length-1];ec={count:x.issued_m,basis:'printed@'+String(x.asof).slice(0,10)}}
     else{const x=_pr[0];ec={count:x.issued_m,basis:'printed@'+String(x.asof).slice(0,10)+' (أقدم عدد مسجل)'}}
   }
+  /* 16 ديسمبر 2026 (قرار أحمد عبر main): قاسم RACC مش مقفول بمصدر مطبوع. العدد المُصدر المطبوع
+     199,206,202، لكن EPS المطبوع للشركة نفسها بيقتضي متوسطًا وزنيًا أعلى (≈236 مليون). لحد ما ملاحظة
+     المتوسط الوزني في القائمة السنوية 2025 تتقرأ، القاسم = المتوسط الوزني اللي EPS المطبوع بيقتضيه
+     (الأعلى ⇒ EPS أقل ⇒ قيمة أقل)، والنطاق بيتعرض على كارت التقييم. */
+  if(_sh&&isN(_sh.count_divisor_m)&&_sh.count_divisor_m>0)ec={count:_sh.count_divisor_m,basis:'divisor:'+(_sh.count_divisor_basis||'alt')};
   if(!ec){
     const _r9=sharesFromRow129(tk,w);
     if(_r9.ok)ec={count:_r9.count,basis:'printed_rows@'+from+'..'+to};
@@ -2885,7 +2890,7 @@ function revLines(tk){const a=revAutoQ(tk),s=ST[tk]||{},idx=EGXD.idx.EGX30,n=idx
  LN.push(noLvl(tk)?(noLvl(tk)+' · '+(z&&z.state==='confirmed'?'الإغلاق '+fmtP(z.close)+' عند أدنى إغلاق في 6 شهور':'مفيش كسر مؤكد دلوقتي')):(z&&z.state==='confirmed'?('مؤكد بالإغلاق: إغلاق '+fmtP(z.close)+' تحت الوقف '+fmtP(z.stop)+' بفجوة '+fmt(z.close-z.stop)+' ج.م ('+fmt(z.gapPct,1)+'%)'):(z&&z.state==='intraday'?('داخل الجلسة: '+fmt(z.live)+' تحت الوقف '+fmtP(z.stop)+' والإغلاق المؤكد '+fmtP(z.close)+' فوقه'):'مفيش كسر مؤكد دلوقتي')));
  LN.push('السوق '+(ic!=null?fmt(ic,2)+'%':'—')+' · '+(a.br!=null?fmt(a.br,1)+'%':'—')+' من السوق فوق متوسط 50 يوم'+(a.sc!=null?' · القطاع '+fmt(a.sc,2)+'% ('+a.scN+' سهم)':' · القطاع مش متاح')+' · السهم '+(isN(s.chg)?fmt(s.chg,2)+'%':'—'));
  LN.push(a.ni!=null?('أرباح آخر 12 شهر '+fmt(a.ni,0)+' مليون مقابل '+fmt(a.niFy,0)+' في 2025 ('+fmt((a.ni/a.niFy-1)*100,0)+'%)'):'الأساسيات مش متاحة في التطبيق للسهم ده');
- LN.push(a.fv!=null?('القيمة العادلة '+fmtP(a.fv)+' مقابل السعر '+fmtP(a.price)+' = '+(a.fv>a.price?'+':'')+fmt((a.fv/a.price-1)*100,1)+'%'):'مفيش قيمة عادلة محسوبة');
+ LN.push(a.fv!=null?('القيمة العادلة '+fmtP(a.fv)+' مقابل السعر '+fmtP(a.price)+' = '+(a.fv>a.price?'+':'')+fmt(((a.fv-a.price)/a.fv)*100,1)+'%'):'مفيش قيمة عادلة محسوبة');
  LN.push('المركز '+fmt(a.p?a.p.mv:0,0)+' ج.م = '+fmt(a.wPct*100,1)+'% من المحفظة، '+(a.p?(a.p.sellable||a.p.q):0)+' سهم قابل للبيع');
  LN.push((a.riskTrim?'أيوه':'لأ')+': الوزن '+fmt(a.wPct*100,1)+'% من المحفظة (السقف '+a.capP+'%)'+(a.fbrk&&a.fbrk.length?' · شرط مالي مكسور: '+a.fbrk.join(' · '):' · مفيش شرط مالي مكسور')+(a.riskTrim?' — يستدعي تقليل جزء':' — مفيش خطر يستدعي تقليل جزء'));
  return LN}
@@ -4976,7 +4981,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(tab=='val'){const v=rc0.val,L0=v&&isN(v.L)?v.L:s.fv.b,mos=(L0-price)/L0*100,_em=epsTTM(tk),pe=(_em&&_em.v>0)?price/_em.v:null;
   const sc3=[['متحفظة',s.fv.c],['أساسية',s.fv.b],['متفائلة',s.fv.o]];
   return head+scoreCard(tk)+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">${price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'}</div></div>
-  <div class="card"><div class="h">هامش الأمان وسيناريوهات السعر</div><div class="row" style="border:0"><div class="grow">هامش الأمان عن القيمة المعتمدة ${L(fmt(L0))}</div><b class="${mos>=0?'g':'r'}">${L(pct(mos,1))}</b></div><table><tr><th>السيناريو</th><th>القيمة العادلة</th><th>الفرق عن السعر الحالي</th></tr>${sc3.map(([n,vv])=>{const d=(vv/price-1)*100;return `<tr><td>${n}</td><td>${L(fmt(vv))}</td><td class="${d>=0?'g':'r'}">${L(pct(d,1))}</td></tr>`}).join('')}</table></div>
+  <div class="card"><div class="h">هامش الأمان وسيناريوهات السعر</div>${(()=>{const _s=((window.SHARES||{}).tickers||{})[tk]||{};if(!_s.count_divisor_m||!isN(_s.count_alt_m)||!isN(L0))return '';const pr=_s.divisor_fv_pair||{},lo=isN(pr.on_implied)?pr.on_implied:Math.round(L0*100)/100,hi=isN(pr.on_issued)?pr.on_issued:Math.round(L0*100)/100;return '<div class="row" style="border:0"><div class="grow">نطاق أساس عدد الأسهم<div class="mut" style="font-size:10.5px;line-height:1.6">'+L('القاسم مش مقفول بمصدر: المتوسط الوزني اللي EPS المطبوع بيقتضيه ('+fmt(_s.count_divisor_m,2)+' مليون) مقابل العدد المُصدر المطبوع ('+fmt(_s.count_alt_m,2)+' مليون). المعتمد الأقل لحد ما القائمة السنوية 2025 تطبع المتوسط الوزني.')+'</div></div><b>'+L(fmt(lo)+' – '+fmt(hi))+'</b></div>'})()}<div class="row" style="border:0"><div class="grow">هامش الأمان عن القيمة المعتمدة ${L(fmt(L0))}</div><b class="${mos>=0?'g':'r'}">${L(pct(mos,1))}</b></div><table><tr><th>السيناريو</th><th>القيمة العادلة</th><th>هامش السعر عن القيمة</th></tr>${sc3.map(([n,vv])=>{const d=vv>0?(vv-price)/vv*100:null;return `<tr><td>${n}</td><td>${L(fmt(vv))}</td><td class="${d>=0?'g':'r'}">${L(pct(d,1))}</td></tr>`}).join('')}</table></div>
   ${valComp(tk)}
   <div class="card"><div class="h">المكررات والمقارنة</div><div class="grid2"><div class="box"><span class="mut">مكرر السهم</span><b>${L(fmt(pe,1)+'x')}</b>${(()=>{const _e=_em;if(!_e||_e.na||_e.v==null)return '<div class="mut" style="font-size:9.5px;line-height:1.4">'+L('الأساس: غير معروف — المكرر مش محسوب')+'</div>';
    const bw=(_e.numBasis==='unknown')?L('البسط: الأساس غير معروف'):(_e.numBasis==='derived'?L('البسط مشتق — مش مطبوع'):L('البسط مطبوع'));

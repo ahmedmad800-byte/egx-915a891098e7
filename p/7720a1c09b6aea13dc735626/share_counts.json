@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15",
+ "at": "2026-12-16",
  "session": "2026-12-15",
  "rule": "قيمة سوقية = سعر الجلسة × العدد المُصدر؛ EPS = الربح ÷ المتوسط الوزني. الموردة فحص بحد 2%.",
  "tickers": {
@@ -588,8 +588,19 @@
    "cap_vendor": 13870.71,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": 0.0,
-   "printed": [],
-   "eps_note_numerator": "unknown",
+   "printed": [
+    {
+     "asof": "2025-12-31",
+     "issued_m": 1291.5,
+     "note": "رأس المال المصدر والمدفوع 1,291,500,000 جنيه (قيمة اسمية 1 جنيه) — قائمة المركز المالي المجمعة 30/9/2026 ص5، عمود المقارن 31/12/2025"
+    },
+    {
+     "asof": "2026-09-30",
+     "issued_m": 1291.5,
+     "note": "رأس المال المصدر والمدفوع 1,291,500,000 جنيه — قائمة المركز المالي المجمعة 30/9/2026 ص5 (إفصاح 15/11/2026)"
+    }
+   ],
+   "eps_note_numerator": "parent_attributable",
    "eps_note_why": null,
    "count_second_m": null,
    "count_second_src": null,
@@ -5070,8 +5081,29 @@
    "cap_vendor": 1563.76,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": 0.0,
-   "printed": [],
-   "eps_note_numerator": "unknown",
+   "printed": [
+    {
+     "asof": "2024-12-31",
+     "issued_m": 205.122987,
+     "note": "Number of Shares 205,122,987 — FY2024 Earnings Release p7 (market cap at 31 Dec 2024)"
+    },
+    {
+     "asof": "2025-03-31",
+     "issued_m": 205.122987,
+     "note": "Number of Shares 205,122,987 — 1Q 2025 Earnings Release p7 (market cap at 31 March 2025)"
+    },
+    {
+     "asof": "2025-06-30",
+     "issued_m": 205.122987,
+     "note": "Number of Shares 205,122,987 — H1 2025 Earnings Release p7 (market cap at 30 June 2025)"
+    },
+    {
+     "asof": "2025-09-30",
+     "issued_m": 205.122987,
+     "note": "Number of Shares 205,122,987 — 9M 2025 Earnings Release p7 (market cap at 30 September 2025)"
+    }
+   ],
+   "eps_note_numerator": "parent_attributable",
    "eps_note_why": null,
    "count_second_m": 199.206202,
    "count_second_src": "CF.eps: (253.2+100.5)/199.206202",
@@ -5082,7 +5114,16 @@
    "count_next_m": null,
    "count_next_from": null,
    "count_next_note": null,
-   "held_why": null
+   "held_why": null,
+   "count_divisor_m": 236.0,
+   "count_alt_m": 199.206202,
+   "count_divisor_basis": "eps_implied",
+   "count_divisor_note": "16/12/2026: القاسم غير مقفول بمصدر مطبوع. العدد المُصدر المطبوع 199,206,202 (1Q 2026 و9M 2026 ص7) و205,122,987 في إصدارات 2025. EPS المطبوع للشركة بيقتضي متوسطًا وزنيًا أعلى: 1Q25 0.27 على 63,716,495 = 236.0 مليون · 1Q26 0.33 على 78,181,614 = 236.9 · 9M26 1.06 على 247,443,899 = 233.4 · 9M25 0.90 على 217,533,534 = 241.7. المستخدم 236.0 (الأعلى بين الأقرب للفترات) لحد ما ملاحظة المتوسط الوزني في القائمة السنوية 2025 تتقرأ؛ وده يخلي EPS 1.40 بدل 1.66 والقيمة العادلة 13.92 بدل 16.49.",
+   "divisor_fv_pair": {
+    "on_implied": 14.34,
+    "on_issued": 16.49,
+    "note": "on_issued = على العدد المُصدر المطبوع 199,206,202 (16.49، اتحسبت 16/12/2026 قبل قرار القاسم) · on_implied = على المتوسط الوزني اللي EPS الشركة بيقتضيه 236.0 (14.34). المعتمد الأقل (14.34) لحد ما القائمة السنوية 2025 تطبع المتوسط الوزني."
+   }
   },
   "RAKT": {
    "price": null,
