@@ -6,11 +6,10 @@
  "counts": {
   "rows_total": 1249,
   "rows_3m_default": 1242,
-  "rows_non_quarter": 6,
+  "rows_non_quarter": 4,
   "by_basis": {
    "6m": 2,
-   "2q": 3,
-   "12m": 1
+   "2q": 2
   }
  },
  "rows": {
@@ -108,61 +107,6 @@
    "proof_computed": 2079.34,
    "canonical_row_usable": "no",
    "canonical_note": "MULTI-MONTH RESIDUAL: the intervening quarter column is missing from Mubasher's quarterly view, so this 'derived' row is the residual of the span 2025-01-01 to 2025-06-30 (6 months) between the cumulative anchor 1053.75 at 2024-12-31 and 3133.09 at 2025-06-30. It is not a 3-month quarter and must not be summed into a four-quarter total. Use the cumulative anchors instead.",
-   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
-  },
-  "MILS|2026-03-31": {
-   "ticker": "MILS",
-   "period_end": "2026-03-31",
-   "period_basis": "2q",
-   "period_label": "ربعين (أكتوبر 2025 – مارس 2026)",
-   "months": 6,
-   "span": [
-    "2025-10-01",
-    "2026-03-31"
-   ],
-   "usable_annual": true,
-   "usable_quarter": false,
-   "in_ttm_window": false,
-   "proof": {
-    "kind": "residual",
-    "cum_to": 1079.36,
-    "cum_before": 218.18,
-    "stated": 861.18
-   },
-   "proof_computed": 861.18,
-   "canonical_row_usable": "no",
-   "canonical_note": "DERIVED, PRINTED MINUS PRINTED. Nine months to 31/3/2026 net 33,922,976 (2026-05-12_338176_1.pdf pp3-4) minus half year to 31/12/2025 net 16,822,367 (northcairomills.com, page 4 of the 31-12-2025 interim set, attached to the 09:51 report) = 17,100,609. The nine-month cumulative no longer sits in a quarterly slot. ORIGINAL NOTE: RELABELLED 10 Dec (v24): this is a NINE-MONTH CUMULATIVE (1/7/2025-31/",
-   "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
-  },
-  "MPCI|2026-06-30": {
-   "ticker": "MPCI",
-   "period_end": "2026-06-30",
-   "period_basis": "12m",
-   "period_label": "اثنا عشر شهرًا (يوليو 2025 – يونيو 2026)",
-   "months": 12,
-   "span": [
-    "2025-07-01",
-    "2026-06-30"
-   ],
-   "usable_annual": true,
-   "usable_quarter": false,
-   "in_ttm_window": false,
-   "proof": {
-    "kind": "fy_after_three_quarters",
-    "column": 1705.93,
-    "q": [
-     497.89,
-     457.63
-    ],
-    "half": [
-     375.2,
-     375.2
-    ],
-    "stated": 750.41
-   },
-   "proof_computed": 750.41,
-   "canonical_row_usable": "no",
-   "canonical_note": "v24: the vendor column was a TWELVE-MONTH figure (479.96 = the full-year net; its own arithmetic gives a twelve-month revenue of 1,705.93) sitting in a quarterly slot. The quarter is derived by subtraction: 479.96 - 388.758240 = 91.20. The annual figure is kept here so the derivation stays visible. The audited FY2025/26 statement would confirm it. ORIGINAL NOTE: CORRECTION: the attached filing 0C8",
    "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
   }
  },
@@ -280,5 +224,6 @@
    "canonical_note": "WINDOW BREAK (company structure): AMOC moved to a calendar year from 2026, so it printed a transitional six-month period 1/7/2025-31/12/2025 instead of Q3+Q4 2025. No Q3 or Q4 2025 quarter exists to be read. A four-quarter window cannot be contiguous before 31/12/2026 is reported. ORIGINAL NOTE: TRANSITIONAL PERIOD - printed consolidated statements for the six months 1/7/2025 to 31/12/2025 (amoceg",
    "source": "دليل الفترات من صاحب السلسلة 2026-12-09 + تحقق حسابي من الكانوني"
   }
- }
+ },
+ "note_17dec": "MILS 2026-03-31 وMPCI 2026-06-30 اتشالوا من هنا في 17/12/2026: الاتنين بقوا صفوف ثلاثة أشهر مبنية مطبوع ناقص مطبوع في الكانوني (period_basis=quarter)، فمينفعش يفضلوا معلّمين 2q/12m هنا ويمنعوا دخولهم نافذة TTM. باقي الصفوف زي ما هي."
 }

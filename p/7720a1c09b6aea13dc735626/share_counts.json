@@ -532,7 +532,13 @@
    "cap_vendor": 7520.7,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": -0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "issued_m": 510.570561,
+     "note": "عدد الأسهم القائمة خلال الفترة 510,570,561 — ملاحظة 26 (نصيب السهم في الأرباح) ص20 من القوائم المالية المستقلة للفترة المنتهية 30/6/2026 (شركة العربية ملتقى للاستثمارات): ربحية السهم 0.06 جنيه لستة شهور. ir.feedgfm.com/filecontent//4058F7B3-CA46-4E87-B0C7-9407DBCC995F.pdf"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": 510.570561,
@@ -683,7 +689,13 @@
    "cap_vendor": 22008.44,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "issued_m": 374.867445,
+     "note": "عدد الأسهم العادية المصدرة والمسددة بالكامل 374,867,445، والقيمة الاسمية 2 جنيه، ورأس المال المصدر والمدفوع 749,734,890 — ملاحظة 18 (رأس المال المصدر والمدفوع) ص15 من الإيضاحات المتممة للقوائم المستقلة لستة شهور المنتهية 30/6/2026 (العربية للأسمنت). ir.feedgfm.com/filecontent//9F3385BE-3BBB-4F7E-97F2-A2E932795D19.pdf"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -1271,7 +1283,13 @@
    "cap_vendor": 21528.26,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-02-28",
+     "issued_m": 582.790325,
+     "note": "المتوسط المرجح لعدد الأسهم 582,790,325 سهم — ملاحظة 26 (نصيب السهم) ص36 من الإيضاحات المتممة للقوائم المجمعة المختصرة للفترة المنتهية 28/2/2026 (نفس المتوسط للفترة وللثلاثة أشهر وللفترة المقارنة المنتهية 28/2/2025)؛ نصيب السهم 1.18 للستة أشهر و0.58 للثلاثة أشهر وصافي ربح 688,686,691 و340,206,693"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -1299,7 +1317,13 @@
    "cap_vendor": 18230.2,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "issued_m": 1449.450084,
+     "note": "Weighted average number of shares 1,449,450,084 — note 19 Earnings per share, Cleopatra Hospital Company interim condensed consolidated financial statements for the six months ended 30 June 2026 (foudalens.com/disclosures/CLHO.CA/financial_statement/2026-09-06_294346_2.pdf). Share capital EGP 724,725,042 at 30/06/2026 (statement of changes in equity, page 4) = 1,449,450,084 shares at par EGP 0.50."
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -1439,7 +1463,13 @@
    "cap_vendor": 6483.48,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": -0.03,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-09-30",
+     "issued_m": 14.934375,
+     "note": "عدد الأسهم القائمة خلال الفترة 14,934,375 — ملاحظة 32 (تصنيف السهم من الأرباح) ص29 من القوائم المالية المجمعة للفترة المنتهية 30/9/2026 (Crowe، 15/11/2026): صافي ربح الفترة 132,595,847 ونصيب السهم 8.9 جنيه. foudalens.com/disclosures/CPCI.CA/financial_statement/2026-11-16_297937_1.pdf"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -3998,7 +4028,13 @@
    "cap_vendor": 1330.66,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": -0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-03-31",
+     "issued_m": 10.7,
+     "note": "عدد الأسهم 10,700,000 — ملاحظة 24 (نصيب السهم في الأرباح) ص13 من القوائم المالية للفترة المنتهية 31/3/2026: (33,922,976 - 13,350,000 حصة العاملين والمجلس) ÷ 10,700,000 = 1.92؛ ونفس العدد في ص14 من قوائم نصف السنة المنتهية 31/12/2025: (16,824,304 - 6,700,000) ÷ 10,700,000 = 0.94. https://foudalens.com/disclosures/MILS.CA/financial_statement/2026-05-12_287972_nbab892e2df.pdf"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": 10.7,
@@ -4222,7 +4258,13 @@
    "cap_vendor": 6579.75,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-06-30",
+     "issued_m": 22.75,
+     "note": "عدد الأسهم 22,750,000 = رأس المال المدفوع 227,500,000 ÷ القيمة الاسمية 10 جنيه — ص1 من تقرير حوكمة الشركات المرفق بإفصاح 30/9/2026 https://foudalens.com/disclosures/MPCI.CA/financial_statement/2026-09-30_295349_1.pdf ؛ وجدول هيكل الملكية ص8 يؤكدها (13,658,735 سهم = 60.0384%، 1,656,124 = 7.2797%). الترخيص برأس مال 1.1 مليار وزيادة 300 مليون لم تكتمل قانونًا في 30/6/2026 (رد الشركة على الجهاز المركزي للمحاسبات 18/10/2026)."
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
@@ -4850,7 +4892,13 @@
    "cap_vendor": 31459.0,
    "vendor_session": "2026-12-15",
    "count_vs_vendor_pct": 0.0,
-   "printed": [],
+   "printed": [
+    {
+     "asof": "2026-09-30",
+     "issued_m": 2824.470164,
+     "note": "عدد الأسهم القائمة 2,824,470,164 — ملاحظة 62 (أسهم الخزينة) ص54 من الإيضاحات المتممة للقوائم المجمعة للفترة المنتهية 30/9/2026: أسهم رأس المال المصدر المكتتب فيها 2,859,914,173 سهم (قيمة اسمية 2 جنيه، رأس مال 5,719,828,346) ناقص أسهم خزينة 35,444,009 سهم = 2,824,470,164 سهم بقيمة اسمية صافية 5,392,821,658. foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_1.pdf"
+    }
+   ],
    "eps_note_numerator": "unknown",
    "eps_note_why": null,
    "count_second_m": null,
