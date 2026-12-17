@@ -391,7 +391,7 @@ function techCalc(a,cal,idx100){ // a: [{d,c,h,l,v}] معدّلة؛ cal: تقو�
  return {ser:{C,H,L:L_},avgv:sv,ok,cnt,e3ok:cnt>=TP.e3,F,e1,e2,e3,word,rsi,macd,sig,atr,atrp,obvd,vr,roc,W,X,brk,pos,pT,pM,pF,pS,pR,sum,retS,retM,rsAdj,score:ok?Math.max(0,Math.min(100,sum+rsAdj)):null};
 }
 /* JUFO: منحتا 28/10/2025 و28/07/2026 ممنوع إضافتهما هنا — السلسلة معدّلة أصلاً في المصدر (شوف التحذير عند pxadj). */
-function ceLn(t){const D=EGXD,out=[];D.ce.concat(D.pxadj||[]).filter(e=>e.t==t).forEach(e=>{let ln=0;if(e.cpn>0){let P=null;for(let i=D.dates.length-1;i>=0;i--)if(D.dates[i]<e.d&&D.px[t].c[i]>0){P=D.px[t].c[i];break}ln=P?Math.log(P/(P-e.cpn)):0}else if(e.k>0)ln=Math.log(e.k);out.push({d:e.d,ln,voladj:e.voladj!==false})});return out}
+function ceLn(t){const D=EGXD,out=[],TD=(function(){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')})();D.ce.concat(D.pxadj||[]).filter(e=>e.t==t).forEach(e=>{if(!(e&&e.d&&e.d<=TD))return;let ln=0;if(e.cpn>0){let P=null;for(let i=D.dates.length-1;i>=0;i--)if(D.dates[i]<e.d&&D.px[t].c[i]>0){P=D.px[t].c[i];break}ln=P?Math.log(P/(P-e.cpn)):0}else if(e.k>0)ln=Math.log(e.k);out.push({d:e.d,ln,voladj:e.voladj!==false})});return out}
 /* الحجم مايتضربش في معامل الحدث إلا لو الأسهم الجديدة كانت بتتداول من تاريخ الحدث نفسه.
    ADIB 2025-11-10: الأسهم المكتتبة ماتقيدتش غير 11/05/2026، فحجم ما قبل 10/11 هو العدد المتداول الحقيقي ومابيتضربش في 1.1482. */
 function baseHist(t){const D=EGXD,X=D.px[t],ev=ceLn(t),out=[];
@@ -3129,6 +3129,7 @@ function autoRebaseStops(){
    const key=caKey(tk,e);
    if(S.caApplied[key])return;
    if(!/^\d{4}-\d\d-\d\d$/.test(e.d||'')){flags[key]='تعديل بدون تاريخ في المصدر — لم يُطبَّق على الوقف';return}
+   if(e.d>(function(){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')})())return;
    if(e.verify==='pending'){flags[key]='معامل تعديل قيد التحقق ('+(e.d||'')+') — لم يُطبَّق على الوقف ولا على أي حساب قرار';return}
    if(last.d&&e.d<=last.d){S.caApplied[key]='pre-stop';return}
    if(isN(e.cpn)&&e.cpn>0)feed.push({tk,date:e.d,kind:'dividend',amount:e.cpn,key,txt:'تعديل تلقائي من مصدر البيانات: توزيع نقدي '+fmt(e.cpn)+' في '+DMY(e.d)});
