@@ -8524,7 +8524,26 @@
    ],
    "sub_reasons": [],
    "historical_mixed_years": [],
-   "annual_verified": false
+   "annual_verified": false,
+   "price_history": {
+    "first_trade_date": "2025-07-22",
+    "last_session": "2026-12-17",
+    "sessions_available": 347,
+    "sessions_in_data_js": 333,
+    "sessions_in_prices_json": 14,
+    "reason": "السهم اتقيد مؤقتاً 22/01/2025 وبدأ التداول 22/07/2025، فمفيش جلسات قبله في أي مصدر",
+    "listing_evidence": [
+     "13/01/2025 Listing Request from Bonyan for Development and Trade",
+     "22/01/2025 Listing the Shares of Bonyan (Temporary Listing) (Main Market)",
+     "20/07/2025 Execution of the Public & Private Offering",
+     "22/07/2025 Ring the Bell ceremony marking trading commencement"
+    ],
+    "threshold_sessions": 400,
+    "threshold_eta": "أول مارس 2027 تقريباً (فاضل 53 جلسة)",
+    "checked": "2026-12-17",
+    "src": "mubasher chartData (347 bars) + egx.com.eg NewsSearch (listing notices); data.js series matches the chartData bars session-for-session up to 2026-11-29",
+    "note": "الحد 400 لم يتغير، ولم تُضف أي جلسة. القيمة العادلة تبقى فاضية لحد ما الجلسات تكمل."
+   }
   },
   "CIRA": {
    "status": "unverified_incomplete",
