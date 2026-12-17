@@ -825,7 +825,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const AG=collapsed?.5+.5*Math.max(0,Math.min(1,4*qa[0]/(qa[0]+qa[1]+qa[2]+qa[3]))):1;
   const nonCoupon=EGXD.ce.concat(S.cex||[]).some(e=>e.t==t&&!(e.cpn>0)),hasEps=(function(){const _e=epsTTM(t);return !!(_e&&_e.v!=null)})();
   let AY=null;if(!(nonCoupon&&!hasEps)){if(bank){if(BV>0&&roe>0)AY=BV*roe/CF.coe}else if(E>0&&pe>0)AY=E*pe*AG}
-  const az=azs[t],AX=isN(az)&&med!=null?Math.max(.9,Math.min(1.1,1+.5*(az-med))):1,AH0=isN(AY)?AY*AX:null;const opx=((S.inp||{})[t]||{}).ownPE,AS_=(CF.manualOn==1&&opx>0&&E>0&&!bank)?E*opx*AG:null,AT_=isN(AH0)&&isN(AS_)?(AH0+AS_)/2:(isN(AH0)?AH0:AS_),AH=AH0;
+  const az=azs[t],AX=isN(az)&&med!=null?Math.max(.9,Math.min(1.1,1+.5*(az-med))):1,AH0=isN(AY)?(bank?AY:AY*AX):null;const opx=((S.inp||{})[t]||{}).ownPE,AS_=(CF.manualOn==1&&opx>0&&E>0&&!bank)?E*opx*AG:null,AT_=isN(AH0)&&isN(AS_)?(AH0+AS_)/2:(isN(AH0)?AH0:AS_),AH=AH0;
   const x=extOv(t),AI=x[0]>0?x[0]:null,AJ=(x[1]>0&&x[1]!=(AI||0))?x[1]:null,AK=(AI!=null)+(AJ!=null);
   const AL=isN(AH)&&AK>0?(AH+(AI||0)+(AJ||0))/(1+AK):null;
   const nums=[AH,AI,AJ].filter(isN),AM=AL!=null?(Math.max(...nums)-Math.min(...nums))/AL:null,AN=AM!=null&&AM>CF.blendDiv;
@@ -847,7 +847,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const comps=[S1,T1,U1,V1].filter(isN),W=comps.reduce((a,b)=>a+b,0),X=comps.length>=3;
   const Y=X?100*W/(R.atr[0]+R.dd[0]+R.liq[0]+(isN(U1)?R.beta[0]:0)):null;
   const Z=(tc&&tc.ok&&f.ok)?1:0;
-  val[t]={E,BV,beta,pe,roe,collapsed,AG,AY,AX,AZ:az,AH,AI,AJ,AL,AM,AN,L,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:AK,fvSpread0:_spread0,fvTierOn:_tierOn0}});
+  val[t]={E,BV,beta,pe,roe,collapsed,AG,AY,AX:bank?1:AX,AZ:az,AH,AI,AJ,AL,AM,AN,L,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:AK,fvSpread0:_spread0,fvTierOn:_tierOn0}});
  // --- حسابات: المستويات والمراكز والبوابات
  const rows={};let portMV=0;
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t)>0?px(t):ST[t].price;const q=p?p.q:0;portMV+=q*d});
