@@ -1,56 +1,6 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-17",
  "events": [
-  {
-   "t": "AMIA",
-   "type": "agm",
-   "date": "2026-09-10",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "Extraordinary general assembly, 15:00",
-   "src": "https://www.mubasher.info/markets/CASE/stocks/AMIA/calendar"
-  },
-  {
-   "t": "RMDA",
-   "type": "agm",
-   "date": "2026-09-13",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "Extraordinary general assembly, 15:00",
-   "src": "https://www.mubasher.info/markets/CASE/stocks/RMDA/calendar"
-  },
-  {
-   "t": "CLHO",
-   "type": "agm",
-   "date": "2026-09-15",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "Ordinary general assembly, 15:00",
-   "src": "https://www.mubasher.info/markets/CASE/stocks/CLHO/calendar"
-  },
-  {
-   "t": "ISPH",
-   "type": "agm",
-   "date": "2026-09-15",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "Ordinary general assembly, 14:30",
-   "src": "https://www.mubasher.info/markets/CASE/stocks/ISPH/calendar"
-  },
-  {
-   "t": "EFIH",
-   "type": "agm",
-   "date": "2026-09-17",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "Extraordinary general assembly, 15:00",
-   "src": "https://www.mubasher.info/markets/CASE/stocks/EFIH/calendar"
-  },
   {
    "t": "OLFI",
    "type": "dividend",
@@ -60,6 +10,16 @@
    "amount": null,
    "note": "Cash dividend (distribution date; ex = entitlement date as listed; amount not shown)",
    "src": "https://www.mubasher.info/markets/CASE/stocks/OLFI/calendar"
+  },
+  {
+   "t": "EFID",
+   "type": "bonus",
+   "date": "2026-09-28",
+   "ex": "2026-09-28",
+   "pay": null,
+   "amount": null,
+   "note": "Bonus shares",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/EFID/calendar"
   },
   {
    "t": "EFID",
@@ -100,6 +60,16 @@
    "amount": null,
    "note": "Ordinary general assembly, 15:00",
    "src": "https://www.mubasher.info/markets/CASE/stocks/MILS/calendar"
+  },
+  {
+   "t": "ISPH",
+   "type": "dividend",
+   "date": "2026-10-11",
+   "ex": "2026-10-11",
+   "pay": null,
+   "amount": null,
+   "note": "Cash dividend",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/ISPH/calendar"
   },
   {
    "t": "BONY",
@@ -194,6 +164,16 @@
   {
    "t": "MILS",
    "type": "dividend",
+   "date": "2026-11-02",
+   "ex": "2026-11-02",
+   "pay": null,
+   "amount": null,
+   "note": "Cash dividend",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/MILS/calendar"
+  },
+  {
+   "t": "MILS",
+   "type": "dividend",
    "date": "2026-11-05",
    "ex": "2026-11-02",
    "pay": "2026-11-05",
@@ -263,6 +243,36 @@
    "src": "https://www.mubasher.info/markets/CASE/stocks/ISPH/calendar"
   },
   {
+   "t": "POUL",
+   "type": "dividend",
+   "date": "2026-11-15",
+   "ex": "2026-11-15",
+   "pay": null,
+   "amount": null,
+   "note": "Cash dividend",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/POUL/calendar"
+  },
+  {
+   "t": "EGAL",
+   "type": "dividend",
+   "date": "2026-11-16",
+   "ex": "2026-11-16",
+   "pay": null,
+   "amount": null,
+   "note": "Cash dividend",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/EGAL/calendar"
+  },
+  {
+   "t": "CPCI",
+   "type": "dividend",
+   "date": "2026-11-17",
+   "ex": "2026-11-17",
+   "pay": null,
+   "amount": null,
+   "note": "Cash dividend",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/CPCI/calendar"
+  },
+  {
    "t": "MFPC",
    "type": "other",
    "date": "2026-11-18",
@@ -306,6 +316,16 @@
   {
    "t": "MPCI",
    "type": "dividend",
+   "date": "2026-11-25",
+   "ex": "2026-11-25",
+   "pay": null,
+   "amount": null,
+   "note": "Cash dividend",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/MPCI/calendar"
+  },
+  {
+   "t": "MPCI",
+   "type": "dividend",
    "date": "2026-11-30",
    "ex": "2026-11-25",
    "pay": "2026-11-30",
@@ -344,16 +364,6 @@
    "src": "https://www.mubasher.info/markets/CASE/stocks/CIRA/calendar"
   },
   {
-   "t": "CIRA",
-   "type": "agm",
-   "date": "2026-12-07",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "Extraordinary general assembly, 15:30",
-   "src": "https://www.mubasher.info/markets/CASE/stocks/CIRA/calendar"
-  },
-  {
    "t": "RMDA",
    "type": "agm",
    "date": "2026-12-15",
@@ -362,6 +372,26 @@
    "amount": null,
    "note": "Extraordinary general assembly, 15:00",
    "src": "https://www.mubasher.info/markets/CASE/stocks/RMDA/calendar"
+  },
+  {
+   "t": "ARCC",
+   "type": "dividend",
+   "date": "2026-12-20",
+   "ex": "2026-12-20",
+   "pay": null,
+   "amount": null,
+   "note": "Cash dividend",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/ARCC/calendar"
+  },
+  {
+   "t": "CIRA",
+   "type": "dividend",
+   "date": "2026-12-21",
+   "ex": "2026-12-21",
+   "pay": null,
+   "amount": null,
+   "note": "Cash dividend",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/CIRA/calendar"
   },
   {
    "t": "ARCC",
@@ -402,6 +432,26 @@
    "amount": null,
    "note": "Extraordinary general assembly, 14:30",
    "src": "https://www.mubasher.info/markets/CASE/stocks/EFID/calendar"
+  },
+  {
+   "t": "EFIH",
+   "type": "dividend",
+   "date": "2026-12-27",
+   "ex": "2026-12-27",
+   "pay": null,
+   "amount": null,
+   "note": "Cash dividend",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/EFIH/calendar"
+  },
+  {
+   "t": "EFIH",
+   "type": "dividend",
+   "date": "2026-12-30",
+   "ex": null,
+   "pay": "2026-12-30",
+   "amount": null,
+   "note": "Cash dividend",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/EFIH/calendar"
   },
   {
    "t": "ORWE",
