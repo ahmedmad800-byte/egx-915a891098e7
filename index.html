@@ -3922,8 +3922,8 @@ function benchCard(ps){
  const brow=(nm,sub,rate,extra)=>'<div class="row" style="padding:4px 0;align-items:flex-start"><div class="grow"><div style="font-size:12.5px">'+L(nm)+'</div><div class="mut" style="font-size:10.5px">'+L(sub)+'</div></div><div style="text-align:end"><b class="g" style="font-size:13px">'+L(sg(rate))+'</b>'+(extra?'<div class="mut" style="font-size:10px">'+L(extra)+'</div>':'')+'</div></div>';
  let h='';
  const _as=B.asof?(' · حتى '+DMY(B.asof)):'';
- if(hurRate!=null)h+=brow(hur.name,'بديل صفر مجهود · عائد سنة كاملة صافي بعد المصاريف'+_as,hurRate,'');
- if(pas&&isN(pas.ret))h+=brow(pas.name,'بديل سلبي · عائد سنة كاملة صافي بعد المصاريف'+_as,pas.ret,isN(pas.fee)?'مصاريف '+fmt(pas.fee,2)+'% مخصومة قبل العائد':'');
+ /* قرار أحمد 18 ديسمبر 2026: MTF وCMS اتشالوا من كارت المقارنة — رقم أداء واحد ومؤشر مرجعي واحد (EGX100).
+    البديلين عائد سنة كاملة مقابل فترة المحفظة، فالمقارنة مضللة. h ما بقاش بيتحسب. */
  let ow=[];
  if(hurRate!=null){ow=owned().map(t=>{const pp=position(t);const ds=(S.lots||[]).filter(l=>l.tk==t&&l.date).map(l=>l.date).sort();const dh=ds[0]||d0;const dys=Math.max(1,Math.round((pd(d1)-pd(dh))/86400000));return {t,pct:pp.plNetPct,hur:hurRate*dys/365}}).sort((a,b)=>a.pct-b.pct)}
  const num2=x=>'<bdi dir="ltr">'+(x>0?'+':'')+fmt(x,1)+'%</bdi>';
@@ -3931,10 +3931,8 @@ function benchCard(ps){
  const behind=ow.filter(x=>isN(x.pct)&&x.pct<x.hur).length;
  return '<div class="card"><div class="h"><span>محفظتك مقابل العائد البديل</span><span class="mut" style="font-size:10.5px">'+L(cal)+' يوم</span></div>'
   +'<div style="text-align:center;margin:2px 0 10px"><div class="'+cls(port)+'" style="font-size:31px;font-weight:700;line-height:1.1">'+L(sg(port))+'</div><div class="mut" style="font-size:11px">بعد التكاليف، من '+DMY(d0)+' (TWR)</div></div>'
-  +'<div class="mut" style="font-size:10px;margin:2px 0 0;text-align:start">محفظتك '+L(String(cal))+' يوم من '+DMY(d0)+' · البديلين عائد سنة كاملة، فمفيش فرق مطروح بينهم</div>'
-  +h
-  +(ows?'<div class="mut" style="font-size:11px;margin:10px 0 2px">أسهمك مقابل البديل صفر مجهود، من تاريخ الشراء</div>'+ows:'')
-  +(ow.length?'<div class="mut" style="font-size:10.5px;margin-top:6px">'+L(String(behind))+' من '+L(String(ow.length))+' تحت البديل صفر مجهود</div>':'')
+  +'<div class="mut" style="font-size:10px;margin:2px 0 0;text-align:start">'+L('العائد الحقيقي بعد التكاليف من '+DMY(d0)+' حتى '+DMY(d1)+' — الإيداعات والسحوبات مستبعدة')+'</div>'
+  +'<div class="mut" style="font-size:11px;margin-top:6px">'+L('المقارنة المرجعية الوحيدة هي EGX100 في بطاقة الأداء.')+'</div>'
   +'<div class="mut" style="font-size:10px;margin-top:6px">المصدر: سلسلة صافي قيمة أصول الصندوق المنشورة · للعرض فقط — البديلين مش داخلين في أي قرار</div>'
   +'</div>';
 }
