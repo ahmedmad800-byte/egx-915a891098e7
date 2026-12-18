@@ -5775,6 +5775,11 @@ function mkTopCard(){
  return `<div class="card" style="padding:12px;margin-top:10px">
   <div class="mut" style="font-size:11px">جلسة ${L(sess)}${D?' · '+L(String(D.n))+' سهماً في ملف السوق'+(D.n>D.nUsed?' ('+L(String(D.n-D.nUsed))+' مستثنى)':''):''}</div>
   <div style="font-size:14px;font-weight:700;line-height:1.6;margin-top:2px">السوق <b style="color:${col}">${L(w)}</b> — ${L(String(m.tot))} من 6 شروط</div>
+  ${(()=>{const c30=idxs[0].ch;if(!isN(c30)||!up||!dn)return '';let t;
+    if(c30>0.05&&dn>up)t='EGX30 صاعد '+pct(c30,1)+' و'+dn+' سهم نازل مقابل '+up+' صاعد — الصعود جاي من أسهم كبيرة، مش من اتساع.';
+    else if(c30<-0.05&&up>dn)t='EGX30 نازل '+pct(c30,1)+' و'+up+' سهم صاعد مقابل '+dn+' نازل — النزول في الأسهم الكبيرة، والسوق أوسع من المؤشر.';
+    else t='المؤشر والاتساع في نفس الاتجاه: EGX30 '+pct(c30,1)+' و'+up+' ساعد مقابل '+dn+' نازل.';
+    return `<div style="font-size:11.5px;line-height:1.55;margin-top:3px">${L(t)}</div>`})()}
   <div class="mut" style="font-size:11.5px">${L(up+' صعدوا · '+fl+' ثابت · '+dn+' نزلوا')}</div>
   <div style="display:flex;gap:6px;margin-top:8px">${idxs.map(x=>`<div class="box" style="flex:1 1 0;min-width:0;padding:6px 4px;text-align:center"><span class="mut" style="font-size:10.5px">${x.k}</span><br><b style="font-size:13px;white-space:nowrap">${isN(x.l)?L(fmt(x.l,0)):'—'}</b><br><span class="${x.ch==null?'mut':(x.ch>=0?'g':'r')}" style="font-size:11px;white-space:nowrap">${x.ch==null?'—':L(pct(x.ch,1))}</span></div>`).join('')}</div>
   <div style="display:flex;align-items:center;gap:5px;margin-top:9px">${dots.map(f=>`<span style="width:9px;height:9px;border-radius:50%;background:${f?col:'var(--soft)'};display:inline-block"></span>`).join('')}<span class="mut" style="font-size:10.5px;margin-inline-start:4px">${L((m.pts||[]).map((p,i)=>['30','70','100'][i]+': '+p+'/2').join(' · '))}</span></div>
@@ -5809,40 +5814,45 @@ function mkMoversCard(){
  const restHtml=rest.length?`<details style="margin-top:6px"><summary class="mut" style="font-size:11.5px;cursor:pointer">عرض الكل (${L(String(rest.length))} قطاع)</summary><div style="margin-top:4px">${rest.map(s=>`<div class="row" style="padding:3px 0"><span class="grow" style="font-size:11.5px;min-width:0;line-height:1.25;word-break:break-word">${L(s.k)}</span><b class="${s.avg>=0?'g':'r'}" style="font-size:11.5px;flex:none">${L(pct(s.avg,1))}</b></div>`).join('')}</div></details>`:'';
  return `<div class="card" style="padding:12px;margin-top:8px"><div class="h" style="font-size:13px"><span>ما حرّك السوق</span><span class="mut" style="font-size:10.5px">متوسط تغير القطاع · جلسة ${L(DMY(D.asof))}</span></div><div class="grid2" style="gap:10px"><div style="min-width:0">${half(neg,'r','هابط')}</div><div style="min-width:0">${half(pos,'g','صاعد')}</div></div>${restHtml}</div>`;
 }
-function riskLevel(atrp){const v=atrp*100;const lvl=!isN(v)?null:v<3?1:v<6?2:v<10?3:v<15?4:5;return {v,lvl};}
-function riskBar(atrp){const r=riskLevel(atrp);if(r.lvl==null)return '<span class="mut">—</span>';
- const col=['var(--g)','var(--g)','var(--am)','var(--or)','var(--r)'][r.lvl-1];
- return `<span style="display:inline-flex;gap:2px;vertical-align:middle">${[1,2,3,4,5].map(i=>`<span style="width:12px;height:8px;border-radius:2px;background:${i<=r.lvl?col:'var(--soft)'};display:inline-block"></span>`).join('')}</span> <b style="font-size:11px;color:${col}">${L(fmt(r.v,1)+'%')}</b>`;}
+function riskLevel(D,stop){const v=(isN(D)&&isN(stop)&&D>0)?(D-stop)/D*100:null;const lvl=!isN(v)?null:(v<0?5:v<3?1:v<6?2:v<10?3:v<15?4:5);return {v,lvl};}
+function riskBar(D,stop){const r=riskLevel(D,stop);if(r.lvl==null)return '<span class="mut">—</span>';
+ const col=r.v<0?'var(--r)':['var(--g)','var(--g)','var(--am)','var(--or)','var(--r)'][r.lvl-1];
+ return `<span style="display:inline-flex;gap:2px;vertical-align:middle">${[1,2,3,4,5].map(i=>`<span style="width:12px;height:8px;border-radius:2px;background:${i<=r.lvl?col:'var(--soft)'};display:inline-block"></span>`).join('')}</span> <b style="font-size:11px;color:${col}">${L(r.v<0?'تحت الوقف':fmt(r.v,1)+'%')}</b>`;}
 function mkRuler(tk){
  const x=getRC()[tk],pl=x.plan||{},D=px(tk);
  const stop=isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null),tgt=isN(pl.res)?pl.res:null;
  if(!(stop>0)||!(tgt>0)||!(D>0))return '';
- const lo=Math.min(stop,D),hi=Math.max(tgt,D),span=(hi-lo)||1;
- const W=320,H=48,pad=10,iw=W-pad*2;
- const px_=v=>pad+Math.max(0,Math.min(1,(v-lo)/span))*iw;
- const xd=px_(D),xs=px_(stop),xt=px_(tgt);
+ const lo=Math.min(stop,tgt,D),hi=Math.max(stop,tgt,D),span=(hi-lo)||1;
+ const W=320,H=64,pad=12,iw=W-pad*2,by=22,bh=14;
+ const X=v=>pad+Math.max(0,Math.min(1,(v-lo)/span))*iw;
+ const xd=X(D),xs=X(stop),xt=X(tgt);
+ const x1=Math.min(xs,xd),x2=Math.max(xs,xd),x3=Math.min(xt,xd),x4=Math.max(xt,xd);
+ const redW=Math.max(0,x2-x1),grnW=Math.max(0,x4-x3);
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="direction:ltr;max-width:100%;display:block">
-  <text x="${pad}" y="10" font-size="9" fill="var(--r)" text-anchor="start">وقف</text>
-  <text x="${W-pad}" y="10" font-size="9" fill="var(--g)" text-anchor="end">هدف</text>
-  <rect x="${pad}" y="18" width="${iw}" height="8" rx="4" fill="var(--soft)"/>
-  <rect x="${xs.toFixed(1)}" y="18" width="${Math.max(0,xd-xs).toFixed(1)}" height="8" fill="var(--r)" opacity=".30"/>
-  <rect x="${xd.toFixed(1)}" y="18" width="${Math.max(0,xt-xd).toFixed(1)}" height="8" fill="var(--g)" opacity=".30"/>
-  <circle cx="${xd.toFixed(1)}" cy="22" r="6" fill="var(--ink)"/>
-  <text x="${xs.toFixed(1)}" y="42" font-size="10" fill="var(--mut)" text-anchor="middle">${fmt(stop,2)}</text>
-  <text x="${xd.toFixed(1)}" y="42" font-size="10" fill="var(--ink)" text-anchor="middle" font-weight="700">${fmt(D,2)}</text>
-  <text x="${xt.toFixed(1)}" y="42" font-size="10" fill="var(--mut)" text-anchor="middle">${fmt(tgt,2)}</text>
+  <rect x="${pad}" y="${by}" width="${iw}" height="${bh}" rx="4" fill="var(--soft)" stroke="var(--line)"/>
+  <rect x="${x1.toFixed(1)}" y="${by}" width="${redW.toFixed(1)}" height="${bh}" fill="var(--r)" opacity=".80"/>
+  <rect x="${x3.toFixed(1)}" y="${by}" width="${grnW.toFixed(1)}" height="${bh}" fill="var(--g)" opacity=".80"/>
+  <rect x="${xd.toFixed(1)}" y="${by-4}" width="2" height="${bh+8}" fill="var(--ink)"/>
+  <text x="${pad}" y="14" font-size="9.5" fill="var(--r)" text-anchor="start">وقف ${fmt(stop,2)}</text>
+  <text x="${W-pad}" y="14" font-size="9.5" fill="var(--g)" text-anchor="end">هدف ${fmt(tgt,2)}</text>
+  <text x="${xd.toFixed(1)}" y="${by+bh+15}" font-size="10.5" fill="var(--ink)" text-anchor="middle" font-weight="700">السعر ${fmt(D,2)}</text>
+  ${redW>=46?`<text x="${((x1+x2)/2).toFixed(1)}" y="${by+bh+15}" font-size="9" fill="var(--mut)" text-anchor="middle">−${fmt(Math.abs(D-stop),2)}</text>`:''}
+  ${grnW>=46?`<text x="${((x3+x4)/2).toFixed(1)}" y="${by+bh+15}" font-size="9" fill="var(--mut)" text-anchor="middle">+${fmt(Math.abs(tgt-D),2)}</text>`:''}
  </svg>`;
 }
-function cmpBar(label,v,cls){const p=isN(v)?Math.max(0,Math.min(100,v)):null;return `<div style="margin-top:4px"><div style="display:flex;justify-content:space-between;font-size:10.5px"><span class="mut">${label}</span><b>${p==null?'—':L(fmt(p,0)+'%')}</b></div><div style="height:6px;border-radius:3px;background:var(--soft);overflow:hidden"><i style="display:block;height:6px;width:${p==null?0:p}%;background:${cls||'var(--acc)'}"></i></div></div>`;}
+function cmpBar(label,v,cls,valTxt){const p=isN(v)?Math.max(0,Math.min(100,v)):null;return `<div style="margin-top:4px"><div style="display:flex;justify-content:space-between;font-size:10.5px"><span class="mut">${label}</span><b>${valTxt!=null?valTxt:(p==null?'—':L(fmt(p,0)+'%'))}</b></div><div style="height:6px;border-radius:3px;background:var(--soft);overflow:hidden"><i style="display:block;height:6px;width:${p==null?0:p}%;background:${cls||'var(--acc)'}"></i></div></div>`;}
 function mkOppCard(tk){
  const x=getRC()[tk],v=x.val||{},f=x.fin||{},D=px(tk);
  const d=decSix(tk);
+ const stop=isN(x.TSe)?x.TSe:(isN((x.plan||{}).stop)?x.plan.stop:null);
+ const ec=entryConds(tk),ecN=ec.conds.length,ecMet=ec.conds.filter(z=>z.state==='met').length;
  return `<div class="card" style="padding:12px;margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><a href="#/stock/${tk}/overview" style="text-decoration:none;color:inherit;min-width:0"><b>${L(tk)}</b> <span class="mut" style="font-size:11px">${L((META[tk]||{}).sector||'')}</span></a><span style="flex:none">${chip(d.t)}</span></div>
   <div class="mut" style="font-size:11px;margin-top:2px">السعر ${L(fmtP(D))} · القيمة العادلة ${isN(v.L)?L(fmtP(v.L)):'—'} · الدرجة ${isN(x.J)?L(fmt(x.J,0)):'—'}</div>
   <div style="margin-top:6px">${mkRuler(tk)}</div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:10.5px"><span class="mut">المخاطرة</span>${riskBar(x.tc&&x.tc.atrp)}</div>
-  ${cmpBar('اكتمال البيانات',x.cq?x.cq.comp:null,'var(--bl)')}
-  ${cmpBar('اكتمال القوائم المالية',f.ok?(f.comp!=null?f.comp:null):0,'var(--tl)')}</div>`;
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:10.5px"><span class="mut">المخاطرة · المسافة للوقف</span>${riskBar(D,stop)}</div>
+  ${cmpBar('اكتمال الشروط',ecN?ecMet/ecN*100:null,'var(--bl)',ecN?L(String(ecMet)+' من '+String(ecN)):null)}
+  ${cmpBar('اكتمال البيانات الأساسية',x.cq?x.cq.comp:null,'var(--tl)')}
+  <details style="margin-top:6px"><summary class="mut" style="font-size:10.5px;cursor:pointer">تفاصيل الاكتمال</summary><div style="padding:2px 0 0">${cmpBar('اكتمال القوائم المالية',f.ok?(f.comp!=null?f.comp:null):0,'var(--mut)',f.ok&&f.nR!=null?L(String(f.nR)+' من '+String(f.nT)):null)}${(x.cq&&x.cq.pts&&x.cq.pts.length)?`<div class="mut" style="font-size:10px;margin-top:4px">${L(x.cq.pts.join(' · '))}</div>`:''}${(ec.failed&&ec.failed.length)?`<div class="mut" style="font-size:10px;margin-top:4px">شروط مش مكتملة: ${L(ec.failed.join(' · '))}</div>`:''}</div></details></div>`;
 }
 function marketPage(){
  if(typeof EGXD==='undefined'||!EGXD)return '';
