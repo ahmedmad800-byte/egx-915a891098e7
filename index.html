@@ -4824,7 +4824,8 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
   const pass=ec.conds.filter(z=>z.state==='met').length;
   return `<div class="card" id="gatesCard"><div class="h"><span>شروط الدخول</span><span class="mut" style="font-size:10.5px">قواعد 8 ديسمبر 2026</span></div>
  ${bandCard(tk)}${openLine(tk)}${sizeCard(tk)}
- ${ec.conds.map(gateRow).join('')}
+ ${ec.conds.filter(z=>z.state!=='met').map(gateRow).join('')}
+ ${ec.conds.filter(z=>z.state==='met').length?`<details style="margin-top:6px"><summary class="mut" style="font-size:11.5px;cursor:pointer">الشروط المتحققة (${ec.conds.filter(z=>z.state==='met').length})</summary><div style="margin-top:4px">${ec.conds.filter(z=>z.state==='met').map(gateRow).join('')}</div></details>`:''}
  <div class="mut" style="font-size:11px;margin-top:4px">${pass} من ${ec.conds.length} متحققة.</div>
  <details style="margin-top:8px"><summary class="mut" style="font-size:11.5px;cursor:pointer">شروط الأمان في السهم</summary><div style="margin-top:6px">${sf.conds.map(gateRow).join('')}</div></details></div>`}
  if(!rg.conds.length&&!sf.conds.length)return '';
@@ -4985,7 +4986,7 @@ function evtCard(tk){const all=(window.EVTC&&window.EVTC.rows)||[];const rs=all.
  return h+pastLine+'</div>'}
 function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x)return '';
  const d=decSix(tk),W=(sg.why||[]).slice(),R=[];
- const strip=t=>String(t||'').replace(/[،,]?\s*(?:ف)?التوصية\s+(?:شراء|تعزيز|احتفاظ|انتظار|مراجعة|تقليل|بيع)\s*/g,'').replace(/\s*·\s*$/,'').trim();
+ const strip=t=>String(t||'').replace(/[،,]?\s*(?:ف)?التوصية\s+(?:شراء|تعزيز|احتفاظ|انتظار|مراجعة|تقليل|بيع)\s*/g,'').replace(/^(?:(?:بسبب|ناقص)\s*[:：]\s*)+/,'').replace(/\s*·\s*$/,'').trim();
  const FBS=(()=>{try{const f0=addFund(tk);return (f0&&f0.state==='failed'&&f0.breaks&&f0.breaks.length)?f0.breaks:null}catch(e){return null}})();
  if(d.t==='بيع'&&FBS){FBS.slice(0,2).forEach(b=>R.push('شرط مالي مكسور: '+b));}
   else if(d.t==='مراجعة'){const _z=p?stopStatus(tk):null,_brk=!!_z&&(_z.state==='confirmed'||_z.state==='blocked'||_z.state==='intraday');
@@ -4993,14 +4994,16 @@ function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x
    else if(d.sub){R.push(d.sub);if(d.gateDerived)R.push('رقم محسوب من الإفصاح التراكمي')}
    else R.push('الدرجة أقل من حد المراجعة');}
  else if(d.t===CAPW){R.push('كل شروط الدخول متحققة ما عدا حجم الدفعة — السعر والدرجة والتقييم مش هما المانع');}
- else{const filt=W.map(strip).filter(t=>t&&!/مراجعة إلزامية|كسر مؤكد/.test(t));if(filt[0])R.push(filt[0]);if(R.length<2&&filt[1]&&!/^فني \d/.test(filt[1]))R.push(filt[1]);}
- const R2=R.filter((t,i)=>R.every((u,j)=>i===j||!u.includes(t)));
+ else{const _ec0=p?reinfConds(tk):entryConds(tk),_f0=(_ec0.failed||[]).filter(t=>!/مراجعة إلزامية|كسر مؤكد/.test(t));
+  if(_f0.length)R.push('شرط غير متحقق: '+_f0[0]);
+  else{const filt=W.map(strip).filter(t=>t&&!/مراجعة إلزامية|كسر مؤكد/.test(t));if(filt[0])R.push(filt[0]);}}
+ const R2=R.filter((t,i)=>R.every((u,j)=>i===j||!u.includes(t))).slice(0,1);
  const col=d.cls==='g'?'var(--g)':d.cls==='r'?'var(--r)':d.cls==='am'?'var(--am)':'var(--ink)';
  const ti=tgtInfo(tk);
  return `<div class="card" id="decBlock" style="margin-top:12px;border:2px solid ${col}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="mut" style="font-size:12px">القرار</span><span style="background:${col};color:#fff;border-radius:10px;padding:4px 14px;font-weight:700;font-size:${String(d.t).length>10?14:19}px">${d.t}</span></div>
- <div class="mut" style="font-size:12px;margin-top:6px;line-height:1.6">${(()=>{try{const _t=tierCap(tk);const _ms=(_t.missing||[]).filter(m=>_t.why.indexOf(m)<0);return '<b>'+tierCapTxt(tk)+'</b> · '+_t.why+(_ms.length?' · '+_ms.join(' · '):'')}catch(e){return ''}})()}</div>
- ${d.sub&&d.t!=='مراجعة'?`<div class="mut" style="font-size:11px;margin-top:4px;text-align:end">${d.sub}</div>`:''}
- <div style="margin-top:10px;font-weight:700">السبب</div>${R2.map(r=>`<div class="row" style="border:0;padding:3px 0"><div class="grow" style="font-size:13px;line-height:1.6">${r}</div></div>`).join('')}${x.mgInfo?`<div class="mut" style="font-size:11.5px;margin-top:2px">${x.mgInfo.next?('المراجعة الجاية: '+L(DMY(x.mgInfo.next))):''}${x.mgInfo.review?' · عدّت 12 شهر من غير إفصاح جديد، والقفل مستمر لحد ما يوصل إفصاح':' · القفل مستمر لحد إفصاح بشروط أو إفصاح بإغلاق الدراسة'}</div>`:''}${(()=>{const p0=position(tk);if(!p0)return '';const e0=execAction(tk);if(!e0||!e0.act||e0.act.indexOf('موقوف')!==0)return '';return `<div class="row" style="border:0;padding:3px 0"><div class="grow" style="font-size:13px;line-height:1.6;color:var(--neu)"><b>المنع:</b> ${e0.act}</div></div>`})()}
+
+ <div style="margin-top:10px;font-weight:700">السبب</div>${R2.map(r=>`<div class="row" style="border:0;padding:3px 0"><div class="grow" style="font-size:13px;line-height:1.6">${r}</div></div>`).join('')}
+ ${d.sub&&d.t!=='مراجعة'?`<div class="mut" style="font-size:10.5px;margin-top:2px;line-height:1.5">${d.sub}</div>`:''}${x.mgInfo?`<div class="mut" style="font-size:11.5px;margin-top:2px">${x.mgInfo.next?('المراجعة الجاية: '+L(DMY(x.mgInfo.next))):''}${x.mgInfo.review?' · عدّت 12 شهر من غير إفصاح جديد، والقفل مستمر لحد ما يوصل إفصاح':' · القفل مستمر لحد إفصاح بشروط أو إفصاح بإغلاق الدراسة'}</div>`:''}${(()=>{const p0=position(tk);if(!p0)return '';const e0=execAction(tk);if(!e0||!e0.act||e0.act.indexOf('موقوف')!==0)return '';return `<div class="row" style="border:0;padding:3px 0"><div class="grow" style="font-size:13px;line-height:1.6;color:var(--neu)"><b>المنع:</b> ${e0.act}</div></div>`})()}
  ${(()=>{const T0=totals(),cp=stockCapPct(tk),rk=sg.risk||'',isState=/^(احتفاظ|راقب|لا تدخل|دخول|تعزيز|بانتظار|جني|مراجعة|ينتظر|انتظر)/.test(rk);
    const FR=(lab,t)=>`<div class="row" style="border:0;padding:3px 0"><div class="grow"><b>${lab}</b><div class="mut" style="font-size:12px;line-height:1.6">${t}</div></div></div>`;
    let o='';if(p){const w=p.mv/wBase(T0)*100,hcap=hasStockCap(tk),cg=hcap?capCol(w,cp):null,cw=hcap?(cg=='good'?'داخل السقف':cg=='warn'?'قريب من السقف':'فوق السقف'):'السقف غير محدد';
@@ -5012,10 +5015,13 @@ function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x
     if(p){if(!blocked1){const rg2=reinfConds(tk);o+=FR('حالة التعزيز',rg2.ok?'التعزيز مسموح — شروط التعزيز كلها متحققة':'موقوف: '+((rg2.failed&&rg2.failed[0])||(rg2.unk&&rg2.unk[0])||'شرط ناقص'))}}
     else o+=FR(isState?'حالة التنفيذ':'أهم خطر',rk)}
    return o})()}
-${isN(ti.t)?`<div class="row" style="border:0;padding:3px 0"><div class="grow"><b>الهدف والأفق</b><div class="mut" style="font-size:12px;line-height:1.6">الهدف ${fmt(ti.t)} · ${ti.basis} · الأفق سنة استثمار، والخروج المبكر مسموح عند بلوغ الهدف أو تغيّر الشروط.</div></div></div>`:''}</div>`}
+${(()=>{const _pln=(getRC()[tk]||{}).plan||{};const _T=isN(_pln.res)?_pln.res:(ti&&isN(ti.t)?ti.t:null);if(!isN(_T))return '';
+   let _b='';if(ti&&ti.basis){const _m=/^مقاومة مسجلة/.test(ti.basis)?ti.basis.match(/\(([^)]*)\)/):null;_b=_m?'('+_m[1]+')':ti.basis}
+   return `<div class="row" style="border:0;padding:3px 0"><div class="grow"><b>الهدف والأفق</b><div class="mut" style="font-size:12px;line-height:1.6">الهدف ${fmt(_T)} — قيمة واحدة${_b?' · '+_b:''} · الأفق سنة استثمار، والخروج المبكر مسموح عند بلوغ الهدف أو تغيّر الشروط.</div></div></div>`})()}</div>`}
 function detailsCard(tk){const sg=signalOf(tk),p=position(tk),price=px(tk),s=ST[tk];
+ const tierLine=(()=>{try{const _t=tierCap(tk);const _ms=(_t.missing||[]).filter(m=>_t.why.indexOf(m)<0);return '<div class="mut" style="font-size:11.5px;line-height:1.6;margin-bottom:6px"><b>'+tierCapTxt(tk)+'</b> · '+_t.why+(_ms.length?' · '+_ms.join(' · '):'')+'</div>'}catch(e){return ''}})();
  const nb=v=>isN(v)?`<div class="grow">${bar(v,9)}</div>`:'<div class="grow mut">—</div>';
- return `<details id="detailsAll" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;padding:10px 0">التفاصيل الكاملة (المراجعة · الأسباب · الخطة · جودة البيانات)</summary>${reviewCard(tk)}${failNote(tk)}${extCard(tk)}${planCard(tk,price,!!p,'exec')}${tqCard(tk)}</details>`}
+ return `<details id="detailsAll" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;padding:10px 0">التفاصيل الكاملة (المراجعة · الأسباب · الخطة · جودة البيانات)</summary>${tierLine}${reviewCard(tk)}${failNote(tk)}${extCard(tk)}${planCard(tk,price,!!p,'exec')}${tqCard(tk)}</details>`}
 
 function cmpData(t){const s0=ST[t],x=getRC()[t]||{},v=x.val,L0=v&&isN(v.L)?v.L:s0.fv.b,pr=px(t);return {s:s0,pr,tot:score(s0),fin:s0.fin,tech:s0.tech,pa:s0.pa,safe:s0.safe,mos:L0>0?(L0-pr)/L0*100:null,pe:s0.eps>0?pr/s0.eps:null,gr:s0.gr,dy:s0.dy>0?s0.dy:0,atr:s0.atr,rr:x.lv&&isN(x.lv.RR)?x.lv.RR:null,dq:dcomp(t)}}
 const CMPA=[['الدرجة الكلية','tot',1,v=>L(Math.round(v)+'%')],['التقييم المالي','fin',1,v=>L(Math.round(v))],['التقييم الفني','tech',1,v=>L(Math.round(v))],['جاذبية السعر','pa',1,v=>L(Math.round(v))],['الأمان','safe',1,v=>L(Math.round(v))],['هامش الأمان عن القيمة العادلة','mos',1,v=>L(pct(v,1))],['مكرر الربحية (الأقل أفضل)','pe',-1,v=>L(fmt(v,1)+'x')],['النمو التاريخي للأرباح','gr',1,v=>L(fmt(v,0)+'%')],['عائد التوزيعات','dy',1,v=>L(fmt(v,1)+'%')],['التذبذب اليومي ATR (الأقل أفضل)','atr',-1,v=>L(fmt(v,1)+'%')],['العائد/المخاطرة','rr',1,v=>L(fmt(v,1))],['اكتمال البيانات','dq',1,v=>L(Math.round(v)+'%')]];
@@ -5070,6 +5076,42 @@ function Stocks(q,f,srt){srt=srt||'tot';q=q||'';f=['own','watch','cmp'].includes
  <div class="pills">${[['all','الكل'],['own','المملوكة'],['watch','المراقبة'],['cmp','المقارنة']].map(([k,t])=>`<a href="#/stocks/${k}/${srt}" class="${f==k?'on':''}">${t}</a>`).join('')}</div>
  ${list.length?`<div class="sgrid">${list.map(t=>{const s=ST[t],sg=signalOf(t),x=getRC()[t],own=owned().includes(t),T0=totals(),w=own?position(t).mv/wBase(T0)*100:null,i0=v=>isN(v)?Math.round(v):'—',rr=rrShow(t).txt,dq=dcomp(t);const _z=own?stopStatus(t):null,_brk=!!_z&&(_z.state==='confirmed'||_z.state==='blocked'||_z.state==='intraday'),_w=_brk?'مراجعة':(sg.sig=='معلق: راجع البيانات'?'معلق':decSix(t).t);return `<a class="sc sk${own?' own':''}" href="#/stock/${t}/overview"><div class="sct">${badge(t)}<div class="grow"><b>${t}</b>${own?' <span class="ownp">مملوك</span>':''}${failBadge(t)}<div class="mut">${s.name}</div></div></div><div class="scp">${_brk?'<span class="mut" style="font-size:10.5px"> '+L(sg.sig)+' '+L(Math.round(score(s))+'%')+valTag(t)+'</span>':''}${chip(_w)}${actChip(t)}<span class="mut" style="font-size:10px;white-space:nowrap">${L(condsLine(t))}</span><div style="text-align:left"><b>${L(fmtP(px(t)))}</b><div class="${s.chg>=0?'g':'r'}" style="font-size:11px">${L(pct(s.chg,1))}</div></div></div><div class="scd"><div class="r3"><span style="white-space:nowrap">مالي <span class="mut" style="font-size:9px;font-weight:400">12 شهر</span><b style="color:${compCol('fin',s.fin)}">${L(i0(s.fin))}</b></span><span>فني<b style="color:${compCol('tech',s.tech)}">${L(i0(s.tech))}</b></span><span>سعر<b style="color:${compCol('pa',s.pa)}">${L(i0(s.pa))}</b></span></div><div class="r3"><span>الوزن<b>${w==null?'—':L(fmt(w,0)+'%')}</b></span><span>بيانات<b style="color:${gCol(gradeOf(dq,80,60))}">${L((dq==null?'—':dq)+'%')}</b></span><span>ع/م<b>${L(rr)}</b></span></div></div></a>`}).join('')}</div>`:'<div class="card mut">لا توجد نتائج</div>'}
 ${tabs('st')}`}
+function posCard3(tk){const ls=S.lots.filter(l=>l.tk===tk&&l.rem>0);if(!ls.length)return '';
+ let q=0,cost=0;ls.forEach(l=>{const r=Number(l.rem)||0;q+=r;cost+=r*lotCost(l)});
+ const D=px(tk),T=totals(),mv=q*D,pl=cost>0?(mv-cost)/cost*100:null;
+ const w=mv/wBase(T)*100,cap=stockCapPct(tk),hcap=hasStockCap(tk),cc=hcap?capCol(w,cap):null;
+ const over=cc==='bad',col=over?'var(--r)':cc==='warn'?'var(--am)':'var(--g)';
+ const wmax=Math.max(hcap?cap*1.25:0,w*1.1,1);
+ return `<div class="card" style="margin-top:10px"><div class="h"><span>مركزك</span><span class="mut" style="font-size:10.5px">${L(fmt(q,0)+' سهم')}</span></div>
+  <div class="grid2" style="gap:8px"><div class="box"><span class="mut">السعر</span><b>${L(fmtP(D))}</b></div>
+  <div class="box"><span class="mut">الربح/الخسارة على السعر</span><b class="${pl==null?'mut':(pl>=0?'g':'r')}">${pl==null?'—':L((pl>=0?'+':'')+fmt(pl,1)+'%')}</b></div></div>
+  <div style="margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:10.5px"><span class="mut">الوزن في المحفظة</span><b style="color:${col}">${L(fmt(w,1)+'%')}${hcap?' / '+L(fmt(cap,0)+'%'):''}</b></div>
+   <div style="height:9px;border-radius:5px;background:var(--soft);overflow:hidden;position:relative"><i style="display:block;height:9px;width:${Math.min(100,w/wmax*100).toFixed(1)}%;background:${col}"></i>${hcap?`<i style="position:absolute;top:-2px;height:13px;width:2px;background:var(--ink);inset-inline-start:${Math.min(100,cap/wmax*100).toFixed(1)}%"></i>`:''}</div>
+   <div class="mut" style="font-size:10px;margin-top:3px">${hcap?(over?'فوق السقف المسموح':'داخل السقف المسموح'):'السقف غير محدد'}</div></div></div>`}
+function levelsCard3(tk){const x=getRC()[tk]||{},D=px(tk),pl=x.plan||{},stop=isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null);
+ const ec=entryConds(tk),met=ec.conds.filter(z=>z.state==='met').length,n=ec.conds.length;
+ const ms=(()=>{try{return marketState()}catch(e){return null}})();
+ const amb=(ms&&ms.state==='هابط')?`<div style="background:rgba(214,158,46,.14);border:1px solid var(--am);border-radius:8px;padding:7px 9px;margin-top:7px;font-size:11px;line-height:1.55">${L('حالة السوق هابطة — '+ms.tot+' من 6 شروط. في السوق الهابط الدخول محتاج شروط أكتر، والدرجة لوحدها مش إذن دخول.')}</div>`:'';
+ return `<div class="card" style="margin-top:10px"><div class="h"><span>المستويات والمخاطرة</span></div>${mkRuler(tk)}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:10.5px"><span class="mut">المخاطرة · المسافة للوقف</span>${riskBar(D,stop)}</div>
+  ${amb}
+  ${cmpBar('اكتمال الشروط',n?met/n*100:null,'var(--bl)',n?L(String(met)+' من '+String(n)):null)}
+  ${cmpBar('اكتمال البيانات الأساسية',x.cq?x.cq.comp:null,'var(--tl)')}</div>`}
+function fairCard3(tk){const x=getRC()[tk]||{},v=x.val||{},s=ST[tk]||{};
+ const L0=isN(v.L)?v.L:((s.fv&&isN(s.fv.b))?s.fv.b:null),ext=v.ext||0,am=v.AM;
+ const conf=(ext>=2&&(am==null||am<.25))?'عالية':(ext>=1?'متوسطة':'منخفضة');
+ const ccol=conf==='عالية'?'var(--g)':conf==='متوسطة'?'var(--am)':'var(--r)';
+ let asof='';try{asof=DMY((mkData()||{}).asof||'')}catch(e){}
+ return `<div class="card" style="margin-top:10px"><div class="h"><span>القيمة العادلة</span><span class="chip" style="background:${ccol};color:#fff;font-size:10px">${L('ثقة '+conf)}</span></div>
+  <div style="font-size:22px;font-weight:700;line-height:1.2">${isN(L0)?L(fmtP(L0)):'—'}</div>
+  <div class="mut" style="font-size:10.5px;margin-top:3px;line-height:1.6">${L('مصادر خارجية: '+String(ext))}${am!=null?L(' · تباعد '+fmt(am*100,1)+'%'):''}${asof?L(' · تاريخ الأسعار '+asof):''} · ${L('القوائم حتى 30/09/2026')}</div>
+  <div class="mut" style="font-size:10.5px;margin-top:4px">${L('نطاق الحساسية: قيد الاختبار')}</div>
+  ${tk==='BONY'?`<div class="mut" style="font-size:10.5px;margin-top:4px">${L('قيمة أصول استرشادية 7.40')}</div>`:''}</div>`}
+function decLog3(tk){const rows=(S.dlog||[]).filter(e=>e&&e.tk===tk).slice().sort((a,b)=>String(b.at||b.d).localeCompare(String(a.at||a.d))).slice(0,5);
+ const kindW={buy:'شراء',sell:'بيع',note:'ملاحظة'};
+ return `<div class="card" style="margin-top:10px"><div class="h"><span>سجل قرارات السهم</span><span class="mut" style="font-size:10.5px">${L(String((S.dlog||[]).filter(e=>e&&e.tk===tk).length))}</span></div>
+  ${rows.length?rows.map(e=>`<div class="row" style="padding:4px 0"><div class="grow" style="font-size:11.5px;line-height:1.5">${L(DMY(String(e.d||e.at).slice(0,10)))} · ${L(kindW[e.kind]||e.kind||'')}${e.note?' — '+L(String(e.note).slice(0,120)):''}</div></div>`).join(''):`<div class="mut" style="font-size:11.5px">${L('مفيش قرارات مسجلة على السهم ده بعد.')}</div>`}</div>`}
+function reserved3(){return `<div class="card" style="margin-top:10px;border:1px dashed var(--line)"><div class="mut" style="font-size:11px;line-height:1.6">${L('المدة التاريخية للوصول للهدف: غير متاحة بعد')}</div></div>`}
 function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(!s)return `<div class="hd"><div class="t">تحليل السهم</div></div><div class="card">لم أجد هذا السهم. جرّب البحث من الأعلى.</div>${tabs('an')}`;
  const p=position(tk),sg=signalOf(tk),price=px(tk),sc=score(s);
@@ -5106,7 +5148,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(tab=='overview'){const nb=(v,nm)=>isN(v)?`<div class="grow">${bar(v,9,true,compColN(nm,v))}</div>`:'<div class="grow mut">—</div>';const scoresCard=`<div class="card"><div class="h">درجات السهم</div><div class="mut" style="font-size:10.5px;margin:-2px 0 4px">المالي · 12 شهر إلى 30-09-2026</div>${[['مالي',s.fin],['فني',s.tech],[isN(s.pa)?'جاذبية السعر':'تقييم ناقص',s.pa],['أمان',s.safe]].map(([n,v])=>`<div class="row" style="border:0;padding:3px 0"><div style="width:88px">${n}</div>${nb(v,n)}</div>`).join('')}</div>`;
   const _i=head.lastIndexOf('<div class="seg">');
   const headTop=_i>0?head.slice(0,_i):head,headSeg=_i>0?head.slice(_i):'';
-  return headTop+headSeg+decBlock(tk)+reviewCard(tk)+evtCard(tk)+gatesCard(tk)+detailsCard(tk)+tabs('an')};
+  return headTop+headSeg+decBlock(tk)+posCard3(tk)+levelsCard3(tk)+fairCard3(tk)+gatesCard(tk)+decLog3(tk)+reserved3()+evtCard(tk)+detailsCard(tk)+tabs('an')};
  if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${fx.nc?L('جزئي '+Math.round(fx.score)+'%'):L(Math.round(fx.score)+'%')}</b>${trendWord(tk)}${trendWhy(tk)}</div><div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:11px">الربع</span><b style="font-size:13px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:11px">الأساس</span><b style="font-size:13px">12 شهر</b></div><div class="mut" style="font-size:10.5px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:10.5px;margin-bottom:4px">نسب مش محسوبة: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال بنود القوائم الموزونة</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">وزن البنود المتاحة من إجمالي الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">جزئي: الدرجة محسوبة من البنود المتاحة فقط، ومش داخلة في ترتيب الأسهم ولا في المقارنة بينهم، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}${(fx.partial12?'<div class="mut" style="margin-top:4px">12 شهر جزئي (تغطية '+fx.partial12.comp+'%): '+Math.round(fx.partial12.score)+'% — للقراءة بس، مش داخلة في الدرجة ولا في المقارنة.</div>':'')}${cf5Line(tk)}${nonOpLine(tk)}${expLine(tk)}${tk==='CIRA'?'<div class="mut" style="margin-top:6px;font-size:10.5px">الدين بالتعريف الخماسي (تسهيلات + قروض + إيجار): الصكوك 180.05 والتوريق 1,327.54 مستبعدين بالتعريف.</div>':''}</div>`:'';
   /* بلوك البند المتكرر/غير المتكرر بيظهر دايمًا على تاب المالي، حتى لو السهم مالوش صف 9M في cmpCard */
   const _itemsBlk='<div class="card" style="margin-top:12px"><div class="h"><span>'+L('بنود غير تشغيلية متكررة')+'</span></div>'+recLine(tk)+nrDocLine(tk)+'</div>';
