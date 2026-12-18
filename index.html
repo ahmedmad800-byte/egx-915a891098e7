@@ -5775,11 +5775,11 @@ function mkTopCard(){
  return `<div class="card" style="padding:12px;margin-top:10px">
   <div class="mut" style="font-size:11px">جلسة ${L(sess)}${D?' · '+L(String(D.n))+' سهماً في ملف السوق'+(D.n>D.nUsed?' ('+L(String(D.n-D.nUsed))+' مستثنى)':''):''}</div>
   <div style="font-size:14px;font-weight:700;line-height:1.6;margin-top:2px">السوق <b style="color:${col}">${L(w)}</b> — ${L(String(m.tot))} من 6 شروط</div>
-  ${(()=>{const c30=idxs[0].ch;if(!isN(c30)||!up||!dn)return '';let t;
-    if(c30>0.05&&dn>up)t='EGX30 صاعد '+pct(c30,1)+' و'+dn+' سهم نازل مقابل '+up+' صاعد — الصعود جاي من أسهم كبيرة، مش من اتساع.';
-    else if(c30<-0.05&&up>dn)t='EGX30 نازل '+pct(c30,1)+' و'+up+' سهم صاعد مقابل '+dn+' نازل — النزول في الأسهم الكبيرة، والسوق أوسع من المؤشر.';
-    else t='المؤشر والاتساع في نفس الاتجاه: EGX30 '+pct(c30,1)+' و'+up+' ساعد مقابل '+dn+' نازل.';
-    return `<div style="font-size:11.5px;line-height:1.55;margin-top:3px">${L(t)}</div>`})()}
+  ${(()=>{const c30=idxs[0].ch;if(!isN(c30)||!up||!dn)return '';const B=v=>'<bdi dir="ltr">'+v+'</bdi>';let t;
+    if(c30>0.05&&dn>up)t='EGX30 صاعد '+B(pct(c30,1))+' — '+dn+' سهم نازل مقابل '+up+' صاعد، الصعود جاي من أسهم كبيرة مش من اتساع.';
+    else if(c30<-0.05&&up>dn)t='EGX30 نازل '+B(pct(c30,1))+' — '+up+' سهم صاعد مقابل '+dn+' نازل، النزول في الأسهم الكبيرة والسوق أوسع من المؤشر.';
+    else t='المؤشر والاتساع في نفس الاتجاه: EGX30 '+B(pct(c30,1))+' — '+up+' صاعد مقابل '+dn+' نازل.';
+    return `<div style="font-size:11.5px;line-height:1.55;margin-top:3px">${t}</div>`})()}
   <div class="mut" style="font-size:11.5px">${L(up+' صعدوا · '+fl+' ثابت · '+dn+' نزلوا')}</div>
   <div style="display:flex;gap:6px;margin-top:8px">${idxs.map(x=>`<div class="box" style="flex:1 1 0;min-width:0;padding:6px 4px;text-align:center"><span class="mut" style="font-size:10.5px">${x.k}</span><br><b style="font-size:13px;white-space:nowrap">${isN(x.l)?L(fmt(x.l,0)):'—'}</b><br><span class="${x.ch==null?'mut':(x.ch>=0?'g':'r')}" style="font-size:11px;white-space:nowrap">${x.ch==null?'—':L(pct(x.ch,1))}</span></div>`).join('')}</div>
   <div style="display:flex;align-items:center;gap:5px;margin-top:9px">${dots.map(f=>`<span style="width:9px;height:9px;border-radius:50%;background:${f?col:'var(--soft)'};display:inline-block"></span>`).join('')}<span class="mut" style="font-size:10.5px;margin-inline-start:4px">${L((m.pts||[]).map((p,i)=>['30','70','100'][i]+': '+p+'/2').join(' · '))}</span></div>
