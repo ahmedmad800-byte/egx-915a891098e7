@@ -892,7 +892,10 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   /* حارس العرض (15 ديسمبر 2026): وقف أقرب من نص ضجيج اليوم بيطلع عائد/مخاطرة رقم بلا معنى (PHDC 156).
      الحساب بيفضل زي ما هو، لكن الرقم المعروض بيتشال والبوابة بتفضل معلقة زي g[5]. */
   const _nzP=noisePct(t),_nzPct=(_nzP!=null&&_nzP>0)?_nzP:(atrPct(t)||2),_tooClose=(TS!=null&&D>TS&&(D-TS)<0.5*(D*_nzPct/100));
-  const RR=(AR==1&&TS!=null&&D>TS&&AP>D)?(AP-D)/(D-TS):0,RRnet=(AR==1&&TS!=null&&D>TS&&AP>D)?((AP-D)-D*(P.feeE+P.feeSE))/((D-TS)+D*(P.feeE+P.feeSE)):0;
+  /* قرار أحمد 19 ديسمبر 2026: بوابة العائد/المخاطرة بتستخدم هدف الخطة (plan.res) — نفس الرقم اللي على
+     المسطرة والكارت — مش AP الخام. عرض هدف والحساب على هدف تاني مرفوض، ولو الخطة مش موجودة بيرجع لـAP. */
+  const APg=(plan0&&isN(plan0.res)&&plan0.res>0)?plan0.res:AP;
+  const RR=(AR==1&&TS!=null&&D>TS&&APg>D)?(APg-D)/(D-TS):0,RRnet=(AR==1&&TS!=null&&D>TS&&APg>D)?((APg-D)-D*(P.feeE+P.feeSE))/((D-TS)+D*(P.feeE+P.feeSE)):0;
   const netPL=Q>0?((Q*D-(P.feeFixS+P.feeSE*Q*D))-K)/K:null;
   const BI=sectorPE(m.sector)||0,gIn=m.gr!=null?m.gr:(isN(azs[t])?azs[t]*2:null),epsIn=(function(){const _e=epsTTM(t);return (_e&&_e.v!=null)?_e.v:null})(),deIn=m.de!=null?m.de:(fin[t]&&isN(fin[t].de)?fin[t].de:null),roeIn=m.roe!=null?m.roe:(fin[t]&&isN(fin[t].roe)?fin[t].roe:null),nplIn=m.npl==null?null:m.npl,ocf=m.cfo||'';
   // BJ = القيمة العادلة المعتمدة نفسها اللي الكارت بيعرضها (val[t].L). مفيش رقم تاني للبوابة.
@@ -911,7 +914,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   // سلم الدخول
   const V=m.cap>0?m.cap:0,CL=V>0?V*portTotal:0,CM=Math.max(0,CL-Lmv),CN=Math.max(0,P.secCap*portTotal-BC),CO=Math.max(0,cashFree-P.reserve*portTotal);
   const CH=(Q>0&&TSe!=null)?Q*Math.max(0,D-TSe)+P.feeFixS+P.feeSE*Q*TSe:0;
-  rows[t]={t,TS,TSe,plan0,CF0:cashFree,RRnet,tooClose:_tooClose,bank,Q,J,K,Lmv,Mn,lastPx,AN,AO,AP,AR,lvSrc,word,trS,dn,stepE,rrE,BB,BC,BD,RR,netPL,BJ,BI,BQ,BR,BS,BV,BW,flag,posUse:AU,CD,V,CM,CN,CO,CH,D,hi42,lo42,Mkt:mk};
+  rows[t]={t,TS,TSe,plan0,CF0:cashFree,RRnet,tooClose:_tooClose,bank,Q,J,K,Lmv,Mn,lastPx,AN,AO,AP:APg,AR,lvSrc,word,trS,dn,stepE,rrE,BB,BC,BD,RR,netPL,BJ,BI,BQ,BR,BS,BV,BW,flag,posUse:AU,CD,V,CM,CN,CO,CH,D,hi42,lo42,Mkt:mk};
  });
  tk.forEach(t=>{const r=rows[t],v=val[t],f=fin[t],s=ST[t],tc=s.tc,D=r.D,m=META[t];
   const Prr=(r.AR==1&&r.TS!=null)?(r.AP+r.rrE*r.TS)/(1+r.rrE):0,CQ=(r.Q>0&&r.Mn>0&&r.lastPx>0)?r.lastPx*(1-r.stepE):1e6;
@@ -5033,7 +5036,7 @@ ${(()=>{const _pln=(getRC()[tk]||{}).plan||{};const _T=isN(_pln.res)?_pln.res:(t
 function detailsCard(tk){const sg=signalOf(tk),p=position(tk),price=px(tk),s=ST[tk];
  const tierLine=(()=>{try{const _t=tierCap(tk);const _ms=(_t.missing||[]).filter(m=>_t.why.indexOf(m)<0);return '<div class="mut" style="font-size:11.5px;line-height:1.6;margin-bottom:6px"><b>'+tierCapTxt(tk)+'</b> · '+_t.why+(_ms.length?' · '+_ms.join(' · '):'')+'</div>'}catch(e){return ''}})();
  const nb=v=>isN(v)?`<div class="grow">${bar(v,9)}</div>`:'<div class="grow mut">—</div>';
- return `<details id="detailsAll" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;padding:10px 0">التفاصيل الكاملة (المراجعة · الأسباب · الخطة · جودة البيانات)</summary>${tierLine}${reviewCard(tk)}${failNote(tk)}${extCard(tk)}${planCard(tk,price,!!p,'exec')}${tqCard(tk)}</details>`}
+ return `<details id="detailsAll" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;padding:10px 0">التفاصيل الكاملة (المراجعة · الأسباب · الخطة · جودة البيانات · التطهير)</summary>${tierLine}${reviewCard(tk)}${zakatCard(tk)}${failNote(tk)}${extCard(tk)}${planCard(tk,price,!!p,'exec')}${tqCard(tk)}</details>`}
 
 function cmpData(t){const s0=ST[t],x=getRC()[t]||{},v=x.val,L0=v&&isN(v.L)?v.L:s0.fv.b,pr=px(t);return {s:s0,pr,tot:score(s0),fin:s0.fin,tech:s0.tech,pa:s0.pa,safe:s0.safe,mos:L0>0?(L0-pr)/L0*100:null,pe:s0.eps>0?pr/s0.eps:null,gr:s0.gr,dy:s0.dy>0?s0.dy:0,atr:s0.atr,rr:x.lv&&isN(x.lv.RR)?x.lv.RR:null,dq:dcomp(t)}}
 const CMPA=[['الدرجة الكلية','tot',1,v=>L(Math.round(v)+'%')],['التقييم المالي','fin',1,v=>L(Math.round(v))],['التقييم الفني','tech',1,v=>L(Math.round(v))],['جاذبية السعر','pa',1,v=>L(Math.round(v))],['الأمان','safe',1,v=>L(Math.round(v))],['هامش الأمان عن القيمة العادلة','mos',1,v=>L(pct(v,1))],['مكرر الربحية (الأقل أفضل)','pe',-1,v=>L(fmt(v,1)+'x')],['النمو التاريخي للأرباح','gr',1,v=>L(fmt(v,0)+'%')],['عائد التوزيعات','dy',1,v=>L(fmt(v,1)+'%')],['التذبذب اليومي ATR (الأقل أفضل)','atr',-1,v=>L(fmt(v,1)+'%')],['العائد/المخاطرة','rr',1,v=>L(fmt(v,1))],['اكتمال البيانات','dq',1,v=>L(Math.round(v)+'%')]];
@@ -5919,6 +5922,66 @@ function mkOppCard(tk){
   ${cmpBar('اكتمال البيانات الأساسية',x.cq?x.cq.comp:null,'var(--tl)')}
   <details style="margin-top:6px"><summary class="mut" style="font-size:10.5px;cursor:pointer">تفاصيل الاكتمال</summary><div style="padding:2px 0 0">${cmpBar('اكتمال القوائم المالية',f.ok?(f.comp!=null?f.comp:null):0,'var(--mut)',f.ok&&f.nR!=null?L(String(f.nR)+' من '+String(f.nT)):null)}${(x.cq&&x.cq.pts&&x.cq.pts.length)?`<div class="mut" style="font-size:10px;margin-top:4px">${L(x.cq.pts.join(' · '))}</div>`:''}${(ec.failed&&ec.failed.length)?`<div class="mut" style="font-size:10px;margin-top:4px">شروط مش مكتملة: ${L(ec.failed.join(' · '))}</div>`:''}</div></details></div>`;
 }
+/* ===== مؤشر المزاج (خوف/طمع) — عرض فقط، مش بيغيّر أي قرار =====
+   قرار أحمد 19 ديسمبر 2026: خمسة مكونات معلنة من بياناتنا، سطر «من إيه»، ووسم «مؤشر مزاج — مش توقع».
+   مفيش أي بوابة أو درجة أو إشارة بتقرأ من هنا. */
+function moodCalc(){
+ const D=mkData();if(!D)return null;
+ const rows=D.rows.filter(r=>!r.ex&&isN(r.ch));
+ const up=rows.filter(r=>r.ch>0).length,dn=rows.filter(r=>r.ch<0).length,t=rows.length||1;
+ const c1=up/t*100;
+ let above=0,tot=0,atrSum=0,atrN=0,toDay=0,toAvg=0,upVol=0,dnVol=0;
+ rows.forEach(r=>{const h=S.hist[r.tk]||[];if(h.length<51)return;const cl=h.map(x=>x.c).filter(v=>v>0);
+  if(cl.length<51)return;const ma=cl.slice(-50).reduce((a,b)=>a+b,0)/50;tot++;if(cl[cl.length-1]>ma)above++;
+  const last=h[h.length-1],prev=h.slice(-21,-1);
+  if(last&&isN(last.c)&&isN(last.v)){toDay+=last.c*last.v;
+   const av=prev.filter(x=>isN(x.c)&&isN(x.v));if(av.length>=10)toAvg+=av.reduce((a,x)=>a+x.c*x.v,0)/av.length;
+   if(r.ch>0)upVol+=last.c*last.v;else if(r.ch<0)dnVol+=last.c*last.v;}
+  const tr=[];for(let i=h.length-14;i<h.length;i++){const a=h[i],b=h[i-1];if(!a||!b||!isN(a.c)||!isN(b.c))continue;tr.push(Math.max(a.h-b.c,b.c-a.l,Math.abs(a.h-a.l)))}
+  if(tr.length>=10&&cl[cl.length-1]>0){atrSum+=(tr.reduce((a,b)=>a+b,0)/tr.length)/cl[cl.length-1]*100;atrN++}});
+ const mw=(typeof MKTW!=='undefined'&&MKTW&&isN(MKTW.pct))?MKTW:{};
+ const c2=(mw.n>0)?mw.pct:(tot?above/tot*100:null);
+ const atr=atrN?atrSum/atrN:null,c3=atr==null?null:Math.max(0,Math.min(100,100-atr*18));
+ const ratio=toAvg>0?toDay/toAvg:null,c4=ratio==null?null:Math.max(0,Math.min(100,(ratio-0.6)/0.8*100));
+ const c5=(upVol+dnVol)>0?upVol/(upVol+dnVol)*100:null;
+ const parts=[['الاتساع',c1,`${up} صاعد من ${t}`],['الزخم',c2,c2==null?'—':((mw.n>0)?`${mw.a} من ${mw.n} سهم سائل فوق متوسط 50 يوم · حتى ${DMY(mw.d)}`:`${above} من ${tot} عندهم سلسلة كاملة فوق متوسط 50 يوم`)],
+  ['التذبذب',c3,atr==null?'—':`متوسط ATR ${fmt(atr,2)}% (أعلى تذبذب = خوف)`],['قيمة التداول',c4,ratio==null?'—':`${fmt(ratio,2)}× متوسط 20 جلسة`],
+  ['الطالع/النازل',c5,c5==null?'—':`${fmt(c5,0)}% من قيمة التداول في أسهم صاعدة`]].filter(z=>z[1]!=null);
+ if(!parts.length)return null;
+ const score=parts.reduce((a,z)=>a+z[1],0)/parts.length;
+ const lab=score<20?'خوف شديد':score<40?'خوف':score<60?'محايد':score<80?'طمع':'طمع شديد';
+ const col=score<40?'var(--r)':score<60?'var(--am)':'var(--g)';
+ return {score,lab,col,parts,atr,ratio,asof:D.asof};
+}
+function moodCard(){
+ const m=moodCalc();if(!m)return '';
+ const bar=`<div style="position:relative;height:10px;border-radius:5px;overflow:hidden;margin:8px 0 4px;background:linear-gradient(90deg,var(--r),var(--am),var(--g))"><i style="position:absolute;top:-3px;height:16px;width:3px;background:var(--ink);inset-inline-start:${Math.max(0,Math.min(100,m.score)).toFixed(1)}%"></i></div>`;
+ return `<div class="card" style="padding:12px;margin-top:8px"><div class="h" style="font-size:13px"><span>مزاج السوق</span><span class="chip" style="background:var(--soft);color:var(--ink);font-size:10px">${L('مؤشر مزاج — مش توقع')}</span></div>
+  <div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:24px;color:${m.col}">${L(fmt(m.score,0))}</b><span style="font-size:12px;color:${m.col};font-weight:700">${L(m.lab)}</span><span class="mut" style="font-size:10.5px">${L('من 100')}</span></div>
+  ${bar}
+  <div class="mut" style="font-size:10px;margin-bottom:4px">${L('الخوف عند 0 والطمع عند 100')}</div>
+  ${m.parts.map(([n,v,d])=>`<div class="row" style="padding:3px 0"><div class="grow"><div style="font-size:11.5px">${L(n)}</div><div class="mut" style="font-size:10px">${L(d)}</div></div><b style="font-size:12px">${L(fmt(v,0))}</b></div>`).join('')}
+  <div class="mut" style="font-size:10px;margin-top:6px;line-height:1.6">${L('من إيه: الخمسة اللي فوق، كل واحد على 100، والمؤشر متوسطهم. مبني على بيانات جلسة '+DMY(m.asof)+' — عرض بس، مش داخل أي بوابة ولا بيغيّر أي قرار.')}</div></div>`;
+}
+function zakatCard(tk){
+ const z=(S.zakat||{})[tk]||{};
+ return `<div class="card" style="margin-top:10px"><div class="h"><span>التطهير (يدوي)</span><span class="mut" style="font-size:10.5px">${L('اختياري · مش داخل أي بوابة')}</span></div>
+  <div class="grid2" style="gap:8px"><div><label class="mut" style="font-size:10.5px">النسبة %</label><input id="zk_pct" inputmode="decimal" value="${z.pct!=null?z.pct:''}" placeholder="—"></div>
+  <div><label class="mut" style="font-size:10.5px">المصدر</label><input id="zk_src" value="${z.src?String(z.src).replace(/"/g,'&quot;'):''}" placeholder="—"></div></div>
+  <div style="margin-top:6px"><label class="mut" style="font-size:10.5px">التاريخ</label><input id="zk_d" type="date" value="${z.d||''}"></div>
+  <button class="btn" style="margin-top:8px;font-size:12px" onclick="zakatSave('${tk}')">${L('حفظ')}</button>
+  <div class="mut" style="font-size:10px;margin-top:6px;line-height:1.6">${L('التطبيق مش بيحسب النسبة من عنده — بتتكتب بإيدك مع مصدرها وتاريخها، وبتتعرض زي ما هي.')}</div>
+  ${(z.pct!=null||z.src||z.d)?`<div class="mut" style="font-size:11px;margin-top:4px">${L('المسجل')}: ${z.pct!=null?L(fmt(z.pct,2)+'%'):'—'}${z.src?' · '+L(String(z.src)):''}${z.d?' · '+L(DMY(z.d)):''}</div>`:''}</div>`;
+}
+function zakatSave(tk){
+ const g=id=>{const e=document.getElementById(id);return e?String(e.value||'').trim():''};
+ const pct=g('zk_pct'),src=g('zk_src'),d=g('zk_d');
+ const v=+(pct||0);
+ if(pct!==''&&(!isFinite(v)||v<0||v>100)){alert('النسبة لازم بين 0 و100');return}
+ S.zakat=S.zakat||{};
+ if(pct===''&&!src&&!d)delete S.zakat[tk];else S.zakat[tk]={pct:pct===''?null:v,src:src||null,d:d||null};
+ save();route();
+}
 function marketPage(){
  if(typeof EGXD==='undefined'||!EGXD)return '';
  const S0=mkSessionLine(),D=S0.D;
@@ -5928,7 +5991,7 @@ function marketPage(){
  const picks=(ready.length?ready:cands).slice(0,ready.length?Math.min(3,ready.length):2);
  const att=attnList();
  const attC=att.length?`<div class="card" style="padding:12px;margin-top:8px"><div class="h" style="font-size:13px"><span>مراكزك اللي تحتاج انتباه</span><span class="mut" style="font-size:10.5px">${L(String(att.length))}</span></div>${att.slice(0,4).map(a=>`<div class="row" style="padding:4px 0"><div class="grow" style="font-size:11.5px;line-height:1.6">${a.h}</div></div>`).join('')}${att.length>4?`<a href="#/portfolio/risk" class="mut" style="font-size:11px">الباقي في صفحة المخاطر ‹</a>`:''}</div>`:'';
- return `<div class="hd"><div class="s">${AR_DATE(TODAY)}</div><div class="t">السوق</div></div>${mkTopCard()}${mkOppStrip()}${mkBreadthCard()}${mkMoversCard()}
+ return `<div class="hd"><div class="s">${AR_DATE(TODAY)}</div><div class="t">السوق</div></div>${mkTopCard()}${mkOppStrip()}${mkBreadthCard()}${moodCard()}${mkMoversCard()}
   <div class="card" style="padding:12px;margin-top:8px"><div class="h" style="font-size:13px"><span>فرص</span><span class="mut" style="font-size:10.5px">${L(ready.length?'جاهزة دلوقتي':'أقرب المرشحين — مش جاهزة')}</span></div>${picks.map(t=>mkOppCard(t)).join('')||'<div class="mut">مفيش</div>'}</div>
   ${attC}${tabs('market')}`;
 }
