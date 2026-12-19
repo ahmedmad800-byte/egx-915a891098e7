@@ -5684,6 +5684,12 @@ function dlSnap(tk){
    plPct:p?+p.plNetPct.toFixed(2):null,fv:(x.val&&x.val.L!=null)?x.val.L:null,score:isN(x.J)?Math.round(x.J):null,
    cash:+(cash||0).toFixed(2),total:T?+T.total.toFixed(2):null}};
 }
+function dlExport(){try{const rows=(S.dlog||[]).slice();
+ const txt=rows.map(e=>JSON.stringify({d:e.d||null,at:e.at||null,tk:e.tk||null,kind:e.kind||null,cat:e.cat||null,reason:e.reason||null,
+  dec:(e.user&&e.user.dec)||(e.app&&e.app.dec)||null,eng:e.eng||engSig(),note:e.note||''})).join('\n');
+ const blob=new Blob([txt],{type:'application/json'});const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='egx-dlog-'+iso(TODAY)+'.json';document.body.appendChild(a);a.click();
+ setTimeout(()=>{try{URL.revokeObjectURL(a.href);a.remove()}catch(e){}},1200);return rows.length}catch(e){return 0}}
 function dlogAdd(o){
  S.dlog=S.dlog||[];
  const sn=dlSnap(o.tk);
@@ -5756,7 +5762,8 @@ function DlogPage(cat){
  const tkOpts=Object.keys(ST).sort().map(t=>`<option>${t}</option>`).join('');
  const decOpts=['شراء','تعزيز','احتفاظ','انتظار','تقليل','بيع'].map(d=>`<option>${d}</option>`).join('');
  const reasonOpts=DL_CATS.map(([k,t])=>`<optgroup label="${t}">${DL_REASONS[k].map(([c,l])=>`<option value="${k}|${c}">${l}</option>`).join('')}</optgroup>`).join('');
- return `<div class="card"><div class="h">الملخص</div>
+ return `<div class="card"><div class="h"><span>الملخص <button class="btn" style="padding:0 6px;font-size:10px;line-height:1.4" onclick="var e=document.getElementById('dlInfo');if(e)e.hidden=!e.hidden" title="السجل محفوظ في تخزين المتصفح على جهازك">i</button></span><button class="btn" style="font-size:11px;padding:2px 8px" onclick="var n=dlExport();alert(n?'اتصدّر '+n+' قرار على جهازك':'مفيش قرارات تتصدّر')">تصدير السجل</button></div>
+   <div id="dlInfo" hidden class="mut" style="font-size:10.5px;line-height:1.7;border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin-bottom:6px">${L('السجل محفوظ في تخزين المتصفح على جهازك بنفس مفتاح المحفظة، وكل سطر شايل إصدار المحرك والتاريخ. مفيش أي إرسال لأي مكان. مسح بيانات الموقع بيمسح السجل — التصدير هو النسخة الآمنة.')}</div>
    <div class="mut" style="font-size:11.5px;line-height:1.5">${L(fmt(st.n,0))} قرار · ${agree}% متطابق مع المحرك · ${L(fmt(st.override,0))} مخالف. العمود الأخير متوسط حركة السهم بعد القرار (وللبيع بالنفع).</div>
    ${hdRow}${byRow}</div>
   <div class="card"><div class="h">سجل القرارات</div><div class="mut" style="font-size:10.5px;margin-bottom:6px">المحرك الحالي: ${engSig()} · البنود القديمة محفوظة بتقييمها وإصدارها وقت القرار</div><div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap">${chips}</div>${list}</div>
