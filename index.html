@@ -1528,7 +1528,13 @@ function perfSeries(){
  const days=all.filter(d=>+d.replace(/-/g,'')<=lastData);
  if(days.length<2)return {days,V:[0],twr:[0],flows:[0],idx:[0],ok:false};
  const sells=S.sells||[],tks=[...new Set(S.lots.map(l=>l.tk))];
- const V=[],flows=[],idx30=EGXD.idx.EGX30,dts=EGXD.dates;const idxAt=d=>{const h=(S.idxH||{}).EGX30;if(h&&h[d])return h[d];let k=-1;for(let i=dts.length-1;i>=0;i--){if(dts[i]<=d){k=i;break}}return k>=0?idx30[k]:null};
+ /* قرار 19/12 2026: المرجع المقصود EGX100. بنستخدمه لما يكون متاح من أول يوم في المحفظة،
+    وإلا بنرجع لـEGX30 بلافتة صريحة — مفيش قص ولا اختراع. */
+ const V=[],flows=[],dts=EGXD.dates;
+ const idxAtK=(k,d)=>{const h=(S.idxH||{})[k];if(h&&h[d])return h[d];let j=-1;for(let i=dts.length-1;i>=0;i--){if(dts[i]<=d){j=i;break}}return j>=0?((EGXD.idx[k]||[])[j]||null):null};
+ const idxAt=d=>idxAtK('EGX30',d);
+ const BKEY=(idxAtK('EGX100',days[0])!=null)?'EGX100':'EGX30';
+ const bAt=d=>idxAtK(BKEY,d);
  let prev='';
  days.forEach((d,i)=>{let cash=0,fl=0;S.cash.forEach(e=>{if(!e||typeof e!=='object'||!e.date)return;if(e.date<=d)cash+=e.type=='سحب'?-e.amt:e.amt;if((e.type=='إيداع'||e.type=='سحب')&&e.date<=d&&(i==0?true:e.date>prev))fl+=e.type=='سحب'?-e.amt:e.amt});
   S.lots.forEach(l=>{if(l.date<=d){const g=l.qty*l.price,b=l.fee!=null?{comm:l.fee,stamp:0}:buyCosts(g);cash-=g+b.comm+b.stamp}});
@@ -1536,8 +1542,8 @@ function perfSeries(){
   let mv=0;tks.forEach(t=>{let q=0;S.lots.forEach(l=>{if(l.tk==t&&l.date<=d)q+=l.qty});sells.forEach(x=>{if(x.tk==t&&x.date<=d)q-=x.qty});if(q>0){const c=rawClose(t,d);if(c)mv+=q*c}});
   V.push(cash+mv);flows.push(fl);prev=d});
  const twr=[0];let ix=1;for(let i=1;i<days.length;i++){const r=V[i-1]>0?(V[i]-flows[i])/V[i-1]-1:0;ix*=1+r;twr.push((ix-1)*100)}
- const b=idxAt(days[0]),idx=days.map(d=>{const c=idxAt(d);return b&&c?(c/b-1)*100:null});
- return {days,V,twr,flows,idx,ok:true}}
+ const b=bAt(days[0]),idx=days.map(d=>{const c=bAt(d);return b&&c?(c/b-1)*100:null});
+ return {days,V,twr,flows,idx,ok:true,bench:BKEY,bench100From:(()=>{for(let i=0;i<dts.length;i++){const v=(EGXD.idx.EGX100||[])[i];if(v>0)return dts[i]}return null})()}}
 function monthRows(ps){if(!ps.ok)return [];const rows=[],by={};ps.days.forEach((d,i)=>{const m=d.slice(0,7);(by[m]=by[m]||[]).push(i)});
  Object.keys(by).sort().forEach(m=>{const ii=by[m],i0=ii[0],i1=ii[ii.length-1],prevI=i0-1,start=prevI>=0?ps.V[prevI]:0,end=ps.V[i1],fl=ii.reduce((a,i)=>a+ps.flows[i],0);
   let g=1;ii.forEach(i=>{if(i>0&&ps.V[i-1]>0)g*=1+((ps.V[i]-ps.flows[i])/ps.V[i-1]-1)});
@@ -3586,7 +3592,8 @@ function perfCard(T,PF,ps){
  const row=(lab,amt,pctv,cls)=>`<div class="row" style="padding:3px 0"><div class="grow" style="font-size:12px">${L(lab)}</div><b class="${cls}">${L((amt>=0?'+':'')+fmt(amt,2))} ج.م</b><span class="${cls}" style="width:66px;text-align:left;font-size:12px">${pctv==null?'—':B(pct(pctv,2))}</span></div>`;
  return `<div class="card" style="margin-top:10px"><div class="h"><span>الأداء</span><span class="mut" style="font-size:10.5px">${(ps&&ps.ok)?L('من '+DMY(ps.days[0])):''}</span></div>
   <div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:26px" class="${twr==null?'':(twr>=0?'g':'r')}">${twr==null?'—':B(pct(twr,2))}</b><span class="mut" style="font-size:11px">${L('العائد الحقيقي (TWR)')}</span></div>
-  <div class="mut" style="font-size:10.5px;margin-top:2px">${L('مقابل EGX100 نفس الفترة:')} <b>${idxv==null?'—':B(pct(idxv,2))}</b>${(ps&&ps.ok)?L(' · الاتنين من 100 في '+DMY(ps.days[0])):''}</div>
+  <div class="mut" style="font-size:10.5px;margin-top:2px">${L('مقابل '+((ps&&ps.bench)||'EGX30')+' نفس الفترة:')} <b>${idxv==null?'—':B(pct(idxv,2))}</b>${(ps&&ps.ok)?L(' · الاتنين من 100 في '+DMY(ps.days[0])):''}</div>
+  ${(ps&&ps.ok&&ps.bench!=='EGX100')?`<div class="mut" style="font-size:10px;margin-top:1px">${L('EGX100 مش متاح قبل '+DMY(ps.bench100From||'2025-02-19')+' — المرجع هنا EGX30 لحد ما نقرر')}</div>`:''}
   <div style="margin-top:8px">${row('الربح/الخسارة على السعر',plOnPrice,pc(plOnPrice),plOnPrice>=0?'g':'r')}
   ${row('التوزيعات النقدية المستلمة',div,null,'g')}
   ${row('الصافي بعد التوزيعات',net,pc(net),net>=0?'g':'r')}</div>
@@ -5995,10 +6002,13 @@ function basketBlock(){
   <div class="h" style="font-size:12px"><span>${L('السلة المرجّحة')}</span><span class="mut" style="font-size:10.5px">${L('سلة مرجّحة — بديل · 01/01/2019')} → ${L('02/12/2026')}</span></div>
   <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin-top:4px"><path d="${d}" fill="none" stroke="${up?'var(--g)':'var(--r)'}" stroke-width="1.6"/></svg>
   <div style="display:flex;justify-content:space-between;font-size:10.5px;margin-top:2px"><span class="mut">${L('من 01/01/2019')}</span><b class="${up?'g':'r'}">${V(pct(chg,1))}</b></div>
-  <div class="mut" style="font-size:10px;margin-top:4px">${L('أسعار إغلاق · أوزان رأس المال النهارده مثبتة على كل التاريخ (مفيش عدد أسهم تاريخي) · من غير توزيعات · التركيب على التاريخ مش مسجّل في الملف: خمسة أسهم ملهاش سلسلة من 2019 وزنهم النهارده 6.7%، وBONY 0.46% من 2025/07')}</div>
-  <div class="mut" style="font-size:10px;margin-top:2px">${L('السلة من نفس الأسهم اللي بنختبرها، فالارتباط جزء منه دائري')}</div>
-  <div class="mut" style="font-size:10px;margin-top:2px">${L('والقائمة نفسها اتعملت بفلاتر الشرعية والسيولة النهارده — اختيارها تاريخياً مش عشوائي')}</div>
-  <div class="mut" style="font-size:10px;margin-top:2px">${L('وأوزان النهارده على تاريخ قديم بترفع الميل الصاعد تاريخياً، فتصنيف «فوق 200 يوم» في السنين القديمة متحيز ناحية الصعود')}</div>
+  <div class="mut" style="font-size:10.5px;line-height:1.6;margin-top:6px">
+   <div style="margin-top:6px">${L('• الأوزان والتوزيعات: أوزان رأس المال النهارده مثبتة على كل التاريخ (مفيش عدد أسهم تاريخي)، وأسعار إغلاق بس من غير توزيعات.')}</div>
+   <div style="margin-top:8px">${L('• التركيب: مش مسجّل على التاريخ — خمسة أسهم ملهاش سلسلة من 2019 وزنهم النهارده 6.7%، وBONY 0.46% من 2025/07.')}</div>
+   <div style="margin-top:8px">${L('• الدائرية: السلة من نفس الأسهم اللي بنختبرها، فالارتباط جزء منه دائري.')}</div>
+   <div style="margin-top:8px">${L('• التحيز الشرعي: القائمة اتعملت بفلاتر الشرعية والسيولة النهارده — اختيارها تاريخياً مش عشوائي.')}</div>
+   <div style="margin-top:8px">${L('• تحيز الميل الصاعد: أوزان النهارده على تاريخ قديم بترفع الميل الصاعد، فتصنيف «فوق 200 يوم» في السنين القديمة متحيز ناحية الصعود.')}</div>
+  </div>
   <div class="mut" style="font-size:10.5px;line-height:1.95;border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin-top:6px">
    <b style="font-size:11.5px">${L('التقسيم على حالة السوق')}</b><div class="mut" style="font-size:10px">${L('نسبة الحالات اللي وصلت الهدف الأول')}</div>
    <div style="margin-top:4px"><b>${L('سلة مرجّحة')}</b> <span class="mut">${L('1,937 جلسة · 1,166 صفقة مغطاة')}</span></div>
