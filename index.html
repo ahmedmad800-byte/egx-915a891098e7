@@ -4223,16 +4223,33 @@ function failNote(tk){const f=failBrk(tk);if(!f)return '';const T=(l,v)=>`<div c
  <div class="mut" style="font-size:10.5px;margin-top:6px">الدراسة على إجمالي ${L('210')} سهم، من ${L('2003')} إلى ${L('2026')}.</div></div>`}
 function shockRec(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0),n=h.length;if(n<135)return null;for(let i=n-1;i>=n-21;i--){const r=h[i].c/h[i-1].c-1;if(r>-0.07)continue;const vs=h.slice(i-126,i).map(z=>z.v).filter(v=>v>0).sort((a,b)=>a-b);if(vs.length<60||!(h[i].v>0))continue;if(h[i].v/vs[vs.length>>1]>=3)return {d:h[i].d,r}}return null}
 function shockNote(tk){const f=shockRec(tk);return f?`<div class="mut" style="margin:6px 0;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b class="am">استنى قبل التعزيز:</b> السهم نزل ${L(fmt(Math.abs(f.r)*100,1)+'%')} يوم ${L(DMY(f.d))} بحجم تداول أعلى من المعتاد 3 مرات. تاريخيًا السهم بعد نزلة زي كده بيكمّل ضعف: أضعف من السوق في ${L('63')} من كل 100 حالة خلال 3 شهور (مقابل ${L('59')} في أي يوم عادي). تنبيه فقط، وشروط التعزيز نفسها ما اتغيرتش.</div>`:''}
-function extCard(tk){const m=marketState();if(m.state=='هابط')return '';const pr=S.prices[tk],lo=low126(tk);if(!pr||!lo||lo<=0)return '';const ext=pr/lo-1;if(ext<0.35)return '';
- const b=ext>=1?4:ext>=0.75?3:ext>=0.5?2:1;const K=[0,12.5,15.9,20.5,29.8][b];const wa=waveAge();const mw=mktWord(m),mst=mw,mgl=mktGloss(mw);
- const PB=b<=1?0:b==2?1:2;const PTH=m.state=='صاعد'?[[19.8,16.3,63.9,-16.7,44],[16.2,17.5,66.3,-17.6,43],[9.9,19.0,71.1,-22.0,44]][PB]:[[20.6,19.0,60.4,-16.8,44],[17.1,21.6,61.3,-18.2,43],[8.4,23.0,68.6,-23.5,44]][PB];
+function extCard(tk){const m=marketState();const pr=S.prices[tk],lo=low126(tk);if(!pr||!lo||lo<=0)return '';const ext=pr/lo-1;if(ext<0.35)return '';
+ /* قرار 19/12 2026 (أحمد، عن طريق المساعد): الكارت بيظهر دايماً. حالة السوق لافتة بس — مفيش حالة بتخفي كارت،
+    ومفيش رقم بيتغير على أساسها من غير ما يبقى مكتوب جنبه أساسه. الجدولين الاتنين ظاهرين، والصف المطابق لحالة
+    النهارده متعلّم — مش مخفي. */
+ const b=ext>=1?4:ext>=0.75?3:ext>=0.5?2:1;const K=[0,12.5,15.9,20.5,29.8][b];const wa=waveAge();const mw=mktWord(m),mgl=mktGloss(mw);
+ const PB=b<=1?0:b==2?1:2;
+ const PUP=[[19.8,16.3,63.9,-16.7,44],[16.2,17.5,66.3,-17.6,43],[9.9,19.0,71.1,-22.0,44]][PB];
+ const PDN=[[20.6,19.0,60.4,-16.8,44],[17.1,21.6,61.3,-18.2,43],[8.4,23.0,68.6,-23.5,44]][PB];
  const T=(l,v)=>`<div class="box"><span class="mut">${l}</span><b>${v}</b></div>`;
+ const N=x=>'<bdi>'+x+'</bdi>';
+ const blk=(lab,arr,on)=>{return `<div style="border:1px solid ${on?'var(--am)':'var(--line)'};border-radius:12px;padding:8px;margin-top:8px${on?';background:rgba(255,176,32,.05)':''}">
+   <div style="font-size:11px;font-weight:700;margin-bottom:4px">${L(lab)}${on?' · '+L('مطابق لحالة السوق النهارده'):''}</div>
+   <div class="grid2">
+    ${T('كملوا صعود '+N(10)+'% دون نزول',L(Math.round(arr[0]))+' '+L('من كل 100'))}
+    ${T('نزلوا أكتر من '+N(10)+'% وبعدين رجعوا عدّوا قمة مسارهم',L(Math.round(arr[1]))+' '+L('من كل 100'))}
+    ${T('نزلوا أكتر من '+N(10)+'% ومرجعوش لقمة مسارهم في التلات شهور',L(Math.round(arr[2]))+' '+L('من كل 100'))}
+    ${T('عمق النزلة بالأسعار الفعلية — وسيط تاريخي (مش توقع)',fmt(Math.abs(arr[3]),1)+'%')}
+    ${T('مدة الوصول للقاع','حوالي '+arr[4]+' '+L('جلسة'))}
+   </div></div>`;};
  let h='<div class="card" style="border:1px solid var(--am)"><div class="h"><span>تحذير الامتداد السعري</span><span class="mut">دراسة داخلية</span></div>'+riskLine(tk,pr);
  h+='<div style="border:1px solid var(--line);border-radius:14px;padding:10px 10px 8px;margin-top:10px">';
- h+='<div class="grid2">'+T('نسبة ارتفاع السهم فوق أقل سعر في آخر 6 شهور','<span class="r">'+fmt(ext*100,0)+'%</span>')+T('حالة السوق / مدة الموجة الحالية',mst+' · '+wa.age+' جلسة من غير ما المؤشر يقلب'+'<div class="mut" style="font-size:10px;font-weight:400;margin-top:2px">'+mgl+'</div>')+(b==4?T('من الأسهم اللي وصلوا تمدد 100% أو أكتر قبل كده، نسبة اللي نزلوا 25% أو أكتر تحت سعر الدخول في التلات شهور اللي بعدها',L(fmt(K,0))+' من كل 100 — مقابل '+L('11')+' من كل 100 في الأسهم العادية'):'')+T('الثقة في أرقام الكارت ده','عالية — 66,310 حالة من 204 سهم على 97 فترة مستقلة')+'</div>';
- h+='<div class="mut" style="margin:8px 0 4px;font-size:11px">اللي حصل بعد كده في التلات شهور (63 جلسة) اللي بعد ما السهم وصل للمستوى ده:</div>';
- h+='<div class="grid2">'+T('نسبة اللي كملوا صعود 10% دون نزول',L(Math.round(PTH[0]))+' من كل 100')+T('نسبة اللي نزلوا أكتر من 10% لوحدهم وبعدين رجعوا عدّوا قمة مسارهم اللي قبل النزلة',L(Math.round(PTH[1]))+' من كل 100')+T('نسبة اللي نزلوا لوحدهم ومرجعوش لقمة مسارهم قبل النزلة في التلات شهور دول',L(Math.round(PTH[2]))+' من كل 100')+T('عمق النزلة بالأسعار الفعلية — وسيط تاريخي: نص الحالات نزلت أكتر من كده (مش توقع)',fmt(Math.abs(PTH[3]),1)+'%')+T('مدة الوصول للقاع','حوالي '+PTH[4]+' جلسة')+'</div>';
- h+='<div class="mut" style="font-size:10.5px;margin-top:8px">الدراسة على 204 سهم، من 2003 إلى 2026.</div>';
+ h+='<div class="why" style="font-size:11px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.03);margin-bottom:6px">'+L('حالة السوق: ')+'<b>'+L(mw)+'</b>'+L(' · موجة ')+wa.age+L(' جلسة')+L(' — لافتة بس، مفيش كارت بيتخفي ومفيش بوابة')+'<div class="mut" style="font-size:10px;margin-top:2px">'+mgl+'</div></div>';
+ h+='<div class="grid2">'+T('نسبة ارتفاع السهم فوق أقل سعر في آخر 6 شهور','<span class="r">'+fmt(ext*100,0)+'%</span>')+(b==4?T('من الأسهم اللي وصلوا تمدد 100% أو أكتر قبل كده، نسبة اللي نزلوا 25% أو أكتر تحت سعر الدخول في التلات شهور اللي بعدها',L(fmt(K,0))+' من كل 100 — مقابل '+L('11')+' من كل 100 في الأسهم العادية'):'')+T('الثقة في أرقام الكارت ده','عالية — 66,310 حالة من 204 سهم على 97 فترة مستقلة')+'</div>';
+ h+='<div class="mut" style="margin:8px 0 4px;font-size:11px">اللي حصل بعد كده في التلات شهور (63 جلسة) اللي بعد ما السهم وصل للمستوى ده — الأساس: دراسة 204 سهم من 2003 لـ2026، مقسومة على حالة السوق وقت الحالة:</div>';
+ h+=blk('سوق صاعد',PUP,m.state=='صاعد');
+ h+=blk('سوق غير صاعد (هابط أو مختلط)',PDN,m.state!='صاعد');
+ h+='<div class="mut" style="font-size:10.5px;margin-top:8px">الدراسة على 204 سهم، من 2003 إلى 2026. مفيش عندنا نسخة من الدراسة دي على كل التاريخ من غير تقسيم بحالة السوق، فالصفين ظاهرين دايماً بدل رقم واحد مجمّع.</div>';
  h+='</div></div>';
  return h}
 // ---- رأس القرار: قرار واحد + سببين أو ثلاثة + ماذا تفعل الآن + ما يغيّر القرار ----
@@ -5975,20 +5992,30 @@ function basketCard(){
  const W=340,H=64,pl=2,pr=2,pt=6,pb=6,mn=Math.min(...pts),mx=Math.max(...pts),sp=(mx-mn)||1;
  const X=i=>pl+(W-pl-pr)*i/Math.max(1,pts.length-1),Y=x=>pt+(H-pt-pb)*(1-(x-mn)/sp);
  const d=pts.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x).toFixed(1)).join(' ');
- const last=v[n-1],chg=(last/v[0]-1)*100;
- const up=chg>=0;
- const tbl=`<div class="mut" style="font-size:10.5px;line-height:1.8">`+
-  `<b>${L('جدول التقسيم على حالة السوق (هدف أولاً / وقف أولاً / بلا حسم):')}</b><br>`+
-  `${L('سلة مرجّحة (1,937 جلسة، 1,166 صفقة مغطاة): فوق 200 يوم 267/674/43 = 28.4% من 941 · تحت 200 يوم 55/121/5 = 31.2% من 176')}<br>`+
-  `${L('EGX30 (442 جلسة، 168 صفقة مغطاة): فوق 200 يوم 47/111/5 = 29.7% من 158 · تحت 200 يوم 1/9/20 = 10.0% من 10')}<br>`+
-  `${L('سلة متساوية الأوزان (442 جلسة، 169 صفقة): فوق 200 يوم 49/120/25 = 29.0% من 169 · تحت 200 يوم 0 حالات محسومة')}<br>`+
-  `${L('الخلاصة: على السلسلة الطويلة حالة السوق مش بتفرق (28.4% مقابل 31.2%)، والرقم القديم 10% كان 10 حالات بس.')}</div>`;
- return `<div class="card" style="padding:12px;margin-top:8px"><div class="h" style="font-size:13px"><span>${L('سلة مرجّحة — بديل')}${infoBtn('bkInfo',B.src+'. '+(B.note||'')+' — عرض بس، مش مؤشر رسمي ومش داخل أي بوابة.', 'عن السلة')}</span><span class="mut" style="font-size:10.5px">${L(DMY(B.d[0]))} → ${L(DMY(B.d[n-1]))}</span></div>
+ const last=v[n-1],chg=(last/v[0]-1)*100,up=chg>=0;
+ const N=x=>'<bdi>'+x+'</bdi>';
+ const row=(lab,pct,t,s,u,tot,col)=>`<div style="margin-top:4px"><div>${lab} ${N('('+tot+' '+L('حالة')+')')} — <b class="${col}">${N(pct)}</b></div><div class="mut" style="padding-inline-start:12px">${L('هدف')} ${N(t)} · ${L('وقف')} ${N(s)} · ${L('بلا حسم')} ${N(u)}</div></div>`;
+ const split=`<div class="mut" style="font-size:10.5px;line-height:1.95;border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin-top:6px">
+  <b>${L('التقسيم على حالة السوق — نسبة الحالات اللي وصلت الهدف الأول')}</b>
+  <div style="margin-top:4px"><b>${L('سلة مرجّحة')}</b> <span class="mut">${L('1,937 جلسة · 1,166 صفقة مغطاة')}</span></div>
+  ${row(L('فوق 200 يوم'),'28.4%','267','674','43','941','g')}
+  ${row(L('تحت 200 يوم'),'31.2%','55','121','5','176','r')}
+  <div style="margin-top:6px"><b>${L('EGX30')}</b> <span class="mut">${L('442 جلسة · 168 صفقة مغطاة')}</span></div>
+  ${row(L('فوق 200 يوم'),'29.7%','47','111','5','158','g')}
+  ${row(L('تحت 200 يوم'),'10.0%','1','9','20','10','r')}
+  <div style="margin-top:6px"><b>${L('سلة متساوية الأوزان')}</b> <span class="mut">${L('442 جلسة · 169 صفقة')}</span></div>
+  ${row(L('فوق 200 يوم'),'29.0%','49','120','25','169','g')}
+  <div style="margin-top:4px">${L('تحت 200 يوم')} ${N('(0 '+L('حالة')+')')} — <span class="mut">${L('مفيش حالة محسومة')}</span></div>
+  <div style="margin-top:6px">${L('الخلاصة: على السلسلة الطويلة حالة السوق مش بتفرق (28.4% مقابل 31.2%)، والرقم القديم 10% كان عشر حالات بس.')}</div></div>`;
+ const srcLine='32 سهماً × أوزان رأس المال الحالية من market.json';
+ return `<div class="card" style="padding:12px;margin-top:8px"><div class="h" style="font-size:13px"><span>${L('سلة مرجّحة — بديل')}<button class="btn" style="padding:0 6px;font-size:10px;line-height:1.4;margin-inline-start:4px;vertical-align:middle" onclick="var e=document.getElementById('bkNote');if(e)e.hidden=!e.hidden" title="عن السلة">i</button></span><span class="mut" style="font-size:10.5px">${L('01/01/2019')} → ${L('02/12/2026')}</span></div>
   <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin-top:4px"><path d="${d}" fill="none" stroke="${up?'var(--g)':'var(--r)'}" stroke-width="1.6"/></svg>
-  <div style="display:flex;justify-content:space-between;font-size:10.5px;margin-top:2px"><span class="mut">${L('من '+DMY(B.d[0]))}</span><b class="${up?'g':'r'}">${L(pct(chg,1))}</b></div>
-  <div class="mut" style="font-size:10px;margin-top:4px">${L(B.src)}</div>
-  <div class="mut" style="font-size:10px;margin-top:2px">${L(B.note||'')}</div>
-  <div style="margin-top:4px">${infoBtn('bkSplit',tbl.replace(/<[^>]+>/g,' '),'التقسيم على حالة السوق')}</div></div>`;
+  <div style="display:flex;justify-content:space-between;font-size:10.5px;margin-top:2px"><span class="mut">${L('من 01/01/2019')}</span><b class="${up?'g':'r'}">${L(pct(chg,1))}</b></div>
+  <div class="mut" style="font-size:10px;margin-top:4px">${L(srcLine)}</div>
+  <div class="mut" style="font-size:10px;margin-top:2px">${L('السلة من نفس الأسهم اللي بنختبرها، فالارتباط جزء منه دائري')}</div>
+  <div id="bkNote" hidden class="mut" style="font-size:10.5px;line-height:1.9;border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin-top:6px">${L('سلسلة مرجّحة بوزن رأس المال الحالي لكل سهم من الـ32، من أول جلسة في بيانات الأسعار (1,937 جلسة، أحد-خميس) · مستوى البداية 100. مش مؤشر رسمي ومش EGX30، ومفيش أي بوابة أو قرار بيقرأ منها.')}</div>
+  <div style="margin-top:4px"><button class="btn" style="padding:0 6px;font-size:10px;line-height:1.4" onclick="var e=document.getElementById('bkSplit');if(e)e.hidden=!e.hidden" title="التقسيم على حالة السوق">i</button></div>
+  <div id="bkSplit" hidden>${split}</div></div>`;
 }
 function moodCol(v){const x=Math.max(0,Math.min(100,v));return x<20?'#d64545':x<40?'#e08a3c':x<60?'#d6a52e':x<80?'#7fb84a':'#2f9e5f'}
 function moodCard(){
