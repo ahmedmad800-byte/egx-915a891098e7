@@ -4224,33 +4224,28 @@ function failNote(tk){const f=failBrk(tk);if(!f)return '';const T=(l,v)=>`<div c
 function shockRec(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0),n=h.length;if(n<135)return null;for(let i=n-1;i>=n-21;i--){const r=h[i].c/h[i-1].c-1;if(r>-0.07)continue;const vs=h.slice(i-126,i).map(z=>z.v).filter(v=>v>0).sort((a,b)=>a-b);if(vs.length<60||!(h[i].v>0))continue;if(h[i].v/vs[vs.length>>1]>=3)return {d:h[i].d,r}}return null}
 function shockNote(tk){const f=shockRec(tk);return f?`<div class="mut" style="margin:6px 0;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b class="am">استنى قبل التعزيز:</b> السهم نزل ${L(fmt(Math.abs(f.r)*100,1)+'%')} يوم ${L(DMY(f.d))} بحجم تداول أعلى من المعتاد 3 مرات. تاريخيًا السهم بعد نزلة زي كده بيكمّل ضعف: أضعف من السوق في ${L('63')} من كل 100 حالة خلال 3 شهور (مقابل ${L('59')} في أي يوم عادي). تنبيه فقط، وشروط التعزيز نفسها ما اتغيرتش.</div>`:''}
 function extCard(tk){const m=marketState();const pr=S.prices[tk],lo=low126(tk);if(!pr||!lo||lo<=0)return '';const ext=pr/lo-1;if(ext<0.35)return '';
- /* قرار 19/12 2026 (أحمد، عن طريق المساعد): الكارت بيظهر دايماً. حالة السوق لافتة بس — مفيش حالة بتخفي كارت،
-    ومفيش رقم بيتغير على أساسها من غير ما يبقى مكتوب جنبه أساسه. الجدولين الاتنين ظاهرين، والصف المطابق لحالة
-    النهارده متعلّم — مش مخفي. */
- const b=ext>=1?4:ext>=0.75?3:ext>=0.5?2:1;const K=[0,12.5,15.9,20.5,29.8][b];const wa=waveAge();const mw=mktWord(m),mgl=mktGloss(mw);
- const PB=b<=1?0:b==2?1:2;
- const PUP=[[19.8,16.3,63.9,-16.7,44],[16.2,17.5,66.3,-17.6,43],[9.9,19.0,71.1,-22.0,44]][PB];
- const PDN=[[20.6,19.0,60.4,-16.8,44],[17.1,21.6,61.3,-18.2,43],[8.4,23.0,68.6,-23.5,44]][PB];
+ /* قرار 19/12 2026 (أحمد): الوجه بيحمل رقم الدراسة الموثّق بس (30 من 100 مقابل 11 من 100) وسطر أساسه.
+    تقسيم حالة السوق اتشال من الكارت خالص — الحالة لافتة بس. التفاصيل والفحص المتقاطع جوه (i).
+    الأرقام دي عرض بس: مفيش حكم ولا لون ولا بوابة بيقرأ منها. */
+ const wa=waveAge();const mw=mktWord(m),mgl=mktGloss(mw);
  const T=(l,v)=>`<div class="box"><span class="mut">${l}</span><b>${v}</b></div>`;
  const N=x=>'<bdi>'+x+'</bdi>';
- const blk=(lab,arr,on)=>{return `<div style="border:1px solid ${on?'var(--am)':'var(--line)'};border-radius:12px;padding:8px;margin-top:8px${on?';background:rgba(255,176,32,.05)':''}">
-   <div style="font-size:11px;font-weight:700;margin-bottom:4px">${L(lab)}${on?' · '+L('مطابق لحالة السوق النهارده'):''}</div>
-   <div class="grid2">
-    ${T('كملوا صعود '+N(10)+'% دون نزول',L(Math.round(arr[0]))+' '+L('من كل 100'))}
-    ${T('نزلوا أكتر من '+N(10)+'% وبعدين رجعوا عدّوا قمة مسارهم',L(Math.round(arr[1]))+' '+L('من كل 100'))}
-    ${T('نزلوا أكتر من '+N(10)+'% ومرجعوش لقمة مسارهم في التلات شهور',L(Math.round(arr[2]))+' '+L('من كل 100'))}
-    ${T('عمق النزلة بالأسعار الفعلية — وسيط تاريخي (مش توقع)',fmt(Math.abs(arr[3]),1)+'%')}
-    ${T('مدة الوصول للقاع','حوالي '+arr[4]+' '+L('جلسة'))}
-   </div></div>`;};
+ const CK='<div style="margin-top:8px"><b>'+L('فحص متقاطع بتاعنا — مش نفس قياس الدراسة')+'</b><div class="mut" style="font-size:10px">'+L('27 سهماً · 404 حالة غير متداخلة · 2019 → 2026 · نافذة 63 جلسة · مدى الامتداد وتلات نتايج')+'</div></div>';
+ const V=x=>'<bdi dir="ltr">'+x+'</bdi>';
+ const ck=(lab,n,p1,p2,p3,dep,ses)=>`<div style="margin-top:4px"><div>${lab} ${N('('+n+' '+L('حالة')+')')}</div><div class="mut" style="padding-inline-start:12px">${L('وصل +10% قبل أي نزول 10%')} ${V(p1+'%')} · ${L('نزل 10% أولاً ورجع لسعر الدخول')} ${V(p2+'%')} · ${L('نزل 10% أولاً ومرجعش لسعر الدخول')} ${V(p3+'%')} · ${L('وسيط العمق')} ${V(dep+'%')} · ${L('للقاع')} ${V(ses)} ${L('جلسة')}</div></div>`;
+ const ST='<div style="margin-top:10px"><b>'+L('نفس الدراسة على كل الحالات (من غير تقسيم بحالة السوق)')+'</b><div class="mut" style="font-size:10px">'+L('الأعمدة هنا بتعريف الدراسة: ما نزلش 10% · نزل 10% ورجع عدّى قمة المسار اللي قبل النزلة · نزل 10% ومرجعش')+'</div><div class="mut" style="font-size:10px">'+L('204 سهم · 66,310 حالة · أول حالة 16/10/2001 · آخر حالة 02/09/2026 · محسوب من جدول حالات الدراسة نفسه')+'</div></div>';
  let h='<div class="card" style="border:1px solid var(--am)"><div class="h"><span>تحذير الامتداد السعري</span><span class="mut">دراسة داخلية</span></div>'+riskLine(tk,pr);
  h+='<div style="border:1px solid var(--line);border-radius:14px;padding:10px 10px 8px;margin-top:10px">';
  h+='<div class="why" style="font-size:11px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.03);margin-bottom:6px">'+L('حالة السوق: ')+'<b>'+L(mw)+'</b>'+L(' · موجة ')+wa.age+L(' جلسة')+L(' — لافتة بس، مفيش كارت بيتخفي ومفيش بوابة')+'<div class="mut" style="font-size:10px;margin-top:2px">'+mgl+'</div></div>';
- h+='<div class="grid2">'+T('نسبة ارتفاع السهم فوق أقل سعر في آخر 6 شهور','<span class="r">'+fmt(ext*100,0)+'%</span>')+(b==4?T('من الأسهم اللي وصلوا تمدد 100% أو أكتر قبل كده، نسبة اللي نزلوا 25% أو أكتر تحت سعر الدخول في التلات شهور اللي بعدها',L(fmt(K,0))+' من كل 100 — مقابل '+L('11')+' من كل 100 في الأسهم العادية'):'')+T('الثقة في أرقام الكارت ده','عالية — 66,310 حالة من 204 سهم على 97 فترة مستقلة')+'</div>';
- h+='<div class="mut" style="margin:8px 0 4px;font-size:11px">اللي حصل بعد كده في التلات شهور (63 جلسة) اللي بعد ما السهم وصل للمستوى ده — الأساس: دراسة 204 سهم من 2003 لـ2026، مقسومة على حالة السوق وقت الحالة:</div>';
- h+=blk('سوق صاعد',PUP,m.state=='صاعد');
- h+=blk('سوق غير صاعد (هابط أو مختلط)',PDN,m.state!='صاعد');
- h+='<div class="mut" style="font-size:10.5px;margin-top:8px">الدراسة على 204 سهم، من 2003 إلى 2026. مفيش عندنا نسخة من الدراسة دي على كل التاريخ من غير تقسيم بحالة السوق، فالصفين ظاهرين دايماً بدل رقم واحد مجمّع.</div>';
- h+='</div></div>';
+ h+='<div style="border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:4px"><span class="mut" style="font-size:11px">'+L('نسبة ارتفاع السهم فوق أقل سعر في آخر 6 شهور')+'</span> <b class="r" style="font-size:15px"><bdi dir="ltr">'+fmt(ext*100,0)+'%</bdi></b></div>';
+ h+='<div style="font-size:12px;line-height:1.7;margin-top:6px">'+L('عند امتداد ')+N('100%')+L(' أو أكتر: ')+N(30)+L(' من 100 سهم نزلوا ')+N('25%')+L(' أو أكتر تحت سعر الدخول في التلات شهور اللي بعدها — مقابل ')+N(11)+L(' من 100 في الأسهم العادية.')+'</div>';
+ h+='<div class="mut" style="font-size:10px;margin-top:4px">'+L('204 سهم · 66,310 حالة · 2003–2026 · دراسة داخلية · تحذير فقط')+'</div>';
+ h+='<div style="margin-top:6px"><button class="btn" style="padding:0 6px;font-size:10px;line-height:1.4" onclick="var e=document.getElementById(\'extInfo\');if(e)e.hidden=!e.hidden" title="التفاصيل والفحص المتقاطع">i</button></div>';
+ h+='<div id="extInfo" hidden class="mut" style="font-size:10.5px;line-height:1.9;border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin-top:6px">';
+ h+=CK+ck(L('امتداد 35–75%'),'308','71','25','5','7.5','18')+ck(L('امتداد 75–100%'),'49','59','33','8','9.5','18')+ck(L('امتداد 100% أو أكتر'),'47','55','38','6','16.5','24');
+ h+='<div class="mut" style="font-size:10px;margin-top:4px">'+L('الفحص ده مش نفس قياس الدراسة: الدراسة بتقيس نسبة اللي نزلوا 25% أو أكتر تحت سعر الدخول، والفحص ده بيقيس مسار السهم بعد المستوى. الأرقام مش قابلة للمقارنة سطر بسطر.')+'</div>';
+ h+=ST+ck(L('امتداد 35–50%'),'21,120','20.0','16.9','63.1','-16.7','44')+ck(L('امتداد 50–75%'),'19,608','16.4','18.3','65.3','-17.7','43')+ck(L('امتداد 75–100%'),'9,945','12.2','18.8','69.0','-20.1','44')+ck(L('امتداد 100% أو أكتر'),'15,637','8.0','20.4','71.6','-23.7','44');
+ h+='</div></div></div>';
  return h}
 // ---- رأس القرار: قرار واحد + سببين أو ثلاثة + ماذا تفعل الآن + ما يغيّر القرار ----
 /* ---- بوابة البيع (قرار أحمد 9 ديسمبر 2026): مفيش بيع ولا تقليل إلا لو في تدهور مؤكد في الأساسيات والأرباح ----
