@@ -5032,7 +5032,7 @@ function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x
    return o})()}
 ${(()=>{const _pln=(getRC()[tk]||{}).plan||{};const _T=isN(_pln.res)?_pln.res:(ti&&isN(ti.t)?ti.t:null);if(!isN(_T))return '';
    let _b='';if(ti&&ti.basis){const _m=/^مقاومة مسجلة/.test(ti.basis)?ti.basis.match(/\(([^)]*)\)/):null;_b=_m?'('+_m[1]+')':ti.basis}
-   return `<div class="row" style="border:0;padding:3px 0"><div class="grow"><b>الهدف والأفق</b><div class="mut" style="font-size:12px;line-height:1.6">الهدف ${fmt(_T)} — قيمة واحدة${_b?' · '+_b:''} · الأفق سنة استثمار، والخروج المبكر مسموح عند بلوغ الهدف أو تغيّر الشروط.</div></div></div>`})()}</div>`}
+   return `<div class="row" style="border:0;padding:3px 0"><div class="grow"><b>الهدف والأفق</b><div class="mut" style="font-size:12px;line-height:1.6">الهدف ${fmt(_T)} — قيمة واحدة${_b?' · '+_b:''} · الأفق سنة استثمار، والخروج المبكر مسموح عند بلوغ الهدف أو تغيّر الشروط.</div>${histLine(tk)}</div></div>`})()}</div>`}
 function detailsCard(tk){const sg=signalOf(tk),p=position(tk),price=px(tk),s=ST[tk];
  const tierLine=(()=>{try{const _t=tierCap(tk);const _ms=(_t.missing||[]).filter(m=>_t.why.indexOf(m)<0);return '<div class="mut" style="font-size:11.5px;line-height:1.6;margin-bottom:6px"><b>'+tierCapTxt(tk)+'</b> · '+_t.why+(_ms.length?' · '+_ms.join(' · '):'')+'</div>'}catch(e){return ''}})();
  const nb=v=>isN(v)?`<div class="grow">${bar(v,9)}</div>`:'<div class="grow mut">—</div>';
@@ -5481,7 +5481,7 @@ h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
   if(!LD.S.length)r+=no('الدعم','لا يوجد دعم حديث قريب (خلال سنتين وبمسافة معقولة)');
   LD.R.forEach((z,i)=>{r+=li('المقاومة '+ORR[i],z.lv,`${z.n} رفض سعري · آخر لمسة من ${z.age} جلسة`,'var(--or)')});
   if(!LD.R.length)r+=no('المقاومة','لا مقاومة حديثة قريبة فوق السعر');
-  if(pl.res!=null)r+=li('المستهدف'+(pl.weak?' (ضعيف)':''),pl.res,(pl.resSrc||'')+' · نفس المستهدف اللي في كارت القرار وخطة الدخول','var(--g)');
+  if(pl.res!=null)r+=li('المستهدف'+(pl.weak?' (ضعيف)':''),pl.res,(pl.resSrc||'')+' · نفس المستهدف اللي في كارت القرار وخطة الدخول','var(--g)')+histLine(tk);
   r+=analystLine(tk);
   return `<div class="card"><div class="h"><span>مستويات الدعم والمقاومة</span><span class="mut">محسوب تلقائيًا</span></div>${r}<div class="mut" style="margin-top:6px">${window.H19?'المدة المتوقعة: الزمن الذي استغرقته حركات بنفس الحجم في كل تاريخ السهم المتاح منذ 2019 (الوسيط)، أو تقدير التذبذب اليومي إن كان أطول. تقدير وليس وعدًا.':'المدة المتوقعة: الزمن الذي استغرقته حركات بنفس الحجم في آخر 400 جلسة من تاريخ السهم (الوسيط)، أو تقدير التذبذب اليومي إن كان أطول. تقدير وليس وعدًا.'}</div></div>`+`<details style="margin-top:12px"><summary class="mut" style="font-size:11.5px;cursor:pointer">الاختبار التاريخي لهذا السهم</summary>${btStockCard(tk)}</details>`}
  return `<div class="card"><div class="h"><span>مستويات إرشادية</span><span class="mut">محسوب تلقائيًا · ليست توصية دخول</span></div><div class="mut" style="margin-bottom:6px">مناطق للاسترشاد فقط. الدخول الآلي عند لمس الدعم اختُبر تاريخيًا ولم يُعتمد.</div>${h}${own&&(pl.reinf!=null||pl.unc)&&GT0&&GT0.show?shockNote(tk):''}</div>`}
@@ -5953,6 +5953,17 @@ function moodCalc(){
  const col=score<40?'var(--r)':score<60?'var(--am)':'var(--g)';
  return {score,lab,col,parts,atr,ratio,asof:D.asof};
 }
+/* لون الموضع على مقياس الخوف↔الطمع: نفس تدرج القوس، فمفيش لون محايد ولا لونين لنفس المعنى */
+/* قرار أحمد 19 ديسمبر 2026: سطر تاريخي تحت الهدف الفني — عرض بس.
+   x = وسيط أقصى ارتفاع بلغه السهم بعد الإشارة خلال 126 جلسة (%), n = عدد الحالات.
+   مولّد من نفس اختبار الظل (هدف ووقف وقت الإشارة، تهدئة، دخول الجلسة التالية، 126 جلسة).
+   لو n أقل من 10 السطر بيختفي — مفيش رقم على عينة صغيرة. */
+const HISTX={"ADIB":{"x":33.1,"n":38},"AMIA":{"x":44.95,"n":39},"AMOC":{"x":37.31,"n":38},"ARCC":{"x":49.36,"n":43},"CIRA":{"x":21.92,"n":48},"CLHO":{"x":36.58,"n":52},"CPCI":{"x":58.05,"n":26},"EFID":{"x":9.52,"n":38},"EFIH":{"x":32.15,"n":22},"EGAL":{"x":67.65,"n":37},"ETEL":{"x":21.84,"n":27},"FAIT":{"x":20.85,"n":34},"ISPH":{"x":26.46,"n":52},"JUFO":{"x":35.57,"n":50},"LCSW":{"x":29.12,"n":35},"MCQE":{"x":60.31,"n":31},"MFPC":{"x":28.53,"n":49},"MILS":{"x":42.43,"n":44},"MPCI":{"x":63.53,"n":29},"MTIE":{"x":26.83,"n":40},"OLFI":{"x":24.47,"n":41},"ORAS":null,"ORWE":{"x":28.77,"n":51},"PHDC":{"x":36.71,"n":42},"POUL":{"x":40.27,"n":46},"RACC":{"x":31.78,"n":49},"RMDA":{"x":20.66,"n":47},"SAUD":{"x":25.24,"n":32},"SWDY":{"x":15.44,"n":43},"TMGH":{"x":15.03,"n":43}};
+function histLine(tk){
+ const h=HISTX[tk];if(!h||!(h.n>=10)||!isN(h.x))return '';
+ return `<div class="mut" style="font-size:10.5px;margin-top:2px;line-height:1.5">${L('تاريخياً بلغ هذا السهم +'+fmt(h.x,1)+'% خلال 126 جلسة في نصف الحالات ('+h.n+' حالة). ده وصف للي حصل، مش توقع.')}</div>`;
+}
+function moodCol(v){const x=Math.max(0,Math.min(100,v));return x<20?'#d64545':x<40?'#e08a3c':x<60?'#d6a52e':x<80?'#7fb84a':'#2f9e5f'}
 function moodCard(){
  const m=moodCalc();if(!m)return '';
  const CX=110,CY=120,R=78;
@@ -5963,7 +5974,7 @@ function moodCard(){
  const needle=`<line x1="${nx1.toFixed(1)}" y1="${ny1.toFixed(1)}" x2="${nx2.toFixed(1)}" y2="${ny2.toFixed(1)}" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round"/>`;
  const grad=`<defs><linearGradient id="moodG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d64545"/><stop offset="30%" stop-color="#e08a3c"/><stop offset="55%" stop-color="#d6a52e"/><stop offset="80%" stop-color="#7fb84a"/><stop offset="100%" stop-color="#2f9e5f"/></linearGradient></defs>`;
  const cell=([n,v,d])=>`<div style="min-width:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><span style="font-size:11.5px">${L(n)}</span><b style="font-size:12px">${L(fmt(v,0))}</b></div>
-   <div style="height:7px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:2px"><i style="display:block;height:7px;width:${Math.max(0,Math.min(100,v)).toFixed(1)}%;background:var(--acc)"></i></div>
+   <div style="height:7px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:2px"><i style="display:block;height:7px;width:${Math.max(0,Math.min(100,v)).toFixed(1)}%;background:${moodCol(v)}"></i></div>
    <div class="mut" style="font-size:9.5px;margin-top:2px;line-height:1.4">${L(d)}</div></div>`;
  return `<div class="card" style="padding:12px;margin-top:8px"><div class="h" style="font-size:13px"><span>مزاج السوق</span><span class="chip" style="background:var(--soft);color:var(--ink);font-size:10px">${L('مؤشر مزاج — مش توقع')}</span></div>
   <div style="text-align:center;margin-top:2px"><svg viewBox="0 20 220 112" width="200" style="direction:ltr;max-width:100%">${grad}${arc}${needle}
