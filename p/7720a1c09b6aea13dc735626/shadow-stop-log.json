@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "file": "p/7720a1c09b6aea13dc735626/shadow-stop-log.json",
+ "append_only": true,
+ "rules": [
+  "current",
+  "m15",
+  "b2"
+ ],
+ "horizon_sessions": 126,
+ "sessions": [],
+ "outcomes": []
+}
