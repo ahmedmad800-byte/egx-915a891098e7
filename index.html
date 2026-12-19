@@ -4084,7 +4084,6 @@ const MKTW={d:'2026-12-10',n:247,a:69,pct:27.9,nApp:30,rows:[
  ['صاعد (أي اتساع)',69,[10.2,12.0,29],[12.1,9.7,22],1284],
  ['هابط واتساعه واسع أو وسط',8,[5.3,14.0,41],[0.6,12.7,37],147],
  ['هابط واتساعه ضيق (ضعيف)',20,[0.8,18.9,42],[1.6,14.4,37],1227]]};
-window.BK=null;async function loadBasket(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/basket.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ch=JSON.stringify(j)!==JSON.stringify(window.BK);window.BK=j;if(ch){try{route()}catch(e){}}}catch(e){}}
 window.MK=null;async function loadMkt(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/market.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ch=JSON.stringify(j)!==JSON.stringify(window.MK);window.MK=j;if(ch){try{route()}catch(e){}}}catch(e){_ldFail('market')}}
 function mkData(){const M=window.MK;if(!M||!M.rows||!M.rows.length)return null;
  /* قرار 10 ديسمبر 2026: market.json فيه قائمة excluded بسبب مكتوب (DEIN: تداول حر 4.71% ومتوسط 30 يوم 299 سهم).
@@ -5885,10 +5884,10 @@ function mkBreadthCard(){
  const up=rows.filter(r=>r.ch>0).length,fl=rows.filter(r=>r.ch===0).length,dn=rows.filter(r=>r.ch<0).length,t=rows.length||1;
  const seg=(n,c)=>`<i style="display:block;height:12px;width:${(100*n/t).toFixed(1)}%;background:${c}"></i>`;
  const old=!!(MKTW&&MKTW.d&&D.asof&&MKTW.d<D.asof);
- return `<div class="card" style="padding:12px;margin-top:8px"><div class="h" style="font-size:13px"><span>اتساع السوق <button class="btn" style="padding:0 6px;font-size:10px;line-height:1.4" onclick="var e=document.getElementById('brInfo');if(e)e.hidden=!e.hidden" title="شرح الاتساع · السلة المرجّحة — بديل · التقسيم على حالة السوق">i</button></span><span class="mut" style="font-size:10.5px">${L(String(D.n))} سهماً · ${L(String(rows.length))} داخل الحساب · جلسة ${L(DMY(D.asof))}</span></div>
+ return `<div class="card" style="padding:12px;margin-top:8px"><div class="h" style="font-size:13px"><span>اتساع السوق <button class="btn" style="padding:0 6px;font-size:10px;line-height:1.4" onclick="var e=document.getElementById('brInfo');if(e)e.hidden=!e.hidden" title="شرح الاتساع · التقسيم على حالة السوق">i</button></span><span class="mut" style="font-size:10.5px">${L(String(D.n))} سهماً · ${L(String(rows.length))} داخل الحساب · جلسة ${L(DMY(D.asof))}</span></div>
   <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin:7px 0">${seg(up,'var(--g)')}${seg(fl,'var(--mut)')}${seg(dn,'var(--r)')}</div>
   <div style="display:flex;justify-content:space-between;font-size:11.5px"><b class="g">صاعد ${L(String(up))} (${L(fmt(up/t*100,0)+'%')})</b><span class="mut">ثابت ${L(String(fl))}</span><b class="r">هابط ${L(String(dn))} (${L(fmt(dn/t*100,0)+'%')})</b></div>
-  <div id="brInfo" hidden style="margin-top:8px;border-top:1px dashed var(--line);padding-top:6px"><div class="mut" style="font-size:10.5px;line-height:1.7">${L('217 = عدد الأسهم في ملف السوق (الآلي). 247 = الأسهم السائلة فوق متوسط 50 يوم — سلسلة تاريخية كاملة، مش محسوبة على الوجه لحد ما تبقى آلية.')}</div>${(MKTW&&isN(MKTW.pct))?`<div class="mut" style="font-size:10.5px;line-height:1.7">247: <b>${L(String(MKTW.a))}</b> ${L('من')} <b>${L(String(MKTW.n))}</b> ${L('سهم سائل فوق متوسط 50 يوم')} (${L(fmt(MKTW.pct,1)+'%')}) · ${L('حتى')} ${L(DMY(MKTW.d))}${old?' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">قديم</span>':''}</div>`:''}</div>${basketBlock()}</div>`;
+  <div id="brInfo" hidden style="margin-top:8px;border-top:1px dashed var(--line);padding-top:6px"><div class="mut" style="font-size:10.5px;line-height:1.7">${L('217 = عدد الأسهم في ملف السوق (الآلي). 247 = الأسهم السائلة فوق متوسط 50 يوم — سلسلة تاريخية كاملة، مش محسوبة على الوجه لحد ما تبقى آلية.')}</div>${(MKTW&&isN(MKTW.pct))?`<div class="mut" style="font-size:10.5px;line-height:1.7">247: <b>${L(String(MKTW.a))}</b> ${L('من')} <b>${L(String(MKTW.n))}</b> ${L('سهم سائل فوق متوسط 50 يوم')} (${L(fmt(MKTW.pct,1)+'%')}) · ${L('حتى')} ${L(DMY(MKTW.d))}${old?' <span class="chip" style="background:var(--am);color:#fff;font-size:10px">قديم</span>':''}</div>`:''}${splitBlock()}</div>`;
 }
 function mkMoversCard(){
  const D=mkData();if(!D||!D.secs||!D.secs.length)return '';
@@ -5982,50 +5981,15 @@ function histLine(tk){
 }
 /* قرار أحمد 19/12 09:04: الوجه فيه الرقم والعنصر بس، وأي شرح أطول من سطر بيتنقل جوه (i). */
 function infoBtn(id,text,title){return `<button class="btn" style="padding:0 6px;font-size:10px;line-height:1.4;margin-inline-start:4px;vertical-align:middle" onclick="var e=document.getElementById('${id}');if(e)e.hidden=!e.hidden" title="${title||'معلومات'}">i</button><div id="${id}" hidden class="mut" style="font-size:10.5px;line-height:1.65;border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin-top:6px">${L(text)}</div>`}
-/* ===== سلة مرجّحة — بديل (قرار أحمد 19/12): سلسلة تاريخية موسومة، عرض بس =====
-   ملف مستقل basket.json (1,937 جلسة من 2019) — market.json وكل الملفات التانية ما اتلمستش.
-   مفيش أي بوابة أو قرار بيقرأ من هنا. */
-function basketBlock(){
- const B=window.BK;if(!B||!B.d||!B.d.length)return '';
- const v=B.v,n=v.length;
- const step=Math.max(1,Math.floor(n/140)),pts=[];
- for(let i=0;i<n;i+=step)pts.push(v[i]);
- if(pts[pts.length-1]!==v[n-1])pts.push(v[n-1]);
- const W=340,H=64,pl=2,pr=2,pt=6,pb=6,mn=Math.min(...pts),mx=Math.max(...pts),sp=(mx-mn)||1;
- const X=i=>pl+(W-pl-pr)*i/Math.max(1,pts.length-1),Y=x=>pt+(H-pt-pb)*(1-(x-mn)/sp);
- const d=pts.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x).toFixed(1)).join(' ');
- const last=v[n-1],chg=(last/v[0]-1)*100,up=chg>=0;
+function splitBlock(){
  const N=x=>'<bdi>'+x+'</bdi>';
  const V=x=>'<bdi dir="ltr">'+x+'</bdi>';
  const row=(lab,pct,t,s,u,tot,col)=>`<div style="margin-top:4px"><div>${lab} ${N('('+tot+' '+L('حالة')+')')} — <b class="${col}">${V(pct)}</b></div><div class="mut" style="padding-inline-start:12px">${L('هدف')} ${N(t)} · ${L('وقف')} ${N(s)} · ${L('بلا حسم')} ${N(u)}</div></div>`;
- return `<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:8px">
-  <div class="h" style="font-size:12px"><span>${L('السلة المرجّحة')}</span><span class="mut" style="font-size:10.5px">${L('سلة مرجّحة — بديل · 01/01/2019')} → ${L('02/12/2026')}</span></div>
-  <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin-top:4px"><path d="${d}" fill="none" stroke="${up?'var(--g)':'var(--r)'}" stroke-width="1.6"/></svg>
-  <div style="display:flex;justify-content:space-between;font-size:10.5px;margin-top:2px"><span class="mut">${L('من 01/01/2019')}</span><b class="${up?'g':'r'}">${V(pct(chg,1))}</b></div>
-  <div class="mut" style="font-size:10.5px;line-height:1.6;margin-top:6px">
-   <div style="margin-top:6px">${L('• التركيب: السلسلة مبنية على أسعار hist_mubasher الخام (30 سهماً كحد أقصى، والأسهم اللي ملهاش سلسلة قبل 2025 مش داخلة) — وإعادة البناء من الملفات مش مطابقة للسلسلة المنشورة، فقاعدة التكوين نفسها غير موثّقة.')}</div>
-   <div style="margin-top:8px">${L('• الأوزان والتوزيعات: أوزان رأس المال النهارده مثبتة على كل التاريخ (مفيش عدد أسهم تاريخي)، وأسعار إغلاق بس من غير توزيعات.')}</div>
-
-   <div style="margin-top:8px">${L('• الدائرية: السلة من نفس الأسهم اللي بنختبرها، فالارتباط جزء منه دائري.')}</div>
-   <div style="margin-top:8px">${L('• التحيز الشرعي: القائمة اتعملت بفلاتر الشرعية والسيولة النهارده — اختيارها تاريخياً مش عشوائي.')}</div>
-   <div style="margin-top:8px">${L('• تحيز الميل الصاعد: أوزان النهارده على تاريخ قديم بترفع الميل الصاعد، فتصنيف «فوق 200 يوم» في السنين القديمة متحيز ناحية الصعود.')}</div>
-  </div>
-  <div class="mut" style="font-size:10.5px;line-height:1.95;border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin-top:6px">
-   <b style="font-size:11.5px">${L('التقسيم على حالة السوق')}</b><div class="mut" style="font-size:10px">${L('نسبة الحالات اللي وصلت الهدف الأول')}</div>
-   <div style="margin-top:4px"><b>${L('سلة مرجّحة')}</b> <span class="mut">${L('1,937 جلسة · 1,166 صفقة مغطاة')}</span></div>
-   ${row(L('فوق 200 يوم'),'28.4%','267','674','43','941','g')}
-   ${row(L('تحت 200 يوم'),'31.2%','55','121','5','176','r')}
-   <div style="margin-top:6px"><b>${L('EGX30')}</b> <span class="mut">${L('442 جلسة · 168 صفقة مغطاة')}</span></div>
-   ${row(L('فوق 200 يوم'),'29.7%','47','111','5','158','g')}
-   ${row(L('تحت 200 يوم'),'10.0%','1','9','20','10','r')}
-   <div style="margin-top:6px"><b>${L('سلة متساوية الأوزان')}</b> <span class="mut">${L('442 جلسة · 169 صفقة')}</span></div>
-   ${row(L('فوق 200 يوم'),'29.0%','49','120','25','169','g')}
-   <div style="margin-top:4px">${L('تحت 200 يوم')} ${N('(0 '+L('حالة')+')')} — <span class="mut">${L('مفيش حالة محسومة')}</span></div>
-   <div style="margin-top:6px">${L('مفيش دليل على فرق — الفرق مش معنوي.')}</div>
-   <div style="margin-top:4px">${L('العينة الفعلية أقل من 1,166 حالة لأن الصفقات متداخلة.')}</div>
-   <div style="margin-top:2px">${L('والاختبار بيقيس مين وصل الهدف الأول، مش مقدار الخسارة في سوق هابط.')}</div>
-   <div style="margin-top:4px">${L('الاستنتاج: مش مستحق إنه يبقى بوابة — مش إن السوق الهابط مش مهم.')}</div>
-  </div></div>`;
+ return `<div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:8px">
+  <b style="font-size:11.5px">${L('التقسيم على حالة السوق')}</b><div class="mut" style="font-size:10px">${L('نسبة الحالات اللي وصلت الهدف الأول — EGX30، 442 جلسة')}</div>
+  ${row(L('فوق 200 يوم'),'29.7%','47','111','5','158','g')}
+  ${row(L('تحت 200 يوم'),'10.0%','1','9','20','10','r')}
+  <div class="mut" style="font-size:10px;margin-top:6px">${L('تقسيم السلسلة الطويلة (2019–2026) اتسحب: السلسلة كانت غير معدّلة، وهيتعاد على السلسلة المعدّلة.')}</div></div>`;
 }
 function moodCol(v){const x=Math.max(0,Math.min(100,v));return x<20?'#d64545':x<40?'#e08a3c':x<60?'#d6a52e':x<80?'#7fb84a':'#2f9e5f'}
 function moodCard(){
@@ -6240,7 +6204,7 @@ async function loadFinSplit(){try{const u=(EGXD.split&&EGXD.split.fin)||'';if(!u
 const _pfs=window.FINRDY?Promise.resolve():loadFinSplit();
 async function loadPrices(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/prices.json',{cache:'no-store'});if(!r.ok)throw new Error('prices HTTP '+r.status);const j=await r.json(),ds=Object.keys(j.days||{}).sort();if(!ds.length)throw new Error('prices فاضي');let ch=0;for(const d of ds){const x=j.days[d];Object.entries(x.s||{}).forEach(([t,v])=>{if(!v||!(v.c>0))return;const a=(S.hist[t]=S.hist[t]||[]);const o=a.find(q=>q.d==d);const co=!(v.h>0);if(o&&o.c==v.c&&(co?(o.co||!(o.h==o.c&&o.l==o.c&&!o.v)):o.h==v.h))return;const row=co?{d,c:v.c,h:null,l:null,v:null,co:1}:{d,c:v.c,h:v.h,l:v.l>0?v.l:v.c,v:v.v||0};S.hist[t]=a.filter(q=>q.d!=d).concat([row]).sort((p,q)=>p.d<q.d?-1:1);ch++});Object.entries(x.i||{}).forEach(([k,c])=>{if(!(c>0))return;S.idxH=S.idxH||{};S.idxH[k]=S.idxH[k]||{};if(S.idxH[k][d]!=c){S.idxH[k][d]=c;ch++}})}if(ch){save();applyHist();applyIdxH();try{readyCommit()}catch(e){}route()}}catch(e){throw e}}
 async function loadLive(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/live.json',{cache:'no-store'});let n=null;if(r.ok){const j=await r.json();const d=String(j.asof||'').slice(0,10),m={};Object.entries(j.s||{}).forEach(([k,v])=>{const p=v&&typeof v=='object'?v.p:v;if(p>0)m[k]=+p});const ok=d==iso(TODAY)&&Object.keys(m).length&&!Object.values(S.hist).some(a=>a.length&&a[a.length-1].d>=d);if(ok)n={d,t:j.asof,s:m}}const ch=JSON.stringify(n)!=JSON.stringify(LIVE);LIVE=n;liveBadge();if(ch){applyHist();try{readyCommit()}catch(e){}route()}}catch(e){_ldFail('live')}}
-const _pp=loadPrices(),_pl=_pp.then(loadLive),_pf=loadFund(),_po=loadOpens(),_pbt=loadBT(),_pmk=loadMkt(),_pbk=loadBasket();
+const _pp=loadPrices(),_pl=_pp.then(loadLive),_pf=loadFund(),_po=loadOpens(),_pbt=loadBT(),_pmk=loadMkt();
 // تاريخ 2019 (802 كيلو) مش لازم للشاشة الأولى: بيتحمّل بعد ما بيانات الشاشة تخلص عشان ما يزاحمش على الشبكة
 const _pec=loadEvtCal(),_pev=loadEvents(),_prt=loadRates(),_pdv=loadDivs(),_pld=loadLadder(),_prg=loadRange();
 Promise.all([_pl,_pf,_po]).then(()=>{loadH19();setTimeout(()=>{logSignals();if(/#\/more\/signals/.test(location.hash))route()},500)});
