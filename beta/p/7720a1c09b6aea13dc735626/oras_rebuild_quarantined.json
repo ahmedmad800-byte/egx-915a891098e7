@@ -1,0 +1,2997 @@
+{
+ "ticker": "ORAS",
+ "quarantined_at": "2026-12-09",
+ "why": "المصدر اللي اتعادت البناء منه مكانش PDF (صفحة HTML 106 كيلو)، والصف اللي اتحقق (2025Q3) طلع مبرشر صح وإعادة البناء غلط",
+ "periods": [
+  {
+   "fiscal_year": "2021-01-01",
+   "period_start": "2021-01-01",
+   "period_end": "2021-03-31",
+   "quarter_label_mubasher": "Q1",
+   "year_label_mubasher": "2021",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 816.6,
+     "cumulative_to_period": 816.6,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 82.7,
+     "cumulative_to_period": 82.7,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 40.0,
+     "cumulative_to_period": 40.0,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 26.9,
+     "cumulative_to_period": 26.9,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/Q1-2021-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 816.6,
+    "تكلفة الإيرادات": -733.9,
+    "مجمل الربح": 82.7,
+    "إيرادات أخرى (صافي)": 2.9,
+    "الربح التشغيلي": 40.0,
+    "صافي الربح": 26.9,
+    "صافي الربح لمساهمي الشركة": 23.9
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "Q1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "Q1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "Q1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "Q1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "Q1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "Q1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "Q1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2021-01-01",
+   "period_start": "2021-04-01",
+   "period_end": "2021-06-30",
+   "quarter_label_mubasher": "Q2",
+   "year_label_mubasher": "2021",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 868.4,
+     "cumulative_to_period": 868.4,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 81.8,
+     "cumulative_to_period": 81.8,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 36.9,
+     "cumulative_to_period": 36.9,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 26.5,
+     "cumulative_to_period": 26.5,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/H1-2021-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 868.4,
+    "تكلفة الإيرادات": -786.6,
+    "مجمل الربح": 81.8,
+    "إيرادات أخرى (صافي)": 2.0,
+    "الربح التشغيلي": 36.9,
+    "صافي الربح": 26.5,
+    "صافي الربح لمساهمي الشركة": 23.8
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "H1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "H1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "H1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "H1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "H1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "H1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "H1-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2021-01-01",
+   "period_start": "2021-07-01",
+   "period_end": "2021-09-30",
+   "quarter_label_mubasher": "Q3",
+   "year_label_mubasher": "2021",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 857.7,
+     "cumulative_to_period": 857.7,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 77.9,
+     "cumulative_to_period": 77.9,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 33.9,
+     "cumulative_to_period": 33.9,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 30.8,
+     "cumulative_to_period": 30.8,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 857.7,
+    "تكلفة الإيرادات": -779.8,
+    "مجمل الربح": 77.9,
+    "إيرادات أخرى (صافي)": 1.7,
+    "الربح التشغيلي": 33.9,
+    "صافي الربح": 30.8,
+    "صافي الربح لمساهمي الشركة": 28.4
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2021-01-01",
+   "period_start": "2021-10-01",
+   "period_end": "2021-12-31",
+   "quarter_label_mubasher": "Q4",
+   "year_label_mubasher": "2021",
+   "months": 3,
+   "status": "derived",
+   "derivation": {
+    "kind": "derived",
+    "formula": "سنة كاملة − 9 شهور (رقمين معلنين، مش تقديري)",
+    "anchors": [
+     {
+      "file": "FY-2021-Audited-Financial-Statements.pdf",
+      "page": 12,
+      "url": "https://orascom.com/wp-content/uploads/FY-2021-Audited-Financial-Statements.pdf",
+      "value": 3542.9
+     },
+     {
+      "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+      "page": 6,
+      "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+      "value": 2542.7
+     }
+    ],
+    "note": "FY cumulative minus 9M cumulative"
+   },
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 1000.2,
+     "cumulative_to_period": 1000.2,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 104.0,
+     "cumulative_to_period": 104.0,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 45.5,
+     "cumulative_to_period": 45.5,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 41.1,
+     "cumulative_to_period": 41.1,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/FY-2021-Audited-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 1000.2,
+    "تكلفة الإيرادات": -896.2,
+    "مجمل الربح": 104.0,
+    "إيرادات أخرى (صافي)": -4.3,
+    "الربح التشغيلي": 45.5,
+    "صافي الربح": 41.1,
+    "صافي الربح لمساهمي الشركة": 37.3
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2021-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2021-Audited-Financial-Statements.pdf",
+       "value": 3542.9
+      },
+      {
+       "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+       "value": 2542.7
+      }
+     ]
+    },
+    "cogs": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2021-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2021-Audited-Financial-Statements.pdf",
+       "value": -3196.5
+      },
+      {
+       "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+       "value": -2300.3
+      }
+     ]
+    },
+    "gross": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2021-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2021-Audited-Financial-Statements.pdf",
+       "value": 346.4
+      },
+      {
+       "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+       "value": 242.4
+      }
+     ]
+    },
+    "other_income": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2021-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2021-Audited-Financial-Statements.pdf",
+       "value": 2.3
+      },
+      {
+       "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+       "value": 6.6
+      }
+     ]
+    },
+    "op": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2021-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2021-Audited-Financial-Statements.pdf",
+       "value": 156.3
+      },
+      {
+       "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+       "value": 110.8
+      }
+     ]
+    },
+    "net": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2021-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2021-Audited-Financial-Statements.pdf",
+       "value": 125.3
+      },
+      {
+       "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+       "value": 84.2
+      }
+     ]
+    },
+    "owners": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2021-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2021-Audited-Financial-Statements.pdf",
+       "value": 113.4
+      },
+      {
+       "file": "9M-2021-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2021-Reviewed-Financial-Statements.pdf",
+       "value": 76.1
+      }
+     ]
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2022-01-01",
+   "period_start": "2022-01-01",
+   "period_end": "2022-03-31",
+   "quarter_label_mubasher": "Q1",
+   "year_label_mubasher": "2022",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 979.7,
+     "cumulative_to_period": 979.7,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 91.5,
+     "cumulative_to_period": 91.5,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 37.4,
+     "cumulative_to_period": 37.4,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 15.3,
+     "cumulative_to_period": 15.3,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/Q1-2022-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 979.7,
+    "تكلفة الإيرادات": -888.2,
+    "مجمل الربح": 91.5,
+    "إيرادات أخرى (صافي)": 1.7,
+    "الربح التشغيلي": 37.4,
+    "صافي الربح": 15.3,
+    "صافي الربح لمساهمي الشركة": 13.1
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "Q1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "Q1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "Q1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "Q1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "Q1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "Q1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "Q1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2022-01-01",
+   "period_start": "2022-04-01",
+   "period_end": "2022-06-30",
+   "quarter_label_mubasher": "Q2",
+   "year_label_mubasher": "2022",
+   "months": 3,
+   "status": "derived",
+   "derivation": {
+    "kind": "derived",
+    "formula": "سنة كاملة − 9 شهور (رقمين معلنين، مش تقديري)",
+    "anchors": [],
+    "note": "quarter column printed in the H1 filing"
+   },
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 934.9,
+     "cumulative_to_period": 934.9,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 75.4,
+     "cumulative_to_period": 75.4,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 31.8,
+     "cumulative_to_period": 31.8,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 25.2,
+     "cumulative_to_period": 25.2,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/H1-2022-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 934.9,
+    "تكلفة الإيرادات": -859.5,
+    "مجمل الربح": 75.4,
+    "إيرادات أخرى (صافي)": null,
+    "الربح التشغيلي": 31.8,
+    "صافي الربح": 25.2,
+    "صافي الربح لمساهمي الشركة": 20.8
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "H1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "H1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "H1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "other_income": {
+     "kind": "derived",
+     "note": "H1 cumulative minus Q1 cumulative",
+     "anchors": [
+      {
+       "file": "H1-2022-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/H1-2022-Reviewed-Financial-Statements.pdf",
+       "value": null
+      },
+      {
+       "file": "Q1-2022-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/Q1-2022-Reviewed-Financial-Statements.pdf",
+       "value": 1.7
+      }
+     ]
+    },
+    "op": {
+     "kind": "reported",
+     "file": "H1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "H1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "H1-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2022-01-01",
+   "period_start": "2022-07-01",
+   "period_end": "2022-09-30",
+   "quarter_label_mubasher": "Q3",
+   "year_label_mubasher": "2022",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 1138.1,
+     "cumulative_to_period": 1138.1,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 94.6,
+     "cumulative_to_period": 94.6,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 46.0,
+     "cumulative_to_period": 46.0,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 29.7,
+     "cumulative_to_period": 29.7,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 1138.1,
+    "تكلفة الإيرادات": -1043.5,
+    "مجمل الربح": 94.6,
+    "إيرادات أخرى (صافي)": 2.3,
+    "الربح التشغيلي": 46.0,
+    "صافي الربح": 29.7,
+    "صافي الربح لمساهمي الشركة": 23.9
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2022-01-01",
+   "period_start": "2022-10-01",
+   "period_end": "2022-12-31",
+   "quarter_label_mubasher": "Q4",
+   "year_label_mubasher": "2022",
+   "months": 3,
+   "status": "derived",
+   "derivation": {
+    "kind": "derived",
+    "formula": "سنة كاملة − 9 شهور (رقمين معلنين، مش تقديري)",
+    "anchors": [
+     {
+      "file": "FY-2023-Audited-Financial-Statements.pdf",
+      "page": 12,
+      "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+      "value": 4177.3
+     },
+     {
+      "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+      "page": 6,
+      "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+      "value": 3052.7
+     }
+    ],
+    "note": "FY cumulative minus 9M cumulative"
+   },
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 1124.6,
+     "cumulative_to_period": 1124.6,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 85.4,
+     "cumulative_to_period": 85.4,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 39.5,
+     "cumulative_to_period": 39.5,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 64.1,
+     "cumulative_to_period": 64.1,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 1124.6,
+    "تكلفة الإيرادات": -1039.2,
+    "مجمل الربح": 85.4,
+    "إيرادات أخرى (صافي)": 1.1,
+    "الربح التشغيلي": 39.5,
+    "صافي الربح": 64.1,
+    "صافي الربح لمساهمي الشركة": 55.7
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 4177.3
+      },
+      {
+       "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+       "value": 3052.7
+      }
+     ]
+    },
+    "cogs": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": -3830.4
+      },
+      {
+       "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+       "value": -2791.2
+      }
+     ]
+    },
+    "gross": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 346.9
+      },
+      {
+       "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+       "value": 261.5
+      }
+     ]
+    },
+    "other_income": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 5.1
+      },
+      {
+       "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+       "value": 4.0
+      }
+     ]
+    },
+    "op": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 154.7
+      },
+      {
+       "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+       "value": 115.2
+      }
+     ]
+    },
+    "net": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 134.3
+      },
+      {
+       "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+       "value": 70.2
+      }
+     ]
+    },
+    "owners": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 113.5
+      },
+      {
+       "file": "9M-2022-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2022-Reviewed-Financial-Statements.pdf",
+       "value": 57.8
+      }
+     ]
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2023-01-01",
+   "period_start": "2023-01-01",
+   "period_end": "2023-03-31",
+   "quarter_label_mubasher": "Q1",
+   "year_label_mubasher": "2023",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 804.9,
+     "cumulative_to_period": 804.9,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 69.4,
+     "cumulative_to_period": 69.4,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 27.0,
+     "cumulative_to_period": 27.0,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 40.1,
+     "cumulative_to_period": 40.1,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 804.9,
+    "تكلفة الإيرادات": -735.5,
+    "مجمل الربح": 69.4,
+    "إيرادات أخرى (صافي)": -0.5,
+    "الربح التشغيلي": 27.0,
+    "صافي الربح": 40.1,
+    "صافي الربح لمساهمي الشركة": 36.1
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "comparative column printed in the Q1 2024 filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "comparative column printed in the Q1 2024 filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "comparative column printed in the Q1 2024 filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "comparative column printed in the Q1 2024 filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "comparative column printed in the Q1 2024 filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "comparative column printed in the Q1 2024 filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "comparative column printed in the Q1 2024 filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2023-01-01",
+   "period_start": "2023-04-01",
+   "period_end": "2023-06-30",
+   "quarter_label_mubasher": "Q2",
+   "year_label_mubasher": "2023",
+   "months": 3,
+   "status": "derived",
+   "derivation": {
+    "kind": "derived",
+    "formula": "سنة كاملة − 9 شهور (رقمين معلنين، مش تقديري)",
+    "anchors": [],
+    "note": "quarter column printed in the H1 filing"
+   },
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 758.6,
+     "cumulative_to_period": 758.6,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 56.9,
+     "cumulative_to_period": 56.9,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 108.7,
+     "cumulative_to_period": 108.7,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 92.8,
+     "cumulative_to_period": 92.8,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/H1-2023-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 758.6,
+    "تكلفة الإيرادات": -701.7,
+    "مجمل الربح": 56.9,
+    "إيرادات أخرى (صافي)": null,
+    "الربح التشغيلي": 108.7,
+    "صافي الربح": 92.8,
+    "صافي الربح لمساهمي الشركة": 62.6
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "H1-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "H1-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "H1-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "other_income": {
+     "kind": "derived",
+     "note": "H1 cumulative minus Q1 cumulative",
+     "anchors": [
+      {
+       "file": "H1-2023-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/H1-2023-Reviewed-Financial-Statements.pdf",
+       "value": null
+      },
+      {
+       "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+       "value": -0.5
+      }
+     ]
+    },
+    "op": {
+     "kind": "reported",
+     "file": "H1-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "H1-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "H1-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2023-01-01",
+   "period_start": "2023-07-01",
+   "period_end": "2023-09-30",
+   "quarter_label_mubasher": "Q3",
+   "year_label_mubasher": "2023",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 801.7,
+     "cumulative_to_period": 801.7,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 68.9,
+     "cumulative_to_period": 68.9,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 26.3,
+     "cumulative_to_period": 26.3,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 17.9,
+     "cumulative_to_period": 17.9,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 801.7,
+    "تكلفة الإيرادات": -732.8,
+    "مجمل الربح": 68.9,
+    "إيرادات أخرى (صافي)": 1.2,
+    "الربح التشغيلي": 26.3,
+    "صافي الربح": 17.9,
+    "صافي الربح لمساهمي الشركة": 16.1
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2023-01-01",
+   "period_start": "2023-10-01",
+   "period_end": "2023-12-31",
+   "quarter_label_mubasher": "Q4",
+   "year_label_mubasher": "2023",
+   "months": 3,
+   "status": "derived",
+   "derivation": {
+    "kind": "derived",
+    "formula": "سنة كاملة − 9 شهور (رقمين معلنين، مش تقديري)",
+    "anchors": [
+     {
+      "file": "FY-2023-Audited-Financial-Statements.pdf",
+      "page": 12,
+      "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+      "value": 3367.5
+     },
+     {
+      "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+      "page": 6,
+      "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+      "value": 2365.2
+     }
+    ],
+    "note": "FY cumulative minus 9M cumulative"
+   },
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 1002.3,
+     "cumulative_to_period": 1002.3,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 72.6,
+     "cumulative_to_period": 72.6,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 40.2,
+     "cumulative_to_period": 40.2,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 44.3,
+     "cumulative_to_period": 44.3,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 1002.3,
+    "تكلفة الإيرادات": -929.7,
+    "مجمل الربح": 72.6,
+    "إيرادات أخرى (صافي)": 15.2,
+    "الربح التشغيلي": 40.2,
+    "صافي الربح": 44.3,
+    "صافي الربح لمساهمي الشركة": 43.8
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 3367.5
+      },
+      {
+       "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+       "value": 2365.2
+      }
+     ]
+    },
+    "cogs": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": -3099.7
+      },
+      {
+       "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+       "value": -2170.0
+      }
+     ]
+    },
+    "gross": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 267.8
+      },
+      {
+       "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+       "value": 195.2
+      }
+     ]
+    },
+    "other_income": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 130.0
+      },
+      {
+       "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+       "value": 114.8
+      }
+     ]
+    },
+    "op": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 202.2
+      },
+      {
+       "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+       "value": 162.0
+      }
+     ]
+    },
+    "net": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 195.1
+      },
+      {
+       "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+       "value": 150.8
+      }
+     ]
+    },
+    "owners": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2023-Audited-Financial-Statements.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/FY-2023-Audited-Financial-Statements.pdf",
+       "value": 158.6
+      },
+      {
+       "file": "9M-2023-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2023-Reviewed-Financial-Statements.pdf",
+       "value": 114.8
+      }
+     ]
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2024-01-01",
+   "period_start": "2024-01-01",
+   "period_end": "2024-03-31",
+   "quarter_label_mubasher": "Q1",
+   "year_label_mubasher": "2024",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 766.3,
+     "cumulative_to_period": 766.3,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 67.5,
+     "cumulative_to_period": 67.5,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 22.9,
+     "cumulative_to_period": 22.9,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 49.8,
+     "cumulative_to_period": 49.8,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 766.3,
+    "تكلفة الإيرادات": -698.8,
+    "مجمل الربح": 67.5,
+    "إيرادات أخرى (صافي)": 1.7,
+    "الربح التشغيلي": 22.9,
+    "صافي الربح": 49.8,
+    "صافي الربح لمساهمي الشركة": 46.1
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "Q1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2024-01-01",
+   "period_start": "2024-04-01",
+   "period_end": "2024-06-30",
+   "quarter_label_mubasher": "Q2",
+   "year_label_mubasher": "2024",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 711.1,
+     "cumulative_to_period": 711.1,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 73.6,
+     "cumulative_to_period": 73.6,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 30.9,
+     "cumulative_to_period": 30.9,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 20.9,
+     "cumulative_to_period": 20.9,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/H1-2024-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 711.1,
+    "تكلفة الإيرادات": -637.5,
+    "مجمل الربح": 73.6,
+    "إيرادات أخرى (صافي)": 4.4,
+    "الربح التشغيلي": 30.9,
+    "صافي الربح": 20.9,
+    "صافي الربح لمساهمي الشركة": 19.3
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "H1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "H1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "H1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "H1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "H1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "H1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "H1-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2024-01-01",
+   "period_start": "2024-07-01",
+   "period_end": "2024-09-30",
+   "quarter_label_mubasher": "Q3",
+   "year_label_mubasher": "2024",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 842.5,
+     "cumulative_to_period": 842.5,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 73.7,
+     "cumulative_to_period": 73.7,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 35.6,
+     "cumulative_to_period": 35.6,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 25.3,
+     "cumulative_to_period": 25.3,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 842.5,
+    "تكلفة الإيرادات": -768.8,
+    "مجمل الربح": 73.7,
+    "إيرادات أخرى (صافي)": 7.8,
+    "الربح التشغيلي": 35.6,
+    "صافي الربح": 25.3,
+    "صافي الربح لمساهمي الشركة": 21.6
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2024-01-01",
+   "period_start": "2024-10-01",
+   "period_end": "2024-12-31",
+   "quarter_label_mubasher": "Q4",
+   "year_label_mubasher": "2024",
+   "months": 3,
+   "status": "derived",
+   "derivation": {
+    "kind": "derived",
+    "formula": "سنة كاملة − 9 شهور (رقمين معلنين، مش تقديري)",
+    "anchors": [
+     {
+      "file": "FY-2025-English.pdf",
+      "page": 12,
+      "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+      "value": 3254.9
+     },
+     {
+      "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+      "page": 6,
+      "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+      "value": 2319.9
+     }
+    ],
+    "note": "FY cumulative minus 9M cumulative"
+   },
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 935.0,
+     "cumulative_to_period": 935.0,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 88.1,
+     "cumulative_to_period": 88.1,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 30.7,
+     "cumulative_to_period": 30.7,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 37.8,
+     "cumulative_to_period": 37.8,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+   "rows": {
+    "الإيرادات": 935.0,
+    "تكلفة الإيرادات": -846.9,
+    "مجمل الربح": 88.1,
+    "إيرادات أخرى (صافي)": 1.1,
+    "الربح التشغيلي": 30.7,
+    "صافي الربح": 37.8,
+    "صافي الربح لمساهمي الشركة": 31.0
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 3254.9
+      },
+      {
+       "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+       "value": 2319.9
+      }
+     ]
+    },
+    "cogs": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": -2952.0
+      },
+      {
+       "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+       "value": -2105.1
+      }
+     ]
+    },
+    "gross": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 302.9
+      },
+      {
+       "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+       "value": 214.8
+      }
+     ]
+    },
+    "other_income": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 15.0
+      },
+      {
+       "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+       "value": 13.9
+      }
+     ]
+    },
+    "op": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 120.1
+      },
+      {
+       "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+       "value": 89.4
+      }
+     ]
+    },
+    "net": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 133.8
+      },
+      {
+       "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+       "value": 96.0
+      }
+     ]
+    },
+    "owners": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 118.0
+      },
+      {
+       "file": "9M-2024-Reviewed-Financial-Statements.pdf",
+       "page": 6,
+       "url": "https://orascom.com/wp-content/uploads/9M-2024-Reviewed-Financial-Statements.pdf",
+       "value": 87.0
+      }
+     ]
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09",
+   "note": "Q4 محسوب = سنة 2024 كاملة (3,254.9) − 9 شهور 2024 (2,319.9) = 935.0 — الربع نفسه، مش عمود السنة"
+  },
+  {
+   "fiscal_year": "2025-01-01",
+   "period_start": "2025-01-01",
+   "period_end": "2025-03-31",
+   "quarter_label_mubasher": "Q1",
+   "year_label_mubasher": "2025",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 847.6,
+     "cumulative_to_period": 847.6,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 91.8,
+     "cumulative_to_period": 91.8,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 45.6,
+     "cumulative_to_period": 45.6,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 27.1,
+     "cumulative_to_period": 27.1,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/Q1-2025-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 847.6,
+    "تكلفة الإيرادات": -755.8,
+    "مجمل الربح": 91.8,
+    "إيرادات أخرى (صافي)": 2.8,
+    "الربح التشغيلي": 45.6,
+    "صافي الربح": 27.1,
+    "صافي الربح لمساهمي الشركة": 25.1
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "Q1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "Q1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "Q1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "Q1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "Q1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "Q1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "Q1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2025-01-01",
+   "period_start": "2025-04-01",
+   "period_end": "2025-06-30",
+   "quarter_label_mubasher": "Q2",
+   "year_label_mubasher": "2025",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 1108.3,
+     "cumulative_to_period": 1108.3,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 110.8,
+     "cumulative_to_period": 110.8,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 77.5,
+     "cumulative_to_period": 77.5,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 62.2,
+     "cumulative_to_period": 62.2,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/H1-2025-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 1108.3,
+    "تكلفة الإيرادات": -997.5,
+    "مجمل الربح": 110.8,
+    "إيرادات أخرى (صافي)": 2.8,
+    "الربح التشغيلي": 77.5,
+    "صافي الربح": 62.2,
+    "صافي الربح لمساهمي الشركة": 57.6
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "H1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "H1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "H1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "H1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "H1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "H1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "H1-2025-Reviewed-Financial-Statements.pdf",
+     "page": 6,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2025-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2025-01-01",
+   "period_start": "2025-07-01",
+   "period_end": "2025-09-30",
+   "quarter_label_mubasher": "Q3",
+   "year_label_mubasher": "2025",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 1472.4,
+     "cumulative_to_period": 1472.4,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 134.5,
+     "cumulative_to_period": 134.5,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 75.5,
+     "cumulative_to_period": 75.5,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 47.9,
+     "cumulative_to_period": 47.9,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 1472.4,
+    "تكلفة الإيرادات": -1337.9,
+    "مجمل الربح": 134.5,
+    "إيرادات أخرى (صافي)": -0.7,
+    "الربح التشغيلي": 75.5,
+    "صافي الربح": 47.9,
+    "صافي الربح لمساهمي الشركة": 50.6
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 4,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 4,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 4,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 4,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 4,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 4,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 4,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2025-01-01",
+   "period_start": "2025-10-01",
+   "period_end": "2025-12-31",
+   "quarter_label_mubasher": "Q4",
+   "year_label_mubasher": "2025",
+   "months": 3,
+   "status": "derived",
+   "derivation": {
+    "kind": "derived",
+    "formula": "سنة كاملة − 9 شهور (رقمين معلنين، مش تقديري)",
+    "anchors": [
+     {
+      "file": "FY-2025-English.pdf",
+      "page": 12,
+      "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+      "value": 5049.8
+     },
+     {
+      "file": "9M-2026-Reviewed.pdf",
+      "page": 8,
+      "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+      "value": 3428.3
+     }
+    ],
+    "note": "FY cumulative minus 9M cumulative"
+   },
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 1621.5,
+     "cumulative_to_period": 1621.5,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 124.4,
+     "cumulative_to_period": 124.4,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 73.6,
+     "cumulative_to_period": 73.6,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 68.5,
+     "cumulative_to_period": 68.5,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+   "rows": {
+    "الإيرادات": 1621.5,
+    "تكلفة الإيرادات": -1497.1,
+    "مجمل الربح": 124.4,
+    "إيرادات أخرى (صافي)": 11.4,
+    "الربح التشغيلي": 73.6,
+    "صافي الربح": 68.5,
+    "صافي الربح لمساهمي الشركة": 61.5
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 5049.8
+      },
+      {
+       "file": "9M-2026-Reviewed.pdf",
+       "page": 8,
+       "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+       "value": 3428.3
+      }
+     ]
+    },
+    "cogs": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": -4588.3
+      },
+      {
+       "file": "9M-2026-Reviewed.pdf",
+       "page": 8,
+       "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+       "value": -3091.2
+      }
+     ]
+    },
+    "gross": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 461.5
+      },
+      {
+       "file": "9M-2026-Reviewed.pdf",
+       "page": 8,
+       "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+       "value": 337.1
+      }
+     ]
+    },
+    "other_income": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 16.3
+      },
+      {
+       "file": "9M-2026-Reviewed.pdf",
+       "page": 8,
+       "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+       "value": 4.9
+      }
+     ]
+    },
+    "op": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 272.2
+      },
+      {
+       "file": "9M-2026-Reviewed.pdf",
+       "page": 8,
+       "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+       "value": 198.6
+      }
+     ]
+    },
+    "net": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 205.7
+      },
+      {
+       "file": "9M-2026-Reviewed.pdf",
+       "page": 8,
+       "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+       "value": 137.2
+      }
+     ]
+    },
+    "owners": {
+     "kind": "derived",
+     "note": "FY cumulative minus 9M cumulative",
+     "anchors": [
+      {
+       "file": "FY-2025-English.pdf",
+       "page": 12,
+       "url": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-31-Dec-2025English.pdf",
+       "value": 194.8
+      },
+      {
+       "file": "9M-2026-Reviewed.pdf",
+       "page": 8,
+       "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+       "value": 133.3
+      }
+     ]
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2026-01-01",
+   "period_start": "2026-01-01",
+   "period_end": "2026-03-31",
+   "quarter_label_mubasher": "Q1",
+   "year_label_mubasher": "2026",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 1468.4,
+     "cumulative_to_period": 1468.4,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 147.2,
+     "cumulative_to_period": 147.2,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 98.1,
+     "cumulative_to_period": 98.1,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 58.0,
+     "cumulative_to_period": 58.0,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/Q1-2026-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 1468.4,
+    "تكلفة الإيرادات": -1321.2,
+    "مجمل الربح": 147.2,
+    "إيرادات أخرى (صافي)": 4.8,
+    "الربح التشغيلي": 98.1,
+    "صافي الربح": 58.0,
+    "صافي الربح لمساهمي الشركة": 53.4
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "Q1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "Q1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "Q1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "Q1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "Q1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "Q1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "Q1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 1,
+     "url": "https://orascom.com/wp-content/uploads/Q1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "current period column"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2026-01-01",
+   "period_start": "2026-04-01",
+   "period_end": "2026-06-30",
+   "quarter_label_mubasher": "Q2",
+   "year_label_mubasher": "2026",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 1509.6,
+     "cumulative_to_period": 1509.6,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 142.3,
+     "cumulative_to_period": 142.3,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 81.4,
+     "cumulative_to_period": 81.4,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 69.8,
+     "cumulative_to_period": 69.8,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/H1-2026-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 1509.6,
+    "تكلفة الإيرادات": -1367.3,
+    "مجمل الربح": 142.3,
+    "إيرادات أخرى (صافي)": 4.4,
+    "الربح التشغيلي": 81.4,
+    "صافي الربح": 69.8,
+    "صافي الربح لمساهمي الشركة": 61.9
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "H1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "H1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "H1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "H1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "H1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "H1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "H1-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/H1-2026-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the H1 filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "fiscal_year": "2026-01-01",
+   "period_start": "2026-07-01",
+   "period_end": "2026-09-30",
+   "quarter_label_mubasher": "Q3",
+   "year_label_mubasher": "2026",
+   "months": 3,
+   "status": "reported",
+   "derivation": null,
+   "key_items": {
+    "revenue": {
+     "label": "الإيرادات",
+     "value": 1804.2,
+     "cumulative_to_period": 1804.2,
+     "cumulative_before_period": 0.0
+    },
+    "gross_profit": {
+     "label": "مجمل الربح",
+     "value": 180.8,
+     "cumulative_to_period": 180.8,
+     "cumulative_before_period": 0.0
+    },
+    "operating_profit": {
+     "label": "الربح التشغيلي",
+     "value": 113.3,
+     "cumulative_to_period": 113.3,
+     "cumulative_before_period": 0.0
+    },
+    "net_income": {
+     "label": "صافي الربح",
+     "value": 106.9,
+     "cumulative_to_period": 106.9,
+     "cumulative_before_period": 0.0
+    }
+   },
+   "disclosure_pdf": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+   "rows": {
+    "الإيرادات": 1804.2,
+    "تكلفة الإيرادات": -1623.4,
+    "مجمل الربح": 180.8,
+    "إيرادات أخرى (صافي)": 6.0,
+    "الربح التشغيلي": 113.3,
+    "صافي الربح": 106.9,
+    "صافي الربح لمساهمي الشركة": 102.7
+   },
+   "cell_sources": {
+    "revenue": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "cogs": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "gross": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "other_income": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "op": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "net": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    },
+    "owners": {
+     "kind": "reported",
+     "file": "9M-2026-Reviewed.pdf",
+     "page": 8,
+     "col": 2,
+     "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+     "note": "quarter column printed in the 9M filing"
+    }
+   },
+   "verified": true,
+   "verify_src": "إفصاحات الشركة (orascom.com) — كل خانة بملفها وصفحتها وعمودها في oras_rebuild.json",
+   "verified_at": "2026-12-09"
+  }
+ ],
+ "cell_sources_sample": {
+  "revenue": {
+   "kind": "reported",
+   "file": "9M-2026-Reviewed.pdf",
+   "page": 8,
+   "col": 2,
+   "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+   "note": "quarter column printed in the 9M filing"
+  },
+  "cogs": {
+   "kind": "reported",
+   "file": "9M-2026-Reviewed.pdf",
+   "page": 8,
+   "col": 2,
+   "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+   "note": "quarter column printed in the 9M filing"
+  },
+  "gross": {
+   "kind": "reported",
+   "file": "9M-2026-Reviewed.pdf",
+   "page": 8,
+   "col": 2,
+   "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+   "note": "quarter column printed in the 9M filing"
+  },
+  "other_income": {
+   "kind": "reported",
+   "file": "9M-2026-Reviewed.pdf",
+   "page": 8,
+   "col": 2,
+   "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+   "note": "quarter column printed in the 9M filing"
+  },
+  "op": {
+   "kind": "reported",
+   "file": "9M-2026-Reviewed.pdf",
+   "page": 8,
+   "col": 2,
+   "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+   "note": "quarter column printed in the 9M filing"
+  },
+  "net": {
+   "kind": "reported",
+   "file": "9M-2026-Reviewed.pdf",
+   "page": 8,
+   "col": 2,
+   "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+   "note": "quarter column printed in the 9M filing"
+  },
+  "owners": {
+   "kind": "reported",
+   "file": "9M-2026-Reviewed.pdf",
+   "page": 8,
+   "col": 2,
+   "url": "https://orascom.com/wp-content/uploads/9M-Reviewed-Financial-Statements.pdf",
+   "note": "quarter column printed in the 9M filing"
+  }
+ }
+}

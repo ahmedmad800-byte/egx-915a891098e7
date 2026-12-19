@@ -1,0 +1,1930 @@
+{
+ "meta": {
+  "created": "2026-12-11",
+  "unit": "million EGP unless stated",
+  "source": "stockanalysis.com/quote/egx/<TICKER>/financials + /cash-flow-statement (free, public)",
+  "crosscheck": "ISPH وCLHO اتطابقوا بالحرف مع القوائم المنشورة على البورصة (كابكس ISPH 2025 = 734.6، CLHO = 2,650، التدفق −71.06 و1,892). ADIB وSAUD من قوائمهم الرسمية كذلك.",
+  "rules": [
+   "صافي الربح = المنسوب لمساهمي الشركة (مش الإجمالي). لو الصفحتين مختلفين، المنسوب هو المعتمد.",
+   "الكابكس مخزّن بالقيمة المطلقة (موجب) وهو مصروف رأسمالي.",
+   "اللي مش موجود يتكتب null مع سبب في unavailable — ممنوع صفر وممنوع تقدير.",
+   "البيانات هنا للسنوات اللي مش موجودة في fin_blocks (مرآة مباشر). مفيش خلط: كل رقم مصدره مذكور.",
+   "السنوات المالية مش ديسمبر: CIRA (31 أغسطس)، CPCI/EGAL/MILS/MPCI (30 يونيو).",
+   "لو المصدر مش فاصل بين المنسوب والإجمالي، الرقم هو صافي ربح السنة زي ما اتقرر؛ الفرق مع حقوق الأقلية في الأسهم دي إما صفر أو مش موجود في القوائم.",
+   "البنوك (ADIB · SAUD · FAIT): الحقل `ebt` = الربح قبل الضريبة بديل EBIT، و`ebit` بيفضل null."
+  ],
+  "ni_attributable_evidence": {
+   "CLHO": "قائمة التغير في حقوق الملكية: 823.88 منسوب للمساهمين مقابل 967.87 إجمالي — المخزّن 823.88.",
+   "FAIT": "صفحة الدخل 4,304 (منسوب) مقابل 4,679 في صفحة التدفق (إجمالي شامل الأقلية) — المخزّن 4,304.",
+   "ISPH": "القوائم الرسمية: 951,983,350 منسوب مقابل 951,983,367 إجمالي — الفرق مهمل."
+  },
+  "read_by": "index.html (الباني) يقرأ الملف من نفس مجلد البيانات أول بناء، ويدمجه مع fin_blocks للسنوات 2021-2025.",
+  "cross_check_note": "عمود 2025 في fin_blocks/القوائم الرسمية هو المعتمد للنشر (اتفحص على القوائم). أعمدة 2021-2024 من stockanalysis. الفروق اللي فوق 2% مسجّلة في cross_check_2025 لكل سهم — السبب الأساسي إن مباشر بيحسب التدفق التشغيلي والكابكس بطريقة مختلفة عن stockanalysis، وBONY مباشر بيسمّي الربح قبل الضريبة EBIT."
+ },
+ "tickers": {
+  "ISPH": {
+   "source": "stockanalysis.com",
+   "fiscal_year_end": "12-31",
+   "years": {
+    "2021": {
+     "revenue": 21733.0,
+     "ebit": 667.35,
+     "ni": 286.33,
+     "ocf": -340.43,
+     "capex": 158.68
+    },
+    "2022": {
+     "revenue": 22264.0,
+     "ebit": 482.22,
+     "ni": 135.63,
+     "ocf": 361.88,
+     "capex": 824.64
+    },
+    "2023": {
+     "revenue": 33949.0,
+     "ebit": 1152.0,
+     "ni": 173.14,
+     "ocf": 125.81,
+     "capex": 362.27
+    },
+    "2024": {
+     "revenue": 55842.0,
+     "ebit": 2258.0,
+     "ni": 497.8,
+     "ocf": -926.58,
+     "capex": 282.94
+    },
+    "2025": {
+     "revenue": 76597.0,
+     "ebit": 3542.0,
+     "ni": 771.11,
+     "ocf": -71.06,
+     "capex": 772.77
+    }
+   },
+   "latest_official_period_end": "2025-12-31"
+  },
+  "PHDC": {
+   "source": "stockanalysis.com",
+   "fiscal_year_end": "12-31",
+   "years": {
+    "2021": {
+     "revenue": 7717.0,
+     "ebit": 1283.0,
+     "ni": 824.36,
+     "ocf": 528.24,
+     "capex": 58.94
+    },
+    "2022": {
+     "revenue": 13600.0,
+     "ebit": 2215.0,
+     "ni": 1256.0,
+     "ocf": -898.83,
+     "capex": 268.19
+    },
+    "2023": {
+     "revenue": 17462.0,
+     "ebit": 3296.0,
+     "ni": 1582.0,
+     "ocf": 753.22,
+     "capex": 967.4
+    },
+    "2024": {
+     "revenue": 27167.0,
+     "ebit": 5611.0,
+     "ni": 3255.0,
+     "ocf": 3131.88,
+     "capex": 715.95
+    },
+    "2025": {
+     "revenue": 36169.0,
+     "ebit": 8120.0,
+     "ni": 4217.0,
+     "ocf": 1424.0,
+     "capex": 973.04
+    }
+   },
+   "latest_official_period_end": "2025-12-31",
+   "flags": [
+    "التدفق التشغيلي 2024 اتصحح من 4,855 (stockanalysis) لـ3,131.88 حسب قائمة التدفق المجمعة الرسمية (Palm Hills 4Q2024 Earnings Release, Consolidated Cash Flow Statement: 3,131,882). مباشر بيقول 3,084.38 بفرق 47.5."
+   ]
+  },
+  "CIRA": {
+   "source": "stockanalysis.com",
+   "fiscal_year_end": "08-31",
+   "years": {
+    "2021": null,
+    "2022": {
+     "revenue": 1717.0,
+     "ebit": 663.14,
+     "ni": 315.15,
+     "ocf": 1713.0,
+     "capex": 2137.0
+    },
+    "2023": {
+     "revenue": 2343.0,
+     "ebit": 725.69,
+     "ni": 112.63,
+     "ocf": 1086.0,
+     "capex": 843.45
+    },
+    "2024": {
+     "revenue": 3252.0,
+     "ebit": 1011.0,
+     "ni": 59.63,
+     "ocf": 1251.0,
+     "capex": 905.39
+    },
+    "2025": {
+     "revenue": 4390.0,
+     "ebit": 1556.0,
+     "ni": 367.52,
+     "ocf": 1476.0,
+     "capex": 725.97
+    }
+   },
+   "unavailable": {
+    "2021": "مش موجود في المصدر المجاني (stockanalysis بيبدأ من FY2022 لبعض الأسهم)"
+   },
+   "flags": [
+    "سنة مالية 31 أغسطس؛ المصدر عنده من أغسطس 2022 (FY2022) — أغسطس 2021 غير متاح.",
+    "آخر فترة في fundamentals.json لـCIRA هي 2026-08-31 (FY2026)، والملف ده بيغطي FY2025 المنتهية 2025-08-31 — متقارنهمش كأنهم نفس السنة."
+   ],
+   "cross_check_2025": {
+    "ebit": {
+     "official_2025": 2286.0,
+     "stockanalysis_2025": 1556.0,
+     "diff": -730.0,
+     "diff_pct": 31.9
+    }
+   },
+   "latest_official_period_end": "2026-08-31"
+  },
+  "MFPC": {
+   "source": "stockanalysis.com",
+   "fiscal_year_end": "12-31",
+   "years": {
+    "2021": {
+     "revenue": 10258.0,
+     "ebit": 5257.0,
+     "ni": 4375.0,
+     "ocf": 5749.0,
+     "capex": null
+    },
+    "2022": {
+     "revenue": 18862.0,
+     "ebit": 9329.0,
+     "ni": 7256.0,
+     "ocf": 9123.0,
+     "capex": null
+    },
+    "2023": {
+     "revenue": 5960.0,
+     "ebit": 2936.0,
+     "ni": 5974.0,
+     "ocf": 2235.0,
+     "capex": 85.5
+    },
+    "2024": {
+     "revenue": 19650.0,
+     "ebit": 7587.0,
+     "ni": 15119.74,
+     "ocf": 9128.0,
+     "capex": 1276.0
+    },
+    "2025": {
+     "revenue": 26844.0,
+     "ebit": 12864.0,
+     "ni": 11297.0,
+     "ocf": 11231.0,
+     "capex": 5848.0
+    }
+   },
+   "flags": [
+    "أرقام 2022-2023 فيها أثر اندماج مع المصرية للأسمدة، والمقارنة بينهم مش تشغيلية خالصة.",
+    "كابكس 2021 و2022 غير متاح (المصدر بيحط شرطة).",
+    "صافي ربح 2024 اتصحح من 6,297 (stockanalysis) لـ15,119.74 حسب تقرير نتائج السنة المالية 2024 الرسمي لموبكو (Net Profit 15,119 · EPS 7.27)؛ التشغيل 2024 الرسمي 7,587 بدل 7,539.",
+    "كابكس 2022 لقيت له قيمة 109.10 مليون في القوائم الإنجليزية للسنة المالية 2023 (سطر Payment for the purchase of fixed assets, projects under construction: 109,099,471 لسنة 2022 مقابل 85,495,513 لسنة 2023 — و85.5 مطابق للي في fin_blocks). بس عمود 2022 في قوائم 2023 مُعاد صياغته بعد اندماج موبكو مع المصرية للأسمدة، فمش مخزّن لحد ما يتحدد الأساس.",
+    "مهم: صافي ربح 2022 في القوائم المنشورة 2023 (بعد الاندماج) = 3,834.52 مليون، بينما الرقم المعلن أصلاً في 2022 = 7,256 مليون (ومطابق لخبر مباشر 7.25 مليار). السلسلة هنا ماشية على المعلن أصلاً.",
+    "كابكس 2021 لسه غير متاح: قوائم 2021 المجمعة على موقع موبكو مصوّرة (مفيش طبقة نص)، ومحاولة OCR عربي على صفحة التدفقات طلعت غير مقروءة."
+   ],
+   "cross_check_2025": {
+    "ocf": {
+     "official_2025": 9685.39,
+     "stockanalysis_2025": 11231.0,
+     "diff": 1545.61,
+     "diff_pct": 16.0
+    }
+   },
+   "latest_official_period_end": "2025-12-31",
+   "note_for_report": "أرقام 2022-2023 فيها أثر اندماج مع المصرية للأسمدة، والمقارنة بينهم مش تشغيلية خالصة.",
+   "basis": "as_reported"
+  },
+  "BONY": {
+   "source": "stockanalysis.com",
+   "fiscal_year_end": "12-31",
+   "years": {
+    "2021": null,
+    "2022": {
+     "revenue": 641.5,
+     "ebit": 398.8,
+     "ni": 2310.0,
+     "ocf": 283.56,
+     "capex": 1120.0
+    },
+    "2023": {
+     "revenue": 900.87,
+     "ebit": 589.36,
+     "ni": 2949.0,
+     "ocf": 541.69,
+     "capex": 592.94
+    },
+    "2024": {
+     "revenue": 861.76,
+     "ebit": 580.02,
+     "ni": 2669.0,
+     "ocf": 658.33,
+     "capex": 206.84
+    },
+    "2025": {
+     "revenue": 757.88,
+     "ebit": 429.29,
+     "ni": 2001.0,
+     "ocf": 578.01,
+     "capex": 352.99
+    }
+   },
+   "unavailable": {
+    "2021": "مش موجود في المصدر المجاني (stockanalysis بيبدأ من FY2022 لبعض الأسهم)"
+   },
+   "flags": [
+    "الكابكس = شراء أصول عقارية (Acquisition of Real Estate Assets) لأن الشركة ملهاش سطر كابكس أصول ثابتة؛ 2021 لسه غير متاح (المصدر بيبدأ FY2022).",
+    "شركة عقارية مش بنك: EBIT حقيقي من قائمة الدخل (398.8 · 589.36 · 580.02 · 429.29).",
+    "كابكس مباشر 2025 = 0.9 (أصول ثابتة بس) مقابل 352.99 شراء أصول عقارية — الرقمين مسجّلين، والفرق مفسّر."
+   ],
+   "cross_check_2025": {
+    "ebit": {
+     "official_2025": 2772.97,
+     "stockanalysis_2025": 429.29,
+     "diff": -2343.68,
+     "diff_pct": 84.5
+    },
+    "capex": {
+     "official_2025": 0.9,
+     "stockanalysis_2025": 352.99,
+     "diff": 352.09,
+     "diff_pct": 39121.1
+    }
+   },
+   "latest_official_period_end": "2025-12-31"
+  },
+  "SAUD": {
+   "source": "القوائم المجمعة الرسمية: تقرير 2022 السنوي (2021 و2022) · قوائم 31-12-2023 (2022 و2023) · قوائم 31-12-2025 (2024 و2025)",
+   "fiscal_year_end": "12-31",
+   "basis": "as_reported",
+   "flags": [
+    "الكابكس = «Acquisition of Property and Equipment» + «Acquisition of Intangible assets». السطر الأول بيشمل إعداد وتجهيز الفروع، والأصول غير الملموسة سطر منفصل.",
+    "stockanalysis طلع غلط للبنك ده من 2022 لـ2025 (2025: 671.83 مقابل 1,134.09 في القوائم) — اتستبدل كله بالقوائم الرسمية.",
+    "باقي الحقول (إيراد/EBIT/صافي ربح/تدفق) موجودة في fin_blocks."
+   ],
+   "years": {
+    "2021": {
+     "revenue": 2550.0,
+     "ebit": null,
+     "ni": 995.24,
+     "ocf": 9521.0,
+     "capex": 78.033,
+     "ebt": 1743
+    },
+    "2022": {
+     "revenue": 3497.0,
+     "ebit": null,
+     "ni": 1525.0,
+     "ocf": -14504.0,
+     "capex": 76.24,
+     "ebt": 2650
+    },
+    "2023": {
+     "revenue": 4698.0,
+     "ebit": null,
+     "ni": 1891.0,
+     "ocf": -9409.0,
+     "capex": 421.723,
+     "ebt": 3393
+    },
+    "2024": {
+     "revenue": 6463.0,
+     "ebit": null,
+     "ni": 2586.0,
+     "ocf": -16865.0,
+     "capex": 263.975,
+     "ebt": 4291
+    },
+    "2025": {
+     "revenue": 8090.0,
+     "ebit": null,
+     "ni": 3476.0,
+     "ocf": -7159.0,
+     "capex": 1205.662,
+     "ebt": 5645
+    }
+   },
+   "capex_detail": {
+    "2021": {
+     "ppe": 49.163,
+     "intangibles": 28.87,
+     "total": 78.033
+    },
+    "2022": {
+     "ppe": 35.518,
+     "intangibles": 40.722,
+     "total": 76.24
+    },
+    "2023": {
+     "ppe": 421.586,
+     "intangibles": 0.137,
+     "total": 421.723
+    },
+    "2024": {
+     "ppe": 240.182,
+     "intangibles": 23.793,
+     "total": 263.975
+    },
+    "2025": {
+     "ppe": 1134.086,
+     "intangibles": 71.576,
+     "total": 1205.662
+    }
+   }
+  },
+  "ADIB": {
+   "source": "stockanalysis.com",
+   "fiscal_year_end": "12-31",
+   "years": {
+    "2021": {
+     "revenue": 4173.0,
+     "ebit": null,
+     "ni": 1453.0,
+     "ocf": -2324.0,
+     "capex": 104.85,
+     "ebt": 2281
+    },
+    "2022": {
+     "revenue": 5225.0,
+     "ebit": null,
+     "ni": 2196.0,
+     "ocf": -13058.0,
+     "capex": 54.75,
+     "ebt": 3306
+    },
+    "2023": {
+     "revenue": 9188.0,
+     "ebit": null,
+     "ni": 4671.0,
+     "ocf": 7337.0,
+     "capex": 268.27,
+     "ebt": 6535
+    },
+    "2024": {
+     "revenue": 15711.0,
+     "ebit": null,
+     "ni": 9009.0,
+     "ocf": -34484.0,
+     "capex": 203.61,
+     "ebt": 12290
+    },
+    "2025": {
+     "revenue": 22040.0,
+     "ebit": null,
+     "ni": 12589.0,
+     "ocf": -57346.0,
+     "capex": 450.01,
+     "ebt": 17482
+    }
+   },
+   "flags": [
+    "بنك: مفيش EBIT تشغيلي؛ الإيراد = إجمالي الدخل التشغيلي. النقد والدين من قوائمه الرسمية في fundamentals.json.",
+    "بنك: مفيش EBIT تشغيلي — `ebt` (الربح قبل الضريبة) هو المكافئ، و`ebit` مسيب null."
+   ],
+   "cross_check_2025": {
+    "ocf": {
+     "official_2025": 20536.069,
+     "stockanalysis_2025": -57346.0,
+     "diff": -77882.07,
+     "diff_pct": 379.2
+    }
+   },
+   "latest_official_period_end": "2025-12-31"
+  },
+  "FAIT": {
+   "source": "stockanalysis.com + قوائم البنك",
+   "fiscal_year_end": "12-31",
+   "years": {
+    "2021": {
+     "revenue": 6164,
+     "ebit": null,
+     "ni": 2776,
+     "ocf": 3716,
+     "capex": 473.34,
+     "ebt": 4961
+    },
+    "2022": {
+     "revenue": 5934,
+     "ebit": null,
+     "ni": 4535,
+     "ocf": 2696,
+     "capex": 591.21,
+     "ebt": 6767
+    },
+    "2023": {
+     "revenue": 7190,
+     "ebit": null,
+     "ni": 4183,
+     "ocf": 18039,
+     "capex": 625.04,
+     "ebt": 6471
+    },
+    "2024": {
+     "revenue": 12100,
+     "ebit": null,
+     "ni": 12091,
+     "ocf": 1963,
+     "capex": 1128,
+     "ebt": 15037
+    },
+    "2025": {
+     "revenue": 12018,
+     "ebit": null,
+     "ni": 4304,
+     "ocf": -4311,
+     "capex": 2377,
+     "ebt": 7586
+    }
+   },
+   "note": "بنك: مفيش EBIT بالمعنى التشغيلي — الربح قبل الضريبة هو المكافئ، والقوائم المستقلة 2025 بتقول 6,635.19.",
+   "flags": [
+    "صافي الربح = المنسوب (4,304 في 2025)؛ صفحة التدفق بتعرض 4,679 إجمالي.",
+    "بنك: مفيش EBIT تشغيلي — `ebt` (الربح قبل الضريبة) هو المكافئ، و`ebit` مسيب null.",
+    "ebt 2025 في المصدر 7,586؛ القوائم المستقلة المنشورة بتقول 6,635.19 — الفرق تجميع الشركات التابعة."
+   ],
+   "latest_official_period_end": "2025-12-31"
+  },
+  "EGAL": {
+   "source": "stockanalysis.com",
+   "fiscal_year_end": "06-30",
+   "years": {
+    "2021": null,
+    "2022": {
+     "revenue": 14482.0,
+     "ebit": 2450.0,
+     "ni": 2501.0,
+     "ocf": -1195.0,
+     "capex": 46.21
+    },
+    "2023": {
+     "revenue": 22046.0,
+     "ebit": 6689.0,
+     "ni": 3691.0,
+     "ocf": 1497.0,
+     "capex": 405.22
+    },
+    "2024": {
+     "revenue": 32816.0,
+     "ebit": 12105.0,
+     "ni": 9324.0,
+     "ocf": 11176.0,
+     "capex": 427.83
+    },
+    "2025": {
+     "revenue": 43183.0,
+     "ebit": 12666.0,
+     "ni": 10186.0,
+     "ocf": 4661.0,
+     "capex": 1273.0
+    }
+   },
+   "unavailable": {
+    "2021": "مش موجود في المصدر المجاني (stockanalysis بيبدأ من FY2022 لبعض الأسهم)"
+   },
+   "flags": [
+    "سنة مالية 30 يونيو؛ 2021 غير متاح في المصدر."
+   ],
+   "cross_check_2025": {
+    "ebit": {
+     "official_2025": 13467.38,
+     "stockanalysis_2025": 12666.0,
+     "diff": -801.38,
+     "diff_pct": 6.0
+    },
+    "ocf": {
+     "official_2025": 6430.3,
+     "stockanalysis_2025": 4661.0,
+     "diff": -1769.3,
+     "diff_pct": 27.5
+    },
+    "capex": {
+     "official_2025": 1015.37,
+     "stockanalysis_2025": 1273.0,
+     "diff": 257.63,
+     "diff_pct": 25.4
+    }
+   },
+   "latest_official_period_end": "2025-12-31"
+  },
+  "MPCI": {
+   "source": "stockanalysis.com",
+   "fiscal_year_end": "06-30",
+   "years": {
+    "2021": null,
+    "2022": {
+     "revenue": 551.26,
+     "ebit": 69.04,
+     "ni": 74.09,
+     "ocf": 36.47,
+     "capex": 12.92
+    },
+    "2023": {
+     "revenue": 663.83,
+     "ebit": 95.89,
+     "ni": 90.44,
+     "ocf": 57.94,
+     "capex": 11.45
+    },
+    "2024": {
+     "revenue": 871.91,
+     "ebit": 211.41,
+     "ni": 191.46,
+     "ocf": 183.2,
+     "capex": 24.37
+    },
+    "2025": {
+     "revenue": 1508.0,
+     "ebit": 542.53,
+     "ni": 505.28,
+     "ocf": 86.89,
+     "capex": 21.23
+    }
+   },
+   "unavailable": {
+    "2021": "مش موجود في المصدر المجاني (stockanalysis بيبدأ من FY2022 لبعض الأسهم)"
+   },
+   "flags": [
+    "سنة مالية 30 يونيو؛ 2021 غير متاح في المصدر."
+   ],
+   "cross_check_2025": {
+    "ebit": {
+     "official_2025": 588.54,
+     "stockanalysis_2025": 542.53,
+     "diff": -46.01,
+     "diff_pct": 7.8
+    },
+    "ocf": {
+     "official_2025": -78.45,
+     "stockanalysis_2025": 86.89,
+     "diff": 165.34,
+     "diff_pct": 210.8
+    }
+   },
+   "latest_official_period_end": "2025-12-31"
+  },
+  "CLHO": {
+   "source": "stockanalysis.com + قوائم الشركة المنشورة",
+   "fiscal_year_end": "12-31",
+   "years": {
+    "2021": {
+     "revenue": 2549,
+     "ebit": 527.79,
+     "ni": 387.25,
+     "ocf": 648.16,
+     "capex": 282.16
+    },
+    "2022": {
+     "revenue": 2584,
+     "ebit": 445.91,
+     "ni": 325.76,
+     "ocf": 439.87,
+     "capex": 424.68
+    },
+    "2023": {
+     "revenue": 3595,
+     "ebit": 656.76,
+     "ni": 418.18,
+     "ocf": 557.96,
+     "capex": 825.16
+    },
+    "2024": {
+     "revenue": 5420,
+     "ebit": 1157,
+     "ni": 723.35,
+     "ocf": 1500,
+     "capex": 2704
+    },
+    "2025": {
+     "revenue": 7227,
+     "ebit": 1490,
+     "ni": 823.88,
+     "ocf": 1892,
+     "capex": 2650
+    }
+   },
+   "flags": [
+    "صافي الربح = المنسوب (823.88 في 2025) مش الإجمالي (967.87)."
+   ],
+   "latest_official_period_end": "2025-12-31"
+  },
+  "ETEL": {
+   "source": "قوائم 2024 و2025 الرسمية (ir.te.eg) + stockanalysis لـ2021-2023",
+   "fiscal_year_end": "12-31",
+   "basis": "as_reported",
+   "note_for_report": "كابكس ETEL = شراء أصول ثابتة + شراء أصول غير ملموسة (تراخيص وطيف). الرقم اللي كان في التطبيق هو سطر الأصول غير الملموسة لوحده.",
+   "flags": [
+    "الكابكس هنا مجموع السطرين. الرسمي: 2025 = 27,778,906 + 1,837,862 = 29,616,768 · 2024 = 28,945,948 + 6,186,350 = 35,132,298. 2021-2023 من stockanalysis اللي طابق الرسمي في 2024 و2025 بالجنيه.",
+    "باقي الحقول (إيراد/EBIT/صافي ربح/تدفق) موجودة في fin_blocks ومش معادة هنا."
+   ],
+   "years": {
+    "2021": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 13638.0
+    },
+    "2022": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 18881.0
+    },
+    "2023": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 26409.0
+    },
+    "2024": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 35132.0
+    },
+    "2025": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 29617.0
+    }
+   }
+  },
+  "AMIA": {
+   "source": "stockanalysis.com — أصول ثابتة + أصول غير ملموسة",
+   "fiscal_year_end": "12-31",
+   "basis": "as_reported",
+   "flags": [
+    "الكابكس = شراء أصول ثابتة + شراء أصول غير ملموسة. صف 248 في fin_blocks كان أصول ثابتة بس.",
+    "باقي الحقول (إيراد/EBIT/صافي ربح/تدفق) موجودة في fin_blocks ومش معادة هنا."
+   ],
+   "years": {
+    "2021": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 4.08
+    },
+    "2022": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 11.23
+    },
+    "2023": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 24.84
+    },
+    "2024": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 17.57
+    },
+    "2025": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 46.97
+    }
+   }
+  },
+  "EFID": {
+   "source": "stockanalysis.com — أصول ثابتة + أصول غير ملموسة",
+   "fiscal_year_end": "12-31",
+   "basis": "as_reported",
+   "flags": [
+    "الكابكس = شراء أصول ثابتة + شراء أصول غير ملموسة. صف 248 في fin_blocks كان أصول ثابتة بس.",
+    "باقي الحقول (إيراد/EBIT/صافي ربح/تدفق) موجودة في fin_blocks ومش معادة هنا."
+   ],
+   "years": {
+    "2021": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 231.58
+    },
+    "2022": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 430.19
+    },
+    "2023": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 574.48
+    },
+    "2024": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 1245.97
+    },
+    "2025": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 1081.56
+    }
+   }
+  },
+  "EFIH": {
+   "source": "stockanalysis.com — أصول ثابتة + أصول غير ملموسة",
+   "fiscal_year_end": "12-31",
+   "basis": "as_reported",
+   "flags": [
+    "الكابكس = شراء أصول ثابتة + شراء أصول غير ملموسة. صف 248 في fin_blocks كان أصول ثابتة بس.",
+    "باقي الحقول (إيراد/EBIT/صافي ربح/تدفق) موجودة في fin_blocks ومش معادة هنا."
+   ],
+   "years": {
+    "2021": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 270.35
+    },
+    "2022": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 145.04
+    },
+    "2023": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 587.18
+    },
+    "2024": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 365.05
+    },
+    "2025": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 192.75
+    }
+   }
+  },
+  "LCSW": {
+   "source": "stockanalysis.com — أصول ثابتة + أصول غير ملموسة",
+   "fiscal_year_end": "12-31",
+   "basis": "as_reported",
+   "flags": [
+    "الكابكس = شراء أصول ثابتة + شراء أصول غير ملموسة. صف 248 في fin_blocks كان أصول ثابتة بس.",
+    "باقي الحقول (إيراد/EBIT/صافي ربح/تدفق) موجودة في fin_blocks ومش معادة هنا."
+   ],
+   "years": {
+    "2021": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 67.79
+    },
+    "2022": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 106.3
+    },
+    "2023": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 268.37
+    },
+    "2024": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 291.15
+    },
+    "2025": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 466.76
+    }
+   }
+  },
+  "MCQE": {
+   "source": "stockanalysis.com — أصول ثابتة + أصول غير ملموسة",
+   "fiscal_year_end": "12-31",
+   "basis": "as_reported",
+   "flags": [
+    "الكابكس = شراء أصول ثابتة + شراء أصول غير ملموسة. صف 248 في fin_blocks كان أصول ثابتة بس.",
+    "باقي الحقول (إيراد/EBIT/صافي ربح/تدفق) موجودة في fin_blocks ومش معادة هنا."
+   ],
+   "years": {
+    "2021": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 28.98
+    },
+    "2022": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 22.43
+    },
+    "2023": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 147.63
+    },
+    "2024": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 113.36
+    },
+    "2025": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 213.02
+    }
+   }
+  },
+  "RMDA": {
+   "source": "stockanalysis.com — أصول ثابتة + أصول غير ملموسة",
+   "fiscal_year_end": "12-31",
+   "basis": "as_reported",
+   "flags": [
+    "الكابكس = شراء أصول ثابتة + شراء أصول غير ملموسة. صف 248 في fin_blocks كان أصول ثابتة بس.",
+    "باقي الحقول (إيراد/EBIT/صافي ربح/تدفق) موجودة في fin_blocks ومش معادة هنا."
+   ],
+   "years": {
+    "2021": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 238.2
+    },
+    "2022": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 128.28
+    },
+    "2023": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 253.49
+    },
+    "2024": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 66.64
+    },
+    "2025": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 750.85
+    }
+   }
+  },
+  "SWDY": {
+   "source": "stockanalysis.com — أصول ثابتة + أصول غير ملموسة",
+   "fiscal_year_end": "12-31",
+   "basis": "as_reported",
+   "flags": [
+    "الكابكس = شراء أصول ثابتة + شراء أصول غير ملموسة. صف 248 في fin_blocks كان أصول ثابتة بس.",
+    "باقي الحقول (إيراد/EBIT/صافي ربح/تدفق) موجودة في fin_blocks ومش معادة هنا."
+   ],
+   "years": {
+    "2021": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 3046.56
+    },
+    "2022": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 4452.0
+    },
+    "2023": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 4830.37
+    },
+    "2024": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 8765.92
+    },
+    "2025": {
+     "revenue": null,
+     "ebit": null,
+     "ni": null,
+     "ocf": null,
+     "capex": 13540.52
+    }
+   }
+  }
+ },
+ "capex_corrections": {
+  "why": "صف الكابكس في fin_blocks (ومنه fundamentals.json) = شراء أصول ثابتة بس. أي شركة عندها سطر «شراء أصول غير ملموسة» منفصل، الرقم ده مش داخل. اتأكدت إن fin_blocks صف 248 = عمود Capital Expenditures (أصول ثابتة) في stockanalysis لكل الـ32 بالجنيه.",
+  "applied": "اتطبق على: ETEL, AMIA, EFID, EFIH, LCSW, MCQE, RMDA, SWDY, ADIB, ISPH + SAUD (من القوائم الرسمية). الباقي مكنش عنده سطر أصول غير ملموسة أصلاً.",
+  "not_applied_yet": "مفيش. SWDY 2022 مستثنى من الإضافة لأن السطر كان بيع صافي (+14.71).",
+  "source": "stockanalysis.com/quote/egx/<T>/financials/cash-flow-statement — سطر Sale (Purchase) of Intangibles؛ و2024-2025 لـETEL من القوائم الرسمية",
+  "table": {
+   "ADIB": {
+    "2021": {
+     "app_capex": null,
+     "ppe": 62.85,
+     "intangibles": 42.0,
+     "corrected": 104.85
+    },
+    "2022": {
+     "app_capex": null,
+     "ppe": 54.08,
+     "intangibles": 0.67,
+     "corrected": 54.75
+    },
+    "2023": {
+     "app_capex": null,
+     "ppe": 234.67,
+     "intangibles": 33.6,
+     "corrected": 268.27
+    },
+    "2024": {
+     "app_capex": null,
+     "ppe": 178.67,
+     "intangibles": 24.94,
+     "corrected": 203.61
+    },
+    "2025": {
+     "app_capex": null,
+     "ppe": 420.58,
+     "intangibles": 29.43,
+     "corrected": 450.01
+    }
+   },
+   "AMIA": {
+    "2021": {
+     "app_capex": 3.99,
+     "ppe": 3.99,
+     "intangibles": 0.09,
+     "corrected": 4.08
+    },
+    "2022": {
+     "app_capex": 9.9,
+     "ppe": 9.9,
+     "intangibles": 1.33,
+     "corrected": 11.23
+    },
+    "2023": {
+     "app_capex": 24.8,
+     "ppe": 24.8,
+     "intangibles": 0.04,
+     "corrected": 24.84
+    },
+    "2024": {
+     "app_capex": 17.11,
+     "ppe": 17.11,
+     "intangibles": 0.46,
+     "corrected": 17.57
+    },
+    "2025": {
+     "app_capex": 46.96,
+     "ppe": 46.96,
+     "intangibles": 0.01,
+     "corrected": 46.97
+    }
+   },
+   "AMOC": {
+    "2021": {
+     "app_capex": 31.69,
+     "ppe": 31.69,
+     "intangibles": null,
+     "corrected": 31.69
+    },
+    "2022": {
+     "app_capex": 60.56,
+     "ppe": 60.56,
+     "intangibles": null,
+     "corrected": 60.56
+    },
+    "2023": {
+     "app_capex": 111.45,
+     "ppe": 111.45,
+     "intangibles": null,
+     "corrected": 111.45
+    },
+    "2024": {
+     "app_capex": 243.61,
+     "ppe": 243.61,
+     "intangibles": null,
+     "corrected": 243.61
+    },
+    "2025": {
+     "app_capex": 371.23,
+     "ppe": 371.23,
+     "intangibles": null,
+     "corrected": 371.23
+    }
+   },
+   "ARCC": {
+    "2021": {
+     "app_capex": 19.21,
+     "ppe": 19.21,
+     "intangibles": null,
+     "corrected": 19.21
+    },
+    "2022": {
+     "app_capex": 28.07,
+     "ppe": 28.07,
+     "intangibles": null,
+     "corrected": 28.07
+    },
+    "2023": {
+     "app_capex": 58.54,
+     "ppe": 58.54,
+     "intangibles": null,
+     "corrected": 58.54
+    },
+    "2024": {
+     "app_capex": 912.02,
+     "ppe": 912.02,
+     "intangibles": null,
+     "corrected": 912.02
+    },
+    "2025": {
+     "app_capex": 796.47,
+     "ppe": 796.47,
+     "intangibles": null,
+     "corrected": 796.47
+    }
+   },
+   "CPCI": {
+    "2021": {
+     "app_capex": 23.68,
+     "ppe": 23.68,
+     "intangibles": null,
+     "corrected": 23.68
+    },
+    "2022": {
+     "app_capex": 17.31,
+     "ppe": 17.31,
+     "intangibles": null,
+     "corrected": 17.31
+    },
+    "2023": {
+     "app_capex": 79.07,
+     "ppe": 79.07,
+     "intangibles": null,
+     "corrected": 79.07
+    },
+    "2024": {
+     "app_capex": 216.24,
+     "ppe": 216.24,
+     "intangibles": null,
+     "corrected": 216.24
+    },
+    "2025": {
+     "app_capex": 139.47,
+     "ppe": 139.47,
+     "intangibles": null,
+     "corrected": 139.47
+    }
+   },
+   "EFID": {
+    "2021": {
+     "app_capex": 216.08,
+     "ppe": 216.08,
+     "intangibles": 15.5,
+     "corrected": 231.58
+    },
+    "2022": {
+     "app_capex": 430.19,
+     "ppe": 430.19,
+     "intangibles": null,
+     "corrected": 430.19
+    },
+    "2023": {
+     "app_capex": 572.15,
+     "ppe": 572.15,
+     "intangibles": 2.33,
+     "corrected": 574.48
+    },
+    "2024": {
+     "app_capex": 1201.2,
+     "ppe": 1201.0,
+     "intangibles": 44.97,
+     "corrected": 1245.97
+    },
+    "2025": {
+     "app_capex": 1020.2,
+     "ppe": 1020.0,
+     "intangibles": 61.56,
+     "corrected": 1081.56
+    }
+   },
+   "EFIH": {
+    "2021": {
+     "app_capex": 247.6,
+     "ppe": 247.6,
+     "intangibles": 22.75,
+     "corrected": 270.35
+    },
+    "2022": {
+     "app_capex": 104.31,
+     "ppe": 104.31,
+     "intangibles": 40.73,
+     "corrected": 145.04
+    },
+    "2023": {
+     "app_capex": 455.87,
+     "ppe": 455.87,
+     "intangibles": 131.31,
+     "corrected": 587.18
+    },
+    "2024": {
+     "app_capex": 304.13,
+     "ppe": 304.13,
+     "intangibles": 60.92,
+     "corrected": 365.05
+    },
+    "2025": {
+     "app_capex": 160.08,
+     "ppe": 160.08,
+     "intangibles": 32.67,
+     "corrected": 192.75
+    }
+   },
+   "EGAL": {
+    "2022": {
+     "app_capex": 46.21,
+     "ppe": 46.21,
+     "intangibles": null,
+     "corrected": 46.21
+    },
+    "2023": {
+     "app_capex": 405.22,
+     "ppe": 405.22,
+     "intangibles": null,
+     "corrected": 405.22
+    },
+    "2024": {
+     "app_capex": 427.83,
+     "ppe": 427.83,
+     "intangibles": null,
+     "corrected": 427.83
+    },
+    "2025": {
+     "app_capex": 1272.7,
+     "ppe": 1273.0,
+     "intangibles": null,
+     "corrected": 1273.0
+    }
+   },
+   "ETEL": {
+    "2021": {
+     "app_capex": 11162.31,
+     "ppe": 11162.0,
+     "intangibles": 2476.0,
+     "corrected": 13638.0
+    },
+    "2022": {
+     "app_capex": 13742.81,
+     "ppe": 13743.0,
+     "intangibles": 5138.0,
+     "corrected": 18881.0
+    },
+    "2023": {
+     "app_capex": 23594.65,
+     "ppe": 23595.0,
+     "intangibles": 2814.0,
+     "corrected": 26409.0
+    },
+    "2024": {
+     "app_capex": 28945.95,
+     "ppe": 28946.0,
+     "intangibles": 6186.0,
+     "corrected": 35132.0
+    },
+    "2025": {
+     "app_capex": 27778.91,
+     "ppe": 27779.0,
+     "intangibles": 1838.0,
+     "corrected": 29617.0
+    }
+   },
+   "FAIT": {
+    "2021": {
+     "app_capex": 473.34,
+     "ppe": 473.34,
+     "intangibles": null,
+     "corrected": 473.34
+    },
+    "2022": {
+     "app_capex": 591.21,
+     "ppe": 591.21,
+     "intangibles": null,
+     "corrected": 591.21
+    },
+    "2023": {
+     "app_capex": 625.04,
+     "ppe": 625.04,
+     "intangibles": null,
+     "corrected": 625.04
+    },
+    "2024": {
+     "app_capex": 1128.33,
+     "ppe": 1128.0,
+     "intangibles": null,
+     "corrected": 1128.0
+    },
+    "2025": {
+     "app_capex": 2376.83,
+     "ppe": 2377.0,
+     "intangibles": null,
+     "corrected": 2377.0
+    }
+   },
+   "JUFO": {
+    "2021": {
+     "app_capex": 240.86,
+     "ppe": 240.86,
+     "intangibles": null,
+     "corrected": 240.86
+    },
+    "2022": {
+     "app_capex": 222.67,
+     "ppe": 222.67,
+     "intangibles": null,
+     "corrected": 222.67
+    },
+    "2023": {
+     "app_capex": 592.01,
+     "ppe": 592.01,
+     "intangibles": null,
+     "corrected": 592.01
+    },
+    "2024": {
+     "app_capex": 2414.64,
+     "ppe": 2415.0,
+     "intangibles": null,
+     "corrected": 2415.0
+    },
+    "2025": {
+     "app_capex": 3024.27,
+     "ppe": 3024.0,
+     "intangibles": null,
+     "corrected": 3024.0
+    }
+   },
+   "LCSW": {
+    "2021": {
+     "app_capex": 65.33,
+     "ppe": 65.33,
+     "intangibles": 2.46,
+     "corrected": 67.79
+    },
+    "2022": {
+     "app_capex": 103.77,
+     "ppe": 103.77,
+     "intangibles": 2.53,
+     "corrected": 106.3
+    },
+    "2023": {
+     "app_capex": 264.41,
+     "ppe": 264.41,
+     "intangibles": 3.96,
+     "corrected": 268.37
+    },
+    "2024": {
+     "app_capex": 284.96,
+     "ppe": 284.96,
+     "intangibles": 6.19,
+     "corrected": 291.15
+    },
+    "2025": {
+     "app_capex": 466.76,
+     "ppe": 466.76,
+     "intangibles": null,
+     "corrected": 466.76
+    }
+   },
+   "MFPC": {
+    "2023": {
+     "app_capex": 85.5,
+     "ppe": 85.5,
+     "intangibles": null,
+     "corrected": 85.5
+    },
+    "2024": {
+     "app_capex": 1275.99,
+     "ppe": 1276.0,
+     "intangibles": null,
+     "corrected": 1276.0
+    },
+    "2025": {
+     "app_capex": 5848.07,
+     "ppe": 5848.0,
+     "intangibles": null,
+     "corrected": 5848.0
+    }
+   },
+   "MILS": {
+    "2021": {
+     "app_capex": 6.66,
+     "ppe": 6.66,
+     "intangibles": null,
+     "corrected": 6.66
+    },
+    "2022": {
+     "app_capex": 2.48,
+     "ppe": 2.48,
+     "intangibles": null,
+     "corrected": 2.48
+    },
+    "2023": {
+     "app_capex": 13.57,
+     "ppe": 13.57,
+     "intangibles": null,
+     "corrected": 13.57
+    },
+    "2024": {
+     "app_capex": 14.89,
+     "ppe": 14.89,
+     "intangibles": null,
+     "corrected": 14.89
+    },
+    "2025": {
+     "app_capex": 22.96,
+     "ppe": 22.96,
+     "intangibles": null,
+     "corrected": 22.96
+    }
+   },
+   "MTIE": {
+    "2021": {
+     "app_capex": 68.6,
+     "ppe": 68.6,
+     "intangibles": null,
+     "corrected": 68.6
+    },
+    "2022": {
+     "app_capex": 53.79,
+     "ppe": 53.79,
+     "intangibles": null,
+     "corrected": 53.79
+    },
+    "2023": {
+     "app_capex": 40.46,
+     "ppe": 40.46,
+     "intangibles": null,
+     "corrected": 40.46
+    },
+    "2024": {
+     "app_capex": 140.43,
+     "ppe": 140.43,
+     "intangibles": null,
+     "corrected": 140.43
+    },
+    "2025": {
+     "app_capex": 132.73,
+     "ppe": 132.73,
+     "intangibles": null,
+     "corrected": 132.73
+    }
+   },
+   "OLFI": {
+    "2021": {
+     "app_capex": 97.69,
+     "ppe": 97.69,
+     "intangibles": null,
+     "corrected": 97.69
+    },
+    "2022": {
+     "app_capex": 43.36,
+     "ppe": 43.36,
+     "intangibles": null,
+     "corrected": 43.36
+    },
+    "2023": {
+     "app_capex": 60.11,
+     "ppe": 60.11,
+     "intangibles": null,
+     "corrected": 60.11
+    },
+    "2024": {
+     "app_capex": 381.91,
+     "ppe": 381.91,
+     "intangibles": null,
+     "corrected": 381.91
+    },
+    "2025": {
+     "app_capex": 858.98,
+     "ppe": 858.98,
+     "intangibles": null,
+     "corrected": 858.98
+    }
+   },
+   "ORWE": {
+    "2021": {
+     "app_capex": 566.14,
+     "ppe": 566.14,
+     "intangibles": null,
+     "corrected": 566.14
+    },
+    "2022": {
+     "app_capex": 744.13,
+     "ppe": 744.13,
+     "intangibles": null,
+     "corrected": 744.13
+    },
+    "2023": {
+     "app_capex": 452.55,
+     "ppe": 452.55,
+     "intangibles": null,
+     "corrected": 452.55
+    },
+    "2024": {
+     "app_capex": 786.46,
+     "ppe": 786.46,
+     "intangibles": null,
+     "corrected": 786.46
+    },
+    "2025": {
+     "app_capex": 1878.32,
+     "ppe": 1878.0,
+     "intangibles": null,
+     "corrected": 1878.0
+    }
+   },
+   "POUL": {
+    "2021": {
+     "app_capex": 417.27,
+     "ppe": 417.27,
+     "intangibles": null,
+     "corrected": 417.27
+    },
+    "2022": {
+     "app_capex": 531.08,
+     "ppe": 531.08,
+     "intangibles": null,
+     "corrected": 531.08
+    },
+    "2023": {
+     "app_capex": 774.98,
+     "ppe": 774.98,
+     "intangibles": null,
+     "corrected": 774.98
+    },
+    "2024": {
+     "app_capex": 1153.94,
+     "ppe": 1154.0,
+     "intangibles": null,
+     "corrected": 1154.0
+    },
+    "2025": {
+     "app_capex": 1553.12,
+     "ppe": 1553.0,
+     "intangibles": null,
+     "corrected": 1553.0
+    }
+   },
+   "MCQE": {
+    "2021": {
+     "app_capex": 28.98,
+     "ppe": 28.98,
+     "intangibles": null,
+     "corrected": 28.98
+    },
+    "2022": {
+     "app_capex": 22.43,
+     "ppe": 22.43,
+     "intangibles": null,
+     "corrected": 22.43
+    },
+    "2023": {
+     "app_capex": 144.61,
+     "ppe": 144.61,
+     "intangibles": 3.02,
+     "corrected": 147.63
+    },
+    "2024": {
+     "app_capex": 111.55,
+     "ppe": 111.55,
+     "intangibles": 1.81,
+     "corrected": 113.36
+    },
+    "2025": {
+     "app_capex": 213,
+     "ppe": 213.0,
+     "intangibles": 0.02,
+     "corrected": 213.02
+    }
+   },
+   "MPCI": {
+    "2022": {
+     "app_capex": 12.92,
+     "ppe": 12.92,
+     "intangibles": null,
+     "corrected": 12.92
+    },
+    "2023": {
+     "app_capex": 11.45,
+     "ppe": 11.45,
+     "intangibles": null,
+     "corrected": 11.45
+    },
+    "2024": {
+     "app_capex": 24.37,
+     "ppe": 24.37,
+     "intangibles": null,
+     "corrected": 24.37
+    },
+    "2025": {
+     "app_capex": 21.23,
+     "ppe": 21.23,
+     "intangibles": null,
+     "corrected": 21.23
+    }
+   },
+   "RACC": {
+    "2021": {
+     "app_capex": 36.75,
+     "ppe": 36.75,
+     "intangibles": null,
+     "corrected": 36.75
+    },
+    "2022": {
+     "app_capex": 23.66,
+     "ppe": 23.66,
+     "intangibles": null,
+     "corrected": 23.66
+    },
+    "2023": {
+     "app_capex": 76.91,
+     "ppe": 76.91,
+     "intangibles": null,
+     "corrected": 76.91
+    },
+    "2024": {
+     "app_capex": 49.57,
+     "ppe": 49.57,
+     "intangibles": null,
+     "corrected": 49.57
+    },
+    "2025": {
+     "app_capex": 138.51,
+     "ppe": 138.51,
+     "intangibles": null,
+     "corrected": 138.51
+    }
+   },
+   "RMDA": {
+    "2021": {
+     "app_capex": 52.67,
+     "ppe": 52.67,
+     "intangibles": 185.53,
+     "corrected": 238.2
+    },
+    "2022": {
+     "app_capex": 34.38,
+     "ppe": 34.38,
+     "intangibles": 93.9,
+     "corrected": 128.28
+    },
+    "2023": {
+     "app_capex": 91.05,
+     "ppe": 91.05,
+     "intangibles": 162.44,
+     "corrected": 253.49
+    },
+    "2024": {
+     "app_capex": 64.93,
+     "ppe": 64.93,
+     "intangibles": 1.71,
+     "corrected": 66.64
+    },
+    "2025": {
+     "app_capex": 155.9,
+     "ppe": 155.9,
+     "intangibles": 594.95,
+     "corrected": 750.85
+    }
+   },
+   "SWDY": {
+    "2021": {
+     "app_capex": 2965.89,
+     "ppe": 2966.0,
+     "intangibles": 80.56,
+     "corrected": 3046.56
+    },
+    "2022": {
+     "app_capex": 4451.84,
+     "ppe": 4452.0,
+     "intangibles": 0,
+     "corrected": 4452.0
+    },
+    "2023": {
+     "app_capex": 4748.6,
+     "ppe": 4749.0,
+     "intangibles": 81.37,
+     "corrected": 4830.37
+    },
+    "2024": {
+     "app_capex": 8489.78,
+     "ppe": 8490.0,
+     "intangibles": 275.92,
+     "corrected": 8765.92
+    },
+    "2025": {
+     "app_capex": 13112.05,
+     "ppe": 13112.0,
+     "intangibles": 428.52,
+     "corrected": 13540.52
+    }
+   },
+   "TMGH": {
+    "2021": {
+     "app_capex": 3053.84,
+     "ppe": 3054.0,
+     "intangibles": null,
+     "corrected": 3054.0
+    },
+    "2022": {
+     "app_capex": 3189.47,
+     "ppe": 3189.0,
+     "intangibles": null,
+     "corrected": 3189.0
+    },
+    "2023": {
+     "app_capex": 3190.48,
+     "ppe": 3190.0,
+     "intangibles": null,
+     "corrected": 3190.0
+    },
+    "2024": {
+     "app_capex": 72577.61,
+     "ppe": 72578.0,
+     "intangibles": null,
+     "corrected": 72578.0
+    },
+    "2025": {
+     "app_capex": 11352.48,
+     "ppe": 11352.0,
+     "intangibles": null,
+     "corrected": 11352.0
+    }
+   },
+   "SAUD": {
+    "2021": {
+     "app_capex": null,
+     "ppe": 49.16,
+     "intangibles": 28.87,
+     "corrected": 78.03
+    },
+    "2022": {
+     "app_capex": null,
+     "ppe": 22.38,
+     "intangibles": 44.39,
+     "corrected": 66.77
+    },
+    "2023": {
+     "app_capex": null,
+     "ppe": 214.28,
+     "intangibles": 109.71,
+     "corrected": 323.99
+    },
+    "2024": {
+     "app_capex": null,
+     "ppe": 89.95,
+     "intangibles": 84.28,
+     "corrected": 174.23
+    },
+    "2025": {
+     "app_capex": null,
+     "ppe": 671.83,
+     "intangibles": 148.83,
+     "corrected": 820.66
+    }
+   },
+   "PHDC": {
+    "2021": {
+     "app_capex": null,
+     "ppe": 58.94,
+     "intangibles": null,
+     "corrected": 58.94
+    },
+    "2022": {
+     "app_capex": null,
+     "ppe": 268.19,
+     "intangibles": null,
+     "corrected": 268.19
+    },
+    "2023": {
+     "app_capex": null,
+     "ppe": 967.4,
+     "intangibles": null,
+     "corrected": 967.4
+    },
+    "2024": {
+     "app_capex": null,
+     "ppe": 715.95,
+     "intangibles": null,
+     "corrected": 715.95
+    },
+    "2025": {
+     "app_capex": null,
+     "ppe": 973.04,
+     "intangibles": null,
+     "corrected": 973.04
+    }
+   },
+   "CLHO": {
+    "2021": {
+     "app_capex": null,
+     "ppe": 282.16,
+     "intangibles": null,
+     "corrected": 282.16
+    },
+    "2022": {
+     "app_capex": null,
+     "ppe": 424.68,
+     "intangibles": null,
+     "corrected": 424.68
+    },
+    "2023": {
+     "app_capex": null,
+     "ppe": 825.16,
+     "intangibles": null,
+     "corrected": 825.16
+    },
+    "2024": {
+     "app_capex": null,
+     "ppe": 2704.0,
+     "intangibles": null,
+     "corrected": 2704.0
+    },
+    "2025": {
+     "app_capex": null,
+     "ppe": 2650.0,
+     "intangibles": null,
+     "corrected": 2650.0
+    }
+   },
+   "CIRA": {
+    "2022": {
+     "app_capex": null,
+     "ppe": 2137.0,
+     "intangibles": null,
+     "corrected": 2137.0
+    },
+    "2023": {
+     "app_capex": null,
+     "ppe": 843.45,
+     "intangibles": null,
+     "corrected": 843.45
+    },
+    "2024": {
+     "app_capex": null,
+     "ppe": 905.39,
+     "intangibles": null,
+     "corrected": 905.39
+    },
+    "2025": {
+     "app_capex": null,
+     "ppe": 725.97,
+     "intangibles": null,
+     "corrected": 725.97
+    }
+   },
+   "ISPH": {
+    "2021": {
+     "app_capex": null,
+     "ppe": 147.53,
+     "intangibles": 11.15,
+     "corrected": 158.68
+    },
+    "2022": {
+     "app_capex": null,
+     "ppe": 798.46,
+     "intangibles": 26.18,
+     "corrected": 824.64
+    },
+    "2023": {
+     "app_capex": null,
+     "ppe": 354.04,
+     "intangibles": 8.23,
+     "corrected": 362.27
+    },
+    "2024": {
+     "app_capex": null,
+     "ppe": 260.05,
+     "intangibles": 22.89,
+     "corrected": 282.94
+    },
+    "2025": {
+     "app_capex": null,
+     "ppe": 734.6,
+     "intangibles": 38.17,
+     "corrected": 772.77
+    }
+   }
+  },
+  "other_investing_items": {
+   "note": "صف 248 = أصول ثابتة بس. عدا الأصول غير الملموسة (اتصلحت)، فيه بنود تدفق خارجي تانية في أنشطة الاستثمار مش جوه الكابكس ومش المفروض تتضاف ليه، بس لازم تبقى ظاهرة لو الدراسة بتحسب تدفق استثماري كامل.",
+   "examples": {
+    "ETEL 2025": {
+     "شراء استثمارات مالية/أذون": -2416,
+     "شراء أصول غير ملموسة": -1838,
+     "بيع أصول ثابتة": 203.28
+    },
+    "SWDY 2025": {
+     "شراء شركات (Cash Acquisitions)": -24.49,
+     "شراء أصول غير ملموسة": -428.52
+    },
+    "EFID 2025": {
+     "شراء استثمارات مالية": -3146,
+     "شراء شركات": -382.78,
+     "شراء أصول غير ملموسة": -61.56
+    }
+   }
+  }
+ }
+}

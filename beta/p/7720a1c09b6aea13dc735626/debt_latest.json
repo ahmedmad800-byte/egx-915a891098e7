@@ -1,0 +1,328 @@
+{
+ "schema": "debt_latest/1",
+ "updated": "2026-12-12",
+ "unit": "million",
+ "definition": "facilities + loans current + loans non-current + lease current + lease non-current; interbank deposits and customer deposits excluded",
+ "tickers": {
+  "ADIB": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 18927.702,
+   "cash": 89176.756,
+   "equity": 47429.164,
+   "net_debt": -70249.054,
+   "read": "visual",
+   "note": "consolidated; cash = cash+CB balances + due from banks, deposits excluded"
+  },
+  "AMIA": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 133.66,
+   "cash": 175.6,
+   "equity": 1911.525328,
+   "net_debt": -41.94,
+   "read": "visual",
+   "note": ""
+  },
+  "ARCC": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 1582.28,
+   "cash": 3708.66,
+   "equity": 5657.867354,
+   "net_debt": -2126.38,
+   "read": "text",
+   "note": ""
+  },
+  "BONY": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 824.0,
+   "cash": 330.0,
+   "equity": 13499.0,
+   "net_debt": 494.0,
+   "read": "visual",
+   "note": "equity and cash from a million-rounded summary page"
+  },
+  "CIRA": {
+   "as_of": "2026-05-31",
+   "currency": "EGP",
+   "total_debt": 1618.64,
+   "cash": 1002.9,
+   "equity": 2485.766437,
+   "net_debt": 615.74,
+   "read": "visual",
+   "note": "five-part definition; sukuk 180.05 + securitisation 1327.54 excluded by definition"
+  },
+  "CLHO": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 4026.6,
+   "cash": 728.2,
+   "equity": 3622.3,
+   "net_debt": 3298.4,
+   "read": "text",
+   "note": ""
+  },
+  "CPCI": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 201.21,
+   "cash": 337.37,
+   "equity": 1425.93035,
+   "net_debt": -136.16,
+   "read": "visual",
+   "note": "fiscal year ends June"
+  },
+  "EFID": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 6486.15,
+   "cash": 941.6,
+   "equity": 6921.876916,
+   "net_debt": 5544.55,
+   "read": "text",
+   "note": ""
+  },
+  "EFIH": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 2079.33,
+   "cash": 1912.52,
+   "equity": 10384.150475,
+   "net_debt": 166.81,
+   "read": "visual",
+   "note": ""
+  },
+  "EGAL": {
+   "as_of": "2026-06-30",
+   "currency": "EGP",
+   "total_debt": 212.63,
+   "cash": 12281.37,
+   "equity": 33892.45,
+   "net_debt": -12068.74,
+   "read": "visual",
+   "note": "includes 206.98 documentary-credit financing; fiscal year ends June"
+  },
+  "ETEL": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 58127.21,
+   "cash": 7957.98,
+   "equity": 82714.693,
+   "net_debt": 50169.23,
+   "read": "visual",
+   "note": "loans and facilities combined on the balance sheet"
+  },
+  "FAIT": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 14042.599,
+   "cash": 90557.807,
+   "equity": 51188.267,
+   "net_debt": -76515.208,
+   "read": "visual",
+   "note": "consolidated; published figure was standalone"
+  },
+  "ISPH": {
+   "as_of": "2026-03-31",
+   "currency": "EGP",
+   "total_debt": 7340.71,
+   "cash": 1129.03,
+   "equity": 2881.916294,
+   "net_debt": 6211.68,
+   "read": "visual",
+   "note": "latest full consolidated statements available"
+  },
+  "JUFO": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 8632.75,
+   "cash": 1195.1,
+   "equity": 9391.357363,
+   "net_debt": 7437.65,
+   "read": "visual",
+   "note": ""
+  },
+  "LCSW": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 2919.24,
+   "cash": 368.53,
+   "equity": 2352.483403,
+   "net_debt": 2550.71,
+   "read": "text",
+   "note": ""
+  },
+  "MCQE": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 399.87,
+   "cash": 2502.97,
+   "equity": 4260.493795,
+   "net_debt": -2103.1,
+   "read": "text",
+   "note": ""
+  },
+  "MFPC": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 138.43,
+   "cash": 884.72,
+   "equity": 47254.364169,
+   "net_debt": -746.29,
+   "read": "text",
+   "note": "leases only, no bank debt"
+  },
+  "MILS": {
+   "as_of": "2026-03-31",
+   "currency": "EGP",
+   "total_debt": 0.0,
+   "cash": 95.66,
+   "equity": 253.9,
+   "net_debt": -95.66,
+   "read": "visual",
+   "note": "confirmed no bank debt and no lease liabilities"
+  },
+  "MPCI": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 67.55,
+   "cash": 611.39,
+   "equity": 991.636615,
+   "net_debt": -543.84,
+   "read": "visual",
+   "note": "loans only, no lease line on the balance sheet"
+  },
+  "MTIE": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 161.19,
+   "cash": 594.42,
+   "equity": 5715.333218,
+   "net_debt": -433.23,
+   "read": "visual",
+   "note": ""
+  },
+  "OLFI": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 3477.68,
+   "cash": 191.74,
+   "equity": 1567.390946,
+   "net_debt": 3285.94,
+   "read": "visual",
+   "note": "cash fell from 1083.49 to 191.74 over nine months"
+  },
+  "ORAS": {
+   "as_of": "2026-09-30",
+   "currency": "USD",
+   "total_debt": 518.2,
+   "cash": 1394.4,
+   "equity": 1078.9,
+   "net_debt": -876.2,
+   "read": "text",
+   "note": "statements are in USD"
+  },
+  "ORWE": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 10575.536,
+   "cash": 8718.015,
+   "equity": 21629.416857,
+   "net_debt": 1857.521,
+   "read": "visual",
+   "note": ""
+  },
+  "PHDC": {
+   "as_of": "2026-03-31",
+   "currency": "EGP",
+   "total_debt": 22933.253,
+   "cash": 9125.128,
+   "equity": 18955.743038,
+   "net_debt": 13808.125,
+   "read": "visual",
+   "note": "latest readable statements are Q1-2026 English"
+  },
+  "POUL": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 151.57,
+   "cash": 4179.02,
+   "equity": 8343.412218,
+   "net_debt": -4027.45,
+   "read": "visual",
+   "note": ""
+  },
+  "RACC": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 645.72,
+   "cash": 715.73,
+   "equity": 1532.082623,
+   "net_debt": -70.01,
+   "read": "visual",
+   "note": "no bank debt; lease liabilities only"
+  },
+  "RMDA": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 2325.73,
+   "cash": 74.2,
+   "equity": 2529.803888,
+   "net_debt": 2251.53,
+   "read": "text",
+   "note": ""
+  },
+  "SAUD": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 6724.34,
+   "cash": 27769.2,
+   "equity": 17294.395,
+   "net_debt": -21044.86,
+   "read": "text",
+   "note": "subordinated and other islamic financing; interbank deposits excluded"
+  },
+  "SWDY": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 87547.28,
+   "cash": 57988.0,
+   "equity": 75175.965627,
+   "net_debt": 29559.28,
+   "read": "visual",
+   "note": "lease liabilities are merged inside loans and facilities (EAS 49)"
+  },
+  "TMGH": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 17700.32,
+   "cash": 55805.09,
+   "equity": 100444.617474,
+   "net_debt": -38104.77,
+   "read": "visual",
+   "note": ""
+  },
+  "VLMRA": {
+   "as_of": "2026-09-30",
+   "currency": "USD",
+   "total_debt": 640.597,
+   "cash": 346.67,
+   "equity": 496.738612,
+   "net_debt": 293.927,
+   "read": "visual",
+   "note": "statements are in USD"
+  },
+  "AMOC": {
+   "as_of": "2026-09-30",
+   "currency": "EGP",
+   "total_debt": 16.839,
+   "cash": 5656.853,
+   "equity": 7595.916,
+   "net_debt": -5640.014,
+   "read": "visual",
+   "note": "loans+leases only; cash confirmed from the cash-flow statement too"
+  }
+ }
+}
