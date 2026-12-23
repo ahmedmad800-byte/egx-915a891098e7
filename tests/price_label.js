@@ -16,7 +16,8 @@ let pass=0,fail=0;
 const t=(n,got,want)=>{if(got===want){pass++}else{fail++;console.log('FAIL '+n+'  got: '+JSON.stringify(got)+'  want: '+JSON.stringify(want))}};
 // 1) سعر لحظي
 LIVE={t:'2026-12-23T13:01:00+02:00',s:{FAIT:47}};
-t('live price wins',pxLabel('FAIT',47),'سعر لحظي 13:01');
+const _lv=pxLabel('FAIT',47);
+t('live price wins',/^سعر لحظي 13:01 · عمره /.test(_lv)&&/دقيق/.test(_lv),true);
 // 2) السعر = إغلاق آخر شمعة
 LIVE=undefined;
 t('equals last close',pxLabel('FAIT',46.82),'عن آخر جلسة');

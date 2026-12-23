@@ -1299,7 +1299,9 @@ const px=tk=>(S.prices[tk]??ST[tk].price);
 /* إصلاح 23 ديسمبر 2026 (مواصفة Muse): لافتة السعر لازم تقول الحقيقة.
    سعر لحظي وقت وجوده · «عن آخر جلسة» بس لما السعر يساوي فعلاً إغلاق آخر شمعة في السلسلة ·
    غير كده «سعر مخزّن» بتاريخ آخر جلسة معروفة. */
-function pxLabel(tk,price){try{if(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)return 'سعر لحظي '+L(LIVE.t.slice(11,16));
+function pxLabel(tk,price){try{/* Muse 22/12 item 7: a live quote must say how old it is. Age comes from LIVE.t, the same stamp the label already prints - no second threshold. */
+ const pxAge=t=>{try{const ms=Date.now()-Date.parse(t);if(!isFinite(ms))return '';const m=Math.max(0,Math.floor(ms/60000));return m<1?'أقل من دقيقة':(m===1?'دقيقة واحدة':(m===2?'دقيقتين':(m<=10?m+' دقائق':m+' دقيقة')))}catch(e){return ''}};
+ if(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0){const _a=pxAge(LIVE.t);return 'سعر لحظي '+L(LIVE.t.slice(11,16))+(_a?' · عمره '+L(_a):'')}
  const h=S.hist[tk]||[],lb=h.length?h[h.length-1]:null;
  if(lb&&isN(lb.c)&&isN(price)&&Math.abs(price-lb.c)<1e-9)return 'عن آخر جلسة';
  return 'سعر مخزّن'+(lb&&lb.d?(' — آخر جلسة '+L(DMY(lb.d))):'');}catch(e){return 'عن آخر جلسة'}}
