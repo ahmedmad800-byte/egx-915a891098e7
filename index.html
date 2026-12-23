@@ -5091,6 +5091,12 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
  /* بوابة مراجعة التقييم: شرط مستقل، مش عقوبة على الدرجة. */
  {const vi=!isN(x.H);push('valrev','حالة القيمة — تحذير فقط',vi?'unknown':'met',
    vi?'لا قيمة معتمدة/تقدير داخلي مكتمل؛ تحذير فقط ولا يمنع الشراء أو التعزيز':'القيمة المعروضة متاحة كدرجة جاذبية فقط','',true)}
+ /* قاعدة أحمد: الأساسيات تمنع الإضافة — مراجعة مفتوحة أو قيمة عادلة موقوفة أو عائد/مخاطرة غير متاح. */
+ {let stR='met',nR='مفيش مراجعة مفتوحة والقيمة العادلة مش موقوفة';
+  try{const vv=verdictWord(tk);if(vv&&vv.t==='مراجعة'&&vv.why){stR='failed';nR='مراجعة مفتوحة: '+(function(){try{return _revReason(vv.why)}catch(e){return vv.why}})()}}catch(e){}
+  try{if(fvSuspended(tk)){stR='failed';nR=(stR==='failed'?nR+' · ':'')+'القيمة العادلة موقوفة لمراجعة مالية'}}catch(e){}
+  try{const rn=x.RRnet;if(!isN(rn)||rn<=0){stR='failed';nR=(stR==='failed'?nR+' · ':'')+'العائد إلى المخاطرة غير متاح'}}catch(e){}
+  push('rev','مراجعة مفتوحة أو قيمة عادلة موقوفة أو عائد/مخاطرة غير متاح',stR,nR,nR)}
  const failed=c.filter(z=>z.state==='failed'&&!z.shadow).map(z=>z.short||z.name),unk=c.filter(z=>z.state==='unknown'&&!z.shadow).map(z=>z.short||z.name);
  const shadowC=c.filter(z=>z.shadow).map(z=>z.short||z.name);
  return {ok:c.every(z=>z.state==='met'||z.shadow),conds:c,failed,unknown:unk.length>0,unk,shadowC};
@@ -5410,7 +5416,7 @@ function decBlock(tk){const sg=signalOf(tk),p=position(tk),x=sg&&sg.x;if(!sg||!x
    o+=FR('أكبر عيب',(sg.neg&&sg.neg[0])||'لا عيب واضح');
    o+=evDec(tk,p);
    if(rk&&d.t!=='بيع'&&d.t!=='تقليل'){const e1=execAction(tk),blocked1=!!(e1&&e1.act&&e1.act.indexOf('موقوف')===0);
-    if(p){if(!blocked1){const rg2=reinfConds(tk);o+=FR('حالة التعزيز',rg2.ok?'التعزيز مسموح — شروط التعزيز كلها متحققة':'موقوف: '+((rg2.failed&&rg2.failed[0])||(rg2.unk&&rg2.unk[0])||'شرط ناقص'))}}
+    if(p){const rg2=reinfConds(tk);o+=FR('حالة التعزيز',rg2.ok?'التعزيز مسموح — شروط التعزيز كلها متحققة':'التعزيز ممنوع — مراجعة مفتوحة / العائد إلى المخاطرة غير متاح')}
     else o+=FR(isState?'حالة التنفيذ':'أهم خطر',rk)}
    return o})()}
 ${(()=>{if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return '';
