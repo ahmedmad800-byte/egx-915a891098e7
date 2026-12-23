@@ -49,9 +49,9 @@ t('16 the empty portfolio says so in words',
   has('\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u0645\u062d\u0641\u0638\u0629'));
 
 /* ---- item 7: a live quote must carry its age ---- */
-const _pl=html.slice(html.indexOf('function pxLabel'),html.indexOf('function pxLabel')+900);
+const _pl=html.slice(html.indexOf('function pxLabel'),html.indexOf('function pxLabel')+2000);
 t('18 the live label appends the quote age', /\u0639\u0645\u0631\u0647 /.test(_pl));
-t('19 the age is read from the same tick stamp, no second threshold', /LIVE\.t/.test(_pl) && !/priceLag/.test(_pl));
+t('19 the age is read from the same tick stamp and the stale state uses the app threshold', /LIVE\.t/.test(_pl) && /P\.priceLag/.test(_pl));
 t('20 the age is computed in minutes from Date.parse', /Date\.parse\(t\)/.test(_pl) && /60000/.test(_pl));
 t('17 sw version 179', /const V='179',/.test(sw), (sw.match(/const V='(\d+)'/)||[])[1]);
 console.log('----- '+(pass+fail)+' total . '+pass+' pass . '+fail+' fail');

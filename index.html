@@ -1301,7 +1301,12 @@ const px=tk=>(S.prices[tk]??ST[tk].price);
    غير كده «سعر مخزّن» بتاريخ آخر جلسة معروفة. */
 function pxLabel(tk,price){try{/* Muse 22/12 item 7: a live quote must say how old it is. Age comes from LIVE.t, the same stamp the label already prints - no second threshold. */
  const pxAge=t=>{try{const ms=Date.now()-Date.parse(t);if(!isFinite(ms))return '';const m=Math.max(0,Math.floor(ms/60000));return m<1?'أقل من دقيقة':(m===1?'دقيقة واحدة':(m===2?'دقيقتين':(m<=10?m+' دقائق':m+' دقيقة')))}catch(e){return ''}};
- if(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0){const _a=pxAge(LIVE.t);return 'سعر لحظي '+L(LIVE.t.slice(11,16))+(_a?' · عمره '+L(_a):'')}
+ if(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0){const _a=pxAge(LIVE.t);
+  /* Muse 24/12: surface the stale state with the threshold the app already owns (priceAge > P.priceLag). No second threshold. */
+  let _st=false;try{if(typeof getRC==='function'&&typeof P!=='undefined'&&P&&isN(P.priceLag)){const _x=getRC()[tk];_st=!!(_x&&_x.priceAge!=null&&_x.priceAge>P.priceLag)}}catch(e){}
+  const _lb=(S.hist[tk]||[]).slice(-1)[0];
+  if(_lb&&_lb.d&&String(LIVE.t).slice(0,10)<_lb.d)return 'سعر مخزّن — آخر جلسة '+L(DMY(_lb.d));
+  return 'سعر لحظي '+L(LIVE.t.slice(11,16))+(_a?' · عمره '+L(_a):'')+(_st?' · قديم':'')}
  const h=S.hist[tk]||[],lb=h.length?h[h.length-1]:null;
  if(lb&&isN(lb.c)&&isN(price)&&Math.abs(price-lb.c)<1e-9)return 'عن آخر جلسة';
  return 'سعر مخزّن'+(lb&&lb.d?(' — آخر جلسة '+L(DMY(lb.d))):'');}catch(e){return 'عن آخر جلسة'}}

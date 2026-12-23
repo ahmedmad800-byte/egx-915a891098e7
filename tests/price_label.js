@@ -18,6 +18,14 @@ const t=(n,got,want)=>{if(got===want){pass++}else{fail++;console.log('FAIL '+n+'
 LIVE={t:'2026-12-23T13:01:00+02:00',s:{FAIT:47}};
 const _lv=pxLabel('FAIT',47);
 t('live price wins',/^سعر لحظي 13:01 · عمره /.test(_lv)&&/دقيق/.test(_lv),true);
+// 1b) live quote from an older session than the last bar falls back to the stored wording
+LIVE={t:'2026-12-21T13:01:00+02:00',s:{JUFO:20.5}};
+t('live tick older than the last bar is not live',pxLabel('JUFO',20.5),'سعر مخزّن — آخر جلسة 23/12/2026');
+// 1c) stale state comes from the app threshold, not a new one
+LIVE={t:'2026-12-23T13:01:00+02:00',s:{FAIT:47}};global.P={priceLag:3};global.getRC=()=>({FAIT:{priceAge:5}});
+const _s=pxLabel('FAIT',47);t('stale state visible on the label',/\u0642\u062f\u064a\u0645/.test(_s),true);
+global.getRC=()=>({FAIT:{priceAge:1}});
+const _s2=pxLabel('FAIT',47);t('fresh quote is not marked stale',/\u0642\u062f\u064a\u0645/.test(_s2),false);
 // 2) السعر = إغلاق آخر شمعة
 LIVE=undefined;
 t('equals last close',pxLabel('FAIT',46.82),'عن آخر جلسة');
