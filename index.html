@@ -1287,6 +1287,13 @@ function applyIdxH(){if(!EGXD.idx0)EGXD.idx0=JSON.parse(JSON.stringify(EGXD.idx)
 function mkIDX(){return ['EGX30','EGX70','EGX100'].map(k=>{const a=EGXD.idx[k],n=a.length,c=a[n-1],w=a.slice(-200),sm=w.reduce((x,y)=>x+y,0)/w.length;return [k,c,(c/a[n-2]-1)*100,c>sm?1:0]})}
 let IDX=mkIDX();
 const px=tk=>(S.prices[tk]??ST[tk].price);
+/* إصلاح 23 ديسمبر 2026 (مواصفة Muse): لافتة السعر لازم تقول الحقيقة.
+   سعر لحظي وقت وجوده · «عن آخر جلسة» بس لما السعر يساوي فعلاً إغلاق آخر شمعة في السلسلة ·
+   غير كده «سعر مخزّن» بتاريخ آخر جلسة معروفة. */
+function pxLabel(tk,price){try{if(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)return 'سعر لحظي '+L(LIVE.t.slice(11,16));
+ const h=S.hist[tk]||[],lb=h.length?h[h.length-1]:null;
+ if(lb&&isN(lb.c)&&isN(price)&&Math.abs(price-lb.c)<1e-9)return 'عن آخر جلسة';
+ return 'سعر مخزّن'+(lb&&lb.d?(' — آخر جلسة '+L(DMY(lb.d))):'');}catch(e){return 'عن آخر جلسة'}}
 /* ====== حسابات (مطابقة لمنطق الشيت: دفعات، قفل بيع، تكاليف من الإعدادات) ====== */
 const cfg=()=>S.settings;
 /* سقف السهم المعتمد 22 ديسمبر 2026: معادلة متدرجة، بلا سقف افتراضي 35%.
@@ -3071,6 +3078,7 @@ function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null
  if(_v.pre&&vw==='مراجعة'){
   if(_v.why==='divergence')return Object.assign(base,{act:'مراجعة: صافي الربح والتشغيلي في اتجاهين مختلفين',cls:'warn',detail:(_v.gate.note||'')+' — مراجعة مش تدهور ولا نمو، والبيع موقوف لحد ما السبب يتحسم.'});
   if(_v.why==='nrec')return Object.assign(base,{act:'مراجعة: بند غير متكرر في سنة المقارنة',cls:'warn',detail:(_v.gate.note||'')+' — الرقم المعلن مايتعدلش، والبيع موقوف لحد المراجعة.'});
+ if(_v.why==='opmiss')return Object.assign(base,{act:'مراجعة: الشرط الرابع مش مقروء (ربح تشغيلي ناقص)',cls:'warn',detail:(_v.gate.note||'')+' — الدخول والإضافة موقوفين لحد ما البيان يتقرأ.'});
   return Object.assign(base,{act:'مراجعة: مفيش فترة مقارنة',cls:'warn',detail:'مفيش فترة مقارنة بنفس الفترة السنة اللي فاتت، فالبيع موقوف لحد ما البيانات تكتمل. '+(_v.gate.note||'')})}
  if(_v.frz)return Object.assign(base,{act:_v.frzLong||_v.frz,cls:'n',detail:_v.frzNote||''});
  return Object.assign(base,{act:map[vw]||map[an]||'مراجعة المركز: بيانات ناقصة',cls:'ok',detail:(_v.pre?'البيع موقوف ('+GATEDEF(_v.gate.def)+'): '+(vw==='احتفاظ'?'مفيش تدهور مؤكد في الأرباح · ':'')+(_v.gate.note||''):'')})}
@@ -5558,7 +5566,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   body+=L('لحد ما البيان يتقرأ، المكرر والقيمة العادلة موقوفين.');
   return `<div class="card" style="margin-top:12px;border:1px solid var(--am)"><div class="h"><span>${L('بيانات تحت التحقق')}</span><span class="chip" style="background:var(--am);color:#fff">${L('المكرر والقيمة العادلة موقوفين')}</span></div>
   <div class="mut" style="font-size:11.5px;line-height:1.7">${body}</div></div>`})()}<div class="card" style="margin-top:12px"><div class="shero"><div class="shname"><div class="row" style="border:0;padding:0">${badge(tk)}<div class="grow"><div class="shn">${s.name}${leaderBadge(tk)}</div><div class="mut">${L(tk)} · ${s.sector}${p?' · مملوك':''}${failBadge(tk)}</div>${(()=>{const mc=mcapOf(tk);if(!mc)return '';const ml=mktLeader(tk);
-  return `<div class="mut" style="font-size:10.5px;line-height:1.5">${L(fmt(mc.cap/1000,1))} ${L('مليار قيمة سوقية')}${(ml&&ml.ok)?(' · '+L('أكبر وزن في قطاعه')):''}<div style="font-size:10px">${L(fmt(mc.count,2))} ${L('مليون سهم')}${mc.basis==='wa_fallback'?(' · '+L('متوسط وزني — المُصدر مش مطبوع')):(mc.basis==='vendor'?(' · '+L('عدد المورّد')):'')} · <bdi dir="ltr" style="unicode-bidi:isolate">${L(DMY(mc.asof))}</bdi></div></div>`})()}</div></div><div class="shprice"><div class="shp">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-weight:400">${(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0)?('سعر لحظي '+L(LIVE.t.slice(11,16))):'عن آخر جلسة'}</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div class="shgauge">${gauge(sg,sc,decSix(tk).t)}<div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div></div>`;
+  return `<div class="mut" style="font-size:10.5px;line-height:1.5">${L(fmt(mc.cap/1000,1))} ${L('مليار قيمة سوقية')}${(ml&&ml.ok)?(' · '+L('أكبر وزن في قطاعه')):''}<div style="font-size:10px">${L(fmt(mc.count,2))} ${L('مليون سهم')}${mc.basis==='wa_fallback'?(' · '+L('متوسط وزني — المُصدر مش مطبوع')):(mc.basis==='vendor'?(' · '+L('عدد المورّد')):'')} · <bdi dir="ltr" style="unicode-bidi:isolate">${L(DMY(mc.asof))}</bdi></div></div>`})()}</div></div><div class="shprice"><div class="shp">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-weight:400">${L(pxLabel(tk,price))}</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div class="shgauge">${gauge(sg,sc,decSix(tk).t)}<div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div></div>`;
  const head=`<div class="hd" style="padding-bottom:20px"><a class="back" href="#/stocks">‹ الأسهم</a><div style="margin-top:6px"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" style="background:#17355f;border-color:#2a4a7c;color:#fff"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div></div>`+ncard+seg([['overview','القرار'],['finval','المالي والتقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),(tab=='fin'||tab=='val')?'finval':tab);
 
  const rc0=getRC()[tk]||{},_fm=window.__FINMEM=window.__FINMEM||{};let fx=rc0.fin;
