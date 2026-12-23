@@ -1073,6 +1073,8 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
      «ممنوع — تدهور مؤكد» والسبب المكتوب تحته «المراجعة مفتوحة». degConvert هي المصدر الوحيد للتحويل. */
   const _dc=(_df&&_df.state==='ok'&&_df.flag===true)?(()=>{try{return degConvert(t,_df)}catch(e){return {flag:true,why:'',note:''}}})():null;
   const _degBlock=!!(_dc&&_dc.flag);
+  /* Muse 22/12: a suspended fair value must not enter the decision. fvSus mirrors fvSuspended(). */
+  const fvSus=!!(mg||(_df&&_df.state==='ok'&&_df.flag));
   /* قرار 13 ديسمبر 2026: بوابة الشراء بقت تشمل g[10] (الكاش/حجم الدفعة) — كانت هي البوابة الوحيدة
      الناقصة، فسهم بلا كاش كافٍ كان يطلع «شراء» وفوقه «حجم الشراء المقترح أقل من الحد الأدنى». */
   const FX=(m.sector&&r.AR==1&&D>0&&[2,7,8,9,10,11,12].every(i=>g[i]===1)&&v.Z==1&&isN(Jr)&&Jr>=P.recBuy&&!_degBlock)?1:0;
@@ -1095,7 +1097,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const cq=(()=>{let q=0;const pts=[];if(f.ok){q+=f.part?Math.round(25*f.comp/100)-3:25;if(f.part)pts.push('القوائم المالية جزئية ('+f.comp+'% من الأوزان) والدرجة المالية محسوبة من المتاح')}else pts.push('القوائم المالية ناقصة');
    if(priceAge<=P.priceLag){q+=20}else pts.push('الأسعار قديمة');
    if(tc&&tc.ok){q+=10+10*Math.min(1,tc.cnt/400)}else pts.push('تاريخ الأسعار غير كافٍ');
-   if(isN(v.displayValue)){q+=12;if(!(CF.estList[t]&&!isN(((S.inp||{})[t]||{}).eps)))q+=8;else pts.push('الربحية المستخدمة تقديرية')}else pts.push('لا قيمة معتمدة/تقدير داخلي مكتمل — تحذير فقط');
+   if(fvSus)pts.push('القيمة العادلة موقوفة لمراجعة مالية — مش داخلة في الدرجة');else if(isN(v.displayValue)){q+=12;if(!(CF.estList[t]&&!isN(((S.inp||{})[t]||{}).eps)))q+=8;else pts.push('الربحية المستخدمة تقديرية')}else pts.push('لا قيمة معتمدة/تقدير داخلي مكتمل — تحذير فقط');
    if(v.ext>=1){q+=15;if(v.AM!=null&&v.AM>.4)pts.push('القيم العادلة متباعدة وغير موثوقة — تحذير فقط')}else{q+=7;pts.push('لا مصدر خارجي مؤهل للمقارنة — تحذير فقط')}
    if(ev){q-=10;pts.push('حدث مؤثر قريب')}
    const ess=[];if(!f.ok)ess.push('القوائم المالية ناقصة');if(!(tc&&tc.ok))ess.push('تاريخ الأسعار غير كافٍ');if(priceAge>P.priceLag)ess.push('الأسعار قديمة');
@@ -1128,7 +1130,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
   const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
   const generic=(blocked||mg||evNeg||_degBlock||f.part||!isN(Jr))?(blocked?'معلق: راجع البيانات':'غير مؤهل'):(Jr>=P.recBuy&&g[2]===1&&g[4]===1&&g[5]===1?(dec==='شراء'?'فرصة جاهزة':'مؤهل ينتظر سيولة'):(Jr>=P.recReduce?'انتظار':'غير مؤهل'));
-  out[t]={size:_SZ,band:{lo:BLO,hi:BHI,s0:_LV0,s1:_LV1},fvTier:null,fvBase:null,fvHigh:null,fvSpread:_fvSpread,fvWarn:_fvWarn,generic,capInfo:r.capInfo,secW:r.secW,secAlert:r.secAlert,secBlock:r.secBlock,resNear:r.resNear,tooClose:!!r.tooClose,rl:_rl,degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,Jr,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(isN(v.displayValue)?v.displayValue:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
+  out[t]={size:_SZ,fvSus:fvSus,band:{lo:BLO,hi:BHI,s0:_LV0,s1:_LV1},fvTier:null,fvBase:null,fvHigh:null,fvSpread:_fvSpread,fvWarn:_fvWarn,generic,capInfo:r.capInfo,secW:r.secW,secAlert:r.secAlert,secBlock:r.secBlock,resNear:r.resNear,tooClose:!!r.tooClose,rl:_rl,degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,Jr,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:((isN(v.displayValue)&&!fvSus)?v.displayValue:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
  });
   /* ORAS 21/12: تصفير EPS والقيمة العادلة والدرجة — الخلط بين فترتين ممنوع (قرار أحمد 21 ديسمبر 2026). */
  Object.keys(DATABLOCK).forEach(t=>{const o=out[t];if(!o)return;const why=DATABLOCK[t];
@@ -1734,7 +1736,7 @@ const jDisp=t=>{const x=getRC()[t];return (x&&isN(x.Jr))?x.Jr:score(ST[t])};
 const valTag=t=>{const x=getRC()[t];return (x&&!isN(x.H))?' <span class="chip" style="background:var(--am);color:#fff;font-size:9px;padding:1px 5px;vertical-align:middle">تقييم ناقص</span>':''};
 function syncST(){const R=getRC();RAW.forEach(r=>{const t=r[0],s=ST[t],x=R[t];if(!x)return;
  s.total=x.J;s.tech=x.F!=null?x.F:s.tech;if(x.G!=null)s.fin=x.G;s.pa=isN(x.H)?x.H:null;/* قرار 14 ديسمبر 2026: مفيش «جاذبية سعر 50» قديمة — ناقص = ناقص */if(x.I!=null)s.safe=x.I;
- s.finOK=x.fin.ok;s.fv=isN(x.val.displayValue)?{c:x.val.M,b:x.val.displayValue,o:x.val.N}:{c:null,b:null,o:null};
+ s.finOK=x.fin.ok;s.fv=(isN(x.val.displayValue)&&!x.fvSus)?{c:x.val.M,b:x.val.displayValue,o:x.val.N}:{c:null,b:null,o:null};
  s.eps=x.val.E!=null?x.val.E:null;if(x.val.AZ!=null)s.gr=x.val.AZ*200;if(x.val.pe!=null)s.spe=x.val.pe;if(x.val.beta!=null)s.beta=x.val.beta;
  s.est=x.est?1:0;s.estWhy=x.est;if(DATABLOCK[t]){s.piv=s.sup=s.r1=s.r2=null}else{s.piv=x.lv.AN;s.sup=x.lv.AO;s.r1=x.lv.AP;s.r2=Math.max(s.r2||0,x.lv.AP*1.001)}s.lvSrc=x.lv.lvSrc})}
 function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {sig:'معلق: راجع البيانات',conf:0,why:['سهم مضاف يدويًا: لا توجد له بيانات كافية'],risk:'',ct:''};
@@ -5075,8 +5077,9 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
  /* قرار 13 ديسمبر 2026: هامش الأمان بقى ظل — بيتحسب وبيتعرض، ومابقاش حاجز على التعزيز.
     السبب: القياس على الـ32 قال إنه مش بيقفل ولا تعزيز (3 أسهم بس بيتأثروا والشرط التاني والتالت مقفولين عندهم). */
  let st2='unknown',n2='مفيش قيمة عادلة محسوبة';
- if(isN(x.val&&x.val.displayValue)&&pr>0){const mos=(x.val.displayValue-pr)/x.val.displayValue,mf=CF.P.mos;st2=mos>=mf?'met':'failed';
+ if(isN(x.val&&x.val.displayValue)&&pr>0&&!x.fvSus){const mos=(x.val.displayValue-pr)/x.val.displayValue,mf=CF.P.mos;st2=mos>=mf?'met':'failed';
   n2=(mos>=0?'السعر أقل من القيمة المعروضة بـ '+fmt(mos*100,1)+'%':'السعر فوق القيمة المعروضة بـ '+fmt(-mos*100,1)+'%')+' (هامش الأمان '+fmt(mf*100,0)+'%)'+(st2==='failed'?' — ظل: بيتسجل ومش حاجز':'')}
+ if(x.fvSus){st2='unknown';n2='القيمة العادلة موقوفة لمراجعة مالية — مش داخلة في الحساب'}
  push('v','السعر أصبح أكثر جاذبية مقابل القيمة العادلة (ظل)',st2,n2,n2,true);
  // Muse 24/12: the add gate blocks on a confirmed break independently of the decision word.
  let _bstate='unknown';try{const _bz=stopStatus(tk);_bstate=(_bz&&(_bz.state==='confirmed'||_bz.state==='blocked'))?'failed':((_bz&&_bz.state==='approaching')?'unknown':'met')}catch(e){}
@@ -5203,13 +5206,13 @@ function _bState(pr,lo,hi){if(!isN(lo)||!isN(hi)||hi<=0||lo<=0||hi<lo)return nul
     قبل كده الاتنين كانوا بيطلعوا «أعلى بـ» فالسعر اللي تحت النطاق كان بيتقري كأنه فوقه. */
  const inside=pr>=lo&&pr<=hi,far=inside?0:(pr<lo?(-(lo-pr)/lo):((pr-hi)/hi));
  return {inside,near:!inside&&Math.abs(far)<=0.05,d:far*100,word:inside?'جوه':(Math.abs(far)<=0.05?'قريب':'بعيد')};}
-function bandCard(tk){if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card" style="margin-top:10px"><div class="h">المستويات التنفيذية</div><div class="mut">غير متاحة أثناء تعليق القرار: لا هدف ولا وقف ولا نطاق توقيت ولا حجم دفعة.</div></div>`;const x=getRC()[tk];if(!x)return '';const pr=x.lv.D,b=x.band||{},FVL=(x.val&&isN(x.val.displayValue)&&x.val.displayValue>0)?x.val.displayValue:null;
+function bandCard(tk){if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card" style="margin-top:10px"><div class="h">المستويات التنفيذية</div><div class="mut">غير متاحة أثناء تعليق القرار: لا هدف ولا وقف ولا نطاق توقيت ولا حجم دفعة.</div></div>`;const x=getRC()[tk];if(!x)return '';const pr=x.lv.D,b=x.band||{},FVL=(x.val&&isN(x.val.displayValue)&&x.val.displayValue>0&&!x.fvSus)?x.val.displayValue:null;
  const t=_bState(pr,b.lo,b.hi),v=FVL?_bState(pr,FVL*CF.vLow,FVL):null;
  const col=z=>z?(!z.inside?(z.near?'var(--am)':'var(--mut)'):'var(--g)'):'var(--mut)';
  const fmtD=z=>z?(z.inside?'داخل النطاق':(z.d<0?('تحت النطاق بـ '+fmt(-z.d,1)+'%'):('فوق النطاق بـ '+fmt(z.d,1)+'%'))):'';
  const row=(lab,z,rng,txt)=>`<div class="row" style="border:0;padding:4px 0;align-items:flex-start"><div class="grow"><div style="font-size:12px"><b>${lab}</b> <span class="mut">${rng}</span></div><div class="mut" style="font-size:10.5px">${txt||''}</div></div><span class="chip" style="background:${col(z)};color:#fff;font-size:10px;min-width:52px;text-align:center">${z?z.word:'—'}</span></div>`;
  const tTxt=t?(L(fmtD(t))+' · السعر '+fmtP(pr)):'السلم مش فيه دعمين تحت السعر، فالنطاق مش محسوب';
- const vTxt=v?L(fmtD(v)+' · '+(x.val.fvLabel||'')):'لا قيمة معتمدة/تقدير داخلي مكتمل — تحذير فقط';
+ const vTxt=x.fvSus?L('القيمة العادلة موقوفة لمراجعة مالية — مش داخلة في الحساب'):(v?L(fmtD(v)+' · '+(x.val.fvLabel||'')):'لا قيمة معتمدة/تقدير داخلي مكتمل — تحذير فقط');
  return `<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:2px 0 8px">
  <div class="h" style="font-size:12.5px;margin:0 0 2px">نطاق الاهتمام</div>
  ${row('نطاق التوقيت',t,(t?('من '+fmtP(b.lo)+' لـ '+fmtP(b.hi)):''),tTxt)}
@@ -5260,7 +5263,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
    const met=stCol('met'),bad=stCol('failed'),neu=stCol('unknown');
    const pc=x=>fmt(Math.abs(x)*100,Math.abs(x)*100<1?2:1)+'%';
    const dTop=(g.avg-g.price)/g.avg*100;
-   const mos=(x0.val&&isN(x0.val.displayValue))?((x0.val.displayValue-g.price)/x0.val.displayValue):null;
+   const mos=(x0.val&&isN(x0.val.displayValue)&&!x0.fvSus)?((x0.val.displayValue-g.price)/x0.val.displayValue):null;
    const rc=(rg.conds.find(c=>c.k==='r')||{}),vc=(rg.conds.find(c=>c.k==='v')||{}),cap=(rg.conds.find(c=>c.k==='size')||{}),alt=(rg.conds.find(c=>c.k==='alt')||{});
    const exM=String(rc.note||'').match(/فرق\s*(-?[\d.]+)\s*نقطة/);
    const exTxt=exM?(exM[1]+' نقطة'):(/تصحيح بعد صعود/.test(String(rc.note||''))?'تصحيح بعد صعود':(String(rc.note||'').split(' · ')[0]||'—'));
@@ -5276,7 +5279,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
    const R=[
     {n:'السعر تحت المتوسط',ok:g.state!=='above',h:zrow(g.state!=='above'?'متحقق':'غير متحقق',g.state!=='above'?met:bad,'1. السعر تحت المتوسط: '+L(fmt(dTop,2)+'%')+' (الحد '+L(fmt(CF.P.boost*100,0)+'%')+')')},
     {n:'السلامة المالية',ok:F.state==='met',h:zrow(F.state==='met'?'متحقق':(F.state==='unknown'?'غير معروف':'غير متحقق'),F.state==='met'?met:(F.state==='unknown'?neu:bad),'2. السلامة المالية'+(fTxt?' — '+fTxt:''))},
-    {n:'خصم القيمة العادلة (ظل)',ok:vc.state==='met'||!!vc.shadow,h:zrow(vc.state==='met'?'متحقق':(vc.state==='failed'?'ظل — مش حاجز':'غير معروف'),vc.state==='met'?met:(vc.shadow?neu:stCol(vc.state||'unknown')),'3. خصم القيمة العادلة (ظل): '+L(mos!=null?fmt(mos*100,1)+'%':'—')+' (هامش الأمان '+L(fmt(CF.P.mos*100,0)+'%')+') — بيتسجل ومش بيقفل التعزيز')},
+    {n:'خصم القيمة العادلة (ظل)',ok:vc.state==='met'||!!vc.shadow,h:zrow(vc.state==='met'?'متحقق':(vc.state==='failed'?'ظل — مش حاجز':'غير معروف'),vc.state==='met'?met:(vc.shadow?neu:stCol(vc.state||'unknown')),'3. خصم القيمة العادلة (ظل): '+(x0.fvSus?L('القيمة العادلة موقوفة لمراجعة مالية — مش داخلة في الحساب'):(L(mos!=null?fmt(mos*100,1)+'%':'—')+' (هامش الأمان '+L(fmt(CF.P.mos*100,0)+'%')+') — بيتسجل ومش بيقفل التعزيز')))},
     {n:'سبب النزول',ok:rc.state==='met',h:zrow(rc.state==='met'?'متحقق':(rc.state==='failed'?'غير متحقق':'غير معروف'),stCol(rc.state||'unknown'),'4. النزول مش خاص بالشركة: '+exTxt)},
     {n:'أقوى دعم (منطقة التعزيز)',ok:ss.state==='met',h:zrow(ss.level==null?'غير متاح':(ss.state==='met'?'متحقق':'دعم ضعيف'),ss.level==null?neu:(ss.state==='met'?met:bad),'5. أقوى دعم (درجة القوة اللي جواها الحجم): '+(ss.level!=null?L(fmtP(ss.level)):'—')+(sc!=null?' · '+L(sc)+'/100':''))},
     {n:'الكسر',ok:g.state!=='broken',h:zrow(g.state==='broken'?'كسر مؤكد':'لا كسر',g.state==='broken'?bad:neu,'6. الكسر: '+(ss.lo==null?'مفيش دعم محدد':('تحت '+L(fmt(brkLvl)))))},
@@ -5614,7 +5617,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   return head+fcard+cmpCard(tk)+((recTicker(tk)||nrDocRows(tk).length)?_itemsBlk:'')+finTab(tk)+mfpcBasisCard(tk)+notesBlk(fundM(tk),tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){if(fvSuspended(tk))return head+scoreCard(tk)+'<div class="card"><div class="h">القيمة العادلة</div><div class="mut">القيمة العادلة غير متاحة أثناء التعليق — لا هدف ولا هامش أمان.</div></div>';const v=rc0.val,L0=v&&isN(v.displayValue)?v.displayValue:s.fv.b,mos=(L0-price)/L0*100,_em=epsTTM(tk),pe=(_em&&_em.v>0)?price/_em.v:null;
   const sc3=[['متحفظة',s.fv.c],['أساسية',s.fv.b],['متفائلة',s.fv.o]];
-  return head+scoreCard(tk)+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">${price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'}</div></div>
+  return head+scoreCard(tk)+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">${(isN(s.fv.c)&&isN(s.fv.o))?(price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'):'غير متاح — مفيش قيمة عادلة معتمدة'}</div></div>
   <div class="card"><div class="h">هامش الأمان وسيناريوهات السعر</div>${(()=>{const _s=((window.SHARES||{}).tickers||{})[tk]||{};if(!_s.count_divisor_m||!isN(_s.count_alt_m)||!isN(L0))return '';const pr=_s.divisor_fv_pair||{},lo=isN(pr.on_implied)?pr.on_implied:Math.round(L0*100)/100,hi=isN(pr.on_issued)?pr.on_issued:Math.round(L0*100)/100;return '<div class="row" style="border:0"><div class="grow">نطاق أساس عدد الأسهم<div class="mut" style="font-size:10.5px;line-height:1.6">'+L('القاسم مش مقفول بمصدر: المتوسط الوزني اللي EPS المطبوع بيقتضيه ('+fmt(_s.count_divisor_m,2)+' مليون) مقابل العدد المُصدر المطبوع ('+fmt(_s.count_alt_m,2)+' مليون). المعتمد الأقل لحد ما القائمة السنوية 2025 تطبع المتوسط الوزني.')+'</div></div><b>'+L(fmt(lo)+' – '+fmt(hi))+'</b></div>'})()}<div class="row" style="border:0"><div class="grow">هامش الأمان عن القيمة المعتمدة ${L(fmt(L0))}</div><b class="${mos>=0?'g':'r'}">${L(pct(mos,1))}</b></div><table><tr><th>السيناريو</th><th>القيمة العادلة</th><th>هامش السعر عن القيمة</th></tr>${sc3.map(([n,vv])=>{const d=vv>0?(vv-price)/vv*100:null;return `<tr><td>${n}</td><td>${L(fmt(vv))}</td><td class="${d>=0?'g':'r'}">${L(pct(d,1))}</td></tr>`}).join('')}</table></div>
   ${valComp(tk)}
   <div class="card"><div class="h">المكررات والمقارنة</div><div class="grid2"><div class="box"><span class="mut">مكرر السهم</span><b>${L(fmt(pe,1)+'x')}</b>${(()=>{const _e=_em;if(!_e||_e.na||_e.v==null)return '<div class="mut" style="font-size:9.5px;line-height:1.4">'+L('الأساس: غير معروف — المكرر مش محسوب')+'</div>';
