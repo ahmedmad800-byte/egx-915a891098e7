@@ -1,0 +1,9 @@
+{
+ "rule": "period_basis ∈ {six_months, nine_months, full_year} ⇒ row_usable = no",
+ "violations": [],
+ "counts": {
+  "violations": 0,
+  "tickers": 0
+ },
+ "by_ticker_basis": {}
+}

@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-09",
+ "rule": "الحالة حقل مش جملة. الكود يقرا row_state ويعرضه، وممنوع يستخرج وسم من نص حر في row_note.",
+ "columns": {
+  "row_state": {"values": ["valid", "invalid", "awaiting_replacement", "partially_documented", "unverified"], "note": "كل صف ليه قيمة، مفيش فاضي"},
+  "period_basis": {"values": ["quarter", "nine_months", "six_months", "full_year"], "note": "الفترة حاجة، ومصدرها حاجة تانية"},
+  "period_source": {"values": ["printed", "derived"], "note": "مفصول عن period_basis بالقصد"}
+ },
+ "invariant": "row_usable = yes لو وفقط لو row_state = valid. أي صف مخالف ⇒ الملف نفسه متناقض، يتبلغ عنه وميتصلحش في التطبيق.",
+ "display": {
+  "unverified": {"tone": "رمادي هادي", "meaning": "مااتفحصناش بعد — مش إن الرقم غلط", "count_expected": "حوالي 1,204 صف"},
+  "invalid": {"tone": "تحذير أحمر", "meaning": "الرقم مستحيل حسابيًا"},
+  "source_contradiction": {"tone": "تحذير أحمر", "meaning": "أرقام المصدر بترفض بعضها"},
+  "awaiting_replacement": {"tone": "برتقالي", "meaning": "صف مؤقت مستني كانوني جديد"},
+  "partially_documented": {"tone": "برتقالي", "meaning": "بعض السطور موثقة وبعضها لا"}
+ }
+}

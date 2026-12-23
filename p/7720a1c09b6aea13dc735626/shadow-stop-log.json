@@ -1,0 +1,112 @@
+{
+ "schema": 1,
+ "file": "p/7720a1c09b6aea13dc735626/shadow-stop-log.json",
+ "append_only": true,
+ "rules": [
+  "current",
+  "m15",
+  "b2"
+ ],
+ "horizon_sessions": 126,
+ "sessions": [
+  {
+   "session": "2026-12-20",
+   "written_at": "2026-12-20T15:39:00+02:00",
+   "engine": "sw134",
+   "engine_commit": "a63406b",
+   "prices_asof": "2026-12-20",
+   "signals": []
+  },
+  {
+   "session": "2026-12-21",
+   "written_at": "2026-12-21T15:49:00+02:00",
+   "engine": "sw159",
+   "engine_commit": "88a8fea",
+   "prices_asof": "2026-12-21",
+   "signals": []
+  },
+  {
+   "session": "2026-12-22",
+   "written_at": "2026-12-22T15:44:00+02:00",
+   "engine": "sw173",
+   "engine_commit": "6619ed4",
+   "prices_asof": "2026-12-22",
+   "signals": [
+    {
+     "id": "ORWE|2026-12-22",
+     "tk": "ORWE",
+     "decision": "مؤهل للدخول",
+     "entry": 22.75,
+     "atr14": 0.7237,
+     "atr_pct": 3.18,
+     "noise_pct": 2.69,
+     "stop_current": 22.15,
+     "stop_current_pct": 2.64,
+     "stop_m15": 21.6644,
+     "stop_m15_pct": 4.77,
+     "stop_b2": 21.3026,
+     "stop_b2_pct": 6.36,
+     "target": 30.85,
+     "target_pct": 35.6,
+     "rr_current": 13.5,
+     "band_lo": 21.95,
+     "band_hi": 22.9897,
+     "data_ok": false,
+     "data_note": "سعر المحرك 22.7500 مختلف عن الإقفال المسجل 22.8600"
+    }
+   ]
+  },
+  {
+   "session": "2026-12-23",
+   "written_at": "2026-12-23T15:53:00+02:00",
+   "engine": "sw173",
+   "engine_commit": "03c0ae8",
+   "prices_asof": "2026-12-23",
+   "signals": [
+    {
+     "id": "EGAL|2026-12-23",
+     "tk": "EGAL",
+     "decision": "مؤهل للدخول",
+     "entry": 275.09,
+     "atr14": 7.1374,
+     "atr_pct": 2.59,
+     "noise_pct": 2.38,
+     "stop_current": 261.5439,
+     "stop_current_pct": 4.92,
+     "stop_m15": 261.5439,
+     "stop_m15_pct": 4.92,
+     "stop_b2": 260.8153,
+     "stop_b2_pct": 5.19,
+     "target": 605.3526,
+     "target_pct": 120.06,
+     "rr_current": 24.38,
+     "band_lo": 228.3897,
+     "band_hi": 268.9851,
+     "data_ok": true
+    },
+    {
+     "id": "ORWE|2026-12-23",
+     "tk": "ORWE",
+     "decision": "مؤهل للدخول",
+     "entry": 23.28,
+     "atr14": 0.6911,
+     "atr_pct": 2.97,
+     "noise_pct": 2.66,
+     "stop_current": 22.05,
+     "stop_current_pct": 5.28,
+     "stop_m15": 22.05,
+     "stop_m15_pct": 5.28,
+     "stop_b2": 21.8977,
+     "stop_b2_pct": 5.94,
+     "target": 47.232,
+     "target_pct": 102.89,
+     "rr_current": 19.47,
+     "band_lo": 21.95,
+     "band_hi": 22.9897,
+     "data_ok": true
+    }
+   ]
+  }
+ ],
+ "outcomes": []
+}

@@ -1,0 +1,21 @@
+/* sw 172 — إصلاح تكلفة الترقية (قياس، مش تخمين):
+   ١) FILES كان فيه './' و'./index.html' — نفس الملف بالبايت (نفس ETag و1,189,074 بايت) فكان بيتنزّل مرتين كل ترقية.
+   ٢) كان بيحضّر './data.js?v='+V لكن الصفحة بتطلب data.js?v=36 — يعني 516,456 بايت بتتنزّل ومبتتقراش أبدًا.
+   ٣) كل رد GET (منها ~5.5 ميجا JSON بيانات) كان بيتخزن في كاش النسخة، فكل ترقية بتمسحه ويتنزّل تاني.
+      بقى ليه كاش بيانات مستقل مش بيتمسح مع النسخة. الترتيب لسه: الشبكة الأول (طزاجة البيانات زي ما هي).
+   النتيجة المقاسة/المحسوبة لكل ترقية: توفير 1,189,074 + 516,456 = 1,705,530 بايت فك (≈665 ك.ب على السلك). */
+const V='176',P='egx-real-',C=P+V,D='egxdata-1',FILES=['./index.html','./manifest.json','./icon.png'];
+self.addEventListener('install',e=>{e.waitUntil((async()=>{
+ const rs=await Promise.all(FILES.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(!r.ok)throw new Error('precache '+u+' '+r.status);return r})));
+ const c=await caches.open(C);
+ for(let i=0;i<FILES.length;i++)await c.put(FILES[i],rs[i]);
+ await self.skipWaiting()})())});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{
+ const k=await caches.keys();await Promise.all(k.filter(x=>x.indexOf(P)===0&&x!==C).map(x=>caches.delete(x)));await self.clients.claim()})())});
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
+ /* ملف مزامنة المحفظة مايتخزنش في الـsw: لازم يروح للشبكة على طول، عشان الفشل يبان فشل والمحلي يفضل زي ما هو. */
+ if(q.url.indexOf('/portfolio.json')>=0)return;
+ e.respondWith((async()=>{try{const r=await fetch(q);if(r&&r.ok){try{const c=await caches.open(D);c.put(q,r.clone())}catch(_){}return r}
+  const c=(await caches.match(q,{cacheName:D}))||(await caches.match(q));return c||r}catch(_){
+  const c=(await caches.match(q,{cacheName:D}))||(await caches.match(q));if(c)return c;
+  if(q.mode==='navigate'){const i=await caches.match('./index.html');if(i)return i}throw _}})())});

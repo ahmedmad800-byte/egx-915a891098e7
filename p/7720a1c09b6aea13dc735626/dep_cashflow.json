@@ -1,0 +1,133 @@
+{
+ "rule": "إهلاك الأصول الثابتة من قوائم التدفقات المجمعة — يسبق أي رقم مشتق من الأرباع.",
+ "tickers": {
+  "JUFO": {
+   "years": {
+    "2023": {
+     "dep": 289.53,
+     "note": "cashflow إفصاح 2024 ص9 — معاد العرض",
+     "source": "cashflow_statement"
+    },
+    "2024": {
+     "dep": 341.26,
+     "note": "cashflow إيضاح 14",
+     "source": "cashflow_statement"
+    },
+    "2025": {
+     "dep": 477.51,
+     "note": "cashflow إيضاح 14",
+     "source": "cashflow_statement"
+    }
+   }
+  },
+  "CLHO": {
+   "years": {
+    "2021": {
+     "dep": 139.84,
+     "note": "cashflow",
+     "source": "cashflow_statement"
+    },
+    "2022": {
+     "dep": 159.08,
+     "note": "cashflow",
+     "source": "cashflow_statement"
+    },
+    "2023": {
+     "dep": 179.21,
+     "note": "cashflow",
+     "source": "cashflow_statement"
+    },
+    "2024": {
+     "dep": 235.17,
+     "note": "cashflow إجمالي",
+     "source": "cashflow_statement"
+    },
+    "2025": {
+     "dep": 217.63,
+     "note": "cashflow — أصول ثابتة فقط (حق استخدام 33.05 مستبعد)",
+     "source": "cashflow_statement"
+    }
+   }
+  },
+  "ISPH": {
+   "years": {
+    "2024": {
+     "dep": 242.2,
+     "note": "cashflow",
+     "source": "cashflow_statement"
+    },
+    "2025": {
+     "dep": 171.77,
+     "note": "cashflow — أصول ثابتة فقط (حق استخدام 148.00 مستبعد)",
+     "source": "cashflow_statement"
+    }
+   }
+  },
+  "MTIE": {
+   "years": {
+    "2023": {
+     "dep": 43.42,
+     "note": "cashflow",
+     "source": "cashflow_statement"
+    },
+    "2024": {
+     "dep": 50.09,
+     "note": "cashflow",
+     "source": "cashflow_statement"
+    },
+    "2025": {
+     "dep": 31.75,
+     "note": "cashflow — أصول ثابتة فقط (حق استخدام 34.05 مستبعد)",
+     "source": "cashflow_statement"
+    }
+   }
+  },
+  "LCSW": {
+   "years": {
+    "2023": {
+     "dep": 115.73,
+     "note": "cashflow (معاد عرض؛ المقارن 115.36)",
+     "source": "cashflow_statement"
+    },
+    "2024": {
+     "dep": 174.97,
+     "note": "cashflow",
+     "source": "cashflow_statement"
+    },
+    "2025": {
+     "dep": 233.4,
+     "note": "cashflow",
+     "source": "cashflow_statement"
+    }
+   }
+  },
+  "MILS": {
+   "years": {
+    "2024": {
+     "dep": 12.16,
+     "note": "قراءة بصرية — غير موثقة برقم صفحة",
+     "source": "cashflow_statement"
+    },
+    "2025": {
+     "dep": 12.72,
+     "note": "قراءة بصرية — غير موثقة برقم صفحة",
+     "source": "cashflow_statement"
+    }
+   }
+  },
+  "MFPC": {
+   "years": {
+    "2024": {
+     "dep": 2219.25,
+     "note": "MFPC_2024.pdf ص9 — إهلاكات الأصول الثابتة (حق استخدام 18.90 منفصل ومستبعد)",
+     "source": "cashflow_statement"
+    },
+    "2025": {
+     "dep": 2283.21,
+     "note": "MFPC_2025.pdf ص9 — إهلاكات الأصول الثابتة (حق استخدام 35.52 منفصل ومستبعد)",
+     "source": "cashflow_statement"
+    }
+   }
+  }
+ }
+}

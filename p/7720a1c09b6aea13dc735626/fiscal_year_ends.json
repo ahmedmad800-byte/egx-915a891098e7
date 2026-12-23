@@ -1,0 +1,533 @@
+{
+ "at": "2026-12-09",
+ "rule": "السنة المالية بتتحدد بالتاريخ الساري، مش بيوم ثابت لكل سهم. كل سهم ليه قائمة (من تاريخ ⇒ شهر نهاية)، والفترة الانتقالية بتتسجل صريحة وممنوعة تدخل أي نافذة أرباع.",
+ "tickers": {
+  "ADIB": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "AMIA": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "AMOC": {
+   "ends": [
+    {
+     "from": null,
+     "month": 6,
+     "basis": "كانت تنتهي 30 يونيو",
+     "evidence": "ترويسة إفصاحات AMOC قبل التحويل (FY2024/25 = يوليو 2024 – يونيو 2025)"
+    },
+    {
+     "from": "2025-07-01",
+     "month": 12,
+     "basis": "تحويل السنة المالية لـ31 ديسمبر بموافقة البورصة",
+     "evidence": "إفصاح AMOC: ميزان مقارن 31/12/2025 ص6، وقائمة دخل يناير–سبتمبر 2026 مقابل 2025 ص8"
+    }
+   ],
+   "transition": {
+    "from": "2025-07-01",
+    "to": "2025-12-31",
+    "months": 6,
+    "why": "الفترة الانتقالية بعد تحويل السنة المالية — مطبوعة، وممنوعة جوّه أي نافذة أرباع"
+   },
+   "card": [
+    "السنة المالية اتغيرت من 30 يونيو لـ31 ديسمبر بموافقة البورصة. الفترة 1/7/2025 – 31/12/2025 انتقالية.",
+    "الأرقام دي 12 شهر من نصّين مطبوعين (يوليو 2025 – يونيو 2026)، مش أرباع TTM.",
+    "الأساس واحد في النصّين: صافي نصيب الأغلبية."
+   ],
+   "window_type": "two_printed_halves",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": true
+  },
+  "ARCC": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "BONY": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "CIRA": {
+   "ends": [
+    {
+     "from": null,
+     "month": 8,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "مبرشر ربحي بيفصل السنة على سبتمبر (زحّ شهر) + مطابقة عمودين مع StockAnalysis"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 8,
+   "current_label": "أغسطس",
+   "changes": false
+  },
+  "CLHO": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "CPCI": {
+   "ends": [
+    {
+     "from": null,
+     "month": 6,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي بيفصل السنة على يوليو - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 6,
+   "current_label": "يونيو",
+   "changes": false
+  },
+  "EFID": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "EFIH": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "EGAL": {
+   "ends": [
+    {
+     "from": null,
+     "month": 6,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي بيفصل السنة على يوليو - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 6,
+   "current_label": "يونيو",
+   "changes": false
+  },
+  "ETEL": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "FAIT": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "ISPH": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "JUFO": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "LCSW": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "MCQE": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "MFPC": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "MILS": {
+   "ends": [
+    {
+     "from": null,
+     "month": 6,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي بيفصل السنة على يوليو - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 6,
+   "current_label": "يونيو",
+   "changes": false
+  },
+  "MPCI": {
+   "ends": [
+    {
+     "from": null,
+     "month": 6,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تقرير مراقب الحسابات: \"التسعة أشهر المنتهية 31/3/2026\" + هيدر StockAnalysis \"Fiscal year is July - June\""
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 6,
+   "current_label": "يونيو",
+   "changes": false
+  },
+  "MTIE": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "OLFI": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "ORAS": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "ORWE": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "PHDC": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "POUL": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "RACC": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "RMDA": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "SAUD": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "SWDY": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "TMGH": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  },
+  "VLMRA": {
+   "ends": [
+    {
+     "from": null,
+     "month": 12,
+     "basis": "شهر واحد لكل الفترات",
+     "evidence": "تجميع مبرشر الربعي على يناير-ديسمبر - محتاج تأكيد من الإفصاح"
+    }
+   ],
+   "transition": null,
+   "card": [],
+   "window_type": "ttm_quarters",
+   "current_month": 12,
+   "current_label": "ديسمبر",
+   "changes": false
+  }
+ }
+}

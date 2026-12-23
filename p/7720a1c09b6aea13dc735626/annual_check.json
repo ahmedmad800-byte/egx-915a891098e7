@@ -1,0 +1,12 @@
+{
+ "rule": "سنة (12 شهر) لازم ≥ مجموع الأرباع المتاحة في نفس السنة و≥ أكبر تراكم أقل من سنة؛ الفاشل ميتعرضش ⇒ «سلسلة غير صالحة»",
+ "tolerance_m": 0.05,
+ "cells_checked": 2,
+ "failed": [],
+ "counts": {
+  "checked": 2,
+  "failed": 0,
+  "tickers_failed": 0,
+  "no_annual_value": 0
+ }
+}

@@ -1,0 +1,3721 @@
+{
+"ticker": "ORAS",
+"note": "صفوف مبرشر الأصلية محفوظة بعد إعادة البناء من الإفصاحات",
+"periods": [
+{
+"fiscal_year": "2016-01-01",
+"period_start": "2016-01-01",
+"period_end": "2016-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2016",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 972.9,
+"cumulative_to_period": 972.9,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 94.6,
+"cumulative_to_period": 94.6,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 35.6,
+"cumulative_to_period": 35.6,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 23.0,
+"cumulative_to_period": 23.0,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.19,
+"cumulative_to_period": 0.19,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//76F9EB78-6C96-4DF9-9B60-957CDC6B0A90.pdf",
+"rows": {
+"الإيرادات": 972.9,
+"إجمالي الإيرادات": 972.9,
+"تكلفة الإيرادات": -878.3,
+"اجمالي تكلفة الايرادات": -878.3,
+"مجمل الربح": 94.6,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -47.7,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -47.7,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 1.9,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -45.8,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 48.8,
+"الإهلاك": -13.2,
+"الإهلاك/الإستهلاك": -13.2,
+"الدخل من العمليات التشغيلية": 35.6,
+"مصاريف الفوائد - غير التشغيلية": -24.9,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 22.8,
+"عائد حصة من شركات زميلة": 6.5,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 4.4,
+"صافي الدخل قبل الضرائب": 40.0,
+"مخصص ضرائب الدخل": -14.1,
+"اجمالي الضرائب على الدخل": -14.1,
+"صافي الربح بعد الضرائب": 25.9,
+"حقوق الأقلية": -2.9,
+"صافى الربح": 23.0,
+"ربحية السهم الأساسية المعلنة": 0.19
+}
+},
+{
+"fiscal_year": "2016-01-01",
+"period_start": "2016-04-01",
+"period_end": "2016-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2016",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 1997.0,
+"cumulative_before_period": 972.9,
+"value": 1024.1
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 71.2,
+"cumulative_before_period": 35.6,
+"value": 35.6
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 49.4,
+"cumulative_before_period": 23.0,
+"value": 26.4
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 1024.1,
+"cumulative_to_period": 1997.0,
+"cumulative_before_period": 972.9
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 85.8,
+"cumulative_to_period": 180.4,
+"cumulative_before_period": 94.6
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 35.6,
+"cumulative_to_period": 71.2,
+"cumulative_before_period": 35.6
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 26.4,
+"cumulative_to_period": 49.4,
+"cumulative_before_period": 23.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.23,
+"cumulative_to_period": 0.42,
+"cumulative_before_period": 0.19
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//A698E82A-66C1-4E9E-A24C-A2217458FFA3.pdf",
+"rows": {
+"الإيرادات": 1024.1,
+"إجمالي الإيرادات": 1024.1,
+"تكلفة الإيرادات": -938.3,
+"اجمالي تكلفة الايرادات": -938.3,
+"مجمل الربح": 85.8,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -37.9,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -37.9,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 2.4,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -35.5,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 50.3,
+"الإهلاك": -14.7,
+"الإهلاك/الإستهلاك": -14.7,
+"الدخل من العمليات التشغيلية": 35.6,
+"مصاريف الفوائد - غير التشغيلية": -18.5,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 7.9,
+"عائد حصة من شركات زميلة": 7.6,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -3.0,
+"صافي الدخل قبل الضرائب": 32.6,
+"مخصص ضرائب الدخل": -10.0,
+"اجمالي الضرائب على الدخل": -10.0,
+"صافي الربح بعد الضرائب": 22.6,
+"حقوق الأقلية": 3.8,
+"صافى الربح": 26.4,
+"ربحية السهم الأساسية المعلنة": 0.23
+}
+},
+{
+"fiscal_year": "2016-01-01",
+"period_start": "2016-07-01",
+"period_end": "2016-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2016",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2959.1,
+"cumulative_before_period": 1997.0,
+"value": 962.1
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 97.1,
+"cumulative_before_period": 71.2,
+"value": 25.9
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 75.4,
+"cumulative_before_period": 49.4,
+"value": 26.0
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 962.1,
+"cumulative_to_period": 2959.1,
+"cumulative_before_period": 1997.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 80.1,
+"cumulative_to_period": 260.5,
+"cumulative_before_period": 180.4
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 25.9,
+"cumulative_to_period": 97.1,
+"cumulative_before_period": 71.2
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 26.0,
+"cumulative_to_period": 75.4,
+"cumulative_before_period": 49.4
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.22,
+"cumulative_to_period": 0.64,
+"cumulative_before_period": 0.42
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//9E305A15-1CE6-4B97-8BC0-C56A95ADA44C.pdf",
+"rows": {
+"الإيرادات": 962.1,
+"إجمالي الإيرادات": 962.1,
+"تكلفة الإيرادات": -882.0,
+"اجمالي تكلفة الايرادات": -882.0,
+"مجمل الربح": 80.1,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -40.8,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -40.8,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 0.9,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -39.9,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 40.2,
+"الإهلاك": -14.3,
+"الإهلاك/الإستهلاك": -14.3,
+"الدخل من العمليات التشغيلية": 25.9,
+"مصاريف الفوائد - غير التشغيلية": -0.1,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 4.2,
+"عائد حصة من شركات زميلة": 16.6,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 20.7,
+"صافي الدخل قبل الضرائب": 46.6,
+"مخصص ضرائب الدخل": -17.4,
+"اجمالي الضرائب على الدخل": -17.4,
+"صافي الربح بعد الضرائب": 29.2,
+"حقوق الأقلية": -3.2,
+"صافى الربح": 26.0,
+"ربحية السهم الأساسية المعلنة": 0.22
+}
+},
+{
+"fiscal_year": "2016-01-01",
+"period_start": "2016-10-01",
+"period_end": "2016-12-31",
+"quarter_label_mubasher": "4Q",
+"year_label_mubasher": "2016",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 4033.1,
+"cumulative_before_period": 2959.1,
+"value": 1074.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 44.0,
+"cumulative_before_period": 97.1,
+"value": -53.1
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 48.7,
+"cumulative_before_period": 75.4,
+"value": -26.7
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 1074.0,
+"cumulative_to_period": 4033.1,
+"cumulative_before_period": 2959.1
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": -13.4,
+"cumulative_to_period": 247.1,
+"cumulative_before_period": 260.5
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": -53.1,
+"cumulative_to_period": 44.0,
+"cumulative_before_period": 97.1
+},
+"net_income": {
+"label": "صافى الربح",
+"value": -26.7,
+"cumulative_to_period": 48.7,
+"cumulative_before_period": 75.4
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": -0.23,
+"cumulative_to_period": 0.41,
+"cumulative_before_period": 0.64
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//689CB949-6B85-4F01-8A15-35186413258B.pdf",
+"rows": {
+"الإيرادات": 1074.0,
+"إجمالي الإيرادات": 1074.0,
+"تكلفة الإيرادات": -1087.4,
+"اجمالي تكلفة الايرادات": -1087.4,
+"مجمل الربح": -13.4,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -37.8,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -37.8,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 10.9,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -26.9,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": -40.3,
+"الإهلاك": -12.8,
+"الإهلاك/الإستهلاك": -12.8,
+"الدخل من العمليات التشغيلية": -53.1,
+"مصاريف الفوائد - غير التشغيلية": -18.4,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 59.6,
+"عائد حصة من شركات زميلة": 37.8,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 79.0,
+"صافي الدخل قبل الضرائب": 25.9,
+"مخصص ضرائب الدخل": -50.6,
+"اجمالي الضرائب على الدخل": -50.6,
+"صافي الربح بعد الضرائب": -24.7,
+"حقوق الأقلية": -2.0,
+"صافى الربح": -26.7,
+"ربحية السهم الأساسية المعلنة": -0.23
+}
+},
+{
+"fiscal_year": "2017-01-01",
+"period_start": "2017-01-01",
+"period_end": "2017-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2017",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 1065.7,
+"cumulative_to_period": 1065.7,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 95.6,
+"cumulative_to_period": 95.6,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 47.8,
+"cumulative_to_period": 47.8,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 28.0,
+"cumulative_to_period": 28.0,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.24,
+"cumulative_to_period": 0.24,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//1F828E9A-ACFE-420E-AAF4-0046C90B7290.pdf",
+"rows": {
+"الإيرادات": 1065.7,
+"إجمالي الإيرادات": 1065.7,
+"تكلفة الإيرادات": -970.1,
+"اجمالي تكلفة الايرادات": -970.1,
+"مجمل الربح": 95.6,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -40.2,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -40.2,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 1.7,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -38.5,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 57.1,
+"الإهلاك": -9.3,
+"الإهلاك/الإستهلاك": -9.3,
+"الدخل من العمليات التشغيلية": 47.8,
+"مصاريف الفوائد - غير التشغيلية": -9.9,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 9.6,
+"عائد حصة من شركات زميلة": 9.0,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 8.7,
+"صافي الدخل قبل الضرائب": 56.5,
+"مخصص ضرائب الدخل": -25.0,
+"اجمالي الضرائب على الدخل": -25.0,
+"صافي الربح بعد الضرائب": 31.5,
+"حقوق الأقلية": -3.5,
+"صافى الربح": 28.0,
+"ربحية السهم الأساسية المعلنة": 0.24
+}
+},
+{
+"fiscal_year": "2017-01-01",
+"period_start": "2017-04-01",
+"period_end": "2017-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2017",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2012.9,
+"cumulative_before_period": 1065.7,
+"value": 947.2
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 91.0,
+"cumulative_before_period": 47.8,
+"value": 43.2
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 51.7,
+"cumulative_before_period": 28.0,
+"value": 23.7
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 947.2,
+"cumulative_to_period": 2012.9,
+"cumulative_before_period": 1065.7
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 91.9,
+"cumulative_to_period": 187.5,
+"cumulative_before_period": 95.6
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 43.2,
+"cumulative_to_period": 91.0,
+"cumulative_before_period": 47.8
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 23.7,
+"cumulative_to_period": 51.7,
+"cumulative_before_period": 28.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.2,
+"cumulative_to_period": 0.44,
+"cumulative_before_period": 0.24
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//3F54A3C1-DCCE-474E-9425-2650E4F3EEC2.pdf",
+"rows": {
+"الإيرادات": 947.2,
+"إجمالي الإيرادات": 947.2,
+"تكلفة الإيرادات": -855.3,
+"اجمالي تكلفة الايرادات": -855.3,
+"مجمل الربح": 91.9,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -40.1,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -40.1,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 2.2,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -37.9,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 54.0,
+"الإهلاك": -10.8,
+"الإهلاك/الإستهلاك": -10.8,
+"الدخل من العمليات التشغيلية": 43.2,
+"مصاريف الفوائد - غير التشغيلية": -17.6,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 12.0,
+"عائد حصة من شركات زميلة": 14.8,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 9.2,
+"صافي الدخل قبل الضرائب": 52.4,
+"مخصص ضرائب الدخل": -25.1,
+"اجمالي الضرائب على الدخل": -25.1,
+"صافي الربح بعد الضرائب": 27.3,
+"حقوق الأقلية": -3.6,
+"صافى الربح": 23.7,
+"ربحية السهم الأساسية المعلنة": 0.2
+}
+},
+{
+"fiscal_year": "2017-01-01",
+"period_start": "2017-07-01",
+"period_end": "2017-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2017",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2818.3,
+"cumulative_before_period": 2012.9,
+"value": 805.4
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 137.2,
+"cumulative_before_period": 91.0,
+"value": 46.2
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 74.1,
+"cumulative_before_period": 51.7,
+"value": 22.4
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 805.4,
+"cumulative_to_period": 2818.3,
+"cumulative_before_period": 2012.9
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 89.7,
+"cumulative_to_period": 277.2,
+"cumulative_before_period": 187.5
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 46.2,
+"cumulative_to_period": 137.2,
+"cumulative_before_period": 91.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 22.4,
+"cumulative_to_period": 74.1,
+"cumulative_before_period": 51.7
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.19,
+"cumulative_to_period": 0.63,
+"cumulative_before_period": 0.44
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//80EABAE3-5583-41D7-AE38-E1F3DDFEE511.pdf",
+"rows": {
+"الإيرادات": 805.4,
+"إجمالي الإيرادات": 805.4,
+"تكلفة الإيرادات": -715.7,
+"اجمالي تكلفة الايرادات": -715.7,
+"مجمل الربح": 89.7,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -37.0,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -37.0,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 1.8,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -35.2,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 54.5,
+"الإهلاك": -8.3,
+"الإهلاك/الإستهلاك": -8.3,
+"الدخل من العمليات التشغيلية": 46.2,
+"مصاريف الفوائد - غير التشغيلية": -22.2,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 4.1,
+"عائد حصة من شركات زميلة": 17.2,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -0.9,
+"صافي الدخل قبل الضرائب": 45.3,
+"مخصص ضرائب الدخل": -21.8,
+"اجمالي الضرائب على الدخل": -21.8,
+"صافي الربح بعد الضرائب": 23.5,
+"حقوق الأقلية": -1.1,
+"صافى الربح": 22.4,
+"ربحية السهم الأساسية المعلنة": 0.19
+}
+},
+{
+"fiscal_year": "2017-01-01",
+"period_start": "2017-10-01",
+"period_end": "2017-12-31",
+"quarter_label_mubasher": "4Q",
+"year_label_mubasher": "2017",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 3678.7,
+"cumulative_before_period": 2818.3,
+"value": 860.4
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 175.7,
+"cumulative_before_period": 137.2,
+"value": 38.5
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 78.5,
+"cumulative_before_period": 74.1,
+"value": 4.4
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 860.4,
+"cumulative_to_period": 3678.7,
+"cumulative_before_period": 2818.3
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 84.7,
+"cumulative_to_period": 361.9,
+"cumulative_before_period": 277.2
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 38.5,
+"cumulative_to_period": 175.7,
+"cumulative_before_period": 137.2
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 4.4,
+"cumulative_to_period": 78.5,
+"cumulative_before_period": 74.1
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.04,
+"cumulative_to_period": 0.67,
+"cumulative_before_period": 0.63
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//A015FD4E-ED23-4330-8591-15CABF8BF980.pdf",
+"rows": {
+"الإيرادات": 860.4,
+"إجمالي الإيرادات": 860.4,
+"تكلفة الإيرادات": -775.7,
+"اجمالي تكلفة الايرادات": -775.7,
+"مجمل الربح": 84.7,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -36.6,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -36.6,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": -0.8,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -37.4,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 47.3,
+"الإهلاك": -8.8,
+"الإهلاك/الإستهلاك": -8.8,
+"الدخل من العمليات التشغيلية": 38.5,
+"مصاريف الفوائد - غير التشغيلية": -10.4,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 10.6,
+"عائد حصة من شركات زميلة": 14.6,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 14.8,
+"صافي الدخل قبل الضرائب": 53.3,
+"مخصص ضرائب الدخل": -50.5,
+"اجمالي الضرائب على الدخل": -50.5,
+"صافي الربح بعد الضرائب": 2.8,
+"حقوق الأقلية": 1.6,
+"صافى الربح": 4.4,
+"ربحية السهم الأساسية المعلنة": 0.04
+}
+},
+{
+"fiscal_year": "2018-01-01",
+"period_start": "2018-01-01",
+"period_end": "2018-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2018",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 756.8,
+"cumulative_to_period": 756.8,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 99.3,
+"cumulative_to_period": 99.3,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 51.0,
+"cumulative_to_period": 51.0,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 31.9,
+"cumulative_to_period": 31.9,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.27,
+"cumulative_to_period": 0.27,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//F4823606-F294-40DD-9E39-95B357922328.pdf",
+"rows": {
+"الإيرادات": 756.8,
+"إجمالي الإيرادات": 756.8,
+"تكلفة الإيرادات": -657.5,
+"اجمالي تكلفة الايرادات": -657.5,
+"مجمل الربح": 99.3,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -43.1,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -43.1,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 4.1,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -39.0,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 60.3,
+"الإهلاك": -9.3,
+"الإهلاك/الإستهلاك": -9.3,
+"الدخل من العمليات التشغيلية": 51.0,
+"مصاريف الفوائد - غير التشغيلية": -15.2,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 5.6,
+"عائد حصة من شركات زميلة": 7.4,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -2.2,
+"صافي الدخل قبل الضرائب": 48.8,
+"مخصص ضرائب الدخل": -13.8,
+"اجمالي الضرائب على الدخل": -13.8,
+"صافي الربح بعد الضرائب": 35.0,
+"حقوق الأقلية": -3.1,
+"صافى الربح": 31.9,
+"ربحية السهم الأساسية المعلنة": 0.27
+}
+},
+{
+"fiscal_year": "2018-01-01",
+"period_start": "2018-04-01",
+"period_end": "2018-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2018",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 1506.9,
+"cumulative_before_period": 756.8,
+"value": 750.1
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 92.7,
+"cumulative_before_period": 51.0,
+"value": 41.7
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 82.5,
+"cumulative_before_period": 31.9,
+"value": 50.6
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 750.1,
+"cumulative_to_period": 1506.9,
+"cumulative_before_period": 756.8
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 97.1,
+"cumulative_to_period": 196.4,
+"cumulative_before_period": 99.3
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 41.7,
+"cumulative_to_period": 92.7,
+"cumulative_before_period": 51.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 50.6,
+"cumulative_to_period": 82.5,
+"cumulative_before_period": 31.9
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.44,
+"cumulative_to_period": 0.71,
+"cumulative_before_period": 0.27
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//AF243F90-6384-4991-8FD4-43C471221506.pdf",
+"rows": {
+"الإيرادات": 750.1,
+"إجمالي الإيرادات": 750.1,
+"تكلفة الإيرادات": -653.0,
+"اجمالي تكلفة الايرادات": -653.0,
+"مجمل الربح": 97.1,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -47.7,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -47.7,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 2.6,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -45.1,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 52.0,
+"الإهلاك": -10.3,
+"الإهلاك/الإستهلاك": -10.3,
+"الدخل من العمليات التشغيلية": 41.7,
+"مصاريف الفوائد - غير التشغيلية": 3.5,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 8.6,
+"عائد حصة من شركات زميلة": 17.5,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 29.6,
+"صافي الدخل قبل الضرائب": 71.3,
+"مخصص ضرائب الدخل": -19.3,
+"اجمالي الضرائب على الدخل": -19.3,
+"صافي الربح بعد الضرائب": 52.0,
+"حقوق الأقلية": -1.4,
+"صافى الربح": 50.6,
+"ربحية السهم الأساسية المعلنة": 0.44
+}
+},
+{
+"fiscal_year": "2018-01-01",
+"period_start": "2018-07-01",
+"period_end": "2018-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2018",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2235.7,
+"cumulative_before_period": 1506.9,
+"value": 728.8
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 141.4,
+"cumulative_before_period": 92.7,
+"value": 48.7
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 111.6,
+"cumulative_before_period": 82.5,
+"value": 29.1
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 728.8,
+"cumulative_to_period": 2235.7,
+"cumulative_before_period": 1506.9
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 106.3,
+"cumulative_to_period": 302.7,
+"cumulative_before_period": 196.4
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 48.7,
+"cumulative_to_period": 141.4,
+"cumulative_before_period": 92.7
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 29.1,
+"cumulative_to_period": 111.6,
+"cumulative_before_period": 82.5
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.25,
+"cumulative_to_period": 0.96,
+"cumulative_before_period": 0.71
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//6C314446-7012-4566-B1E2-644D49E6D15D.pdf",
+"rows": {
+"الإيرادات": 728.8,
+"إجمالي الإيرادات": 728.8,
+"تكلفة الإيرادات": -622.5,
+"اجمالي تكلفة الايرادات": -622.5,
+"مجمل الربح": 106.3,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -50.4,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -50.4,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 2.7,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -47.7,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 58.6,
+"الإهلاك": -9.9,
+"الإهلاك/الإستهلاك": -9.9,
+"الدخل من العمليات التشغيلية": 48.7,
+"مصاريف الفوائد - غير التشغيلية": -6.7,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 4.5,
+"عائد حصة من شركات زميلة": 6.5,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 4.3,
+"صافي الدخل قبل الضرائب": 53.0,
+"مخصص ضرائب الدخل": -20.7,
+"اجمالي الضرائب على الدخل": -20.7,
+"صافي الربح بعد الضرائب": 32.3,
+"حقوق الأقلية": -3.2,
+"صافى الربح": 29.1,
+"ربحية السهم الأساسية المعلنة": 0.25
+}
+},
+{
+"fiscal_year": "2018-01-01",
+"period_start": "2018-10-01",
+"period_end": "2018-12-31",
+"quarter_label_mubasher": "4Q",
+"year_label_mubasher": "2018",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 3013.5,
+"cumulative_before_period": 2235.7,
+"value": 777.8
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 167.1,
+"cumulative_before_period": 141.4,
+"value": 25.7
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 144.7,
+"cumulative_before_period": 111.6,
+"value": 33.1
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 777.8,
+"cumulative_to_period": 3013.5,
+"cumulative_before_period": 2235.7
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 77.4,
+"cumulative_to_period": 380.1,
+"cumulative_before_period": 302.7
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 25.7,
+"cumulative_to_period": 167.1,
+"cumulative_before_period": 141.4
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 33.1,
+"cumulative_to_period": 144.7,
+"cumulative_before_period": 111.6
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.28,
+"cumulative_to_period": 1.24,
+"cumulative_before_period": 0.96
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//BE1D7B92-A472-49C5-BAAB-48B170AC7E31.pdf",
+"rows": {
+"الإيرادات": 777.8,
+"إجمالي الإيرادات": 777.8,
+"تكلفة الإيرادات": -700.4,
+"اجمالي تكلفة الايرادات": -700.4,
+"مجمل الربح": 77.4,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -40.1,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -40.1,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": -1.1,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -41.2,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 36.2,
+"الإهلاك": -10.5,
+"الإهلاك/الإستهلاك": -10.5,
+"الدخل من العمليات التشغيلية": 25.7,
+"مصاريف الفوائد - غير التشغيلية": -9.7,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 4.3,
+"عائد حصة من شركات زميلة": 24.9,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 19.5,
+"صافي الدخل قبل الضرائب": 45.2,
+"مخصص ضرائب الدخل": -9.8,
+"اجمالي الضرائب على الدخل": -9.8,
+"صافي الربح بعد الضرائب": 35.4,
+"حقوق الأقلية": -2.3,
+"صافى الربح": 33.1,
+"ربحية السهم الأساسية المعلنة": 0.28
+}
+},
+{
+"fiscal_year": "2019-01-01",
+"period_start": "2019-01-01",
+"period_end": "2019-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2019",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 705.6,
+"cumulative_to_period": 705.6,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 104.3,
+"cumulative_to_period": 104.3,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 57.3,
+"cumulative_to_period": 57.3,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 30.2,
+"cumulative_to_period": 30.2,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.26,
+"cumulative_to_period": 0.26,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//43F823D9-9AAE-422A-9E9D-3428D4DB2F56.pdf",
+"rows": {
+"الإيرادات": 705.6,
+"إجمالي الإيرادات": 705.6,
+"تكلفة الإيرادات": -601.3,
+"اجمالي تكلفة الايرادات": -601.3,
+"مجمل الربح": 104.3,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -37.6,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -37.6,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 3.6,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -34.0,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 70.3,
+"الإهلاك": -13.0,
+"الإهلاك/الإستهلاك": -13.0,
+"الدخل من العمليات التشغيلية": 57.3,
+"مصاريف الفوائد - غير التشغيلية": -27.4,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 5.4,
+"عائد حصة من شركات زميلة": 8.7,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -13.3,
+"صافي الدخل قبل الضرائب": 44.0,
+"مخصص ضرائب الدخل": -10.3,
+"اجمالي الضرائب على الدخل": -10.3,
+"صافي الربح بعد الضرائب": 33.7,
+"حقوق الأقلية": -3.5,
+"صافى الربح": 30.2,
+"ربحية السهم الأساسية المعلنة": 0.26
+}
+},
+{
+"fiscal_year": "2019-01-01",
+"period_start": "2019-04-01",
+"period_end": "2019-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2019",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 1495.7,
+"cumulative_before_period": 705.6,
+"value": 790.1
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 117.6,
+"cumulative_before_period": 57.3,
+"value": 60.3
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 61.5,
+"cumulative_before_period": 30.2,
+"value": 31.3
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 790.1,
+"cumulative_to_period": 1495.7,
+"cumulative_before_period": 705.6
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 110.3,
+"cumulative_to_period": 214.6,
+"cumulative_before_period": 104.3
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 60.3,
+"cumulative_to_period": 117.6,
+"cumulative_before_period": 57.3
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 31.3,
+"cumulative_to_period": 61.5,
+"cumulative_before_period": 30.2
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.27,
+"cumulative_to_period": 0.53,
+"cumulative_before_period": 0.26
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//C405A9F5-3E7A-45F3-94D9-DDFC466CCFBC.pdf",
+"rows": {
+"الإيرادات": 790.1,
+"إجمالي الإيرادات": 790.1,
+"تكلفة الإيرادات": -679.8,
+"اجمالي تكلفة الايرادات": -679.8,
+"مجمل الربح": 110.3,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -39.9,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -39.9,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 1.7,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -38.2,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 72.1,
+"الإهلاك": -11.8,
+"الإهلاك/الإستهلاك": -11.8,
+"الدخل من العمليات التشغيلية": 60.3,
+"مصاريف الفوائد - غير التشغيلية": -26.9,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 2.8,
+"عائد حصة من شركات زميلة": 9.0,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -15.1,
+"صافي الدخل قبل الضرائب": 45.2,
+"مخصص ضرائب الدخل": -11.7,
+"اجمالي الضرائب على الدخل": -11.7,
+"صافي الربح بعد الضرائب": 33.5,
+"حقوق الأقلية": -2.2,
+"صافى الربح": 31.3,
+"ربحية السهم الأساسية المعلنة": 0.27
+}
+},
+{
+"fiscal_year": "2019-01-01",
+"period_start": "2019-07-01",
+"period_end": "2019-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2019",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2285.3,
+"cumulative_before_period": 1495.7,
+"value": 789.6
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 161.3,
+"cumulative_before_period": 117.6,
+"value": 43.7
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 93.7,
+"cumulative_before_period": 61.5,
+"value": 32.2
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 789.6,
+"cumulative_to_period": 2285.3,
+"cumulative_before_period": 1495.7
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 97.3,
+"cumulative_to_period": 311.9,
+"cumulative_before_period": 214.6
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 43.7,
+"cumulative_to_period": 161.3,
+"cumulative_before_period": 117.6
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 32.2,
+"cumulative_to_period": 93.7,
+"cumulative_before_period": 61.5
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.27,
+"cumulative_to_period": 0.8,
+"cumulative_before_period": 0.53
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//DE170149-EFBF-4EAB-B3A6-D58C45A785AF.pdf",
+"rows": {
+"الإيرادات": 789.6,
+"إجمالي الإيرادات": 789.6,
+"تكلفة الإيرادات": -692.3,
+"اجمالي تكلفة الايرادات": -692.3,
+"مجمل الربح": 97.3,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -44.7,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -44.7,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 4.7,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -40.0,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 57.3,
+"الإهلاك": -13.6,
+"الإهلاك/الإستهلاك": -13.6,
+"الدخل من العمليات التشغيلية": 43.7,
+"مصاريف الفوائد - غير التشغيلية": -17.6,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 3.7,
+"عائد حصة من شركات زميلة": 11.9,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -2.0,
+"صافي الدخل قبل الضرائب": 41.7,
+"مخصص ضرائب الدخل": -8.6,
+"اجمالي الضرائب على الدخل": -8.6,
+"صافي الربح بعد الضرائب": 33.1,
+"حقوق الأقلية": -0.9,
+"صافى الربح": 32.2,
+"ربحية السهم الأساسية المعلنة": 0.27
+}
+},
+{
+"fiscal_year": "2019-01-01",
+"period_start": "2019-10-01",
+"period_end": "2019-12-31",
+"quarter_label_mubasher": "4Q",
+"year_label_mubasher": "2019",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 3184.0,
+"cumulative_before_period": 2285.3,
+"value": 898.7
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 216.4,
+"cumulative_before_period": 161.3,
+"value": 55.1
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 121.3,
+"cumulative_before_period": 93.7,
+"value": 27.6
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 898.7,
+"cumulative_to_period": 3184.0,
+"cumulative_before_period": 2285.3
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 103.4,
+"cumulative_to_period": 415.3,
+"cumulative_before_period": 311.9
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 55.1,
+"cumulative_to_period": 216.4,
+"cumulative_before_period": 161.3
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 27.6,
+"cumulative_to_period": 121.3,
+"cumulative_before_period": 93.7
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.24,
+"cumulative_to_period": 1.04,
+"cumulative_before_period": 0.8
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//6F1D6A0F-92F6-4937-AAFF-958DCB77A723.pdf",
+"rows": {
+"الإيرادات": 898.7,
+"إجمالي الإيرادات": 898.7,
+"تكلفة الإيرادات": -795.3,
+"اجمالي تكلفة الايرادات": -795.3,
+"مجمل الربح": 103.4,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -39.9,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -39.9,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 5.0,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -34.9,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 68.5,
+"الإهلاك": -13.4,
+"الإهلاك/الإستهلاك": -13.4,
+"الدخل من العمليات التشغيلية": 55.1,
+"مصاريف الفوائد - غير التشغيلية": -26.6,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 13.3,
+"عائد حصة من شركات زميلة": -2.5,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -15.8,
+"صافي الدخل قبل الضرائب": 39.3,
+"مخصص ضرائب الدخل": -8.5,
+"اجمالي الضرائب على الدخل": -8.5,
+"صافي الربح بعد الضرائب": 30.8,
+"حقوق الأقلية": -3.2,
+"صافى الربح": 27.6,
+"ربحية السهم الأساسية المعلنة": 0.24
+}
+},
+{
+"fiscal_year": "2020-01-01",
+"period_start": "2020-01-01",
+"period_end": "2020-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2020",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 827.6,
+"cumulative_to_period": 827.6,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 103.9,
+"cumulative_to_period": 103.9,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 52.3,
+"cumulative_to_period": 52.3,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 25.0,
+"cumulative_to_period": 25.0,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.21,
+"cumulative_to_period": 0.21,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//1EA8D2D5-7D74-4BF5-B170-6C8A7BAFE43F.pdf",
+"rows": {
+"الإيرادات": 827.6,
+"إجمالي الإيرادات": 827.6,
+"تكلفة الإيرادات": -723.7,
+"اجمالي تكلفة الايرادات": -723.7,
+"مجمل الربح": 103.9,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -41.2,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -41.2,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 1.4,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -39.8,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 64.1,
+"الإهلاك": -11.8,
+"الإهلاك/الإستهلاك": -11.8,
+"الدخل من العمليات التشغيلية": 52.3,
+"مصاريف الفوائد - غير التشغيلية": -11.0,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 4.9,
+"عائد حصة من شركات زميلة": -11.6,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -17.7,
+"صافي الدخل قبل الضرائب": 34.6,
+"مخصص ضرائب الدخل": -9.7,
+"اجمالي الضرائب على الدخل": -9.7,
+"صافي الربح بعد الضرائب": 24.9,
+"حقوق الأقلية": 0.1,
+"صافى الربح": 25.0,
+"ربحية السهم الأساسية المعلنة": 0.21
+}
+},
+{
+"fiscal_year": "2020-01-01",
+"period_start": "2020-04-01",
+"period_end": "2020-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2020",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 1618.8,
+"cumulative_before_period": 827.6,
+"value": 791.2
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 76.1,
+"cumulative_before_period": 52.3,
+"value": 23.8
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 34.8,
+"cumulative_before_period": 25.0,
+"value": 9.8
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 791.2,
+"cumulative_to_period": 1618.8,
+"cumulative_before_period": 827.6
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 82.3,
+"cumulative_to_period": 186.2,
+"cumulative_before_period": 103.9
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 23.8,
+"cumulative_to_period": 76.1,
+"cumulative_before_period": 52.3
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 9.8,
+"cumulative_to_period": 34.8,
+"cumulative_before_period": 25.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.09,
+"cumulative_to_period": 0.3,
+"cumulative_before_period": 0.21
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//D1C136E7-C610-4F5A-8ED4-5E0613AE5FD7.pdf",
+"rows": {
+"الإيرادات": 791.2,
+"إجمالي الإيرادات": 791.2,
+"تكلفة الإيرادات": -708.9,
+"اجمالي تكلفة الايرادات": -708.9,
+"مجمل الربح": 82.3,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -47.5,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -47.5,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 0.4,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -47.1,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 35.2,
+"الإهلاك": -11.4,
+"الإهلاك/الإستهلاك": -11.4,
+"الدخل من العمليات التشغيلية": 23.8,
+"مصاريف الفوائد - غير التشغيلية": -2.8,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 6.9,
+"عائد حصة من شركات زميلة": -6.9,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -2.8,
+"صافي الدخل قبل الضرائب": 21.0,
+"مخصص ضرائب الدخل": -11.5,
+"اجمالي الضرائب على الدخل": -11.5,
+"صافي الربح بعد الضرائب": 9.5,
+"حقوق الأقلية": 0.3,
+"صافى الربح": 9.8,
+"ربحية السهم الأساسية المعلنة": 0.09
+}
+},
+{
+"fiscal_year": "2020-01-01",
+"period_start": "2020-07-01",
+"period_end": "2020-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2020",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2443.3,
+"cumulative_before_period": 1618.8,
+"value": 824.5
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 116.9,
+"cumulative_before_period": 76.1,
+"value": 40.8
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 65.0,
+"cumulative_before_period": 34.8,
+"value": 30.2
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 824.5,
+"cumulative_to_period": 2443.3,
+"cumulative_before_period": 1618.8
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 93.4,
+"cumulative_to_period": 279.6,
+"cumulative_before_period": 186.2
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 40.8,
+"cumulative_to_period": 116.9,
+"cumulative_before_period": 76.1
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 30.2,
+"cumulative_to_period": 65.0,
+"cumulative_before_period": 34.8
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.26,
+"cumulative_to_period": 0.56,
+"cumulative_before_period": 0.3
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//3FFFAD93-117C-410D-8D66-738519C8C604.pdf",
+"rows": {
+"الإيرادات": 824.5,
+"إجمالي الإيرادات": 824.5,
+"تكلفة الإيرادات": -731.1,
+"اجمالي تكلفة الايرادات": -731.1,
+"مجمل الربح": 93.4,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -44.8,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -44.8,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 2.6,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -42.2,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 51.2,
+"الإهلاك": -10.4,
+"الإهلاك/الإستهلاك": -10.4,
+"الدخل من العمليات التشغيلية": 40.8,
+"مصاريف الفوائد - غير التشغيلية": -8.2,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 0.5,
+"عائد حصة من شركات زميلة": 10.8,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 3.1,
+"صافي الدخل قبل الضرائب": 43.9,
+"مخصص ضرائب الدخل": -11.7,
+"اجمالي الضرائب على الدخل": -11.7,
+"صافي الربح بعد الضرائب": 32.2,
+"حقوق الأقلية": -2.0,
+"صافى الربح": 30.2,
+"ربحية السهم الأساسية المعلنة": 0.26
+}
+},
+{
+"fiscal_year": "2020-01-01",
+"period_start": "2020-10-01",
+"period_end": "2020-12-31",
+"quarter_label_mubasher": "4Q",
+"year_label_mubasher": "2020",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 3371.1,
+"cumulative_before_period": 2443.3,
+"value": 927.8
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 150.6,
+"cumulative_before_period": 116.9,
+"value": 33.7
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 90.9,
+"cumulative_before_period": 65.0,
+"value": 25.9
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 927.8,
+"cumulative_to_period": 3371.1,
+"cumulative_before_period": 2443.3
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 90.4,
+"cumulative_to_period": 370.0,
+"cumulative_before_period": 279.6
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 33.7,
+"cumulative_to_period": 150.6,
+"cumulative_before_period": 116.9
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 25.9,
+"cumulative_to_period": 90.9,
+"cumulative_before_period": 65.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.22,
+"cumulative_to_period": 0.78,
+"cumulative_before_period": 0.56
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//BD972A44-A6C3-4BEB-847D-CE5C8EA8F31E.pdf",
+"rows": {
+"الإيرادات": 927.8,
+"إجمالي الإيرادات": 927.8,
+"تكلفة الإيرادات": -837.4,
+"اجمالي تكلفة الايرادات": -837.4,
+"مجمل الربح": 90.4,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -52.9,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -52.9,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 9.8,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -43.1,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 47.3,
+"الإهلاك": -13.6,
+"الإهلاك/الإستهلاك": -13.6,
+"الدخل من العمليات التشغيلية": 33.7,
+"مصاريف الفوائد - غير التشغيلية": -9.1,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 9.0,
+"عائد حصة من شركات زميلة": 4.5,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 4.4,
+"صافي الدخل قبل الضرائب": 38.1,
+"مخصص ضرائب الدخل": -7.6,
+"اجمالي الضرائب على الدخل": -7.6,
+"صافي الربح بعد الضرائب": 30.5,
+"حقوق الأقلية": -4.6,
+"صافى الربح": 25.9,
+"ربحية السهم الأساسية المعلنة": 0.22
+}
+},
+{
+"fiscal_year": "2021-01-01",
+"period_start": "2021-01-01",
+"period_end": "2021-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2021",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 816.6,
+"cumulative_to_period": 816.6,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 93.7,
+"cumulative_to_period": 93.7,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 40.0,
+"cumulative_to_period": 40.0,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 23.9,
+"cumulative_to_period": 23.9,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.2,
+"cumulative_to_period": 0.2,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//8ACCAC47-EC41-47B4-BFBC-CA7DED88C207.pdf",
+"rows": {
+"الإيرادات": 816.6,
+"إجمالي الإيرادات": 816.6,
+"تكلفة الإيرادات": -722.9,
+"اجمالي تكلفة الايرادات": -722.9,
+"مجمل الربح": 93.7,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -45.6,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -45.6,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 2.9,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -42.7,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 51.0,
+"الإهلاك": -11.0,
+"الإهلاك/الإستهلاك": -11.0,
+"الدخل من العمليات التشغيلية": 40.0,
+"مصاريف الفوائد - غير التشغيلية": -6.6,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 5.7,
+"عائد حصة من شركات زميلة": 0.2,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -0.7,
+"صافي الدخل قبل الضرائب": 39.3,
+"مخصص ضرائب الدخل": -12.4,
+"اجمالي الضرائب على الدخل": -12.4,
+"صافي الربح بعد الضرائب": 26.9,
+"حقوق الأقلية": -3.0,
+"صافى الربح": 23.9,
+"ربحية السهم الأساسية المعلنة": 0.2
+}
+},
+{
+"fiscal_year": "2021-01-01",
+"period_start": "2021-04-01",
+"period_end": "2021-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2021",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 1685.0,
+"cumulative_before_period": 816.6,
+"value": 868.4
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 76.9,
+"cumulative_before_period": 40.0,
+"value": 36.9
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 47.7,
+"cumulative_before_period": 23.9,
+"value": 23.8
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 868.4,
+"cumulative_to_period": 1685.0,
+"cumulative_before_period": 816.6
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 94.3,
+"cumulative_to_period": 188.0,
+"cumulative_before_period": 93.7
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 36.9,
+"cumulative_to_period": 76.9,
+"cumulative_before_period": 40.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 23.8,
+"cumulative_to_period": 47.7,
+"cumulative_before_period": 23.9
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.21,
+"cumulative_to_period": 0.41,
+"cumulative_before_period": 0.2
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//2FBDE19E-B67C-46F0-96EB-AB3EEDD5B14F.pdf",
+"rows": {
+"الإيرادات": 868.4,
+"إجمالي الإيرادات": 868.4,
+"تكلفة الإيرادات": -774.1,
+"اجمالي تكلفة الايرادات": -774.1,
+"مجمل الربح": 94.3,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -46.9,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -46.9,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 2.0,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -44.9,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 49.4,
+"الإهلاك": -12.5,
+"الإهلاك/الإستهلاك": -12.5,
+"الدخل من العمليات التشغيلية": 36.9,
+"مصاريف الفوائد - غير التشغيلية": -4.9,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 0.7,
+"عائد حصة من شركات زميلة": 3.7,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -0.5,
+"صافي الدخل قبل الضرائب": 36.4,
+"مخصص ضرائب الدخل": -9.9,
+"اجمالي الضرائب على الدخل": -9.9,
+"صافي الربح بعد الضرائب": 26.5,
+"حقوق الأقلية": -2.7,
+"صافى الربح": 23.8,
+"ربحية السهم الأساسية المعلنة": 0.21
+}
+},
+{
+"fiscal_year": "2021-01-01",
+"period_start": "2021-07-01",
+"period_end": "2021-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2021",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2542.7,
+"cumulative_before_period": 1685.0,
+"value": 857.7
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 110.8,
+"cumulative_before_period": 76.9,
+"value": 33.9
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 76.1,
+"cumulative_before_period": 47.7,
+"value": 28.4
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 857.7,
+"cumulative_to_period": 2542.7,
+"cumulative_before_period": 1685.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 89.8,
+"cumulative_to_period": 277.8,
+"cumulative_before_period": 188.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 33.9,
+"cumulative_to_period": 110.8,
+"cumulative_before_period": 76.9
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 28.4,
+"cumulative_to_period": 76.1,
+"cumulative_before_period": 47.7
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.24,
+"cumulative_to_period": 0.65,
+"cumulative_before_period": 0.41
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//1F63AA64-4F23-4677-8D67-89A2EEEC94BF.pdf",
+"rows": {
+"الإيرادات": 857.7,
+"إجمالي الإيرادات": 857.7,
+"تكلفة الإيرادات": -767.9,
+"اجمالي تكلفة الايرادات": -767.9,
+"مجمل الربح": 89.8,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -45.7,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -45.7,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 1.7,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -44.0,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 45.8,
+"الإهلاك": -11.9,
+"الإهلاك/الإستهلاك": -11.9,
+"الدخل من العمليات التشغيلية": 33.9,
+"مصاريف الفوائد - غير التشغيلية": -6.6,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 2.6,
+"عائد حصة من شركات زميلة": 9.7,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 5.7,
+"صافي الدخل قبل الضرائب": 39.6,
+"مخصص ضرائب الدخل": -8.8,
+"اجمالي الضرائب على الدخل": -8.8,
+"صافي الربح بعد الضرائب": 30.8,
+"حقوق الأقلية": -2.4,
+"صافى الربح": 28.4,
+"ربحية السهم الأساسية المعلنة": 0.24
+}
+},
+{
+"fiscal_year": "2021-01-01",
+"period_start": "2021-10-01",
+"period_end": "2021-12-31",
+"quarter_label_mubasher": "4Q",
+"year_label_mubasher": "2021",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 3542.9,
+"cumulative_before_period": 2542.7,
+"value": 1000.2
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 156.3,
+"cumulative_before_period": 110.8,
+"value": 45.5
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 113.4,
+"cumulative_before_period": 76.1,
+"value": 37.3
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 1000.2,
+"cumulative_to_period": 3542.9,
+"cumulative_before_period": 2542.7
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 116.7,
+"cumulative_to_period": 394.5,
+"cumulative_before_period": 277.8
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 45.5,
+"cumulative_to_period": 156.3,
+"cumulative_before_period": 110.8
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 37.3,
+"cumulative_to_period": 113.4,
+"cumulative_before_period": 76.1
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.32,
+"cumulative_to_period": 0.97,
+"cumulative_before_period": 0.65
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//A74A42BB-351B-4B86-A88B-CC84CA914E36.pdf",
+"rows": {
+"الإيرادات": 1000.2,
+"إجمالي الإيرادات": 1000.2,
+"تكلفة الإيرادات": -883.5,
+"اجمالي تكلفة الايرادات": -883.5,
+"مجمل الربح": 116.7,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -54.2,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -54.2,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": -4.3,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -58.5,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 58.2,
+"الإهلاك": -12.7,
+"الإهلاك/الإستهلاك": -12.7,
+"الدخل من العمليات التشغيلية": 45.5,
+"مصاريف الفوائد - غير التشغيلية": -9.8,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 2.6,
+"عائد حصة من شركات زميلة": 14.2,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 7.0,
+"صافي الدخل قبل الضرائب": 52.5,
+"مخصص ضرائب الدخل": -11.4,
+"اجمالي الضرائب على الدخل": -11.4,
+"صافي الربح بعد الضرائب": 41.1,
+"حقوق الأقلية": -3.8,
+"صافى الربح": 37.3,
+"ربحية السهم الأساسية المعلنة": 0.32
+}
+},
+{
+"fiscal_year": "2022-01-01",
+"period_start": "2022-01-01",
+"period_end": "2022-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2022",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 979.7,
+"cumulative_to_period": 979.7,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 104.4,
+"cumulative_to_period": 104.4,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 37.4,
+"cumulative_to_period": 37.4,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 13.1,
+"cumulative_to_period": 13.1,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.11,
+"cumulative_to_period": 0.11,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//A5A8FE9C-1CC4-414C-808B-90F83A11D1C0.pdf",
+"rows": {
+"الإيرادات": 979.7,
+"إجمالي الإيرادات": 979.7,
+"تكلفة الإيرادات": -875.3,
+"اجمالي تكلفة الايرادات": -875.3,
+"مجمل الربح": 104.4,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -55.8,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -55.8,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 1.7,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -54.1,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 50.3,
+"الإهلاك": -12.9,
+"الإهلاك/الإستهلاك": -12.9,
+"الدخل من العمليات التشغيلية": 37.4,
+"مصاريف الفوائد - غير التشغيلية": -26.7,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 23.2,
+"عائد حصة من شركات زميلة": -6.0,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -9.5,
+"صافي الدخل قبل الضرائب": 27.9,
+"مخصص ضرائب الدخل": -12.6,
+"اجمالي الضرائب على الدخل": -12.6,
+"صافي الربح بعد الضرائب": 15.3,
+"حقوق الأقلية": -2.2,
+"صافى الربح": 13.1,
+"ربحية السهم الأساسية المعلنة": 0.11
+}
+},
+{
+"fiscal_year": "2022-01-01",
+"period_start": "2022-04-01",
+"period_end": "2022-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2022",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 1685.0,
+"cumulative_before_period": 979.7,
+"value": 705.3
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 76.9,
+"cumulative_before_period": 37.4,
+"value": 39.5
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 47.7,
+"cumulative_before_period": 13.1,
+"value": 34.6
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 705.3,
+"cumulative_to_period": 1685.0,
+"cumulative_before_period": 979.7
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 83.8,
+"cumulative_to_period": 188.2,
+"cumulative_before_period": 104.4
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 39.5,
+"cumulative_to_period": 76.9,
+"cumulative_before_period": 37.4
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 34.6,
+"cumulative_to_period": 47.7,
+"cumulative_before_period": 13.1
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.3,
+"cumulative_to_period": 0.41,
+"cumulative_before_period": 0.11
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//8CF9B984-CCA0-408C-9210-D2FFBBBE50FA.pdf",
+"rows": {
+"الإيرادات": 705.3,
+"إجمالي الإيرادات": 705.3,
+"تكلفة الإيرادات": -621.5,
+"اجمالي تكلفة الايرادات": -621.5,
+"مجمل الربح": 83.8,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -36.7,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -36.7,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 3.2,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -33.5,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 50.3,
+"الإهلاك": -10.8,
+"الإهلاك/الإستهلاك": -10.8,
+"الدخل من العمليات التشغيلية": 39.5,
+"مصاريف الفوائد - غير التشغيلية": 15.2,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": -16.8,
+"عائد حصة من شركات زميلة": 9.9,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 8.3,
+"صافي الدخل قبل الضرائب": 47.8,
+"مخصص ضرائب الدخل": -9.7,
+"اجمالي الضرائب على الدخل": -9.7,
+"صافي الربح بعد الضرائب": 38.1,
+"حقوق الأقلية": -3.5,
+"صافى الربح": 34.6,
+"ربحية السهم الأساسية المعلنة": 0.3
+}
+},
+{
+"fiscal_year": "2022-01-01",
+"period_start": "2022-07-01",
+"period_end": "2022-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2022",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2542.7,
+"cumulative_before_period": 1685.0,
+"value": 857.7
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 110.8,
+"cumulative_before_period": 76.9,
+"value": 33.9
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 76.1,
+"cumulative_before_period": 47.7,
+"value": 28.4
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 857.7,
+"cumulative_to_period": 2542.7,
+"cumulative_before_period": 1685.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 89.1,
+"cumulative_to_period": 277.3,
+"cumulative_before_period": 188.2
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 33.9,
+"cumulative_to_period": 110.8,
+"cumulative_before_period": 76.9
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 28.4,
+"cumulative_to_period": 76.1,
+"cumulative_before_period": 47.7
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.24,
+"cumulative_to_period": 0.65,
+"cumulative_before_period": 0.41
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//28C7D371-979D-4EF6-8B67-BA02CF2A7241.pdf",
+"rows": {
+"الإيرادات": 857.7,
+"إجمالي الإيرادات": 857.7,
+"تكلفة الإيرادات": -768.6,
+"اجمالي تكلفة الايرادات": -768.6,
+"مجمل الربح": 89.1,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -45.7,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -45.7,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 1.7,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -44.0,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 45.1,
+"الإهلاك": -11.2,
+"الإهلاك/الإستهلاك": -11.2,
+"الدخل من العمليات التشغيلية": 33.9,
+"مصاريف الفوائد - غير التشغيلية": -6.6,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 2.6,
+"عائد حصة من شركات زميلة": 9.7,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 5.7,
+"صافي الدخل قبل الضرائب": 39.6,
+"مخصص ضرائب الدخل": -8.8,
+"اجمالي الضرائب على الدخل": -8.8,
+"صافي الربح بعد الضرائب": 30.8,
+"حقوق الأقلية": -2.4,
+"صافى الربح": 28.4,
+"ربحية السهم الأساسية المعلنة": 0.24
+}
+},
+{
+"fiscal_year": "2022-01-01",
+"period_start": "2022-10-01",
+"period_end": "2022-12-31",
+"quarter_label_mubasher": "4Q",
+"year_label_mubasher": "2022",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 4177.3,
+"cumulative_before_period": 2542.7,
+"value": 1634.6
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 154.7,
+"cumulative_before_period": 110.8,
+"value": 43.9
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 113.5,
+"cumulative_before_period": 76.1,
+"value": 37.4
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 1634.6,
+"cumulative_to_period": 4177.3,
+"cumulative_before_period": 2542.7
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 115.2,
+"cumulative_to_period": 392.5,
+"cumulative_before_period": 277.3
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 43.9,
+"cumulative_to_period": 154.7,
+"cumulative_before_period": 110.8
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 37.4,
+"cumulative_to_period": 113.5,
+"cumulative_before_period": 76.1
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.32,
+"cumulative_to_period": 0.97,
+"cumulative_before_period": 0.65
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//FA19DE9D-7D11-4658-B798-66ECE8DFA55B.pdf",
+"rows": {
+"الإيرادات": 1634.6,
+"إجمالي الإيرادات": 1634.6,
+"تكلفة الإيرادات": -1519.4,
+"اجمالي تكلفة الايرادات": -1519.4,
+"مجمل الربح": 115.2,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -59.1,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -59.1,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": -1.5,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -60.6,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 54.6,
+"الإهلاك": -10.7,
+"الإهلاك/الإستهلاك": -10.7,
+"الدخل من العمليات التشغيلية": 43.9,
+"مصاريف الفوائد - غير التشغيلية": -76.8,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 67.9,
+"عائد حصة من شركات زميلة": 21.6,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 12.7,
+"صافي الدخل قبل الضرائب": 56.6,
+"مخصص ضرائب الدخل": -6.5,
+"اجمالي الضرائب على الدخل": -6.5,
+"صافي الربح بعد الضرائب": 50.1,
+"حقوق الأقلية": -12.7,
+"صافى الربح": 37.4,
+"ربحية السهم الأساسية المعلنة": 0.32
+}
+},
+{
+"fiscal_year": "2023-01-01",
+"period_start": "2023-01-01",
+"period_end": "2023-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2023",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 804.9,
+"cumulative_to_period": 804.9,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 77.8,
+"cumulative_to_period": 77.8,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 27.0,
+"cumulative_to_period": 27.0,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 36.1,
+"cumulative_to_period": 36.1,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.31,
+"cumulative_to_period": 0.31,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//06F21AC2-72D9-4CB7-A367-9E3F4A0FC096.pdf",
+"rows": {
+"الإيرادات": 804.9,
+"إجمالي الإيرادات": 804.9,
+"تكلفة الإيرادات": -727.1,
+"اجمالي تكلفة الايرادات": -727.1,
+"مجمل الربح": 77.8,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -41.9,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -41.9,
+"مصاريف تشغيلية أخرى": -0.5,
+"ارباح تشغيلية أخرى": null,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -42.4,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 35.4,
+"الإهلاك": -8.4,
+"الإهلاك/الإستهلاك": -8.4,
+"الدخل من العمليات التشغيلية": 27.0,
+"مصاريف الفوائد - غير التشغيلية": -15.6,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 36.2,
+"عائد حصة من شركات زميلة": 2.7,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 23.3,
+"صافي الدخل قبل الضرائب": 50.3,
+"مخصص ضرائب الدخل": -10.2,
+"اجمالي الضرائب على الدخل": -10.2,
+"صافي الربح بعد الضرائب": 40.1,
+"حقوق الأقلية": -4.0,
+"صافى الربح": 36.1,
+"ربحية السهم الأساسية المعلنة": 0.31
+}
+},
+{
+"fiscal_year": "2023-01-01",
+"period_start": "2023-04-01",
+"period_end": "2023-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2023",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 1563.5,
+"cumulative_before_period": 804.9,
+"value": 758.6
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 135.7,
+"cumulative_before_period": 27.0,
+"value": 108.7
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 98.7,
+"cumulative_before_period": 36.1,
+"value": 62.6
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 758.6,
+"cumulative_to_period": 1563.5,
+"cumulative_before_period": 804.9
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 63.5,
+"cumulative_to_period": 141.3,
+"cumulative_before_period": 77.8
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 108.7,
+"cumulative_to_period": 135.7,
+"cumulative_before_period": 27.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 62.6,
+"cumulative_to_period": 98.7,
+"cumulative_before_period": 36.1
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.54,
+"cumulative_to_period": 0.85,
+"cumulative_before_period": 0.31
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//445488F0-BE72-4DC7-83DD-5D82DEE191D0.pdf",
+"rows": {
+"الإيرادات": 758.6,
+"إجمالي الإيرادات": 758.6,
+"تكلفة الإيرادات": -695.1,
+"اجمالي تكلفة الايرادات": -695.1,
+"مجمل الربح": 63.5,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -62.3,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -62.3,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 113.6,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": 51.8,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 115.3,
+"الإهلاك": -6.6,
+"الإهلاك/الإستهلاك": -6.6,
+"الدخل من العمليات التشغيلية": 108.7,
+"مصاريف الفوائد - غير التشغيلية": -29.9,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 34.5,
+"عائد حصة من شركات زميلة": 7.3,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 11.9,
+"صافي الدخل قبل الضرائب": 120.6,
+"مخصص ضرائب الدخل": -27.8,
+"اجمالي الضرائب على الدخل": -27.8,
+"صافي الربح بعد الضرائب": 92.8,
+"حقوق الأقلية": -30.2,
+"صافى الربح": 62.6,
+"ربحية السهم الأساسية المعلنة": 0.54
+}
+},
+{
+"fiscal_year": "2023-01-01",
+"period_start": "2023-07-01",
+"period_end": "2023-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2023",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2365.2,
+"cumulative_before_period": 1563.5,
+"value": 801.7
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 162.0,
+"cumulative_before_period": 135.7,
+"value": 26.3
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 114.8,
+"cumulative_before_period": 98.7,
+"value": 16.1
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 801.7,
+"cumulative_to_period": 2365.2,
+"cumulative_before_period": 1563.5
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 75.7,
+"cumulative_to_period": 217.0,
+"cumulative_before_period": 141.3
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 26.3,
+"cumulative_to_period": 162.0,
+"cumulative_before_period": 135.7
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 16.1,
+"cumulative_to_period": 114.8,
+"cumulative_before_period": 98.7
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.16,
+"cumulative_to_period": 1.01,
+"cumulative_before_period": 0.85
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//1E77CFD4-308B-454E-8529-2C6E516F39D5.pdf",
+"rows": {
+"الإيرادات": 801.7,
+"إجمالي الإيرادات": 801.7,
+"تكلفة الإيرادات": -726.0,
+"اجمالي تكلفة الايرادات": -726.0,
+"مجمل الربح": 75.7,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -43.8,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -43.8,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 1.2,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -42.6,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 33.1,
+"الإهلاك": -6.8,
+"الإهلاك/الإستهلاك": -6.8,
+"الدخل من العمليات التشغيلية": 26.3,
+"مصاريف الفوائد - غير التشغيلية": 8.2,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": -18.3,
+"عائد حصة من شركات زميلة": 4.4,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -5.7,
+"صافي الدخل قبل الضرائب": 20.6,
+"مخصص ضرائب الدخل": -2.7,
+"اجمالي الضرائب على الدخل": -2.7,
+"صافي الربح بعد الضرائب": 17.9,
+"حقوق الأقلية": -1.8,
+"صافى الربح": 16.1,
+"ربحية السهم الأساسية المعلنة": 0.16
+}
+},
+{
+"fiscal_year": "2023-01-01",
+"period_start": "2023-10-01",
+"period_end": "2023-12-31",
+"quarter_label_mubasher": "4Q",
+"year_label_mubasher": "2023",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 3367.5,
+"cumulative_before_period": 2365.2,
+"value": 1002.3
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 202.2,
+"cumulative_before_period": 162.0,
+"value": 40.2
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 158.6,
+"cumulative_before_period": 114.8,
+"value": 43.8
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 1002.3,
+"cumulative_to_period": 3367.5,
+"cumulative_before_period": 2365.2
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 81.2,
+"cumulative_to_period": 298.2,
+"cumulative_before_period": 217.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 40.2,
+"cumulative_to_period": 202.2,
+"cumulative_before_period": 162.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 43.8,
+"cumulative_to_period": 158.6,
+"cumulative_before_period": 114.8
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.39,
+"cumulative_to_period": 1.4,
+"cumulative_before_period": 1.01
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//C1981DB3-D31E-4D84-B87D-9BE2F1B91AAF.pdf",
+"rows": {
+"الإيرادات": 1002.3,
+"إجمالي الإيرادات": 1002.3,
+"تكلفة الإيرادات": -921.1,
+"اجمالي تكلفة الايرادات": -921.1,
+"مجمل الربح": 81.2,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -47.6,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -47.6,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 15.2,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -32.4,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 48.8,
+"الإهلاك": -8.6,
+"الإهلاك/الإستهلاك": -8.6,
+"الدخل من العمليات التشغيلية": 40.2,
+"مصاريف الفوائد - غير التشغيلية": -15.9,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 6.3,
+"عائد حصة من شركات زميلة": 6.3,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -3.3,
+"صافي الدخل قبل الضرائب": 36.9,
+"مخصص ضرائب الدخل": 7.4,
+"اجمالي الضرائب على الدخل": 7.4,
+"صافي الربح بعد الضرائب": 44.3,
+"حقوق الأقلية": -0.5,
+"صافى الربح": 43.8,
+"ربحية السهم الأساسية المعلنة": 0.39
+}
+},
+{
+"fiscal_year": "2024-01-01",
+"period_start": "2024-01-01",
+"period_end": "2024-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2024",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 766.3,
+"cumulative_to_period": 766.3,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 74.9,
+"cumulative_to_period": 74.9,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 22.9,
+"cumulative_to_period": 22.9,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 46.1,
+"cumulative_to_period": 46.1,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.42,
+"cumulative_to_period": 0.42,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//A21BA41B-B70A-4B78-A130-C86E713D0CA9.pdf",
+"rows": {
+"الإيرادات": 766.3,
+"إجمالي الإيرادات": 766.3,
+"تكلفة الإيرادات": -691.4,
+"اجمالي تكلفة الايرادات": -691.4,
+"مجمل الربح": 74.9,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -46.3,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -46.3,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 1.7,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -44.6,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 30.3,
+"الإهلاك": -7.4,
+"الإهلاك/الإستهلاك": -7.4,
+"الدخل من العمليات التشغيلية": 22.9,
+"مصاريف الفوائد - غير التشغيلية": -39.1,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 84.9,
+"عائد حصة من شركات زميلة": 2.7,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 48.5,
+"صافي الدخل قبل الضرائب": 71.4,
+"مخصص ضرائب الدخل": -21.6,
+"اجمالي الضرائب على الدخل": -21.6,
+"صافي الربح بعد الضرائب": 49.8,
+"حقوق الأقلية": -3.7,
+"صافى الربح": 46.1,
+"ربحية السهم الأساسية المعلنة": 0.42
+}
+},
+{
+"fiscal_year": "2024-01-01",
+"period_start": "2024-04-01",
+"period_end": "2024-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2024",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 1477.4,
+"cumulative_before_period": 766.3,
+"value": 711.1
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 53.8,
+"cumulative_before_period": 22.9,
+"value": 30.9
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 65.4,
+"cumulative_before_period": 46.1,
+"value": 19.3
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 711.1,
+"cumulative_to_period": 1477.4,
+"cumulative_before_period": 766.3
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 80.4,
+"cumulative_to_period": 155.3,
+"cumulative_before_period": 74.9
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 30.9,
+"cumulative_to_period": 53.8,
+"cumulative_before_period": 22.9
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 19.3,
+"cumulative_to_period": 65.4,
+"cumulative_before_period": 46.1
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.17,
+"cumulative_to_period": 0.59,
+"cumulative_before_period": 0.42
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//A4CE8C69-3C1C-486D-B5E8-FEB8A9BBF0C3.pdf",
+"rows": {
+"الإيرادات": 711.1,
+"إجمالي الإيرادات": 711.1,
+"تكلفة الإيرادات": -630.7,
+"اجمالي تكلفة الايرادات": -630.7,
+"مجمل الربح": 80.4,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -47.1,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -47.1,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 4.4,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -42.7,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 37.7,
+"الإهلاك": -6.8,
+"الإهلاك/الإستهلاك": -6.8,
+"الدخل من العمليات التشغيلية": 30.9,
+"مصاريف الفوائد - غير التشغيلية": -17.9,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 6.8,
+"عائد حصة من شركات زميلة": 9.1,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -2.0,
+"صافي الدخل قبل الضرائب": 28.9,
+"مخصص ضرائب الدخل": -8.0,
+"اجمالي الضرائب على الدخل": -8.0,
+"صافي الربح بعد الضرائب": 20.9,
+"حقوق الأقلية": -1.6,
+"صافى الربح": 19.3,
+"ربحية السهم الأساسية المعلنة": 0.17
+}
+},
+{
+"fiscal_year": "2024-01-01",
+"period_start": "2024-10-01",
+"period_end": "2024-12-31",
+"quarter_label_mubasher": "4Q",
+"year_label_mubasher": "2024",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 4732.3,
+"cumulative_before_period": 1477.4,
+"value": 3254.9
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 173.9,
+"cumulative_before_period": 53.8,
+"value": 120.1
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 183.4,
+"cumulative_before_period": 65.4,
+"value": 118.0
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 3254.9,
+"cumulative_to_period": 4732.3,
+"cumulative_before_period": 1477.4
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 334.3,
+"cumulative_to_period": 489.6,
+"cumulative_before_period": 155.3
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 120.1,
+"cumulative_to_period": 173.9,
+"cumulative_before_period": 53.8
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 118.0,
+"cumulative_to_period": 183.4,
+"cumulative_before_period": 65.4
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 1.07,
+"cumulative_to_period": 1.66,
+"cumulative_before_period": 0.59
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//6AB52D4D-1688-4962-A419-574FD5E564D7.pdf",
+"rows": {
+"الإيرادات": 3254.9,
+"إجمالي الإيرادات": 3254.9,
+"تكلفة الإيرادات": -2920.6,
+"اجمالي تكلفة الايرادات": -2920.6,
+"مجمل الربح": 334.3,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -197.8,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -197.8,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 15.0,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -182.8,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 151.5,
+"الإهلاك": -31.4,
+"الإهلاك/الإستهلاك": -31.4,
+"الدخل من العمليات التشغيلية": 120.1,
+"مصاريف الفوائد - غير التشغيلية": -110.9,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 128.7,
+"عائد حصة من شركات زميلة": 30.0,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 47.8,
+"صافي الدخل قبل الضرائب": 167.9,
+"مخصص ضرائب الدخل": -34.1,
+"اجمالي الضرائب على الدخل": -34.1,
+"صافي الربح بعد الضرائب": 133.8,
+"حقوق الأقلية": -15.8,
+"صافى الربح": 118.0,
+"ربحية السهم الأساسية المعلنة": 1.07
+}
+},
+{
+"fiscal_year": "2025-01-01",
+"period_start": "2025-01-01",
+"period_end": "2025-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2025",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 847.6,
+"cumulative_to_period": 847.6,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 100.3,
+"cumulative_to_period": 100.3,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 45.6,
+"cumulative_to_period": 45.6,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 25.1,
+"cumulative_to_period": 25.1,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.23,
+"cumulative_to_period": 0.23,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//764C9B51-4CAE-4899-A0A4-3C6AB6D4FFD9.pdf",
+"rows": {
+"الإيرادات": 847.6,
+"إجمالي الإيرادات": 847.6,
+"تكلفة الإيرادات": -747.3,
+"اجمالي تكلفة الايرادات": -747.3,
+"مجمل الربح": 100.3,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -49.0,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -49.0,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 2.8,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -46.2,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 54.1,
+"الإهلاك": -8.5,
+"الإهلاك/الإستهلاك": -8.5,
+"الدخل من العمليات التشغيلية": 45.6,
+"مصاريف الفوائد - غير التشغيلية": -25.8,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 6.4,
+"عائد حصة من شركات زميلة": 8.0,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -11.4,
+"صافي الدخل قبل الضرائب": 34.2,
+"مخصص ضرائب الدخل": -7.1,
+"اجمالي الضرائب على الدخل": -7.1,
+"صافي الربح بعد الضرائب": 27.1,
+"حقوق الأقلية": -2.0,
+"صافى الربح": 25.1,
+"ربحية السهم الأساسية المعلنة": 0.23
+}
+},
+{
+"fiscal_year": "2025-01-01",
+"period_start": "2025-04-01",
+"period_end": "2025-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2025",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 1955.9,
+"cumulative_before_period": 847.6,
+"value": 1108.3
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 123.1,
+"cumulative_before_period": 45.6,
+"value": 77.5
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 82.7,
+"cumulative_before_period": 25.1,
+"value": 57.6
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 1108.3,
+"cumulative_to_period": 1955.9,
+"cumulative_before_period": 847.6
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 118.6,
+"cumulative_to_period": 218.9,
+"cumulative_before_period": 100.3
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 77.5,
+"cumulative_to_period": 123.1,
+"cumulative_before_period": 45.6
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 57.6,
+"cumulative_to_period": 82.7,
+"cumulative_before_period": 25.1
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.52,
+"cumulative_to_period": 0.75,
+"cumulative_before_period": 0.23
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//468F16BA-731F-4B09-AEAF-7CCC8EF3F08C.pdf",
+"rows": {
+"الإيرادات": 1108.3,
+"إجمالي الإيرادات": 1108.3,
+"تكلفة الإيرادات": -989.7,
+"اجمالي تكلفة الايرادات": -989.7,
+"مجمل الربح": 118.6,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -36.1,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -36.1,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 2.8,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -33.3,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 85.3,
+"الإهلاك": -7.8,
+"الإهلاك/الإستهلاك": -7.8,
+"الدخل من العمليات التشغيلية": 77.5,
+"مصاريف الفوائد - غير التشغيلية": -27.0,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 8.8,
+"عائد حصة من شركات زميلة": 14.6,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -3.6,
+"صافي الدخل قبل الضرائب": 73.9,
+"مخصص ضرائب الدخل": -11.7,
+"اجمالي الضرائب على الدخل": -11.7,
+"صافي الربح بعد الضرائب": 62.2,
+"حقوق الأقلية": -4.6,
+"صافى الربح": 57.6,
+"ربحية السهم الأساسية المعلنة": 0.52
+}
+},
+{
+"fiscal_year": "2025-01-01",
+"period_start": "2025-07-01",
+"period_end": "2025-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2025",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2319.9,
+"cumulative_before_period": 1955.9,
+"value": 364.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 89.4,
+"cumulative_before_period": 123.1,
+"value": -33.7
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 87.0,
+"cumulative_before_period": 82.7,
+"value": 4.3
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 364.0,
+"cumulative_to_period": 2319.9,
+"cumulative_before_period": 1955.9
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 21.3,
+"cumulative_to_period": 240.2,
+"cumulative_before_period": 218.9
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": -33.7,
+"cumulative_to_period": 89.4,
+"cumulative_before_period": 123.1
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 4.3,
+"cumulative_to_period": 87.0,
+"cumulative_before_period": 82.7
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.04,
+"cumulative_to_period": 0.79,
+"cumulative_before_period": 0.75
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//4FE56209-AD0A-4F7C-A28B-EF8594DBC7E3.pdf",
+"rows": {
+"الإيرادات": 364.0,
+"إجمالي الإيرادات": 364.0,
+"تكلفة الإيرادات": -342.7,
+"اجمالي تكلفة الايرادات": -342.7,
+"مجمل الربح": 21.3,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -54.2,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -54.2,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 8.3,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -45.9,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": -24.6,
+"الإهلاك": -9.1,
+"الإهلاك/الإستهلاك": -9.1,
+"الدخل من العمليات التشغيلية": -33.7,
+"مصاريف الفوائد - غير التشغيلية": -48.6,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 110.4,
+"عائد حصة من شركات زميلة": -4.3,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 57.5,
+"صافي الدخل قبل الضرائب": 23.8,
+"مخصص ضرائب الدخل": -17.1,
+"اجمالي الضرائب على الدخل": -17.1,
+"صافي الربح بعد الضرائب": 6.7,
+"حقوق الأقلية": -2.4,
+"صافى الربح": 4.3,
+"ربحية السهم الأساسية المعلنة": 0.04
+}
+},
+{
+"fiscal_year": "2025-01-01",
+"period_start": "2025-10-01",
+"period_end": "2025-12-31",
+"quarter_label_mubasher": "4Q",
+"year_label_mubasher": "2025",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 5049.8,
+"cumulative_before_period": 2319.9,
+"value": 2729.9
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 272.2,
+"cumulative_before_period": 89.4,
+"value": 182.8
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 193.8,
+"cumulative_before_period": 87.0,
+"value": 106.8
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 2729.9,
+"cumulative_to_period": 5049.8,
+"cumulative_before_period": 2319.9
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 254.1,
+"cumulative_to_period": 494.3,
+"cumulative_before_period": 240.2
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 182.8,
+"cumulative_to_period": 272.2,
+"cumulative_before_period": 89.4
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 106.8,
+"cumulative_to_period": 193.8,
+"cumulative_before_period": 87.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.98,
+"cumulative_to_period": 1.77,
+"cumulative_before_period": 0.79
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//57FE6D5D-0E06-4DBE-84D1-96E675DF7F2C.pdf",
+"rows": {
+"الإيرادات": 2729.9,
+"إجمالي الإيرادات": 2729.9,
+"تكلفة الإيرادات": -2475.8,
+"اجمالي تكلفة الايرادات": -2475.8,
+"مجمل الربح": 254.1,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -66.3,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -66.3,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 2.4,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -63.9,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 190.2,
+"الإهلاك": -7.4,
+"الإهلاك/الإستهلاك": -7.4,
+"الدخل من العمليات التشغيلية": 182.8,
+"مصاريف الفوائد - غير التشغيلية": -19.5,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": -88.8,
+"عائد حصة من شركات زميلة": 20.9,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -87.4,
+"صافي الدخل قبل الضرائب": 95.4,
+"مخصص ضرائب الدخل": 14.3,
+"اجمالي الضرائب على الدخل": 14.3,
+"صافي الربح بعد الضرائب": 109.7,
+"حقوق الأقلية": -2.9,
+"صافى الربح": 106.8,
+"ربحية السهم الأساسية المعلنة": 0.98
+}
+},
+{
+"fiscal_year": "2026-01-01",
+"period_start": "2026-01-01",
+"period_end": "2026-03-31",
+"quarter_label_mubasher": "1Q",
+"year_label_mubasher": "2026",
+"months": 3,
+"status": "reported",
+"derivation": null,
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 1468.4,
+"cumulative_to_period": 1468.4,
+"cumulative_before_period": 0.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 157.4,
+"cumulative_to_period": 157.4,
+"cumulative_before_period": 0.0
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 98.1,
+"cumulative_to_period": 98.1,
+"cumulative_before_period": 0.0
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 53.4,
+"cumulative_to_period": 53.4,
+"cumulative_before_period": 0.0
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.48,
+"cumulative_to_period": 0.48,
+"cumulative_before_period": 0.0
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//24149D76-31C6-471F-AA74-F408A4C93583.pdf",
+"rows": {
+"الإيرادات": 1468.4,
+"إجمالي الإيرادات": 1468.4,
+"تكلفة الإيرادات": -1311.0,
+"اجمالي تكلفة الايرادات": -1311.0,
+"مجمل الربح": 157.4,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -53.9,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -53.9,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 4.8,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -49.1,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 108.3,
+"الإهلاك": -10.2,
+"الإهلاك/الإستهلاك": -10.2,
+"الدخل من العمليات التشغيلية": 98.1,
+"مصاريف الفوائد - غير التشغيلية": -66.7,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 53.2,
+"عائد حصة من شركات زميلة": 0.6,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -12.9,
+"صافي الدخل قبل الضرائب": 85.2,
+"مخصص ضرائب الدخل": -27.2,
+"اجمالي الضرائب على الدخل": -27.2,
+"صافي الربح بعد الضرائب": 58.0,
+"حقوق الأقلية": -4.6,
+"صافى الربح": 53.4,
+"ربحية السهم الأساسية المعلنة": 0.48
+}
+},
+{
+"fiscal_year": "2026-01-01",
+"period_start": "2026-04-01",
+"period_end": "2026-06-30",
+"quarter_label_mubasher": "2Q",
+"year_label_mubasher": "2026",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 2978.0,
+"cumulative_before_period": 1468.4,
+"value": 1509.6
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 179.5,
+"cumulative_before_period": 98.1,
+"value": 81.4
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 115.3,
+"cumulative_before_period": 53.4,
+"value": 61.9
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 1509.6,
+"cumulative_to_period": 2978.0,
+"cumulative_before_period": 1468.4
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 153.5,
+"cumulative_to_period": 310.9,
+"cumulative_before_period": 157.4
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 81.4,
+"cumulative_to_period": 179.5,
+"cumulative_before_period": 98.1
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 61.9,
+"cumulative_to_period": 115.3,
+"cumulative_before_period": 53.4
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.57,
+"cumulative_to_period": 1.05,
+"cumulative_before_period": 0.48
+}
+},
+"disclosure_pdf": "https://ir.feedgfm.com/filecontent//CD2ACF3D-7462-46E5-8C76-6A399C7470E2.pdf",
+"rows": {
+"الإيرادات": 1509.6,
+"إجمالي الإيرادات": 1509.6,
+"تكلفة الإيرادات": -1356.1,
+"اجمالي تكلفة الايرادات": -1356.1,
+"مجمل الربح": 153.5,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -65.3,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -65.3,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 4.4,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -60.9,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 92.6,
+"الإهلاك": -11.2,
+"الإهلاك/الإستهلاك": -11.2,
+"الدخل من العمليات التشغيلية": 81.4,
+"مصاريف الفوائد - غير التشغيلية": 19.3,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": -22.0,
+"عائد حصة من شركات زميلة": 2.3,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": -0.4,
+"صافي الدخل قبل الضرائب": 81.0,
+"مخصص ضرائب الدخل": -11.2,
+"اجمالي الضرائب على الدخل": -11.2,
+"صافي الربح بعد الضرائب": 69.8,
+"حقوق الأقلية": -7.9,
+"صافى الربح": 61.9,
+"ربحية السهم الأساسية المعلنة": 0.57
+}
+},
+{
+"fiscal_year": "2026-01-01",
+"period_start": "2026-07-01",
+"period_end": "2026-09-30",
+"quarter_label_mubasher": "3Q",
+"year_label_mubasher": "2026",
+"months": 3,
+"status": "derived",
+"derivation": {
+"method": "cumulative_difference",
+"cumulative_to_period": null,
+"cumulative_before_period": null,
+"note": "cumulative anchors reconstructed by summing the discrete quarters of the fiscal year; they equal the disclosed cumulative statements",
+"anchors": {
+"revenue": {
+"label": "الإيرادات",
+"cumulative_to_period": 4782.2,
+"cumulative_before_period": 2978.0,
+"value": 1804.2
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"cumulative_to_period": 252.5,
+"cumulative_before_period": 179.5,
+"value": 73.0
+},
+"net_income": {
+"label": "صافى الربح",
+"cumulative_to_period": 177.7,
+"cumulative_before_period": 115.3,
+"value": 62.4
+}
+}
+},
+"key_items": {
+"revenue": {
+"label": "الإيرادات",
+"value": 1804.2,
+"cumulative_to_period": 4782.2,
+"cumulative_before_period": 2978.0
+},
+"gross_profit": {
+"label": "مجمل الربح",
+"value": 159.4,
+"cumulative_to_period": 470.3,
+"cumulative_before_period": 310.9
+},
+"operating_profit": {
+"label": "الدخل من العمليات التشغيلية",
+"value": 73.0,
+"cumulative_to_period": 252.5,
+"cumulative_before_period": 179.5
+},
+"net_income": {
+"label": "صافى الربح",
+"value": 62.4,
+"cumulative_to_period": 177.7,
+"cumulative_before_period": 115.3
+},
+"eps": {
+"label": "ربحية السهم الأساسية المعلنة",
+"value": 0.93,
+"cumulative_to_period": 1.98,
+"cumulative_before_period": 1.05
+}
+},
+"disclosure_pdf": null,
+"rows": {
+"الإيرادات": 1804.2,
+"إجمالي الإيرادات": 1804.2,
+"تكلفة الإيرادات": -1644.8,
+"اجمالي تكلفة الايرادات": -1644.8,
+"مجمل الربح": 159.4,
+"مصروفات المبيعات و المصروفات الإدارية و العامة": -73.5,
+"اجمالي مصروفات المبيعات و المصروفات الإدارية و العامة": -73.5,
+"مصاريف تشغيلية أخرى": null,
+"ارباح تشغيلية أخرى": 6.0,
+"إجمالي الإيرادات التشغيلية الأخرى أو النفقات": -67.5,
+"الربح المعدل قبل الفوائد و الضرائب و الإهلاك و الإستهلاك": 91.9,
+"الإهلاك": -18.9,
+"الإهلاك/الإستهلاك": -18.9,
+"الدخل من العمليات التشغيلية": 73.0,
+"مصاريف الفوائد - غير التشغيلية": -31.9,
+"اجمالي الدخل/مصروفات الفوائد - الصافى غير التشغيلي": 24.3,
+"عائد حصة من شركات زميلة": 9.3,
+"إجمالى الإيرادات الأخرى غير التشغيلية أو نفقات": 1.7,
+"صافي الدخل قبل الضرائب": 74.7,
+"مخصص ضرائب الدخل": -8.1,
+"اجمالي الضرائب على الدخل": -8.1,
+"صافي الربح بعد الضرائب": 66.6,
+"حقوق الأقلية": -4.2,
+"صافى الربح": 62.4,
+"ربحية السهم الأساسية المعلنة": 0.93
+}
+}
+]
+}

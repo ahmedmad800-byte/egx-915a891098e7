@@ -1,0 +1,20 @@
+{
+ "tickers": {
+  "ORWE": {
+   "years": {
+    "2025": {
+     "annual_dep": 135.06,
+     "annual_mubasher_gross": 3485.33,
+     "quarters": {},
+     "status": "ok"
+    },
+    "2024": {
+     "annual_dep": 1159.91,
+     "annual_mubasher_gross": 4263.08,
+     "quarters": {},
+     "status": "ok"
+    }
+   }
+  }
+ }
+}
