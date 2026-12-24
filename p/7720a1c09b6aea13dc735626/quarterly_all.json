@@ -9915,6 +9915,11 @@
      "net_income": {
       "value": 779.26,
       "source": "canonical"
+     },
+     "fv_gain": {
+      "value": 950.870459,
+      "source": "canonical",
+      "note": "printed three-month comparative: fair-value gain on investment properties 950,870,459 (9M-2026 FS p.5)"
      }
     }
    },
@@ -10099,20 +10104,20 @@
     "figure_source": "original",
     "gross_basis": "unknown",
     "operating_profit_basis": "unknown",
-    "eps_basis": "unknown",
+    "eps_basis": "as_printed",
     "reporting_framework": "unknown",
     "reporting_currency": "unknown",
     "eps_unit": "unknown",
     "eps_numerator_net": 225.53,
     "eps_numerator_basis": "printed",
-    "eps_numerator_rule": "PDF5 note16: 6M 1,042,235,436/1,704,036,226=0.61 reproduces from net",
+    "eps_numerator_rule": "PDF5 note16: 6M 1,042,235,436/1,704,036,226=0.61 reproduces from net; 3M-2026 printed EPS 0.12 reproduces from net 225,532,816 / 1,874.84m shares = 0.1203, and the same count reproduces the nine-month 0.68",
     "count_treasury_basis": "unknown",
     "period_type": "quarter",
     "window_flag": null,
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "printed consolidated 9M-2026 FS p.5 (foudalens 2026-11-15_297677_1.pdf): 3-month column revenue 272,885,584 / gross 216,004,447 / operating 317,120,761 / net 225,532,816 / EPS 0.29. Mubasher's gross 217.29, operating 293.63 and EPS 0.07 are replaced by the printed figures; revenue and net already tied. DEFINITIONS DIFFER ON THIS ROW (10 Dec 04:57, parent's review): total revenue 272,885,584 EXCLUDES the fair-value gain on investment properties while operating profit 317,120,761 INCLUDES it. The printed 3M-2026 column: rental 196,982,754, maintenance 29,823,660, interest on sold units 26,299,812, other 19,779,360, total revenue 272,885,584, cost of revenue (56,188,137), gross 216,004,447, fair-value gain on investment properties 131,372,861, G&A (29,759,659), selling (2,666,335), ECL (3,163,223), operating profit 317,120,761, PBT 289,830,000, net 225,532,816. So operating profit exceeds revenue by 44,234,177 because of that gain and any operating margin computed from this row is not an ordinary operating margin. Note also that 1,042.24 quoted as the revaluation is neither the quarterly line (131,372,861) nor the nine-month line (1,386,814,814) in this statement.",
+    "row_note": "printed consolidated 9M-2026 FS p.5 (foudalens 2026-11-15_297677_1.pdf): 3-month column revenue 272,885,584 / gross 216,004,447 / operating 317,120,761 / net 225,532,816 / EPS 0.12 (printed; net 225,532,816 / 1,874.84m shares = 0.1203, and the same count reproduces the nine-month 0.68: 1,267,768,245 / 1,874.84m = 0.6762). Mubasher's gross 217.29, operating 293.63 and EPS 0.07 are replaced by the printed figures; revenue and net already tied. DEFINITIONS DIFFER ON THIS ROW (10 Dec 04:57, parent's review): total revenue 272,885,584 EXCLUDES the fair-value gain on investment properties while operating profit 317,120,761 INCLUDES it. The printed 3M-2026 column: rental 196,982,754, maintenance 29,823,660, interest on sold units 26,299,812, other 19,779,360, total revenue 272,885,584, cost of revenue (56,881,137), gross 216,004,447, fair-value gain on investment properties 131,372,861, G&A (29,759,659), selling +2,666,335 (a credit: printed without brackets, and the column closes only with it positive), ECL (3,163,223), operating profit 317,120,761, PBT 289,825,091, net 225,532,816. So operating profit exceeds revenue by 44,235,177 because of that gain and any operating margin computed from this row is not an ordinary operating margin. Note also that 1,042.24 quoted as the revaluation is neither the quarterly line (131,372,861) nor the nine-month line (1,386,814,814) in this statement.",
     "revenue_cumulative_to": 878.18,
     "revenue_cumulative_before": 605.29,
     "depreciation_m": -1.29,
@@ -10137,8 +10142,13 @@
       "source": "canonical"
      },
      "eps": {
-      "value": 0.29,
+      "value": 0.12,
       "source": "canonical"
+     },
+     "fv_gain": {
+      "value": 131.372861,
+      "source": "canonical",
+      "note": "printed three-month column: fair-value gain on investment properties 131,372,861 (9M-2026 FS p.5)"
      }
     }
    }
@@ -56291,7 +56301,7 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "ROW MISSING FROM THE FEED. Read visually from the Arabic consolidated statement of income for the nine months ended 30 September 2026 (foudalens 2026-11-16_298017_1.pdf, PDF page 7), four columns right to left: 1/1-30/9/2026 | 1/1-30/9/2025 | 1/7-30/9/2026 | 1/7-30/9/2025. Third column (Jul-Sep 2026): net activity revenue 12,268,070,480 / activity costs 7,966,434,051 / early-payment discount 69,025,166 / gross activity profit 4,232,611,263 / total expenses 2,782,172,877 / total other income 552,664,316 / net profit before tax 2,003,102,702 / net profit after tax 1,396,010,200 / non-controlling interests 286,727,458 / shareholders 1,109,282,742 / earnings per share 1.234. Checks: 12,268,070,480 - 7,966,434,051 - 69,025,166 = 4,232,611,263; 4,232,611,263 - 2,782,172,877 + 552,664,316 = 2,003,102,702; 1,396,010,200 - 286,727,458 = 1,109,282,742. cumulative_to is the feed's printed H1 19,528.11 plus this printed quarter; the nine-month column was not needed for the quarter and was not transcribed. gross is the printed \"gross activity profit\", i.e. after the early-payment discount line. The English earnings release was not used as a source.",
+    "row_note": "ROW MISSING FROM THE FEED. Read visually from the Arabic consolidated statement of income for the nine months ended 30 September 2026 (foudalens 2026-11-16_298017_1.pdf, PDF page 7), four columns right to left: 1/1-30/9/2026 | 1/1-30/9/2025 | 1/7-30/9/2026 | 1/7-30/9/2025. Third column (Jul-Sep 2026): net activity revenue 12,268,070,480 / activity costs 7,966,434,051 / early-payment discount 69,025,166 / gross activity profit 4,232,611,263 / total expenses 2,782,172,877 / total other income 552,664,316 / net profit before tax 2,003,102,702 / net profit after tax 1,396,010,200 / non-controlling interests 286,727,458 / shareholders 1,109,282,742 / earnings per share 1.234. Checks: 12,268,070,480 - 7,966,434,051 - 69,025,166 = 4,232,611,263; 4,232,611,263 - 2,782,172,877 + 552,664,316 = 2,003,102,702; 1,396,010,200 - 286,727,458 = 1,109,282,742. cumulative_to is the feed's printed H1 19,528.11 plus this printed quarter; the nine-month column was not needed for the quarter and was not transcribed. gross is the printed \"gross activity profit\", i.e. after the early-payment discount line. The English earnings release was not used as a source. OPERATING PROFIT ADDED 24 Dec: 2,720,030 EGP thousand (2,720.03m) from the earnings release consolidated income statement table, 3Q2026 column — the interim statement prints no operating line; the 2025 side already carried the same release metric (2,147,595 thousand).",
     "revenue_cumulative_to": 31796.18,
     "revenue_cumulative_before": 19528.11,
     "depreciation_m": null,
@@ -56314,6 +56324,11 @@
      "eps": {
       "value": 1.234,
       "source": "canonical"
+     },
+     "operating_profit": {
+      "value": 2720.03,
+      "source": "canonical",
+      "note": "printed 3Q2026 Operating Profit 2,720,030 EGP thousand in the consolidated income statement table of the 9M2026 earnings release (foudalens 2026-11-16_298017_2.pdf, p.3). The interim statement itself prints no operating line: gross activity profit 4,232,611,263 + total other income 552,664,316 - total expenses 2,782,172,877 = PBT 2,003,102,702. The 2025 comparison row was built from the same release metric (3Q2025 Operating Profit 2,147,595 thousand = 2,147.53m), so both sides carry the same definition."
      }
     }
    }
