@@ -964,10 +964,9 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
      في 126 جلسة (وقف احتياطي). ده تنبيه كسر دعم ومش أمر بيع — مفيش بيع تلقائي (قرار 5 ديسمبر 2026). */
   const _SC=(()=>{try{return stopCalc(t,plan0)}catch(e){return null}})();
   const TS0=(_SC&&isN(_SC.v)&&_SC.v>0&&D>_SC.v)?_SC.v:null;
-  const TSe=p?(()=>{const so=storedStop(t),_sh=stopHist(t),_lse=_sh.length?_sh[_sh.length-1]:null,
-  /* Muse 24/12: a stored level governs the display only when it carries a date. A dateless seed is a record, not a stop. */
-  _dt=!!(_lse&&_lse.ev!=='seed'&&_lse.d&&_lse.d!=='legacy');
-  return (isN(so)&&_dt&&(!isN(TS0)||so>TS0))?so:TS0})():TS0;
+  /* Muse/Ahmed 24/12: the ladder governs the decision too — the same single stop field the card reads.
+     A recorded stop no longer raises the governing stop; a break it suffered is kept as a dated record. */
+  const TSe=TS0;
   const TS=TSe;
   /* حارس العرض (15 ديسمبر 2026): وقف أقرب من نص ضجيج اليوم بيطلع عائد/مخاطرة رقم بلا معنى (PHDC 156).
      الحساب بيفضل زي ما هو، لكن الرقم المعروض بيتشال والبوابة بتفضل معلقة زي g[5]. */
@@ -2988,44 +2987,30 @@ function reinfGate(tk){
   why:'مقفول: '+((_rc.failed&&_rc.failed[0])||(_rc.unk&&_rc.unk[0])||'شروط التعزيز مش مكتملة')};
  return {az,ok:!!az.ok,closed:!az.ok,show:!!az.ok,hidePrice:false,price:az.top,code:az.ok?'open':'closed',why:az.ok?'':'التعزيز مش متحقق'};
 }
-function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);let st=null,txt='',prov=false,provD=null,fb=false;
- const ss=supportStop(tk),price=px(tk);
- /* مستوى عند السعر أو فوقه مش وقف — بيطلع كسر مؤكد بفجوة صفر من غير مستوى تحته */
- const below=lv=>isN(lv)&&isN(price)&&price>0&&lv<price;
- if(ss&&below(ss.level)){const tw=ss.touches===1?'لمسة واحدة':ss.touches===2?'لمستين':(ss.touches<=10?ss.touches+' لمسات':ss.touches+' لمسة');st=ss.level;txt='دعم '+tw+' · '+ss.months+' شهور · آخر لمسة '+DMY(ss.lastDate)}
-  else{const hh=(S.hist[tk]||[]).filter(x=>isN(x.c));const ww=hh.slice(-Math.min(SUP_STOP.windows[0],hh.length));let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
-   /* عيب 13 ديسمبر 2026: الاحتياطي (أدنى إغلاق في 126 جلسة، وبعده s.sup) كان بيتحط من غير فحص إنه تحت السعر.
-      لما السعر عند أدنى قاع الفترة، الاحتياطي بيطلع عند السعر أو فوقه ⇒ «كسر مؤكد» بفجوة صفر على أي حركة.
-      نفس حاجز below() بقى بيتطبّق على الاحتياطي كمان، ولو مفيش مستوى تحت السعر: وقف = null (أصدق من رقم غلط). */
-   if(lo&&below(lo.c)){st=lo.c;txt='وقف احتياطي · أدنى إغلاق في 126 جلسة';prov=true;provD=lo.d;fb=true}
-   else if(below(s.sup)){st=s.sup;txt='وقف احتياطي (من الحفظ)';fb=true}
-   else{st=null;txt='مفيش دعم تحت السعر — مفيش وقف';fb=true}}
- return {v:st,txt,owned:!!p,supp:ss,prov,provD,fb}}
+function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
+ /* Muse 24/12 (ruling): the ladder governs the stop of every stock with a live decision.
+    Strongest rank by bounce count below the price, ties going to the nearer; where no rank exists at all,
+    the fifth tier — the lowest close of the last 126 sessions — so no live stock is left without a stop.
+    A suspended decision carries no governing stop. */
+ /* Ahmed 24/12: a suspended decision shows everything; only the decision word says «موقوف». So a suspended stock
+    carries its governing stop like any other, and nothing is blanked because the decision is suspended. */
+ const price=px(tk);if(!(price>0))return {v:null,txt:'مفيش سعر — مفيش وقف',owned:!!p,supp:null,prov:false,provD:null,fb:false};
+ let lad=null;try{lad=(s&&s.tc&&s.tc.ser)?ladder(s.tc.ser,price):null}catch(e){lad=null}
+ const below=((lad&&lad.S)||[]).filter(x=>isN(x.lv)&&x.lv<price);
+ if(below.length){below.sort((a,b)=>(b.n-a.n)||(b.lv-a.lv));const w=below[0];
+  const tw=w.n===1?'لمسة واحدة':w.n===2?'لمستين':(w.n<=10?w.n+' لمسات':w.n+' لمسة');
+  return {v:w.lv,txt:'رَنك السلّم · '+tw+' · عمر '+w.age+' جلسة'+(w.flip?' · مستوى انقلب من مقاومة':''),lad:true,owned:!!p,n:w.n,age:w.age,supp:null,prov:false,provD:null,fb:false}}
+ const hh=(S.hist[tk]||[]).filter(x=>isN(x.c)),ww=hh.slice(-126);let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
+ if(lo&&lo.c<price)return {v:lo.c,txt:'الطبقة الخامسة · أدنى إغلاق في آخر 126 جلسة',lad:true,owned:!!p,t5:true,supp:null,prov:true,provD:lo.d,fb:true};
+ return {v:null,txt:'مفيش رَنك ومفيش إغلاق تحت السعر — مفيش وقف',owned:!!p,supp:null,prov:false,provD:null,fb:false}}
 // القاعدة (أحمد، 8 ديسمبر 2026): الوقف = أقوى دعم في آخر 6 شهور (126 جلسة، قرار 11:03). مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
 /* قرار 14 ديسمبر 2026 (OLFI): الوقف لازم يبقى تحت آخر إغلاق — بوابة صريحة مش اعتماد على تحديث الأسعار.
    الأساس اللي بيطلع دعم فوق الإغلاق (مستوى اتلمس قبل كده والسعر نزل تحته) بيترفض كوقف، والوقف بيرجع
    لأدنى إغلاق في 126 جلسة؛ ولو ده كمان فوق الإغلاق مفيش وقف. الحالة مستقلة عن بيانات اليوم. */
-function stopFor(tk){const c=stopCalc(tk),so=storedStop(tk),own=!!position(tk),/* قرار 13 ديسمبر 2026: وقف محفوظ أعلى من الدعم المحسوب كان بيفضل هو الشغّال (أثر أرضية +5%) — الوقف المحفوظ بيمنع النزول بس، مش بيرفع فوق الدعم */useStored=own&&isN(so)&&(!isN(c.v)||so<c.v),v0=useStored?so:c.v;let txt=c.txt;
- /* البوابة بتقيس على آخر إغلاق مؤكد (أو الأقل بينه وبين اللحظي) — مش على اللحظي وحده،
-    لأن stopStatus بيقيس الكسر على الإغلاق: وقف بين اللحظي والإغلاق كان بيطلع «كسر مؤكد» في نفس اللحظة. */
+function stopFor(tk){const c=stopCalc(tk),so=storedStop(tk),own=!!position(tk),/* Muse 24/12 (ruling): the ladder governs every live decision. A recorded stop no longer governs; a break it suffered is kept as a dated record, not as live state. */useStored=false,v0=c.v;let txt=c.txt;
  const _lb=(S.hist[tk]||[]).slice(-1)[0],_close=(_lb&&isN(_lb.c)&&_lb.c>0)?_lb.c:null,_pxv=px(tk);
  const _last=(_close!=null&&isN(_pxv))?Math.min(_close,_pxv):(_close!=null?_close:_pxv);
- let v=v0,held=null;
- /* Hold the selected level (Muse 24/12/2026): a broken stored stop stays the governing record
-    until three closes above it, a recorded decision, or a higher qualifying level forms. */
- if(own&&isN(so)){const sh=stopHist(tk),lse=sh.length?sh[sh.length-1]:null;
-  const dated=!!(lse&&lse.ev!=='seed'&&lse.d&&lse.d!=='legacy');
-  const hh=(S.hist[tk]||[]).filter(x=>isN(x.c));
-  const lc=hh.length?hh[hh.length-1].c:null;
-  const abv=hh.slice(-3).filter(x=>x.c>so).length;
-  const higher=isN(c.v)&&c.v>so;
-  if(dated&&isN(lc)&&lc<=so&&abv<3&&!higher)held=so}
- if(isN(v)&&isN(_last)&&_last>0&&v>=_last){
-  const _cand=[c.v].filter(x=>isN(x)&&x>0&&x<_last);
-  const _pick=_cand.length?_cand[0]:null;
-  txt=(c.txt?c.txt+' · ':'')+'الأساس طلع فوق آخر إغلاق '+fmtP(_last)+' فاترفض كوقف'+(_pick!=null?' — الوقف بقى '+fmtP(_pick):' — مفيش دعم تحت السعر — مفيش وقف');
-  v=_pick;
- }if(held!=null)v=held;if(useStored){const h=stopHist(tk),last=h.length?h[h.length-1]:null;txt='وقف محفوظ مسجّل'+(last&&last.d&&last.d!=='legacy'?' · '+DMY(last.d):'')+(c.prov?' · مفيش دعم محسوب، وأدنى إغلاق في 126 جلسة '+fmt(c.v):(isN(c.v)?' · أعلى من الدعم المحسوب '+fmt(c.v):' · مفيش دعم محسوب في آخر 126 جلسة'))}if(held!=null){const _h=stopHist(tk),_l=_h.length?_h[_h.length-1]:null;txt='مستوى محفوظ ومكسور · المستوى '+fmt(held)+(_l&&_l.d&&_l.d!=='legacy'?' من '+DMY(_l.d):'')+' · الإغلاق '+(_last!=null?fmtP(_last):'—')+' تحت المستوى — الكسر قائم لحد ما يتقفل بقرار أو بثلاث إغلاقات فوقه'}return {v,txt,stored:useStored,held:held}}
+ let v=v0,held=null;if(useStored){const h=stopHist(tk),last=h.length?h[h.length-1]:null;txt='وقف محفوظ مسجّل'+(last&&last.d&&last.d!=='legacy'?' · '+DMY(last.d):'')+(c.prov?' · مفيش دعم محسوب، وأدنى إغلاق في 126 جلسة '+fmt(c.v):(isN(c.v)?' · أعلى من الدعم المحسوب '+fmt(c.v):' · مفيش دعم محسوب في آخر 126 جلسة'))}if(held!=null){const _h=stopHist(tk),_l=_h.length?_h[_h.length-1]:null;txt='مستوى محفوظ ومكسور · المستوى '+fmt(held)+(_l&&_l.d&&_l.d!=='legacy'?' من '+DMY(_l.d):'')+' · الإغلاق '+(_last!=null?fmtP(_last):'—')+' تحت المستوى — الكسر قائم لحد ما يتقفل بقرار أو بثلاث إغلاقات فوقه'}return {v,txt,stored:useStored,held:held}}
 
 // ---- كسر الوقف كإجراء مستقل (لا يغيّر القرار ولا أي وزن) ----
 // none | approaching (فوق الوقف بأقل من 3%) | intraday (السعر اللحظي تحت الوقف والإغلاق المؤكد فوقه) | confirmed (إغلاق مؤكد عند الوقف أو تحته) | blocked (كسر مؤكد والتنفيذ متعذر)
@@ -3072,6 +3057,25 @@ function stopSet(tk){const x=getRC()[tk],pl=x&&x.plan,p=position(tk),price=px(tk
   rrNote=closeStop?('غير متاح — الوقف أقرب من الضجيج اليومي ('+fmt(nz,1)+'% في آخر 60 جلسة)'):(!isN(supv)||!isN(tgt)?'غير متاح':(price<=supv?'السعر عند الدعم أو تحته':(tgt<=price?'السعر فوق الهدف':null)));
  const cst=price*(CF.P.feeE+CF.P.feeSE),rrNet=(isN(supv)&&isN(tgt)&&price>supv&&tgt>price&&!closeStop)?((tgt-price)-cst)/((price-supv)+cst):null;
  return {pivot:x&&x.lv?x.lv.AN:null,rrNet,original:orig,trailing:null,trailTxt:null,effective:eff,support:supv,target:tgt,price,rr,rrNote,gateRR:x&&isN(x.lv.RR)?x.lv.RR:null,owned:!!p}}
+/* Ahmed 24/12: a break is a record, not live state. The record carries the date of the break, the close that
+   broke it, the stop in force at that moment and the date it was recorded, the size of the break in pounds and
+   percent, and why that stop left the governing set. The size is shown, not judged: a hairline break and a real
+   break read differently because the number is there, not because a label was invented for them. */
+function breakRecord(tk){try{
+ const h=stopHist(tk).filter(function(e){return isN(e.v)});
+ if(!h.length)return null;
+ const last=h[h.length-1];
+ if(!(last.d&&last.d!=='legacy'))return null;
+ const stop=last.v,bars=(S.hist[tk]||[]).filter(function(x){return isN(x.c)});
+ let brk=null;
+ for(let i=0;i<bars.length;i++){const b=bars[i];if(String(b.d)<=String(last.d))continue;if(b.c<=stop){brk=b;break}}
+ if(!brk)return null;
+ const gov=stopFor(tk).v;
+ if(!(isN(gov)&&gov<brk.c))return null;
+ return {date:brk.d,close:brk.c,stop:stop,stopDate:last.d,size:stop-brk.c,pct:(brk.c/stop-1)*100};
+}catch(e){return null}}
+function breakRecordLine(tk,f){const r=breakRecord(tk);if(!r)return '';
+ return '<div class="mut" style="font-weight:400">كسر مسجّل: <b>'+DMY(r.date)+'</b> · الإغلاق '+f(r.close)+' مقابل وقف كان '+f(r.stop)+' (مسجّل '+DMY(r.stopDate)+') — الكسر <b>'+fmt(r.size,2)+' ج.م · '+fmt(Math.abs(r.pct),2)+'٪</b> تحت الوقف · خرج من الحكم لأن السلّم بقى مصدر الوقف الحاكم (24/12/2026) — الحدث محفوظ، والحالة الشغّالة على الوقف الجديد.</div>'}
 function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.effective))return '';const nl=noLvl(tk);if(nl)return row('الوقف الفعال','مفيش مستوى','<div class="mut" style="font-weight:400">'+nl.replace('مفيش مستوى — ','')+' · مفيش دعم مؤكد في آخر 126 جلسة، فمفيش رقم وقف يتقري كدعم. الإغلاق تحت أدنى إغلاق في 6 شهور = مراجعة بقرار مكتوب، مش بيع.</div>'+revLogHtml(tk),'var(--r)');
  const def=String(defTxt||'').split(' · كسر')[0].replace(/\s*\([^)]*\)/g,'').trim();
  const role=(def?def+' · ':'')+'هو الوقف المستخدم في حجم المركز والتنبيهات وكسر الوقف.';
@@ -3083,7 +3087,7 @@ function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.e
  if(z.owned)body+='<div class="mut" style="font-weight:400">'+(_g.ok?(_g.floor!=null&&isN(z.effective)&&Math.abs(z.effective-_g.floor)<1e-6?'وقف محفوظ '+f(z.effective)+' = تكلفة + 5% ('+f(_g.avg)+' × 1.05)':_g.why):_g.why)+'</div>';
  const _sh=stopHist(tk),_se=_sh.length?_sh[_sh.length-1]:null;
  if(_se&&_se.ev==='seed')body+='<div class="mut" style="font-weight:400">سجل تاريخي: مستوى محفوظ بلا تاريخ '+f(_se.v)+' — مسجّل كسجل مش كوقف، ومش داخل في الوقف الفعّال ولا في التنبيهات ولا في حجم المركز.</div>';
- body+=revLogHtml(tk);if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي '+cur+' · R:R عند الشراء '+(rr0!=null?rr0:'غير مسجل')+'</div>';
+ body+=breakRecordLine(tk,f);body+=revLogHtml(tk);if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي '+cur+' · R:R عند الشراء '+(rr0!=null?rr0:'غير مسجل')+'</div>';
  return row('الوقف الفعال',f(z.effective),body,'var(--r)')}
 
 // ---- الإجراء التنفيذي للمركز المملوك (منفصل عن التقييم التحليلي) ----

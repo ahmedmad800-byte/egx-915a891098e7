@@ -1,23 +1,24 @@
-/* hold_selected_level.js - a broken stored stop stays the governing record until three closes above it,
-   a recorded decision, or a higher qualifying level forms (Muse 24 Dec 2026).
+/* hold_selected_level.js — rewritten 24/12. The previous version encoded the rule that a broken stored stop
+   stays the governing record. The ladder now governs, so that rule is gone on purpose: a recorded stop no longer
+   raises or holds the governing stop, and a break it suffered is kept as a dated record instead of live state.
+   This file keeps its name so the change of behaviour is visible in the test that used to assert the opposite.
    Run: node tests/hold_selected_level.js */
 const fs=require('fs'),path=require('path');
-const root=path.join(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 let pass=0,fail=0;
 const t=(n,c,g)=>{if(c)pass++;else{fail++;console.log('FAIL '+n+(g!==undefined?'  got: '+JSON.stringify(g):''))}};
-t('1 held variable declared next to v0', /let v=v0,held=null;/.test(html));
-t('2 held requires an owned position and a stored stop', /if\(own&&isN\(so\)\)\{const sh=stopHist\(tk\)/.test(html));
-t('3 three-closes-above test present', /hh\.slice\(-3\)\.filter\(x=>x\.c>so\)\.length/.test(html));
-t('4 higher qualifying level cancels the hold', /const higher=isN\(c\.v\)&&c\.v>so;/.test(html));
-t('5 hold overrides after the reject block', /if\(held!=null\)v=held;if\(useStored\)/.test(html));
-t('6 result carries held', /return \{v,txt,stored:useStored,held:held\}/.test(html));
-t('7 hold requires a dated level, not a seed', /const dated=!!\(lse&&lse\.ev!=='seed'&&lse\.d&&lse\.d!=='legacy'\);/.test(html));
-t('8 broken text explains the hold', html.indexOf('\u0645\u0633\u062a\u0648\u0649 \u0645\u062d\u0641\u0648\u0638 \u0648\u0645\u0643\u0633\u0648\u0631')>0);
-t('9 TSe takes a stored level only when it carries a date', html.indexOf("const TSe=p?(()=>{const so=storedStop(t),_sh=stopHist(t)")>0 && html.indexOf("_dt=!!(_lse&&_lse.ev!=='seed'&&_lse.d&&_lse.d!=='legacy')")>0);
-t('10 the dateless seed stays in the ledger as a labelled record', html.indexOf('\u0633\u062c\u0644 \u062a\u0627\u0631\u064a\u062e\u064a: \u0645\u0633\u062a\u0648\u0649 \u0645\u062d\u0641\u0648\u0638 \u0628\u0644\u0627 \u062a\u0627\u0631\u064a\u062e')>0);
-t('11 a confirmed break makes the word an obligatory review', html.indexOf("_brkNow)dec='\u0645\u0631\u0627\u062c\u0639\u0629 \u0625\u0644\u0632\u0627\u0645\u064a\u0629'")>0);
-t('12 the word follows the break state, not a display flag', html.indexOf("const _ro=revOpen(t);return !!(_ro&&_ro.active)")>0);
-t('13 the add gate blocks on a confirmed break on its own', html.indexOf("push('brk',")>0 && html.indexOf("'كسر مؤكد — التعزيز مقفول'")>0);
+t('1 the stored level no longer governs the card stop',html.indexOf('useStored=false,v0=c.v')>0);
+t('2 no held override survives in stopFor',html.indexOf('if(held!=null)v=held;')<0);
+t('3 the decision stop is the same field as the card stop',html.indexOf('const TSe=TS0;')>0);
+t('4 the decision stop no longer reads the stored level',html.indexOf('const TSe=p?(()=>{const so=storedStop(t)')<0);
+t('5 a break is kept as a dated record',html.indexOf('function breakRecord(tk)')>0);
+t('6 the record carries the stop that was in force',html.indexOf('stop:stop,stopDate:last.d')>0);
+t('7 the record carries the size of the break',html.indexOf('size:stop-brk.c,pct:(brk.c/stop-1)*100')>0);
+t('8 the record says why the stop left the governing set',html.indexOf('السلّم بقى مصدر الوقف الحاكم')>0);
+t('9 the record is rendered on the stop row',html.indexOf('body+=breakRecordLine(tk,f);')>0);
+t('10 a dateless seed is still never a stop',html.indexOf("if(!(last.d&&last.d!=='legacy'))return null;")>0);
+t('11 the seed stays in the ledger as a labelled record',html.indexOf('سجل تاريخي: مستوى محفوظ بلا تاريخ')>0);
+t('12 a confirmed break still makes the word an obligatory review',html.indexOf("_brkNow)dec='مراجعة إلزامية'")>0);
+t('13 the add gate still blocks on a confirmed break on its own',html.indexOf("push('brk',")>0);
 console.log('----- '+(pass+fail)+' total . '+pass+' pass . '+fail+' fail');
 if(fail)process.exitCode=1;

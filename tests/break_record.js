@@ -1,0 +1,52 @@
+/* break_record.js — Ahmed 24/12: a break is a record, not live state. The record carries the date, the close
+   that broke it, the stop in force and the date it was recorded, the size of the break in pounds and percent,
+   and why that stop left the governing set. The size is shown, not judged.
+   Run: node tests/break_record.js */
+const fs=require('fs'),path=require('path');
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+let pass=0,fail=0;
+const t=(n,c,g)=>{if(c)pass++;else{fail++;console.log('FAIL '+n+(g!==undefined?'  got: '+JSON.stringify(g):''))}};
+const m=html.match(/function breakRecord\(tk\)\{[\s\S]*?\nfunction stopSetRow/);
+t('1 breakRecord found',!!m);
+const src=m[0].replace(/\nfunction stopSetRow$/,'');
+global.isN=v=>typeof v==='number'&&isFinite(v);
+global.DMY=d=>String(d).split('-').reverse().join('/');
+global.fmt=(v,n)=>Number(v).toFixed(n);
+let GOV=19.04;
+global.stopFor=()=>({v:GOV});
+global.S={hist:{}};
+let HIST=[{d:'2026-12-07',v:21.555,txt:'raise',ev:'raise'},{d:'2026-12-14',v:null,txt:'x',ev:'x'}];
+global.stopHist=()=>HIST;
+eval(src);
+global.S.hist.JUFO=[{d:'2026-12-13',c:21.6},{d:'2026-12-14',c:21.05},{d:'2026-12-23',c:20}];
+const r=breakRecord('JUFO');
+t('2 the record carries the break date',r&&r.date==='2026-12-14',r&&r.date);
+t('3 it carries the close that broke it',r&&r.close===21.05,r&&r.close);
+t('4 it carries the stop that was in force',r&&r.stop===21.555,r&&r.stop);
+t('5 it carries the date that stop was recorded',r&&r.stopDate==='2026-12-07',r&&r.stopDate);
+t('6 it carries the size in pounds',r&&Math.abs(r.size-0.505)<1e-9,r&&r.size);
+t('7 it carries the size in percent',r&&Math.abs(r.pct+2.3428)<0.001,r&&r.pct);
+const line=breakRecordLine('JUFO',x=>x.toFixed(2));
+t('8 the line shows the size in pounds and percent',/0\.50/.test(line)&&/2\.34/.test(line),line.slice(0,120));
+t('9 the line says why the stop left the governing set',/السلّم بقى مصدر الوقف الحاكم/.test(line));
+t('10 the line says the event is kept',/الحدث محفوظ/.test(line));
+HIST=[{d:'2026-12-07',v:36.2,ev:'raise'}];
+global.S.hist.MFPC=[{d:'2026-12-14',c:36.16},{d:'2026-12-23',c:35.22}];
+GOV=28.39;
+const h2=breakRecord('MFPC');
+t('11 a hairline break is recorded with its own size',h2&&Math.abs(h2.size-0.04)<1e-9&&Math.abs(h2.pct+0.1105)<0.001,h2&&[h2.size,h2.pct]);
+t('12 a hairline and a real break do not read the same',h2&&Math.abs(h2.pct)<Math.abs(r.pct));
+HIST=[{d:'legacy',v:46.436,ev:'seed'}];
+global.S.hist.ADIB=[{d:'2026-12-14',c:40}];
+GOV=44.01;
+t('13 a dateless seed is not a break record',breakRecord('ADIB')===null);
+HIST=[{d:'2026-12-07',v:21.555,ev:'raise'}];
+GOV=25;
+t('14 a break is not recorded while the governing stop is above the close',breakRecord('JUFO')===null);
+GOV=19.04;
+HIST=[{d:'2026-12-07',v:21.555,ev:'raise'}];
+global.S.hist.JUFO=[{d:'2026-12-13',c:21.6}];
+t('15 no close under the stop means no record',breakRecord('JUFO')===null);
+t('16 the record is rendered on the stop row',html.indexOf('body+=breakRecordLine(tk,f);')>0);
+console.log('----- '+(pass+fail)+' total . '+pass+' pass . '+fail+' fail');
+if(fail)process.exitCode=1;

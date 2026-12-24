@@ -17,6 +17,6 @@ t('5 runs before failed/ok are computed', i>0 && html.indexOf("const failed=c.fi
 t('6 card reads the same function', /reinfConds\(tk\)/.test(html.slice(html.indexOf('\u062d\u0627\u0644\u0629 \u0627\u0644\u062a\u0639\u0632\u064a\u0632')-400,html.indexOf('\u062d\u0627\u0644\u0629 \u0627\u0644\u062a\u0639\u0632\u064a\u0632')+200)));
 t('7 card blocked text is Muse\'s exact string', html.indexOf('\u0627\u0644\u062a\u0639\u0632\u064a\u0632 \u0645\u0645\u0646\u0648\u0639 \u2014 \u0645\u0631\u0627\u062c\u0639\u0629 \u0645\u0641\u062a\u0648\u062d\u0629 / \u0627\u0644\u0639\u0627\u0626\u062f \u0625\u0644\u0649 \u0627\u0644\u0645\u062e\u0627\u0637\u0631\u0629 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d')>0);
 t('8 open text still present for the allowed state', html.indexOf('\u0627\u0644\u062a\u0639\u0632\u064a\u0632 \u0645\u0633\u0645\u0648\u062d \u2014 \u0634\u0631\u0648\u0637 \u0627\u0644\u062a\u0639\u0632\u064a\u0632 \u0643\u0644\u0647\u0627 \u0645\u062a\u062d\u0642\u0642\u0629')>0);
-t('9 sw version 180', /const V='180',/.test(sw), (sw.match(/const V='(\d+)'/)||[])[1]);
+t('9 sw version 181', /const V='181',/.test(sw), (sw.match(/const V='(\d+)'/)||[])[1]);
 console.log('----- '+(pass+fail)+' total . '+pass+' pass . '+fail+' fail');
 if(fail)process.exitCode=1;

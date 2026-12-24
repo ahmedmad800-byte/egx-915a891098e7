@@ -53,6 +53,6 @@ const _pl=html.slice(html.indexOf('function pxLabel'),html.indexOf('function pxL
 t('18 the live label appends the quote age', /\u0639\u0645\u0631\u0647 /.test(_pl));
 t('19 the age is read from the same tick stamp and the stale state uses the app threshold', /LIVE\.t/.test(_pl) && /P\.priceLag/.test(_pl));
 t('20 the age is computed in minutes from Date.parse', /Date\.parse\(t\)/.test(_pl) && /60000/.test(_pl));
-t('17 sw version 180', /const V='180',/.test(sw), (sw.match(/const V='(\d+)'/)||[])[1]);
+t('17 sw version 181', /const V='181',/.test(sw), (sw.match(/const V='(\d+)'/)||[])[1]);
 console.log('----- '+(pass+fail)+' total . '+pass+' pass . '+fail+' fail');
 if(fail)process.exitCode=1;
