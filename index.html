@@ -1784,7 +1784,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
   const fails=Object.keys(names).filter(i=>g[i]===0&&!(i==6&&r.Q>0));if(x.fin&&x.fin.part&&!p&&J>=P.recBuy&&x.GA=='شراء الآن')why.push('عائق: القوائم المالية جزئية ('+x.fin.comp+'%)، لا شراء قبل اكتمالها');
   if(x.degBlock&&(sig=='انتظار'||sig=='احتفاظ'))why.push('عائق: تدهور مؤكد في الأرباح'+(x.degNote?(' — '+String(x.degNote).split(' · ')[0]):''));
   if(fails.length&&(sig=='انتظار'||sig=='احتفاظ'||x.GA=='أمر معلق'))fails.slice(0,3).forEach(i=>why.push('عائق: '+names[i]));
-  if(sig=='شراء'&&x.GA)why.push(x.GA=='شراء الآن'?'السعر داخل منطقة الدخول الآن':'ينتظر السعر منطقة الدخول');
+  if(sig=='شراء'&&x.GA){const _zl=zoneLine(tk)||'السعر داخل منطقة الدخول الآن';why.push(x.GA=='شراء الآن'?_zl:_zl+' — شروط التنفيذ لسه مش مكتملة');}
  }
  const D0=px(tk),pos=[],neg=[],tcx=s.tr||[0,0,0];
  const FBK=(()=>{try{const f0=addFund(tk);return (f0&&f0.state==='failed'&&f0.breaks&&f0.breaks.length)?f0.breaks:null}catch(e){return null}})();if(FBK)FBK.forEach(b=>neg.push(b));else if(x.G!=null){if(x.G>=70)pos.push('قوة مالية جيدة');else if(x.G<45)neg.push('المركز المالي ضعيف')}
@@ -1795,7 +1795,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
  const verdict={'شراء':'فهو مؤهل للدخول','انتظار':'فالتوصية انتظار','احتفاظ':'فالتوصية احتفاظ','تقليل':'فالتوصية تقليل','بيع':'فالتوصية بيع','تعزيز':'فالتوصية تعزيز'}[sig]||'';
  let one=x.blocked?'لا توصية الآن: '+x.blk.join('، '):((pos.length?pos.join(' و'):'لا مزايا واضحة الآن')+(neg.length?'، لكن '+neg.join(' و'):'')+(verdict?'، '+verdict:''));
  if(!x.blocked&&!p){const dk=[];
-  if(sig=='شراء'){dk.push('الدرجة الكلية '+f1(J)+' بلغت حد الشراء '+P.recBuy+' أو أعلى');dk.push('السعر داخل منطقة الدخول الآن')}
+  if(sig=='شراء'){dk.push('الدرجة الكلية '+f1(J)+' بلغت حد الشراء '+P.recBuy+' أو أعلى');dk.push(zoneLine(tk)||'السعر داخل منطقة الدخول الآن')}
   else{if(isN(J)&&J<P.recBuy)dk.push('الدرجة الكلية '+fmt(J,1)+' أقل من حد الشراء '+P.recBuy);
    /* قرار 12 ديسمبر 2026: سطر السبب يعدّد كل الموانع الفعلية، مش أول واحد. التدهور المؤكد بيتكتب
       باسمه لأنه هو اللي قافل الشراء، ومنطقة الدخول ماتتكتبش إلا لو شرط المنطقة نفسه فاشل. */
@@ -1805,7 +1805,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
      /* قرار 16 ديسمبر 2026 (أحمد): سطر السبب يسمّي الشرط اللي فشل فعلاً. قبل كده كان بيقول
         «السعر مش في منطقة الدخول» حتى والسعر جوه المنطقة والناقص شرط تاني (حجم الدخول مثلاً). */
      const _fl=(()=>{try{const _c=entryConds(tk);return (_c&&_c.failed)||[]}catch(e){return []}})();
-     if(x.GA==='أمر معلق')dk.push('السعر في منطقة الدخول وشروط التنفيذ لسه مش مكتملة'+(_fl.length?(' — ناقص: '+_fl.slice(0,2).join(' · ')):(_foOk?(' — '+_fo):'')));
+     if(x.GA==='أمر معلق')dk.push(((zoneInfo(tk)||{}).side==='in'?'السعر في منطقة الدخول':(zoneLine(tk)||'السعر مش في منطقة الدخول'))+' وشروط التنفيذ لسه مش مكتملة'+(_fl.length?(' — ناقص: '+_fl.slice(0,2).join(' · ')):(_foOk?(' — '+_fo):'')));
      else if(_fl.length)dk.push('ناقص: '+_fl.slice(0,2).join(' · '));
      else dk.push('السعر مش في منطقة الدخول'+(_foOk?(' — '+_fo):''))}
     if(x.fin&&x.fin.part&&!p)dk.push('القوائم المالية جزئية ('+x.fin.comp+'%)');
@@ -5046,6 +5046,17 @@ function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an
 /* ===== شروط التعزيز والأمان: كل شرط يُعرض متحقق / غير متحقق / غير معروف ===== */
 const RGATE={};
 
+/* 24/12/2026: جملة «داخل منطقة الدخول» كانت بتتولد من GA (بوابات 4/5/6) مش من اختبار المنطقة،
+   فكانت بتقول «السعر داخل منطقة الدخول الآن» والسعر فوق النطاق وبوابة السعر (3) صفر.
+   دلوقتي الجملة بتتقال بس لما السعر جوه النطاق فعلاً، ولو بره بتقول فوق/تحت بكام وبالنطاق. */
+function zoneInfo(tk){try{const x=getRC()[tk];if(!x)return null;const b=x.band||{},lo=b.lo,hi=b.hi,D=(x.lv&&isN(x.lv.D))?x.lv.D:null;
+ if(!isN(lo)||!isN(hi)||!isN(D)||!(D>0)||!(hi>=lo))return null;
+ if(D>hi*(1+1e-9))return {side:'above',pct:(D/hi-1)*100,lo:lo,hi:hi,D:D};
+ if(D<lo*(1-1e-9))return {side:'below',pct:(1-D/lo)*100,lo:lo,hi:hi,D:D};
+ return {side:'in',pct:0,lo:lo,hi:hi,D:D}}catch(e){return null}}
+function zoneLine(tk){const z=zoneInfo(tk);if(!z)return '';
+ if(z.side==='in')return 'السعر داخل منطقة الدخول الآن';
+ return 'السعر '+(z.side==='above'?'فوق':'تحت')+' منطقة الدخول بـ '+fmt(z.pct,2)+'% — المنطقة '+fmtP(z.lo)+'–'+fmtP(z.hi)+'، والدخول مش من السعر الحالي'}
 function _st(x){return x?'met':null}
 function evNear30(tk){const now=TODAY.getTime();return (EXTEV||[]).some(e=>{if(e[0]!==tk||!e[2]||!e[9]||!e[9].type)return false;const dd=(pd(e[2])-now)/864e5;return dd<=0&&dd>=-30&&['merger','capital_increase'].includes(e[9].type)})}
 function priorRun(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0),n=h.length;if(n<30)return null;
