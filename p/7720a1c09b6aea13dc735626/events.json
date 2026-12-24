@@ -13,6 +13,16 @@
   },
   {
    "t": "EFID",
+   "type": "dividend",
+   "date": "2026-09-28",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "note": "توزيعات الأرباح — تاريخ أحقية الحصول على الأسهم المجانية, —",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/EFID/calendar"
+  },
+  {
+   "t": "EFID",
    "type": "bonus",
    "date": "2026-09-29",
    "ex": "2026-09-28",
@@ -20,6 +30,16 @@
    "amount": null,
    "note": "Bonus shares distribution (ex = entitlement date as listed)",
    "src": "https://www.mubasher.info/markets/CASE/stocks/EFID/calendar"
+  },
+  {
+   "t": "EFID",
+   "type": "dividend",
+   "date": "2026-09-29",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "note": "توزيعات الأرباح — توزيع أسهم المنحة, —",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/EFID/calendar"
   },
   {
    "t": "ISPH",
@@ -132,6 +152,16 @@
    "src": "https://www.mubasher.info/markets/CASE/stocks/ISPH/calendar"
   },
   {
+   "t": "ISPH",
+   "type": "other",
+   "date": "2026-10-25",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "note": "إجتماع مجلس إدارة — مناقشة النتائج المالية, —",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/ISPH/calendar"
+  },
+  {
    "t": "ORWE",
    "type": "dividend",
    "date": "2026-10-28",
@@ -223,6 +253,16 @@
    "src": "https://www.mubasher.info/markets/CASE/stocks/VLMRA/calendar"
   },
   {
+   "t": "VLMRA",
+   "type": "other",
+   "date": "2026-11-12",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "note": "إجتماع مجلس إدارة — مناقشة النتائج المالية, —, 13:00",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/VLMRA/calendar"
+  },
+  {
    "t": "AMOC",
    "type": "agm",
    "date": "2026-11-14",
@@ -241,6 +281,16 @@
    "amount": null,
    "note": "Board meeting: financial results",
    "src": "https://www.mubasher.info/markets/CASE/stocks/ISPH/calendar"
+  },
+  {
+   "t": "ISPH",
+   "type": "other",
+   "date": "2026-11-14",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "note": "إجتماع مجلس إدارة — مناقشة النتائج المالية, —",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/ISPH/calendar"
   },
   {
    "t": "POUL",
@@ -454,6 +504,26 @@
    "src": "https://www.mubasher.info/markets/EGX/stocks/EFIH/calendar"
   },
   {
+   "t": "PHDC",
+   "type": "agm",
+   "date": "2027-01-14",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "note": "إجتماع جمعية عامة غير عادية — مناقشة جدول الأعمال, مقر الشركة, 14:30",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/PHDC/calendar"
+  },
+  {
+   "t": "ISPH",
+   "type": "agm",
+   "date": "2027-01-18",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "note": "إجتماع جمعية عامة عادية — مناقشة بنود جدول الأعمال, مقر الشركة, 14:30",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/ISPH/calendar"
+  },
+  {
    "t": "ORWE",
    "type": "dividend",
    "date": "2027-02-24",
@@ -463,5 +533,199 @@
    "note": "Cash dividend (distribution date; ex = entitlement date as listed; amount not shown)",
    "src": "https://www.mubasher.info/markets/CASE/stocks/ORWE/calendar"
   }
- ]
+ ],
+ "coverage": {
+  "ADIB": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "AMIA": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "AMOC": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 2
+  },
+  "ARCC": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 3
+  },
+  "BONY": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 5,
+   "in_window": 1
+  },
+  "CIRA": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 11,
+   "in_window": 3
+  },
+  "CLHO": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "CPCI": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 3
+  },
+  "EFID": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 5
+  },
+  "EFIH": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 3
+  },
+  "EGAL": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 3
+  },
+  "ETEL": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 2
+  },
+  "FAIT": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "ISPH": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 8
+  },
+  "JUFO": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "LCSW": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "MCQE": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "MFPC": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 2
+  },
+  "MILS": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 3
+  },
+  "MPCI": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 11,
+   "in_window": 4
+  },
+  "MTIE": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "OLFI": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "ORAS": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 1
+  },
+  "ORWE": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 2
+  },
+  "PHDC": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 1
+  },
+  "POUL": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 4
+  },
+  "RACC": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "RMDA": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 1
+  },
+  "SAUD": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "SWDY": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "TMGH": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 0
+  },
+  "VLMRA": {
+   "checked": "2026-12-24",
+   "status": "ok",
+   "rows_parsed": 12,
+   "in_window": 2
+  }
+ }
 }
