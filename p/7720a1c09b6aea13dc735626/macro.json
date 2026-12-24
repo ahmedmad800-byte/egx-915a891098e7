@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-23T11:36:14+02:00",
- "session": "2026-12-22",
+ "asof": "2026-12-24T11:42:11+02:00",
+ "session": "2026-12-23",
  "method": "value = آخر إغلاق/تسوية يومية. chg_pct = آخر قيمة مقابل السابقة، محسوب جوه نفس العقد (مفيش انتقال بين عقدين). vol20_pct = الانحراف المعياري (عينة، n-1) للتغيرات اليومية في آخر 20 جلسة مكتملة قبل جلسة النهاردة، من نفس العقد. alert = true لما |chg_pct| > 1.5 × vol20_pct.",
  "alert_rule": {
   "multiplier": 1.5,
@@ -13,50 +13,50 @@
    "name": "برنت",
    "unit": "USD/barrel",
    "instrument": "ICE Brent future — الشهر الأمامي بالاسم (مش الرمز المستمر)",
-   "contract": "ICE Brent Crude (Feb'27)",
-   "ice_sym": "LCOG7",
-   "yahoo_sym": "BZG27.NYM",
-   "expiry": "2026-12-30",
-   "sessions_left": 6,
-   "next_contract": "ICE Brent Crude (Mar'27)",
-   "next_expiry": "2027-01-29",
-   "date": "2026-12-22",
+   "contract": "ICE Brent Crude (Mar'27)",
+   "ice_sym": "LCOH7",
+   "yahoo_sym": "BZH27.NYM",
+   "expiry": "2027-01-29",
+   "sessions_left": 27,
+   "next_contract": "ICE Brent Crude (Apr'27)",
+   "next_expiry": "2027-02-26",
+   "date": "2026-12-23",
    "basis": "إقفال جلسة مكتملة",
-   "value": 93.9,
-   "prev_close": 90.61,
-   "chg_pct": 3.631,
-   "vol20_pct": 2.627,
-   "vol20_contract": "BZG27.NYM",
-   "alert_threshold_pct": 3.94,
+   "value": 88.45,
+   "prev_close": 91.34,
+   "chg_pct": -3.164,
+   "vol20_pct": 2.449,
+   "vol20_contract": "BZH27.NYM",
+   "alert_threshold_pct": 3.674,
    "alert": false,
    "forming_bar_dropped": {
-    "date": "2026-12-23",
-    "close": 91.06999969482422,
-    "reason": "شمعة لسه بتتكوّن (تاريخها 2026-12-23 في Europe/London) — اتشالت، والقيمة من آخر شمعة مكتملة"
+    "date": "2026-12-24",
+    "close": 87.91000366210938,
+    "reason": "شمعة لسه بتتكوّن (تاريخها 2026-12-24 في Europe/London) — اتشالت، والقيمة من آخر شمعة مكتملة"
    },
-   "source": "cnbc:@LCO.n + yahoo:BZG27.NYM"
+   "source": "cnbc:@LCO.n + yahoo:BZH27.NYM"
   },
   "aluminium": {
    "name": "الألومنيوم",
    "unit": "USD/ton",
    "instrument": "LME Aluminium 3-month هو أساس القيمة والتغير والتنبيه؛ التسوية النقدية مسجلة جنبه",
    "alert_basis": "LME Aluminium 3-month",
-   "date": "2026-12-22",
-   "value": 2695.5,
-   "prev_close": 2702.0,
-   "chg_pct": -0.241,
-   "vol20_pct": 1.126,
-   "alert_threshold_pct": 1.689,
+   "date": "2026-12-23",
+   "value": 2669.0,
+   "prev_close": 2695.5,
+   "chg_pct": -0.983,
+   "vol20_pct": 1.08,
+   "alert_threshold_pct": 1.62,
    "alert": false,
    "cash": {
-    "date": "2026-12-22",
-    "value": 2780.0,
-    "prev_close": 2895.0,
-    "chg_pct": -3.972,
-    "vol20_pct": 3.908
+    "date": "2026-12-23",
+    "value": 2770.0,
+    "prev_close": 2780.0,
+    "chg_pct": -0.36,
+    "vol20_pct": 3.962
    },
-   "cash_premium": 84.5,
-   "cash_premium_prev": 193.0,
+   "cash_premium": 101.0,
+   "cash_premium_prev": 84.5,
    "basis_change": {
     "date": "2026-12-16",
     "from": "LME Aluminium Cash-Settlement",
@@ -69,30 +69,30 @@
    "name": "دولار/جنيه",
    "unit": "EGP per USD",
    "instrument": "سبوت دولار/جنيه",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "basis": "إقفال جلسة مكتملة",
-   "value": 53.8194,
-   "prev_close": 53.9225,
-   "chg_pct": -0.191,
-   "vol20_pct": 0.363,
-   "alert_threshold_pct": 0.544,
+   "value": 53.9089,
+   "prev_close": 53.8194,
+   "chg_pct": 0.166,
+   "vol20_pct": 0.362,
+   "alert_threshold_pct": 0.543,
    "alert": false,
    "source": "cbe:USD (buy/sell/mid)",
-   "buy": 53.7694,
-   "sell": 53.8694,
-   "mid": 53.8194,
+   "buy": 53.8589,
+   "sell": 53.9589,
+   "mid": 53.9089,
    "value_basis": "متوسط (شراء + بيع) / 2",
    "source_url": "https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates/historical-data",
-   "series_days": 38,
+   "series_days": 39,
    "series_range": [
     "2026-11-01",
-    "2026-12-22"
+    "2026-12-23"
    ],
    "prev_day": {
-    "date": "2026-12-21",
-    "buy": 53.8725,
-    "sell": 53.9725,
-    "mid": 53.9225
+    "date": "2026-12-22",
+    "buy": 53.7694,
+    "sell": 53.8694,
+    "mid": 53.8194
    },
    "dropped_bars": [
     {
@@ -121,20 +121,25 @@
     }
    ],
    "forming_bar_dropped": {
-    "date": "2026-12-23",
-    "close": 53.779998779296875,
-    "reason": "شمعة لسه بتتكوّن (تاريخها 2026-12-23 في UTC) — اتشالت، والقيمة من آخر شمعة مكتملة"
+    "date": "2026-12-24",
+    "close": 53.83000183105469,
+    "reason": "شمعة لسه بتتكوّن (تاريخها 2026-12-24 في UTC) — اتشالت، والقيمة من آخر شمعة مكتملة"
    },
-   "basis_note": "الأساس 2026-12-22 من البنك المركزي المصري: شراء 53.7694 / بيع 53.8694 / المتوسط 53.8194 — والقيمة المحسوبة هي المتوسط (شراء+بيع)/2. اليوم السابق 2026-12-21 متوسطه 53.9225 (شراء 53.8725 / بيع 53.9725). السلسلة 38 يوم (2026-11-01 → 2026-12-22). Yahoo احتياطي فقط (للتقلب والشمعة الفاسدة) — القيمة المنشورة من المركزي."
+   "basis_note": "الأساس 2026-12-23 من البنك المركزي المصري: شراء 53.8589 / بيع 53.9589 / المتوسط 53.9089 — والقيمة المحسوبة هي المتوسط (شراء+بيع)/2. اليوم السابق 2026-12-22 متوسطه 53.8194 (شراء 53.7694 / بيع 53.8694). السلسلة 39 يوم (2026-11-01 → 2026-12-23). Yahoo احتياطي فقط (للتقلب والشمعة الفاسدة) — القيمة المنشورة من المركزي."
   }
  },
- "roll": null,
+ "roll": {
+  "from": "ICE Brent Crude (Feb'27)",
+  "to": "ICE Brent Crude (Mar'27)",
+  "date": "2026-12-23",
+  "note": "اتغيّر العقد 5 جلسات قبل الانتهاء؛ التغير محسوب جوه العقد الجديد."
+ },
  "checks": {
   "basis_completed": true,
-  "brent_basis_date": "2026-12-22",
-  "brent_today_london": "2026-12-23",
-  "usdegp_basis_date": "2026-12-22",
+  "brent_basis_date": "2026-12-23",
+  "brent_today_london": "2026-12-24",
+  "usdegp_basis_date": "2026-12-23",
   "usdegp_source": "cbe:USD (buy/sell/mid)",
-  "usdegp_today_utc": "2026-12-23"
+  "usdegp_today_utc": "2026-12-24"
  }
 }
