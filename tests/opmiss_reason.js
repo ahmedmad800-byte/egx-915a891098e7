@@ -14,6 +14,6 @@ t('3 النص بيقول الشرط الرابع مش مقروء', /الشرط �
 t('4 مش بيستخدم النص العام «مفيش فترة مقارنة»', !/مفيش فترة مقارنة/.test(body));
 t('5 النص العام بقى بعد فروع الأسباب (fallback) مش قبلها', html.indexOf("act:'مراجعة: مفيش فترة مقارنة'")>html.indexOf("_v.why==='opmiss'"));
 t('6 _revReason فيها opmiss', /opmiss:'الشرط الرابع مش مقروء/.test(html));
-t('7 نسخة الـsw = 177', /const V='178',/.test(sw), (sw.match(/const V='(\d+)'/)||[])[1]);
+t('7 نسخة الـsw = 177', /const V='179',/.test(sw), (sw.match(/const V='(\d+)'/)||[])[1]);
 console.log('----- '+(pass+fail)+' إجمالي · '+pass+' ناجح · '+fail+' فاشل');
 if(fail)process.exitCode=1;

@@ -964,7 +964,10 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
      في 126 جلسة (وقف احتياطي). ده تنبيه كسر دعم ومش أمر بيع — مفيش بيع تلقائي (قرار 5 ديسمبر 2026). */
   const _SC=(()=>{try{return stopCalc(t,plan0)}catch(e){return null}})();
   const TS0=(_SC&&isN(_SC.v)&&_SC.v>0&&D>_SC.v)?_SC.v:null;
-  const TSe=p?(()=>{const so=storedStop(t);return isN(so)&&(!isN(TS0)||so>TS0)?so:TS0})():TS0;
+  const TSe=p?(()=>{const so=storedStop(t),_sh=stopHist(t),_lse=_sh.length?_sh[_sh.length-1]:null,
+  /* Muse 24/12: a stored level governs the display only when it carries a date. A dateless seed is a record, not a stop. */
+  _dt=!!(_lse&&_lse.ev!=='seed'&&_lse.d&&_lse.d!=='legacy');
+  return (isN(so)&&_dt&&(!isN(TS0)||so>TS0))?so:TS0})():TS0;
   const TS=TSe;
   /* حارس العرض (15 ديسمبر 2026): وقف أقرب من نص ضجيج اليوم بيطلع عائد/مخاطرة رقم بلا معنى (PHDC 156).
      الحساب بيفضل زي ما هو، لكن الرقم المعروض بيتشال والبوابة بتفضل معلقة زي g[5]. */
@@ -1079,7 +1082,11 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   if(blocked&&(r.Q<=0||!isN(Jr)))dec='معلق: راجع البيانات';
   else if(r.Q>0){const fbrk=(()=>{try{const f=addFund(t);return !!(f.state==='failed'&&f.breaks&&f.breaks.length)}catch(e){return false}})();
    const frev=(()=>{try{const f=addFund(t);return !!(f.state==='review'&&f.review&&f.review.length)}catch(e){return false}})();
-   if(fbrk)dec='بيع';
+   /* Muse 24/12: a confirmed break makes the word an obligatory review - never an add - while the review is open. */
+   const _brkNow=(()=>{try{const _zz=stopStatus(t);const _b=!!(_zz&&(_zz.state==='confirmed'||_zz.state==='blocked'));if(!_b)return false;
+    const _ro=revOpen(t);return !!(_ro&&_ro.active)}catch(e){return false}})();
+   if(_brkNow)dec='مراجعة إلزامية';
+   else if(fbrk)dec='بيع';
    else if((isN(r.netPL)&&(D/r.J-1)>=P.recPartial&&trim2)||r.V>0&&r.BB>r.V)dec='تقليل';
    else if(frev)dec='مراجعة';
    else if(Jr<P.recReduce)dec='مراجعة';
@@ -2987,13 +2994,22 @@ function stopFor(tk){const c=stopCalc(tk),so=storedStop(tk),own=!!position(tk),/
     لأن stopStatus بيقيس الكسر على الإغلاق: وقف بين اللحظي والإغلاق كان بيطلع «كسر مؤكد» في نفس اللحظة. */
  const _lb=(S.hist[tk]||[]).slice(-1)[0],_close=(_lb&&isN(_lb.c)&&_lb.c>0)?_lb.c:null,_pxv=px(tk);
  const _last=(_close!=null&&isN(_pxv))?Math.min(_close,_pxv):(_close!=null?_close:_pxv);
- let v=v0;
+ let v=v0,held=null;
+ /* Hold the selected level (Muse 24/12/2026): a broken stored stop stays the governing record
+    until three closes above it, a recorded decision, or a higher qualifying level forms. */
+ if(own&&isN(so)){const sh=stopHist(tk),lse=sh.length?sh[sh.length-1]:null;
+  const dated=!!(lse&&lse.ev!=='seed'&&lse.d&&lse.d!=='legacy');
+  const hh=(S.hist[tk]||[]).filter(x=>isN(x.c));
+  const lc=hh.length?hh[hh.length-1].c:null;
+  const abv=hh.slice(-3).filter(x=>x.c>so).length;
+  const higher=isN(c.v)&&c.v>so;
+  if(dated&&isN(lc)&&lc<=so&&abv<3&&!higher)held=so}
  if(isN(v)&&isN(_last)&&_last>0&&v>=_last){
   const _cand=[c.v].filter(x=>isN(x)&&x>0&&x<_last);
   const _pick=_cand.length?_cand[0]:null;
   txt=(c.txt?c.txt+' · ':'')+'الأساس طلع فوق آخر إغلاق '+fmtP(_last)+' فاترفض كوقف'+(_pick!=null?' — الوقف بقى '+fmtP(_pick):' — مفيش دعم تحت السعر — مفيش وقف');
   v=_pick;
- }if(useStored){const h=stopHist(tk),last=h.length?h[h.length-1]:null;txt='وقف محفوظ مسجّل'+(last&&last.d&&last.d!=='legacy'?' · '+DMY(last.d):'')+(c.prov?' · مفيش دعم محسوب، وأدنى إغلاق في 126 جلسة '+fmt(c.v):(isN(c.v)?' · أعلى من الدعم المحسوب '+fmt(c.v):' · مفيش دعم محسوب في آخر 126 جلسة'))}return {v,txt,stored:useStored}}
+ }if(held!=null)v=held;if(useStored){const h=stopHist(tk),last=h.length?h[h.length-1]:null;txt='وقف محفوظ مسجّل'+(last&&last.d&&last.d!=='legacy'?' · '+DMY(last.d):'')+(c.prov?' · مفيش دعم محسوب، وأدنى إغلاق في 126 جلسة '+fmt(c.v):(isN(c.v)?' · أعلى من الدعم المحسوب '+fmt(c.v):' · مفيش دعم محسوب في آخر 126 جلسة'))}if(held!=null){const _h=stopHist(tk),_l=_h.length?_h[_h.length-1]:null;txt='مستوى محفوظ ومكسور · المستوى '+fmt(held)+(_l&&_l.d&&_l.d!=='legacy'?' من '+DMY(_l.d):'')+' · الإغلاق '+(_last!=null?fmtP(_last):'—')+' تحت المستوى — الكسر قائم لحد ما يتقفل بقرار أو بثلاث إغلاقات فوقه'}return {v,txt,stored:useStored,held:held}}
 
 // ---- كسر الوقف كإجراء مستقل (لا يغيّر القرار ولا أي وزن) ----
 // none | approaching (فوق الوقف بأقل من 3%) | intraday (السعر اللحظي تحت الوقف والإغلاق المؤكد فوقه) | confirmed (إغلاق مؤكد عند الوقف أو تحته) | blocked (كسر مؤكد والتنفيذ متعذر)
@@ -3049,6 +3065,8 @@ function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.e
  const drp=(S.stopDrop||{})[tk];if(drp&&isN(drp.from)&&isN(drp.to))body+='<div class="mut" style="font-weight:400">الوقف المحسوب نزل من '+f(drp.from)+' لـ '+f(drp.to)+' في '+DMY(drp.d)+' — '+(drp.why==='tie'?'الكلستر القديم لسه موجود بنفس عدد اللمسات، والمحرك خد الكلستر الأحدث (تعادل في عدد اللمسات)':'كلستر خرج من نافذة 126 جلسة')+'، فالوقف المحسوب اتحرك لتحت. الوقف المخزّن مش بينزل.</div>';
  const _g=stopGate(tk);
  if(z.owned)body+='<div class="mut" style="font-weight:400">'+(_g.ok?(_g.floor!=null&&isN(z.effective)&&Math.abs(z.effective-_g.floor)<1e-6?'وقف محفوظ '+f(z.effective)+' = تكلفة + 5% ('+f(_g.avg)+' × 1.05)':_g.why):_g.why)+'</div>';
+ const _sh=stopHist(tk),_se=_sh.length?_sh[_sh.length-1]:null;
+ if(_se&&_se.ev==='seed')body+='<div class="mut" style="font-weight:400">سجل تاريخي: مستوى محفوظ بلا تاريخ '+f(_se.v)+' — مسجّل كسجل مش كوقف، ومش داخل في الوقف الفعّال ولا في التنبيهات ولا في حجم المركز.</div>';
  body+=revLogHtml(tk);if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي '+cur+' · R:R عند الشراء '+(rr0!=null?rr0:'غير مسجل')+'</div>';
  return row('الوقف الفعال',f(z.effective),body,'var(--r)')}
 
@@ -3426,7 +3444,7 @@ const vbar=v=>{const c=v>=80?CL.good:v>=50?CL.warn:CL.bad;return `<div class="bw
 const POS={'شراء':.1,'تعزيز':.25,'احتفاظ':.42,'انتظار':.55,'تقليل':.75,'بيع':.92};
 function needlePos(sg,sc){const f=sg.conf/100,g=sg.sig;
  if(g=='شراء'||g=='تعزيز')return 75+25*f;if(g=='احتفاظ'||g=='انتظار')return 50+25*Math.max(0,Math.min(1,(sc-40)/30));if(g=='تقليل')return 50-25*f;return 25-25*f}
-const SIXC={'شراء':'var(--g)','تعزيز':'var(--g)','احتفاظ':'var(--bl)','انتظار':'var(--mut)','مراجعة':'var(--am)','تقليل':'var(--r)','بيع':'var(--r)'};
+const SIXC={'شراء':'var(--g)','تعزيز':'var(--g)','احتفاظ':'var(--bl)','انتظار':'var(--mut)','مراجعة':'var(--am)','تقليل':'var(--r)','بيع':'var(--r)','مراجعة إلزامية':'var(--r)'};
 function gauge(sg,sc,w0){const dwF=(()=>{try{const F=sg&&sg.x&&sg.x.F,m=marketState();return (m.down&&isN(F)&&F>=65)?F:null}catch(e){return null}})();
  const dwH=dwF!=null?'<div class="why" style="margin-top:6px;padding:7px 9px;border-radius:8px;font-size:11.5px;line-height:1.5;text-align:start"><b>تحذير:</b> السوق هابط (المؤشرات تحت متوسط 200 يوم وقبل مستواها بـ6 شهور) والدرجة الفنية '+fmt(dwF,0)+' — الدرجة العالية هنا إشارة تأخر مش تأهيل</div>':'';const cx=110,cy=108,r=80,pt=(a,rr)=>[cx+rr*Math.cos(a*Math.PI/180),cy-rr*Math.sin(a*Math.PI/180)];
  const arc=(a1,a2,c)=>{const [x1,y1]=pt(a1,r),[x2,y2]=pt(a2,r);return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${c}" stroke-width="16"/>`};
@@ -4939,7 +4957,7 @@ function GATEDEF(def){return {off:'مقفولة',qoq:'ربع واحد',qq:'رب�
 /* كلمة واحدة لكل سهم على كل الشاشات (قرار 9 ديسمبر 2026): لو البوابة طلعت «مراجعة» بس،
    الكلمة المعروضة تبقى القرار التحليلي (dec) وسبب المراجعة يتكتب سطر واحد جوه البلوك.
    كلمة البوابة (t) تفضل زي ما هي لأن أوامر التنفيذ بتقراها — العرض بس هو اللي بيتوحد. */
-const DEFINITE_DEC=['بيع','تقليل','شراء','تعزيز','احتفاظ','انتظار'];
+const DEFINITE_DEC=['بيع','تقليل','شراء','تعزيز','احتفاظ','انتظار','مراجعة إلزامية'];
 function _revReason(why){return {fvbelow:'السعر تحت القيمة العادلة مع تدهور مؤكد',fvoldexit:'قيمة عادلة قديمة — غير منطبق ومتشالة من المقارنة',bankna:'غير منطبق — بنك (تعريف PPOP مش متاح)',fvnofv:'مفيش قيمة عادلة محسوبة',opmiss:'الشرط الرابع مش مقروء (ربح تشغيلي ناقص)',none:'مفيش فترة مقارنة مكتملة',block:'مفيش تدهور مؤكد',nobuy:'تدهور مؤكد يمنع الدخول والإضافة',nrec:'بند غير متكرر في سنة المقارنة — الإشارة مراجعة مش تدهور',divergence:'صافي الربح والتشغيلي في اتجاهين مختلفين — مراجعة مش تدهور ولا نمو'}[why]||'المراجعة مفتوحة'}
 function verdictWord(tk){const x=getRC()[tk],p=position(tk),an=(x&&x.dec)||'—';let t=an;if(p){const ti=tgtInfo(tk),tt=ti.t;if(ti.kind==='res'&&isN(tt)&&px(tk)>=tt)t='تقليل'}
  const g=sellGateApply(tk,t);
@@ -4973,7 +4991,7 @@ function verdictWord(tk){const x=getRC()[tk],p=position(tk),an=(x&&x.dec)||'—'
   o.note='خسارة '+fmt(_ls,0)+' ج.م على المركز — القرار التحليلي '+an+'، ومفيش مراجعة مفتوحة (فاتح الخسارة اتلغى كمراجعة 21/12)';return o}
  return fin(g.v,g.why)}
 function decSix(tk){const x=getRC()[tk],p=position(tk),e=execAction(tk);const an=(x&&x.dec)||'—',v=verdictWord(tk);let t=v.dw||v.t,cls='n',sub='';
- if(v.dw){t=v.dw;cls=(v.dw==='بيع'||v.dw==='تقليل')?'r':(v.dw==='شراء'||v.dw==='تعزيز')?'g':'n';sub=v.note||''}
+ if(v.dw){t=v.dw;cls=(v.dw==='بيع'||v.dw==='تقليل'||v.dw==='مراجعة إلزامية')?'r':(v.dw==='شراء'||v.dw==='تعزيز')?'g':'n';sub=v.note||''}
  else if(v.why==='fv'){t='بيع';cls='r';sub='تدهور مؤكد والسعر '+fmtP(px(tk))+' عند القيمة العادلة '+fmtP(v.fv?v.fv.value:null)+' أو فوقها'}
  else if(v.why==='fvbelow'){t=v.v||'بيع';cls='r';sub='السعر '+fmtP(px(tk))+' تحت القيمة العادلة '+fmtP(v.fv?v.fv.value:null)+' — القيمة العادلة تعليم مش فيتو'}
  else if(v.why==='fvoldexit'){sub='قيمة عادلة قديمة'+(v.fv&&v.fv.asOf?' (محسوبة على '+DMY(v.fv.asOf)+')':' (تاريخها مش معروف)')+' — غير منطبق، والقرار زي ما هو'}
@@ -5060,6 +5078,9 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
  if(isN(x.val&&x.val.displayValue)&&pr>0){const mos=(x.val.displayValue-pr)/x.val.displayValue,mf=CF.P.mos;st2=mos>=mf?'met':'failed';
   n2=(mos>=0?'السعر أقل من القيمة المعروضة بـ '+fmt(mos*100,1)+'%':'السعر فوق القيمة المعروضة بـ '+fmt(-mos*100,1)+'%')+' (هامش الأمان '+fmt(mf*100,0)+'%)'+(st2==='failed'?' — ظل: بيتسجل ومش حاجز':'')}
  push('v','السعر أصبح أكثر جاذبية مقابل القيمة العادلة (ظل)',st2,n2,n2,true);
+ // Muse 24/12: the add gate blocks on a confirmed break independently of the decision word.
+ let _bstate='unknown';try{const _bz=stopStatus(tk);_bstate=(_bz&&(_bz.state==='confirmed'||_bz.state==='blocked'))?'failed':((_bz&&_bz.state==='approaching')?'unknown':'met')}catch(e){}
+ push('brk','مفيش كسر مؤكد على الوقف الفعّال',_bstate,'كسر مؤكد بالإغلاق: التعزيز مقفول لحد ما يتقفل الكسر بقرار مسجّل أو بثلاث إغلاقات فوقه','كسر مؤكد — التعزيز مقفول');
  // 3) سبب النزول مفهوم ومش مشكلة خاصة بالشركة
  let st3='unknown',n3='مش واضح من البيانات لو النزول على السهم ولا على السوق';
  if(x.lv.flag==='نعم'){st3='failed';n3='في علم خطر جوهري على الشركة'}
