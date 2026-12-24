@@ -1073,7 +1073,8 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const _dc=(_df&&_df.state==='ok'&&_df.flag===true)?(()=>{try{return degConvert(t,_df)}catch(e){return {flag:true,why:'',note:''}}})():null;
   const _degBlock=!!(_dc&&_dc.flag);
   /* Muse 22/12: a suspended fair value must not enter the decision. fvSus mirrors fvSuspended(). */
-  const fvSus=!!(mg||(_df&&_df.state==='ok'&&_df.flag));
+  /* قرار أحمد 24/12 12:13: دراسة الدمج مش سبب لوقف القيمة — قفل شراء بس. الوقف من فلاج التدهور وحده. */
+  const fvSus=!!(_df&&_df.state==='ok'&&_df.flag);
   /* قرار 13 ديسمبر 2026: بوابة الشراء بقت تشمل g[10] (الكاش/حجم الدفعة) — كانت هي البوابة الوحيدة
      الناقصة، فسهم بلا كاش كافٍ كان يطلع «شراء» وفوقه «حجم الشراء المقترح أقل من الحد الأدنى». */
   const FX=(m.sector&&r.AR==1&&D>0&&[2,7,8,9,10,11,12].every(i=>g[i]===1)&&v.Z==1&&isN(Jr)&&Jr>=P.recBuy&&!_degBlock)?1:0;
@@ -1711,8 +1712,11 @@ function cashGate(){const a=allocCash(),rc=getRC();let planned=0;const opps=[];
 }
 function cashGateCard(){const g=cashGate();if(!g.better&&!g.partial)return '';
  return `<div class="card" style="margin-top:10px;border:1px solid var(--am)"><div class="h"><span>بوابة النقد</span><span class="chip" style="background:var(--am);color:#fff">Cloud / صندوق شرعي</span></div><div style="font-size:12.5px;line-height:1.7">${g.better?'لا توجد فرصة شراء أو تعزيز مناسبة حاليًا بعد مراعاة الدفعات المخططة والأوامر المعلقة.':'بعد الدفعات المخططة الحالية يتبقى نقد فائض.'} الفائض ${L(fmt(g.surplus,0))} ج.م، وCloud أو الصندوق الشرعي أفضل حاليًا لهذا الفائض من تركه نقدًا بلا عائد.</div><div class="mut" style="font-size:10.5px;margin-top:3px">الكاش الحر شامل Cloud ${L(fmt(g.free,0))} ج.م · الدفعات المخططة ${L(fmt(g.planned,0))} ج.م</div></div>`}
-function fvSuspended(tk){const x=getRC()[tk]||{};let weak=false;try{const d=deterFlag(tk);weak=!!(d&&d.state==='ok'&&d.flag)}catch(e){}
- return !!(x.mg||weak)}
+function fvSuspended(tk){let weak=false;try{const d=deterFlag(tk);weak=!!(d&&d.state==='ok'&&d.flag)}catch(e){}
+ /* قرار أحمد 24/12 12:13: «دراسة الدمج مجرد دراسة لم يتك اتخاذ اي إجراء لي توقف قيمتها».
+    دراسة الدمج بقت قفل شراء بس، ومش سبب لوقف القيمة العادلة. الوقف بقى بسبب تقييمي واحد:
+    فلاج التدهور التشغيلي في آخر ربع. */
+ return !!weak}
 function monthRows(ps){if(!ps.ok)return [];const rows=[],by={};ps.days.forEach((d,i)=>{const m=d.slice(0,7);(by[m]=by[m]||[]).push(i)});
  Object.keys(by).sort().forEach(m=>{const ii=by[m],i0=ii[0],i1=ii[ii.length-1],prevI=i0-1,start=prevI>=0?ps.V[prevI]:0,end=ps.V[i1],fl=ii.reduce((a,i)=>a+ps.flows[i],0);
   let g=1;ii.forEach(i=>{if(i>0&&ps.V[i-1]>0)g*=1+((ps.V[i]-ps.flows[i])/ps.V[i-1]-1)});
@@ -1810,7 +1814,7 @@ function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {
      else dk.push('السعر مش في منطقة الدخول'+(_foOk?(' — '+_fo):''))}
     if(x.fin&&x.fin.part&&!p)dk.push('القوائم المالية جزئية ('+x.fin.comp+'%)');
    if(x.fvWarn)dk.push('تحذير: القيم العادلة متباعدة وغير موثوقة، بلا حظر للقرار');
-   if(x.mg)dk.push(x.mgInfo&&x.mgInfo.review?'مراجعة مطلوبة: دراسة دمج مفتوحة عدّت 30 يوم من غير شروط، والقيمة العادلة لسه معلقة':'دراسة دمج مفتوحة بدون شروط — القيمة العادلة معلقة');
+   if(x.mg)dk.push((x.mgInfo&&x.mgInfo.review?'مراجعة مطلوبة: دراسة دمج مفتوحة عدّت 30 يوم من غير شروط':'دراسة دمج مفتوحة بدون شروط')+' — الشراء الجديد مقفول'+(x.mgInfo&&x.mgInfo.next?(' لحد '+DMY(x.mgInfo.next)):'')+'، ومش وقف للقيمة العادلة');
    if(x.evNeg)dk.push('خبر سلبي خلال آخر '+EV_BLOCK_DAYS+' أيام — ممنوع الشراء الجديد حتى ينتهي أثره');
    if(!dk.length)dk.push('شروط الدخول لم تكتمل')}
   one=(sig=='شراء'?'مؤهل للدخول':'التوصية '+sig)+' بسبب: '+dk.join(' و');
@@ -5576,7 +5580,7 @@ function fvRelBadge(tk){let v={};try{v=(getRC()[tk]||{}).val||{}}catch(e){}
  return `<span class="chip" style="background:${st.c};color:#fff;font-size:10px;margin-inline-start:4px">${L(st.t)}</span><button class="btn ibtn" data-info="fvRel_${tk}" data-title="حالة القيمة العادلة" style="padding:0 7px;font-size:11px;line-height:1.5;margin-inline-start:2px;vertical-align:middle;cursor:pointer" title="حالة القيمة العادلة">i</button><div id="fvRel_${tk}" hidden style="display:none">${L(st.n+' '+FV131.honesty)}</div>`}
 function fairCard3(tk){const x=getRC()[tk]||{},v=x.val||{},fx=x.fin||{};
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card" style="margin-top:10px"><div class="h"><span>القيمة العادلة</span></div><div style="font-size:18px;font-weight:700">غير متاحة</div><div class="mut" style="font-size:10.5px;margin-top:3px;line-height:1.6">${L(DATABLOCK[tk])}</div></div>`;
- if(fvSuspended(tk))return `<div class="card" style="margin-top:10px"><div class="h"><span>القيمة العادلة</span>${fvRelBadge(tk)}</div><div style="font-size:18px;font-weight:700">غير متاحة أثناء الوقف</div><div class="mut" style="font-size:10.5px;margin-top:3px;line-height:1.6">لا تعرض قيمة تنفيذية حتى تنتهي المراجعة المالية أو دراسة الدمج بقرار واضح.</div></div>`;
+ if(fvSuspended(tk))return `<div class="card" style="margin-top:10px"><div class="h"><span>القيمة العادلة</span>${fvRelBadge(tk)}</div><div style="font-size:18px;font-weight:700">غير متاحة أثناء الوقف</div><div class="mut" style="font-size:10.5px;margin-top:3px;line-height:1.6">لا تعرض قيمة تنفيذية حتى تنتهي المراجعة المالية بقرار واضح.</div></div>`;
  const bank=(META[tk]||{}).type=='بنك',am=fvSpreadOf(v),pi=v.peInfo||{};
  let tt=null;try{tt=ttmOf(tk)}catch(e){}
  const win=tt&&tt.ok?('نافذة القوائم '+tt.from+' إلى '+tt.to+(tt.gapQuarters?' · فجوة '+tt.gapQuarters+' ربع':' · بلا فجوة')):'نافذة القوائم غير متاحة';

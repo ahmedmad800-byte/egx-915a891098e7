@@ -13,7 +13,7 @@ const has=s=>html.indexOf(s)>-1;
 
 /* ---- item 1: a suspended fair value must not enter the decision ---- */
 t('1 fvSus is declared from the same inputs as fvSuspended',
-  has("const fvSus=!!(mg||(_df&&_df.state==='ok'&&_df.flag));"));
+  has("const fvSus=!!(_df&&_df.state==='ok'&&_df.flag);"));  /* 24/12: دراسة الدمج مش سبب لوقف القيمة (قرار أحمد 12:13) */
 t('2 fvSus is published on the row so the cards can read it',
   has('out[t]={size:_SZ,fvSus:fvSus,'));
 t('3 target falls back to the technical level when the value is suspended',
