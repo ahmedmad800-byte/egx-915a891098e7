@@ -106,6 +106,57 @@
      "data_ok": true
     }
    ]
+  },
+  {
+   "session": "2026-12-24",
+   "written_at": "2026-12-24T15:46:00+02:00",
+   "engine": "sw184",
+   "engine_commit": "595d8ca",
+   "prices_asof": "2026-12-24",
+   "signals": [
+    {
+     "id": "CPCI|2026-12-24",
+     "tk": "CPCI",
+     "decision": "مؤهل للدخول",
+     "entry": 464.62,
+     "atr14": 16.2784,
+     "atr_pct": 3.5,
+     "noise_pct": 1.71,
+     "stop_current": 440.01,
+     "stop_current_pct": 5.3,
+     "stop_m15": 440.01,
+     "stop_m15_pct": 5.3,
+     "stop_b2": 432.0631,
+     "stop_b2_pct": 7.01,
+     "target": 536.6855,
+     "target_pct": 15.51,
+     "rr_current": 2.93,
+     "band_lo": 426.8097,
+     "band_hi": 446.6101,
+     "data_ok": true
+    },
+    {
+     "id": "ORWE|2026-12-24",
+     "tk": "ORWE",
+     "decision": "مؤهل للدخول",
+     "entry": 23.26,
+     "atr14": 0.6625,
+     "atr_pct": 2.85,
+     "noise_pct": 2.66,
+     "stop_current": 21.95,
+     "stop_current_pct": 5.63,
+     "stop_m15": 21.95,
+     "stop_m15_pct": 5.63,
+     "stop_b2": 21.935,
+     "stop_b2_pct": 5.7,
+     "target": 47.232,
+     "target_pct": 103.06,
+     "rr_current": 18.3,
+     "band_lo": 21.95,
+     "band_hi": 22.9897,
+     "data_ok": true
+    }
+   ]
   }
  ],
  "outcomes": []
