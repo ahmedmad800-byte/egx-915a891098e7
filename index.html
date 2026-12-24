@@ -1302,11 +1302,18 @@ const px=tk=>(S.prices[tk]??ST[tk].price);
 function pxLabel(tk,price){try{/* Muse 22/12 item 7: a live quote must say how old it is. Age comes from LIVE.t, the same stamp the label already prints - no second threshold. */
  const pxAge=t=>{try{const ms=Date.now()-Date.parse(t);if(!isFinite(ms))return '';const m=Math.max(0,Math.floor(ms/60000));return m<1?'أقل من دقيقة':(m===1?'دقيقة واحدة':(m===2?'دقيقتين':(m<=10?m+' دقائق':m+' دقيقة')))}catch(e){return ''}};
  if(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0){const _a=pxAge(LIVE.t);
-  /* Muse 24/12: surface the stale state with the threshold the app already owns (priceAge > P.priceLag). No second threshold. */
-  let _st=false;try{if(typeof getRC==='function'&&typeof P!=='undefined'&&P&&isN(P.priceLag)){const _x=getRC()[tk];_st=!!(_x&&_x.priceAge!=null&&_x.priceAge>P.priceLag)}}catch(e){}
+  /* Muse 24/12: the card names the price state AND the threshold it is judged against.
+     The threshold is the app's own CF.P.priceLag (sessions, the same one the decision uses) — no second threshold.
+     The tick's age (minutes, from LIVE.t) and the bar's age (sessions, priceAge) are two different
+     quantities: the minutes are printed as a fact, the state is decided only by priceAge vs CF.P.priceLag. */
+  const pxState=tk=>{try{const th=(typeof CF!=='undefined'&&CF&&CF.P&&isN(CF.P.priceLag))?CF.P.priceLag:null;let pa=null;try{const _x=(typeof getRC==='function')?getRC()[tk]:null;if(_x&&_x.priceAge!=null)pa=_x.priceAge}catch(e){}
+   const jn=n=>((n>=3&&n<=10)?(n+'\u00A0جلسات'):(n+'\u00A0جلسة'));
+   if(pa==null||th==null)return 'حالة الأسعار: غير متاح';
+   return (pa>th)?('الأسعار قديمة (آخر شمعة '+jn(pa)+' · العتبة '+jn(th)+')'):('الأسعار حديثة (العتبة '+jn(th)+')')}catch(e){return ''}};
   const _lb=(S.hist[tk]||[]).slice(-1)[0];
   if(_lb&&_lb.d&&String(LIVE.t).slice(0,10)<_lb.d)return 'سعر مخزّن — آخر جلسة '+L(DMY(_lb.d));
-  return 'سعر لحظي '+L(LIVE.t.slice(11,16))+(_a?' · عمره '+L(_a):'')+(_st?' · قديم':'')}
+  const _stt=pxState(tk);
+  return 'سعر لحظي '+L(LIVE.t.slice(11,16))+(_a?' · عمره '+L(_a):'')+(_stt?' · '+L(_stt):'')}
  const h=S.hist[tk]||[],lb=h.length?h[h.length-1]:null;
  if(lb&&isN(lb.c)&&isN(price)&&Math.abs(price-lb.c)<1e-9)return 'عن آخر جلسة';
  return 'سعر مخزّن'+(lb&&lb.d?(' — آخر جلسة '+L(DMY(lb.d))):'');}catch(e){return 'عن آخر جلسة'}}
@@ -5603,7 +5610,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   body+=L('لحد ما البيان يتقرأ، المكرر والقيمة العادلة موقوفين.');
   return `<div class="card" style="margin-top:12px;border:1px solid var(--am)"><div class="h"><span>${L('بيانات تحت التحقق')}</span><span class="chip" style="background:var(--am);color:#fff">${L('المكرر والقيمة العادلة موقوفين')}</span></div>
   <div class="mut" style="font-size:11.5px;line-height:1.7">${body}</div></div>`})()}<div class="card" style="margin-top:12px"><div class="shero"><div class="shname"><div class="row" style="border:0;padding:0">${badge(tk)}<div class="grow"><div class="shn">${s.name}${leaderBadge(tk)}</div><div class="mut">${L(tk)} · ${s.sector}${p?' · مملوك':''}${failBadge(tk)}</div>${(()=>{const mc=mcapOf(tk);if(!mc)return '';const ml=mktLeader(tk);
-  return `<div class="mut" style="font-size:10.5px;line-height:1.5">${L(fmt(mc.cap/1000,1))} ${L('مليار قيمة سوقية')}${(ml&&ml.ok)?(' · '+L('أكبر وزن في قطاعه')):''}<div style="font-size:10px">${L(fmt(mc.count,2))} ${L('مليون سهم')}${mc.basis==='wa_fallback'?(' · '+L('متوسط وزني — المُصدر مش مطبوع')):(mc.basis==='vendor'?(' · '+L('عدد المورّد')):'')} · <bdi dir="ltr" style="unicode-bidi:isolate">${L(DMY(mc.asof))}</bdi></div></div>`})()}</div></div><div class="shprice"><div class="shp">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-weight:400">${L(pxLabel(tk,price))}</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div class="shgauge">${gauge(sg,sc,decSix(tk).t)}<div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div></div>`;
+  return `<div class="mut" style="font-size:10.5px;line-height:1.5">${L(fmt(mc.cap/1000,1))} ${L('مليار قيمة سوقية')}${(ml&&ml.ok)?(' · '+L('أكبر وزن في قطاعه')):''}<div style="font-size:10px">${L(fmt(mc.count,2))} ${L('مليون سهم')}${mc.basis==='wa_fallback'?(' · '+L('متوسط وزني — المُصدر مش مطبوع')):(mc.basis==='vendor'?(' · '+L('عدد المورّد')):'')} · <bdi dir="ltr" style="unicode-bidi:isolate">${L(DMY(mc.asof))}</bdi></div></div>`})()}</div></div><div class="shprice"><div class="shp">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;white-space:normal;min-width:0"><span class="mut" style="font-weight:400;white-space:normal;overflow-wrap:anywhere">${L(pxLabel(tk,price))}</span><span class="${s.chg>=0?'g':'r'}">${L(pct(s.chg,2))}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:13px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div><div class="shgauge">${gauge(sg,sc,decSix(tk).t)}<div style="text-align:center;margin-top:2px">${badgeE('fw')}</div></div></div></div></div>`;
  const head=`<div class="hd" style="padding-bottom:20px"><a class="back" href="#/stocks">‹ الأسهم</a><div style="margin-top:6px"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" style="background:#17355f;border-color:#2a4a7c;color:#fff"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div></div>`+ncard+seg([['overview','القرار'],['finval','المالي والتقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),(tab=='fin'||tab=='val')?'finval':tab);
 
  const rc0=getRC()[tk]||{},_fm=window.__FINMEM=window.__FINMEM||{};let fx=rc0.fin;
