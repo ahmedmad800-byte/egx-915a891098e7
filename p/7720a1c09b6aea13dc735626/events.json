@@ -1,16 +1,6 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "events": [
-  {
-   "t": "OLFI",
-   "type": "dividend",
-   "date": "2026-09-24",
-   "ex": null,
-   "pay": "2026-09-24",
-   "amount": null,
-   "note": "Cash dividend (distribution date; ex = entitlement date as listed; amount not shown)",
-   "src": "https://www.mubasher.info/markets/CASE/stocks/OLFI/calendar"
-  },
   {
    "t": "EFID",
    "type": "bonus",
@@ -211,6 +201,16 @@
    "amount": null,
    "note": "Board meeting: financial results",
    "src": "https://www.mubasher.info/markets/CASE/stocks/ETEL/calendar"
+  },
+  {
+   "t": "ETEL",
+   "type": "other",
+   "date": "2026-11-12",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "note": "إجتماع مجلس إدارة — إعلان نتائج الأعمال, —",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/ETEL/calendar"
   },
   {
    "t": "VLMRA",
