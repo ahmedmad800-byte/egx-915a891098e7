@@ -3774,8 +3774,14 @@ function yrInfo(tk,o){
 }
 const YRSRC={qsum:'مجموع أرباع',printed:'مطبوع',invalid:'سلسلة غير صالحة',partial:'ناقص — أقل من 4 أرباع',unknown:'مصدر غير مسجّل'};
 function finBars(tk){
- const infos=[1,2,3,4,5,6].map(o=>yrInfo(tk,o)).filter(Boolean);
- if(!infos.length)return '<div class="mut">لا توجد بيانات مالية مسجلة لهذا السهم. <a href="#/more/data/'+tk+'">أضفها من هنا</a></div>';
+ const _cols=[1,2,3,4,5,6].map(o=>({o:o,yi:yrInfo(tk,o)}));
+ /* سنة لسه مش منشورة: العمود موجود في العناوين، وفيه أرباع، ومفيش رقم سنوي — تتقال بجملة، مش خانة فاضية.
+    الشرط محصور في السنة الحالية أو الأحدث، فسنة ناقصة لسبب تاني مابتاخدش الجملة دي. */
+ const _curY=new Date().getFullYear();
+ const nopub=_cols.filter(x=>!x.yi&&FLAB[x.o]&&/^\d{4}$/.test(FLAB[x.o])&&+FLAB[x.o]>=_curY
+   &&((((window.QALL||{})[tk]||{}).periods||[]).some(q=>q&&q.period_end&&String(q.period_end).slice(0,4)===FLAB[x.o]))).map(x=>FLAB[x.o]);
+ const infos=_cols.map(x=>x.yi).filter(Boolean);
+ if(!infos.length&&!nopub.length)return '<div class="mut">لا توجد بيانات مالية مسجلة لهذا السهم. <a href="#/more/data/'+tk+'">أضفها من هنا</a></div>';
  const d=infos.map(x=>({y:x.y,r:x.hid?null:x.rev,n:x.hid?null:x.ni,nr:nrYearHit(tk,x.y),src:x.src,bad:x.bad,why:x.why}));
  const vals=d.flatMap(x=>[x.r,x.n]).filter(isN),mx=Math.max(1,...vals.map(Math.abs)),W=320,H=170,base=H/2+8,sc=(H/2-26)/mx,bw=Math.min(22,(W/d.length-14)/2),bank=d.every(x=>x.r==null);
  const f=v=>Math.abs(v)>=1000?fmt(v/1000,1)+'مليار':fmt(v,0)+'م';
@@ -3797,7 +3803,8 @@ function finBars(tk){
   +inval.map(x=>'<div style="margin-top:5px;padding:6px 8px;border:1px solid var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">'+L('سلسلة غير صالحة')+' — <bdi dir="ltr" style="unicode-bidi:isolate">'+x.y+'</bdi></b><div class="mut" style="font-size:11px;line-height:1.7">'+L(x.why||'السنة مش صالحة كسنة كاملة، فممنوع تتعرض كرقم سنوي.')+'</div></div>').join('')
   +d.filter(x=>x.nr).map(x=>'<div style="margin-top:5px;padding:6px 8px;border:1px dashed var(--am);border-radius:8px"><b style="color:var(--am);font-size:11.5px">'+L('فيه بند غير متكرر')+' — <bdi dir="ltr" style="unicode-bidi:isolate">'+x.y+'</bdi></b>'
    +x.nr.map(r=>(r.reason_lines||[r.reason]).map(t=>'<div class="mut" style="font-size:11px;line-height:1.75;margin-top:2px">'+numIso(t)+'</div>').join('')).join('')
-   +'<div class="mut" style="font-size:10.5px">'+L('صافي سنة ')+L(x.y)+' = '+L(fmt(x.n,2))+' '+L('مليون، منها '+fmt(r0(x.nr),2)+' من ربع واحد.')+(()=>{const a=nrAdjusted(tk,x.y+'-01-01',x.y+'-12-31','net_income');return a?(' '+L('وبدون البند:')+' '+L(fmt(a.adj,2))+' '+L('مليون')):''})()+'</div></div>').join('')}
+   +'<div class="mut" style="font-size:10.5px">'+L('صافي سنة ')+L(x.y)+' = '+L(fmt(x.n,2))+' '+L('مليون، منها '+fmt(r0(x.nr),2)+' من ربع واحد.')+(()=>{const a=nrAdjusted(tk,x.y+'-01-01',x.y+'-12-31','net_income');return a?(' '+L('وبدون البند:')+' '+L(fmt(a.adj,2))+' '+L('مليون')):''})()+'</div></div>').join('')
+  +nopub.map(y=>'<div class="mut" style="margin-top:5px;font-size:11px;line-height:1.7">'+L('سنة '+y+' لسه مش منشورة — مفيش رقم سنوي، والأرقام الربعية هي المتاحة.')+'</div>').join('')}
 function pfBreak(){let div=0,fees=0,real=0;(S.cash||[]).forEach(c=>{if(c&&c.type=='توزيعات')div+=+c.amt||0});
  S.lots.forEach(l=>{const q=Number(l&&l.qty),p=Number(l&&l.price);if(!isFinite(q)||!isFinite(p))return;const g=q*p,b=l.fee!=null?{comm:l.fee,stamp:0}:buyCosts(g);const v=b.comm+b.stamp;if(isFinite(v))fees+=v});
  (S.sells||[]).forEach(x=>{if(!x||typeof x!=='object')return;const q=Number(x.qty),p=Number(x.price),n=Number(x.net),pl=Number(x.pl);if(isFinite(q)&&isFinite(p)&&isFinite(n)){const v=q*p-n;if(isFinite(v))fees+=v}if(isFinite(pl))real+=pl});return {div,fees,real}}
