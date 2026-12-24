@@ -3519,7 +3519,7 @@ function gauge(sg,sc,w0){const dwF=(()=>{try{const F=sg&&sg.x&&sg.x.F,m=marketSt
  const _gh=`<div style="text-align:center;margin-top:0"><svg viewBox="0 8 220 117" width="175" style="direction:ltr;max-width:100%">${segs}${nd}<text x="110" y="100" text-anchor="middle" font-size="${w.length>6?20:28}" font-weight="700" fill="${c}">${w}</text></svg>`;
  /* قرار أحمد 21/12/2026: السهم المعلق (معلق: راجع البيانات) مايتعرضش عليه عدّاد تقدير ولا شارة «اقتراح» — مفيش درجة أصلاً. */
  if(sg.sig==='معلق: راجع البيانات')return _gh+'</div>';
- return _gh+`${_altCap?`<div style="font-size:12px;font-weight:700;color:var(--am);margin-top:-2px">${_altCap}</div>`:''}<div style="padding:0 4px">${bar(Math.round((sg.x&&sg.x.cq&&isN(sg.x.cq.pct))?sg.x.cq.pct:sg.conf),9)}</div><div class="mut" style="font-size:10.5px;margin-top:3px"><b>${sg.clbl?'درجة الإشارة':''}</b><br>${(sg.ct||'').replace(/^الدقة في البيانات: [^.]*\.\s*/,'')} ${PROP}</div>${dwH}</div>`}
+ return _gh+`${_altCap?`<div style="font-size:12px;font-weight:700;color:var(--am);margin-top:-2px">${_altCap}</div>`:''}<div style="padding:0 4px">${bar(Math.round((sg.x&&sg.x.cq&&isN(sg.x.cq.pct))?sg.x.cq.pct:sg.conf),9)}</div><div class="mut" style="font-size:10.5px;margin-top:3px"><b>${sg.clbl?'قوة الإشارة (٪)':''}</b><br>${(sg.ct||'').replace(/^الدقة في البيانات: [^.]*\.\s*/,'')} ${PROP}</div>${dwH}</div>`}
 /* ====== الصفحات ====== */
 function marketStatus(){const m=marketState(),w=mktWord(m);return [w,w=='صاعد'?'g':w=='هابط'?'r':'b']}
 const EVENTS=[ // تواريخ نسبية للتجربة
@@ -5495,7 +5495,7 @@ function scoreCard(tk){const x=getRC()[tk];if(!x||!isN(x.J))return '';
  const miss=W.filter(w=>!isN(w[1])).map(w=>w[0]);
  const drag=rows.filter(r=>r.v<50).sort((a,b)=>(50-b.v)*b.w-(50-a.v)*a.w).slice(0,2);
  const J=x.J,PB=CF.P.recBuy,PR=CF.P.recReduce,mk=Math.max(0,Math.min(100,J));
- const zoneTxt=J>=PB?'الدرجة أعلى من حد الشراء.':J>=PR?'الدرجة بين حد التقليل وحد الشراء.':'الدرجة تحت حد التقليل.';
+ const zoneTxt=J>=PB?'درجة الجودة المالية أعلى من حد الشراء.':J>=PR?'درجة الجودة المالية بين حد التقليل وحد الشراء.':'درجة الجودة المالية تحت حد التقليل.';
  const tbl=`<table style="margin-top:8px"><tr><th>المكوّن</th><th style="width:42%">درجته</th><th>الوزن</th><th>المساهمة</th></tr>${rows.map(r=>{const bv=Math.max(0,Math.min(100,r.v)),bc=compColN(r.n,bv);return `<tr><td>${r.n}</td><td><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;min-width:40px;height:8px;border-radius:4px;background:var(--line);overflow:hidden"><i style="display:block;height:8px;width:${bv}%;background:${bc};border-radius:4px"></i></div><span class="mut" style="font-size:10px;font-weight:400;min-width:16px;text-align:left">${L(fmt(r.v,0))}</span></div></td><td>${L(r.w+'%')}</td><td>${L(fmt(r.c,1))} نقطة</td></tr>`}).join('')}</table>`;
  const zoneBar=`<div dir="ltr" style="position:relative;height:12px;margin:16px 0 0;border-radius:6px;background:var(--line)">
  <div style="position:absolute;left:0;top:0;height:12px;width:30%;background:var(--r);border-radius:6px 0 0 6px"></div>
@@ -5507,7 +5507,8 @@ function scoreCard(tk){const x=getRC()[tk];if(!x||!isN(x.J))return '';
  <span style="position:absolute;left:30%;transform:translateX(-50%);text-align:center;line-height:1.4">30<br>بيع</span>
  <span style="position:absolute;left:45%;transform:translateX(-50%);text-align:center;line-height:1.4">45<br>تقليل</span>
  <span style="position:absolute;left:65%;transform:translateX(-50%);text-align:center;line-height:1.4">65<br>شراء</span></div>`;
- return `<div class="card" style="margin-top:12px"><div class="h">الدرجة من مكوّناتها</div>
+ return `<div class="card" style="margin-top:12px"><div class="h">درجة الجودة المالية (من 100) — من مكوّناتها</div>
+ <div class="mut" style="font-size:11px;line-height:1.6">قوة الإشارة تقرأ القرار · درجة الجودة المالية تحدد حجم المركز والثقة — مش قرار لوحدها.</div>
  <div class="mut" style="font-size:11px;line-height:1.6">الدرجة المركبة متوسط مرجّح للمكوّنات بأوزانها، ثم تُقارن بحدود القرار.</div>
  ${tbl}
  <div class="mut" style="font-size:11px;line-height:1.6;margin-top:6px">${drag.length?'أكبر ما خفض الدرجة: '+drag.map(r=>r.n).join(' ثم ')+(drag.length>1?' — درجاتهم تحت المنتصف، ووزنهم يدخل الناتج مباشرة.':' — درجته تحت المنتصف، ووزنه يدخل الناتج مباشرة.'):'كل المكوّنات عند المنتصف أو أعلى، فمفيش مكوّن واحد شايل الدرجة لوحده.'}${miss.length?(' · <b>تقييم ناقص</b>: '+miss.join('، ')+' مش محسوب. الدرجة أعيد ترجيحها على الأوزان المتاحة بلا صفر عقابي. '+VALREVIEW+'.'):''}</div>
