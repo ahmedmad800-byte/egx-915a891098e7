@@ -9978,6 +9978,12 @@
       "source": "canonical",
       "note": "printed three-month comparative: fair-value gain on investment properties 950,870,459 (9M-2026 FS p.5)"
      }
+    },
+    "eps_printed": {
+     "value": 0.99,
+     "span": "تسعة أشهر 2025",
+     "note": "0.43 للربع الثالث 2025 · 0.99 لتسعة أشهر 2025 — مطبوع على وجه قائمة الدخل المجمعة صفحة 5",
+     "source": "printed face of BONY consolidated statement of profit or loss for the nine months ended 30 September 2026, page 5, note 16"
     }
    },
    {
@@ -10207,6 +10213,12 @@
       "source": "canonical",
       "note": "printed three-month column: fair-value gain on investment properties 131,372,861 (9M-2026 FS p.5)"
      }
+    },
+    "eps_printed": {
+     "value": 0.68,
+     "span": "تسعة أشهر 2026",
+     "note": "0.12 للربع الثالث 2026 · 0.68 لتسعة أشهر 2026 — مطبوع على وجه قائمة الدخل المجمعة صفحة 5، مش مكرر سنة",
+     "source": "printed face of BONY consolidated statement of profit or loss for the nine months ended 30 September 2026, page 5, note 16"
     }
    }
   ],

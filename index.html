@@ -1236,9 +1236,10 @@ const evMgType=e=>!!e&&EV_MG_RE.test(e[1]||'');
 function mgCases(list,t){const rows=(list||[]).filter(e=>e[0]==t&&evMgType(e)),m=new Map();
  rows.forEach(e=>{const k=evCase(e);if(!m.has(k))m.set(k,[]);m.get(k).push(e)});
  return Array.from(m.entries()).map(a=>({id:a[0],rows:a[1],open:!a[1].some(r=>EV_MG_DONE.indexOf(evStat(r))>=0)}))}
-/* قرار صاحب المشروع 13 ديسمبر 2026 (بند 4): قفل الدمج 30 يوم كحد أقصى، وأي إفصاح جوهري جديد يفتح تقييم جديد.
-   كان 365 يوم. القفل بيتحسب من آخر إفصاح رسمي (أو أول صف لو مفيش إفصاح رسمي)، وبيتحول لمراجعة عند 30 يوم،
-   وبيسقط بعدها — فالسهم مايفضلش مقفول سنة كاملة على دراسة مفتوحة. */
+/* قرار صاحب المشروع 13 ديسمبر 2026 (بند 4): قفل الدمج مدة محدودة، وأي إفصاح جوهري جديد يفتح تقييم جديد.
+   كان 365 يوم، وبقى 20 يوم بقرار 24 ديسمبر 2026 (MG_LOCK_DAYS تحت). القفل بيتحسب من آخر إفصاح رسمي
+   (أو أول صف لو مفيش إفصاح رسمي)، وبيتحول لمراجعة عند نهاية المدة، وبيسقط بعدها — فالسهم مايفضلش مقفول
+   سنة كاملة على دراسة مفتوحة. */
 const MG_LOCK_DAYS=20;
 /* قرار 24/12 (أحمد): «قرار دراسة طلع من مدة بيوقف شراء لحد امتا لازم مدة وتأثير الخبر ينتهي».
    القفل عنده مدة أصلاً (MG_LOCK_DAYS=30 من آخر إفصاح رسمي، قرار صاحب المشروع 13/12 بند 4)،
@@ -2161,6 +2162,14 @@ function epsCore(tk){try{
   return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,numBasis:numBasis,numScope:(scopes.length===1?scopes[0]:null),shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
     from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
  }catch(e){return {na:true,why:'خطأ في الحساب'}}}
+/* نصيب السهم المطبوع: بعض البيانات تطبع نصيب السهم على وجه القائمة بينما عدد الأسهم المطبوع ناقص،
+   فالحساب (صافي ÷ عدد) بيقف. الرقم المطبوع مش محتاج العدد، فبيتعرض بلافتة «منشور» ومش بيتسمى مكرر سنة. */
+function epsPrinted(tk){try{
+  const o=(window.QALL||{})[tk]||{};const ps=(o.periods||[]).filter(p=>p&&p.eps_printed&&isN(p.eps_printed.value));
+  if(!ps.length)return null;
+  ps.sort((a,b)=>a.period_end<b.period_end?1:-1);const p=ps[0];
+  return {v:p.eps_printed.value,period:p.period_end,span:p.eps_printed.span||'',note:p.eps_printed.note||''};
+}catch(e){return null}}
 function epsTTM(tk){const h=epsHold(tk);if(h)return {na:true,hold:h,why:'العدد مش موثوق — المكرر والقيمة العادلة موقوفين'};return epsCore(tk)}
 /* قرار 10 ديسمبر 2026 (مراجعة أحمد التانية، والمبدأ مش التلات حالات): العدد مش موثوق غير لما مصدر مستقل
    يخالفه، والبيان المقروء مصدر مستقل. القاسم اللي النسخة القديمة من كودنا كانت بتقسم عليه مش مصدر مستقل:
@@ -4298,7 +4307,7 @@ function finTab(tk){const M=fundM(tk),s0=ST[tk];
  const G=[['الربحية والنمو',['nii','nim','roe']],['المركز المالي',['nd','gl','lla','car','s3']],['الدين والسيولة',['nde','icv']],['التدفقات النقدية',['ocf','capex','fcf']],['الكفاءة التشغيلية وجودة الأرباح',['ebitda','c2i']]];
  const tbl=ks=>{const it=M.items.filter(i=>ks.includes(i.k));return it.length?`<table><tr><th></th><th>الأحدث</th><th>آخر سنة مالية</th></tr>${it.map(i=>`<tr><td>${i.n}</td><td>${cell(i.latest,i.f)}</td><td>${FNUM(i.annual)?fm(i.annual,i.f):'—'}</td></tr>`).join('')}</table>`:''};
  const gt=growthText(tk);
- const prof=`<div class="card"><div class="h"><span>الربحية والنمو</span></div>${finBars(tk)}<div class="grid2" style="margin-top:8px"><div class="box">${(()=>{const e=epsTTM(tk);if(!e||e.na||e.v==null)return '<span class="mut">'+L('ربحية السهم')+'</span><b>'+L('—')+'</b><div class="mut" style="font-size:10px">'+L(e&&e.why?e.why:'مفيش رقم')+'</div>';
+ const prof=`<div class="card"><div class="h"><span>الربحية والنمو</span></div>${finBars(tk)}<div class="grid2" style="margin-top:8px"><div class="box">${(()=>{const e=epsTTM(tk);if(!e||e.na||e.v==null){const _pr=epsPrinted(tk);if(_pr)return '<span class="mut">'+L('ربحية السهم')+'</span><b>'+L(fmt(_pr.v,2))+'</b><div class="mut" style="font-size:10px">'+L('منشور في البيان')+(_pr.span?' ('+L(_pr.span)+')':'')+(e&&e.why?' — '+L(e.why):'')+'</div>';return '<span class="mut">'+L('ربحية السهم')+'</span><b>'+L('—')+'</b><div class="mut" style="font-size:10px">'+L(e&&e.why?e.why:'مفيش رقم')+'</div>';}
    const dm=(()=>{try{const a=new Date(e.from),b=new Date(e.to);return Math.round((b-a)/2629800000)}catch(x){return null}})();
    return '<span class="mut">'+L('ربحية السهم (محسوبة)')+'</span><b>'+L(fmt(e.v,2))+'</b><div class="mut" style="font-size:10px;line-height:1.4">'+L('12 شهر حتى')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(DMY(e.to))+'</bdi>'+(e.stale&&dm!=null?(' · '+L('النافذة متأخرة '+fmt(dm,0)+' شهر')):'')+(e.numBasis==='unknown'?(' · '+L('البسط: صافي الربح المنسوب — الأساس غير معروف')):(e.numBasis==='derived'?(' · '+L('البسط: صافي الربح بعد خصم البيان (نسبة مطبّقة على كل ربع)')):''))+'</div>'})()}</div><div class="box"><span class="mut">النمو التاريخي للأرباح (مركب سنوي)</span><b class="${gt.g==null?'':(gt.g>0?'g':'r')}">${gt.g==null?L('—'):L(fmt(gt.g,0)+'%')}</b></div></div><div class="mut" style="margin-top:6px">${gt.txt}</div><div class="mut">رقم تاريخي محسوب من القوائم وليس توقعًا مستقبليًا، ويتأثر بالتضخم والبنود الاستثنائية.${s0.est?' الربحية محسوبة بعد الدمج بتقدير وليست رقمًا منشورًا.':''}</div>${M.has?tbl(G[0][1]):''}</div>`;
  if(!M.has)return prof;
