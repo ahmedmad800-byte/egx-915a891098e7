@@ -4750,7 +4750,7 @@
  },
  "AMOC": {
   "fiscal_year_end_month": 12,
-  "fiscal_year_end_source": "إفصاح AMOC: ميزان 31/12/2025 ص6 وقائمة دخل يناير–سبتمبر ص8",
+  "fiscal_year_end_source": "12 from 2026 (EGM 27-9-2025); 6 for every year before that, see fiscal_year_end_changes",
   "source": {
    "site": "mubasher.info",
    "url": "https://www.mubasher.info/markets/EGX/stocks/AMOC/financial-statements",
@@ -4819,7 +4819,8 @@
       "value": 1.28,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2016-06-30",
@@ -4878,7 +4879,8 @@
       "value": 1.62,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2016-09-30",
@@ -4937,7 +4939,8 @@
       "value": 0.88,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2016-12-31",
@@ -4996,7 +4999,8 @@
       "value": 4.81,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2017-03-31",
@@ -5055,7 +5059,8 @@
       "value": 3.2,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2017-06-30",
@@ -5110,7 +5115,8 @@
       "value": 247.03,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2017-09-30",
@@ -5169,7 +5175,8 @@
       "value": 0.42,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2017-12-31",
@@ -5228,7 +5235,8 @@
       "value": 0.36,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2018-03-31",
@@ -5283,7 +5291,8 @@
       "value": 309.29,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2018-06-30",
@@ -5342,7 +5351,8 @@
       "value": 0.3,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2018-09-30",
@@ -5401,7 +5411,8 @@
       "value": 0.18,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2018-12-31",
@@ -5460,7 +5471,8 @@
       "value": 0.01,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2019-03-31",
@@ -5519,7 +5531,8 @@
       "value": 0.04,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2019-06-30",
@@ -5578,7 +5591,8 @@
       "value": 0.08,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2019-09-30",
@@ -5637,7 +5651,8 @@
       "value": 0.02,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2019-12-31",
@@ -5692,7 +5707,8 @@
       "value": 71.28,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2020-03-31",
@@ -5747,7 +5763,8 @@
       "value": -264.36,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2020-06-30",
@@ -5802,7 +5819,8 @@
       "value": -327.01,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2020-09-30",
@@ -5857,7 +5875,8 @@
       "value": -34.87,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2020-12-31",
@@ -5912,7 +5931,8 @@
       "value": -13.37,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2021-03-31",
@@ -5967,7 +5987,8 @@
       "value": 142.6,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2021-06-30",
@@ -6022,7 +6043,8 @@
       "value": 391.31,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2021-09-30",
@@ -6077,7 +6099,8 @@
       "value": 224.91,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2021-12-31",
@@ -6132,7 +6155,8 @@
       "value": 174.23,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2022-03-31",
@@ -6187,7 +6211,8 @@
       "value": 346.15,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2022-06-30",
@@ -6242,7 +6267,8 @@
       "value": 448.83,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2022-09-30",
@@ -6297,7 +6323,8 @@
       "value": 391.53,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2022-12-31",
@@ -6356,7 +6383,8 @@
       "value": 0.68,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2023-03-31",
@@ -6415,7 +6443,8 @@
       "value": 0.29,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2023-06-30",
@@ -6470,7 +6499,8 @@
       "value": -60.69,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2023-09-30",
@@ -6529,7 +6559,8 @@
       "value": 0.32,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2023-12-31",
@@ -6588,7 +6619,8 @@
       "value": 0.38,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2024-03-31",
@@ -6647,7 +6679,8 @@
       "value": 0.28,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2024-06-30",
@@ -6702,7 +6735,8 @@
       "value": 431.97,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2024-09-30",
@@ -6761,7 +6795,8 @@
       "value": 0.36,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2024-12-31",
@@ -6820,7 +6855,8 @@
       "value": 0.11,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2025-03-31",
@@ -6879,7 +6915,8 @@
       "value": 0.35,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2025-06-30",
@@ -6938,7 +6975,8 @@
       "value": 0.33,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2025-09-30",
@@ -6997,7 +7035,8 @@
       "value": null,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2025-12-31",
@@ -7056,7 +7095,8 @@
       "value": null,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 6
    },
    {
     "period_end": "2026-03-31",
@@ -7115,7 +7155,8 @@
       "value": 0.47,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 12
    },
    {
     "period_end": "2026-06-30",
@@ -7174,7 +7215,8 @@
       "value": 0.99,
       "source": "disclosure"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 12
    },
    {
     "period_end": "2026-09-30",
@@ -7233,11 +7275,26 @@
       "value": 1554.21,
       "source": "canonical"
      }
-    }
+    },
+    "cumulative_fiscal_year_end_month": 12
    }
   ],
   "canonical_rows": 42,
-  "canonical_unusable": 1
+  "canonical_unusable": 1,
+  "fiscal_year_end_changes": [
+   {
+    "month": 6,
+    "from": null,
+    "to": "2025-12-31",
+    "evidence": "AMOC filed on a July-June year up to the transitional period 1/7/2025-31/12/2025. Every fiscal year's four quarters add to that year's printed cumulative exactly when grouped July-June (FY2017 9,589.69 = 9,589.69; FY2025 37,622.60 = 37,622.60)."
+   },
+   {
+    "month": 12,
+    "from": "2026-01-01",
+    "to": null,
+    "evidence": "Extraordinary general assembly 27-9-2025 amended article 54 to a calendar year from 2026. The 2026 statements are Jan-Mar, Jan-Jun, Jan-Sep."
+   }
+  ]
  },
  "ARCC": {
   "fiscal_year_end_month": 12,
@@ -60801,7 +60858,7 @@
     "row_state": "unverified",
     "period_basis": null,
     "period_source": null,
-    "figure_source": "feed",
+    "figure_source": "printed: RACC consolidated statement of profit or loss for the nine months ended 30 September 2026, page 4: three months ended 30 September 2025 = 728,244,616; nine months ended 30 September 2025 = 2,046,322,427",
     "gross_basis": "unknown",
     "operating_profit_basis": "unknown",
     "eps_basis": "unknown",
@@ -60817,17 +60874,17 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
-    "revenue_cumulative_to": 2078.35,
-    "revenue_cumulative_before": 1343.12,
+    "row_note": " | CORRECTED 24 Dec 2026: the feed carried 735.23 for the quarter and 2,078.35 for the nine-month cumulative, which do not add up to each other (634.52+683.55+735.23 = 2,053.30). Printed 728.24 and 2,046.32; printed Q1 634.52 + printed Q2 683.55 + printed Q3 728.24 = 2,046.31.",
+    "revenue_cumulative_to": 2046.32,
+    "revenue_cumulative_before": 1318.08,
     "depreciation_m": -21.95,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//E02E32DB-2B42-49C6-A302-63F40ACB1207.pdf",
     "key_items": {
      "revenue": {
-      "value": 735.23,
-      "source": "canonical",
-      "cumulative_to_period": 2078.35,
-      "cumulative_before_period": 1343.12
+      "value": 728.24,
+      "source": "printed",
+      "cumulative_to_period": 2046.32,
+      "cumulative_before_period": 1318.08
      },
      "gross_profit": {
       "value": 345.15,
@@ -60877,7 +60934,7 @@
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
     "row_note": "ROW ENABLED 16 Dec 2026. Q4-2025 attributable = FY2025 attributable 316,300,435 minus 9M-2025 attributable 217,533,534 = 98,766,901. FY2025 attributable is printed in the equity section of the consolidated balance sheet at 31 December 2025 (comparative column, page 10 of the 9M 2026 Earnings Release, Cairo 10 Nov 2026, foudalens.com/disclosures/RACC.CA/other/2026-11-11_346998_n9d9726a8ba.pdf): \"Net Income Attributable to Majority Owners 316,300,435\", issued and paid capital 102,561,494. 9M-2025 attributable 217,533,534 is printed on page 9 of the 9M 2025 Earnings Release (Cairo 12 Nov 2025). The v29 flag on this slot was about the EPS/share-count contradiction, not about this figure: the figure agrees to the cent with what the feed already carried (98.77). NOTE ON OTHER LINES: revenue, gross profit and operating profit in this row are still the feed values (quarter 798.78 on a cumulative 2,877.13); they are not read from a printed FY2025 income statement and do not feed the EPS, which uses net income only.",
-    "revenue_cumulative_to": 2877.13,
+    "revenue_cumulative_to": null,
     "revenue_cumulative_before": 2078.35,
     "depreciation_m": -27.35,
     "disclosure_pdf": "https://ir.feedgfm.com/filecontent//0787420F-65A1-44BB-930B-92C14F5B6BF2.pdf",
@@ -60904,7 +60961,9 @@
       "value": 0.41,
       "source": "canonical"
      }
-    }
+    },
+    "revenue_cumulative_unverified": 2877.13,
+    "revenue_cumulative_not_calculable": "The 2025 annual statement is not in the free disclosure listing (it starts 2026-03-31), and the stored cumulative 2,877.13 is exactly the feed's wrong nine-month figure 2,078.35 plus the feed's Q4 798.78, so it is not a printed annual. Not calculable until the 2025 annual statement is read."
    },
    {
     "period_end": "2026-03-31",

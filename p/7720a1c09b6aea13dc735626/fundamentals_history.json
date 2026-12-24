@@ -247,7 +247,7 @@
      "capex": 206.84
     },
     "2025": {
-     "revenue": 757.88,
+     "revenue": 856.26,
      "ebit": 429.29,
      "ni": 2001.0,
      "ocf": 578.01,
@@ -276,7 +276,16 @@
      "diff_pct": 39121.1
     }
    },
-   "latest_official_period_end": "2025-12-31"
+   "latest_official_period_end": "2025-12-31",
+   "revenue_corrections": {
+    "2025": {
+     "was": 757.88,
+     "now": 856.26,
+     "date": "2026-12-24",
+     "source": "printed: the four printed quarters of FY2025 (179.86 + 199.41 + 218.79 + 258.20 = 856.26); the nine-month 2025 column of BONY consolidated statement of profit or loss for the nine months ended 30 September 2026 is 598,057,099",
+     "why": "stockanalysis.com FY2025 revenue 757.88 was smaller than the printed nine months of the same year 856.26, which cannot be."
+    }
+   }
   },
   "SAUD": {
    "source": "القوائم المجمعة الرسمية: تقرير 2022 السنوي (2021 و2022) · قوائم 31-12-2023 (2022 و2023) · قوائم 31-12-2025 (2024 و2025)",
@@ -467,7 +476,11 @@
     "بنك: مفيش EBIT تشغيلي — `ebt` (الربح قبل الضريبة) هو المكافئ، و`ebit` مسيب null.",
     "ebt 2025 في المصدر 7,586؛ القوائم المستقلة المنشورة بتقول 6,635.19 — الفرق تجميع الشركات التابعة."
    ],
-   "latest_official_period_end": "2025-12-31"
+   "latest_official_period_end": "2025-12-31",
+   "revenue_definition": "stockanalysis.com: net interest income + fees and commissions + dividends + net trading income + gain on financial investments, after impairment credit losses, EXCLUDING 'other operating (expenses) revenues'.",
+   "revenue_definition_other_file": "quarterly_all.json stores total operating income INCLUDING 'other operating (expenses) revenues'. FY2024 tie from the audited consolidated income statement for the year ended 31 December 2025, page 2: 11,116,287 + 596,995 + 294,749 + 276,319 + 116,126 + 5,956,716 = 18,357,192 thousand = 18,357.19 million, against quarterly_all 2024-12-31 revenue_cumulative_to 18,357.20.",
+   "revenue_test_note": "The annual-against-nine-months test is not a like-for-like comparison on this stock: the two files use different revenue definitions. FY2023 7,190 and FY2024 12,100 are the narrower definition; 9,477.46 and 18,357.20 are the wider one. The difference is dominated by the one-off 5,956.7 million other operating revenues in 2024.",
+   "fiscal_year_end_confirmed": "31 December, from the audited consolidated statements for the year ended 31 December 2025 (comparative column 31 December 2024)."
   },
   "EGAL": {
    "source": "stockanalysis.com",
