@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23",
- "n": 59,
+ "updated": "2026-12-24",
+ "n": 64,
  "note": "Every cell here was published first and corrected later. before is what prices.json carried, after is the official close. No cell has been corrected more than once.",
  "corrections": [
   {
@@ -593,6 +593,56 @@
    "changed": "2026-12-23",
    "src": "mubasher all-stocks previousClose, confirmed by companyPrices/chartData closePrice for 2026-12-22",
    "reason": "the 15:15 read on 2026-12-22 recorded a close the vendor later settled differently; official daily close is the endpoint value"
+  },
+  {
+   "date": "2026-12-23",
+   "t": "CPCI",
+   "field": "c",
+   "before": 467.98,
+   "after": 465.64,
+   "changed": "2026-12-24",
+   "src": "mubasher all-stocks previousClose, confirmed by companyPrices/chartData closePrice for 2026-12-23",
+   "reason": "the 15:15 read on 2026-12-23 recorded a close the vendor settled differently afterwards; official daily close is the endpoint value"
+  },
+  {
+   "date": "2026-12-23",
+   "t": "FAIT",
+   "field": "c",
+   "before": 46.82,
+   "after": 46.89,
+   "changed": "2026-12-24",
+   "src": "mubasher all-stocks previousClose, confirmed by companyPrices/chartData closePrice for 2026-12-23",
+   "reason": "the 15:15 read on 2026-12-23 recorded a close the vendor settled differently afterwards; official daily close is the endpoint value"
+  },
+  {
+   "date": "2026-12-23",
+   "t": "MILS",
+   "field": "c",
+   "before": 124.9,
+   "after": 125.14,
+   "changed": "2026-12-24",
+   "src": "mubasher all-stocks previousClose, confirmed by companyPrices/chartData closePrice for 2026-12-23",
+   "reason": "the 15:15 read on 2026-12-23 recorded a close the vendor settled differently afterwards; official daily close is the endpoint value"
+  },
+  {
+   "date": "2026-12-23",
+   "t": "OLFI",
+   "field": "c",
+   "before": 18.93,
+   "after": 18.92,
+   "changed": "2026-12-24",
+   "src": "mubasher all-stocks previousClose, confirmed by companyPrices/chartData closePrice for 2026-12-23",
+   "reason": "the 15:15 read on 2026-12-23 recorded a close the vendor settled differently afterwards; official daily close is the endpoint value"
+  },
+  {
+   "date": "2026-12-23",
+   "t": "RACC",
+   "field": "c",
+   "before": 8.14,
+   "after": 8.08,
+   "changed": "2026-12-24",
+   "src": "mubasher all-stocks previousClose, confirmed by companyPrices/chartData closePrice for 2026-12-23",
+   "reason": "the 15:15 read on 2026-12-23 recorded a close the vendor settled differently afterwards; official daily close is the endpoint value"
   }
  ]
 }
