@@ -1034,7 +1034,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const L=approved;
   const displayValue=isN(approved)?approved:internal;
   const fvState=approved!=null?'قيمة معتمدة':(internal!=null?(internalComplete?'تقدير داخلي':'تقدير داخلي غير مكتمل'):(bank?'حسابي فقط/غير مكتمل':'غير مكتملة'));
-  const fvLabel=approved!=null?'قيمة معتمدة':(internal!=null?'تقدير داخلي — استرشادي، ليست قيمة معتمدة':'لا قيمة معتمدة');
+  const fvLabel=approved!=null?'قيمة معتمدة':(internal!=null?'':'لا قيمة معتمدة');
   const AL=null;
   const _spread0=AM;
   const _tierOn0=false;
@@ -5477,12 +5477,12 @@ function bandCard(tk){if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<
  const fmtD=z=>z?(z.inside?'داخل النطاق':(z.d<0?('تحت النطاق بـ '+fmt(-z.d,1)+'%'):('فوق النطاق بـ '+fmt(z.d,1)+'%'))):'';
  const row=(lab,z,rng,txt)=>`<div class="row" style="border:0;padding:4px 0;align-items:flex-start"><div class="grow"><div style="font-size:12px"><b>${lab}</b> <span class="mut">${rng}</span></div><div class="mut" style="font-size:10.5px">${txt||''}</div></div><span class="chip" style="background:${col(z)};color:#fff;font-size:10px;min-width:52px;text-align:center">${z?z.word:'—'}</span></div>`;
  const tTxt=t?(L(fmtD(t))+' · السعر '+fmtP(pr)):'السلم مش فيه دعمين تحت السعر، فالنطاق مش محسوب';
- const vTxt=x.fvSus?L('القيمة العادلة موقوفة لمراجعة مالية — مش داخلة في الحساب'):(v?L(fmtD(v)+' · '+(x.val.fvLabel||'')):'لا قيمة معتمدة/تقدير داخلي مكتمل — تحذير فقط');
+ const vTxt=x.fvSus?L('القيمة العادلة موقوفة لمراجعة مالية — مش داخلة في الحساب'):(v?L(fmtD(v)+(x.val.fvLabel?' · '+x.val.fvLabel:'')):'لا قيمة معتمدة/تقدير داخلي مكتمل — تحذير فقط');
  return `<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:2px 0 8px">
  <div class="h" style="font-size:12.5px;margin:0 0 2px">نطاق الاهتمام</div>
  ${row('نطاق التوقيت',t,(t?('من '+fmtP(b.lo)+' لـ '+fmtP(b.hi)):''),tTxt)}
  ${row('نطاق القيمة',v,(v?('من '+fmtP(FVL*CF.vLow)+' لـ '+fmtP(FVL)):''),vTxt)}
- ${isN(FVL)?`<div class="mut" style="font-size:10.5px;margin-top:2px">${L('الأساس '+(x.val.fvLabel||'قيمة معروضة')+' '+fmtP(FVL)+' · المراجع غير المؤهلة لا تدخل التجميع')}</div>`:''}
+ ${isN(FVL)?`<div class="mut" style="font-size:10.5px;margin-top:2px">${L('الأساس قيمة معروضة '+fmtP(FVL)+' · المراجع غير المؤهلة لا تدخل التجميع')}</div>`:''}
  ${(!isN(x.H))?'<div style="margin:2px 0 4px"><span class="chip" style="background:var(--am);color:#fff;font-size:10px;padding:0 8px">مكون ناقص</span> <span class="mut" style="font-size:10.5px">جاذبية السعر غير محسوبة؛ أعيد ترجيح الدرجة على المكونات المتاحة بلا صفر عقابي</span></div>':''}
  <div class="mut" style="font-size:10.5px;margin-top:6px">${L('النطاقين للعرض بس')}${infoBtn('rangeInfo','النطاقين للعرض بس — الدخول لسه محتاج الدرجة وشرط العائد/المخاطرة. القرب من حد مش إذن شراء.','نطاق الاهتمام')}</div></div>`;
 }
@@ -5836,8 +5836,9 @@ function fvRelBadge(tk){let v={};try{v=(getRC()[tk]||{}).val||{}}catch(e){}
  const st=susp?{t:'موقوفة لمراجعة مالية',c:'var(--r)',n:'القيمة موقوفة أثناء المراجعة، فلا تعرض كرقم تنفيذي.'}
   :isN(sp)&&sp>CF.P.fvSpreadMax?{t:'القيم العادلة متباعدة وغير موثوقة',c:'var(--am)',n:'التباعد '+fmt(sp*100,1)+'% = (الأعلى − الأقل) ÷ الأقل. تحذير عدم يقين فقط بقرار 22 ديسمبر 13:51؛ لا حظر ولا حذف قرار ولا تقليل دفعة أو سقف.'}
   :v.approved!=null?{t:'قيمة معتمدة',c:'var(--g)',n:'وسيط مصادر خارجية مؤهلة كاملة فقط.'}
-  :v.internal!=null?{t:'تقدير داخلي — استرشادي',c:'var(--am)',n:'قيمة نموذج التطبيق، مش إجماع السوق، ولا قيمة معتمدة بلا مصدر خارجي مؤهل.'}
+  :v.internal!=null?null
   :{t:'غير مكتملة — تحذير فقط',c:'var(--am)',n:'لا قيمة معتمدة ولا تقدير داخلي مكتمل؛ النقص لا يمنع الشراء وحده.'};
+ if(!st)return '';
  return `<span class="chip" style="background:${st.c};color:#fff;font-size:10px;margin-inline-start:4px">${L(st.t)}</span><button class="btn ibtn" data-info="fvRel_${tk}" data-title="حالة القيمة العادلة" style="padding:0 7px;font-size:11px;line-height:1.5;margin-inline-start:2px;vertical-align:middle;cursor:pointer" title="حالة القيمة العادلة">i</button><div id="fvRel_${tk}" hidden style="display:none">${L(st.n+' '+FV131.honesty)}</div>`}
 function fairCard3(tk){const x=getRC()[tk]||{},v=x.val||{},fx=x.fin||{};
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card" style="margin-top:10px"><div class="h"><span>القيمة العادلة</span></div><div style="font-size:18px;font-weight:700">غير متاحة</div><div class="mut" style="font-size:10.5px;margin-top:3px;line-height:1.6">${L(DATABLOCK[tk])}</div></div>`;
@@ -5858,7 +5859,7 @@ function fairCard3(tk){const x=getRC()[tk]||{},v=x.val||{},fx=x.fin||{};
   :'أهداف محللين: لا هدف موثق منفصل';
  const rangeTxt=v.showRange&&v.refRange?('نطاق معروض: '+fmtP(v.refRange[0])+'–'+fmtP(v.refRange[1])+' (تشتت '+(am==null?'غير محسوب':fmt(am*100,1)+'%')+')'):'';
  return `<div class="card" style="margin-top:10px"><div class="h"><span>القيمة العادلة</span><span class="chip" style="background:${isN(fx.comp)&&fx.comp>=80?'var(--g)':isN(fx.comp)&&fx.comp>=60?'var(--am)':'var(--r)'};color:#fff;font-size:10px">${L('اكتمال القوائم '+(isN(fx.comp)?fmt(fx.comp,0)+'%':'—'))}</span>${fvRelBadge(tk)}${infoBtn('fvAcc_'+tk,'اكتمال القوائم نسبة أوزان البنود المتاحة، وليس دقة تنبؤ بالقيمة العادلة.','اكتمال القوائم')}</div>
-  <div style="font-size:12px;font-weight:700">${L(v.fvLabel||'لا قيمة معتمدة')}</div>
+  <div style="font-size:12px;font-weight:700">${L(v.fvLabel||(isN(v.displayValue)?'':'لا قيمة معتمدة'))}</div>
   <div style="font-size:22px;font-weight:700;line-height:1.2">${isN(v.displayValue)?L(fmtP(v.displayValue)):'—'}</div>
   ${rangeTxt?`<div class="mut" style="font-size:11px;font-weight:700">${L(rangeTxt)}</div>`:''}
   ${v.outsideRefs?`<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">خارج نطاق المراجع — يستحق مراجعة</div>`:''}
@@ -5924,8 +5925,7 @@ function wcapCard2(tk){const p=position(tk);if(!p)return '';
  const frozen=!!(hcap&&w>=cap-1e-9);
  return `<div class="card d2" id="wcap2"><div class="h"><span>وزن السهم مقابل السقف</span>${infoBtn('d2w_'+tk,'الوزن = قيمة المركز ÷ إجمالي المحفظة (أسهم + كاش + مدخرات). السقف سقف السهم، مش سقف القطاع.','وزن السهم')}</div>
  <div class="d2w"><span class="mut">مسموح ${L(hcap?fmt(cap,0)+'%':'غير محدد')} / فعلي <b style="color:${colt}">${wok?L(fmt(w,1)+'%'):L(wDash())}</b></span></div>
- <div class="d2bar" style="margin-top:6px"><i style="position:absolute;right:0;top:0;height:12px;width:${Math.min(100,Math.max(0,w)).toFixed(1)}%;background:${col};display:block"></i>${hcap?`<i style="position:absolute;right:${Math.min(100,cap).toFixed(1)}%;top:-3px;height:18px;width:2px;background:var(--ink)"></i>`:''}</div>
- <div class="d2lab" style="margin-top:4px"><span class="mut">0</span><span class="mut">${L('100% من المحفظة')}</span></div>
+ <div class="d2bar" style="margin-top:6px"><i style="position:absolute;right:0;top:0;height:12px;width:${(hcap?Math.min(100,Math.max(0,w/cap*100)):Math.min(100,Math.max(0,w))).toFixed(1)}%;background:${col};display:block"></i></div>
  <div class="mut" style="margin-top:4px">من إجمالي المحفظة${frozen?' · <b style="color:var(--r)">مجمّد — ممنوع الزيادة</b>':''}</div></div>`;}
 /* أقوى ميزة / أكبر عيب — نفس نصي signalOf.pos/neg. */
 function advCard2(tk){const sg=signalOf(tk);if(!sg)return '';
@@ -6037,7 +6037,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   return head+fcard+cmpCard(tk)+((recTicker(tk)||nrDocRows(tk).length)?_itemsBlk:'')+finTab(tk)+mfpcBasisCard(tk)+notesBlk(fundM(tk),tk)+finInfo(tk)+tabs('an')}
  if(tab=='val'){if(fvSuspended(tk))return head+scoreCard(tk)+'<div class="card"><div class="h">القيمة العادلة</div><div class="mut">القيمة العادلة غير متاحة أثناء التعليق — لا هدف ولا هامش أمان.</div></div>';const v=rc0.val,L0=v&&isN(v.displayValue)?v.displayValue:s.fv.b,mos=(L0-price)/L0*100,_em=epsTTM(tk),pe=(_em&&_em.v>0)?price/_em.v:null;
   const sc3=[['متحفظة',s.fv.c],['أساسية',s.fv.b],['متفائلة',s.fv.o]];
-  return head+scoreCard(tk)+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span>${s.est?EST:''}</div>${fvScale(s,price)}<div class="mut">${(isN(s.fv.c)&&isN(s.fv.o))?(price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'):'غير متاح — مفيش قيمة عادلة معتمدة'}</div></div>
+  return head+scoreCard(tk)+`<div class="card" style="margin-top:12px"><div class="h"><span>نطاق القيمة العادلة</span></div>${fvScale(s,price)}<div class="mut">${(isN(s.fv.c)&&isN(s.fv.o))?(price>s.fv.o?'السعر فوق النطاق':price<s.fv.c?'السعر تحت النطاق':'السعر داخل النطاق'):'غير متاح — مفيش قيمة عادلة معتمدة'}</div></div>
   <div class="card"><div class="h">هامش الأمان وسيناريوهات السعر</div>${(()=>{const _s=((window.SHARES||{}).tickers||{})[tk]||{};if(!_s.count_divisor_m||!isN(_s.count_alt_m)||!isN(L0))return '';const pr=_s.divisor_fv_pair||{},lo=isN(pr.on_implied)?pr.on_implied:Math.round(L0*100)/100,hi=isN(pr.on_issued)?pr.on_issued:Math.round(L0*100)/100;return '<div class="row" style="border:0"><div class="grow">نطاق أساس عدد الأسهم<div class="mut" style="font-size:10.5px;line-height:1.6">'+L('القاسم مش مقفول بمصدر: المتوسط الوزني اللي EPS المطبوع بيقتضيه ('+fmt(_s.count_divisor_m,2)+' مليون) مقابل العدد المُصدر المطبوع ('+fmt(_s.count_alt_m,2)+' مليون). المعتمد الأقل لحد ما القائمة السنوية 2025 تطبع المتوسط الوزني.')+'</div></div><b>'+L(fmt(lo)+' – '+fmt(hi))+'</b></div>'})()}<div class="row" style="border:0"><div class="grow">هامش الأمان عن القيمة المعتمدة ${L(fmt(L0))}</div><b class="${mos>=0?'g':'r'}">${L(pct(mos,1))}</b></div><table><tr><th>السيناريو</th><th>القيمة العادلة</th><th>هامش السعر عن القيمة</th></tr>${sc3.map(([n,vv])=>{const d=vv>0?(vv-price)/vv*100:null;return `<tr><td>${n}</td><td>${L(fmt(vv))}</td><td class="${d>=0?'g':'r'}">${L(pct(d,1))}</td></tr>`}).join('')}</table></div>
   ${valComp(tk)}
   <div class="card"><div class="h">المكررات والمقارنة</div><div class="grid2"><div class="box"><span class="mut">مكرر السهم</span><b>${L(fmt(pe,1)+'x')}</b>${(()=>{const _e=_em;if(!_e||_e.na||_e.v==null)return '<div class="mut" style="font-size:9.5px;line-height:1.4">'+L('الأساس: غير معروف — المكرر مش محسوب')+'</div>';
@@ -6075,7 +6075,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
 }
 function valComp(tk){const rc=getRC()[tk],v=rc&&rc.val;if(!v)return '';const rr=[];
  if(isN(v.approved))rr.push(['قيمة معتمدة','<b>'+L(fmt(v.approved))+'</b> <span class="mut">وسيط مصادر خارجية مؤهلة كاملة فقط</span>']);
- if(isN(v.internal))rr.push(['تقدير داخلي','<b>'+L(fmt(v.internal))+'</b> <span class="mut">استرشادي — قيمة نموذج التطبيق، مش إجماع السوق</span>']);
+ if(isN(v.internal))rr.push(['قيمة النموذج','<b>'+L(fmt(v.internal))+'</b>']);
  if(!isN(v.approved)&&!isN(v.internal))rr.push(['الحالة','<b>'+L(v.fvState||'غير مكتملة')+'</b> <span class="mut">تحذير فقط؛ لا يمنع الشراء وحده</span>']);
  (v.refs||[]).forEach((z,i)=>rr.push(['مرجع غير مؤهل '+(i+1),'<b>'+L(fmt(z))+'</b> <span class="mut">لا يدخل التجميع</span>']));
  (v.analyst||[]).forEach(a=>rr.push(['هدف محلل — عمود منفصل','<b>'+L(fmt(a.value))+'</b> <span class="mut">'+L(a.source)+'</span>']));
