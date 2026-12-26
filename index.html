@@ -713,6 +713,14 @@ button.dsecbox{font:inherit;width:100%;cursor:pointer;border:0}
 .mktpop .cond.no{color:var(--text-secondary)}
 .mktpop .cond.no .mark{background:var(--status-neg-soft);color:var(--r)}
 .mktpop .pnote{font-size:12px;color:var(--text-secondary);line-height:1.5;margin-top:6px}
+
+/* ===== V203: ملحوظات أحمد على صفحة السوق ===== */
+.opprow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.opptext{color:var(--g);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.opprow .oppbox{margin-top:0}
+.mkttitle{font-size:20px;line-height:1.3;font-weight:800}
+.mktpage .dcard.seccard{overflow:visible;position:relative;z-index:60}
+.mktpage .secpanel{z-index:999}
 </style></head><body>
 <div id="app"></div>
 <script src="data.js?v=36"></script>
@@ -8149,7 +8157,7 @@ function marketPage(){
  const dPill=dd==null?'':(dd===0?`<div style="margin-top:8px"><span class="dpill m">${L('زي جلسة '+DMY(prev.sess))}</span></div>`
    :`<div style="margin-top:8px"><span class="dpill ${dd>0?'g':'r'}">${dd>0?'▲':'▼'} ${L(String(Math.abs(dd)))} ${L('درجة السوق مقابل جلسة')} ${L(DMY(prev.sess))}</span></div>`);
  const opp=ready.length
-   ?`<a class="oppbox" href="#/stocks/opp" aria-label="افتح صفحة الفرص">${ready.map(t=>`<span class="oppco">${L(t)}</span>`).join('<span class="oppco">·</span>')}</a>`
+   ?`<div class="opprow"><a class="opptext" href="#/stocks/opp" aria-label="افتح صفحة الفرص">${L(String(ready.length))} ${L('فرصة جاهزة')}</a><a class="oppbox" href="#/stocks/opp" aria-label="افتح صفحة الفرص">${ready.map(t=>`<span class="oppco">${L(t)}</span>`).join('<span class="oppco">·</span>')}</a></div>`
    :`<div class="drow" style="margin-top:8px"><span class="dl">${L('مفيش فرصة جاهزة')}</span><span class="dl">${cands[0]?L('أقرب مرشح')+' '+L(cands[0])+' '+L(fmt(rc[cands[0]].J,0)):'—'}</span></div>`;
  const condRows=['EGX30','EGX70','EGX100'].flatMap(k=>{const a=(EGXD.idx||{})[k]||[],n=a.length,w=a.slice(-200).filter(isN),sm=w.length>=180?w.reduce((x,y)=>x+y,0)/w.length:null;
    const c1=(sm!=null&&n)?a[n-1]>=sm:null,c2=n>125?a[n-1]/a[n-1-125]-1>=0:null;
@@ -8172,7 +8180,7 @@ function marketPage(){
   const old=!!(MKTW&&MKTW.d&&DD.asof&&MKTW.d<DD.asof);
   return `<div class="dcard"><div class="drow"><div class="dh">${L('اتساع السوق')}</div><span class="dacc">${L(String(t))} ${L('سهمًا')}</span></div>
    <div class="dbar">${seg(U,'var(--g)')}${seg(F,'var(--mut)')}${seg(Dn,'var(--r)')}</div>
-   <div class="drow" style="margin-top:8px;font-size:12px"><b class="g">${L('صاعد')} ${L(String(U))} (${L(fmt(U/t*100,1)+'%')})</b><span class="dl">${L('ثابت')} ${L(String(F))}</span><b class="r">${L('هابط')} ${L(String(Dn))} (${L(fmt(Dn/t*100,1)+'%')})</b></div></div>`})();
+   <div class="drow" style="margin-top:8px;font-size:12px"><b class="g">▲ ${L(String(U))} ${L('صاعد')} (${L(fmt(U/t*100,1)+'%')})</b><span class="dl">${L('ثابت')} ${L(String(F))}</span><b class="r">▼ ${L(String(Dn))} ${L('هابط')} (${L(fmt(Dn/t*100,1)+'%')})</b></div></div>`})();
  const mv=(()=>{const DD=mkData();if(!DD||!DD.secs||!DD.secs.length)return '';
   const pos=DD.secs.filter(s=>s.avg>0).slice(0,3),neg=DD.secs.filter(s=>s.avg<0).slice(-2).reverse();
   const n=Math.max(pos.length,neg.length);
@@ -8185,11 +8193,11 @@ function marketPage(){
    return `<div class="secwrap"><button type="button" class="dsecbox ${dir}" aria-expanded="false" onclick="var e=document.getElementById('${id}');if(e){var open=e.hidden;document.querySelectorAll('.secpanel').forEach(x=>x.hidden=true);document.querySelectorAll('.dsecbox').forEach(x=>x.setAttribute('aria-expanded','false'));e.hidden=!open;this.setAttribute('aria-expanded',String(open))}"><span>${L(s.k)}</span><b style="white-space:nowrap">${dir=='up'?'▲':'▼'} ${L(pct(s.avg,1))}</b></button><div class="secpanel" id="${id}" hidden>${rows||'<div class="dl">لا أسهم مسجلة في القطاع</div>'}</div></div>`};
   let cells='';for(let i=0;i<n;i++){cells+=box(pos[i],'up')+box(neg[i],'dn')}
   if(!n)return '';
-  return `<div class="dcard"><div class="dsec">${L('الأكثر صعوداً / الأكثر هبوطاً')}</div><div class="dsecgrid">${cells}</div></div>`})();
+  return `<div class="dcard seccard"><div class="dsec">${L('الأكثر صعوداً / الأكثر هبوطاً')}</div><div class="dsecgrid">${cells}</div></div>`})();
  return `<div class="mktpage"><div class="dhd mkthero"><div class="dt0">${AR_DATE(TODAY)}</div><div class="dt1">${L('السوق')}</div><div class="dt2">${L(sub)}</div></div>`
   +`<div class="dcard hl">`
-  +`<div class="drow"><div class="drow" style="gap:8px;justify-content:flex-start;min-width:0;flex-wrap:wrap"><span class="dh">${L('السوق')} <b style="color:${col}">${L(w)}</b></span><span class="dpill m">${L(String(m.tot))} ${L('من 6 شروط')}</span><button type="button" class="ibtn" aria-label="شرح الشروط الستة" onclick="mktWhyToggle(this)">i</button></div>`
-  +`<button type="button" class="dchev" onclick="mktWhyToggle(this)" aria-label="شرح حالة السوق">‹</button></div>`
+  +`<div class="drow"><div class="drow" style="gap:8px;justify-content:flex-start;min-width:0;flex-wrap:wrap"><span class="mkttitle">${L('السوق')} <b style="color:${col}">${L(w)}</b></span><span class="dpill m">${L(String(m.tot))} ${L('من 6 شروط')}</span><button type="button" class="ibtn" aria-label="شرح الشروط الستة" onclick="mktWhyToggle(this)">i</button></div>`
+  +`</div>`
   +opp+dPill
   +(md?`<hr class="dhr"><div class="drow"><div class="dh">${L('الخوف والطمع')}</div><span class="dl">${L('جلسة '+DMY(md.asof))} · ${L('غير داخل في القرار')}</span></div>`+dMoodBlock(md):'')
   +why+`</div>`
