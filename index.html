@@ -5872,6 +5872,8 @@ function decLog3(tk){const rows=(S.dlog||[]).filter(e=>e&&e.tk===tk).slice().sor
    عرض فقط. كل رقم هنا مقروء من دوال القرار نفسها: decSix · decReasons · entryConds · reinfConds
    · rrShow · addZoneRC · mcapOf · signalOf · getRC. مفيش حساب جديد ولا قاعدة جديدة ولا رقم مخترع. */
 function d2c(w){const s=String(w||'');if(/^(بيع|تقليل)/.test(s))return 'sell';if(/^مراجعة/.test(s))return 'rev';if(/^(شراء|تعزيز)/.test(s))return 'buy';if(/^احتفاظ/.test(s))return 'hold';return 'wait';}
+function d2count(met,n,lab,id,tip){const v=isN(met)?Math.round(met):null;
+ return `<div class="d2ring"><svg viewBox="0 0 64 64" width="66" height="66" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="3"/><text x="32" y="39" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">${v==null?'—':v}</text></svg><div class="d2rl">${lab}${infoBtn(id,tip,lab)}</div><div class="d2rs">${n?L('من '+n):''}</div></div>`;}
 function d2ring(v,lab,sub,id,tip){const val=isN(v)?Math.max(0,Math.min(100,v)):null;const r=26,C=2*Math.PI*r,off=val==null?C:C*(1-val/100);
  const col=val==null?'var(--mut)':(val>=65?'var(--g)':val>=45?'var(--am)':'var(--r)');
  return `<div class="d2ring"><svg viewBox="0 0 64 64" width="66" height="66" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">${val==null?'—':Math.round(val)}</text></svg><div class="d2rl">${lab}${infoBtn(id,tip,lab)}</div><div class="d2rs">${sub}</div></div>`;}
@@ -5899,15 +5901,15 @@ function decCard2(tk){
  const ti=tgtInfo(tk),pln=(getRC()[tk]||{}).plan||{},_T=isN(pln.res)?pln.res:(ti&&isN(ti.t)?ti.t:null);
  let tgtRow='';
  if(isN(_T)){const _m=(ti&&ti.basis)?(/^مقاومة مسجلة/.test(ti.basis)?(ti.basis.match(/\(([^)]*)\)/)||[])[1]:ti.basis):'';
-  tgtRow=`<div class="d2w" style="margin-top:8px"><span class="mut">الهدف والأفق</span><b>${L(fmt(_T))} · قيمة واحدة</b></div>${_m?`<div class="mut">${L(_m)}</div>`:''}${histLine(tk)}`;}
+  tgtRow=`<div class="d2w" style="margin-top:8px"><span class="mut">الهدف السعري</span><b>${L(fmt(_T))}</b></div><div class="mut">${L('هدف سعري واحد — مش قيمة عادلة')}${_m?' · '+L(_m):''}</div>${histLine(tk)}`;}
  return `<div class="card d2" id="decBlock">
  <div class="d2dec">
   <div class="dbox ${d2c(d.t)}"><div class="lbl">قرار محفظة</div><div class="val">${L(d.t)}</div>${sub1?`<div class="sub">${L(sub1)}</div>`:''}${sub2?`<div class="sub">${L(sub2)}</div>`:''}${blockLine?`<div class="sub"><b>المنع:</b> ${L(blockLine)}</div>`:''}</div>
   <div class="dbox ${d2c(x.generic)}"><div class="lbl">قرار عام</div><div class="val">${L(x.generic||'—')}</div>${genSub?`<div class="sub">${L(genSub)}</div>`:''}</div>
  </div>
  ${note?`<div class="mut" style="margin-top:8px">${L(note)}</div>`:''}
- <div class="d2rings">${d2ring(J,'درجة الإشارة','من 100','d2sig','درجة السهم الكلية من 100 — نفس الرقم اللي في تفاصيل الدرجة، مش احتمال نجاح.')}${d2ring(n?met/n*100:null,'الشروط',n?L(met+' من '+n):'—','d2cond','عدد شروط الدخول المتحققة من إجماليها — نفس عدّاد البوابة، مش احتمال نجاح.')}</div>
- ${conf!=null?`<div style="margin-top:8px"><div class="d2w"><span class="mut">قوة الإشارة</span><b>${L(fmt(conf,0)+'%')}</b></div><div class="d2bar" style="margin-top:4px"><i style="position:absolute;right:0;top:0;height:12px;width:${Math.max(2,Math.min(100,conf)).toFixed(1)}%;background:var(--acc);display:block"></i></div></div>`:''}
+ <div class="d2rings">${d2ring(J,'درجة الإشارة','من 100','d2sig','درجة السهم الكلية من 100 — نفس الرقم اللي في تفاصيل الدرجة، مش احتمال نجاح.'+(conf!=null?(' قوة الإشارة '+fmt(conf,0)+'%.'):''))}${d2count(met,n,'الشروط','d2cond','عدد شروط الدخول المتحققة من إجماليها — نفس عدّاد البوابة، مش احتمال نجاح.')}</div>
+ 
  ${dwF!=null?`<div class="d2warn"><b>تحذير:</b> السوق هابط (المؤشرات تحت متوسط 200 يوم وقبل مستواها بـ6 شهور) والدرجة الفنية ${L(fmt(dwF,0))} — الدرجة العالية هنا إشارة تأخر مش تأهيل</div>`:''}
  ${x.secAlert?`<div class="mut" style="margin-top:6px">تنبيه تركيز قطاع ${L(fmt(x.secW*100,1)+'%')} (تنبيه 35%، حظر 40%)</div>`:''}
  ${x.resNear?`<div class="mut" style="margin-top:4px">مقاومة قوية قريبة: الدفعة مخفضة بالمعامل الحالي</div>`:''}
@@ -5919,10 +5921,11 @@ function wcapCard2(tk){const p=position(tk);if(!p)return '';
  const T=totals(),wok=wBase(T)>0,w=wok?p.mv/wBase(T)*100:0,cap=stockCapPct(tk),hcap=wok&&hasStockCap(tk),cc=hcap?capCol(w,cap):null;
  const col=cc==='bad'?'var(--r)':cc==='warn'?'var(--am)':'var(--g)';
  const colt=cc==='bad'?'var(--cneg)':cc==='warn'?'var(--amt)':'var(--cpos)';
- const wmax=Math.max(hcap?cap*1.25:0,w*1.1,1),frozen=!!(hcap&&w>=cap-1e-9);
+ const frozen=!!(hcap&&w>=cap-1e-9);
  return `<div class="card d2" id="wcap2"><div class="h"><span>وزن السهم مقابل السقف</span>${infoBtn('d2w_'+tk,'الوزن = قيمة المركز ÷ إجمالي المحفظة (أسهم + كاش + مدخرات). السقف سقف السهم، مش سقف القطاع.','وزن السهم')}</div>
  <div class="d2w"><span class="mut">مسموح ${L(hcap?fmt(cap,0)+'%':'غير محدد')} / فعلي <b style="color:${colt}">${wok?L(fmt(w,1)+'%'):L(wDash())}</b></span></div>
- <div class="d2bar" style="margin-top:6px"><i style="position:absolute;right:0;top:0;height:12px;width:${Math.min(100,w/wmax*100).toFixed(1)}%;background:${col};display:block"></i>${hcap?`<i style="position:absolute;right:${Math.min(100,cap/wmax*100).toFixed(1)}%;top:-3px;height:18px;width:2px;background:var(--ink)"></i>`:''}</div>
+ <div class="d2bar" style="margin-top:6px"><i style="position:absolute;right:0;top:0;height:12px;width:${Math.min(100,Math.max(0,w)).toFixed(1)}%;background:${col};display:block"></i>${hcap?`<i style="position:absolute;right:${Math.min(100,cap).toFixed(1)}%;top:-3px;height:18px;width:2px;background:var(--ink)"></i>`:''}</div>
+ <div class="d2lab" style="margin-top:4px"><span class="mut">0</span><span class="mut">${L('100% من المحفظة')}</span></div>
  <div class="mut" style="margin-top:4px">من إجمالي المحفظة${frozen?' · <b style="color:var(--r)">مجمّد — ممنوع الزيادة</b>':''}</div></div>`;}
 /* أقوى ميزة / أكبر عيب — نفس نصي signalOf.pos/neg. */
 function advCard2(tk){const sg=signalOf(tk);if(!sg)return '';
@@ -5946,7 +5949,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h"><span>القيمة العادلة</span></div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h"><span>القيمة العادلة</span></div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:null;
- const chip=(v.approved!=null)?'<span class="d2c">قيمة معتمدة</span>':(v.internal!=null?'<span class="d2c">تقديري</span>':'');
+ const chip=(v.approved!=null)?'<span class="d2c">قيمة معتمدة</span>':'';
  if(fv==null)return `<div class="card d2"><div class="h"><span>القيمة العادلة</span>${chip}</div><div class="mut">${L(v.fvLabel||'لا قيمة معتمدة')} — مفيش رقم معروض.</div></div>`;
  const mos=(fv-pr)/fv*100;
  const rg=(v.showRange&&Array.isArray(v.refRange)&&v.refRange.length===2)?v.refRange:null;
