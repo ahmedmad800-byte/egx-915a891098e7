@@ -8,11 +8,11 @@
 :root{--bg:#f6f4ef;--card:#fff;--card2:#f0f6f5;--ink:#16253b;--mut:#5b6b80;--line:#e6e2d8;--soft:#e9efee;--acc:#0f8b8d;--acct:#0b6f71;--onacc:#fff;--hd:linear-gradient(160deg,#0f8b8d,#0c5f73);--rad:20px;--sh:0 2px 10px #16253b12;--g:#1f9d5b;--r:#d64545;--am:#d99a0b;--bl:#2f6fd0;--or:#e0752a;--tl:#1fb5ad;--tr:#fbe8e8;--tg:#e3f4ec;--tam:#fff3d6;--tbl:#e8f0fc;--tpu:#ece4fa;--amt:#7a5b00;--why:#eaf6f5;--whyb:#0f8b8d;--good:var(--g);--warn:var(--am);--bad:var(--r);--neu:var(--mut);--goodt:var(--tg);--warnt:var(--tam);--badt:var(--tr);--pat:#7c5cd6;--hdmut:rgba(255,255,255,.78)}   /* قرار 13 ديسمبر 2026: --pat و--hdmut كانوا بيشاوروا على نفسهم (باطلين) و--hdmut مستخدم 4 مرات */
 /* الغامق: الألوان والتوكنز بقت كلها من بلوك الهوية تحت (محدّد واحد). اللي فاضل هنا حاجات الهوية مش بتعرّفها. */
 html[data-theme=dark]{--rad:18px;--sh:0 2px 14px #00000055;--tl:#35c9c0;--tbl:#1b2c4d;--tpu:#2a2250;--why:var(--bg-elevated);--whyb:var(--accent-gold-ui);--neu:var(--mut)}
-#thm{position:absolute;top:10px;left:10px;z-index:30;width:34px;height:34px;border-radius:50%;padding:0;background:#ffffff26;color:#fff;font-size:16px;line-height:34px;border:1px solid #ffffff44}
+#thm{position:absolute;top:10px;left:10px;z-index:30;width:34px;height:34px;border-radius:50%;padding:0;background:var(--thm-bg);color:var(--onhd);font-size:16px;line-height:34px;border:1px solid var(--thm-bd)}
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;font-size:14px;color:var(--ink);background:var(--bg);line-height:1.6;max-width:520px;margin:0 auto;padding-bottom:84px;min-height:100vh}
-.hd{background:var(--hd);color:#fff;padding:16px 16px 26px;border-radius:0 0 22px 22px}
+.hd{background:var(--hd);color:var(--onhd);padding:16px 16px 26px;border-radius:0 0 22px 22px}
 .hd .s{color:var(--hdmut);font-size:12px}.hd .t{font-size:20px;font-weight:700}
 .card{background:var(--card);border-radius:var(--rad);padding:14px;margin:12px 14px;box-shadow:var(--sh);border:1px solid var(--line)}
 .card.up{margin-top:-14px}.h{font-weight:700;font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
@@ -21,10 +21,10 @@ body{font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;font-size:14px;
 .grow{flex:1;min-width:0}.l{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .bw{display:flex;align-items:center;gap:8px;direction:ltr}.bt{flex:1;background:var(--soft);border-radius:99px;overflow:hidden;direction:rtl}.bt i{display:block;border-radius:99px;margin-left:auto}
 .bw b{font-size:12px;min-width:38px;text-align:left}
-.chip{color:#fff;border-radius:99px;padding:1px 12px;font-size:12px;font-weight:600;display:inline-block;white-space:nowrap}
+.chip{color:var(--onhd);border-radius:99px;padding:1px 12px;font-size:12px;font-weight:600;display:inline-block;white-space:nowrap}
 .tabs{position:fixed;bottom:0;left:0;right:0;max-width:100%;margin:0 auto;display:flex;justify-content:space-around;padding:6px 0 12px;background:var(--card);border-top:1px solid var(--line);z-index:9}
 .tabs a{flex:1;text-align:center;font-size:12px;color:var(--ink);opacity:.45;text-decoration:none}.tabs a.on{opacity:1;font-weight:700}.tabs svg{display:block;margin:0 auto 1px}
-.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin:12px 14px 0}.seg a{flex:1;text-align:center;padding:6px 2px;border-radius:10px;color:var(--mut);text-decoration:none;font-size:12px}.seg a.on{background:var(--card);color:var(--acct);font-weight:700;box-shadow:0 1px 3px #0001}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin:12px 14px 0}.seg a{flex:1;text-align:center;padding:6px 2px;border-radius:10px;color:var(--mut);text-decoration:none;font-size:12px}.seg a.on{background:var(--card);color:var(--acct);font-weight:700;box-shadow:0 1px 3px var(--sh-seg)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .box{background:var(--card2);border-radius:12px;padding:8px 10px}.box .mut{display:block}
 .secpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:6px;margin-top:8px}.secpair>.box{min-width:0;overflow:hidden;padding:7px 6px;text-align:center}.secpair summary .mut{white-space:nowrap;font-size:12px}.secpair>.box:not(details){display:flex;flex-direction:column;justify-content:center}.secpair .snote{font-size:12px;line-height:1.4;white-space:normal;margin-top:3px;color:var(--mut)}.secpair{align-items:start}.secpair .cv{display:inline-block;font-size:12px;transition:transform .15s;margin-inline-start:4px}.secpair details[open] .cv{transform:rotate(180deg)}
@@ -34,14 +34,14 @@ body{font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;font-size:14px;
 .tile{border-radius:12px;padding:8px 10px;background:var(--card2);border:1px solid var(--soft);cursor:pointer;min-height:58px}.tile.open{border-color:var(--bl);background:var(--tbl)}
 .tile .n{font-size:16px;font-weight:700;float:left}.tile .tt{font-weight:700;font-size:12px}
 .est{background:var(--tam);color:var(--amt);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;margin-inline-start:4px;white-space:nowrap}
-.dem{background:var(--soft);color:#4a5878;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap}.prop{background:var(--tpu);color:#5b3aa0;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap}
+.dem{background:var(--soft);color:var(--dem-fg);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap}.prop{background:var(--tpu);color:var(--prop-fg);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap}
 input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;background:var(--card);color:var(--ink)}
 label{display:block;margin:8px 0 3px;font-size:12px;color:var(--mut)}
 button{font:inherit;border:0;border-radius:12px;padding:9px 16px;background:var(--acc);color:var(--onacc);font-weight:700}button.sec2{background:var(--soft);color:var(--acct)}
 .search{margin:12px 14px 0}.pills{display:flex;gap:6px;margin:10px 14px 0}.pills a{padding:4px 14px;border-radius:99px;background:var(--soft);color:var(--mut);text-decoration:none;font-size:12px}.pills a{white-space:nowrap}.pills a.on{background:var(--acc);color:var(--onacc)}#tf{flex-wrap:wrap;justify-content:center;gap:5px}#tf a{padding:3px 9px;font-size:12px}
 .sk{display:block;text-decoration:none;color:inherit}.row.sk{display:flex}.mv{gap:5px;padding:7px 0}.mv .badge.lg{width:26px;height:26px;border-radius:8px}.mv b{font-size:12px}.mv .grow{min-width:0;font-size:12px}.mv span{font-size:12px;font-weight:700}.grid2>div{min-width:0}
-.scale{position:relative;height:36px;border-radius:10px;background:linear-gradient(90deg,var(--r),var(--am),var(--g));color:#fff;font-weight:700;font-size:12px;display:flex;justify-content:space-between;align-items:center;padding:0 10px;direction:ltr}
-.mk{position:absolute;top:-8px;bottom:-8px;width:4px;border:1px solid #fff;border-radius:3px}
+.scale{position:relative;height:36px;border-radius:10px;background:linear-gradient(90deg,var(--r),var(--am),var(--g));color:var(--onhd);font-weight:700;font-size:12px;display:flex;justify-content:space-between;align-items:center;padding:0 10px;direction:ltr}
+.mk{position:absolute;top:-8px;bottom:-8px;width:4px;border:1px solid var(--onhd);border-radius:3px}
 .note{font-size:12px;color:var(--mut);margin:6px 14px}
 svg text{font-family:inherit}
 .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 8px 0}.sc{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:8px;box-shadow:var(--sh);display:block;text-decoration:none;color:inherit;min-width:0;overflow:hidden;overflow-wrap:anywhere}.sc.own{border-top:3px solid var(--acc)}
@@ -106,7 +106,7 @@ svg text{font-family:inherit}
 .back{color:var(--hdmut);text-decoration:none;font-size:12px}
 table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--mut);font-weight:400}
 .tb{padding:0;overflow:hidden}.tbh,.tbr{display:grid;grid-template-columns:2.3fr .8fr .8fr .7fr .9fr;gap:3px;align-items:center;padding:9px 8px}.tbh{background:var(--soft);font-size:12px;color:var(--mut);font-weight:700}
-.tbr{border-bottom:1px solid var(--line);font-size:12px}.tbn{display:flex;align-items:center;gap:7px;min-width:0}.tbn b{display:block;font-size:12px;line-height:1.35}.badge.lg{width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:0;overflow:hidden}.badge.lg img{width:100%;height:100%;object-fit:cover;display:block}.badge{flex:none;width:26px;height:26px;border-radius:8px;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:-.3px;direction:ltr}
+.tbr{border-bottom:1px solid var(--line);font-size:12px}.tbn{display:flex;align-items:center;gap:7px;min-width:0}.tbn b{display:block;font-size:12px;line-height:1.35}.badge.lg{width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:0;overflow:hidden}.badge.lg img{width:100%;height:100%;object-fit:cover;display:block}.badge{flex:none;width:26px;height:26px;border-radius:8px;color:var(--onhd);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:-.3px;direction:ltr}
 .tbr .chip{font-size:12px;padding:1px 6px;text-align:center}.tbx{padding:0 10px 8px;border-bottom:1px solid var(--line)}.tbc{text-align:center}.h{flex-wrap:wrap;gap:4px 8px}.h>*{min-width:0}.grow,.tbx,.mut{overflow-wrap:anywhere}.row{flex-wrap:nowrap}.row>.chip{flex:none}
 .sc4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.sc4 span{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mut);white-space:nowrap}.sc4 b{font-size:16px;color:var(--ink)}.sc4 b.g{color:var(--g)}.sc4 b.r{color:var(--r)}
 .wm{display:flex;gap:8px;margin:8px 0}.wm span{flex:1;background:var(--soft);border-radius:10px;padding:6px 8px;font-size:12px;color:var(--mut);display:flex;flex-direction:column}.wm b{font-size:16px;color:var(--ink)}.wm b.r{color:var(--r)}.wm small{font-size:12px}
@@ -117,6 +117,12 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:right
 .cmph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.cmph>div{background:var(--soft);border-radius:12px;padding:8px;text-align:center;min-width:0}.cmph b{font-size:16px}.cmph .px{font-size:20px;font-weight:700;margin-top:2px}
 .cmpl{text-align:center;font-size:12px;color:var(--mut);margin:10px 0 3px}.cmpr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmpr>div{min-width:0}.cmpr .v{font-size:12px;font-weight:700;text-align:center;margin-bottom:2px}.cmpr .bb{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;direction:rtl}.cmpr .bb i{display:block;height:8px;border-radius:5px}
 .cmps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmps select{width:100%}
+/* V192: أرقام بعرض ثابت (محاذاة عمودية) في جداول المقارنة والجداول الرقمية — بند المالك.
+   ملاحظة: البلوك ده تأكيد صريح؛ :root في بلوك الهوية أصلاً شايل tabular-nums فالشكل مش بيتغيّر. */
+.sgrid{font-variant-numeric:tabular-nums}                       /* جدول/شبكة الأسهم */
+.cmph,.cmpr,.cmps,.cmpl{font-variant-numeric:tabular-nums}     /* تاب المقارنة */
+#app table,#app .mpg,#app .pf3{font-variant-numeric:tabular-nums}  /* جداول محفظتي */
+
 [hidden]{display:none!important}.fbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:0 14px;font-size:12px}.cmp1{padding:8px 12px}.cmp1 .row{border:0;padding:2px 0}.cmp1 .tg{cursor:pointer}.pf3 .k span.pc{display:block;font-size:12px;margin-top:1px}
 details.card.posd{padding:0}details.card.posd>summary{list-style:none;cursor:pointer;padding:14px}details.card.posd>summary::-webkit-details-marker{display:none}.posd-chev{color:var(--mut);font-size:12px;transition:transform .15s}details.posd[open] .posd-chev{transform:rotate(180deg)}.posx{padding:8px 14px 14px;border-top:1px dashed var(--line)}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -158,7 +164,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .dbox .sub{font-size:12px;line-height:1.5}
 .dbox.buy{background:var(--cbuy-bg);color:var(--cbuy-fg)}
 .dbox.hold{background:var(--chold-bg);color:var(--chold-fg)}
-html[data-theme=light] .dbox.hold{background:#e8eefc;color:#174a8b}
+html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-fg)}
 .dbox.wait{background:var(--cwait-bg);color:var(--cwait-fg)}
 .dbox.rev{background:var(--crev-bg);color:var(--crev-fg)}
 .dbox.sell{background:var(--csell-bg);color:var(--csell-fg)}
@@ -252,6 +258,9 @@ table{max-width:100%}
   --text-primary:#14181F; --text-secondary:#525C6B;
   --brand-primary:#1F4A6F; --brand-on-primary:#FFFFFF;
   --accent-gold-ui:#9C7628; --accent-gold-text:#7A5912; --accent-gold-soft:#F5ECDA;
+  /* توكنز واجهة ثابتة (V192): قيمها زي الـhex الأصلي بالحرف، ومقصود إنها متتغيّرش بين الوضعين */
+  --onhd:#FFFFFF; --thm-bg:#ffffff26; --thm-bd:#ffffff44; --sh-seg:#0001;
+  --dem-fg:#4a5878; --prop-fg:#5b3aa0; --hold2-bg:#e8eefc; --hold2-fg:#174a8b;
   --status-pos:#0B734E; --status-pos-soft:#DCF2E9;
   --status-neg:#B42D38; --status-neg-soft:#F8E3E5;
   --status-warn:#98490B;
@@ -284,6 +293,9 @@ html[data-theme=dark]{
   --status-pos:#34C98E; --status-pos-soft:rgba(52,201,142,.15);
   --status-neg:#EE6F79; --status-neg-soft:rgba(238,111,121,.15);
   --status-warn:#E8944A;
+  /* نفس توكنز الواجهة الثابتة بنفس القيم — عشان ما تتغيّرش مع الوضع */
+  --onhd:#FFFFFF; --thm-bg:#ffffff26; --thm-bd:#ffffff44; --sh-seg:#0001;
+  --dem-fg:#4a5878; --prop-fg:#5b3aa0; --hold2-bg:#e8eefc; --hold2-fg:#174a8b;
   /* نفس خريطة :root بالحرف، بقيم الهوية الغامقة. المحدّد بقى زي البلوك القديم بالظبط
      (html[data-theme=dark]) وبيجي بعده في الملف، فبيغلب بمكانه — أولوية واحدة، مش اتنين بيتخانقوا. */
   --bg:var(--bg-canvas); --card:var(--bg-card); --card2:var(--bg-elevated); --line:var(--border-subtle);
@@ -343,7 +355,7 @@ button{background:var(--brand-primary);color:var(--brand-on-primary)}
 .moodc>div:first-child{line-height:1.7;overflow:visible}
 /* ===== مرحلتا 4 و5 (26/12/2026) — شاشة السوق وشاشة محفظتي بالتصميم المعتمد.
    شكل فقط: مفيش أي بوابة أو درجة أو شرط أو رقم بيغيّر حسابه هنا. كل الأرقام من نفس دوال القرار. ===== */
-.dhd{background:var(--hd);color:#fff;padding:14px 16px 16px;border-radius:0 0 20px 20px}
+.dhd{background:var(--hd);color:var(--onhd);padding:14px 16px 16px;border-radius:0 0 20px 20px}
 .dhd .dt0{font-size:12px;color:var(--hdmut);line-height:1.6}
 .dhd .dt1{font-size:20px;font-weight:700;line-height:1.5}
 .dhd .dt2{font-size:12px;color:var(--hdmut);line-height:1.7}
