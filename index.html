@@ -65,10 +65,10 @@ html[data-theme=dark]{--dink:#f1f4fa;--dmut:#a9bbd4;--dlink:#6fd3cb;--dpill:#232
 .sgrid .sc{padding:12px 14px;border-radius:18px;border:1px solid var(--line);border-inline-start:4px solid var(--cwait-fg);box-shadow:var(--sh);overflow-wrap:anywhere}
 .sgrid .sc.own{border-top:1px solid var(--line)}
 .sgrid .est{font-size:12px;padding:0 7px}
-.srow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.sident{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px}
+.sident{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .sident .badge.lg{width:40px;height:40px;border-radius:10px;flex:none}
-.sidc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.sidc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;flex:1 1 auto;overflow:hidden}
 .sidtop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
 .sidtop b{font-size:16px;line-height:1.25;color:var(--dink)}
 .dchip{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
@@ -77,7 +77,7 @@ html[data-theme=dark]{--dink:#f1f4fa;--dmut:#a9bbd4;--dlink:#6fd3cb;--dpill:#232
 .dchip.rev{background:var(--crev-bg);color:var(--crev-fg)}
 .dchip.hold{background:var(--chold-bg);color:var(--chold-fg)}
 .dchip.sell{background:var(--csell-bg);color:var(--csell-fg)}
-.sname{font-size:12.5px;line-height:1.4;color:var(--dmut)}
+.sname{font-size:12.5px;line-height:1.4;color:var(--dmut);max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .secb{display:inline-block;border:1px dashed var(--secb-bd);color:var(--secb-fg);border-radius:8px;padding:1px 10px;font-size:12px;line-height:1.5;margin-top:1px}
 .sprice{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;min-width:0}
 .spx{font-size:20px;font-weight:700;line-height:1.15;color:var(--dink);white-space:nowrap}
