@@ -183,6 +183,38 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 .d2warn{margin-top:8px;background:var(--tam);color:var(--amt);border:1px solid var(--am);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.55}
 @media(max-width:359px){.d2dec,.d2rings,.d2adv{grid-template-columns:minmax(0,1fr)}}
 .d2seg .seg a{font-size:12px;padding:6px 1px;white-space:nowrap}
+/* V195 قالب سهم واحد: هيدر مضغوط (عدسة شمال، سعر، اسم/رمز/شارات، شعار) + مسطرة بنقطة سعر + نطاق قيمة عادلة */
+.sh5{margin:8px 14px 0;padding:4px 2px 0}
+.sh5top{display:grid;grid-template-columns:40px auto minmax(0,1fr) auto;gap:8px;align-items:start;direction:ltr}
+.sh5q{width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--brand-primary);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.sh5price{text-align:left;min-width:0}
+.sh5p{font-size:20px;font-weight:800;line-height:1.15;color:var(--ink)}
+.sh5name{direction:rtl;text-align:right;min-width:0}
+.sh5tk{font-size:20px;font-weight:800;line-height:1.15;color:var(--ink);direction:ltr;text-align:right}
+.sh5n{font-size:14px;font-weight:700;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.sh5logo .badge.lg{width:44px;height:44px;border-radius:12px}
+.sh5meta{text-align:right;font-size:12px;color:var(--dmut);line-height:1.6;margin-top:2px}
+.sh5meta b{color:var(--ink)}
+.sh5 .sqw{margin-top:8px}
+.sh5 .sqf{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-card);color:var(--ink);font-size:14px;text-align:right}
+.rul5{position:relative;margin-top:18px}
+.rul5 .d2bar{overflow:visible;height:10px}
+.rul5dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--bg-card);border:3px solid var(--g);box-shadow:0 0 0 3px var(--status-pos-soft),0 1px 4px var(--border-subtle);transform:translate(-50%,-50%);display:block;z-index:2}
+.rul5pl{position:absolute;top:-20px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+.rul5lab{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:6px}
+.rul5lab b{font-size:14px}
+.fv5bar{position:relative;height:10px;border-radius:6px;background:var(--soft);margin:20px 0 6px}
+.fv5seg{position:absolute;top:0;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--g),var(--am),var(--r));display:block}
+.fv5tick{position:absolute;top:-3px;width:3px;height:16px;background:var(--bg-card);border:1px solid var(--ink);border-radius:2px;transform:translateX(-50%);display:block;z-index:2}
+.fv5dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--bg-card);transform:translate(-50%,-50%);display:block;z-index:3}
+.fv5pl{position:absolute;top:-20px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+.rv3h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rv3reco{margin:10px 12px 0;font-size:14px;line-height:1.6;color:var(--ink)}
+.rv3more{margin:10px 12px 12px}
+.rv3more>summary{font-size:12px;color:var(--dmut);cursor:pointer;padding:6px 0}
+.rv3bar{position:relative;height:10px;border-radius:6px;background:var(--soft);margin-top:8px}
+.rv3bar i{position:absolute;top:0;height:10px;border-radius:6px;display:block}
+.rv3bar .ctr{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:var(--ink);display:block}
 
 /* ==== مرحلة 3 من التصميم المعتمد (26/12/2026) — تبويبات السهم غير القرار: المالي والتقييم · الفني · الأحداث. عرض فقط. ==== */
 .d3 .h{font-size:14px}
@@ -450,6 +482,19 @@ button{background:var(--brand-primary);color:var(--brand-on-primary)}
 .ddonut .leg .li .nm{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 @media (max-width:359px){.dmood{grid-template-columns:88px minmax(0,1fr)}.dsecbox{font-size:12px;padding:8px 6px}}
 
+/* V195 (عام/السوق/الأسهم): لا شريط علوي عريض — العنوان داخل الصفحة زي الصور المعتمدة، في الوضعين */
+.hd,.dhd{background:transparent;color:var(--ink);border:0;border-radius:0;padding:14px 16px 4px}
+[data-theme="dark"] .hd,[data-theme="dark"] .dhd{background:transparent;color:var(--ink);border:0}
+.hd .s,.dhd .dt0,.dhd .dt2{color:var(--mut)}
+.hd .t,.dhd .dt1{font-size:28px;font-weight:800;line-height:1.35;color:var(--ink)}
+.hd a.back{color:var(--mut)}
+.hd input#sq{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+#thm{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.card.up{margin-top:10px}
+.tabs a{color:var(--mut);opacity:1}
+.tabs a.on{color:var(--acct);font-weight:800}
+.dmood{grid-template-columns:minmax(0,1fr) 104px}
+@media (max-width:359px){.dmood{grid-template-columns:minmax(0,1fr) 88px}}
 </style></head><body>
 <div id="app"></div>
 <script src="data.js?v=36"></script>
@@ -3754,10 +3799,14 @@ function reviewCard(tk){const e=execAction(tk);const _pr=priceReview(tk),_ro=rev
   const _dp=(_stLv&&_D)?((_D/_stLv-1)*100):null;
   _brk=`<div class="rv3r"><div class="k">${L('سبب المراجعة: قرب الوقف')}</div><div class="v">${_dp!=null?L(pct(_dp,1))+' '+L('فوقه'):L('—')}</div><div class="s">${L('الإغلاق')} <b>${L(fmt(_D,2))}</b> · ${L('الوقف')} <b>${L(_stLv!=null?fmt(_stLv,2):'—')}</b> · ${L((_z&&_z.detail)||'')}</div></div>`;
  }
- const _peer=(_sgx&&!_sgx.na)?`<div class="rv3r"><div class="k">${L('مقابل EGX100')}</div><div class="v">${L(fmt(_sgx.diff,1))} ${L('نقطة')}</div><div class="s">${L('السهم')} ${L(fmt(_sgx.stock,1))}% · EGX100 ${L(fmt(_sgx.mkt,1))}% · ${L('الحد')} 10 · ${L('التصنيف')}: <b>${L(_sgx.cls)}</b>${_sgx.d0&&_sgx.d1?(' · '+L(DMY(_sgx.d0))+' → '+L(DMY(_sgx.d1))):''}</div></div>`:`<div class="rv3r"><div class="k">${L('مقابل EGX100')}</div><div class="v">${L('مش محسوب')}</div><div class="s">${L('تاريخ EGX100 مش متاح على النافذة')}</div></div>`;
- const _wc=`<div class="rv3r"><div class="k">${L('الوزن / السقف')}</div><div class="v">${_wv!=null?L(fmt(_wv,1))+'%':L('—')} / ${_cap!=null?L(fmt(_cap,1))+'%':L('مش محسوب')}</div><div class="s">${_wv!=null?L('الوزن من المحفظة الحقيقية')+( _cap!=null&&_wv>_cap+1e-9?' · '+L('فوق السقف'):''):L('مفيش مركز مملوك')}</div></div>`;
+ const _peer=(_sgx&&!_sgx.na)?`<div class="rv3r"><div class="k">${L('مقابل EGX100')}</div><div class="v" style="color:${_sgx.diff<0?'var(--cneg)':'var(--cpos)'}">${L(fmt(_sgx.diff,1))} ${L('نقطة')}</div><div class="rv3bar"><i style="left:${Math.min(50,Math.max(0,(_sgx.diff+10)/20*100)).toFixed(1)}%;width:${Math.abs(Math.max(0,Math.min(100,(_sgx.diff+10)/20*100))-50).toFixed(1)}%;background:${_sgx.diff<0?'var(--r)':'var(--g)'}"></i><span class="ctr"></span></div><div class="s">${L('السهم')} ${L(fmt(_sgx.stock,1))}% · EGX100 ${L(fmt(_sgx.mkt,1))}% · ${L('الحد')} 10 · ${L('التصنيف')}: <b>${L(_sgx.cls)}</b>${_sgx.d0&&_sgx.d1?(' · '+L(DMY(_sgx.d0))+' → '+L(DMY(_sgx.d1))):''}</div></div>`:`<div class="rv3r"><div class="k">${L('مقابل EGX100')}</div><div class="v">${L('مش محسوب')}</div><div class="s">${L('تاريخ EGX100 مش متاح على النافذة')}</div></div>`;
+ const _pos=position(tk),_pl=(_pos&&isN(_pos.plNet)&&isN(_pos.costNet)&&_pos.costNet>0)?(_pos.plNet/_pos.costNet*100):null;
+ const _wc=`<div class="rv3r"><div class="k">${L('على المحك · الوزن / السقف')}${_pl!=null?' · <span style="color:'+(_pl<0?'var(--cneg)':'var(--cpos)')+'">'+L((_pl<0?'خسارة ':'ربح ')+fmt(Math.abs(_pl),1)+'%')+'</span>':''}</div><div class="v">${_cap!=null?L(fmt(_cap,1))+'%':L('مش محسوب')} / ${_wv!=null?L(fmt(_wv,1))+'%':L('—')}</div>${(_wv!=null&&_cap>0)?`<div class="rv3bar"><i style="right:0;width:${Math.min(100,Math.max(0,_wv/_cap*100)).toFixed(1)}%;background:${_wv>_cap?'var(--r)':'var(--g)'}"></i></div>`:''}<div class="s">${_wv!=null?L('فعلي '+fmt(_wv,1)+'% من المحفظة الحقيقية')+( _cap!=null&&_wv>_cap+1e-9?' · '+L('فوق السقف'):''):L('مفيش مركز مملوك')}</div></div>`;
  let _co='';
- try{const _aq=revAutoQ(tk);
+ try{const _t9=trend9m(tk);
+  if(_t9&&isN(_t9.opC)&&isN(_t9.ng)){_co=`<div class="rv3r"><div class="k">${L('الشركة · 9 شهور مقابل نفس الفترة')}</div><div class="v"><span style="color:${_t9.opC>=0?'var(--cpos)':'var(--cneg)'}">${L('تشغيلي '+pct(_t9.opC*100,1))}</span> · <span style="color:${_t9.ng>=0?'var(--cpos)':'var(--cneg)'}">${L('صافي الربح '+pct(_t9.ng*100,1))}</span></div><div class="s">${L('نفس نافذة التسعة أشهر في المحرك')}</div></div>`}
+ }catch(e){}
+ if(!_co)try{const _aq=revAutoQ(tk);
   if(_aq&&isN(_aq.ni)&&isN(_aq.niFy)&&_aq.niFy){
    const _gr=(_aq.ni/_aq.niFy-1)*100;
    let _qd=null;try{const _F=window.FUND&&window.FUND.s&&window.FUND.s[tk],_Q=_F&&_F.quarterly;_qd=(_Q&&_Q.latest_q_end)?DMY(FQ(_Q.latest_q_end)):null}catch(e){}
@@ -3766,10 +3815,12 @@ function reviewCard(tk){const e=execAction(tk);const _pr=priceReview(tk),_ro=rev
    _co=`<div class="rv3r"><div class="k">${L('الشركة')}</div><div class="v">${L('مش محسوب')}</div><div class="s">${L('الأساسيات مش متاحة في التطبيق للسهم ده')}</div></div>`;
   }
  }catch(e){_co='';}
- return `<div class="card rv3" id="reviewCard"><div class="rv3h"><div class="rv3m">${L(tk)} · ${L((ST[tk]||{}).name||'')}</div><span class="rv3c">${L(v.t)}</span><div class="rv3t">${L('المراجعة الإلزامية')}</div></div>
- ${_brk}${_co}${_peer}${(_capHit&&!_capReason)?_wc:''}
+ return `<div class="card rv3" id="reviewCard"><div class="rv3h"><div><div class="rv3m">${L((ST[tk]||{}).name||'')} · ${L(tk)}</div><div class="rv3t">${L('المراجعة الإلزامية')}</div></div><span class="rv3c">${L(v.t)}</span></div>
+ ${_brk}${_co}${_peer}${_wc}
+ <div class="rv3reco"><span class="rv3c">${L(v.t)}</span> ${L(v.why||'')}</div>
  <div class="rv3b"><button class="k" type="button" disabled aria-disabled="true">${L('احتفاظ')}</button><button class="a" type="button" disabled aria-disabled="true">${L('تقليل 50%')}</button><button class="r" type="button" disabled aria-disabled="true">${L('خروج')}</button></div>
  <div class="rv3n">${L('عرض فقط — الأزرار مش بتنفذ أمر ولا بتسجل قرار.')}</div>
+ <details class="rv3more"><summary>${L('بنود المراجعة وتسجيل القرار')}</summary>
   ${qFlagLine(tk)}<div class="mut" style="font-size:12px">البنود الستة متجاوب عليها من بيانات التطبيق. علّم على أي بند لو شايف غير كده، والنتيجة تتغير لوحدها.</div>
  ${REVIEW_Q.map((q,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:flex-start"><input id="rv_${tk}_${i}" type="checkbox" ${r.q[i]?'checked':''} onchange="revTgl('${tk}',${i})" style="width:18px;height:18px;min-width:18px;flex:0 0 18px;margin:2px 0 0"><label for="rv_${tk}_${i}" style="flex:1 1 0;min-width:0;width:auto;font-size:14px;line-height:1.5;color:var(--ink);text-align:right">${L(q)}</label></div><div class="mut" style="font-size:12px;line-height:1.65;margin-top:4px;padding-inline-start:26px">${L(LN[i]||'مش متاح من بيانات التطبيق')}</div></div>`).join('')}
  ${r.d?'<div class="mut" style="margin-top:6px">'+L('عدّلت البنود يوم ')+DMY(r.d)+'</div>':''}
@@ -3791,7 +3842,7 @@ function reviewCard(tk){const e=execAction(tk);const _pr=priceReview(tk),_ro=rev
  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="sec2" onclick="revSaveUI('${tk}','kept')">١ احتفاظ بسبب</button><button class="sec2" onclick="revSaveUI('${tk}','reduced')">٢ تقليل (بيع نص الكمية)</button><button class="sec2" onclick="revSaveUI('${tk}','exited')">٣ خروج كامل</button></div>
  <div id="rvmsg_${tk}" class="mut" style="font-size:12px;color:var(--r);margin-top:4px"></div>
  ${_fvw?`<div class="mut" style="font-size:12px;margin-top:6px;line-height:1.7">مقارنة القيمة العادلة: معيار "قديمة" تقريبي دلوقتي (مبني على وجود فترة التدهور في الأرباع)، ويتحول لتاريخ نشر حقيقي أول ما ملف الأرباع يوصل.</div>`:''}
- ${_hist.length?`<div class="mut" style="font-size:12px;margin-top:6px;line-height:1.8;word-break:break-word">السجل: ${L(_hist.slice(-3).map(h=>DMY(h.at)+' '+REV_STATUS[h.status]+(h.reason?' — '+h.reason:'')).join(' · '))}</div>`:''}</div></div>`}
+ ${_hist.length?`<div class="mut" style="font-size:12px;margin-top:6px;line-height:1.8;word-break:break-word">السجل: ${L(_hist.slice(-3).map(h=>DMY(h.at)+' '+REV_STATUS[h.status]+(h.reason?' — '+h.reason:'')).join(' · '))}</div>`:''}</div></details></div>`}
 function caNote(){const A=Object.entries(S.caApplied||{}).filter(([k,v])=>v&&v.before!=null),F=Object.entries(S.caFlags||{});
  if(!A.length&&!F.length)return '';
  return `<div style="margin-top:10px">${A.length?`<div class="mut" style="font-size:12px">تعديل تلقائي على الوقف المحفوظ من مصدر البيانات (بيتطبّق مرة واحدة لكل حدث):</div>${A.map(([k,v])=>`<div class="mut" style="font-size:12px" dir="rtl"><b>${L(v.tk)}</b> · ${v.kind=='dividend'?'توزيع نقدي':'تجزئة/أسهم مجانية'} ${L(DMY(v.d))} · الوقف من ${L(fmt(v.before))} لـ${L(fmt(v.after))}</div>`).join('')}`:''}${F.length?`<div class="mut" style="font-size:12px;color:var(--r)">تعديلات في المصدر لم تُطبَّق على الوقف: ${L(F.map(([k,v])=>v).join(' · '))}</div>`:''}</div>`}
@@ -3850,8 +3901,8 @@ function readyCommit(){applyIdxH();applyInp();syncST();return commitStops()}
 const daysTo=(dist,s)=>{const sd=s.atr/100*0.9;if(dist<=0)return 0;return Math.max(1,Math.round(Math.pow(dist/s.price/sd,2)))}
 const durTxt=d=>d<=0?'الآن':d<30?`${d} يوم تقريبًا`:`${Math.round(d/21)} شهر تقريبًا`;
 /* ====== مكونات العرض ====== */
-const ICON={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',pf:'<path d="M3 7h18v13H3zM8 7V4h8v3"/>',st:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',more:'<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>'};
-const tabs=a=>{const IT=[['market','السوق','#/market',ICON.home],['stocks','الأسهم','#/stocks',ICON.st],['portfolio','محفظتي','#/portfolio/overview',ICON.pf],['more','المزيد','#/more',ICON.more]];return `<div class="tabs">`+IT.map(([k,t,h,ic])=>`<a href="${h}" class="${a==k?'on':''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${t}</a>`).join('')+`</div>`};
+const ICON={mkt:'<path d="M5 20v-6M12 20V6M19 20v-9"/>',list:'<path d="M4 6h16M4 12h16M4 18h16"/>',pf:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',more:'<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>'};
+const tabs=a=>{const cur={home:'market',st:'stocks',an:'stocks',pf:'portfolio'}[a]||a;const IT=[['market','السوق','#/market',ICON.mkt],['stocks','الأسهم','#/stocks',ICON.list],['portfolio','محفظتي','#/portfolio/overview',ICON.pf],['more','المزيد','#/more',ICON.more]];return `<div class="tabs">`+IT.map(([k,t,h,ic])=>`<a href="${h}" class="${cur==k?'on':''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${t}</a>`).join('')+`</div>`};
 const seg=(items,cur)=>`<div class="seg">${items.map(([k,t,h])=>`<a href="${h}" class="${k==cur?'on':''}">${t}</a>`).join('')}</div>`;
 const fvScale=(s,price)=>{const {c,b,o}=s.fv,lo=Math.min(c,price)*0.97,hi=Math.max(o,price)*1.03,pos=(price-lo)/(hi-lo)*100,pc=(x)=>(x-lo)/(hi-lo)*100;const col=price>o?'var(--r)':'var(--g)';
  const clp=(v,a,b)=>Math.max(a,Math.min(b,v)),lp=x=>clp(x,5,95),mp=clp(pos,1.5,98.5);
@@ -4431,13 +4482,13 @@ function Portfolio(tab){
   const headCard=`<div class="dcard"><div class="dl" style="text-align:end">${L('قيمة الأسهم السوقية')}</div>
    <div class="dv" style="text-align:left;direction:ltr;margin-top:2px">${fmt(T.mv)} <span style="font-size:14px">${L('جنيه')}</span></div>
    <div style="margin-top:6px;text-align:left"><span class="dpill ${T.pl>=0?'g':'r'}">${mvPct==null?'—':L((mvPct>=0?'+':'')+fmt(mvPct,1)+'%')}</span></div></div>`;
-  return hd+segP+headCard+rows.map(p=>dPosCard(p.tk,T)).join('')+tabs('pf');
+  return hd+segP+headCard+rows.map((p,i)=>dPosCard(p.tk,T,i===0)).join('')+tabs('pf');
  }
  const plc=T.plEff>=0?'g':'r',plPct=T.cost>0?T.plEff/T.cost*100:null;
  const cashAvail=cashBalance()-pendBuyAll();
  const ov=`<div class="dgrid g2">`
   +`<div class="dcard"><div class="dl">${L('قيمة المحفظة')}</div><div class="dv" style="margin-top:2px">${L(fmt(T.total,2))}</div><div class="dl" style="margin-top:2px">${L('قيمة سوقية')}</div></div>`
-  +`<div class="dcard"><div class="dl">${L('صافي الربح')}</div><div class="dv ${plc}" style="margin-top:2px">${L((T.plEff>=0?'+':'')+fmt(T.plEff,2))}</div><div style="margin-top:6px"><span class="dpill ${T.plEff>=0?'g':'r'}">${plPct==null?'—':L((plPct>=0?'+':'')+fmt(plPct,2)+'%')}</span></div><div class="dl" style="margin-top:6px">${L('من تكلفة المراكز')}</div><div class="dl" style="margin-top:2px;line-height:1.4">${L('مش معدّل بتدفقات السوق')}</div></div>`
+  +`<div class="dcard"><div class="dl">${L('صافي الربح')}</div><div class="dv ${plc}" style="margin-top:2px">${L((T.plEff>=0?'+':'')+fmt(T.plEff,2))}</div><div style="margin-top:6px"><span class="dpill ${T.plEff>=0?'g':'r'}">${plPct==null?'—':L((plPct>=0?'+':'')+fmt(plPct,2)+'%')}</span></div><div class="dl" style="margin-top:6px">${L('من تكلفة المراكز')}</div></div>`
   +`<div class="dcard"><div class="dl">${L('صافي الإيداعات')}</div><div class="dv" style="margin-top:2px">${L(fmt(netDeposits(),2))}</div><div class="dl" style="margin-top:2px">${L('بعد خصم السحوبات')}</div></div>`
   +`<div class="dcard"><div class="dl">${L('النقد المتاح')}</div><div class="dv" style="margin-top:2px">${L(fmt(cashAvail,2))}</div><div class="dl" style="margin-top:2px">${L('بعد خصم الأوامر المعلقة')}</div></div>`
   +`</div>`
@@ -6145,15 +6196,36 @@ function dchipCls(w){const k=String(w||'');
  if(/^(مراجعة|معلق)/.test(k))return 'rev';
  if(/^احتفاظ/.test(k))return 'hold';
  return 'wait';}
+/* V195: نص مانع قصير زي المعتمد — نفس قالب الصف لكل الـ32، وكل سهم بسببه هو.
+   النص الكامل بيفضل في التوسيع، ومفيش رقم أو قرار بيتغيّر هنا. */
+function maneShort(r){
+ let s=String(r||'').trim();if(!s)return '';
+ if(/^كل شروط الدخول متحققة ما عدا حجم الدفعة/.test(s))return 'لا يوجد سيولة';
+ if(/صافي الربح والتشغيلي في اتجاهين مختلفين/.test(s))return 'التعزيز ممنوع — مراجعة مفتوحة (صافي الربح والتشغيلي في اتجاهين مختلفين)';
+ if(/بيانات غير متاحة/.test(s))return 'بيانات غير متاحة';
+ if(/السعر فوق منطقة الدخول/.test(s))return 'السعر فوق منطقة الدخول';
+ if(/الدرجة الكلية .*أقل من حد الشراء/.test(s))return 'الدرجة أقل من حد الشراء';
+ if(/جودة السهم/.test(s))return 'جودة السهم ضعيفة';
+ if(/العائد\/المخاطرة/.test(s))return 'العائد/المخاطرة ضعيف';
+ if(/الكاش المتاح/.test(s))return 'لا يوجد سيولة';
+ if(/حجم الدخول فوق الحد/.test(s))return 'حجم الدفعة فوق الحد';
+ if(/تدهور مؤكد/.test(s))return 'تدهور مؤكد في الأرباح';
+ s=s.replace(/^شرط غير متحقق:\s*/,'').replace(/^مؤهل للدخول بسبب:\s*/,'').replace(/^مفيش شراء\s*—\s*/,'');
+ s=s.split(' · ')[0];
+ if(s.length>56)s=s.slice(0,56).trim()+'…';
+ return s;}
 function stRow(t){const s=ST[t],sg=signalOf(t),own=owned().includes(t),p=own?position(t):null;
  const _z=own?stopStatus(t):null,_brk=!!_z&&(_z.state==='confirmed'||_z.state==='blocked'||_z.state==='intraday');
- const w=_brk?'مراجعة':(sg.sig=='معلق: راجع البيانات'?'معلق':decSix(t).t);
- const cls=dchipCls(w),R=decReasons(t),mane=R[0]||'',more=R.slice(1);
+ const w0=_brk?'مراجعة':(sg.sig=='معلق: راجع البيانات'?'معلق':decSix(t).t);
+ const w=w0;
+ const cls=dchipCls(w),R=decReasons(t),maneFull=R[0]||'';
+ const mane=(/^(شراء|تعزيز)$/.test(w)&&/^مؤهل/.test(maneFull))?'':maneShort(maneFull);
+ const more=(mane&&mane!==maneFull?[maneFull]:[]).concat(R.slice(1));
  const chg=isN(s.chg)?s.chg:null;
  const pl=own&&p?p.pl:null,plp=own&&p?p.plPct:null;
  const plTxt=(pl==null)?'—':L((pl>0?'+':'')+fmt(pl,2)+' ('+(plp>0?'+':'')+fmt(plp,1)+'%)');
  return `<a class="sc sk${own?' own':''}" href="#/stock/${t}/overview" style="border-inline-start-color:var(--c${cls}-fg)">`
-  +`<div class="srow"><div class="sident">${badge(t)}<div class="sidc"><div class="sidtop"><b>${t}</b><span class="dchip ${cls}">${L(w)}</span>${failBadge(t)}</div><div class="sname">${s.name}</div>${leaderBadge(t,'secb')}</div></div>`
+  +`<div class="srow"><div class="sident">${badge(t)}<div class="sidc"><div class="sidtop"><b>${t}</b><span class="dchip ${cls}">${L(w)}</span></div><div class="sname">${s.name}</div>${leaderBadge(t,'secb')}</div></div>`
   +`<div class="sprice"><b class="spx">${L(fmtP(px(t)))}</b><div class="sday"><span class="sdmut">اليوم</span><span class="spill ${chg==null?'':(chg>=0?'up':'dn')}">${chg==null?'—':L(pct(chg,2))+(chg>=0?' ▲':' ▼')}</span></div></div></div>`
   +(own?`<div class="spl"><div><span class="spll">الربح/الخسارة</span> <b class="${pl==null?'mut':(pl>=0?'g':'r')}">${plTxt}</b></div><div class="splm">${p?L(fmt(p.avg,2))+' متوسط · '+L(fmt(p.q,0))+' سهم':''}</div></div>`:'')
   +(mane?`<div class="smane"><span class="smanet" data-mtg="mt_${t}"><span class="smanec">⌄</span><span class="mtext"><b>مانع:</b> ${mane}</span></span><span class="sdet">التفاصيل</span></div>`
@@ -6231,7 +6303,7 @@ function otherBasisCard(){
   +rows+'</div>';
 }
 function Home(x){return _Home(x)+otherBasisCard()}
-function Stocks(q,f,srt){srt=srt||'tot';q=q||'';f=['own','watch','cmp','opp'].includes(f)?f:'all';
+function Stocks(q,f,srt){srt=srt||'tot';q=q||'';f=['all','own','watch','cmp','opp'].includes(f)?f:'opp';
  let list=RAW.map(r=>r[0]).filter(t=>{const g=(getRC()[t]||{}).generic;
   if(f=='all'||f=='cmp')return true;
   if(f=='opp')return g==='فرصة جاهزة';
@@ -6242,11 +6314,11 @@ function Stocks(q,f,srt){srt=srt||'tot';q=q||'';f=['own','watch','cmp','opp'].in
  list.sort((a,b)=>{const va=seriesVerified(a)?1:0,vb=seriesVerified(b)?1:0;return vb-va||sortKey(b,srt)-sortKey(a,srt)});
  const o=owned(),all=RAW.map(r=>r[0]),cm=window.__cmp&&ST[window.__cmp[0]]&&ST[window.__cmp[1]]?window.__cmp:[o[0]||all[0],o[1]||all.find(t=>t!=(o[0]||all[0]))];window.__cmp=cm;
  const opts=v=>all.map(t=>`<option value="${t}" ${t==v?'selected':''}>${t} ${ST[t].name}</option>`).join('');
- if(f=='cmp')return `<div class="hd"><div class="s">مقارنة بين سهمين</div><div class="t">الأسهم</div></div><div class="pills">${[['all','الكل'],['own','المملوكة'],['watch','المراقبة'],['cmp','المقارنة']].map(([k,t])=>`<a href="#/stocks/${k}/${srt}" class="${f==k?'on':''}">${t}</a>`).join('')}</div><div class="card" style="margin-top:12px"><div class="h">المقارنة بين الأسهم</div><div class="cmps"><select id="cmpA">${opts(cm[0])}</select><select id="cmpB">${opts(cm[1])}</select></div><div id="cmpr">${cm[0]===cm[1]?'<div class="mut">اختر سهمين مختلفين للمقارنة.</div>':cmpCardPair(cm[0],cm[1])}</div></div>${tabs('st')}`;
- return `<div class="hd"><div class="s">${list.length} سهماً معروضاً من ${RAW.length} · جلسة ${L(DMY(barDates().slice(-1)[0]))}</div><div class="t">الأسهم</div></div><div class="search" style="margin-top:-12px;display:flex;gap:8px"><input id="q" placeholder="ابحث باسم الشركة أو الرمز" value="${q}" style="flex:1;min-width:0"></div>
+ if(f=='cmp')return `<div class="hd"><div class="t">الأسهم</div><div class="s">مقارنة بين سهمين</div></div><div class="pills">${[['opp','فرص'],['all','الكل'],['own','المملوكة'],['watch','المراقبة'],['cmp','المقارنة']].map(([k,t])=>`<a href="#/stocks/${k}/${srt}" class="${f==k?'on':''}">${t}</a>`).join('')}</div><div class="card" style="margin-top:12px"><div class="h">المقارنة بين الأسهم</div><div class="cmps"><select id="cmpA">${opts(cm[0])}</select><select id="cmpB">${opts(cm[1])}</select></div><div id="cmpr">${cm[0]===cm[1]?'<div class="mut">اختر سهمين مختلفين للمقارنة.</div>':cmpCardPair(cm[0],cm[1])}</div></div>${tabs('stocks')}`;
+ return `<div class="hd"><div class="t">الأسهم</div><div class="s">${list.length} سهماً معروضاً من ${RAW.length} · جلسة ${L(DMY(barDates().slice(-1)[0]))}</div></div>
  <div class="stabs">${[['opp','فرص'],['all','الكل'],['own','المملوكة'],['watch','المراقبة'],['cmp','مقارنة']].map(([k,t])=>`<a href="#/stocks/${k}/${srt}" class="${f==k?'on':''}">${t}</a>`).join('')}</div>
  ${list.length?`<div class="sgrid">${list.map(t=>stRow(t)).join('')}</div>`:(f=='opp'?'<div class="card"><b>مفيش فرصة جاهزة دلوقتي</b><div class="mut" style="margin-top:4px">كل الأسهم عليها مانع النهاردة. الأسباب ظاهرة تحت كل سهم في تاب «الكل».</div></div>':'<div class="card mut">لا توجد نتائج</div>')}
-${tabs('st')}`}
+${tabs('stocks')}`}
 function posCard3(tk){const ls=S.lots.filter(l=>l.tk===tk&&l.rem>0);if(!ls.length)return '';
  let q=0,cost=0;ls.forEach(l=>{const r=Number(l.rem)||0;q+=r;cost+=r*lotCost(l)});
  const D=px(tk),T=totals(),mv=q*D,pl=cost>0?(mv-cost)/cost*100:null;
@@ -6331,26 +6403,22 @@ function rulerCard2(tk){
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h"><span>المستويات</span></div><div class="mut">الهدف والوقف غير متاحين — ${L(DATABLOCK[tk])}</div></div>`;
  const x=getRC()[tk]||{},pl=x.plan||{},D=px(tk);
  const stop=isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null),tgt=isN(pl.res)?pl.res:null;
- if(!(stop>0)||!(tgt>0)||!(D>0))return '';
+ if(!(stop>0)||!(tgt>0)||!(D>0))return `<div class="card d2" id="ruler2"><div class="mut">الوقف والهدف غير متاحين — بيانات ناقصة</div></div>`;
  const lo=Math.min(stop,tgt,D),hi=Math.max(stop,tgt,D),span=(hi-lo)||1;
  const X=v=>Math.max(0,Math.min(100,(1-(v-lo)/span)*100));
- const xt=X(tgt),xs=X(stop),xd=X(D);
- return `<div class="card d2" id="ruler2"><div class="d2r"><span class="t"><b>الهدف ${L(fmt(tgt,2))}</b> ${L(pct((tgt/D-1)*100,1))}</span><span class="mut" style="font-weight:700">السعر ${L(fmt(D,2))}</span><span class="s"><b>وقف ${L(fmt(stop,2))}</b> ${L(pct((stop/D-1)*100,1))}</span></div>
- <div class="d2bar"><i style="position:absolute;left:${Math.min(xt,xd).toFixed(1)}%;top:0;height:12px;width:${Math.abs(xd-xt).toFixed(1)}%;background:var(--g);display:block"></i><i style="position:absolute;left:${Math.min(xs,xd).toFixed(1)}%;top:0;height:12px;width:${Math.abs(xs-xd).toFixed(1)}%;background:var(--r);display:block"></i><i class="d2dot" style="left:${xd.toFixed(1)}%"></i></div></div>`;}
+ const xt=X(tgt),xs=X(stop),xd=X(D),xl=Math.max(6,Math.min(94,xd));
+ return `<div class="card d2" id="ruler2"><div class="rul5"><div class="d2bar"><i style="position:absolute;left:${Math.min(xt,xd).toFixed(1)}%;top:0;height:10px;width:${Math.abs(xd-xt).toFixed(1)}%;background:var(--g);display:block;border-radius:6px"></i><i style="position:absolute;left:${Math.min(xs,xd).toFixed(1)}%;top:0;height:10px;width:${Math.abs(xs-xd).toFixed(1)}%;background:var(--status-neg-soft);display:block;border-radius:6px"></i><span class="rul5pl" style="left:${xl.toFixed(1)}%">${L(fmt(D,2))}</span><i class="rul5dot" style="left:${xd.toFixed(1)}%"></i></div></div>
+ <div class="rul5lab"><span class="s" style="color:var(--cneg)">وقف <b>${L(fmt(stop,2))}</b> ${L(pct((stop/D-1)*100,1))}</span><span class="t" style="color:var(--cpos)">الهدف <b>${L(fmt(tgt,2))}</b> ${L(pct((tgt/D-1)*100,1))}</span></div></div>`;}
 /* كارت القرار: صندوق قرار المحفظة + صندوق القرار العام + عدّادي درجة الإشارة والشروط. */
 function decCard2(tk){
  const sg=signalOf(tk),x=(sg&&sg.x)||getRC()[tk]||{},d=decSix(tk),R=decReasons(tk),p=position(tk);
  const eA=(execAction(tk)||{}).act||'';
- const sub1=p?(R[0]||''):String(eA||''),sub2=p?(R[1]||''):'',genSub=p?'':(R[0]||''),note=(d.sub||'');
+ const sub1=p?(R[0]||''):String(eA||''),sub2=p?(R[1]||''):'',genSub=p?'':(R[0]||''),note=isBankT(tk)?'':(d.sub||''); /* شرح البنك الزائد محذوف من القرار — القالب واحد والبنك بلا سطر شرح إضافي */
  const J=isN(x.J)?x.J:null;
  const ec=entryConds(tk)||{},cm=ec.conds||[],met=cm.filter(c=>c.state==='met').length,n=cm.length;
  const conf=isN(sg&&sg.conf)?sg.conf:null;
  const dwF=(()=>{try{const F=x.F,m=marketState();return (m.down&&isN(F)&&F>=65)?F:null}catch(e){return null}})();
  const e0=execAction(tk),blockLine=(p&&e0&&e0.act&&String(e0.act).indexOf('موقوف')===0)?e0.act:'';
- const ti=tgtInfo(tk),pln=(getRC()[tk]||{}).plan||{},_T=isN(pln.res)?pln.res:(ti&&isN(ti.t)?ti.t:null);
- let tgtRow='';
- if(isN(_T)){const _m=(ti&&ti.basis)?(/^مقاومة مسجلة/.test(ti.basis)?(ti.basis.match(/\(([^)]*)\)/)||[])[1]:ti.basis):'';
-  tgtRow=`<div class="d2w" style="margin-top:8px"><span class="mut">الهدف السعري</span><b>${L(fmt(_T))}</b></div><div class="mut">${L('هدف سعري واحد — مش قيمة عادلة')}${_m?' · '+L(_m):''}</div>${histLine(tk)}`;}
  return `<div class="card d2" id="decBlock">
  <div class="d2dec">
   <div class="dbox ${d2c(d.t)}"><div class="lbl">قرار محفظة</div><div class="val">${L(d.t)}</div>${sub1?`<div class="sub">${L(sub1)}</div>`:''}${sub2?`<div class="sub">${L(sub2)}</div>`:''}${blockLine?`<div class="sub"><b>المنع:</b> ${L(blockLine)}</div>`:''}</div>
@@ -6364,7 +6432,7 @@ function decCard2(tk){
  ${x.resNear?`<div class="mut" style="margin-top:4px">مقاومة قوية قريبة: الدفعة مخفضة بالمعامل الحالي</div>`:''}
  ${x.fvWarn?`<div class="mut" style="margin-top:4px"><b style="color:var(--am)">القيم العادلة متباعدة وغير موثوقة</b></div>`:''}
  ${(x.mgInfo&&(x.mg||x.mgInfo.expired))?`<div class="mut" style="margin-top:4px">${L(mgLine(x.mgInfo,x.mg))}</div>`:''}
- ${tgtRow}</div>`;}
+ </div>`;}
 /* وزن السهم مقابل السقف — نفس أرقام كارت المركز (posCard3) بلا تكرار: مكان واحد للوزن. */
 function wcapCard2(tk){const p=position(tk);if(!p)return '';
  const T=totals(),wok=wBase(T)>0,w=wok?p.mv/wBase(T)*100:0,cap=stockCapPct(tk),hcap=wok&&hasStockCap(tk),cc=hcap?capCol(w,cap):null;
@@ -6397,19 +6465,21 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h"><span>القيمة العادلة</span></div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h"><span>القيمة العادلة</span></div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:null;
- const chip=(v.approved!=null)?'<span class="d2c">قيمة معتمدة</span>':'';
- if(fv==null)return `<div class="card d2"><div class="h"><span>القيمة العادلة</span>${chip}</div><div class="mut">${L(v.fvLabel||'لا قيمة معتمدة')} — مفيش رقم معروض.</div></div>`;
- const mos=(fv-pr)/fv*100;
- const rg=(v.showRange&&Array.isArray(v.refRange)&&v.refRange.length===2)?v.refRange:null;
- let barHtml='';
- if(rg){const lo=Math.min(rg[0],rg[1],fv,pr),hi=Math.max(rg[0],rg[1],fv,pr),sp=(hi-lo)||1;
-  const P=v2=>Math.max(0,Math.min(100,(1-(v2-lo)/sp)*100));
-  barHtml=`<div class="d2grad" style="margin-top:20px"><i class="d2dot" style="left:${P(fv).toFixed(1)}%;background:#fff;border:1px solid var(--ink)"></i><i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i><span class="d2dotp" style="left:${P(pr).toFixed(1)}%">${L(fmt(pr,2))}</span></div>
-  <div class="d2lab"><span style="color:var(--cneg)">أقل ${L(fmtP(lo))}</span><span>الأساسية ${L(fmtP(fv))}</span><span style="color:var(--cpos)">أعلى ${L(fmtP(hi))}</span></div>`;}
+ const chipTxt=(v.approved!=null)?'قيمة معتمدة':(fv!=null?'تقديري':(v.fvState||v.fvLabel||'غير مكتملة'));
+ const chip=`<span class="d2c">${L(chipTxt)}</span>`;
+ /* النطاق من refRange الموجود فقط؛ مفيش نطاق مخترع ولا قيمة أساسية من حساب بنك غير معتمد. */
+ const rg=(Array.isArray(v.refRange)&&v.refRange.length===2&&isN(v.refRange[0])&&isN(v.refRange[1]))?[Math.min(v.refRange[0],v.refRange[1]),Math.max(v.refRange[0],v.refRange[1])]:null;
+ if(fv==null&&!rg)return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${chip}</div><div class="mut">${L(v.fvLabel||'لا قيمة معتمدة')} — مفيش رقم ولا نطاق مراجع معروض.</div></div>`;
+ const lo=rg?rg[0]:fv,hi=rg?rg[1]:fv;
+ const sLo=Math.min(lo,hi,pr,fv==null?pr:fv),sHi=Math.max(lo,hi,pr,fv==null?pr:fv),sp=(sHi-sLo)||1;
+ const P=z=>Math.max(0,Math.min(100,(1-(z-sLo)/sp)*100));
+ const xl=Math.max(8,Math.min(92,P(pr)));
+ const bar=`<div class="fv5bar">${rg?`<i class="fv5seg" style="left:${P(hi).toFixed(1)}%;width:${Math.max(2,P(lo)-P(hi)).toFixed(1)}%"></i>`:''}${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
+ <div class="d2lab"><span style="color:var(--cneg)">أقل <b>${rg?L(fmtP(lo)):'—'}</b></span><span>الأساسية <b>${fv!=null?L(fmtP(fv)):'—'}</b></span><span style="color:var(--cpos)">أعلى <b>${rg?L(fmtP(hi)):'—'}</b></span></div>`;
+ const mos=fv!=null?(fv-pr)/fv*100:null;
  return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${chip}</div>
- <div class="d2w"><b style="font-size:20px">${L(fmtP(fv))}</b><span class="mut">${L(v.fvLabel||'')}</span></div>
- ${barHtml}
- <div class="mut" style="margin-top:6px">${L('السعر '+fmt(pr,2)+' · هامش الأمان ')+L(pct(mos,1))}${rg?'':' · نطاق المراجع غير معروض'}</div></div>`;}
+ ${bar}
+ <div class="mut" style="margin-top:6px">${fv!=null?L('هامش الأمان ')+L(pct(mos,1))+' · ':''}${rg?L('النطاق من مراجع موجودة في البيانات'):L('نطاق المراجع غير متاح')}${fv==null?' · '+L(v.fvLabel||'لا قيمة معتمدة'):''}</div></div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){const az=addZoneRC(tk);if(!az||az.na)return '';
  const pr=px(tk),top=isN(az.top)?az.top:null,bot=isN(az.bot)?az.bot:null;
@@ -6423,9 +6493,9 @@ function azCard2(tk){const az=addZoneRC(tk);if(!az||az.na)return '';
  const P=v=>Math.max(0,Math.min(100,(1-(v-lo)/sp)*100));
  const band=bot!=null?`<i style="position:absolute;left:${Math.min(P(top),P(bot)).toFixed(1)}%;top:0;height:12px;width:${Math.max(2,Math.abs(P(top)-P(bot))).toFixed(1)}%;background:var(--tl);display:block"></i>`:'';
  return `<div class="card d2" id="az2"><div class="h"><span>نطاق التعزيز</span>${badge}</div>
- <div class="d2w"><span class="mut">النطاق</span><b>${bot!=null?L(fmt(bot,2)+' – '+fmt(top,2)):L(fmt(top,2))}</b></div>
+ <div class="d2w"><span class="mut">النطاق</span><b>${bot!=null?L(fmt(Math.min(bot,top),2)+' – '+fmt(Math.max(bot,top),2)):L(fmt(top,2))}</b></div>
  <div class="d2bar" style="margin-top:6px">${band}<i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i></div>
- <div class="d2lab" style="margin-top:4px"><span class="mut">السعر ${L(fmt(pr,2))}</span><span class="mut">${bot!=null?L('من '+fmt(bot,2)+' لـ '+fmt(top,2)):''}</span></div></div>`;}
+ <div class="d2lab" style="margin-top:4px"><span class="mut">السعر ${L(fmt(pr,2))}</span><span class="mut">${bot!=null?L('من '+fmt(Math.min(bot,top),2)+' لـ '+fmt(Math.max(bot,top),2)):''}</span></div></div>`;}
 /* المخاطرة وجودة البيانات: نفس riskLevel و cq.comp، بدون تكرار عدّاد الشروط (بقى في الحلقة). */
 function levelsCard2(tk){const x=getRC()[tk]||{},D=px(tk),pl=x.plan||{},stop=isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null);
  const r=riskLevel(D,stop);
@@ -6479,29 +6549,48 @@ function d3PerfCard(tk){
  if(!S9||!isN(S9.rev26)||!isN(S9.rev25)||!isN(S9.ni26)||!isN(S9.ni25))
   return `<div class="card d3" id="finPerf"><div class="h"><span>${L('الأداء المالي')}</span></div><div class="mut">${L('نافذة تسعة أشهر مش كاملة في البيانات — مفيش مقارنة تُعرض.')}</div></div>`;
  const rg=T.rg,ng=T.ng;
+ /* التكلفة إلى الدخل: نفس فترتي الأداء 9M من bankMetrics للبنوك فقط — بلا رقم لغير البنوك أو عند غياب الفترة. */
+ const _bp=isBankT(tk)?((bankMetrics(tk)||{}).periods||{}):{},_ci26=_bp['9M_26'],_ci25=_bp['9M_25'];
+ const ciRow=(_ci26&&_ci25&&isN(_ci26.ci_pct)&&isN(_ci25.ci_pct))?(()=>{const cur=_ci26.ci_pct,prev=_ci25.ci_pct,d=Math.round((cur-prev)*10)/10,mx=Math.max(Math.abs(cur),Math.abs(prev))||1,w=v=>Math.max(0,Math.min(100,Math.abs(v)/mx*100)).toFixed(1);
+  return `<div class="d3perf"><div class="d3ph"><span>${L('التكلفة إلى الدخل')}</span><b style="color:${d>0?'var(--cneg)':d<0?'var(--cpos)':'var(--dmut)'}">${L((d>0?'+':'')+fmt(d,1)+' نقطة')}</b></div>
+  <div class="d3pline"><div class="d3tr"><i class="${d>0?'bad':'cur'}" style="width:${w(cur)}%"></i><b class="on">${L(fmt(cur,1)+'%')}</b></div><span class="per">9M-2026</span></div>
+  <div class="d3pline"><div class="d3tr"><i class="prev" style="width:${w(prev)}%"></i><b class="off">${L(fmt(prev,1)+'%')}</b></div><span class="per">9M-2025</span></div></div>`})():'';
  return `<div class="card d3" id="finPerf"><div class="h"><span>${L('الأداء المالي · مليون جنيه · 9M-2026 مقابل 9M-2025')}</span><span class="d2c">${L('9 شهور')}</span></div>
  ${d3PerfRow('الإيرادات',S9.rev26,S9.rev25,rg,true)}
  ${d3PerfRow('صافي الربح',S9.ni26,S9.ni25,ng,true)}
- <div class="mut" style="margin-top:8px">${L('مجاميع ثلاثة أرباع من السلسلة الكانونية لكل سنة — نفس نافذة مقارنة التسعة أشهر في المحرك.')}</div></div>`;
+ ${ciRow}</div>`;
 }
-/* النسب: نفس بنود fundM (آخر فترة مسجلة لكل بند). */
+/* النسب: جدول بأعمدة فترات بنفس قالب الصفحة لكل الأسهم. البنوك من bankMetrics
+   (9M-26 · 9M-25 · 12M-25) وبدون بند المخصصات؛ ولو غابت فترات bankMetrics فمن بنود fundM
+   نفسها (الحالي/السابق) بلا أشرطة. غير البنوك بنفس شكل الجدول وبنودها القابلة للتطبيق فقط. */
 function d3RatiosCard(tk){
- const M=fundM(tk),items=(M.items||[]),bank=isBankT(tk);
- const NM={nim:'هامش الفائدة NIM',roe:'العائد على حقوق الملكية (ROE)',roa:'العائد على الأصول (ROA)',c2i:'التكلفة إلى الدخل',nii:'صافي دخل الفوائد',nde:'صافي الدين إلى EBITDA',icv:'تغطية الفوائد',car:'كفاية رأس المال',s3:'حصة المرحلة 3',lla:'المخصصات إلى القروض',fcf:'التدفق الحر',ocf:'التدفق التشغيلي',capex:'الإنفاق الرأسمالي',ebitda:'EBITDA'};
- const PCT=['nim','roe','roa','c2i','car','s3','lla'];
- const keys=bank?['nim','roe','c2i','lla']:['nde','icv','fcf','ebitda'];
- const rows=keys.map(k=>{const it=items.find(i=>i.k==k);if(!it||!it.latest||!isN(it.latest.v))return null;
-  const cur=it.latest.v,lab=it.latest.lab||'',prev=isN(it.annual)?it.annual:null;
-  const f=v=>PCT.includes(k)?L(fmt(v,2)+'%'):L(fmt(v,2));
-  const mx=Math.max(Math.abs(cur),Math.abs(prev||0))||1,w=v=>Math.max(1,Math.min(100,Math.abs(v)/mx*100)).toFixed(1);
-  return `<div class="d3perf"><div class="d3ph"><span>${L(NM[k]||k)}</span><span class="mut">${L(lab||'—')}</span></div>
-   <div class="d3pline"><div class="d3tr"><i class="cur" style="width:${w(cur)}%"></i><b class="on">${f(cur)}</b></div><span class="per">${L('الحالي')}</span></div>
-   ${prev!=null?`<div class="d3pline"><div class="d3tr"><i class="prev" style="width:${w(prev)}%"></i><b class="off">${f(prev)}</b></div><span class="per">${L('السابق')}</span></div>`:`<div class="d3pline"><div class="d3tr"><b class="off">${L('غير متاح')}</b></div><span class="per">${L('السابق')}</span></div>`}</div>`;
+ const bank=isBankT(tk);
+ const pc=v=>isN(v)?L(fmt(v,2)+'%'):'—';
+ if(bank){
+  const P=(bankMetrics(tk)||{}).periods||{},a=P['9M_26']||{},b=P['9M_25']||{},f=P['FY_25']||{};
+  const ciF=isN(f.ci_pct_no_other)?f.ci_pct_no_other:f.ci_pct;
+  const rows=[['هامش الفائدة','NIM',a.nim_pct,b.nim_pct,f.nim_pct,1],
+   ['العائد على حقوق الملكية','ROAE',a.roae_pct,b.roae_pct,f.roae_pct,1],
+   ['العائد على الأصول','ROAA',a.roaa_pct,b.roaa_pct,f.roaa_pct,1],
+   ['التكلفة إلى الدخل','C/I',a.ci_pct,b.ci_pct,ciF,0]];
+  if(rows.some(r=>isN(r[2])||isN(r[3])||isN(r[4]))){
+   const body=rows.map(r=>`<tr><td>${L(r[0])}<div class="mut">${r[1]}</div></td><td class="n" style="text-align:center"><b>${pc(r[2])}</b></td><td class="n" style="text-align:center">${pc(r[3])}</td><td class="n" style="text-align:center">${isN(r[4])?L(fmt(r[4],2)+'%'+(r[5]?'*':'')):'—'}</td></tr>`).join('');
+   return `<div class="card d3" id="finRatios"><div class="h"><span>${L('نسب مصرفية')} <span class="mut">· ${L('عمود لكل فترة')}</span></span>${infoBtn('d3rat_'+tk,'نسب البنك من فترات bankMetrics المسجلة: تسعة أشهر 2026 وتسعة أشهر 2025 و12 شهر 2025. الخلية الفارغة تعني أن الفترة غير مسجلة، ولا تُملأ برقم من فترة أخرى.','النسب المصرفية')}</div>
+   <table class="d3tbl"><tr><th>${L('البند')}</th><th style="text-align:center">9M-26</th><th style="text-align:center">9M-25</th><th style="text-align:center">12M-25</th></tr>${body}</table>
+   <div class="mut" style="margin-top:6px">${L('* على متوسط الأرصدة · لا تُقارن 9 شهور بسنة كاملة كأنهما فترة واحدة.')}</div></div>`;
+  }
+ }
+ const M=fundM(tk),items=(M.items||[]);
+ const NM={nim:'هامش الفائدة NIM',roe:'العائد على حقوق الملكية (ROE)',roa:'العائد على الأصول (ROA)',c2i:'التكلفة إلى الدخل',nde:'صافي الدين إلى EBITDA',icv:'تغطية الفوائد',fcf:'التدفق الحر',ebitda:'EBITDA'};
+ const PCT=['nim','roe','roa','c2i'];
+ const keys=bank?['nim','roe','roa','c2i']:['nde','icv','fcf','ebitda'];
+ const rows=keys.map(k=>{const it=items.find(x=>x.k==k);if(!it||!it.latest||!isN(it.latest.v))return null;
+  const f=v=>isN(v)?(PCT.includes(k)?L(fmt(v,2)+'%'):L(fmt(v,2))):'—';
+  return `<tr><td>${L(NM[k]||k)}${it.latest.lab?`<div class="mut">${L(it.latest.lab)}</div>`:''}</td><td class="n" style="text-align:center"><b>${f(it.latest.v)}</b></td><td class="n" style="text-align:center">${f(isN(it.annual)?it.annual:null)}</td></tr>`;
  }).filter(Boolean).join('');
  if(!rows)return '';
- return `<div class="card d3" id="finRatios"><div class="h"><span>${L(bank?'نسب مصرفية':'نسب تشغيلية ومالية')}</span>${infoBtn('d3rat_'+tk,'كل نسبة من بنود القوائم المالية المحسوبة في التطبيق، ومقارنة بالفترة السابقة المسجلة لنفس البند. مفيش رقم محسوب هنا.','النسب')}</div>
- ${rows}
- <div class="mut" style="margin-top:6px">${L('مقارنة بين آخر فترة مسجلة والفترة السابقة لنفس البند — البار بيقارن القيمتين، والفترة المكتوبة جنب كل قيمة هي فترتها.')}</div></div>`;
+ return `<div class="card d3" id="finRatios"><div class="h"><span>${L(bank?'نسب مصرفية':'نسب تشغيلية ومالية')} <span class="mut">· ${L('عمود لكل فترة')}</span></span>${infoBtn('d3rat_'+tk,'كل نسبة من بنود القوائم المالية المحسوبة في التطبيق، وفترة كل قيمة مكتوبة تحت اسم البند. مفيش رقم محسوب هنا.','النسب')}</div>
+ <table class="d3tbl"><tr><th>${L('البند')}</th><th style="text-align:center">${L('الحالي')}</th><th style="text-align:center">${L('السابق')}</th></tr>${rows}</table></div>`;
 }
 /* المكررات: مكرر السهم ومكرر القطاع من نفس أرقام التقييم. */
 function d3MultCard(tk){
@@ -6511,11 +6600,10 @@ function d3MultCard(tk){
  const spe=isN(s.spe)?s.spe:null;
  const mx=Math.max(pe||0,spe||0)||1,w=v=>Math.max(2,Math.min(100,(v||0)/mx*100)).toFixed(1);
  const cheaper=(pe!=null&&spe!=null)?pe<spe:null;
- return `<div class="card d3" id="finMult"><div class="h"><span>${L('المكررات')}</span>${cheaper==null?'':`<span class="d2c">${L(cheaper?'أرخص من قطاعه':'أغلى من قطاعه')}</span>`}</div>
+ return `<div class="card d3" id="finMult"><div class="h"><span>${L('المكررات')} <span class="mut">· ${L('12 شهر')}</span></span>${cheaper==null?'':`<span class="d2c">${L(cheaper?'أرخص من قطاعه':'أغلى من قطاعه')}</span>`}</div>
  ${pe!=null?`<div class="d3pline"><div class="d3tr"><i class="${cheaper===false?'warn':'cur'}" style="width:${w(pe)}%"></i><b class="on">${L(fmt(pe,1)+'×')}</b></div><span class="per">${L('مكرر السهم')}</span></div>`:''}
- ${spe!=null?`<div class="d3pline"><div class="d3tr"><i class="prev" style="width:${w(spe)}%"></i><b class="off">${L(fmt(spe,1)+'×')}</b></div><span class="per">${L('القطاع ('+s.sector+')')}</span></div>`:''}
- ${(_e&&_e.na)?`<div class="mut" style="margin-top:6px">${L(_e.why||'المكرر موقوف — عدد الأسهم مش موثوق.')}</div>`:''}
- <div class="mut" style="margin-top:6px">${L('المكرر = السعر ÷ ربحية 12 شهر، ومكرر القطاع من إعدادات التقييم.')}</div></div>`;
+ ${spe!=null?`<div class="d3pline"><div class="d3tr"><i class="prev" style="width:${w(spe)}%"></i><b class="off">${L(fmt(spe,1)+'×')}</b></div><span class="per">${L('مكرر القطاع ('+s.sector+')')}</span></div>`:''}
+ ${(_e&&_e.na)?`<div class="mut" style="margin-top:6px">${L(_e.why||'المكرر موقوف — عدد الأسهم مش موثوق.')}</div>`:''}</div>`;
 }
 /* التوزيعات: العائد الجاري + أحداث التوزيع/الأسهم المجانية المسجلة. */
 function d3DivCard(tk){
@@ -6523,8 +6611,7 @@ function d3DivCard(tk){
  const evs=(EGXD.ev||[]).concat(S.evx||[],EXTEV||[]).filter(e=>e&&e[0]==tk&&/توزيع|كوبون|أسهم مجانية|تجزئة|زيادة رأس مال/.test(String(e[1]||''))).sort((a,b)=>String(b[2]||'').localeCompare(String(a[2]||''))).slice(0,3);
  return `<div class="card d3" id="finDiv"><div class="h"><span>${L('التوزيعات')}</span></div>
  <div class="row" style="border:0;padding:2px 0"><div class="grow">${L('العائد الجاري')}</div><b>${s.dy>0?L(fmt(s.dy,1)+'%'):L('لا يوجد سجل')}</b></div>
- ${evs.length?evs.map(e=>`<div class="d3anl"><span>${L(String(e[1]))}</span><span class="mut">${L(DMY(e[2]))}</span></div>`).join(''):''}
- <div class="mut" style="margin-top:4px">${L('الضريبة على التوزيعات '+cfg().divTax+'% من الإعدادات.')}</div></div>`;
+ ${evs.length?evs.map(e=>`<div class="d3anl"><span>${L(String(e[1]))}</span><span class="mut">${L(DMY(e[2]))}</span></div>`).join(''):''}</div>`;
 }
 /* القيمة العادلة على تاب المالي: نفس كارت القرار لما فيه قيمة معروضة، ولو مفيش قيمة معتمدة
    بيتعرض النطاق المحسوب فعلاً (refRange) مع سبب عدم الاعتماد كما هو — مفيش رقم مخترع. */
@@ -6543,6 +6630,17 @@ function d3FvCard(tk){
  ${why.length?`<div class="mut" style="margin-top:8px">${L(why[0])}</div>`:''}
  <div class="mut" style="margin-top:4px">${L('مفيش قيمة واحدة معتمدة لهذا السهم، فالمعروض هو النطاق المحسوب من أرقام التطبيق نفسه مع سبب عدم الاعتماد — مش قيمة تنفيذية.')}</div></div>`;
 }
+/* ملخص هدف المحللين كما التصميم المعتمد: سطر لكل مصدر مسجل، بلا نص طويل.
+   نفس بيانات ANL وANL_SRC، ولا يدخل أي حساب أو قرار. */
+function d3AnlCard(tk){
+ const A=(typeof ANL!=='undefined'&&ANL.t)?ANL.t[tk]:null;
+ const rows=[];
+ if(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))rows.push(['Investing.com',L(fmt(A.i[0],2))+(A.i[1]!=null?' · '+L(A.i[1]==1?'محلل واحد':A.i[1]+' محللين'):'')]);
+ if(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))rows.push(['AlphaSpread',L(fmt(A.a[0],2))+(A.a[1]!=null?' · '+L(A.a[1]==1?'محلل واحد':A.a[1]+' محللين'):'')]);
+ if(A&&A.v&&isN(A.v[0])&&isN(A.v[1]))rows.push(['TradingView',L('نطاق')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(fmt(A.v[0],2)+' – '+fmt(A.v[1],2))+'</bdi>']);
+ return `<div class="card d3" id="techAnl"><div class="h"><span>${L('هدف المحللين')}</span>${infoBtn('d3anl_'+tk,'أهداف محللين من مصادر خارجية مسجلة، عمود منفصل: لا تدخل قيمة معتمدة ولا نطاق مراجع ولا أي حساب أو قرار.','هدف المحللين')}</div>
+ ${rows.length?rows.map(r=>`<div class="d3anl"><span><bdi dir="ltr" style="unicode-bidi:isolate">${r[0]}</bdi></span><b>${r[1]}</b></div>`).join(''):`<div class="mut">${L('لا يوجد')}</div>`}</div>`;
+}
 /* ===== تبويب الفني ===== */
 function d3Tech(head,tk){
  const s=ST[tk],price=px(tk),x=getRC()[tk]||{},pl=x.plan||{},o=S.ohlc[tk];
@@ -6557,7 +6655,9 @@ function d3Tech(head,tk){
  const above=v=>v==null?'':(price>v?`<span style="color:var(--cpos)">${L('فوقه')}</span>`:`<span style="color:var(--cneg)">${L('تحته')}</span>`);
  const L2=sectorLeader(tk);
  const atr=s.price*s.atr/100;
- const anl=(typeof ANL!=='undefined'&&ANL.t)?ANL.t[tk]:null;
+ const _hist=(S.hist[tk]||[]).filter(z=>z&&isN(z.c)&&z.c>0),_last=_hist[_hist.length-1]||null,_prev=_hist[_hist.length-2]||null;
+ const _rng=(_last&&isN(_last.h)&&isN(_last.l))?[_last.l,_last.h]:((o&&isN(o.h)&&isN(o.l))?[o.l,o.h]:null);
+ const _pclose=_prev?_prev.c:null;
  /* مرحلة 3: MACD ونطاق 52 أسبوع — محسوبين من نفس السلسلة المعدّلة اللي الشارت بيقرا منها (candles). عرض فقط. */
  const _cd=candles(tk,250),_cl=_cd.map(z=>z.c);
  const _ema=(arr,n)=>{if(!arr.length)return [];const k=2/(n+1);const o=[arr[0]];for(let i=1;i<arr.length;i++)o.push(arr[i]*k+o[i-1]*(1-k));return o};
@@ -6566,7 +6666,7 @@ function d3Tech(head,tk){
  const _r52=(()=>{if(!_cd.length)return null;const hi=_cd.reduce((a,z)=>z.h>a.h?z:a),_lo=_cd.reduce((a,z)=>z.l<a.l?z:a);
   return {hi:hi.h,lo:_lo.l,n:_cd.length,d:_cd[_cd.length-1].d}})();
  return head+`<div class="card d3" style="margin-top:12px"><div class="d3dirs">${dirs.map(([n,v])=>`<div class="d3dir"><div class="n">${L(n)}</div><div class="v" style="color:${v>0?'var(--cpos)':v<0?'var(--cneg)':'var(--dmut)'}">${v>0?L('صاعد'):v<0?L('هابط'):L('محايد')}</div></div>`).join('')}</div></div>
- <div class="card d3" id="techChart"><div class="h"><span>${L('الشارت اليومي')}</span></div><div class="pills" style="margin:0 0 8px" id="tf">${[[5,'أسبوع'],[21,'شهر'],[63,'3 شهور'],[126,'6 شهور'],[250,'سنة']].map(([n,t],i)=>`<a href="javascript:void(0)" data-n="${n}" class="${i==2?'on':''}">${t}</a>`).join('')}</div><div id="chw">${(()=>{const _c=chartSvg(tk,63),_i=_c.indexOf('<svg id="ch"');return _i>0?_c.slice(_i):_c})()}</div></div>
+ <div class="card d3" id="techChart"><div class="h"><span>${L('الشارت اليومي')}</span></div><div class="pills" style="margin:0 0 8px" id="tf">${[[5,'أسبوع'],[21,'شهر'],[63,'3 شهور'],[126,'6 شهور'],[250,'سنة']].map(([n,t],i)=>`<a href="javascript:void(0)" data-n="${n}" class="${i==1?'on':''}">${t}</a>`).join('')}</div><div id="chw">${chartIg(tk,21)}</div></div>
  <div class="card d3" id="techLv"><div class="d3lv">${lv('دعم 1',S1,'s')}${lv('دعم 2',S2,'s')}${lv('مقاومة 1',R1,'r')}${lv('مقاومة 2',R2,'r')}</div>${(()=>{let _h=null,_c=null;try{_h=stopFor(tk).v}catch(e){}try{_c=stopCalc(tk).v}catch(e){}
   if(_h==null)_h=isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null);
   if(_h==null&&_c==null)return '';
@@ -6575,25 +6675,24 @@ function d3Tech(head,tk){
   if(_h!=null&&_c!=null&&Math.abs(_h-_c)>0.005)return `<div class="mut" style="margin-top:8px">${L('الوقف النشط '+fmt(_h,2)+' — وقف محفوظ/يدوي · الدعم المحسوب '+fmt(_c,2))}</div>`;
   if(_h!=null)return `<div class="mut" style="margin-top:8px">${L('الوقف النشط '+fmt(_h,2)+' — دعم محسوب')}</div>`;
   return ''})()}</div>
- <div class="card d3" id="techInd"><div class="h"><span>${L('المؤشرات الفنية')}</span>${infoBtn('d3ind_'+tk,'كل مؤشر من محرك السهم نفسه. الأرقام زي ما هي من غير تقريب جديد.','المؤشرات الفنية')}</div><div class="d3grid2">
+ <div class="card d3" id="techInd"><div class="h"><span>${L('المؤشرات الفنية')}</span>${infoBtn('d3ind_'+tk,'كل مؤشر من محرك السهم نفسه، والمدى اليومي والإغلاق السابق من آخر جلستين مسجلتين. MACD ونطاق 52 أسبوع من الأسعار المعدلة، مؤشرات عرض لا تدخل أي درجة أو قرار.','المؤشرات الفنية')}</div><div class="d3grid2">
   ${cell(L('هدف'),isN(pl.res)?L(fmt(pl.res)):'—',isN(pl.res)?L(pct((pl.res/price-1)*100,1)):'')}
   ${cell('EMA50',e50!=null?L(fmt(e50)):'—',above(e50))}
   ${cell('EMA200',e200!=null?L(fmt(e200)):'—',e200!=null?above(e200):L('تاريخ غير كافٍ'))}
   ${cell('RSI',isN(s.rsi)?L(Math.round(s.rsi)):'—',s.rsi>70?L('تشبع شراء'):s.rsi<30?L('تشبع بيع'):L('محايد'))}
   ${cell('ATR',isN(s.atr)?L(fmt(s.atr,1)+'%'):'—',isN(atr)?L(fmt(atr)+' ج.م'):'')}
-  ${cell(L('بيتا'),isN(s.beta)?L(fmt(s.beta,2)):'—','')}
-  ${o?cell(L('مدى يومي'),`<bdi dir="ltr" style="unicode-bidi:isolate">${L(fmt(o.l))} – ${L(fmt(o.h))}</bdi>`,''):''}
-  ${o?cell(L('الإغلاق السابق'),L(fmtP(o.c)),''):''}
   ${_macd?cell('MACD',L(fmt(_macd.v,2)),`<span style="color:${_macd.above?'var(--cpos)':'var(--cneg)'}">${L(_macd.above?'فوق الإشارة':'تحت الإشارة')}</span>`):''}
+  ${cell(L('بيتا'),isN(s.beta)?L(fmt(s.beta,2)):'—','')}
+  ${cell(L('مدى يومي'),_rng?`<bdi dir="ltr" style="unicode-bidi:isolate">${L(fmt(_rng[0]))} – ${L(fmt(_rng[1]))}</bdi>`:'—','')}
+  ${cell(L('الإغلاق السابق'),_pclose!=null?L(fmt(_pclose)):'—','')}
   ${_r52?cell(L('نطاق 52 أسبوع'),`<bdi dir="ltr" style="unicode-bidi:isolate">${L(fmt(_r52.lo))} – ${L(fmt(_r52.hi))}</bdi>`,L('آخر '+_r52.n+' جلسة حتى '+DMY(_r52.d))):''}
- </div>
- <div class="mut" style="margin-top:6px">${L('MACD ونطاق 52 أسبوع محسوبين من الأسعار المعدّلة — مؤشرات عرض، مش داخلة في أي درجة ولا قرار.')}</div></div>
+ </div></div>
  <div class="card d3" id="techVol"><div class="h"><span>${L('الحجم والقوة النسبية')}</span></div>
   <div class="d3ph"><span>${L('حجم اليوم مقابل المتوسط')}</span>${s.vol<0.85?`<span class="d2c" style="background:var(--csell-bg);color:var(--csell-fg);border-color:var(--csell-fg)">${L('حجم تداول ضعيف')}</span>`:''}</div>
   <div class="d3pline"><div class="d3tr"><i class="${s.vol<0.85?'bad':'cur'}" style="width:${Math.max(2,Math.min(100,s.vol*100)).toFixed(1)}%"></i><b class="${s.vol<0.85?'off':'on'}">${L(fmt(s.vol,2)+'×')}</b></div><span class="per">${L('المتوسط')}</span></div>
   ${L2&&L2.basis?`<div class="mut" style="margin-top:8px">${L(L2.basis)}</div>`:''}</div>
 
- ${planCard(tk,price,!!position(tk),'tech')}${tabs('an')}`;
+ ${d3AnlCard(tk)}${tabs('an')}`;
 }
 function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(!s)return `<div class="hd"><div class="t">تحليل السهم</div></div><div class="card">لم أجد هذا السهم. جرّب البحث من الأعلى.</div>${tabs('an')}`;
@@ -6616,23 +6715,27 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   if(h.cell)body+=L('وخلية EPS في الربع المنتهي')+' '+B(DMY(h.cell.period))+' '+L('بتدل على')+' '+B(fmt(h.cell.implied,1))+' '+L('مليون سهم (فرق')+' '+B(fmt(h.cell.ratio,0)+'x')+'). ';
   body+=L('لحد ما البيان يتقرأ، المكرر والقيمة العادلة موقوفين.');
   return `<div class="card" style="margin-top:12px;border:1px solid var(--am)"><div class="h"><span>${L('بيانات تحت التحقق')}</span><span class="chip" style="background:var(--am);color:#fff">${L('المكرر والقيمة العادلة موقوفين')}</span></div>
-  <div class="mut" style="font-size:12px;line-height:1.7">${body}</div></div>`})()}<div class="card d2h" style="margin-top:12px"><div class="shero"><div class="shname"><div class="row" style="border:0;padding:0">${badge(tk)}<div class="grow"><div class="shn">${s.name}${leaderBadge(tk)}</div><div class="d2chips">${L(tk)} <span class="d2c">${L(s.sector)}</span>${p?'<span class="d2c own">مملوك</span>':''}${failBadge(tk)}</div>${(()=>{const mc=mcapOf(tk);if(!mc)return '';const ml=mktLeader(tk);
-  return `<div class="mut" style="font-size:12px;line-height:1.5">${capTxt(mc.cap)}${(ml&&ml.ok)?(' · '+L('أكبر وزن في قطاعه')):''}<div style="font-size:12px">${L(fmt(mc.count,2))} ${L('مليون سهم')}${mc.basis==='wa_fallback'?(' · '+L('متوسط وزني — المُصدر مش مطبوع')):(mc.basis==='vendor'?(' · '+L('عدد المورّد')):'')} · <bdi dir="ltr" style="unicode-bidi:isolate">${L(DMY(mc.asof))}</bdi></div><div style="font-size:12px">${L('الأسهم الحرة')}: <b class="igmiss">${L('— نقص بيانات')}</b></div></div>`})()}</div></div><div class="shprice"><div class="shp">${L(fmt(price))}</div><div style="display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;white-space:normal;min-width:0"><span class="mut" style="font-weight:400;white-space:normal;overflow-wrap:anywhere">${L(pxLabel(tk,price))}</span>${igPxTime(tk)}<span class="d2pill ${s.chg>=0?'up':'dn'}">${L(pct(s.chg,2))} ${s.chg>=0?'▲':'▼'}</span></div>${p?`<div class="${p.plNet>=0?'g':'r'}" style="font-size:14px;white-space:nowrap">${plHTML(p,1)}</div>`+divBlock(p,1):''}</div></div></div></div></div>`;
- const head=`<div class="hd" style="padding-bottom:20px"><div class="hdtop"><a class="back" href="#/stocks">‹ الأسهم</a><button type="button" class="hdsq" aria-label="ابحث عن سهم آخر" onclick="(function(){var w=document.getElementById('sqw');if(!w)return;w.classList.toggle('on');if(w.classList.contains('on')){var i=document.getElementById('sq');if(i)i.focus();}})()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg></button></div><div id="sqw" class="sqw"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" class="sqf"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div></div>`+ncard+(tab=='overview'?'':rulerCard2(tk))+'<div class="d2seg">'+seg([['overview','القرار'],['finval','المالي والتقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),(tab=='fin'||tab=='val')?'finval':tab)+'</div>';
+  <div class="mut" style="font-size:12px;line-height:1.7">${body}</div></div>`})()}<div class="sh5"><div class="sh5top"><button type="button" class="sh5q" aria-label="ابحث عن سهم آخر" onclick="(function(){var w=document.getElementById('sqw');if(!w)return;w.classList.toggle('on');if(w.classList.contains('on')){var i=document.getElementById('sq');if(i)i.focus();}})()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg></button><div class="sh5price"><div class="sh5p">${L(fmt(price,2))}</div><span class="d2pill ${s.chg>=0?'up':'dn'}">${L(pct(s.chg,2))} ${s.chg>=0?'▲':'▼'}</span></div><div class="sh5name"><div class="sh5tk">${L(tk)}</div><div class="sh5n">${s.name}</div><div class="d2chips"><span class="d2c">${L(s.sector==='بنوك'?'بنك':s.sector)}</span>${p?'<span class="d2c own">مملوك</span>':''}${failBadge(tk)}</div></div><div class="sh5logo">${badge(tk)}</div></div><div id="sqw" class="sqw"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" class="sqf"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div>${(()=>{const mc=mcapOf(tk);if(!mc)return `<div class="sh5meta">${L('القيمة السوقية والأسهم الكلية والحرة')}: <b class="igmiss">${L('— نقص بيانات')}</b></div>`;
+  const _sh=((window.SHARES||{}).tickers||{})[tk]||{};
+  const _fm=[_sh.free_m,_sh.free_float_m,_sh.free_shares_m].find(isN),_fp=[_sh.free_pct,_sh.free_float_pct,_sh.float_pct].find(isN);
+  const _free=_fm!=null?('<b>'+L(fmt(_fm,2))+' '+L('مليون')+'</b>'+(_fp!=null?' ('+L(fmt(_fp,1)+'%')+')':'')):(_fp!=null?('<b>'+L(fmt(_fp,1)+'%')+'</b>'):('<b class="igmiss">'+L('— نقص بيانات')+'</b>'));
+  const _cap=mc.cap>=1000?(L(fmt(mc.cap/1000,1))+' '+L('مليار')):(L(fmt(mc.cap,0))+' '+L('مليون'));
+  return `<div class="sh5meta">${L('القيمة السوقية')} <b>${_cap}</b></div><div class="sh5meta">${L('الأسهم الكلية')} <b>${L(fmt(mc.count,2))} ${L('مليون')}</b> · ${L('الأسهم الحرة')} ${_free}${mc.asof?' · <bdi dir="ltr" style="unicode-bidi:isolate">'+L(DMY(mc.asof))+'</bdi>':''}${mc.basis==='wa_fallback'?(' · '+L('متوسط وزني — المُصدر مش مطبوع')):(mc.basis==='vendor'?(' · '+L('عدد المورّد')):'')}</div>`})()}</div>`;
+ const head=ncard+(tab=='overview'?'':rulerCard2(tk))+'<div class="d2seg">'+seg([['overview','القرار'],['finval','المالي والتقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),(tab=='fin'||tab=='val')?'finval':tab)+'</div>';
 
  const rc0=getRC()[tk]||{},_fm=window.__FINMEM=window.__FINMEM||{};let fx=rc0.fin;
  // الكارت بيظهر لما بياناته تبقى جاهزة بس، وبعد كده مينفعش يختفي لو إعادة رسم جات في لحظة بيانات ناقصة
  if(fx&&fx.ok&&fx.ttm&&fx.ttm.rg!=null&&fx.ttm.ng!=null)_fm[tk]=fx;else fx=_fm[tk]||null;
  if((tab=='fin'||tab=='val')&&!window.__FVSPLIT)tab='finval';
  if(tab=='finval'){ /* مرحلة 3: نفس الأرقام بترتيب التصميم المعتمد، ومفيش حساب جديد. */
-  return head+d3ScoreCard(tk,fx)+d3PerfCard(tk)+d3RatiosCard(tk)+d3MultCard(tk)+d3FvCard(tk)+d3DivCard(tk)+
+  return head+d3ScoreCard(tk,fx)+d3PerfCard(tk)+d3RatiosCard(tk)+d3MultCard(tk)+d3DivCard(tk)+
    ((typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])?`<div class="card d3"><div class="h"><span>${L('بيانات تحت التحقق')}</span></div><div class="mut">${L(DATABLOCK[tk])}</div></div>`:'')+
    tabs('an');}
  if(tab=='fin'||tab=='val'||tab=='tech'||tab=='ev'){}else tab='overview';
  if(tab=='overview'){const nb=(v,nm)=>isN(v)?`<div class="grow">${bar(v,9,true,compColN(nm,v))}</div>`:'<div class="grow mut">—</div>';const scoresCard=`<div class="card"><div class="h">درجات السهم</div><div class="mut" style="font-size:12px;margin:-2px 0 4px">المالي · 12 شهر إلى 30-09-2026</div>${[['مالي',s.fin],['فني',s.tech],[isN(s.pa)?'جاذبية السعر':'تقييم ناقص',s.pa],['أمان',s.safe]].map(([n,v])=>`<div class="row" style="border:0;padding:3px 0"><div style="width:88px">${n}</div>${nb(v,n)}</div>`).join('')}</div>`;
   const _i=head.lastIndexOf('<div class="seg">');
   const headTop=_i>0?head.slice(0,_i):head,headSeg=_i>0?head.slice(_i):'';
-  return headTop+rulerCard2(tk)+headSeg+reviewCard(tk)+decCard2(tk)+wcapCard2(tk)+advCard2(tk)+rrCard2(tk)+fvCard2(tk)+azCard2(tk)+levelsCard2(tk)+`<details style="margin-top:10px"><summary class="mut" style="font-size:12px;cursor:pointer">التفاصيل والشروط والسجل والأحداث</summary>${gatesCard(tk)}${decLog3(tk)}${evtCard(tk)}${detailsCard(tk)}</details>`+tabs('an')};
+  return headTop+rulerCard2(tk)+headSeg+reviewCard(tk)+decCard2(tk)+wcapCard2(tk)+advCard2(tk)+rrCard2(tk)+fvCard2(tk)+azCard2(tk)+tabs('an')};
  if(tab=='fin'){const fcard=fx&&fx.ok?`<div class="card" style="margin-top:12px"><div class="h"><span>الدرجة المالية</span>${badgeE('no')}<b>${fx.nc?L('جزئي '+Math.round(fx.score)+'%'):L(Math.round(fx.score)+'%')}</b>${trendWord(tk)}${trendWhy(tk)}</div>${igC2iNote(tk)}<div style="display:flex;gap:14px;align-items:baseline;margin:-2px 0 6px"><span class="mut" style="font-size:12px">الربع</span><b style="font-size:14px;color:${(fx.ttm&&fx.ttm.qChg!=null)?(fx.ttm.qChg>=0?'var(--good)':'var(--bad)'):'var(--mut)'}"><bdi dir="ltr">${(fx.ttm&&fx.ttm.qChg!=null)?((fx.ttm.qChg>=0?'+':'')+fmt(fx.ttm.qChg*100,1)+'%'):'—'}</bdi></b><span class="mut" style="font-size:12px">الأساس</span><b style="font-size:14px">12 شهر</b></div><div class="mut" style="font-size:12px;margin:-4px 0 6px">العائد والتداول من ميزانية 31/12/2025</div>${(fx.ttm&&fx.ttm.missing&&fx.ttm.missing.length)?'<div class="mut" style="font-size:12px;margin-bottom:4px">نسب مش محسوبة: '+fx.ttm.missing.join(' · ')+'</div>':''}<div class="grid2"><div class="box"><span class="mut">اكتمال بنود القوائم الموزونة</span><b><span dir="rtl" style="unicode-bidi:isolate">${fx.nR} من ${fx.nT}</span></b></div><div class="box"><span class="mut">وزن البنود المتاحة من إجمالي الأوزان</span><b>${L(fx.comp+'%')}</b></div></div>${fx.part?'<div class="mut" style="margin-top:6px">جزئي: الدرجة محسوبة من البنود المتاحة فقط، ومش داخلة في ترتيب الأسهم ولا في المقارنة بينهم، ولا يصدر شراء قبل اكتمال القوائم.</div>':''}${(fx.partial12?'<div class="mut" style="margin-top:4px">12 شهر جزئي (تغطية '+fx.partial12.comp+'%): '+Math.round(fx.partial12.score)+'% — للقراءة بس، مش داخلة في الدرجة ولا في المقارنة.</div>':'')}${cf5Line(tk)}${nonOpLine(tk)}${expLine(tk)}${tk==='CIRA'?'<div class="mut" style="margin-top:6px;font-size:12px">الدين بالتعريف الخماسي (تسهيلات + قروض + إيجار): الصكوك 180.05 والتوريق 1,327.54 مستبعدين بالتعريف.</div>':''}</div>`:'';
   /* بلوك البند المتكرر/غير المتكرر بيظهر دايمًا على تاب المالي، حتى لو السهم مالوش صف 9M في cmpCard */
   const _itemsBlk='<div class="card" style="margin-top:12px"><div class="h"><span>'+L('بنود غير تشغيلية متكررة')+'</span></div>'+recLine(tk)+nrDocLine(tk)+'</div>';
@@ -7648,14 +7751,12 @@ function dMoodBlock(m){
  const needle=`<line x1="${n1[0].toFixed(1)}" y1="${n1[1].toFixed(1)}" x2="${n2[0].toFixed(1)}" y2="${n2[1].toFixed(1)}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
  const grad=`<defs><linearGradient id="moodG2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" class="s0"/><stop offset="34%" class="s1"/><stop offset="67%" class="s2"/><stop offset="100%" class="s3"/></linearGradient></defs>`;
  const gauge=`<svg viewBox="0 26 220 96" width="104" style="direction:ltr;display:block;margin:0 auto">${grad}${arc}${needle}<text x="${CX}" y="88" text-anchor="middle" font-size="28" font-weight="700" fill="${m.col}">${fmt(m.score,0)}</text><text x="${CX}" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="${m.col}">${L(m.lab)}</text></svg>`;
- /* مكوّن قيمة التداول: الرقم المعروض درجة (0-100) مش قيمة تداول — بنكتب تحته النسبة الحقيقية،
-    و«نقص بيانات» لو النسبة نفسها مش محسوبة (مفيش حجم مسجّل) بدل ما نعرض صفر كأنه قيمة. */
+ /* V195: ترتيب المعتمد — المكونات يمين والقوس شمال، من غير شرح قيمة التداول ولا «من 100» ولا طمع/خوف تحت القوس.
+    قيمة التداول من غير نسبة محسوبة بتتعرض «—» مش صفر. */
  const cells=m.parts.map(z=>{const tv=z[0]==='قيمة التداول',miss=tv&&!isN(m.ratio);
   const w=miss?0:Math.max(0,Math.min(100,z[1])),col=miss?'var(--mut)':moodCol(z[1]);
-  const note=tv?(miss?L('نقص بيانات — مفيش حجم تداول مسجّل'):L(fmt(m.ratio,2)+'× متوسط 20 جلسة · أقل من 0.6× فالمكوّن صفر')):'';
-  return `<div class="cell"><div class="top${tv?' stk':''}"><span>${L(z[0])}</span><b style="${miss?'color:var(--mut)':''}">${miss?'—':L(fmt(z[1],0)+(tv?' من 100':''))}</b></div><div class="track"><i style="width:${w.toFixed(1)}%;background:${col}"></i></div>${note?`<div class="dl" style="margin-top:2px;line-height:1.35">${note}</div>`:''}</div>`}).join('');
- return `<div class="dmood"><div>${gauge}</div><div class="dmk">${cells}</div></div>
-  <div class="drow" style="margin-top:4px"><span class="dl">${L('طمع 100')}</span><span class="dl">${L('خوف 0')}</span></div>`;
+  return `<div class="cell"><div class="top"><span>${L(z[0])}</span><b style="${miss?'color:var(--mut)':''}">${miss?'—':L(fmt(z[1],0))}</b></div><div class="track"><i style="width:${w.toFixed(1)}%;background:${col}"></i></div></div>`}).join('');
+ return `<div class="dmood"><div class="dmk">${cells}</div><div>${gauge}</div></div>`;
 }
 /* سطر «المؤشر والاتساع» — نفس جملة mkTopCard مقسومة على سطرين زي التصميم */
 function mktAlign(){
@@ -7692,28 +7793,27 @@ function dRuler(tk){
 /* كارت مركز في «موقفي» بشكل التصميم: الشارة والاسم والسعر، الوزن مقابل السقف، الرولر، وأربع خانات */
 /* مسمّى الوقف المختصر — المصدر اللي جايز منه الرقم، بيتكتب جنب الرقم في كروت الانتباه */
 function stopTag(tk){try{const c=stopCalc(tk),f=stopFor(tk);if(f&&f.stored)return 'محفوظ';if(c&&c.t5)return 'الطبقة الخامسة';if(c&&c.lad)return 'رَنك السلّم'}catch(e){}return ''}
-function dPosCard(t,T){
+function dPosCard(t,T,open){
  const p=position(t);if(!p)return '';
  const pr=px(t),ch=ST[t].chg;
  const z=stopStatus(t),brk=z.state==='confirmed'||z.state==='blocked'||z.state==='intraday';
  let dec='احتفاظ';try{dec=brk?'مراجعة':(decSix(t).t||'احتفاظ')}catch(e){dec=brk?'مراجعة':'احتفاظ'}
  const stop=stopFor(t).v,tg=TGT(t);
- /* مصدر الوقف مكتوب على الشاشة: رَنك السلّم (عدد اللمسات والعمر) أو الطبقة الخامسة أو وقف محفوظ.
-    والمستوى اللي بعده في السلّم بيتعرض جنبه، فالرقم ما يبقاش مجهول المصدر. */
- let stopSrc='';
- try{const sc=stopCalc(t);if(sc&&sc.txt)stopSrc=sc.txt}catch(e){}
  const w=wBase(T)>0?p.mv/wBase(T)*100:null,cap=hasStockCap(t)?stockCapPct(t):null;
  const plP=p.cost>0?p.plNet/p.cost*100:null;
  const fill=(w!=null&&cap)?Math.max(0,Math.min(100,w/cap*100)):0;
  const stopPct=(isN(stop)&&pr>0)?(pr-stop)/pr*100:null;
  const tgtPct=(isN(tg)&&pr>0)?(tg-pr)/pr*100:null;
  return `<div class="dcard">
+  <div role="button" tabindex="0" aria-expanded="${open?'true':'false'}" aria-label="${L('تفاصيل المركز')}" style="cursor:pointer" onclick="var d=this.nextElementSibling;d.hidden=!d.hidden;this.setAttribute('aria-expanded',String(!d.hidden));var c=this.querySelector('.dchev');if(c)c.textContent=d.hidden?'\u2039':'\u203a'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
   <div class="drow top">
    <div class="drow" style="gap:6px;justify-content:flex-start;min-width:0"><span class="dlogo">${badge(t)}</span><b class="dtk">${L(t)}</b>${dBadge(dec)}</div>
    <div class="dprice"><b>${L(fmtP(pr))}</b> <span class="${isN(ch)?(ch>=0?'g':'r'):'mut'}">${isN(ch)?L(pct(ch,1)):''}</span></div>
   </div>
   <div class="dl" style="margin-top:2px">${L(ST[t].name||'')}</div>
-  <div style="margin-top:8px"><span class="dpill ${p.plNet>=0?'g':'r'}">${plP==null?'—':L((plP>=0?'+':'')+fmt(plP,2)+'%')} · ${L((p.plNet>=0?'+':'')+fmt(p.plNet))} ${L('جنيه')}</span></div>
+  <div class="drow" style="margin-top:8px"><span class="dpill ${p.plNet>=0?'g':'r'}">${plP==null?'—':L((plP>=0?'+':'')+fmt(plP,2)+'%')} · ${L((p.plNet>=0?'+':'')+fmt(p.plNet))} ${L('جنيه')}</span><span class="dchev" aria-hidden="true">${open?'\u203a':'\u2039'}</span></div>
+  </div>
+  <div${open?'':' hidden'}>
   <div class="drow" style="margin-top:12px"><span class="dl">${L('وزن')} <b style="color:var(--ink)">${w==null?'—':L(fmt(w,1)+'%')}</b> ${L('من سقف')} <b style="color:var(--ink)">${cap==null?'—':L(cap+'%')}</b></span>${w!=null&&cap!=null&&w>cap?`<span class="dpill r">${L('فوق السقف')}</span>`:''}</div>
   <div class="dtrack"><i style="width:${fill.toFixed(1)}%;background:${w!=null&&cap!=null&&w>cap?'var(--r)':'var(--tl)'}"></i></div>
   <div style="margin-top:12px">${dRuler(t)}</div>
@@ -7721,7 +7821,6 @@ function dPosCard(t,T){
    <span class="r" style="font-size:12px;font-weight:700">${L('وقف')} ${isN(stop)?L(fmtP(stop)):'—'}${stopPct==null?'':' · '+L((stopPct>=0?'−':'+')+fmt(Math.abs(stopPct),1)+'%')}</span>
    <span class="g" style="font-size:12px;font-weight:700">${L('الهدف')} ${isN(tg)?L(fmtP(tg)):'—'}${tgtPct==null?'':' · '+L((tgtPct>=0?'+':'−')+fmt(Math.abs(tgtPct),1)+'%')}</span>
   </div>
-  ${stopSrc?`<div class="dl" style="margin-top:4px;line-height:1.45">${L('مصدر الوقف:')} ${L(stopSrc)}</div>`:''}
   <hr class="dhr">
   <div class="dgrid g2" style="margin:0">
    <div class="dbox"><span class="dl">${L('عدد الأسهم')}</span><b>${L(fmt(p.q,0))}</b></div>
@@ -7729,8 +7828,8 @@ function dPosCard(t,T){
    <div class="dbox"><span class="dl">${L('القيمة الشرائية')}</span><b>${L(fmt(p.cost))}</b></div>
    <div class="dbox"><span class="dl">${L('القيمة السوقية')}</span><b>${L(fmt(p.mv))}</b></div>
   </div>
-  ${(()=>{let ex='';try{const e=execAction(t);if(e&&!(e.act===e.analytic&&e.cls==='ok'))ex=e.act}catch(err){}return ex?`<div class="drow" style="margin-top:10px;justify-content:flex-start;gap:6px;flex-wrap:wrap"><span class="dl">${L('الإجراء التنفيذي')}</span><span class="dpill ${/موقوف/.test(ex)?'r':'a'}" style="white-space:normal;line-height:1.5">${L(ex)}</span></div>`:''})()}
   ${breakClassTxt(t)?`<div class="dl" style="margin-top:6px;color:var(--r)">${L(breakClassTxt(t))}</div>`:''}
+  </div>
  </div>`;
 }
 /* كارت «مراكز تحتاج انتباه» بشكل التصميم — نفس اختيار attnList() ونفس أسبابه */
@@ -7749,7 +7848,7 @@ function dAttnCard(){
    <div class="drow top">
     <div class="drow" style="gap:6px;justify-content:flex-start;min-width:0"><span class="dlogo">${badge(t)}</span><b class="dtk">${L(t)}</b>${dBadge(dec)}</div>
    </div>
-   <div class="dl" style="margin-top:4px">${L('السعر')} <b style="color:var(--ink);font-size:16px">${L(fmtP(pr))}</b> <span class="${isN(ch)?(ch>=0?'g':'r'):'mut'}" style="font-weight:700">${isN(ch)?L(pct(ch,1)):''}</span> · ${L('وقف')}${stopTag(t)?` (${L(stopTag(t))})`:''} <b style="color:var(--ink)">${isN(sp)?L(fmtP(sp)):'—'}</b></div>
+   <div class="dl" style="margin-top:4px">${L('السعر')} <b style="color:var(--ink);font-size:16px">${L(fmtP(pr))}</b> <span class="${isN(ch)?(ch>=0?'g':'r'):'mut'}" style="font-weight:700">${isN(ch)?L(pct(ch,1)):''}</span> · ${L('وقف')} <b style="color:var(--ink)">${isN(sp)?L(fmtP(sp)):'—'}</b></div>
    ${dist==null?'':`<div style="margin-top:6px"><span class="dpill r">${dist>=0?'▼':'▲'} ${L(fmt(Math.abs(dist),1)+'%')} ${L(dist>=0?'فوق الوقف':'تحت الوقف')}</span></div>`}
    ${others.length?`<div class="dl" style="margin-top:6px">${others.join(' · ')}</div>`:''}
   </div>`;
@@ -7760,8 +7859,14 @@ function dAttnCard(){
 function dWealthDonut(T){
  if(!(T.total>0))return '';
  const by={};owned().forEach(t=>{const p=position(t);const k=(ST[t]||{}).sector||'غير مصنف';by[k]=(by[k]||0)+p.mv});
- /* ألوان الدونات من متغيّرات الهوية بس (مفيش hex): bl · g · am · tl · or · pat، والكاش mut */
- const secs=Object.keys(by).filter(k=>by[k]>0).sort((a,b)=>by[b]-by[a]).map((k,i)=>({n:k,v:by[k],c:'k'+(i%6)}));
+ /* لون وترتيب ثابتان بالقطاع كما الصورة المعتمدة، لا بحجم الشريحة:
+    كاش بنفسجي km · بنوك سماوي k0 · أسمدة وكيماويات برتقالي k1 · أغذية وردي k2،
+    وأي قطاع آخر بعدها بترتيب قيمته وألوان k3 فأعلى. */
+ const SEC_ORD={'بنوك':0,'أسمدة وكيماويات':1,'أغذية':2};
+ const secs=Object.keys(by).filter(k=>by[k]>0)
+  .sort((a,b)=>((SEC_ORD[a]==null?3:SEC_ORD[a])-(SEC_ORD[b]==null?3:SEC_ORD[b]))||(by[b]-by[a]))
+  .map(k=>({n:k,v:by[k],c:SEC_ORD[k]==null?null:'k'+SEC_ORD[k]}));
+ let _dn=3;secs.forEach(z=>{if(z.c==null)z.c='k'+((_dn++)%6)});
  const cashV=(+T.cash||0)+(+T.sav||0);
  const parts=[{n:(T.sav>0?'كاش وادخار':'كاش'),v:cashV,c:'km'}].concat(secs).filter(z=>z.v>0);
  if(!parts.length)return '';
@@ -7784,20 +7889,18 @@ function dCompareCard(ps){
  const R=ratesSrc(),h=(R&&R.bench&&R.bench.hurdle)||null;
  const hRate=(h&&isN(h.ret))?h.ret:null;
  const hRet=hRate==null?null:hRate*days/365;
- const _mx=Math.max(Math.abs(port||0),Math.abs(ref||0),Math.abs(hRet||0));
- const SC=Math.max(10,Math.ceil(_mx/10)*10);   /* مقياس الشريط: 10% أو أكبر مضاعف يكفي أكبر رقم في البطاقة */
- const side=(lab,val,col,def)=>`<div class="side"><div class="dl">${lab}</div><div class="dtrack" style="background:var(--soft)"><i style="width:${val==null?0:Math.min(100,Math.abs(val)/SC*100)}%;background:${col}"></i></div><div class="dscale">${L(SC+'%')}</div><div class="val" style="color:${val==null?'var(--mut)':(val>=0?'var(--g)':'var(--r)')}">${val==null?'—':L((val>=0?'+':'')+fmt(val,2)+'%')}</div>${def?`<div class="dl" style="margin-top:2px;line-height:1.4">${def}</div>`:''}</div>`;
- /* تعريف كل رقم تحت نفسه: المحفظة = صافي القيمة معدّل بالإيداعات والسحوبات، والمرجع = نفس الفترة بدون تدفقات */
- const row=(refLab,refVal,refCol,refShort,refDef)=>{
+ const SC=10;   /* مقياس الشريط ثابت 10% كما الصورة المعتمدة؛ الأكبر يملأ الشريط */
+ const side=(lab,val,col)=>`<div class="side"><div class="dl">${lab}</div><div class="dtrack" style="background:var(--soft)"><i style="width:${val==null?0:Math.min(100,Math.abs(val)/SC*100)}%;background:${col}"></i></div><div class="dscale">${L(SC+'%')}</div><div class="val" style="color:${val==null?'var(--mut)':(val>=0?'var(--g)':'var(--r)')}">${val==null?'—':L((val>=0?'+':'')+fmt(val,2)+'%')}</div></div>`;
+ const row=(refLab,refVal,refCol,refShort)=>{
   const dd=(refVal==null||port==null)?null:port-refVal;
-  return `<div class="dcmp">${side(L('محفظتي'),port,port>=0?'var(--g)':'var(--r)',L('صافي القيمة معدّل بالإيداعات والسحوبات · '+DMY(d0)+' ← '+DMY(d1)))}${side(refLab,refVal,refCol,refDef)}</div>
+  return `<div class="dcmp">${side(L('محفظتي'),port,port>=0?'var(--g)':'var(--r)')}${side(refLab,refVal,refCol)}</div>
    ${dd==null?'':`<div style="margin-top:8px;text-align:start"><span class="dpill ${dd>=0?'g':'r'}">${dd>=0?'▲':'▼'} ${L(fmt(Math.abs(dd),2))} ${L('نقطة')} ${dd>=0?L('فوق'):L('تحت')} ${L(refShort||'')}</span></div>`}`;
  };
  return `<div class="dcard">
   <div class="drow top"><div class="dh">${L('محفظتي مقابل المرجع')}</div><div style="text-align:end"><div class="dl" style="color:var(--acct)">← ${L(DMY(d0))}</div><div class="dl" style="color:var(--acct)">${L(DMY(d1))}</div></div></div>
-  ${row(L('EGX100'),ref,'var(--bl)','EGX100',L('نفس الفترة · بدون تدفقات'))}
+  ${row(L('المرجع، EGX100'),ref,'var(--bl)','المرجع')}
   <hr class="dhr">
-  ${row(h?L(h.name||h.code):L('العائد البديل'),hRet,'var(--g)','الصندوق',L('عائد سنوي '+fmt(hRate==null?0:hRate,2)+'% مسعّر على '+String(days)+' يومًا'))}
+  ${row(h?L(h.name||h.code):L('العائد البديل'),hRet,'var(--g)','الصندوق')}
   <div class="dl" style="margin-top:10px;text-align:center">${L('نفس المدة')} · ${L('آخر قيمة صافية')} ${L(DMY(d1))}</div>
  </div>`;
 }
@@ -7829,12 +7932,11 @@ function marketPage(){
   const U=rows.filter(r=>r.ch>0).length,F=rows.filter(r=>r.ch===0).length,Dn=rows.filter(r=>r.ch<0).length,t=rows.length||1;
   const seg=(n,c)=>`<i style="width:${(100*n/t).toFixed(1)}%;background:${c}"></i>`;
   const old=!!(MKTW&&MKTW.d&&DD.asof&&MKTW.d<DD.asof);
-  return `<div class="dcard"><div class="drow"><div class="dh">${L('اتساع السوق')}${infoBtn('brInfo','شرح الاتساع · التقسيم على حالة السوق','شرح الاتساع')}</div><span class="dacc">${L(String(DD.n))} ${L('سهمًا')}</span></div>
+  return `<div class="dcard"><div class="drow"><div class="dh">${L('اتساع السوق')}</div><span class="dacc">${L(String(DD.n))} ${L('سهمًا')}</span></div>
    <div class="dbar">${seg(U,'var(--g)')}${seg(F,'var(--mut)')}${seg(Dn,'var(--r)')}</div>
-   <div class="drow" style="margin-top:8px;font-size:12px"><b class="g">${L('صاعد')} ${L(String(U))} (${L(fmt(U/t*100,1)+'%')})</b><span class="dl">${L('ثابت')} ${L(String(F))}</span><b class="r">${L('هابط')} ${L(String(Dn))} (${L(fmt(Dn/t*100,1)+'%')})</b></div>
-   <div id="brInfo" hidden style="margin-top:8px;border-top:1px dashed var(--line);padding-top:6px"><div class="dl">${L('217 = عدد الأسهم في ملف السوق (الآلي). 247 = الأسهم السائلة فوق متوسط 50 يوم — سلسلة تاريخية كاملة، مش محسوبة على الوجه لحد ما تبقى آلية.')}</div>${(MKTW&&isN(MKTW.pct))?`<div class="dl" style="margin-top:4px">247: <b>${L(String(MKTW.a))}</b> ${L('من')} <b>${L(String(MKTW.n))}</b> ${L('سهم سائل فوق متوسط 50 يوم')} (${L(fmt(MKTW.pct,1)+'%')}) · ${L('حتى')} ${L(DMY(MKTW.d))}${old?' <span class="dpill a">'+L('قديم')+'</span>':''}</div>`:''}${splitBlock()}</div></div>`})();
+   <div class="drow" style="margin-top:8px;font-size:12px"><b class="g">${L('صاعد')} ${L(String(U))} (${L(fmt(U/t*100,1)+'%')})</b><span class="dl">${L('ثابت')} ${L(String(F))}</span><b class="r">${L('هابط')} ${L(String(Dn))} (${L(fmt(Dn/t*100,1)+'%')})</b></div></div>`})();
  const mv=(()=>{const DD=mkData();if(!DD||!DD.secs||!DD.secs.length)return '';
-  const pos=DD.secs.filter(s=>s.avg>0).slice(0,3),neg=DD.secs.filter(s=>s.avg<0).slice(-3).reverse();
+  const pos=DD.secs.filter(s=>s.avg>0).slice(0,3),neg=DD.secs.filter(s=>s.avg<0).slice(-2).reverse();
   const n=Math.max(pos.length,neg.length);
   const box=(s,dir)=>s?`<div class="dsecbox ${dir}"><span>${L(s.k)}</span><b style="white-space:nowrap">${dir=='up'?'▲':'▼'} ${L(pct(s.avg,1))}</b></div>`:'<div></div>';
   let cells='';for(let i=0;i<n;i++){cells+=box(pos[i],'up')+box(neg[i],'dn')}
@@ -7971,9 +8073,8 @@ function wire(a,b,c){
  if(!a||a=='home')wireHome();
  if(a=='stocks'){document.querySelectorAll('#app [data-mtg]').forEach(el=>{el.onclick=ev=>{ev.preventDefault();ev.stopPropagation();const box=document.getElementById(el.dataset.mtg);if(!box)return;box.hidden=!box.hidden;el.classList.toggle('open',!box.hidden)}})}
  if($('#cmpA')){const fc=()=>{window.__cmp=[$('#cmpA').value,$('#cmpB').value];$('#cmpr').innerHTML=window.__cmp[0]===window.__cmp[1]?'<div class="mut">اختر سهمين مختلفين للمقارنة.</div>':cmpCardPair(window.__cmp[0],window.__cmp[1])};$('#cmpA').onchange=fc;$('#cmpB').onchange=fc}
- const q=$('#q');if(q)q.oninput=()=>{const v=q.value,pos=q.selectionStart;const f=(location.hash.split('/')[2])||'all',sr=(location.hash.split('/')[3])||'tot';const keep=Stocks(v,f,sr);$('#app').innerHTML=keep;const n=$('#q');n.focus();n.setSelectionRange(pos,pos);wire('stocks',f)};
  const sq=$('#sq');if(sq)sq.onchange=()=>{const t=sq.value.trim().split(' ')[0].toUpperCase();if(ST[t])location.hash='#/stock/'+t+'/'+c;else sq.value=''};
- const tf=$('#tf');if(tf){const draw=n=>{window.__chN=n;$('#chw').innerHTML=chartIg(b,n);wireChart(b,n)};window.__drawCh=()=>draw(window.__chN||63);wireChart(b,63);tf.querySelectorAll('a').forEach(x=>x.onclick=()=>{tf.querySelectorAll('a').forEach(y=>y.classList.remove('on'));x.classList.add('on');draw(+x.dataset.n)})}
+ const tf=$('#tf');if(tf){window.__chN=21;window.__chMode='line';const draw=(n,m)=>{window.__chN=n;window.__chMode=m;if(m=='cnd'){const _c=chartSvg(b,n),_i=_c.indexOf('<svg id="ch"'),_e=_c.indexOf('</svg>');$('#chw').innerHTML=(_i>=0&&_e>_i)?_c.slice(_i,_e+6):_c}else{$('#chw').innerHTML=chartIg(b,n)}wireChart(b,n)};window.__drawCh=()=>draw(window.__chN||21,window.__chMode||'line');wireChart(b,21);tf.querySelectorAll('a').forEach(x=>x.onclick=()=>{tf.querySelectorAll('a').forEach(y=>y.classList.remove('on'));x.classList.add('on');draw(+x.dataset.n,window.__chMode||'line')});const cm=$('#chmode');if(cm)cm.querySelectorAll('a').forEach(x=>x.onclick=()=>{cm.querySelectorAll('a').forEach(y=>y.classList.remove('on'));x.classList.add('on');draw(window.__chN||21,x.dataset.m)})}
  const m=$('#msg');
  /* قرار 13 ديسمبر 2026: السعر اليدوي كان بيقبل صفر وسالب (سعر 0 = مركز −100% وقرار «احتفاظ»).
      أي خانة ≤ 0 بتترمي وبتتعلم للمستخدم بدل ما تتحفظ. */
