@@ -674,6 +674,45 @@ button.dsecbox{font:inherit;width:100%;cursor:pointer;border:0}
 .secprow .badge.lg{width:30px;height:30px}
 .secprow .nm{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .secprow .pc{font-size:12px;font-weight:800;white-space:nowrap}
+
+/* ===== V202: ضبط صفحة السوق ===== */
+.mktpage{font-size:12px;line-height:1.45}
+.mktpage .dcard{padding:10px 12px;margin-top:8px}
+.mktpage .dgrid{margin-top:8px;gap:8px}
+.mktpage .dgrid>.dcard{margin:0;padding:9px 6px}
+.mktpage .dh{font-size:14px;line-height:1.35}
+.mktpage .dv{font-size:16px;line-height:1.25}
+.mktpage .dl,.mktpage .dpill,.mktpage .idxch{font-size:12px;line-height:1.45}
+.mktpage .idxspark{height:26px;margin-top:4px}
+.mktpage .dbar{height:6px;margin-top:6px}
+.mktpage .dsec{font-size:14px;margin-bottom:6px}
+.mktpage .dsecbox{min-height:40px;padding:6px 4px;font-size:12px}
+.mktpage .dt0{font-size:12px;line-height:1.4}
+.mktpage .dt1{font-size:20px;line-height:1.3}
+.mktpage .dt2{font-size:12px;line-height:1.45}
+.mkthero{position:relative;overflow:hidden;padding:12px 14px 10px;background:linear-gradient(160deg,var(--tbl),var(--bg-card) 78%)}
+.mkthero:before{content:"";position:absolute;inset:0;opacity:.20;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='110' viewBox='0 0 360 110'%3E%3Cg fill='none' stroke='%230b8f6e' stroke-width='2'%3E%3Cpath d='M0 82 L45 70 L82 76 L125 52 L168 60 L214 34 L258 44 L306 22 L360 30'/%3E%3C/g%3E%3Cg stroke-width='2'%3E%3Cpath stroke='%230b8f6e' d='M28 48v34M66 42v30M104 36v28M286 18v30M324 24v26'/%3E%3Cpath stroke='%23c0394b' d='M146 48v30M188 40v34M240 30v28'/%3E%3C/g%3E%3Cg%3E%3Crect x='22' y='58' width='12' height='16' fill='%230b8f6e'/%3E%3Crect x='60' y='50' width='12' height='14' fill='%230b8f6e'/%3E%3Crect x='98' y='44' width='12' height='13' fill='%230b8f6e'/%3E%3Crect x='140' y='56' width='12' height='15' fill='%23c0394b'/%3E%3Crect x='182' y='50' width='12' height='17' fill='%23c0394b'/%3E%3Crect x='234' y='38' width='12' height='14' fill='%23c0394b'/%3E%3Crect x='280' y='26' width='12' height='15' fill='%230b8f6e'/%3E%3Crect x='318' y='32' width='12' height='13' fill='%230b8f6e'/%3E%3C/g%3E%3C/svg%3E");background-size:cover;background-position:center}
+.mkthero>*{position:relative;z-index:1}
+.oppbox{display:inline-flex;width:auto;max-width:100%;justify-content:flex-start;gap:6px;padding:4px 9px;margin-top:6px;border-radius:9px}
+.oppbox .oppco{color:var(--g);font-size:12px;font-weight:800;white-space:nowrap}
+.secwrap{position:relative;min-width:0}
+.secpanel{position:absolute;top:calc(100% + 4px);inset-inline:0;width:100%;z-index:40;box-sizing:border-box;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:4px 8px;box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.secprow{gap:5px;padding:5px 0}
+.secprow .badge.lg{width:24px;height:24px;border-radius:7px}
+.secprow .nm{font-size:12px}
+.secprow .pc{font-size:12px}
+.mktpopback{position:fixed;inset:0;z-index:998;background:rgba(20,24,31,.28)}
+.mktpop{position:fixed;z-index:999;width:min(300px,calc(100vw - 24px));box-sizing:border-box;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-subtle);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.22);padding:12px 14px;text-align:right;animation:mktpopin .16s ease-out}
+@keyframes mktpopin{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+.mktpop .pt{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;margin-bottom:6px}
+.mktpop .px{border:0;background:none;color:var(--text-secondary);font-size:20px;line-height:1;cursor:pointer;padding:2px 4px}
+.mktpop .cond{display:flex;align-items:center;gap:7px;padding:4px 0;font-size:12px;line-height:1.45;border-top:1px solid var(--border-subtle)}
+.mktpop .cond:first-of-type{border-top:0}
+.mktpop .mark{flex:none;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.mktpop .cond.ok .mark{background:var(--tg);color:var(--g)}
+.mktpop .cond.no{color:var(--text-secondary)}
+.mktpop .cond.no .mark{background:var(--status-neg-soft);color:var(--r)}
+.mktpop .pnote{font-size:12px;color:var(--text-secondary);line-height:1.5;margin-top:6px}
 </style></head><body>
 <div id="app"></div>
 <script src="data.js?v=36"></script>
@@ -8074,6 +8113,29 @@ function dCompareCard(ps){
  </div>`;
 }
 
+
+function mktWhyToggle(btn){
+ const old=document.getElementById('mktPop');const was=!!old;
+ document.querySelectorAll('#mktPop,#mktPopBack').forEach(e=>e.remove());
+ if(was||!btn)return;
+ const src=document.getElementById('mktWhy');if(!src)return;
+ const back=document.createElement('div');back.id='mktPopBack';back.className='mktpopback';
+ back.onclick=()=>mktWhyToggle(null);
+ const pop=document.createElement('div');pop.id='mktPop';pop.className='mktpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','الشروط الستة');
+ pop.innerHTML=src.innerHTML;
+ const x=pop.querySelector('.px');if(x)x.onclick=()=>mktWhyToggle(null);
+ document.body.appendChild(back);document.body.appendChild(pop);
+ const r=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
+ let left=r.left+r.width/2-pw/2;
+ if(r.left<vw/3)left=r.left;
+ if(r.right>vw*2/3)left=r.right-pw;
+ left=Math.max(12,Math.min(left,vw-pw-12));
+ let top=r.bottom+8;
+ if(top+ph>vh-12)top=r.top-ph-8;
+ top=Math.max(12,Math.min(top,vh-ph-12));
+ pop.style.left=left+'px';pop.style.top=top+'px';
+}
+
 function marketPage(){
  if(typeof EGXD==='undefined'||!EGXD)return '';
  const S0=mkSessionLine(),D=S0.D,m=S0.m,w=S0.w,col=S0.col,up=S0.up,fl=S0.fl,dn=S0.dn,sess=S0.sess;
@@ -8087,16 +8149,14 @@ function marketPage(){
  const dPill=dd==null?'':(dd===0?`<div style="margin-top:8px"><span class="dpill m">${L('زي جلسة '+DMY(prev.sess))}</span></div>`
    :`<div style="margin-top:8px"><span class="dpill ${dd>0?'g':'r'}">${dd>0?'▲':'▼'} ${L(String(Math.abs(dd)))} ${L('درجة السوق مقابل جلسة')} ${L(DMY(prev.sess))}</span></div>`);
  const opp=ready.length
-   ?`<a class="oppbox" href="#/stocks/opp" aria-label="افتح صفحة الفرص"><b>${L(String(ready.length))} ${L('فرصة جاهزة')}</b><span class="dl">${ready.slice(0,3).map(t=>L(t)+' '+L(fmt(rc[t].J,0))).join(' · ')}</span></a>`
+   ?`<a class="oppbox" href="#/stocks/opp" aria-label="افتح صفحة الفرص">${ready.map(t=>`<span class="oppco">${L(t)}</span>`).join('<span class="oppco">·</span>')}</a>`
    :`<div class="drow" style="margin-top:8px"><span class="dl">${L('مفيش فرصة جاهزة')}</span><span class="dl">${cands[0]?L('أقرب مرشح')+' '+L(cands[0])+' '+L(fmt(rc[cands[0]].J,0)):'—'}</span></div>`;
- const why=`<div id="mktWhy" hidden style="margin-top:8px;border-top:1px dashed var(--line);padding-top:8px">
-   <div class="dl">${L(mktGloss(w))}</div>
-   <div class="dl" style="margin-top:4px">${L((m.pts||[]).map((p,i)=>['30','70','100'][i]+': '+p+'/2').join(' · '))}</div>
-   <div class="dl" style="margin-top:4px">${L('الشروط الستة: لكل مؤشر (30 و70 و100) شرطان — فوق متوسط 200 جلسة، وعائد آخر 125 جلسة موجب. لا يقيّد الدخول.')}</div>
-   ${['EGX30','EGX70','EGX100'].map(k=>{const a=(EGXD.idx||{})[k]||[],n=a.length,w=a.slice(-200).filter(isN),sm=w.length>=180?w.reduce((x,y)=>x+y,0)/w.length:null;
-     const c1=(sm!=null&&n)?a[n-1]>=sm:null,c2=n>125?a[n-1]/a[n-1-125]-1>=0:null;
-     const mark=v=>v==null?'—':(v?'✓':'✗');
-     return `<div class="dl" style="margin-top:2px">${L(k)}: ${L('فوق متوسط 200 جلسة')} ${mark(c1)} · ${L('عائد 125 جلسة موجب')} ${mark(c2)}</div>`}).join('')}</div>`;
+ const condRows=['EGX30','EGX70','EGX100'].flatMap(k=>{const a=(EGXD.idx||{})[k]||[],n=a.length,w=a.slice(-200).filter(isN),sm=w.length>=180?w.reduce((x,y)=>x+y,0)/w.length:null;
+   const c1=(sm!=null&&n)?a[n-1]>=sm:null,c2=n>125?a[n-1]/a[n-1-125]-1>=0:null;
+   return [{k,t:'فوق متوسط 200 جلسة',v:c1},{k,t:'عائد آخر 125 جلسة موجب',v:c2}]});
+ const why=`<div id="mktWhy" hidden><div class="pt"><span>${L('الشروط الستة')}</span><button type="button" class="px" aria-label="إغلاق">×</button></div>`
+   +condRows.map((c,i)=>`<div class="cond ${c.v?'ok':'no'}"><span class="mark">${c.v==null?'—':(c.v?'✓':'✗')}</span><span>${L(String(i+1)+'. '+c.k+' — '+c.t)}</span></div>`).join('')
+   +`<div class="pnote">${L(mktGloss(w))} ${L('لا يقيّد الدخول.')}</div></div>`;
  const spark=(k,dayCh)=>{const a=((EGXD.idx||{})[k]||[]).filter(isN).slice(-21);if(a.length<2)return '';
   const mn=Math.min(...a),mx=Math.max(...a),rg=(mx-mn)||1;
   const pts=a.map((v,i)=>(i/(a.length-1)*100).toFixed(1)+','+(30-(v-mn)/rg*26).toFixed(1)).join(' ');
@@ -8122,18 +8182,18 @@ function marketPage(){
    const rows=top3(s,dir).map(r=>{const known=RAW.some(z=>z[0]===r.tk);
      const inner=`${badge(r.tk)}<span class="nm">${L(r.nm||r.tk)} · ${L(r.tk)}</span><span class="pc" style="color:${r.ch>=0?'var(--g)':'var(--r)'}">${r.ch>=0?'▲':'▼'} ${L(pct(r.ch,1))}</span>`;
      return known?`<a class="secprow" href="#/stock/${r.tk}/overview">${inner}</a>`:`<div class="secprow">${inner}</div>`}).join('');
-   return `<div class="secwrap"><button type="button" class="dsecbox ${dir}" aria-expanded="false" onclick="var e=document.getElementById('${id}');if(e){e.hidden=!e.hidden;this.setAttribute('aria-expanded',String(!e.hidden))}"><span>${L(s.k)}</span><b style="white-space:nowrap">${dir=='up'?'▲':'▼'} ${L(pct(s.avg,1))}</b></button></div><div class="secpanel" id="${id}" hidden>${rows||'<div class="dl">لا أسهم مسجلة في القطاع</div>'}</div>`};
+   return `<div class="secwrap"><button type="button" class="dsecbox ${dir}" aria-expanded="false" onclick="var e=document.getElementById('${id}');if(e){var open=e.hidden;document.querySelectorAll('.secpanel').forEach(x=>x.hidden=true);document.querySelectorAll('.dsecbox').forEach(x=>x.setAttribute('aria-expanded','false'));e.hidden=!open;this.setAttribute('aria-expanded',String(open))}"><span>${L(s.k)}</span><b style="white-space:nowrap">${dir=='up'?'▲':'▼'} ${L(pct(s.avg,1))}</b></button><div class="secpanel" id="${id}" hidden>${rows||'<div class="dl">لا أسهم مسجلة في القطاع</div>'}</div></div>`};
   let cells='';for(let i=0;i<n;i++){cells+=box(pos[i],'up')+box(neg[i],'dn')}
   if(!n)return '';
   return `<div class="dcard"><div class="dsec">${L('الأكثر صعوداً / الأكثر هبوطاً')}</div><div class="dsecgrid">${cells}</div></div>`})();
- return `<div class="dhd mkthero"><div class="dt0">${AR_DATE(TODAY)}</div><div class="dt1">${L('السوق')}</div><div class="dt2">${L(sub)}</div></div>`
+ return `<div class="mktpage"><div class="dhd mkthero"><div class="dt0">${AR_DATE(TODAY)}</div><div class="dt1">${L('السوق')}</div><div class="dt2">${L(sub)}</div></div>`
   +`<div class="dcard hl">`
-  +`<div class="drow"><div class="drow" style="gap:8px;justify-content:flex-start;min-width:0;flex-wrap:wrap"><span class="dh">${L('السوق')} <b style="color:${col}">${L(w)}</b></span><span class="dpill m">${L(String(m.tot))} ${L('من 6 شروط')}</span><button type="button" class="ibtn" aria-label="شرح الشروط الستة" onclick="var e=document.getElementById('mktWhy');if(e)e.hidden=!e.hidden">i</button></div>`
-  +`<button type="button" class="dchev" onclick="var e=document.getElementById('mktWhy');if(e){e.hidden=!e.hidden;this.textContent=e.hidden?'‹':'›'}" aria-label="شرح حالة السوق">‹</button></div>`
+  +`<div class="drow"><div class="drow" style="gap:8px;justify-content:flex-start;min-width:0;flex-wrap:wrap"><span class="dh">${L('السوق')} <b style="color:${col}">${L(w)}</b></span><span class="dpill m">${L(String(m.tot))} ${L('من 6 شروط')}</span><button type="button" class="ibtn" aria-label="شرح الشروط الستة" onclick="mktWhyToggle(this)">i</button></div>`
+  +`<button type="button" class="dchev" onclick="mktWhyToggle(this)" aria-label="شرح حالة السوق">‹</button></div>`
   +opp+dPill
   +(md?`<hr class="dhr"><div class="drow"><div class="dh">${L('الخوف والطمع')}</div><span class="dl">${L('جلسة '+DMY(md.asof))} · ${L('غير داخل في القرار')}</span></div>`+dMoodBlock(md):'')
   +why+`</div>`
-  +idxRow+bw+mv+dAttnCard()+tabs('market');
+  +idxRow+bw+mv+dAttnCard()+`</div>`+tabs('market');
 }
 
 
