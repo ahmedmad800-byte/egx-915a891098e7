@@ -721,6 +721,13 @@ button.dsecbox{font:inherit;width:100%;cursor:pointer;border:0}
 .mkttitle{font-size:20px;line-height:1.3;font-weight:800}
 .mktpage .dcard.seccard{overflow:visible;position:relative;z-index:60}
 .mktpage .secpanel{z-index:999}
+
+/* ===== V204: ترتيب صفحة السوق ===== */
+.mktpage .idxouter{margin-top:0;padding:10px}
+.mktpage .idxouter .dgrid{margin-top:0}
+.mktpage .idxouter .dgrid>.dcard{background:var(--bg-card)}
+.mktpage .idxsub{margin-top:8px;text-align:center;font-size:12px;color:var(--text-secondary)}
+.mktpage .besttitle{font-size:20px;line-height:1.3;font-weight:800}
 </style></head><body>
 <div id="app"></div>
 <script src="data.js?v=36"></script>
@@ -8170,7 +8177,7 @@ function marketPage(){
   const pts=a.map((v,i)=>(i/(a.length-1)*100).toFixed(1)+','+(30-(v-mn)/rg*26).toFixed(1)).join(' ');
   const up=dayCh==null?a[a.length-1]>=a[0]:dayCh>=0;
   return `<svg class="idxspark" viewBox="0 0 100 34" preserveAspectRatio="none" role="img" aria-label="${L(k+' آخر '+a.length+' جلسة')}"><polyline points="${pts}" fill="none" stroke="${up?'var(--g)':'var(--r)'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="dl" style="text-align:center">${L('آخر '+a.length+' جلسة')}</div>`};
- const idxRow=`<div class="dgrid g3">${idxs.map(x=>`<div class="dcard"><div class="dl">${L(x.k)}</div><div class="dv" style="margin-top:2px">${isN(x.l)?L(fmt(x.l,0)):'—'}</div><div style="margin-top:4px">${x.ch==null?'<span class="dl">—</span>':`<span class="idxch ${x.ch>=0?'up':'dn'}">${x.ch>=0?'▲':'▼'} ${L(pct(x.ch,1))}</span>`}</div>${spark(x.k,x.ch)}</div>`).join('')}</div>`;
+ const idxRow=`<div class="dcard idxouter mkthero"><div class="dgrid g3">${idxs.map(x=>`<div class="dcard"><div class="dl">${L(x.k)}</div><div class="dv" style="margin-top:2px">${isN(x.l)?L(fmt(x.l,0)):'—'}</div><div style="margin-top:4px">${x.ch==null?'<span class="dl">—</span>':`<span class="idxch ${x.ch>=0?'up':'dn'}">${x.ch>=0?'▲':'▼'} ${L(pct(x.ch,1))}</span>`}</div>${spark(x.k,x.ch)}</div>`).join('')}</div><div class="idxsub">${L(sub)}</div></div>`;
  const al=mktAlign();
  const alCard=al?`<div class="dcard c"><div class="dh" title="${al.full.replace(/"/g,'')}">${al.head}</div><div style="margin-top:4px;font-size:12px"><b>${L(String(al.up))}</b> <span class="dl">${L('صاعد مقابل')}</span> <b>${L(String(al.dn))}</b> <span class="dl">${L('نازل')}</span></div></div>`:'';
  const bw=(()=>{const DD=mkData();if(!DD)return '';
@@ -8194,14 +8201,18 @@ function marketPage(){
   let cells='';for(let i=0;i<n;i++){cells+=box(pos[i],'up')+box(neg[i],'dn')}
   if(!n)return '';
   return `<div class="dcard seccard"><div class="dsec">${L('الأكثر صعوداً / الأكثر هبوطاً')}</div><div class="dsecgrid">${cells}</div></div>`})();
- return `<div class="mktpage"><div class="dhd mkthero"><div class="dt0">${AR_DATE(TODAY)}</div><div class="dt1">${L('السوق')}</div><div class="dt2">${L(sub)}</div></div>`
+ return `<div class="mktpage">`
+  +idxRow
   +`<div class="dcard hl">`
   +`<div class="drow"><div class="drow" style="gap:8px;justify-content:flex-start;min-width:0;flex-wrap:wrap"><span class="mkttitle">${L('السوق')} <b style="color:${col}">${L(w)}</b></span><span class="dpill m">${L(String(m.tot))} ${L('من 6 شروط')}</span><button type="button" class="ibtn" aria-label="شرح الشروط الستة" onclick="mktWhyToggle(this)">i</button></div>`
   +`</div>`
-  +opp+dPill
+  +dPill+why+`</div>`
+  +bw
+  +`<div class="dcard hl"><div class="besttitle">${L('أفضل فرصة')}</div>`
+  +opp
   +(md?`<hr class="dhr"><div class="drow"><div class="dh">${L('الخوف والطمع')}</div><span class="dl">${L('جلسة '+DMY(md.asof))} · ${L('غير داخل في القرار')}</span></div>`+dMoodBlock(md):'')
-  +why+`</div>`
-  +idxRow+bw+mv+dAttnCard()+`</div>`+tabs('market');
+  +`</div>`
+  +mv+dAttnCard()+`</div>`+tabs('market');
 }
 
 
