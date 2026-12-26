@@ -1515,7 +1515,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   /* قرار 13 ديسمبر 2026: بوابة الشراء بقت تشمل g[10] (الكاش/حجم الدفعة) — كانت هي البوابة الوحيدة
      الناقصة، فسهم بلا كاش كافٍ كان يطلع «شراء» وفوقه «حجم الشراء المقترح أقل من الحد الأدنى». */
   const FX=(m.sector&&r.AR==1&&D>0&&[2,7,8,9,10,11,12].every(i=>g[i]===1)&&v.Z==1&&isN(Jr)&&Jr>=P.recBuy&&!_degBlock)?1:0;
-  const GA=FX?(([1,3,4,5,6].every(i=>g[i]===1))?'شراء الآن':'أمر معلق'):''; /* V196: منطقة التوقيت بوابة تنفيذ؛ لا شراء الآن والسعر فوقها */
+  const GA=FX?(([4,5,6].every(i=>g[i]===1))?'شراء الآن':'أمر معلق'):''; /* V197: منطقة الدخول/الدعم عامل توقيت وحجم لا بوابة انتظار (قاعدة أحمد) */
   const AV=0;
   // إدارة المركز منفصلة عن بوابة الدخول: نقص أو قدم البيانات يمنع الدخول والتعزيز فقط، ولا يخفي بيع/تقليل/احتفاظ لسهم مملوك طالما الدرجة المركبة محسوبة.
   if(blocked&&(r.Q<=0||!isN(Jr)))dec='معلق: راجع البيانات';
@@ -1566,7 +1566,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const pl=(r.Q>0&&r.J>0)?D/r.J-1:null;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
   const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
-  const generic=(blocked||mg||evNeg||_degBlock||f.part||!isN(Jr))?(blocked?'معلق: راجع البيانات':'غير مؤهل'):(Jr>=P.recBuy&&g[1]===1&&g[2]===1&&g[3]===1&&g[4]===1&&g[5]===1?(dec==='شراء'?'فرصة جاهزة':'مؤهل ينتظر سيولة'):(Jr>=P.recReduce?'انتظار':'غير مؤهل'));
+  const generic=(blocked||mg||evNeg||_degBlock||f.part||!isN(Jr))?(blocked?'معلق: راجع البيانات':'غير مؤهل'):(Jr>=P.recBuy&&g[2]===1&&g[4]===1&&g[5]===1?(dec==='شراء'?'فرصة جاهزة':'مؤهل ينتظر سيولة'):(Jr>=P.recReduce?'انتظار':'غير مؤهل'));
   out[t]={size:_SZ,fvSus:fvSus,band:{lo:BLO,hi:BHI,s0:_LV0,s1:_LV1},fvTier:null,fvBase:null,fvHigh:null,fvSpread:_fvSpread,fvWarn:_fvWarn,generic,capInfo:r.capInfo,secW:r.secW,secAlert:r.secAlert,secBlock:r.secBlock,resNear:r.resNear,tooClose:!!r.tooClose,rl:_rl,degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,Jr,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:((isN(v.displayValue)&&!fvSus)?v.displayValue:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
  });
   /* ORAS 21/12: تصفير EPS والقيمة العادلة والدرجة — الخلط بين فترتين ممنوع (قرار أحمد 21 ديسمبر 2026). */
@@ -5788,7 +5788,7 @@ function zoneInfo(tk){try{const x=getRC()[tk];if(!x)return null;const b=x.band||
  return {side:'in',pct:0,lo:lo,hi:hi,D:D}}catch(e){return null}}
 function zoneLine(tk){const z=zoneInfo(tk);if(!z)return '';
  if(z.side==='in')return 'السعر داخل منطقة الدخول الآن';
- return 'السعر '+(z.side==='above'?'فوق':'تحت')+' منطقة الدخول بـ '+fmt(z.pct,2)+'% — المنطقة '+fmtP(z.lo)+'–'+fmtP(z.hi)+'، والدخول مش من السعر الحالي'}
+ return 'السعر '+(z.side==='above'?'فوق':'تحت')+' منطقة الدخول بـ '+fmt(z.pct,2)+'% — المنطقة '+fmtP(z.lo)+'–'+fmtP(z.hi)+'، المنطقة عامل توقيت وحجم، لا بوابة انتظار'}
 function _st(x){return x?'met':null}
 function evNear30(tk){const now=TODAY.getTime();return (EXTEV||[]).some(e=>{if(e[0]!==tk||!e[2]||!e[9]||!e[9].type)return false;const dd=(pd(e[2])-now)/864e5;return dd<=0&&dd>=-30&&['merger','capital_increase'].includes(e[9].type)})}
 function priorRun(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0),n=h.length;if(n<30)return null;
@@ -6214,31 +6214,13 @@ function dchipCls(w){const k=String(w||'');
  if(/^(مراجعة|معلق)/.test(k))return 'rev';
  if(/^احتفاظ/.test(k))return 'hold';
  return 'wait';}
-/* V195: نص مانع قصير زي المعتمد — نفس قالب الصف لكل الـ32، وكل سهم بسببه هو.
-   النص الكامل بيفضل في التوسيع، ومفيش رقم أو قرار بيتغيّر هنا. */
-function maneShort(r){
- let s=String(r||'').trim();if(!s)return '';
- if(/^كل شروط الدخول متحققة ما عدا حجم الدفعة/.test(s))return 'لا يوجد سيولة';
- if(/صافي الربح والتشغيلي في اتجاهين مختلفين/.test(s))return 'التعزيز ممنوع — مراجعة مفتوحة (صافي الربح والتشغيلي في اتجاهين مختلفين)';
- if(/بيانات غير متاحة/.test(s))return 'بيانات غير متاحة';
- if(/السعر فوق منطقة الدخول/.test(s))return 'السعر فوق منطقة الدخول';
- if(/الدرجة الكلية .*أقل من حد الشراء/.test(s))return 'الدرجة أقل من حد الشراء';
- if(/جودة السهم/.test(s))return 'جودة السهم ضعيفة';
- if(/العائد\/المخاطرة/.test(s))return 'العائد/المخاطرة ضعيف';
- if(/الكاش المتاح/.test(s))return 'لا يوجد سيولة';
- if(/حجم الدخول فوق الحد/.test(s))return 'حجم الدفعة فوق الحد';
- if(/تدهور مؤكد/.test(s))return 'تدهور مؤكد في الأرباح';
- s=s.replace(/^شرط غير متحقق:\s*/,'').replace(/^مؤهل للدخول بسبب:\s*/,'').replace(/^مفيش شراء\s*—\s*/,'');
- s=s.split(' · ')[0];
- if(s.length>56)s=s.slice(0,56).trim()+'…';
- return s;}
 function stRow(t){const s=ST[t],sg=signalOf(t),own=owned().includes(t),p=own?position(t):null;
  const _z=own?stopStatus(t):null,_brk=!!_z&&(_z.state==='confirmed'||_z.state==='blocked'||_z.state==='intraday');
  const w0=_brk?'مراجعة':(sg.sig=='معلق: راجع البيانات'?'معلق':decSix(t).t);
  const w=w0;
  const cls=dchipCls(w),R=decReasons(t),maneFull=R[0]||'';
- const mane=(/^(شراء|تعزيز)$/.test(w)&&/^مؤهل/.test(maneFull))?'':maneShort(maneFull);
- const more=(mane&&mane!==maneFull?[maneFull]:[]).concat(R.slice(1));
+ const mane=(/^(شراء|تعزيز)$/.test(w)&&/^مؤهل/.test(maneFull))?'':maneFull;
+ const more=R.slice(1);
  const chg=isN(s.chg)?s.chg:null;
  const pl=own&&p?p.pl:null,plp=own&&p?p.plPct:null;
  const plTxt=(pl==null)?'—':L((pl>0?'+':'')+fmt(pl,2)+' ('+(plp>0?'+':'')+fmt(plp,1)+'%)');
@@ -6439,7 +6421,7 @@ function decCard2(tk){
   genSub=short(R[1]||(/مراجعة|بيع|تقليل/.test(d.t)?R[0]:'لا شرط بيع متحقق'));
  }else{
   portSub=short((execAction(tk)||{}).act||R[0]);
-  genSub=(zi&&zi.side==='above')?'السعر فوق منطقة الدخول · الدخول ممنوع':(zi&&zi.side==='below')?'السعر تحت منطقة الدخول':short(R[0]);
+  genSub=(zi&&zi.side==='above')?'السعر فوق منطقة الدخول · المنطقة عامل توقيت وحجم، لا بوابة انتظار':(zi&&zi.side==='below')?'السعر تحت منطقة الدخول':short(R[0]);
  }
  const J=isN(x.J)?x.J:null,ec=entryConds(tk)||{},cm=ec.conds||[],met=cm.filter(c=>c.state==='met').length,n=cm.length;
  const conf=isN(sg&&sg.conf)?sg.conf:null;
