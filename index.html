@@ -4184,7 +4184,7 @@ function chartIg(tk,n){
  const halo=dark?'rgba(107,163,214,.30)':'rgba(31,74,111,.22)',core=dark?'#EEF1F5':cBrand,ring=dark?'#6BA3D6':'#FFFFFF';
  g+='<circle cx="'+X(li)+'" cy="'+cy+'" r="9" fill="'+halo+'"/>'
   +'<circle cx="'+X(li)+'" cy="'+cy+'" r="4.2" fill="'+core+'" stroke="'+ring+'" stroke-width="2"/>';
- return '<svg id="ch" data-pl="'+pl+'" data-pr="'+pr+'" viewBox="0 0 '+W+' '+H+'" width="100%" style="direction:ltr;touch-action:pan-y">'+g
+ return '<svg id="ch" data-pl="'+pl+'" data-pr="'+pr+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" width="100%" style="direction:ltr;touch-action:pan-y">'+g
   +'<line id="cx" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'" stroke="'+cSec+'" stroke-opacity=".45" visibility="hidden"/></svg>';
 }
 
