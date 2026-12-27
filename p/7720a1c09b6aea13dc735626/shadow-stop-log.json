@@ -157,6 +157,57 @@
      "data_ok": true
     }
    ]
+  },
+  {
+   "session": "2026-12-27",
+   "written_at": "2026-12-27T15:45:00+02:00",
+   "engine": "sw206",
+   "engine_commit": "0fa74dd",
+   "prices_asof": "2026-12-27",
+   "signals": [
+    {
+     "id": "CPCI|2026-12-27",
+     "tk": "CPCI",
+     "decision": "مؤهل للدخول",
+     "entry": 464.65,
+     "atr14": 15.4535,
+     "atr_pct": 3.33,
+     "noise_pct": 1.68,
+     "stop_current": 440.01,
+     "stop_current_pct": 5.3,
+     "stop_m15": 440.01,
+     "stop_m15_pct": 5.3,
+     "stop_b2": 433.7429,
+     "stop_b2_pct": 6.65,
+     "target": 536.6855,
+     "target_pct": 15.5,
+     "rr_current": 2.92,
+     "band_lo": 426.8097,
+     "band_hi": 446.6101,
+     "data_ok": true
+    },
+    {
+     "id": "SWDY|2026-12-27",
+     "tk": "SWDY",
+     "decision": "مؤهل للدخول",
+     "entry": 111,
+     "atr14": 3.3017,
+     "atr_pct": 2.97,
+     "noise_pct": 3.16,
+     "stop_current": 106.5,
+     "stop_current_pct": 4.05,
+     "stop_m15": 106.0475,
+     "stop_m15_pct": 4.46,
+     "stop_b2": 104.3966,
+     "stop_b2_pct": 5.95,
+     "target": 121.36,
+     "target_pct": 9.33,
+     "rr_current": 2.3,
+     "band_lo": 102.31,
+     "band_hi": 108.0975,
+     "data_ok": true
+    }
+   ]
   }
  ],
  "outcomes": []
