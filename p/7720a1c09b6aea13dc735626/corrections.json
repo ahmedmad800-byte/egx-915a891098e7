@@ -643,6 +643,33 @@
    "changed": "2026-12-24",
    "src": "mubasher all-stocks previousClose, confirmed by companyPrices/chartData closePrice for 2026-12-23",
    "reason": "the 15:15 read on 2026-12-23 recorded a close the vendor settled differently afterwards; official daily close is the endpoint value"
+  },
+  {
+   "date": "2026-12-24",
+   "tk": "MILS",
+   "field": "c",
+   "before": 125.01,
+   "after": 125.55,
+   "src": "Mubasher previousClose on the 2026-12-27 read (official close of the 2026-12-24 session)",
+   "reason": "إقفال 2026-12-24 كان مؤقتًا وقت البناء؛ previousClose الرسمي في جلسة 2026-12-27 أكد الرقم الصح."
+  },
+  {
+   "date": "2026-12-24",
+   "tk": "OLFI",
+   "field": "c",
+   "before": 18.9,
+   "after": 18.86,
+   "src": "Mubasher previousClose on the 2026-12-27 read (official close of the 2026-12-24 session)",
+   "reason": "إقفال 2026-12-24 كان مؤقتًا وقت البناء؛ previousClose الرسمي في جلسة 2026-12-27 أكد الرقم الصح."
+  },
+  {
+   "date": "2026-12-24",
+   "tk": "RACC",
+   "field": "c",
+   "before": 8.2,
+   "after": 8.19,
+   "src": "Mubasher previousClose on the 2026-12-27 read (official close of the 2026-12-24 session)",
+   "reason": "إقفال 2026-12-24 كان مؤقتًا وقت البناء؛ previousClose الرسمي في جلسة 2026-12-27 أكد الرقم الصح."
   }
  ]
 }
