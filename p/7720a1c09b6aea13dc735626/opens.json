@@ -4180,6 +4180,256 @@
     "src": "mubasher first print",
     "basis": "earliest execution"
    }
+  },
+  "2026-12-27": {
+   "ADIB": {
+    "o": 45.8,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "AMIA": {
+    "o": 14.2,
+    "trade_at": "10:01",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "AMOC": {
+    "o": 11.06,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "ARCC": {
+    "o": 55.43,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "BONY": {
+    "o": 3.97,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "CLHO": {
+    "o": 12.85,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "CPCI": {
+    "o": 467.5,
+    "trade_at": "10:01",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "EFID": {
+    "o": 22.14,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "EFIH": {
+    "o": 24.06,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "EGAL": {
+    "o": 277,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "ETEL": {
+    "o": 144.85,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "FAIT": {
+    "o": 47.55,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "ISPH": {
+    "o": 9.51,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "JUFO": {
+    "o": 20.25,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "LCSW": {
+    "o": 31.06,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "MCQE": {
+    "o": 165.45,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "MFPC": {
+    "o": 36.29,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "MILS": {
+    "o": 125.5,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "MPCI": {
+    "o": 303,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "MTIE": {
+    "o": 6.51,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "OLFI": {
+    "o": 19,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "ORAS": {
+    "o": 730.53,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "ORWE": {
+    "o": 23.27,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "PHDC": {
+    "o": 11.22,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "POUL": {
+    "o": 6.34,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "RACC": {
+    "o": 8.24,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "RMDA": {
+    "o": 4.94,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "SAUD": {
+    "o": 23.08,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "SWDY": {
+    "o": 111.5,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "TMGH": {
+    "o": 85.25,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   },
+   "VLMRA": {
+    "o": 24.3,
+    "trade_at": "10:00",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T11:09:16+02:00",
+    "src": "mubasher first print",
+    "basis": "earliest execution"
+   }
   }
  },
  "quarantine": {
