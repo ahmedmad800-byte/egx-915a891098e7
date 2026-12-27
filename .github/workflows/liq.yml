@@ -1,0 +1,37 @@
+name: liq
+on:
+  schedule:
+    - cron: '*/10 8-12 * * 0-4'
+  workflow_dispatch:
+concurrency:
+  group: liq
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: liq
+        if: always()
+        run: python3 tools/build_liq.py
+      - name: live
+        if: always()
+        run: python3 tools/build_live.py
+      - name: commit
+        if: always()
+        run: |
+          set -e
+          F1=p/7720a1c09b6aea13dc735626/liq.json
+          F2=p/7720a1c09b6aea13dc735626/live.json
+          if [ -z "$(git status --porcelain -- "$F1" "$F2")" ]; then echo "no change"; exit 0; fi
+          git config user.name "liq-bot"
+          git config user.email "liq-bot@users.noreply.github.com"
+          git add "$F1" "$F2"
+          git commit -m "liq+live: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
