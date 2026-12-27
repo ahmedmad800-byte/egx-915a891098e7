@@ -4429,6 +4429,14 @@
     "captured_at": "2026-12-27T11:09:16+02:00",
     "src": "mubasher first print",
     "basis": "earliest execution"
+   },
+   "CIRA": {
+    "o": 38.9,
+    "trade_at": "12:15",
+    "trade_at_precision": "minute",
+    "captured_at": "2026-12-27T15:52:00+02:00",
+    "src": "mubasher first print (timeAndSales ASC, earliest bar of 27/12)",
+    "basis": "earliest execution"
    }
   }
  },
