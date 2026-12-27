@@ -195,6 +195,9 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 .sh5logo .badge.lg{width:44px;height:44px;border-radius:12px}
 .sh5meta{text-align:right;font-size:12px;color:var(--dmut);line-height:1.6;margin-top:2px}
 .sh5meta b{color:var(--ink)}
+.sh5 .sh5n{color:var(--dmut)}
+.sh5 .d2chips{flex-wrap:nowrap}
+.sh5sep{display:inline-block;width:1px;height:12px;background:var(--border-subtle);vertical-align:-1px;margin:0 7px}
 .sh5 .sqw{margin-top:8px}
 .sh5 .sqf{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-card);color:var(--ink);font-size:14px;text-align:right}
 .rul5{position:relative;margin-top:18px}
@@ -386,6 +389,11 @@ html[data-theme=dark]{
 .d2c{background:transparent;border:1px solid var(--border-subtle);color:var(--text-secondary)}
 .d2c.own{color:var(--text-secondary);border-color:var(--border-subtle);background:transparent;font-weight:400}
 .ownp{color:var(--accent-gold-text);border-color:var(--accent-gold-ui);background:transparent}
+/* ألوان الشيبس المعتمدة (صورة صاحب التطبيق 27/12/2026، أخذت من الصورة نفسها): وسم «مملوك» = الذهبي، وشيبس القطاع = الحبر. */
+.sh5 .d2c{color:#3F4B5E;background:#DBDEE3;border-color:#DBDEE3}
+.sh5 .d2c.own{color:#8A6D3B;background:#FEEAC7;border-color:#FEEAC7}
+[data-theme="dark"] .sh5 .d2c{color:#D4E6F8;background:#2B3A4D;border-color:#2B3A4D}
+[data-theme="dark"] .sh5 .d2c.own{color:#EBD3A4;background:#423A2A;border-color:#423A2A}
 .d2pill{border:1px solid transparent}
 .d2pill.up{background:var(--status-pos-soft);color:var(--status-pos)}
 .d2pill.dn{background:var(--status-neg-soft);color:var(--status-neg)}
@@ -623,9 +631,10 @@ body{line-height:1.5}
 .dt0{font-size:20px}
 .dt1{font-size:20px}
 /* تبويبات السهم: حبة بيضاء للنشط كما الصورة، لا خط سفلي */
-.d2seg{margin:10px 14px 0}
+.d2seg{margin:10px 14px 0;overflow-x:auto;scrollbar-width:none}
+.d2seg::-webkit-scrollbar{display:none}
 .d2seg .seg{background:transparent;padding:0;gap:2px;justify-content:space-between;flex-wrap:nowrap}
-.d2seg .seg a{flex:0 0 auto;padding:5px 10px;white-space:nowrap;border-radius:99px;font-size:14px;color:var(--text-secondary);border:1px solid transparent;border-bottom:1px solid transparent}
+.d2seg .seg a{flex:0 0 auto;padding:5px 7px;white-space:nowrap;border-radius:99px;font-size:12px;color:var(--text-secondary);border:1px solid transparent;border-bottom:1px solid transparent}
 .d2seg .seg a.on{background:var(--bg-card);color:var(--brand-primary);font-weight:800;border:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 /* اسم السهم سطر واحد */
 .sh5n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
@@ -747,6 +756,61 @@ button.dsecbox{font:inherit;width:100%;cursor:pointer;border:0}
 .mktpage .mooddate{margin-inline-start:auto;text-align:left;white-space:nowrap}
 #thm{top:12px;left:14px;z-index:999;display:flex;align-items:center;justify-content:center;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-subtle);box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
 #thm svg{display:block}
+
+/* ===== بلوكات السيولة والتصنيف — القاعدة المعتمدة 27/12/2026 ===== */
+.lqm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.lqm .c{background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:8px 5px;text-align:center;min-width:0}
+.lqm .c span{display:block;font-size:12px;color:var(--mut);line-height:1.4}
+.lqm .c b{display:block;font-size:14px;font-weight:700;margin-top:2px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lqm .c i{display:block;font-size:12px;color:var(--mut);font-style:normal;line-height:1.4;margin-top:1px}
+.lqm.lqm2{grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr)}
+.lqm.lqm2 .c span{white-space:nowrap}
+.lqchip{display:inline-block;border-radius:8px;padding:1px 10px;font-size:12px;font-weight:700;line-height:1.8;white-space:nowrap;border:1px solid transparent;vertical-align:middle}
+.lqbig{background:var(--accent-gold-soft);color:var(--accent-gold-text);border-color:var(--accent-gold-ui)}
+.lqmid{background:var(--chold-bg);color:var(--chold-fg)}
+.lqnorm{background:var(--cwait-bg);color:var(--cwait-fg)}
+.lqlow{background:var(--crev-bg);color:var(--crev-fg)}
+.lqins{background:var(--crev-bg);color:var(--crev-fg);border-color:var(--crev-fg);border-style:dashed}
+.lqmut{background:var(--bg-elevated);color:var(--mut)}
+.lqbar{position:relative;height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:8px}
+.lqbar i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.lqbar u{position:absolute;top:0;bottom:0;width:1px;background:var(--border-subtle)}
+.lqkv{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:2px 10px;margin-top:6px;font-size:12px;line-height:1.75}
+.lqkv .k{color:var(--mut)}
+.lqkv .v{font-weight:700;text-align:left;overflow-wrap:anywhere}
+.lqnote{font-size:12px;color:var(--mut);line-height:1.7;margin-top:8px}
+.lqmore{background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;font-family:inherit;flex:none}
+.lqpress{display:flex;height:24px;border-radius:99px;overflow:hidden;background:var(--soft);margin-top:8px;direction:rtl}
+.lqpress i{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;font-style:normal;height:100%;white-space:nowrap}
+.lqband{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:12px;padding:9px 14px;margin-top:12px;font-size:13px;font-weight:700;line-height:1.5}
+.lqband .rl{display:flex;align-items:center;gap:6px}
+.lqband .rl i{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.lqband .rr{font-weight:600;font-size:12px;opacity:.9}
+.lqband.hi{background:rgba(22,140,90,.14);color:var(--g)}
+.lqband.mid{background:rgba(120,130,145,.16);color:var(--mut)}
+.lqband.lo{background:rgba(190,60,60,.14);color:var(--r)}
+.lqpress i{display:block;height:100%}
+.lqempty{border:1px dashed var(--border-subtle);border-radius:12px;padding:9px 10px;margin-top:8px;background:var(--bg-elevated)}
+.lqthin{flex:1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden;margin:0 8px;display:block}
+.lqthin i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.lqdu{background:var(--tg);color:var(--g)}
+.lqdd{background:var(--status-neg-soft);color:var(--r)}
+.lqdf{background:var(--bg-elevated);color:var(--mut)}
+.lqlog{margin-top:6px;overflow-x:auto}
+.lqlog table{width:100%;border-collapse:collapse;font-size:12px}
+.lqlog th{color:var(--mut);font-weight:400;text-align:right;padding:4px 3px;border-bottom:1px solid var(--line);white-space:nowrap}
+.lqlog td{padding:5px 3px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:700}
+.lqlog tr:last-child td{border-bottom:0}
+.lqlog td:first-child{color:var(--mut);font-weight:400}
+/* V208: ألوان البارات حسب معنى النسبة + أيقونات (i) للبلوكات */
+.lqbar i.lqhi,.lqthin i.lqhi{background:var(--g)}
+.lqbar i.lqmid,.lqthin i.lqmid{background:var(--am)}
+.lqbar i.lqlo,.lqthin i.lqlo{background:var(--r)}
+.lqinfo{display:none}
+.lqsub{font-size:12px;color:var(--mut);line-height:1.6;margin-top:3px}
+.mktpop .lqul{margin:2px 0 0;padding-inline-start:16px;font-size:12px;line-height:1.75;color:var(--text-secondary)}
+.mktpop .lqul li{margin-top:3px}
+.mktpop .lqul li:first-child{margin-top:0}
 </style></head><body>
 <div id="app"></div>
 <script src="data.js?v=36"></script>
@@ -6773,6 +6837,20 @@ function d3PerfRow(name,cur,prev,chg,goodUp){
  return `<div class="d3perf"><div class="d3ph"><span>${L(name)}</span><b style="color:${col}">${g==null?'—':L(pct(g*100,1))}</b></div>${d3bar(cur,prev,cls)}</div>`;
 }
 /* كارت الدرجة المالية: نفس fx.score و trendWord/trendWhy و fx.ttm.qChg. */
+/* بيانات السهم: نقل سطر البيانات من هيدر صفحة السهم لتبويب المالي والتقييم (قرار 27/12/2026) — نفس الأرقام، صفوف. */
+function shDataCard(tk){
+ const mc=mcapOf(tk),_st=ST[tk]||{};
+ const _fm=isN(_st.free_float_m)?_st.free_float_m:null,_fp=isN(_st.free_float_pct)?_st.free_float_pct:null;
+ const na='<span class="igmiss">'+L('— نقص بيانات')+'</span>';
+ const row=(k,v)=>`<div class="row" style="border:0;padding:3px 0"><div class="grow">${L(k)}</div><b>${v}</b></div>`;
+ if(!mc)return `<div class="card d3" id="shData"><div class="h"><span>${L('بيانات السهم')}</span></div>${row('القيمة السوقية',na)}${row('الأسهم الكلية',na)}${row('الأسهم الحرة',na)}</div>`;
+ const _cap=mc.cap>=1000?(L(fmt(mc.cap/1000,1))+' '+L('مليار')):(L(fmt(mc.cap,0))+' '+L('مليون'));
+ const _free=_fm!=null?('<b title="'+String((_st.free_float_src||'')+' · '+(_st.free_float_asof?DMY(_st.free_float_asof):'')).replace(/"/g,'')+'">'+L(fmt(_fm,2))+' '+L('مليون')+'</b>'+(_fp!=null?' ('+L(fmt(_fp,1)+'%')+')':'')):na;
+ return `<div class="card d3" id="shData"><div class="h"><span>${L('بيانات السهم')}</span>${mc.asof?'<span class="mut" style="font-size:12px">'+L('آخر تحديث')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(DMY(mc.asof))+'</bdi></span>':''}</div>
+ ${row('القيمة السوقية','<b>'+_cap+' '+L('ج.م')+'</b>')}
+ ${row('الأسهم الكلية','<b>'+L(fmt(mc.count,mc.count>=1000?0:2))+' '+L('مليون')+'</b>')}
+ ${row('الأسهم الحرة',_free)}</div>`;
+}
 function d3ScoreCard(tk,fx){
  if(!(fx&&fx.ok))return `<div class="card d3" id="finScore"><div class="h"><span>${L('الدرجة المالية')}</span></div><div class="mut">${L('الدرجة المالية غير متاحة — القوائم المالية مش مكتملة.')}</div></div>`;
  const qc=(fx.ttm&&isN(fx.ttm.qChg))?fx.ttm.qChg:null;
@@ -6959,19 +7037,16 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   if(h.cell)body+=L('وخلية EPS في الربع المنتهي')+' '+B(DMY(h.cell.period))+' '+L('بتدل على')+' '+B(fmt(h.cell.implied,1))+' '+L('مليون سهم (فرق')+' '+B(fmt(h.cell.ratio,0)+'x')+'). ';
   body+=L('لحد ما البيان يتقرأ، المكرر والقيمة العادلة موقوفين.');
   return `<div class="card" style="margin-top:12px;border:1px solid var(--am)"><div class="h"><span>${L('بيانات تحت التحقق')}</span><span class="chip" style="background:var(--am);color:#fff">${L('المكرر والقيمة العادلة موقوفين')}</span></div>
-  <div class="mut" style="font-size:12px;line-height:1.7">${body}</div></div>`})()}<div class="sh5"><div class="sh5top"><button type="button" class="sh5q" aria-label="ابحث عن سهم آخر" onclick="(function(){var w=document.getElementById('sqw');if(!w)return;w.classList.toggle('on');if(w.classList.contains('on')){var i=document.getElementById('sq');if(i)i.focus();}})()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg></button><div class="sh5price"><div class="sh5p">${L(fmt(price,2))}</div><span class="d2pill ${s.chg>=0?'up':'dn'}">${L(pct(s.chg,2))} ${s.chg>=0?'▲':'▼'}</span></div><div class="sh5name"><div class="sh5tk">${L(tk)}</div><div class="sh5n">${s.name}</div><div class="d2chips"><span class="d2c">${L(s.sector==='بنوك'?'بنك':s.sector)}</span>${p?'<span class="d2c own">مملوك</span>':''}</div></div><div class="sh5logo">${badge(tk)}</div></div><div id="sqw" class="sqw"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" class="sqf"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div>${(()=>{const mc=mcapOf(tk);if(!mc)return `<div class="sh5meta">${L('القيمة السوقية والأسهم الكلية والحرة')}: <b class="igmiss">${L('— نقص بيانات')}</b></div>`;
-  const _st=ST[tk]||{},_fm=isN(_st.free_float_m)?_st.free_float_m:null,_fp=isN(_st.free_float_pct)?_st.free_float_pct:null;
-  const _free=_fm!=null?('<b title="'+String((_st.free_float_src||'')+' · '+(_st.free_float_asof?DMY(_st.free_float_asof):'')).replace(/"/g,'')+'">'+L(fmt(_fm,2))+' '+L('مليون')+'</b>'+(_fp!=null?' ('+L(fmt(_fp,1)+'%')+')':'')):('<b class="igmiss">'+L('— نقص بيانات')+'</b>');
-  const _cap=mc.cap>=1000?(L(fmt(mc.cap/1000,1))+' '+L('مليار')):(L(fmt(mc.cap,0))+' '+L('مليون'));
-  return `<div class="sh5meta">${L('القيمة السوقية')} <b>${_cap}</b></div><div class="sh5meta">${L('الأسهم الكلية')} <b>${L(fmt(mc.count,mc.count>=1000?0:2))} ${L('مليون')}</b> · ${L('الأسهم الحرة')} ${_free}</div>`})()}</div>`;
- const head=ncard+(tab=='overview'?'':rulerCard2(tk))+'<div class="d2seg">'+seg([['overview','القرار'],['finval','المالي والتقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),(tab=='fin'||tab=='val')?'finval':tab)+'</div>';
+  <div class="mut" style="font-size:12px;line-height:1.7">${body}</div></div>`})()}<div class="sh5"><div class="sh5top"><button type="button" class="sh5q" aria-label="ابحث عن سهم آخر" onclick="(function(){var w=document.getElementById('sqw');if(!w)return;w.classList.toggle('on');if(w.classList.contains('on')){var i=document.getElementById('sq');if(i)i.focus();}})()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg></button><div class="sh5price"><div class="sh5p">${L(fmt(price,2))}</div><span class="d2pill ${s.chg>=0?'up':'dn'}">${L(pct(s.chg,2))} ${s.chg>=0?'▲':'▼'}</span></div><div class="sh5name"><div class="sh5tk">${L(tk)}</div><div class="sh5n">${s.name}</div><div class="d2chips"><span class="d2c">${L(s.sector==='بنوك'?'بنك':s.sector)}</span>${p?'<span class="d2c own">مملوك</span>':''}</div></div><div class="sh5logo">${badge(tk)}</div></div><div id="sqw" class="sqw"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" class="sqf"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div></div>`;
+ const head=ncard+(tab=='overview'?'':rulerCard2(tk))+'<div class="d2seg">'+seg([['overview','القرار'],['liq','سيولة السهم'],['finval','المالي والتقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),(tab=='fin'||tab=='val')?'finval':tab)+'</div>';
 
  const rc0=getRC()[tk]||{},_fm=window.__FINMEM=window.__FINMEM||{};let fx=rc0.fin;
  // الكارت بيظهر لما بياناته تبقى جاهزة بس، وبعد كده مينفعش يختفي لو إعادة رسم جات في لحظة بيانات ناقصة
  if(fx&&fx.ok&&fx.ttm&&fx.ttm.rg!=null&&fx.ttm.ng!=null)_fm[tk]=fx;else fx=_fm[tk]||null;
  if((tab=='fin'||tab=='val')&&!window.__FVSPLIT)tab='finval';
+ if(tab=='liq'){return head+liqCard(tk)+tabs('an')}
  if(tab=='finval'){ /* مرحلة 3: نفس الأرقام بترتيب التصميم المعتمد، ومفيش حساب جديد. */
-  return head+d3ScoreCard(tk,fx)+d3PerfCard(tk)+d3RatiosCard(tk)+d3MultCard(tk)+d3DivCard(tk)+
+  return head+shDataCard(tk)+d3ScoreCard(tk,fx)+d3PerfCard(tk)+d3RatiosCard(tk)+d3MultCard(tk)+d3DivCard(tk)+
    ((typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])?`<div class="card d3"><div class="h"><span>${L('بيانات تحت التحقق')}</span></div><div class="mut">${L(DATABLOCK[tk])}</div></div>`:'')+
    tabs('an');}
  if(tab=='fin'||tab=='val'||tab=='tech'||tab=='ev'){}else tab='overview';
@@ -6991,7 +7066,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   <div class="card"><div class="h">المكررات والمقارنة</div><div class="grid2"><div class="box"><span class="mut">مكرر السهم</span><b>${L(fmt(pe,1)+'x')}</b>${(()=>{const _e=_em;if(!_e||_e.na||_e.v==null)return '<div class="mut" style="font-size:12px;line-height:1.4">'+L('الأساس: غير معروف — المكرر مش محسوب')+'</div>';
    const bw=(_e.numBasis==='unknown')?L('البسط: الأساس غير معروف'):(_e.numBasis==='derived'?L('البسط مشتق — مش مطبوع'):L('البسط مطبوع'));
    const sw=(_e.numScope==='parent_attributable')?L('منسوب للوالدة'):L('نطاق البسط غير معروف');
-   return '<div class="mut" style="font-size:12px;line-height:1.4">'+L('12 شهر حتى')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(DMY(_e.to))+'</bdi>'+(_e.stale?(' · '+L('نافذة متأخرة')):'')+'<br>'+bw+' · '+sw+'</div>'})()}${(()=>{const mc=mcapOf(tk);return mc?('<div class="mut" style="font-size:12px;line-height:1.4">'+L(fmt(mc.count,2))+' '+L('مليون سهم')+' · <bdi dir="ltr" style="unicode-bidi:isolate">'+L(DMY(mc.asof))+'</bdi></div>'):''})()}</div><div class="box"><span class="mut">مكرر القطاع (${s.sector})</span><b>${L(fmt(s.spe,1)+'x')}</b>${((S.sectPEd||{})[s.sector])?'<span class="mut" style="display:block">بتاريخ '+L((S.sectPEd||{})[s.sector])+'</span>':''}</div></div><div class="mut" style="margin-top:6px">${pe<s.spe?'السهم أرخص من قطاعه':'السهم أغلى من قطاعه'}. قد يجتمع «أرخص من قطاعه» مع «السعر فوق القيمة العادلة» لأن النموذج يراعي نمو الشركة وجودتها لا متوسط القطاع وحده.</div><div class="mut">المقارنة مع مكرر السهم تاريخيًا: لا مكرر تاريخي مسجل بعد، فلا نعرض رقمًا.</div></div>${tabs('an')}`}
+   return '<div class="mut" style="font-size:12px;line-height:1.4">'+L('12 شهر حتى')+' <bdi dir="ltr" style="unicode-bidi:isolate">'+L(DMY(_e.to))+'</bdi>'+(_e.stale?(' · '+L('نافذة متأخرة')):'')+'<br>'+bw+' · '+sw+'</div>'})()}</div><div class="box"><span class="mut">مكرر القطاع (${s.sector})</span><b>${L(fmt(s.spe,1)+'x')}</b>${((S.sectPEd||{})[s.sector])?'<span class="mut" style="display:block">بتاريخ '+L((S.sectPEd||{})[s.sector])+'</span>':''}</div></div><div class="mut" style="margin-top:6px">${pe<s.spe?'السهم أرخص من قطاعه':'السهم أغلى من قطاعه'}. قد يجتمع «أرخص من قطاعه» مع «السعر فوق القيمة العادلة» لأن النموذج يراعي نمو الشركة وجودتها لا متوسط القطاع وحده.</div><div class="mut">المقارنة مع مكرر السهم تاريخيًا: لا مكرر تاريخي مسجل بعد، فلا نعرض رقمًا.</div></div>${tabs('an')}`}
  if(tab=='tech'){return d3Tech(head,tk);}
  /* tab ev */
  {const M=fundM(tk),ri=[],bk=M.items.find(i=>i.k=='car'),gv=k=>{const i=M.items.find(z=>z.k==k);return i&&i.latest&&FNUM(i.latest.v)?i.latest.v:null};
@@ -8169,8 +8244,336 @@ function mktWhyToggle(btn){
  top=Math.max(12,Math.min(top,vh-ph-12));
  pop.style.left=left+'px';pop.style.top=top+'px';
 }
+/* أيقونة (i) لبلوكات السيولة — بتفتح نفس بوب-أب شروط السوق */
+function lqInfoBtn(id,label){return `<button type="button" class="ibtn" aria-label="${L(label)}" data-pop="${id}" onclick="lqInfoToggle(this)">i</button>`}
+function lqInfoPanel(id,title,items){return `<div id="${id}" class="lqinfo"><div class="pt"><span>${L(title)}</span><button type="button" class="px" aria-label="إغلاق">×</button></div><ul class="lqul">${items.filter(x=>!!x).map(x=>`<li>${L(x)}</li>`).join('')}</ul></div>`}
+function lqInfoToggle(btn){
+ const old=document.getElementById('mktPop');const was=!!old;
+ document.querySelectorAll('#mktPop,#mktPopBack').forEach(e=>e.remove());
+ if(was||!btn)return;
+ const src=document.getElementById(btn.getAttribute('data-pop'));if(!src)return;
+ const back=document.createElement('div');back.id='mktPopBack';back.className='mktpopback';
+ back.onclick=()=>lqInfoToggle(null);
+ const pop=document.createElement('div');pop.id='mktPop';pop.className='mktpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',btn.getAttribute('aria-label')||'');
+ pop.innerHTML=src.innerHTML;
+ const x=pop.querySelector('.px');if(x)x.onclick=()=>lqInfoToggle(null);
+ document.body.appendChild(back);document.body.appendChild(pop);
+ const r=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
+ let left=r.left+r.width/2-pw/2;
+ if(r.left<vw/3)left=r.left;
+ if(r.right>vw*2/3)left=r.right-pw;
+ left=Math.max(12,Math.min(left,vw-pw-12));
+ let top=r.bottom+8;
+ if(top+ph>vh-12)top=r.top-ph-8;
+ top=Math.max(12,Math.min(top,vh-ph-12));
+ pop.style.left=left+'px';pop.style.top=top+'px';
+}
 
-function marketPage(){
+/* ===================== السيولة والتصنيف — القاعدة المعتمدة 27/12/2026 =====================
+   الأساس: B = وسيط قيمة التداول اليومية لآخر 20 جلسة مكتملة ÷ 270 ج/دقيقة. جلسة اليوم مستثناة من الأساس.
+   التصنيف: ضخمة ≥ 3B · كبيرة من 1.5B لأقل من 3B · عادية < 1.5B.
+   حراسات: أول 30 دقيقة وآخر 15 دقيقة من الجلسة مفيش تصنيف · B < 2,500 ج/دقيقة ⇒ «سيولة ضعيفة» ·
+   أقل من 20 جلسة مخزنة ⇒ «بيانات غير كافية» بعدد الجلسات.
+   المصدر: p/7720.../liq.json المولّد بـ tools/build_liq.py من مباشر (turnover اليومي الفعلي).
+   كل الحساب في المولّد؛ الشاشة بتعرض بس — مفيش رقم بيتحسب في المتصفح. */
+window.LIQ=null;
+async function loadLiq(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/liq.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const ch=JSON.stringify(j)!==JSON.stringify(window.LIQ);window.LIQ=j;if(ch){try{route()}catch(e){}}}catch(e){_ldFail('liq')}}
+function liqDoc(){return (window.LIQ&&window.LIQ.s)?window.LIQ:null}
+function liqAt(){const D=liqDoc(),t=String((D&&D.asof)||'');return t.slice(11,16)||'—'}
+function liqDate(){const D=liqDoc(),t=String((D&&D.asofSess)||'');return t?DMY(t):'—'}
+function liqOld(){const D=liqDoc();return !!(D&&D.asofSess&&D.asofSess!==iso(TODAY))}
+function liqMoney(v){if(!isN(v))return '—';const a=Math.abs(v);if(a>=1e9)return fmt(v/1e9,2)+' مليار';if(a>=1e6)return fmt(v/1e6,1)+' مليون';if(a>=1e3)return fmt(v/1e3,0)+' ألف';return fmt(v,0)}
+function liqInt(v){return isN(v)?fmt(v,0):'—'}
+function liqPx(v){return (isN(v)&&v>0)?fmt(v,2):'—'}
+const LQWORD={big:'ضخمة',mid:'كبيرة',norm:'عادية',low:'سيولة ضعيفة',ins:'بيانات غير كافية',g30:'مفيش تصنيف — أول 30 دقيقة',g15:'مفيش تصنيف — آخر 15 دقيقة',none:'مفيش تداول في الجلسة',nodata:'مفيش ملف سيولة'};
+const LQTONE={big:'lqbig',mid:'lqmid',norm:'lqnorm',low:'lqlow',ins:'lqins'};
+function liqCls(tk){const D=liqDoc();if(!D)return{k:'nodata',r:null};const r=(D.s||{})[tk];if(!r)return{k:'nodata',r:null};
+ if(r.ins)return{k:'ins',r:r};
+ const g=(D.mkt||{}).guard;
+ if(g==='first30')return{k:'g30',r:r};
+ if(g==='last15')return{k:'g15',r:r};
+ if(r.tier==='low')return{k:'low',r:r};
+ if(!r.t)return{k:'none',r:r};
+ const M=(r.tas&&r.tas.min)||null, b0=isN(r.b)?r.b:null;
+ if(M&&M.length&&b0>0){let mx=0;M.forEach(q=>{if(isN(q[3])&&q[3]>mx)mx=q[3]});const mul=mx/b0;
+  return {k:mul>=3?'big':mul>=1.5?'mid':'norm', r:r, mx:mx, mul:mul}}
+ if(!isN(r.x))return{k:'low',r:r};
+ if(r.x>=3)return{k:'big',r:r};
+ if(r.x>=1.5)return{k:'mid',r:r};
+ return{k:'norm',r:r}}
+function liqClock(){const D=liqDoc(),lg=(D&&D.mkt&&isN(D.mkt.minLag))?D.mkt.minLag:15;return `<div style="text-align:left;flex:none"><span class="dacc">${L('آخر قراءة '+liqAt())}</span><div class="dl">${L('متأخر '+lg+' دقيقة')}${liqOld()?' · '+L('قديم '+liqDate()):''}</div></div>`}
+/* ---- بلوك 1: ميتر سيولة السوق ---- */
+function mkLiqCard(){
+ const D=liqDoc();
+ if(!D)return `<div class="dcard" id="liqMkt"><div class="drow top"><div class="dh">${L('سيولة السوق')}</div></div><div class="dl" style="margin-top:6px">${L('ملف السيولة مش محمّل — الأرقام مش معروضة بدل ما تتعرض ناقصة.')}</div></div>`;
+ const m=D.mkt||{},R=D.rule||{},dm=R.dayMin||270;
+ const rate=(isN(m.val)&&m.mins>0)?(m.val/m.mins):null, base=isN(m.med20)?(m.med20/dm):null;
+ const x=(rate!=null&&base)?(rate/base):null;
+ const word=x==null?'—':(x>=1.2?'عالية':x>=0.8?'عادية':'ضعيفة');
+ const tone=x==null?'lqmut':(x>=1.2?'lqbig':x>=0.8?'lqnorm':'lqlow');
+ const w=x!=null?Math.max(2,Math.min(100,x/2*100)):0;
+ const cells=`<div class="lqm">
+  <div class="c"><span>${L('قيمة الجلسة')}</span><b>${L(liqMoney(m.val))}</b><i>${L('جنيه')}</i></div>
+  <div class="c"><span>${L('الحجم')}</span><b>${L(liqInt(m.vol))}</b><i>${L('سهم')}</i></div>
+  <div class="c"><span>${L('عدد الصفقات')}</span><b>${(isN(m.trN)&&m.trN>0)?L(liqInt(m.tr)):'—'}</b><i>${(isN(m.trN)&&m.trN>0)?(m.trN>=m.names?L('صفقة'):L('لـ'+m.trN+' من '+m.names+' سهم')):L('مش منشور')}</i></div>
+ </div>`;
+ const trNote=(isN(m.trN)&&m.trN>0)?((m.trN>=m.names)?'':L('عدد الصفقات = مجموع '+m.trN+' سهماً من '+m.names+' — المصدر بينشر الرقم لهم بس، فمش إجمالي السوق.')):L('عدد الصفقات مش منشور في الجلسة.');
+ const bar=`<div class="lqbar"><i style="width:${w.toFixed(1)}%"></i><u style="left:50%"></u></div>`;
+ const scale=`<div class="drow" style="font-size:12px;margin-top:4px"><span class="dl">0</span><span class="dl">${L('وسيط 20 جلسة')}</span><span class="dl">${L('2× الوسيط')}</span></div>`;
+ return `<div class="dcard" id="liqMkt">
+  <div class="drow top" style="flex-wrap:wrap;row-gap:4px"><div class="dh" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0">${L('سيولة السوق')}<span class="lqchip ${tone}">${L(word)}</span></div>${liqClock()}</div>
+  ${cells}${bar}${scale}
+  <div class="lqkv">
+   <div class="k">${L('معدل الدقيقة (الجلسة حتى '+liqAt()+')')}</div><div class="v">${rate!=null?L(liqMoney(rate)+' ج'):'—'}</div>
+   <div class="k">${L('وسيط 20 جلسة ÷ '+dm+' ج/دقيقة')}</div><div class="v">${base!=null?L(liqMoney(base)+' ج'):'—'}</div>
+   <div class="k">${L('المضاعف')}</div><div class="v">${x!=null?L(fmt(x,2)+'×'):'—'}</div>
+   <div class="k">${L('متوسط 5 أيام')}</div><div class="v">${L(liqMoney(m.avg5))}</div>
+   <div class="k">${L('وسيط 20 جلسة (قيمة يومية)')}</div><div class="v">${L(liqMoney(m.med20))}</div>
+  </div>
+  <div class="lqnote">${L('الحكم: '+word+' — عتباته: 1.2× الوسيط أو أكتر عالية · من 0.8 لأقل من 1.2 عادية · أقل من 0.8 ضعيفة.')}</div>
+  <div class="lqnote">${L((isN(m.over500)?m.over500:'—')+' من '+(isN(m.names)?m.names:'—')+' سهم قيمة تداولهم في الجلسة فوق 500 ألف جنيه.')}</div>
+  <div class="lqnote">${L('الأساس: قيمة التداول اليومية الفعلية (turnover) من مباشر لآخر 20 جلسة مكتملة (حتى '+DMY(D.lastCompleted)+') — جلسة اليوم مستثناة.')}</div>
+  <div class="lqnote">${trNote}</div>
+ </div>`}
+/* ---- كروت السيولة — الشكل المعتمد في الصور (27/12/2026) ---- */
+function liqMoveCls(v,b){if(!isN(v)||!isN(b)||b<=0)return null;const m=v/b;return m>=3?'big':m>=1.5?'mid':'norm'}
+function lqPct(a,b){return (isN(a)&&isN(b)&&b>0)?(a/b*100):null}
+function lqTone(pct){return !isN(pct)?'':(pct>=120?'lqhi':(pct>=80?'lqmid':'lqlo'))}
+function lqBar(pct){
+ const w=isN(pct)?Math.max(1.5,Math.min(100,pct/2)):0;
+ return `<div class="lqbar"><i class="${lqTone(pct)}" style="width:${w.toFixed(1)}%"></i><u style="left:50%"></u></div>
+  <div class="drow" style="font-size:12px;margin-top:4px"><span class="dl">0</span><span class="dl">${L('المتوسط = 100%')}</span><span class="dl">200%</span></div>`}
+function lqThin(label,pct){
+ /* النسبة أول السطر، بعدها الشريط، بعدها اسم المتوسط ورقمه — كل النسب على أساس متوسط 5 أيام */
+ const w=isN(pct)?Math.max(1.5,Math.min(100,pct/2)):0;
+ return `<div class="drow" style="margin-top:9px;align-items:center"><b style="font-size:12px;font-weight:700;flex:none;min-width:38px">${isN(pct)?L(fmt(pct,0)+'%'):'—'}</b><span class="lqthin"><i class="${lqTone(pct)}" style="width:${w.toFixed(1)}%"></i></span><span class="dl" style="font-size:12px;flex:none">${L(label)}</span></div>`}
+function lqVerdict(pct,low){
+ /* الحكم على أساس 1.2× و0.8× من وسيط 20 جلسة (القاعدة المعتمدة) — مش على متوسط 5 أيام */
+ let cls='lo',word='سيولة ضعيفة',sub='أقل من المعتاد';
+ if(!low&&isN(pct)){
+  if(pct>=120){cls='hi';word='سيولة عالية';sub='أعلى من المعتاد'}
+  else if(pct>=80){cls='mid';word='سيولة عادية';sub='حول المعتاد'}
+ }else if(!low){cls='mid';word='سيولة غير معروفة';sub=''}
+ return `<div class="lqband ${cls}"><span class="rl"><i></i>${L(word)}</span><span class="rr">${L(sub)}</span></div>`}
+const LQDIR={u:['صاعد','lqdu'],d:['هابط','lqdd'],f:['ثابت','lqdf']};
+/* ---- تبويب «سيولة السهم»: خمس كروت بالترتيب المعتمد ---- */
+function liqCard(tk){
+ const D=liqDoc();
+ if(!D)return `<div class="dcard" id="liqStock"><div class="drow top"><div class="dh">${L('سيولة السهم')}</div>${liqClock()}</div><div class="dl" style="margin-top:6px">${L('ملف السيولة مش محمّل — الأرقام مش معروضة بدل ما تتعرض ناقصة.')}</div></div>`;
+ const c=liqCls(tk), r=c.r, R=D.rule||{}, dm=R.dayMin||270, n=R.n||20;
+ if(!r)return `<div class="dcard" id="liqStock"><div class="drow top"><div class="dh">${L('سيولة السهم')}</div>${liqClock()}</div><div class="dl" style="margin-top:6px">${L('السهم مش في ملف السيولة — مفيش أساس ولا تصنيف.')}</div></div>`;
+ const t=r.t||null, b=isN(r.b)?r.b:null, m20=isN(r.m20)?r.m20:null;
+ const M=(r.tas&&r.tas.min&&r.tas.min.length)?r.tas.min:null;
+ const rate=(t&&D.mkt&&D.mkt.mins>0)?(t.v/D.mkt.mins):null;
+ const big=(isN(rate)&&isN(b)&&b>0)?(rate/b*100):(isN(r.x)?r.x*100:null);
+ const big5=(t&&isN(t.v))?lqPct(t.v,r.a5):null;
+ const low=(r.tier==='low'||(isN(b)&&b<R.floor));
+ /* 1) كارت سيولة السهم */
+ const c1=`<div class="dcard">
+  <div class="drow top" style="flex-wrap:wrap;row-gap:4px"><div class="dh" style="display:flex;align-items:center;gap:6px;min-width:0">${L('سيولة السهم')}${lqInfoBtn('lqStockInfo','شرح سيولة السهم')}</div>${liqClock()}</div>
+  ${t?`<div class="lqm">
+   <div class="c"><span>${L('قيمة التداول')}</span><b>${L(liqMoney(t.v))}</b><i>${L('جنيه')}</i></div>
+   <div class="c"><span>${L('حجم التداول')}</span><b>${L(liqInt(t.q))}</b><i>${L('سهم')}</i></div>
+   <div class="c"><span>${L('الصفقات')}</span><b>${(isN(t.tr)&&t.tr>0)?L(liqInt(t.tr)):'—'}</b><i>${(isN(t.tr)&&t.tr>0)?L('صفقة'+(t.trt?(' · '+t.trt):'')):L('مش منشور')}</i></div>
+  </div>`:`<div class="lqempty"><div class="dl">${L('السهم ماتداولش في الجلسة دي — مفيش قيمة ولا حجم.')}</div></div>`}
+  <div class="drow" style="margin-top:12px;align-items:baseline"><span class="dl" style="font-size:12px">${L('مقابل متوسط 5 أيام'+(isN(r.a5)?(' ('+liqMoney(r.a5)+')'):''))}</span><b style="font-size:26px;line-height:1.2">${isN(big5)?L(fmt(big5,0)+'%'):'—'}</b></div>
+  ${lqBar(big5)}
+  ${lqThin('متوسط 20 يوم'+(isN(m20)?(' ('+liqMoney(m20)+')'):''),(t&&isN(t.v))?lqPct(t.v,m20):null)}
+  ${lqThin('متوسط 60 يوم'+(isN(r.m60)?(' ('+liqMoney(r.m60)+')'):''),(t&&isN(t.v))?lqPct(t.v,r.m60):null)}
+  ${lqVerdict(big5,low)}
+  ${lqInfoPanel('lqStockInfo','شرح سيولة السهم',[
+   'النسب = قيمة الجلسة ÷ المتوسط اللي جنبها.',
+   'الحكم (الشريط الملوّن) على نفس النسبة المعروضة: 120% أو أكتر عالية · من 80% لأقل من 120% عادية · أقل من 80% ضعيفة.'+(r.n<n?(' · B محسوب على '+r.n+' جلسة من '+n):''),
+   'البارات: 120% أو أكتر أخضر · من 80% لأقل من 120% برتقالي · أقل من 80% أحمر.',
+   'الأساس: قيمة التداول اليومية الفعلية (turnover) من مباشر لآخر الجلسات المكتملة حتى '+DMY(D.lastCompleted)+'.'
+  ])}
+ </div>`;
+ /* 2) كارت أفضل طلب/عرض */
+ const bb=t?t.bb:null, ba=t?t.ba:null, ok=(isN(bb)&&bb>0&&isN(ba)&&ba>0);
+ const c2=`<div class="dcard">
+  <div class="drow top" style="flex-wrap:wrap;row-gap:4px"><div class="dh">${L('أفضل طلب وأفضل عرض')}</div>${liqClock()}</div>
+  ${ok?`<div class="lqm" style="margin-top:12px">
+   <div class="c"><span>${L('أفضل طلب')}</span><b style="color:var(--g)">${L(liqPx(bb))}</b></div>
+   <div class="c"><span>${L('السبريد')}</span><b>${L(fmt(ba-bb,2))}</b><i>${L('جنيه · '+fmt((ba-bb)/bb*100,2)+'%')}</i></div>
+   <div class="c"><span>${L('أفضل عرض')}</span><b style="color:var(--r)">${L(liqPx(ba))}</b></div>
+  </div>
+  ${t.bt?`<div class="lqnote">${L('آخر قيمة متاحة الساعة '+t.bt+' — المصدر بيقطع السعرين لبعض الأسهم في بعض القراءات.')}</div>`:''}`
+  :`<div class="lqempty"><div class="dl">${L('أفضل طلب/عرض مش منشور من المصدر لهذا السهم في الجلسة — مفيش عمق طلبات ولا كمية.')}</div></div>`}
+ </div>`;
+ /* 3) كارت سجل الدقائق */
+ const T3=M?lqTable(`<th>${L('الوقت')}</th><th>${L('السعر')}</th><th>${L('الكمية')}</th><th>${L('القيمة')}</th><th>${L('الاتجاه')}</th>`,M.slice().reverse().map(m=>{const dd=LQDIR[m[4]]||LQDIR.f;return `<tr><td>${L(m[0])}</td><td>${L(fmt(m[1],2))}</td><td>${L(liqInt(m[2]))}</td><td>${L(liqMoney(m[3]))}</td><td><span class="lqchip ${dd[1]}" style="padding:0 7px">${L(dd[0])}</span></td></tr>`})):null;
+ const c3=`<div class="dcard">
+  <div class="drow top" style="flex-wrap:wrap;row-gap:4px"><div class="dh" style="display:flex;align-items:center;gap:6px;min-width:0">${L('سجل الدقائق')}${lqInfoBtn('lqMinInfoS','شرح سجل الدقائق')}</div><span style="flex:1"></span>${M?T3.btn:''}</div>
+  ${M?`<div class="lqsub">${L('آخر '+M.length+' '+lqPl(M.length)+' · آخر دقيقة متاحة '+M[M.length-1][0])}</div>`:''}
+  ${M?T3.html:`<div class="lqempty"><div class="dl">${L('مفيش صفوف دقايق للسهم في الجلسة دي (ماتداولش أو البيانات اتأخرت).')}</div></div>`}
+  ${(()=>{if(!M)return '';const up=M.filter(r=>r[4]==='u').reduce((a,r)=>a+(r[3]||0),0),dn=M.filter(r=>r[4]==='d').reduce((a,r)=>a+(r[3]||0),0),tt=up+dn;
+   if(!(tt>0))return '';
+   return `<div class="drow" style="margin-top:12px"><div class="dh" style="font-size:12px;display:flex;align-items:center;gap:6px">${L('طلبات مقابل عروض (آخر '+M.length+' دقايق)')}${lqInfoBtn('lqReqInfoS','شرح طلبات مقابل عروض')}</div><span class="dpill m">${L('تقديري')}</span></div>
+  <div class="lqpress"><i style="width:${(dn/tt*100).toFixed(1)}%;background:var(--r)">${L(fmt(dn/tt*100,0)+'%')}</i><i style="width:${(up/tt*100).toFixed(1)}%;background:var(--g)">${L(fmt(up/tt*100,0)+'%')}</i></div>
+  <div class="drow" style="font-size:12px;margin-top:8px"><b class="r">${L('عروض '+fmt(dn/tt*100,0)+'%')} · ${L(liqMoney(dn)+' ج')}</b><b class="g">${L('طلبات '+fmt(up/tt*100,0)+'%')} · ${L(liqMoney(up)+' ج')}</b></div>
+  ${lqInfoPanel('lqReqInfoS','طلبات مقابل عروض',[
+   'التقدير من اتجاه السهم في نفس الدقايق (قيمة الدقايق الصاعدة = طلبات، الهابطة = عروض)، لأن المصدر مابيديش تقسيم شراء/بيع لكل دقيقة.',
+   'التقسيم الحقيقي على مستوى الجلسة موجود في كارت «ضغط الشراء مقابل البيع» تحت.',
+   (()=>{const fv=M.filter(r=>r[4]==='f').reduce((a,r)=>a+(r[3]||0),0),tv=M.reduce((a,r)=>a+(r[3]||0),0);
+    return fv>0?('الدقايق الثابتة المستبعدة: '+liqMoney(fv)+' ج من إجمالي '+liqMoney(tv)+' في الـ'+M.length+' دقايق.'):''})()
+  ])}`})()}
+  ${lqInfoPanel('lqMinInfoS','سجل الدقائق',[
+   'كل سطر = دقيقة واحدة مجمّعة للسهم، مش صفقة مفردة.',
+   'القيمة بالجنيه.',
+   'الوقت بتوقيت القاهرة.'
+  ])}
+ </div>`;
+ /* 4) كارت تصنيف الحركات */
+ const T4=M?lqTable(`<th>${L('الوقت')}</th><th>${L('السعر')}</th><th>${L('القيمة')}</th><th>${L('التصنيف')}</th>`,M.slice().reverse().map(m=>{const cl=liqMoveCls(m[3],b);return `<tr><td>${L(m[0])}</td><td>${L(fmt(m[1],2))}</td><td>${L(liqMoney(m[3]))}</td><td><span class="lqchip ${LQTONE[cl]||'lqmut'}" style="padding:0 7px">${L(LQWORD[cl]||'—')}</span></td></tr>`})):null;
+ let bigN=0,bigV=0;
+ if(M){M.forEach(m=>{const cl=liqMoveCls(m[3],b);if(cl==='big'){bigN++;bigV+=(m[3]||0)}})}
+ const c4=`<div class="dcard">
+  <div class="drow top" style="flex-wrap:wrap;row-gap:4px"><div class="dh" style="display:flex;align-items:center;gap:6px;min-width:0">${L('تصنيف الحركات')}${lqInfoBtn('lqClsInfoS','شرح تصنيف الحركات')}</div><span style="flex:1"></span>${M?T4.btn:''}</div>
+  ${M?`<div class="lqsub">${L('آخر '+M.length+' '+lqPl(M.length)+' · آخر دقيقة متاحة '+M[M.length-1][0])}</div>`:''}
+  ${M?`<div class="lqm" style="margin-top:12px">
+   <div class="c"><span>${L('حركات ضخمة')}</span><b>${L(fmt(bigN,0))}</b><i>${L('حركة')}</i></div>
+   <div class="c" style="grid-column:span 2"><span>${L('إجمالي قيمتها')}</span><b>${L(liqMoney(bigV))}</b><i>${L('جنيه')}</i></div>
+  </div>
+  ${T4.html}`
+  :`<div class="lqempty"><div class="dl">${L('مفيش حركات في الجلسة دي — مفيش تصنيف.')}</div></div>`}
+  ${(()=>{const aa=(r.tas&&r.tas.all&&r.tas.all.n>0)?r.tas.all:null;
+   if(!M&&!aa)return '';
+   const tot=aa?aa.n:M.length,nb=aa?aa.big:bigN,no=tot-nb;
+   if(!(tot>0))return '';
+   return `<div class="lqpress" style="margin-top:12px"><i style="width:${(no/tot*100).toFixed(1)}%;background:var(--soft);color:var(--mut)">${L(fmt(no/tot*100,0)+'%')}</i><i style="width:${(nb/tot*100).toFixed(1)}%;background:var(--accent-gold-ui);color:#fff">${L(fmt(nb/tot*100,0)+'%')}</i></div>
+  <div class="drow" style="font-size:12px;margin-top:8px"><b style="color:var(--accent-gold-text)">${L('ضخمة '+fmt(nb/tot*100,0)+'%')} · ${L(fmt(nb,0)+' '+lqPl(nb))}</b><b class="dl">${L('عادية '+fmt(no/tot*100,0)+'%')} · ${L(fmt(no,0)+' '+lqPl(no))}</b></div>`})()}
+  ${lqInfoPanel('lqClsInfoS','تصنيف الحركات',[
+   'ضخمة ≥ 3× · كبيرة 1.5× من وسيط الدقيقة (B = '+(b!=null?liqMoney(b):'—')+' ج/دقيقة) — تقديري، تجميع بالدقيقة مش صفقة.',
+   '«ضخمة» = قيمة غير معتادة، مش شراء ولا مؤسسات.'
+  ])}
+ </div>`;
+ /* 5) كارت ضغط الشراء/البيع */
+ let c5='';
+ const tas=r.tas||null, up=tas?tas.up:null, dn=tas?tas.dn:null;
+ if(isN(up)&&isN(dn)&&(up+dn)>0){const tot=up+dn,bp=up/tot*100;
+  c5=`<div class="dcard"><div class="drow"><div class="dh" style="display:flex;align-items:center;gap:6px;min-width:0">${L('ضغط الشراء مقابل البيع')}${lqInfoBtn('lqPressInfoS','شرح ضغط الشراء مقابل البيع')}</div><span class="dpill m">${L('تقديري')}</span></div>
+   <div class="lqpress" style="margin-top:12px"><i style="width:${bp.toFixed(1)}%;background:var(--g)">${L(fmt(bp,0)+'%')}</i><i style="width:${(100-bp).toFixed(1)}%;background:var(--r)">${L(fmt(100-bp,0)+'%')}</i></div>
+   <div class="drow" style="font-size:12px;margin-top:8px"><b class="g">${L('شراء '+fmt(bp,0)+'%')} · ${L(liqMoney(up)+' ج')}</b><b class="r">${L('بيع '+fmt(100-bp,0)+'%')} · ${L(liqMoney(dn)+' ج')}</b></div>
+   ${lqInfoPanel('lqPressInfoS','ضغط الشراء مقابل البيع',[
+    'تقديري من اتجاه السعر في سجل الدقائق: الدقايق اللي قفلت أعلى من اللي قبلها تتجمع شراء، واللي قفلت أقل تتجمع بيع.',
+    'آخر 15 دقيقة · حتى '+liqAt()+'.'
+   ])}
+  </div>`}
+ else c5=`<div class="dcard"><div class="drow"><div class="dh">${L('ضغط الشراء مقابل البيع')}</div><span class="dpill m">${L('غير متاح')}</span></div><div class="dl" style="margin-top:6px">${L('مفيش سجل دقايق للسهم في الجلسة، فمفيش اتجاه سعر يتقاس عليه.')}</div></div>`;
+ return c1+c2+c3+c4+c5}
+/* ---- كارت سيولة السوق (تبويب «سيولة السوق») ---- */
+function mkLiqCard(){
+ const D=liqDoc();
+ if(!D)return `<div class="dcard" id="liqMkt"><div class="drow top"><div class="dh">${L('سيولة السوق')}</div></div><div class="dl" style="margin-top:6px">${L('ملف السيولة مش محمّل — الأرقام مش معروضة بدل ما تتعرض ناقصة.')}</div></div>`;
+ const m=D.mkt||{},R=D.rule||{},dm=R.dayMin||270;
+ const rate=(isN(m.val)&&m.mins>0)?(m.val/m.mins):null, base=isN(m.med20)?(m.med20/dm):null;
+ const big=(isN(rate)&&isN(base)&&base>0)?(rate/base*100):null;
+ /* كل نسبة = قيمة الجلسة ÷ المتوسط اللي جنبها (زي المرجع) */
+ const big5=lqPct(m.val,m.avg5);
+ const p20=lqPct(m.val,m.med20), p60=lqPct(m.val,m.avg60);
+ const trFull=(isN(m.trN)&&m.trN>=m.names);
+ return `<div class="dcard" id="liqMkt">
+  <div class="drow top" style="flex-wrap:wrap;row-gap:4px"><div class="dh" style="display:flex;align-items:center;gap:6px;min-width:0">${L('سيولة السوق')}${lqInfoBtn('lqMktInfo','شرح سيولة السوق')}</div>${liqClock()}</div>
+  <div class="lqm">
+   <div class="c"><span>${L('قيمة التداول')}</span><b>${L(liqMoney(m.val))}</b><i>${L('جنيه')}</i></div>
+   <div class="c"><span>${L('حجم التداول')}</span><b>${L(liqInt(m.vol))}</b><i>${L('سهم')}</i></div>
+   <div class="c"><span>${L('الصفقات')}</span><b>${(isN(m.trN)&&m.trN>0)?L(liqInt(m.tr)):'—'}</b><i>${(isN(m.trN)&&m.trN>0)?L(trFull?'صفقة':('لـ'+m.trN+' من '+m.names+' سهم')):L('مش منشور')}</i></div>
+  </div>
+  <div class="drow" style="margin-top:12px;align-items:baseline"><span class="dl" style="font-size:12px">${L('مقابل متوسط 5 أيام'+(isN(m.avg5)?(' ('+liqMoney(m.avg5)+')'):''))}</span><b style="font-size:26px;line-height:1.2">${isN(big5)?L(fmt(big5,0)+'%'):'—'}</b></div>
+  ${lqBar(big5)}
+  ${lqThin('متوسط 20 يوم'+(isN(m.med20)?(' ('+liqMoney(m.med20)+')'):''),p20)}
+  ${lqThin('متوسط 60 يوم'+(isN(m.avg60)?(' ('+liqMoney(m.avg60)+')'):''),p60)}
+  ${lqVerdict(big5,false)}
+  ${lqInfoPanel('lqMktInfo','شرح سيولة السوق',[
+   'النسب = قيمة الجلسة ÷ المتوسط اللي جنبها.',
+   'الحكم (الشريط الملوّن) على نفس النسبة المعروضة: 120% أو أكتر عالية · من 80% لأقل من 120% عادية · أقل من 80% ضعيفة.',
+   'البارات: 120% أو أكتر أخضر · من 80% لأقل من 120% برتقالي · أقل من 80% أحمر.',
+   'عدد الصفقات مجموع '+fmt(m.trN||0,0)+' سهماً من '+fmt(m.names||0,0)+(trFull?'':(L(' — المصدر بينشر الرقم لهم بس')+'.')),
+   'الأساس: قيمة التداول اليومية الفعلية (turnover) من مباشر لآخر 20 جلسة مكتملة (حتى '+DMY(D.lastCompleted)+') — جلسة اليوم مستثناة.'
+  ])}
+ </div>`}
+/* ---- بلوكين السوق: سجل الدقائق وتصنيف الحركات (تجميع السوق لكل دقيقة) ---- */
+/* جدول بيعرض 3 صفوف وبيفتح الباقي بزر «المزيد» في نفس المكان */
+function lqPl(n){return (n>=3&&n<=10)?'حركات':'حركة'}
+function lqTable(ths,rows){
+ const vis=rows.slice(0,3).join('');
+ const rest=rows.slice(3).map(r=>r.replace('<tr>','<tr class="lqx" hidden>')).join('');
+ const btn=rows.length>3?`<button type="button" class="lqmore" onclick="lqMore(this)">${L('المزيد ⌄')}</button>`:'';
+ return {btn:btn, html:`<div class="lqlog" style="margin-top:10px"><table><tr>${ths}</tr>${vis}${rest}</table></div>`}}
+function lqMore(b){const c=b.closest('.dcard');if(!c)return;const h=c.querySelectorAll('.lqx');if(!h.length)return;const open=h[0].hidden;h.forEach(r=>r.hidden=!open);b.textContent=open?L('أقل ⌃'):L('المزيد ⌄')}
+function LQMC(v){return !isN(v)?null:(v>=500000?'big':v>=100000?'mid':'norm')}
+function mkLiqMinute(){
+ const D=liqDoc();if(!D)return '';
+ const m=D.mkt||{},S=m.min;
+ if(!S||!S.length)return `<div class="dcard"><div class="drow top"><div class="dh">${L('سجل الدقائق')}</div></div><div class="lqempty"><div class="dl">${L('مفيش سجل دقايق للسوق في القراءة دي.')}</div></div></div>`;
+ const rows=S.slice().reverse().map(r=>{const dd=LQDIR[r[3]]||LQDIR.f;return `<tr><td>${L(r[0])}</td><td>${L(liqInt(r[1]))}</td><td>${L(liqMoney(r[2]))}</td><td><span class="lqchip ${dd[1]}" style="padding:0 7px">${L(dd[0])}</span></td></tr>`});
+ const T=lqTable(`<th>${L('الوقت')}</th><th>${L('الكمية')}</th><th>${L('القيمة')}</th><th>${L('الاتجاه')}</th>`,rows);
+ return `<div class="dcard">
+  <div class="drow top" style="flex-wrap:wrap;row-gap:4px"><div class="dh" style="display:flex;align-items:center;gap:6px;min-width:0">${L('سجل الدقائق')}${lqInfoBtn('lqMinInfo','شرح سجل الدقائق')}</div><span style="flex:1"></span>${T.btn}</div>
+  <div class="lqsub">${L('آخر '+S.length+' '+lqPl(S.length)+' · آخر دقيقة متاحة '+(m.minAt||liqAt()))}</div>
+  ${T.html}
+  ${(()=>{const up=S.filter(r=>r[3]==='u').reduce((a,r)=>a+(r[2]||0),0),dn=S.filter(r=>r[3]==='d').reduce((a,r)=>a+(r[2]||0),0),tt=up+dn;
+   if(!(tt>0))return '';
+   return `<div class="drow" style="margin-top:12px"><div class="dh" style="font-size:12px;display:flex;align-items:center;gap:6px">${L('طلبات مقابل عروض (آخر '+S.length+' دقايق)')}${lqInfoBtn('lqReqInfo','شرح طلبات مقابل عروض')}</div><span class="dpill m">${L('تقديري')}</span></div>
+  <div class="lqpress"><i style="width:${(dn/tt*100).toFixed(1)}%;background:var(--r)">${L(fmt(dn/tt*100,0)+'%')}</i><i style="width:${(up/tt*100).toFixed(1)}%;background:var(--g)">${L(fmt(up/tt*100,0)+'%')}</i></div>
+  <div class="drow" style="font-size:12px;margin-top:8px"><b class="r">${L('عروض '+fmt(dn/tt*100,0)+'%')} · ${L(liqMoney(dn)+' ج')}</b><b class="g">${L('طلبات '+fmt(up/tt*100,0)+'%')} · ${L(liqMoney(up)+' ج')}</b></div>
+  ${lqInfoPanel('lqReqInfo','طلبات مقابل عروض',[
+   'التقدير من اتجاه السوق في نفس الدقايق (قيمة الدقايق الصاعدة = طلبات، الهابطة = عروض)، لأن المصدر مابيديش تقسيم شراء/بيع لكل دقيقة.',
+   'التقسيم الحقيقي على مستوى الجلسة موجود في كارت «ضغط الشراء مقابل البيع» تحت.',
+   (()=>{const fv=S.filter(r=>r[3]==='f').reduce((a,r)=>a+(r[2]||0),0),tv=S.reduce((a,r)=>a+(r[2]||0),0);
+    return fv>0?('الدقايق الثابتة المستبعدة: '+liqMoney(fv)+' ج من إجمالي '+liqMoney(tv)+' في الـ'+S.length+' دقايق.'):''})()
+  ])}`})()}
+  ${lqInfoPanel('lqMinInfo','سجل الدقائق',[
+   'كل سطر = دقيقة واحدة مجمّعة على كل السوق، مش صفقة مفردة.',
+   'اتجاه الدقيقة = الأغلب بالقيمة بين الأسهم اللي ارتفعت واللي نزلت في نفس الدقيقة.',
+   'القيمة بالجنيه.',
+   'التغطية: '+fmt(m.minN||0,0)+' سهم من '+fmt(m.minTot||0,0)+' · إجمالي قيمة الدقايق '+liqMoney(m.minVal||0)+' ج.'
+  ])}
+ </div>`}
+function mkLiqClass(){
+ const D=liqDoc();if(!D)return '';
+ const m=D.mkt||{},S=m.min;
+ if(!S||!S.length)return '';
+ const avgMin=(isN(m.val)&&m.mins>0)?(m.val/m.mins):null;
+ const CL=v=>(!isN(v)||!isN(avgMin)||avgMin<=0)?null:((v/avgMin)>=2?'big':((v/avgMin)>=1.2?'mid':'norm'));
+ const big=S.filter(r=>CL(r[2])==='big'),bigV=big.reduce((a,r)=>a+(r[2]||0),0);
+ const rows=S.slice().reverse().map(r=>{const cl=CL(r[2]);return `<tr><td>${L(r[0])}</td><td>${L(liqMoney(r[2]))}</td><td><span class="lqchip ${LQTONE[cl]||'lqmut'}" style="padding:0 7px">${L(LQWORD[cl]||'—')}</span></td></tr>`});
+ const T=lqTable(`<th>${L('الوقت')}</th><th>${L('القيمة')}</th><th>${L('التصنيف')}</th>`,rows);
+ return `<div class="dcard">
+  <div class="drow top" style="flex-wrap:wrap;row-gap:4px"><div class="dh" style="display:flex;align-items:center;gap:6px;min-width:0">${L('تصنيف الحركات')}${lqInfoBtn('lqClsInfo','شرح تصنيف الحركات')}</div><span style="flex:1"></span>${T.btn}</div>
+  <div class="lqsub">${L('آخر '+S.length+' '+lqPl(S.length)+' · آخر دقيقة متاحة '+(m.minAt||liqAt()))}</div>
+  <div class="lqm lqm2" style="margin-top:12px">
+   <div class="c"><span>${L('حركات ضخمة (آخر '+S.length+')')}</span><b>${L(fmt(big.length,0))}</b><i>${L('حركة')}</i></div>
+   <div class="c"><span>${L('إجمالي قيمتها')}</span><b>${L(liqMoney(bigV))}</b><i>${L('جنيه')}</i></div>
+  </div>
+  ${T.html}
+  ${(()=>{const ca=(m.clsAll&&m.clsAll.n>0)?m.clsAll:null,tot=ca?ca.n:S.length,nb=ca?ca.big:big.length,no=tot-nb;
+   if(!(tot>0))return '';
+   return `<div class="lqpress" style="margin-top:12px"><i style="width:${(no/tot*100).toFixed(1)}%;background:var(--soft);color:var(--mut)">${L(fmt(no/tot*100,0)+'%')}</i><i style="width:${(nb/tot*100).toFixed(1)}%;background:var(--accent-gold-ui);color:#fff">${L(fmt(nb/tot*100,0)+'%')}</i></div>
+  <div class="drow" style="font-size:12px;margin-top:8px"><b style="color:var(--accent-gold-text)">${L('ضخمة '+fmt(nb/tot*100,0)+'%')} · ${L(fmt(nb,0)+' '+lqPl(nb))}</b><b class="dl">${L('عادية '+fmt(no/tot*100,0)+'%')} · ${L(fmt(no,0)+' '+lqPl(no))}</b></div>`})()}
+  ${lqInfoPanel('lqClsInfo','تصنيف الحركات',[
+   'ضخمة ≥ 2× · كبيرة 1.2–2× · عادية أقل من 1.2× من متوسط الدقيقة في الجلسة'+(isN(avgMin)?(' ('+liqMoney(avgMin)+' ج/دقيقة)'):'')+'.',
+   'القيمة بالجنيه، والتصنيف على مستوى الحركة (تجميع الدقيقة) مش أمر المتداول.',
+   'التصنيف هنا نسبة لمتوسط الدقيقة في السوق — تصنيف السهم في تبويب «سيولة السهم» على أساس وسيط الدقيقة للسهم (3× و1.5×).'
+  ])}
+ </div>`}
+/* ضغط السوق: من تقسيم المصدر الفعلي (cashIn/cashOut) لأن سجل الدقايق متجاب لأسهم التطبيق بس */
+function mkLiqPress(){
+ const D=liqDoc();if(!D)return '';
+ const m=D.mkt||{}, ci=m.ci, co=m.co;
+ if(!(isN(ci)&&isN(co)&&(ci+co)>0))return `<div class="dcard"><div class="drow"><div class="dh" style="font-size:12px">${L('ضغط الشراء مقابل البيع')}</div><span class="dpill m">${L('غير متاح')}</span></div></div>`;
+ const tot=ci+co,bp=ci/tot*100;
+ return `<div class="dcard"><div class="drow"><div class="dh" style="display:flex;align-items:center;gap:6px;min-width:0">${L('ضغط الشراء مقابل البيع')}${lqInfoBtn('lqPressInfo','شرح ضغط الشراء مقابل البيع')}</div><span class="dacc">${L('من تقسيم المصدر')}</span></div>
+  <div class="lqpress" style="margin-top:10px"><i style="width:${bp.toFixed(1)}%;background:var(--g)">${L(fmt(bp,0)+'%')}</i><i style="width:${(100-bp).toFixed(1)}%;background:var(--r)">${L(fmt(100-bp,0)+'%')}</i></div>
+  <div class="drow" style="font-size:12px;margin-top:8px"><span class="g">${L('شراء '+fmt(bp,0)+'%')} · ${L(liqMoney(ci))}</span><span class="r">${L('بيع '+fmt(100-bp,0)+'%')} · ${L(liqMoney(co))}</span></div>
+  ${lqInfoPanel('lqPressInfo','ضغط الشراء مقابل البيع',[
+   'شراء/بيع فعلي من المصدر (cashIn/cashOut) — مش تقدير من اتجاه السعر.',
+   'سجل الدقايق متجاب لأسهم التطبيق الـ32 بس.',
+   'التغطية: '+fmt(m.ciN||0,0)+' سهماً من '+fmt(m.names||0,0)+' — قيمتهم '+liqMoney((m.ci||0)+(m.co||0))+' من '+liqMoney(m.val)+' قيمة الجلسة. الباقي المصدر مش بينشر لهم تقسيم الشراء/البيع.'
+  ])}
+ </div>`}
+
+function marketPage(subtab){
  if(typeof EGXD==='undefined'||!EGXD)return '';
  const S0=mkSessionLine(),D=S0.D,m=S0.m,w=S0.w,col=S0.col,up=S0.up,fl=S0.fl,dn=S0.dn,sess=S0.sess;
  const md=moodCalc();
@@ -8222,11 +8625,14 @@ function marketPage(){
   if(!n)return '';
   return `<div class="dcard seccard"><div class="dsec">${L('الأكثر صعوداً / الأكثر هبوطاً')}</div><div class="dsecgrid">${cells}</div></div>`})();
  const mktHead=`<div class="mktop"><div class="mktname">${L('السوق')}</div><div class="mktdate">${L(mktToday)}</div><div class="mktstate"><span class="mktdot${mktOpen?' on':''}"></span>${L(mktOpen?'السوق مفتوح':'السوق مغلق')}</div></div>`;
- const condBlock=`<div class="mktcond"><div class="drow"><span class="mkttitle">${L('السوق')} <b style="color:${col}">${L(w)}</b></span><span class="condleft"><button type="button" class="ibtn" aria-label="شرح الشروط الستة" onclick="mktWhyToggle(this)">i</button><span class="dpill m">${L(String(m.tot))} ${L('من 6 شروط')}</span></span></div>`+dPill+why+`</div>`;
+ const condBlock=`<div class="mktcond"><div class="drow"><span class="mkttitle">${L('السوق')} <b style="color:${col}">${L(w)}</b></span><span class="condleft"><span class="dpill m">${L(String(m.tot))} ${L('من 6 شروط')}</span><button type="button" class="ibtn" aria-label="شرح الشروط الستة" onclick="mktWhyToggle(this)">i</button></span></div>`+dPill+why+`</div>`;
  const mergedIdx=idxRow.replace(/<\/div>$/,'')+condBlock+`</div>`;
+ const _strip=seg([['overview','نظرة عامة','#/market/overview'],['liq','سيولة السوق','#/market/liq']],subtab==='liq'?'liq':'overview');
+ if(subtab==='liq')return `<div class="mktpage">`+mktHead+mergedIdx+_strip+mkLiqCard()+mkLiqMinute()+mkLiqClass()+mkLiqPress()+tabs('market');
  return `<div class="mktpage">`
   +mktHead
   +mergedIdx
+  +_strip
   +bw
   +`<div class="dcard hl"><div class="besttitle">${L('أفضل فرصة')}</div>`
   +opp
@@ -8337,9 +8743,9 @@ function syncCard(){
 function route(){if(!window.DGATE_OK){try{$('#app').innerHTML=dgateSplash()}catch(e){}return}
  applyIdxH();applyInp();syncST();try{revSigTick()}catch(e){}const h=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);let html;const [a,b,c,d]=h;window.__focus=d||'';
  const _rk=location.hash,_same=_rk===window.__routeKey,_prevY=window.scrollY||0;window.__routeKey=_rk;
- if(a=='market'||!a||a=='home')html=marketPage();else if(a=='portfolio')html=Portfolio(b||'overview');else if(a=='stocks')html=Stocks('',b,c);else if(a=='stock')html=Analysis(b,c||'overview');else if(a=='more')html=More(b,c);else html=Home(a=='home'?b:'');
+ if(a=='market'||!a||a=='home')html=marketPage(b);else if(a=='portfolio')html=Portfolio(b||'overview');else if(a=='stocks')html=Stocks('',b,c);else if(a=='stock')html=Analysis(b,c||'overview');else if(a=='more')html=More(b,c);else html=Home(a=='home'?b:'');
  try{document.body.classList.toggle('wide',a=='stocks')}catch(e){}
- $('#app').innerHTML=html;try{if(window.DGATE_MISS&&window.DGATE_MISS.length)$('#app').insertAdjacentHTML('afterbegin',dgateNote());try{var _iw=idxWarnCheck();if(_iw)$('#app').insertAdjacentHTML('afterbegin',idxNote(_iw))}catch(e){}}catch(e){}wire(a,b,c);try{wireDateEcho()}catch(e){}try{themeBtn()}catch(e){}
+ $('#app').innerHTML=html;try{if(window.DGATE_MISS&&window.DGATE_MISS.length)$('#app').insertAdjacentHTML('afterbegin',dgateNote());}catch(e){}wire(a,b,c);try{wireDateEcho()}catch(e){}try{themeBtn()}catch(e){}
  // التمركز: هدف معلن من رابط (زي بنود المراجعة) يتقدّم، وإلا إعادة رسم نفس الصفحة بتحافظ على المكان، والصفحة الجديدة بتبدأ من فوق
  const _tgt=window.__openTarget;window.__openTarget=null;
  if(_tgt){requestAnimationFrame(()=>{const el=document.getElementById(_tgt);if(!el)return;const dt=el.closest('details');if(dt)dt.open=true;requestAnimationFrame(()=>{try{el.scrollIntoView({block:'start'})}catch(e){}})})}
@@ -8495,7 +8901,7 @@ async function loadFinSplit(){try{const u=(EGXD.split&&EGXD.split.fin)||'';if(!u
 const _pfs=window.FINRDY?Promise.resolve():loadFinSplit();
 async function loadPrices(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/prices.json',{cache:'no-store'});if(!r.ok)throw new Error('prices HTTP '+r.status);const j=await r.json(),ds=Object.keys(j.days||{}).sort();if(!ds.length)throw new Error('prices فاضي');let ch=0;for(const d of ds){const x=j.days[d];Object.entries(x.s||{}).forEach(([t,v])=>{if(!v||!(v.c>0))return;const a=(S.hist[t]=S.hist[t]||[]);const o=a.find(q=>q.d==d);const co=!(v.h>0);if(o&&o.c==v.c&&(co?(o.co||!(o.h==o.c&&o.l==o.c&&!o.v)):o.h==v.h))return;const row=co?{d,c:v.c,h:null,l:null,v:null,co:1}:{d,c:v.c,h:v.h,l:v.l>0?v.l:v.c,v:v.v||0};S.hist[t]=a.filter(q=>q.d!=d).concat([row]).sort((p,q)=>p.d<q.d?-1:1);ch++});Object.entries(x.i||{}).forEach(([k,c])=>{if(!(c>0))return;S.idxH=S.idxH||{};S.idxH[k]=S.idxH[k]||{};if(S.idxH[k][d]!=c){S.idxH[k][d]=c;ch++}})}if(ch){save();applyHist();applyIdxH();try{readyCommit()}catch(e){}route()}}catch(e){throw e}}
 async function loadLive(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/live.json',{cache:'no-store'});let n=null;if(r.ok){const j=await r.json();const d=String(j.asof||'').slice(0,10),m={};Object.entries(j.s||{}).forEach(([k,v])=>{const p=v&&typeof v=='object'?v.p:v;if(p>0)m[k]=+p});const ok=d==iso(TODAY)&&Object.keys(m).length&&!Object.values(S.hist).some(a=>a.length&&a[a.length-1].d>=d);if(ok)n={d,t:j.asof,s:m}}const ch=JSON.stringify(n)!=JSON.stringify(LIVE);LIVE=n;liveBadge();if(ch){applyHist();try{readyCommit()}catch(e){}route()}}catch(e){_ldFail('live')}}
-const _pp=loadPrices(),_pl=_pp.then(loadLive),_pf=loadFund(),_po=loadOpens(),_pbt=loadBT(),_pmk=loadMkt();
+const _pp=loadPrices(),_pl=_pp.then(loadLive),_pf=loadFund(),_po=loadOpens(),_pbt=loadBT(),_pmk=loadMkt(),_pli=loadLiq();
 // تاريخ 2019 (802 كيلو) مش لازم للشاشة الأولى: بيتحمّل بعد ما بيانات الشاشة تخلص عشان ما يزاحمش على الشبكة
 const _pec=loadEvtCal(),_pev=loadEvents(),_prt=loadRates(),_pdv=loadDivs(),_pld=loadLadder(),_prg=loadRange();
 Promise.all([_pl,_pf,_po]).then(()=>{loadH19();setTimeout(()=>{logSignals();if(/#\/more\/signals/.test(location.hash))route()},500)});
@@ -8510,7 +8916,7 @@ Promise.allSettled([_pl,_pf,_po,_pbt,_pmk,_pec,_pev,_prt,_pdv,_pld,_prg,_pfs]).t
  try{LASTSIG=stateSig()}catch(e){}
  try{syncPull().then(()=>{setTimeout(()=>{window.__BOOT=0},800)}).catch(()=>{window.__BOOT=0})}catch(e){window.__BOOT=0}   /* مزامنة المحفظة: سحب صامت، مابيمنعش الفتح */
  setTimeout(()=>{window.__BOOT=0},5000);   /* سقف: لو المزامنة اتعلقت لأي سبب، الإقلاع بيخلص لوحده */
-});setInterval(loadEvents,3600000);setInterval(loadLive,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
+});setInterval(loadEvents,3600000);setInterval(loadLive,300000);setInterval(loadLiq,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadLive();loadLiq()}});
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.addEventListener('controllerchange',function(){try{if(sessionStorage.getItem('egx_sw196'))return;sessionStorage.setItem('egx_sw196','1')}catch(e){}location.reload()});navigator.serviceWorker.register('sw.js').then(function(r){return r.update()}).catch(()=>{})}
 </script></body></html>
