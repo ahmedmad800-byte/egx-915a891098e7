@@ -4,7 +4,7 @@
    ٣) كل رد GET (منها ~5.5 ميجا JSON بيانات) كان بيتخزن في كاش النسخة، فكل ترقية بتمسحه ويتنزّل تاني.
       بقى ليه كاش بيانات مستقل مش بيتمسح مع النسخة. الترتيب لسه: الشبكة الأول (طزاجة البيانات زي ما هي).
    النتيجة المقاسة/المحسوبة لكل ترقية: توفير 1,189,074 + 516,456 = 1,705,530 بايت فك (≈665 ك.ب على السلك). */
-const V='207',P='egx-real-',C=P+V,D='egxdata-1',FILES=['./index.html','./manifest.json','./icon.png'];
+const V='208',P='egx-real-',C=P+V,D='egxdata-1',FILES=['./index.html','./manifest.json','./icon.png'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
  const rs=await Promise.all(FILES.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(!r.ok)throw new Error('precache '+u+' '+r.status);return r})));
  const c=await caches.open(C);
@@ -15,6 +15,11 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
  /* ملف مزامنة المحفظة مايتخزنش في الـsw: لازم يروح للشبكة على طول، عشان الفشل يبان فشل والمحلي يفضل زي ما هو. */
  if(q.url.indexOf('/portfolio.json')>=0)return;
+ const fresh=/\/(prices|live|liq|opens)\.json/.test(q.url);
+ const swr=!fresh&&q.url.indexOf('/p/')>=0&&q.url.indexOf('.json')>=0;
+ if(swr){e.respondWith((async()=>{const c=await caches.open(D);const hit=await c.match(q);
+   const net=fetch(q).then(r=>{if(r&&r.ok)c.put(q,r.clone());return r}).catch(()=>null);
+   e.waitUntil(net);if(hit)return hit;const r=await net;if(r)return r;throw new Error('offline')})());return}
  e.respondWith((async()=>{try{const r=await fetch(q);if(r&&r.ok){try{const c=await caches.open(D);c.put(q,r.clone())}catch(_){}return r}
   const c=(await caches.match(q,{cacheName:D}))||(await caches.match(q));return c||r}catch(_){
   const c=(await caches.match(q,{cacheName:D}))||(await caches.match(q));if(c)return c;
