@@ -6827,26 +6827,12 @@ function fvFit(){
     let fs=parseFloat(getComputedStyle(names[0]).fontSize)||12,n=0;
     while(!noOverlap()&&fs>9&&n<8){fs-=0.5;names.forEach(x=>x.style.fontSize=fs+'px');n++}
    }
-   /* 2) لو الأرقام نفسها لسه بتتصادم: صفّين — بلوك فوق وبلوك تحته، وكل رقم في منتصف علامته أفقياً بالظبط */
-   let tiers=1,step=0;
-   if(!noOverlap()){
-    const rr=rs();
-    step=Math.ceil(Math.max(...rr.map(r=>r.height)))+3;
-    const tier=blks.map(()=>0);
-    for(let i=1;i<blks.length;i++){
-      const now=rs();let t=0;
-      for(let j=0;j<i;j++)if(tier[j]===0&&coll(now[i],now[j])){t=1;break}
-      tier[i]=t;if(t>0)blks[i].style.top=(step*t)+'px';
-      tiers=Math.max(tiers,t+1);
-    }
-   }
    if(!inside()){
     blks.forEach(b=>{const r=b.getBoundingClientRect(),c=(r.left+r.right)/2;
      const avail=Math.max(38,2*Math.min(c-cr.left,cr.right-c)-8);
      const nm=b.querySelector('i');if(nm){nm.style.whiteSpace='normal';nm.style.maxWidth=avail+'px'}});
    }
-   const hh=Math.max(...blks.map(b=>b.getBoundingClientRect().height));
-   row.style.height=Math.ceil(hh+step*(tiers-1))+2+'px';
+   row.style.height=Math.ceil(Math.max(...blks.map(b=>b.getBoundingClientRect().height)))+2+'px';
   });
  }catch(e){}
 }
@@ -6870,11 +6856,24 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const lo=rg?rg[0]:fv,hi=rg?rg[1]:fv;
  /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
     النطاق بهامش 7% من عرضه، فلو السعر برة النطاق المؤشر بيفضل جوه البار والتسميات بعيدة عن الطرف. مفيش أي تغيير في الأرقام. */
+ /* المقياس: النطاق (أقل..أعلى) لازم ياخد 35% من عرض البار على الأقل. لو السعر بعيد لدرجة إنه بيخنق
+    العلامات في مساحة ضيقة، محور البار بيبقى النطاق نفسه +7% هامش، والسعر بيتثبّت عند طرف البار
+    (رقمه فوق النقطة زي ما هو). كده العلامات التلاتة بتاخد مساحة كافية وأرقامها تفضل على سطر واحد. */
+ const _W=Math.abs(hi-lo)||0,_D=pr<lo?(lo-pr):(pr>hi?(pr-hi):0);
  const coreLo=Math.min(lo,hi,pr),coreHi=Math.max(lo,hi,pr);
  const _sp0=(coreHi-coreLo)||(Math.abs(coreHi)*0.02||1),_pad=_sp0*0.07;
- const sLo=coreLo-_pad,sHi=coreHi+_pad,sp=(sHi-sLo)||1;
+ /* الحصة المطلوبة للنطاق بتتحسب من أقرب علامتين لبعض: لازم بينهم مسافة تكفي رقم كامل (~20% من عرض البار). */
+ const _vals=[lo,hi].concat(fv!=null?[fv]:[]).filter(isN);
+ let _minPair=Infinity;
+ for(let _i=0;_i<_vals.length;_i++)for(let _j=_i+1;_j<_vals.length;_j++){const _d=Math.abs(_vals[_i]-_vals[_j]);if(_d>1e-9&&_d<_minPair)_minPair=_d}
+ const _need=(_W>0&&isFinite(_minPair))?Math.min(1,0.20*_W/_minPair):0;
+ const _nat=_W/((coreHi-coreLo)+2*_pad);
+ let sLo,sHi;
+ if(_W>0&&_nat<_need){const _q=_W*0.07;sLo=lo-_q;sHi=hi+_q}
+ else{sLo=coreLo-_pad;sHi=coreHi+_pad}
+ const sp=(sHi-sLo)||1;
  const P=z=>Math.max(0,Math.min(100,(1-(z-sLo)/sp)*100));
- const xl=Math.max(10,Math.min(90,P(pr)));
+ const xl=Math.max(7,Math.min(93,P(pr)));
  /* التسميات بلوكات متراكمة: الرقم فوق والاسم تحته، وكل بلوك متوسّط تحت علامته على البار.
     الأساسية لو واقعة على طرف، البلوك بيتدّم في واحد: رقم واحد وتحته الاسمين («الأساسية · أقل تقدير»). */
  const _eqL=fv!=null&&rg&&Math.abs(fv-lo)<1e-9,_eqH=fv!=null&&rg&&Math.abs(fv-hi)<1e-9;
