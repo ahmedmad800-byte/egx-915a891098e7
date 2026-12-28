@@ -859,7 +859,7 @@ html[data-theme=dark] .fin2{--canvas:#101419;--card:#181E25;--elevated:#222A34;-
 .metric-head{display:flex;align-items:flex-start;gap:8px}
 .metric-head .mt{flex:1;min-width:0}
 .metric-head .st{flex-shrink:0;align-self:flex-start;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
-.p-row{display:grid;grid-template-columns:56px minmax(0,1fr) 134px;align-items:center;gap:8px;margin-top:8px}
+.p-row{display:grid;grid-template-columns:86px minmax(0,1fr) 128px;align-items:center;gap:8px;margin-top:8px}
 .fin2-effbox{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:12px;font-weight:700}
 .p-row .pl{white-space:nowrap;font-size:12px;color:var(--ts)}
 .p-row .pv{display:grid;grid-template-columns:76px 52px;gap:6px;align-items:center;white-space:nowrap;font-size:12px;min-width:0}
@@ -7150,7 +7150,7 @@ function fin2FYE(tk){const f=((window.FYE||{}).tickers||{})[tk];return f?f.curre
 function fin2Changed(tk){const f=((window.FYE||{}).tickers||{})[tk];return !!(f&&f.changes)}
 function fin2Lab(tk,per,end){const m=end.slice(5,7),y=end.slice(0,4);
  if(fin2FYE(tk)===12&&!fin2Changed(tk))return per==='y'?y:'9م '+y;
- return (per==='y'?'سنة حتى ':'9م حتى ')+m+'/'+y}
+ return (per==='y'?'حتى ':'9م حتى ')+m+'/'+y}
 /* نوافذ مالية متتالية: سنوي = أرباع السنة المالية 1..4، و9م = 1..3، كل شركة حسب سنتها */
 function fin2Win(tk,key,endQ){
  const ps=fin2Q(tk),out=[];
@@ -7204,7 +7204,7 @@ function fin2Series(tk,m,per){
   return fin2Series(tk,{src:'bal',row:221},per).map(x=>({lab:x.lab,v:(isN(x.v)&&cnt>0)?x.v/cnt:null}))}
  if(m.src==='fund'){ /* بنود FUND: التسمية بتاريخ نهاية الفترة الفعلي */
   const F=(window.FUND&&window.FUND.s&&window.FUND.s[tk])||null,P=(F&&F.periods)||[],Q=(F&&F.quarterly)||{};
-  if(per==='y'){const ps=P.filter(p=>isN(p[m.key])).slice(-3).reverse();
+  if(per==='y'){const ps=P.filter(p=>isN(p[m.key])).slice().sort((a,b)=>String(b.end).localeCompare(String(a.end))).slice(0,3);
    ps.forEach(p=>{const e=String(p.end||'');out.push({lab:(nonCal||e.slice(5,7)!=='12')?('حتى '+e.slice(5,7)+'/'+e.slice(0,4)):e.slice(0,4),v:p[m.key]})});
    return fin2Pad(out,per)}
   if(per==='9'){/* ytd2026 ميلادي يناير-سبتمبر؛ لغير ديسمبر مش 9 شهور مالية فما يتعرضش كده */
@@ -7275,6 +7275,8 @@ function fin2MetricCard(tk,m,per){
   const chTxt=ch==null?'<span class="mut">-</span>':`<span style="color:${Math.abs(ch)<2?'var(--warn)':(q>0?'var(--pos)':'var(--neg)')}">${ch>=0?'▲':'▼'} <span class="num">${fmt(Math.abs(ch),1)}%</span></span>`;
   return `<div class="p-row"><span class="pl">${L(r.lab)}</span><div class="p-bar"><i style="width:${w.toFixed(1)}%;background:${col}"></i></div><span class="pv"><span class="pvv num">${L(fin2Fmt(r.v,m.f))}</span><span class="pvp">${chTxt}</span></span></div>`}).join('');
  return `<div class="card"><div class="metric-head"><div class="mt"><b>${L(m.n)}</b><div class="mut" style="font-size:12px">${L(m.hint)}</div><div style="margin-top:4px">${chips}</div></div><span class="st" style="background:var(--${st.c}-soft);color:var(--${st.c})">${L(st.t)}</span></div>${body}</div>`}
+/* توزيعات 2026 المؤكدة من إفصاحات EGX (events_calendar) + VLMRA: مجموع كوبونات السنة وآخر نهاية حق */
+const FIN2_DIV26={OLFI:[1.75,'2026-03-18'],AMIA:[0.10,'2026-04-07'],ARCC:[9.59,'2026-12-20'],FAIT:[1.906848,'2026-04-09'],SAUD:[1.10,'2026-04-09'],AMOC:[0.40,'2026-04-19'],MCQE:[10,'2026-04-22'],ISPH:[0.260004,'2026-10-11'],POUL:[2.23,'2026-11-15'],ETEL:[1.50,'2026-04-27'],MFPC:[3.9386,'2026-05-03'],EFID:[0.863918,'2026-05-11'],JUFO:[0.40,'2026-05-11'],ORWE:[1.50,'2026-05-17'],TMGH:[0.30,'2026-05-18'],RMDA:[0.03,'2026-06-01'],SWDY:[1.85,'2026-06-01'],EFIH:[0.232652,'2026-12-27'],MILS:[2.25,'2026-11-02'],EGAL:[16,'2026-11-16'],CPCI:[22,'2026-11-17'],MPCI:[17.50,'2026-11-25'],CIRA:[0.5354,'2026-12-21'],VLMRA:[2.37,'2026-04-26']};
 function fin2Tab(tk,fx){
  const s=ST[tk],per=window.__FIN2.per,pr=px(tk),mc=mcapOf(tk);
  const M=fin2Metrics(tk),all=M.sectorItems.concat(M.common);
@@ -7337,8 +7339,8 @@ function fin2Tab(tk,fx){
   +M.common.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
   +(annualOnly.length?`<div class="card fin2-annual-only"><b>بنود متاحة سنويًا فقط</b><div class="mut" style="font-size:12px;margin-top:4px">${annualOnly.map(m=>L(m.n)).join(' · ')}</div><button type="button" onclick="fin2Set('y')" style="margin-top:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--gold);background:var(--gold-soft);color:var(--gold-text);font-weight:700;cursor:pointer;font-family:inherit">عرضها في الفلتر السنوي</button></div>`:'');
  /* هـ) التوزيعات */
- const dpsYears=[2021,2022,2023,2024,2025].map(y=>({y,v:finCell(tk,131,y-2020)}));
- const recent=dpsYears.filter(d=>d.y>=2024&&isN(d.v)&&d.v>0);
+ const dpsYears=[2022,2023,2024,2025,2026].map(y=>({y,v:y===2026?(FIN2_DIV26[tk]?FIN2_DIV26[tk][0]:null):finCell(tk,131,y-2020)}));
+ const recent=dpsYears.filter(d=>d.y>=2025&&isN(d.v)&&d.v>0);
  let div;
  if(!recent.length){div=`<div class="card"><div class="h"><span>التوزيعات النقدية</span></div><div>لا توجد توزيعات نقدية حديثة — الشركة تحتجز الأرباح للتوسع أو تغطية الالتزامات</div></div>`}
  else{
@@ -7346,11 +7348,11 @@ function fin2Tab(tk,fx){
   const mxD=Math.max(...dpsYears.map(d=>isN(d.v)?d.v:0),0.01);
   const cols=dpsYears.map(d=>`<button type="button" class="div-col${d.y===selY?' sel':''}" onclick="fin2Div(${d.y})"><span class="dv num">${isN(d.v)?L(fmt(d.v,2)):'—'}</span><span class="dc" style="height:${isN(d.v)&&d.v>0?Math.max(6,d.v/mxD*78):3}px"></span><span class="dy num">${d.y}</span></button>`).join('');
   const sel=dpsYears.find(d=>d.y===selY);
-  const ce=(EGXD.ce||[]).filter(en=>en&&en.t===tk&&isN(en.cpn)&&String(en.d||'').slice(0,4)===String(selY))[0];
+  const ce=selY===2026&&FIN2_DIV26[tk]?{d:FIN2_DIV26[tk][1]}:(EGXD.ce||[]).filter(en=>en&&en.t===tk&&isN(en.cpn)&&String(en.d||'').slice(0,4)===String(selY))[0];
   const dpsVals=dpsYears.filter(d=>isN(d.v)&&d.v>0).map(d=>d.v);
   const avgYield=(dpsVals.length&&pr>0)?(dpsVals.reduce((a,b)=>a+b,0)/dpsVals.length)/pr*100:null;
-  const curYield=isN(s.dy)&&s.dy>0?s.dy:null;
-  const epsY=fin2Sum(tk,'eps',selY,[1,2,3,4]);
+  const _latDps=dpsYears.filter(d=>isN(d.v)&&d.v>0).slice(-1)[0];const curYield=(_latDps&&pr>0)?_latDps.v/pr*100:(isN(s.dy)&&s.dy>0?s.dy:null);
+  const _ent=ce?ce.d:(selY+'-12-31');const _epsW=fin2Win(tk,'eps',4).filter(w=>w.end<=_ent);const _fyeM=fin2FYE(tk);const _fyY=(+_ent.slice(5,7))>=_fyeM?+_ent.slice(0,4):+_ent.slice(0,4)-1;const epsY=_epsW.length?_epsW[0].v:finCell(tk,127,_fyY-2020);
   const payout=(isN(sel.v)&&isN(epsY)&&epsY>0)?sel.v/epsY*100:null;
   let consec=0;for(let i=dpsYears.length-1;i>=0;i--){if(isN(dpsYears[i].v)&&dpsYears[i].v>0)consec++;else break}
   const kpi=(lab,val,extra)=>`<div class="div-kpi"><div class="mut" style="font-size:12px">${L(lab)}</div><b style="font-size:16px;${extra||''}"><span class="num">${L(val)}</span></b></div>`;
