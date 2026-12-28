@@ -208,6 +208,36 @@
      "data_ok": true
     }
    ]
+  },
+  {
+   "session": "2026-12-28",
+   "written_at": "2026-12-28T15:39:00+02:00",
+   "engine": "sw220",
+   "engine_commit": "3fb683e",
+   "prices_asof": "2026-12-28",
+   "signals": [
+    {
+     "id": "EGAL|2026-12-28",
+     "tk": "EGAL",
+     "decision": "مؤهل للدخول",
+     "entry": 279.52,
+     "atr14": 6.7511,
+     "atr_pct": 2.42,
+     "noise_pct": 2.37,
+     "stop_current": 275.81,
+     "stop_current_pct": 1.33,
+     "stop_m15": 269.3933,
+     "stop_m15_pct": 3.62,
+     "stop_b2": 266.0177,
+     "stop_b2_pct": 4.83,
+     "target": 605.3526,
+     "target_pct": 116.57,
+     "rr_current": 87.83,
+     "band_lo": 265.01,
+     "band_hi": 279.9471,
+     "data_ok": true
+    }
+   ]
   }
  ],
  "outcomes": []
