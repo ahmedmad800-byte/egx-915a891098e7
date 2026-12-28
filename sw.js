@@ -1,10 +1,11 @@
-/* sw 172 — إصلاح تكلفة الترقية (قياس، مش تخمين):
+/* sw 209 — V209: كارت «سيولة السوق» بقى pro-rata من وقت البيانات (asof) وبأساس على نفس كون الفعلي.
+   sw 172 — إصلاح تكلفة الترقية (قياس، مش تخمين):
    ١) FILES كان فيه './' و'./index.html' — نفس الملف بالبايت (نفس ETag و1,189,074 بايت) فكان بيتنزّل مرتين كل ترقية.
    ٢) كان بيحضّر './data.js?v='+V لكن الصفحة بتطلب data.js?v=36 — يعني 516,456 بايت بتتنزّل ومبتتقراش أبدًا.
    ٣) كل رد GET (منها ~5.5 ميجا JSON بيانات) كان بيتخزن في كاش النسخة، فكل ترقية بتمسحه ويتنزّل تاني.
       بقى ليه كاش بيانات مستقل مش بيتمسح مع النسخة. الترتيب لسه: الشبكة الأول (طزاجة البيانات زي ما هي).
    النتيجة المقاسة/المحسوبة لكل ترقية: توفير 1,189,074 + 516,456 = 1,705,530 بايت فك (≈665 ك.ب على السلك). */
-const V='208',P='egx-real-',C=P+V,D='egxdata-1',FILES=['./index.html','./manifest.json','./icon.png'];
+const V='209',P='egx-real-',C=P+V,D='egxdata-1',FILES=['./index.html','./manifest.json','./icon.png'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
  const rs=await Promise.all(FILES.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(!r.ok)throw new Error('precache '+u+' '+r.status);return r})));
  const c=await caches.open(C);

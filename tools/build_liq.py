@@ -4,6 +4,8 @@
 
 القاعدة المعتمدة (صاحب التطبيق، 27/12/2026):
   B = وسيط قيمة التداول اليومية في آخر 20 جلسة مكتملة ÷ 270.
+  أساس كارت «سيولة السوق» (28/12/2026): نفس الوسيط بس على كون الأسماء نفسه اللي بيتحسب عليه
+  الفعلي (uN/medU/avg5U/uVal) — الطرفين على نفس عدد الأسهم، واللي مالوش أساس كافي بيتشال من الاتنين.
   التصنيف: ضخمة ≥ 3B · كبيرة من 1.5B لأقل من 3B · عادية < 1.5B.
   حراسات: ممنوع تصنيف في أول 30 دقيقة من الجلسة وآخر 15 دقيقة؛
           B < 2,500 ج/دقيقة ⇒ «سيولة ضعيفة» بدل التصنيف؛
@@ -151,10 +153,12 @@ def main():
     except Exception:
         prev = {}
     out = {}
+    byd_all = {}          # صفوف كل سهم بالتاريخ — بيستخدمها حساب كون المقارنة تحت
     mkt_today = {'val': 0.0, 'vol': 0.0, 'tr': 0, 'names': 0, 'trN': 0, 'bbN': 0, 'ciN': 0, 'ci': 0.0, 'co': 0.0}
     mkt_daily = {}
     for tk, rows in raw.items():
         byd = {r['d']: r for r in rows}
+        byd_all[tk] = byd
         tos = [byd[d]['to'] for d in cal if d in byd]
         # B: وسيط الـ20 جلسة المكتملة (الجلسة اللي السهم ماتداولش فيها = صفر)
         vals = [(byd[d]['to'] if d in byd and (byd[d]['to'] or 0) > 0 else 0.0) for d in cal]
@@ -367,6 +371,27 @@ def main():
         mkt_min_val, mkt_min_n, min_at, min_lag = 0.0, 0, None, None
         cls_all = None
 
+    # ---- كون المقارنة: نفس الأسماء في طرفي المقارنة (قرار 28/12/2026) ----
+    # الفعلي = مجموع قيمة الجلسة للأسماء اللي عندها أساس محسوب (20 جلسة مخزنة)،
+    # والأساس = مجموع نفس الأسماء بالظبط في كل جلسة من الـ20 (اللي ماتداولش فيها = صفر).
+    # أي سهم عنده قراءة اليوم من غير أساس كافي بيتشال من الطرفين وبيتكتب في التغطية (uDrop).
+    uni_today = sorted([tk for tk, rec in out.items() if rec.get('t')])
+    uni_set = {tk for tk in uni_today if (out[tk].get('b') or 0) > 0}
+    uni = [tk for tk in uni_today if tk in uni_set]
+    dropped = [tk for tk in uni_today if tk not in uni_set]
+    uni_val = sum((out[tk]['t'].get('v') or 0.0) for tk in uni)
+    u_daily = {d: 0.0 for d in cal60}
+    u_day_n = {d: 0 for d in cal60}
+    for tk in uni:
+        b = byd_all.get(tk) or {}
+        for d in cal60:
+            if d in b:
+                u_daily[d] += (b[d]['to'] or 0.0)
+                u_day_n[d] += 1
+    u_med20 = med([u_daily[d] for d in cal])
+    u_avg5 = sum(u_daily[d] for d in cal[-5:]) / max(1, len(cal[-5:]))
+    u_ns = [u_day_n[d] for d in cal]
+
     mkt = {'sess': sess_today, 'mins': mins, 'guard': guard,
            'val': round(mkt_today['val'], 0), 'vol': mkt_today['vol'], 'tr': mkt_today['tr'],
            'names': mkt_today['names'], 'over500': mkt_today.get('over500', 0),
@@ -376,7 +401,13 @@ def main():
            'med20': round(med([mkt_daily.get(d, 0.0) for d in cal]) or 0, 0),
            'avg60': round(sum(mkt_daily.get(d, 0.0) for d in cal60) / max(1, len(cal60)), 0),
            'cal': cal, 'min': min_seq, 'minVal': mkt_min_val, 'minN': mkt_min_n, 'minTot': len(out),
-           'minAt': min_at, 'minLag': min_lag, 'clsAll': cls_all}
+           'minAt': min_at, 'minLag': min_lag, 'clsAll': cls_all,
+           # كون المقارنة (الطرفين على نفس الأسماء) — الأساس المعروض على الكارت
+           'uN': len(uni), 'uToday': len(uni_today), 'uDrop': len(dropped), 'uDropList': dropped[:10],
+           'uVal': round(uni_val, 0),
+           'medU': round(u_med20 or 0, 0), 'avg5U': round(u_avg5, 0),
+           'uDayMin': (min(u_ns) if u_ns else None), 'uDayMax': (max(u_ns) if u_ns else None),
+           'uFull': len([x for x in u_ns if uni and x == len(uni)])}
     doc = {'src': 'mubasher companyPrices/chartData (طلب عام) — turnover اليومي الفعلي',
            'rule': {'dayMin': DAY_MIN, 'n': N_SESS, 'floor': FLOOR, 'big': T_BIG, 'mid': T_MID,
                     'first30': FIRST30, 'last15': LAST15},
@@ -400,6 +431,10 @@ def main():
     print('tiers today:', tiers)
     print('market today: val %s vol %s trades %s names %s over500 %s' % (mkt['val'], mkt['vol'], mkt['tr'], mkt['names'], mkt['over500']))
     print('market avg5 %s med20 %s' % (mkt['avg5'], mkt['med20']))
+    print('كون المقارنة: %d سهماً (اللي عندهم قراءة اليوم %d · اتشالوا %d) · قيمة اليوم على الكون %.0f من %.0f'
+          % (mkt['uN'], mkt['uToday'], mkt['uDrop'], mkt['uVal'], mkt['val']))
+    print('أساس الكون: med20 %.0f · avg5 %.0f · أسماء في اليوم من %s لـ %s · جلسات كاملة %d من %d'
+          % (mkt['medU'], mkt['avg5U'], mkt['uDayMin'], mkt['uDayMax'], mkt['uFull'], len(cal)))
     if not dry:
         tmp = os.path.join(PD, 'liq.json.tmp')
         open(tmp, 'w', encoding='utf-8').write(js)
