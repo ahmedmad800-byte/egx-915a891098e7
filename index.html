@@ -7357,7 +7357,7 @@ function fin2Tab(tk,fx){
   const dpsVals=dpsYears.filter(d=>isN(d.v)&&d.v>0).map(d=>d.v);
   const avgYield=(dpsVals.length&&pr>0)?(dpsVals.reduce((a,b)=>a+b,0)/dpsVals.length)/pr*100:null;
   const _latDps=dpsYears.filter(d=>isN(d.v)&&d.v>0).slice(-1)[0];const curYield=(_latDps&&pr>0)?_latDps.v/pr*100:(isN(s.dy)&&s.dy>0?s.dy:null);
-  const _ent=ce?ce.d:(selY+'-12-31');const _epsW=fin2Win(tk,'eps',4).filter(w=>w.end<=_ent);const _fyeM=fin2FYE(tk);const _fyY=(+_ent.slice(5,7))>=_fyeM?+_ent.slice(0,4):+_ent.slice(0,4)-1;const epsY=_epsW.length?_epsW[0].v:finCell(tk,127,_fyY-2020);
+  const _ent=ce?ce.d:(selY+'-12-31');const _epsW=fin2Win(tk,'eps',4).filter(w=>w.end<=_ent&&w.end>String(+_ent.slice(0,4)-1)+_ent.slice(4));const _fyeM=fin2FYE(tk);const _fyY=(+_ent.slice(5,7))>=_fyeM?+_ent.slice(0,4):+_ent.slice(0,4)-1;const epsY=_epsW.length?_epsW[0].v:finCell(tk,127,_fyY-2020);
   const payout=(isN(sel.v)&&isN(epsY)&&epsY>0)?sel.v/epsY*100:null;
   let consec=0;for(let i=dpsYears.length-1;i>=0;i--){if(isN(dpsYears[i].v)&&dpsYears[i].v>0)consec++;else break}
   const kpi=(lab,val,extra)=>`<div class="div-kpi"><div class="mut" style="font-size:12px">${L(lab)}</div><b style="font-size:16px;${extra||''}"><span class="num">${L(val)}</span></b></div>`;
