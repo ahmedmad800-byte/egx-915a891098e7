@@ -831,7 +831,9 @@ html[data-theme=dark] .fin2{--canvas:#101419;--card:#181E25;--elevated:#222A34;-
 .fin2-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 14px}
 .fin2-grid2 .card{margin:0}
 .snap-tile,.val-col,.div-kpi{min-width:0;text-align:right}
-.snap-sub,.div-last-strip,.val-col-top{display:flex;justify-content:space-between;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snap-sub,.div-last-strip{display:flex;justify-content:space-between;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.val-col-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;min-width:0}
+.val-col-top .st{flex-shrink:0;white-space:nowrap}
 .mini-track{height:8px;border-radius:999px;background:var(--track);overflow:hidden;margin-top:8px}
 .mini-track i{display:block;height:100%;background:var(--gold);border-radius:999px}
 .val-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
