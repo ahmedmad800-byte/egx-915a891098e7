@@ -6817,19 +6817,36 @@ function fvFit(){
    const card=row.closest('.card');if(!card)return;
    const cr=card.getBoundingClientRect();
    const names=[...row.querySelectorAll('.fv5blk i')];
-   const noOverlap=()=>{const rs=blks.map(b=>b.getBoundingClientRect());
-    for(let i=1;i<rs.length;i++)if(rs[i].left<rs[i-1].right-0.5)return false;return true};
+   blks.forEach(b=>b.style.top='');
+   const rs=()=>blks.map(b=>b.getBoundingClientRect());
+   const coll=(a,b)=>!(a.right<=b.left+0.5||b.right<=a.left+0.5);
+   const noOverlap=()=>{const a=rs();for(let i=1;i<a.length;i++)if(coll(a[i-1],a[i]))return false;return true};
    const inside=()=>blks.every(b=>{const r=b.getBoundingClientRect();return r.left>=cr.left+1&&r.right<=cr.right-1});
+   /* 1) التصغير لخط الاسم بس (مش الرقم) لحد أرضية 9px */
    if(names.length){
     let fs=parseFloat(getComputedStyle(names[0]).fontSize)||12,n=0;
     while(!noOverlap()&&fs>9&&n<8){fs-=0.5;names.forEach(x=>x.style.fontSize=fs+'px');n++}
+   }
+   /* 2) لو الأرقام نفسها لسه بتتصادم: صفّين — بلوك فوق وبلوك تحته، وكل رقم في منتصف علامته أفقياً بالظبط */
+   let tiers=1,step=0;
+   if(!noOverlap()){
+    const rr=rs();
+    step=Math.ceil(Math.max(...rr.map(r=>r.height)))+3;
+    const tier=blks.map(()=>0);
+    for(let i=1;i<blks.length;i++){
+      const now=rs();let t=0;
+      for(let j=0;j<i;j++)if(tier[j]===0&&coll(now[i],now[j])){t=1;break}
+      tier[i]=t;if(t>0)blks[i].style.top=(step*t)+'px';
+      tiers=Math.max(tiers,t+1);
+    }
    }
    if(!inside()){
     blks.forEach(b=>{const r=b.getBoundingClientRect(),c=(r.left+r.right)/2;
      const avail=Math.max(38,2*Math.min(c-cr.left,cr.right-c)-8);
      const nm=b.querySelector('i');if(nm){nm.style.whiteSpace='normal';nm.style.maxWidth=avail+'px'}});
    }
-   row.style.height=Math.ceil(Math.max(...blks.map(b=>b.getBoundingClientRect().height)))+2+'px';
+   const hh=Math.max(...blks.map(b=>b.getBoundingClientRect().height));
+   row.style.height=Math.ceil(hh+step*(tiers-1))+2+'px';
   });
  }catch(e){}
 }
