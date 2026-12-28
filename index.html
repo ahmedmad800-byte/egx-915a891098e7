@@ -3888,13 +3888,24 @@ function stopStatus(tk){const p=position(tk);if(!p)return {state:'none',owned:fa
  if(close==null)return Object.assign(r,{state:'none',label:'لا يوجد إغلاق مؤكد'});
  if(sp==null)return Object.assign(r,{state:'none',label:'مفيش وقف محدد',detail:stopCalc(tk).txt||'مفيش دعم تحت السعر'});
  r.gapPct=(close/sp-1)*100;
- const confirmed=close<=sp,intr=!confirmed&&live!=null&&live<=sp,appr=!confirmed&&!intr&&close<=sp*1.03;
+ /* Ahmed 28/12/2026: review opens only after TWO consecutive closes below the governing stop.
+    One close below is an alert only (may be a market drop): no review, no add block.
+    Each session is judged against the stop recorded for that session (S.stopSess, written by
+    syncRevLog); before any record exists the current governing stop is the fallback for both. */
+ const _hb=h.filter(x=>isN(x.c)&&x.c>0),_pb=_hb.length>1?_hb[_hb.length-2]:null;
+ const _rec=(S.stopSess&&S.stopSess[tk])||{};
+ const prevClose=_pb?_pb.c:null,prevDate=_pb?_pb.d:null,prevStop=(_pb&&isN(_rec[_pb.d]))?_rec[_pb.d]:sp;
+ r.prevClose=prevClose;r.prevDate=prevDate;r.prevStop=prevStop;
+ const firstBreak=close<=sp,confirmed=firstBreak&&prevClose!=null&&prevClose<=prevStop;
+ r.firstBreak=firstBreak&&!confirmed;
+ const intr=!firstBreak&&live!=null&&live<=sp,appr=!firstBreak&&!intr&&close<=sp*1.03;
+ if(r.firstBreak)return Object.assign(r,{state:'first',label:'إغلاق أول تحت الوقف — تنبيه فقط',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+'، والإغلاق اللي قبله '+(prevClose!=null?prevClose.toFixed(2)+' ('+prevDate+')':'مش متاح')+' كان فوق وقفه '+prevStop.toFixed(2)+'. إغلاق واحد ممكن يكون نزول سوق: مفيش مراجعة ومفيش حظر تعزيز. المراجعة تفتح لو الإغلاق الجاي كمان تحت الوقف (قاعدة أحمد 28/12/2026).'});
  if(!confirmed&&!intr){return Object.assign(r,appr?{state:'approaching',label:'قريب من الوقف',detail:'الإغلاق '+close.toFixed(2)+' فوق الوقف '+sp.toFixed(2)+' بنسبة '+r.gapPct.toFixed(1)+'%'}:{state:'none'})}
  const why=[];if(r.sellable<=0)why.push('كل الأسهم مقفولة للبيع (التسوية)'+(r.nextUnlock?' حتى '+r.nextUnlock:(p.unlockUnknown?' — تاريخ التسوية مش محسوب، '+p.unlockUnknown:'')));else if(r.sellable<r.q)why.push('المتاح للبيع '+r.sellable+' من '+r.q+' سهم فقط (التسوية)');
  if(stk==='stock_no_bar'||stk==='market_data_missing')why.push('جلسة '+lastS+' لسه مش مسجلة في البيانات، فالتأكيد على الإغلاقات اللي قبلها');
  const impossible=r.sellable<=0||stk==='stock_no_bar'||stk==='market_data_missing';
- if(confirmed){r.reason=why;if(impossible)return Object.assign(r,{state:'blocked',label:'كسر مؤكد بالإغلاق - جلسة اليوم مش مسجلة',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+r.gapPct.toFixed(1)+'%. الكسر متأكد على الإغلاقات المسجلة لحد '+cd+'. '+why.join('. ')+'. '+(r.sellable>0?'القابل للبيع '+r.sellable+' من '+r.q+' سهم، ومفيش قفل على البيع. ':'')+'لا يُفترض أن البيع تم عند الوقف.'});
-  return Object.assign(r,{state:'confirmed',label:'كسر مؤكد بالإغلاق',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+(close-sp).toFixed(2)+' ج.م للسهم ('+r.gapPct.toFixed(1)+'%). القابل للبيع '+r.sellable+' من '+r.q+' سهم. سعر التنفيذ قد يختلف عن الوقف وسيكون بالسعر المتاح في السوق'+(closedMkt?' (السوق مغلق الآن)':'')+(r.sellable<r.q?'. '+why.join('. '):'')+oldStopLine(tk)})}
+ if(confirmed){r.reason=why;if(impossible)return Object.assign(r,{state:'blocked',label:'كسر مؤكد بإغلاقين متتاليين - جلسة اليوم مش مسجلة',detail:'الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+r.gapPct.toFixed(1)+'%. الكسر متأكد على الإغلاقات المسجلة لحد '+cd+'. '+why.join('. ')+'. '+(r.sellable>0?'القابل للبيع '+r.sellable+' من '+r.q+' سهم، ومفيش قفل على البيع. ':'')+'لا يُفترض أن البيع تم عند الوقف.'});
+  return Object.assign(r,{state:'confirmed',label:'كسر مؤكد بإغلاقين متتاليين تحت الوقف',detail:'إغلاقان متتاليان تحت الوقف: '+prevClose.toFixed(2)+' ('+prevDate+') تحت '+prevStop.toFixed(2)+'، وبعده الإغلاق '+close.toFixed(2)+' ('+cd+') تحت الوقف '+sp.toFixed(2)+' بفجوة '+(close-sp).toFixed(2)+' ج.م للسهم ('+r.gapPct.toFixed(1)+'%). القابل للبيع '+r.sellable+' من '+r.q+' سهم. سعر التنفيذ قد يختلف عن الوقف وسيكون بالسعر المتاح في السوق'+(closedMkt?' (السوق مغلق الآن)':'')+(r.sellable<r.q?'. '+why.join('. '):'')+oldStopLine(tk)})}
  r.reason=why;return Object.assign(r,{state:'intraday',label:'كسر لحظي غير مؤكد',detail:'السعر اللحظي '+live.toFixed(2)+' تحت الوقف '+sp.toFixed(2)+' والإغلاق المؤكد '+close.toFixed(2)+' ما زال فوقه. لا يُحسب كسراً حتى الإغلاق'})}
 function stopAlertTxt(tk){const z=stopStatus(tk);return z.state==='none'?'':(z.label+': '+z.detail)}
 
@@ -3952,7 +3963,8 @@ function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null
  const base={analytic:an,stop:z.stop,close:z.close,closeDate:z.closeDate,sellable:z.sellable,q:z.q,state:z.state};
  const lastBar=(S.hist[tk]||[]).slice(-1)[0],age=lastBar?Math.max(0,workdays(pd(lastBar.d),(()=>{let d=new Date(TODAY);while(!isTrading(d))d.setDate(d.getDate()-1);return d})())-1):null;base.closeAge=age;
  if(z.state==='blocked')return Object.assign(base,{act:'كسر مؤكد على الإغلاقات · جلسة اليوم مش مسجلة',cls:'warn',detail:z.detail+' · القرار قرارك بعد المراجعة، ولا يصدر التطبيق أمر بيع تلقائي. '+BREAK_FUND});
- if(z.state==='confirmed')return Object.assign(base,{act:'تنبيه: كسر مؤكد بالإغلاق + مراجعة إلزامية',cls:'warn',detail:z.detail+' · الكسر تنبيه ومراجعة، وليس أمر بيع آلي. الحماية الآن من حدود المخاطر أدناه. '+BREAK_FUND});
+ if(z.state==='first')return Object.assign(base,{act:'تنبيه: إغلاق أول تحت الوقف — مفيش مراجعة بعد',cls:'warn',detail:z.detail});
+ if(z.state==='confirmed')return Object.assign(base,{act:'تنبيه: كسر مؤكد بإغلاقين متتاليين + مراجعة إلزامية',cls:'warn',detail:z.detail+' · الكسر تنبيه ومراجعة، وليس أمر بيع آلي. الحماية الآن من حدود المخاطر أدناه. '+BREAK_FUND});
  if(stale)return Object.assign(base,{act:'لا قرار تنفيذ جديد (أسعار قديمة)',cls:'warn',detail:'آخر إغلاق فعلي '+(z.close!=null?z.close.toFixed(2):'غير متاح')+' بتاريخ '+(z.closeDate||'غير متاح')+' (عمره '+age+' جلسة). آخر وقف فعال '+(z.stop!=null?z.stop.toFixed(2):'غير متاح')+'. المخاطر والتنبيهات المعروفة ظاهرة.'});
  /* E13: قرار السهم محجوب لو سجل البيع مش مطابق. تنبيهات الكسر فوق بتفضل زي ما هي. */
  const _sm0=saleMismatch(tk);
@@ -3978,7 +3990,8 @@ function execAction(tk){const p=position(tk),x=getRC()[tk];if(!p||!x)return null
 function actChip(tk){const e=execAction(tk);if(!e||(e.act===e.analytic&&e.cls==='ok'))return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';return `<span class="chip" style="background:${c};color:#fff;margin-inline-start:4px" title="الإجراء التنفيذي">${e.act}</span>`}
 function breakClassTxt(tk){const z=stopStatus(tk);if(!z.owned||z.state==='none'||z.state==='approaching')return '';
  const liveAvail=(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0);
- if(z.state==='confirmed'||z.state==='blocked')return 'التصنيف: كسر مؤكد بالإغلاق — الإغلاق '+z.close.toFixed(2)+' عند الوقف الفعّال '+z.stop.toFixed(2)+' أو تحته'+(liveAvail?'':' · بيانات لحظية غير متاحة، فالتصنيف على الإغلاق فقط');
+ if(z.state==='first')return 'التصنيف: إغلاق أول تحت الوقف — تنبيه فقط، مفيش مراجعة ولا حظر تعزيز لحد إغلاق تاني متتالي تحت الوقف';
+ if(z.state==='confirmed'||z.state==='blocked')return 'التصنيف: كسر مؤكد بإغلاقين متتاليين — الإغلاق '+z.close.toFixed(2)+' عند الوقف الفعّال '+z.stop.toFixed(2)+' أو تحته'+(liveAvail?'':' · بيانات لحظية غير متاحة، فالتصنيف على الإغلاق فقط');
  if(z.state==='intraday')return 'التصنيف: كسر لحظي — السعر اللحظي '+z.live.toFixed(2)+' تحت الوقف '+z.stop.toFixed(2)+' والإغلاق الأخير '+z.close.toFixed(2)+' فوقه';
  return ''}
 function execBanner(tk){const e=execAction(tk);if(!e)return '';const c=e.cls==='bad'?'var(--r)':e.cls==='warn'?'var(--am)':'var(--bl)';
@@ -4051,22 +4064,41 @@ function revLogHtml(tk){try{const L=(S.revLog||{})[tk]||[];if(!L.length)return '
  const it=L.slice().reverse().slice(0,3).map(e=>{
   if(e.seed)return '<div style="margin-top:2px">'+(e.st?'كسر مسجل على وقف محفوظ قديم (اتشال بالقاعدة الجديدة) — مش كسر على الوقف الفعّال':'كسر مسجل — مراجعة لم تُفتح في وقتها')+': '+DMY(e.openD)+((e.lastD||e.to)!==e.openD?' → '+DMY(e.lastD||e.to):'')+' · '+e.sessions+' جلسة · الوقف '+(e.openStop!=null&&Math.abs(e.openStop-e.stop)>1e-9?fmt(e.openStop)+' → '+fmtP(e.stop):fmtP(e.stop))+' · أقل إغلاق '+fmtP(e.low)+' ('+DMY(e.lowD)+')<details style="margin-top:2px"><summary style="cursor:pointer">أيام الكسر</summary>'+(e.rows||[]).map(r=>'<div style="padding-inline-start:10px">'+DMY(r[0])+' · إغلاق '+fmt(r[1])+' · وقف '+fmt(r[2])+'</div>').join('')+'</details></div>';
   if(!e.closedD)return '<div style="margin-top:2px">مراجعة مفتوحة من '+DMY(e.openD)+' · '+(e.sessions||0)+' جلسة'+(e.late?' · <b style="color:var(--r)">متأخرة</b>':'')+' · الوقف '+fmtP(e.stop||e.openStop)+'</div>';
-  return '<div style="margin-top:2px">مراجعة '+DMY(e.openD)+' → قرار '+DMY(e.closedD)+': '+(e.verdict||'قرار مسجل')+'</div>'}).join('');
+  return '<div style="margin-top:2px">مراجعة '+DMY(e.openD)+' → قرار '+DMY(e.closedD)+': '+(e.verdict||'قرار مسجل')+(e.trigger==='stop2'?' · السبب: إغلاقان متتاليان تحت الوقف '+fmtP(e.openStop):'')+(e.reason?' · '+e.reason:'')+(e.outcome&&e.outcome.chgPct!=null?' · السعر من الفتح للإغلاق '+(e.outcome.chgPct>=0?'+':'')+fmt(e.outcome.chgPct,1)+'%':'')+'</div>'}).join('');
  return '<div class="mut" style="font-weight:400;font-size:12px;margin-top:6px;border-top:1px solid var(--line);padding-top:5px"><b style="color:var(--ink)">سجل المراجعات</b>'+it+'</div>'}catch(e){return ''}}
 function openRev(tk){const L=(S.revLog||{})[tk]||[];for(let i=L.length-1;i>=0;i--)if(!L[i].closedD)return L[i];return null}
-function revClose(tk){const op=openRev(tk);if(!op)return;const v=revVerdict(tk,revState(tk).q);op.closedD=iso(TODAY);op.verdict=(v&&v.t)?v.t:'قرار مسجل';save();route()}
-function syncRevLog(){try{seedRevHist();S.revLog=S.revLog||{};S.stopComp=S.stopComp||{};S.stopDrop=S.stopDrop||{};
+function revClose(tk,status,reason,next){const op=openRev(tk);if(!op)return null;const v=status?null:revVerdict(tk,revState(tk).q);
+ /* Ahmed 28/12/2026: an owned review closes only by his recorded decision. The closed record
+    is retained in S.revLog[tk] as history for later comparison - never deleted. */
+ op.closedD=iso(TODAY);op.decision=status||null;op.verdict=status?(REV_STATUS[status]||status):((v&&v.t)?v.t:'قرار مسجل');
+ op.reason=(reason||'').slice(0,400);op.next=next||null;op.closePx=px(tk)>0?px(tk):null;
+ op.outcome={closePx:op.closePx,openClose:op.openClose!=null?op.openClose:null,chgPct:(op.closePx>0&&op.openClose>0)?(op.closePx/op.openClose-1)*100:null};
+ return op}
+function syncRevLog(){try{seedRevHist();S.revLog=S.revLog||{};S.stopComp=S.stopComp||{};S.stopDrop=S.stopDrop||{};S.stopSess=S.stopSess||{};
  Object.keys(ST||{}).forEach(tk=>{if(!position(tk))return;const h=(S.hist[tk]||[]).filter(x=>isN(x.c));if(!h.length)return;
   const last=h[h.length-1];let c0=null,eff=null;try{c0=stopCalc(tk);eff=stopFor(tk).v}catch(e){return}
   if(!c0||!isN(eff))return;
   const sc=S.stopComp[tk];
   if(!sc||sc.d<last.d){if(sc&&isN(sc.v)&&isN(c0.v)&&c0.v<sc.v*0.99){let still=false;try{still=supScan(tk,126).some(x=>x.touches>=SUP_STOP.minTouch&&x.ago<=SUP_STOP.recent&&Math.abs(x.level-sc.v)<=sc.v*0.005)}catch(e){}
   S.stopDrop[tk]={d:last.d,from:sc.v,to:c0.v,why:still?'tie':'gone'}}S.stopComp[tk]={d:last.d,v:isN(c0.v)?c0.v:null}}
+  /* Record the governing stop for this session, so a later two-close test judges each
+     close against the stop that governed its own session, not today's stop. */
+  const _ss=S.stopSess[tk]=S.stopSess[tk]||{};_ss[last.d]=eff;
+  const _sk=Object.keys(_ss).sort();if(_sk.length>400)_sk.slice(0,_sk.length-400).forEach(k=>delete _ss[k]);
   const L=S.revLog[tk]=S.revLog[tk]||[];let op=null;for(let i=L.length-1;i>=0;i--)if(!L[i].closedD){op=L[i];break}
   const sess=x=>h.filter(y=>y.d>=x).length;
   const cov=L.length>0&&L[L.length-1].lastD>=last.d;
-  if(last.c<eff-1e-9){if(!op&&!cov){L.push({openD:last.d,openClose:last.c,openStop:eff,lastD:last.d,lastClose:last.c,stop:eff,sessions:0,late:false})}else{op.lastD=last.d;op.lastClose=last.c;op.stop=eff;op.sessions=sess(op.openD);op.late=op.sessions>10}}
-  else if(op){op.lastD=last.d;op.lastClose=last.c;op.stop=eff;op.sessions=sess(op.openD);op.late=op.sessions>10}
+  const prev=h.length>1?h[h.length-2]:null,prevStop=(prev&&isN(_ss[prev.d]))?_ss[prev.d]:eff;
+  const twoBelow=last.c<=eff&&prev&&prev.c<=prevStop;
+  const upd=o=>{o.lastD=last.d;o.lastClose=last.c;o.stop=eff;o.sessions=sess(o.openD);o.late=o.sessions>10;
+   o.rows=o.rows||[];if(!o.rows.some(r=>r[0]===last.d))o.rows.push([last.d,last.c,eff])};
+  /* Ahmed 28/12/2026: open only on the second consecutive close below the stop; openD is that
+     second close. An owned record is never auto-closed when price returns above the stop -
+     only Ahmed's recorded decision closes it (revSave -> revClose). Watched stocks never
+     reach here (owned only above), so no watched review opens. Existing open records
+     (JUFO/MFPC) stay open untouched until Ahmed closes them. */
+  if(twoBelow&&!op&&!cov){L.push({openD:last.d,firstD:prev.d,trigger:'stop2',openClose:last.c,openStop:eff,lastD:last.d,lastClose:last.c,stop:eff,sessions:1,late:false,rows:[[prev.d,prev.c,prevStop],[last.d,last.c,eff]]})}
+  else if(op)upd(op)
  })}catch(e){}}
 function revLines(tk){const a=revAutoQ(tk),s=ST[tk]||{},idx=EGXD.idx.EGX30,n=idx.length,ic=n>1?(idx[n-1]/idx[n-2]-1)*100:null,z=a.z,LN=[];
  LN.push(noLvl(tk)?(noLvl(tk)+' · '+(z&&z.state==='confirmed'?'الإغلاق '+fmtP(z.close)+' عند أدنى إغلاق في 6 شهور':'مفيش كسر مؤكد دلوقتي')):(z&&z.state==='confirmed'?('مؤكد بالإغلاق: إغلاق '+fmtP(z.close)+' تحت الوقف '+fmtP(z.stop)+' بفجوة '+fmt(z.close-z.stop)+' ج.م ('+fmt(z.gapPct,1)+'%)'):(z&&z.state==='intraday'?('داخل الجلسة: '+fmt(z.live)+' تحت الوقف '+fmtP(z.stop)+' والإغلاق المؤكد '+fmtP(z.close)+' فوقه'):'مفيش كسر مؤكد دلوقتي')));
@@ -4092,7 +4124,7 @@ function reviewListCard(){const rows=owned().map(t=>[t,priceReview(t),revOpen(t)
  const miss=rows.filter(r=>r[2].active&&(r[2].missing||r[2].reopened)).length;
  return `<div class="card"><div class="h">مراجعة مطلوبة <span class="chip" style="background:var(--r);color:#fff">${rows.length}</span>${miss?`<span class="chip" style="background:var(--am);color:#fff;margin-inline-start:6px">بلا قرار ${miss}</span>`:''}</div>
  ${qf.length?'<div style="margin:2px 0 8px;padding:8px;border:1px solid var(--am);border-radius:10px"><b class="am">مراجعة معلّمة: انقلاب في آخر ربع</b><div class="mut" style="font-size:12px;line-height:1.7">'+L(qf.join(' · '))+' — علامة اتجاه، مش بيع، ومش بتغيّر الخمس شروط.</div></div>':''}
- <div class="mut">مراجعة إلزامية عند نزول حاد (عائد 5 جلسات في أسوأ ${REV_SHARP_PCT}% من تاريخ السهم)، أو كسر مؤكد بالإغلاق. التباعد عن السوق (فرق العائد عن EGX100 على 5 و10 جلسات وترتيبه) معلومة على كارت السهم — مش فاتح مراجعة. الكسر بيتقاس على الإغلاق المؤكد ومبيتكررش في مراجعتين. البنود الستة والقرار من صفحة السهم.</div>
+ <div class="mut">مراجعة إلزامية عند نزول حاد (عائد 5 جلسات في أسوأ ${REV_SHARP_PCT}% من تاريخ السهم)، أو إغلاقين متتاليين تحت الوقف. التباعد عن السوق (فرق العائد عن EGX100 على 5 و10 جلسات وترتيبه) معلومة على كارت السهم — مش فاتح مراجعة. الكسر بيتقاس على إغلاقين متتاليين تحت الوقف (إغلاق واحد تنبيه بس) ومبيتكررش في مراجعتين. البنود الستة والقرار من صفحة السهم.</div>
  ${rows.map(([t,pr,ro,hist])=>{const r=revState(t),done=r.q.filter(Boolean).length;
   const st=ro.active?(ro.missing?`<b style="color:var(--r)">بلا قرار من ${L(DMY(ro.start))} — ناقصة</b>${ro.overdue?` <span class="chip" style="background:var(--r);color:#fff">متأخرة ${ro.sess} جلسة</span>`:''}`:(ro.reopened?`<b style="color:var(--am)">مراجعة جديدة مطلوبة</b>`:`آخر قرار ${L(REV_STATUS[ro.dec.status])} · ${L(DMY(ro.dec.at))}${ro.dec.next?' · الجاية '+L(DMY(ro.dec.next)):''}`)):(hist.length?`آخر قرار ${L(REV_STATUS[hist[hist.length-1].status])} · ${L(DMY(hist[hist.length-1].at))}`:'');
   return `<a href="#/stock/${t}/overview" data-open="reviewCard" class="row" style="text-decoration:none;color:inherit"><div class="grow"><b>${L(t)}</b><div class="mut">${st||L(done+' من '+REVIEW_Q.length)+' بنود مسجلة'}</div></div><span class="mut">‹</span></a>`}).join('')}
@@ -5833,6 +5865,8 @@ function revSave(tk,status,reason,next){if(!REV_STATUS[status])return;
  revLog().push({id:'rv'+Date.now().toString(36),tk:tk,at:iso(TODAY),status:status,reason:(reason||'').slice(0,400),next:next||null,px:(D>0?D:null),
   reco:_rc?_rc.v:null,recoWhy:_rc?_rc.why.join(' · '):null,halfQty:status==='reduced'?(Math.floor(((position(tk)||{}).q||0)/2)):null,
   measures:{rel:null,abs:null,window_sessions:63,exit_fee_pct:0.72,set_at:iso(TODAY)}});
+ /* Ahmed's decision closes the open owned review record; it stays in the log as history. */
+ try{revClose(tk,status,reason,next)}catch(e){}
  /* إعادة تأسيس الوقف: قرار احتفاظ بيرجّع الوقف المخزّن للمستوى المحسوب الحالي. مستوى احتياطي مش بيتأسس عليه. */
  if(status==='kept'){const c=stopCalc(tk);if(isN(c.v)&&!c.fb){S.stopHist=S.stopHist||{};const h=S.stopHist[tk]=S.stopHist[tk]||[];h.push({d:iso(TODAY),v:c.v,txt:'إعادة تأسيس بعد قرار احتفاظ',ev:'rebase_kept'})}}
  S.review=S.review||{};const cur=revState(tk);S.review[tk]={d:iso(TODAY),q:(cur&&cur.q?cur.q:[]).slice()};save();route()}
@@ -6258,8 +6292,10 @@ function reinfConds(tk){const x=getRC()[tk];if(!x)return {ok:false,unknown:true,
    else if(rn<=0){stR='failed';nR=(nR?nR+' · ':'')+'العائد إلى المخاطرة '+fmt(rn,2)+' — صفر أو سالب، مفيش عائد مقابل المخاطرة'}}catch(e){}
   /* قرار أحمد 24/12: السهم المملوك — المراجعة تفضل مفتوحة لحد ما هو يسجّل قراره، ومابتتقفلش لوحدها
      لما الربع يتحسن. السهم اللي مش مملوك: النظام يقفلها لوحده حسب الحالة والتوصية. */
-  try{if(position(tk)){const _ro=revOpen(tk);if(_ro&&_ro.active&&(_ro.missing||_ro.reopened)){
-   stR='failed';nR=(nR?nR+' · ':'')+'مراجعة مفتوحة من '+DMY(_ro.start)+' — بتفضل مفتوحة لحد ما تسجّل قرارك'}}}catch(e){}
+  try{if(position(tk)){const _ro=revOpen(tk),_op=openRev(tk);
+   if(_ro&&_ro.active&&(_ro.missing||_ro.reopened)){
+   stR='failed';nR=(nR?nR+' · ':'')+'مراجعة مفتوحة من '+DMY(_ro.start)+' — بتفضل مفتوحة لحد ما تسجّل قرارك'}
+   else if(_op){stR='failed';nR=(nR?nR+' · ':'')+'مراجعة مفتوحة من '+DMY(_op.openD)+' — التعزيز محظور لحد ما تقفلها بقرارك'}}}catch(e){}
   push('rev','مراجعة مفتوحة أو قيمة عادلة موقوفة أو عائد/مخاطرة غير متاح',stR,nR,nR)}
  /* قرار ميوس (24/12): فلاج التدهور لوحده يقفل بوابة التعزيز كشرط مكتوب، مش مستنتج من كلمة «مراجعة».
     لو منطق الكلمة اتغيّر بعدين، البوابة ماتتفتحش معاه بالغلط. شرط إعادة الفتح لسه مش متقرر. */
