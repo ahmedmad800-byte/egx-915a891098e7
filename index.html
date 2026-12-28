@@ -6808,6 +6808,31 @@ function rrCard2(tk){const x=getRC()[tk]||{},rr=rrShow(tk),pr=px(tk);
  <div class="d2w" style="direction:ltr"><b style="font-size:20px;color:var(--cpos)">${L(fmt(RR,1)+'×')}</b></div>
  <div class="d2bar" style="margin-top:6px"><i style="position:absolute;right:0;top:0;height:12px;width:${wfill.toFixed(1)}%;background:var(--g);display:block"></i><i style="position:absolute;right:${wtick.toFixed(1)}%;top:-3px;height:18px;width:2px;background:var(--ink)"></i></div>
  <div class="d2lab" style="margin-top:4px;position:relative"><span class="mut">0</span><span class="mut" style="position:absolute;right:${wtick.toFixed(1)}%;transform:translateX(50%)">الحد ${L(fmt(minRR,1))}</span><span class="mut">${L(fmt(max,1))}</span></div></div>`;}
+/* كارت القيمة العادلة: البلوكات متوسّطة على علاماتها بالظبط. لو بلوكين اتقاربوا، اللي بيصغر هو خط الاسم بس
+   (الرقم ثابت)، ولو بلوك طلع برة الكارت الاسم بيلفّ سطر تاني — مفيش قصّ كلام ومفيش إزاحة. بتتنادى بعد كل رندر. */
+function fvFit(){
+ try{
+  document.querySelectorAll('#fv2 .fv5lab2').forEach(row=>{
+   const blks=[...row.children];if(!blks.length)return;
+   const card=row.closest('.card');if(!card)return;
+   const cr=card.getBoundingClientRect();
+   const names=[...row.querySelectorAll('.fv5blk i')];
+   const noOverlap=()=>{const rs=blks.map(b=>b.getBoundingClientRect());
+    for(let i=1;i<rs.length;i++)if(rs[i].left<rs[i-1].right-0.5)return false;return true};
+   const inside=()=>blks.every(b=>{const r=b.getBoundingClientRect();return r.left>=cr.left+1&&r.right<=cr.right-1});
+   if(names.length){
+    let fs=parseFloat(getComputedStyle(names[0]).fontSize)||12,n=0;
+    while(!noOverlap()&&fs>9&&n<8){fs-=0.5;names.forEach(x=>x.style.fontSize=fs+'px');n++}
+   }
+   if(!inside()){
+    blks.forEach(b=>{const r=b.getBoundingClientRect(),c=(r.left+r.right)/2;
+     const avail=Math.max(38,2*Math.min(c-cr.left,cr.right-c)-8);
+     const nm=b.querySelector('i');if(nm){nm.style.whiteSpace='normal';nm.style.maxWidth=avail+'px'}});
+   }
+   row.style.height=Math.ceil(Math.max(...blks.map(b=>b.getBoundingClientRect().height)))+2+'px';
+  });
+ }catch(e){}
+}
 /* القيمة العادلة: القيمة المعروضة (واحدة) + نطاق المراجع المؤهلة لو معروض. مفيش سيناريوهات. */
 function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* أيقونة (i) ملزوقة بالعنوان نفسه في كل حالات الكارت — مش في نص الصف ومابتتحركش مع الشارة أو النسبة. */
@@ -6838,19 +6863,12 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _eqL=fv!=null&&rg&&Math.abs(fv-lo)<1e-9,_eqH=fv!=null&&rg&&Math.abs(fv-hi)<1e-9;
  const _nmA='<i style="color:var(--cneg)">أقل تقدير</i>',_nmH='<i style="color:var(--cpos)">أعلى تقدير</i>',_nmB='<i>الأساسية</i>';
  const _num=v=>`<b>${v!=null?L(fmtP(v)):'—'}</b>`;
- /* عرض البلوك المقدّر بالنسبة لعرض البار (بلوك عادي ~60px، ومدموج ~116px) — بيتغيّر مع عرض الشاشة عشان الفرقعة تفضل صح. */
- const _barW=Math.max(200,((typeof window!=='undefined'&&window.innerWidth)||390)-60);
- const _w1=Math.round(60/_barW*100),_w2=Math.round(116/_barW*100);
+ /* البلوك في منتصف علامته بالظبط — مفيش إزاحة ومفيش قصّ على طرف البار (ممكن يخرج شوية برة البار، بس جوه الكارت). */
  let _bx;
- if(!rg)_bx=[{c:(fv!=null?P(fv):50),w:_w1,html:_num(fv)+_nmB}];
- else if(_eqL&&!_eqH)_bx=[{c:P(hi),w:_w1,html:_num(hi)+_nmH},{c:P(lo),w:_w2,html:_num(lo)+'<i>الأساسية · <span style="color:var(--cneg)">أقل تقدير</span></i>'}];
- else if(_eqH&&!_eqL)_bx=[{c:P(hi),w:_w2,html:_num(hi)+'<i>الأساسية · <span style="color:var(--cpos)">أعلى تقدير</span></i>'},{c:P(lo),w:_w1,html:_num(lo)+_nmA}];
- else _bx=[{c:P(hi),w:_w1,html:_num(hi)+_nmH},{c:(fv!=null?P(fv):P(pr)),w:_w1,html:_num(fv)+_nmB},{c:P(lo),w:_w1,html:_num(lo)+_nmA}];
- /* فرقعة بسيطة: البلوكات بتتزق بعيد عن بعضها لو المسافة أقل من نص مجموع عرضيهم، وبعدها تتقصّر على حدود البار. */
- _bx.sort((a,b)=>a.c-b.c);
- _bx.forEach(b=>{b.c=Math.max(b.w/2,Math.min(100-b.w/2,b.c))});
- for(let i=1;i<_bx.length;i++){const need=(_bx[i-1].w+_bx[i].w)/2+2;if(_bx[i].c-_bx[i-1].c<need)_bx[i].c=_bx[i-1].c+need}
- for(let i=_bx.length-1;i>=0;i--){const h=_bx[i].w/2;if(_bx[i].c>100-h){_bx[i].c=100-h;if(i>0){const need=(_bx[i-1].w+_bx[i].w)/2+2;if(_bx[i].c-_bx[i-1].c<need)_bx[i-1].c=_bx[i].c-need}}}
+ if(!rg)_bx=[{c:(fv!=null?P(fv):50),html:_num(fv)+_nmB}];
+ else if(_eqL&&!_eqH)_bx=[{c:P(hi),html:_num(hi)+_nmH},{c:P(lo),html:_num(lo)+'<i>الأساسية ·'+(P(lo)>78||P(lo)<22?'<br>':' ')+'<span style="color:var(--cneg)">أقل تقدير</span></i>'}];
+ else if(_eqH&&!_eqL)_bx=[{c:P(hi),html:_num(hi)+'<i>الأساسية ·'+(P(hi)>78||P(hi)<22?'<br>':' ')+'<span style="color:var(--cpos)">أعلى تقدير</span></i>'},{c:P(lo),html:_num(lo)+_nmA}];
+ else _bx=[{c:P(hi),html:_num(hi)+_nmH},{c:(fv!=null?P(fv):P(pr)),html:_num(fv)+_nmB},{c:P(lo),html:_num(lo)+_nmA}];
  const lab=`<div class="fv5lab2">${_bx.map(b=>`<span class="fv5blk" style="left:${b.c.toFixed(1)}%">${b.html}</span>`).join('')}</div>`;
  /* علامة صغيرة على البار عند أقل وأعلى تقدير؛ بتتشال لو واقعة على خط الأساسية نفسه (نفس القيمة) عشان مايبقاش شكلها مكرر. */
  const _pFv=fv!=null?P(fv):null,_mk=p=>`<i class="fv5mark" style="left:${p.toFixed(1)}%"></i>`;
@@ -9003,7 +9021,7 @@ function route(){if(!window.DGATE_OK){try{$('#app').innerHTML=dgateSplash()}catc
  const _rk=location.hash,_same=_rk===window.__routeKey,_prevY=window.scrollY||0;window.__routeKey=_rk;
  if(a=='market'||!a||a=='home')html=marketPage(b);else if(a=='portfolio')html=Portfolio(b||'overview');else if(a=='stocks')html=Stocks('',b,c);else if(a=='stock')html=Analysis(b,c||'overview');else if(a=='more')html=More(b,c);else html=Home(a=='home'?b:'');
  try{document.body.classList.toggle('wide',a=='stocks')}catch(e){}
- $('#app').innerHTML=html;try{if(window.DGATE_MISS&&window.DGATE_MISS.length)$('#app').insertAdjacentHTML('afterbegin',dgateNote());}catch(e){}wire(a,b,c);try{wireDateEcho()}catch(e){}try{themeBtn()}catch(e){}
+ $('#app').innerHTML=html;try{if(window.DGATE_MISS&&window.DGATE_MISS.length)$('#app').insertAdjacentHTML('afterbegin',dgateNote());}catch(e){}wire(a,b,c);try{wireDateEcho()}catch(e){}try{themeBtn()}catch(e){}try{fvFit()}catch(e){}
  // التمركز: هدف معلن من رابط (زي بنود المراجعة) يتقدّم، وإلا إعادة رسم نفس الصفحة بتحافظ على المكان، والصفحة الجديدة بتبدأ من فوق
  const _tgt=window.__openTarget;window.__openTarget=null;
  if(_tgt){requestAnimationFrame(()=>{const el=document.getElementById(_tgt);if(!el)return;const dt=el.closest('details');if(dt)dt.open=true;requestAnimationFrame(()=>{try{el.scrollIntoView({block:'start'})}catch(e){}})})}
