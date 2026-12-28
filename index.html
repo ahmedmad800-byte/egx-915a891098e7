@@ -206,11 +206,15 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 .rul5pl{position:absolute;top:-20px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
 .rul5lab{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:6px}
 .rul5lab b{font-size:14px}
-.fv5bar{position:relative;height:10px;border-radius:6px;background:var(--soft);margin:20px 0 6px}
-.fv5seg{position:absolute;top:0;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--g),var(--am),var(--r));display:block}
-.fv5tick{position:absolute;top:-3px;width:3px;height:16px;background:var(--bg-card);border:1px solid var(--ink);border-radius:2px;transform:translateX(-50%);display:block;z-index:2}
-.fv5dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--bg-card);transform:translate(-50%,-50%);display:block;z-index:3}
-.fv5pl{position:absolute;top:-20px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+/* V209: بار القيمة العادلة — أقل يمين (بداية القراءة) ← أعلى شمال، والتدرج أخضر عند الأقل وبرتقالي في النص وأحمر عند الأعلى. */
+.fv5bar{position:relative;height:10px;border-radius:6px;background:var(--soft);margin:22px 0 4px}
+.fv5grad{position:absolute;inset:0;border-radius:6px;background:linear-gradient(270deg,var(--g),var(--am),var(--r));display:block}
+.fv5tick{position:absolute;top:50%;width:5px;height:20px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:3px;transform:translate(-50%,-50%);display:block;z-index:2}
+.fv5dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--bg-card);transform:translate(-50%,-50%);display:block;z-index:3}
+.fv5pl{position:absolute;top:-22px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+.fv5lab2{margin-top:4px}
+.fv5lab2 span{white-space:nowrap}
+.fv5lab2 b{font-size:15px;font-weight:800;color:var(--ink);margin-inline-start:2px}
 .rv3h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .rv3reco{margin:10px 12px 0;font-size:14px;line-height:1.6;color:var(--ink)}
 .rv3more{margin:10px 12px 12px}
@@ -6804,11 +6808,20 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _comp=[fv].concat(v.refs||[]).filter(isN);const rg=_comp.length>=2?[Math.min(..._comp),Math.max(..._comp)]:null;
  if(fv==null&&!rg)return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${chip}</div><div class="mut">${L(v.fvLabel||'لا قيمة معتمدة')} — مفيش رقم ولا نطاق مراجع معروض.</div></div>`;
  const lo=rg?rg[0]:fv,hi=rg?rg[1]:fv;
- const sLo=Math.min(lo,hi,pr,fv==null?pr:fv),sHi=Math.max(lo,hi,pr,fv==null?pr:fv),sp=(sHi-sLo)||1;
+ /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
+    النطاق بهامش 7% من عرضه، فلو السعر برة النطاق المؤشر بيفضل جوه البار والتسميات بعيدة عن الطرف. مفيش أي تغيير في الأرقام. */
+ const coreLo=Math.min(lo,hi,pr),coreHi=Math.max(lo,hi,pr);
+ const _sp0=(coreHi-coreLo)||(Math.abs(coreHi)*0.02||1),_pad=_sp0*0.07;
+ const sLo=coreLo-_pad,sHi=coreHi+_pad,sp=(sHi-sLo)||1;
  const P=z=>Math.max(0,Math.min(100,(1-(z-sLo)/sp)*100));
- const xl=Math.max(8,Math.min(92,P(pr)));
- const bar=`<div class="fv5bar">${rg?`<i class="fv5seg" style="left:${P(hi).toFixed(1)}%;width:${Math.max(2,P(lo)-P(hi)).toFixed(1)}%"></i>`:''}${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
- <div class="d2lab"><span style="color:var(--cneg)">أقل <b>${rg?L(fmtP(lo)):'—'}</b></span><span>الأساسية <b>${fv!=null?L(fmtP(fv)):'—'}</b></span><span style="color:var(--cpos)">أعلى <b>${rg?L(fmtP(hi)):'—'}</b></span></div>`;
+ const xl=Math.max(10,Math.min(90,P(pr)));
+ const pLo=P(lo),pHi=P(hi),pFv=P(fv!=null?fv:pr);
+ /* التسميات بتقف على طرفي النطاق نفسه (مش على طرف البار)، فهي بتبعد عن الطرف بمقدار الهامش لما السعر يطلع برة.
+    لو النطاق ضيق أوي والقيم هتتراكب، بترجع لصف واحد مرن بدل التراكب. */
+ /* التسميات على مسافة الهامش نفسه من طرفي البار (7%)، فهي مش لازقة في الطرف في أي حالة. */
+ const lab=`<div class="d2lab fv5lab2" style="padding:0 7%"><span>أقل <b>${rg?L(fmtP(lo)):'—'}</b></span><span>الأساسية <b>${fv!=null?L(fmtP(fv)):'—'}</b></span><span>أعلى <b>${rg?L(fmtP(hi)):'—'}</b></span></div>`;
+ const bar=`<div class="fv5bar"><i class="fv5grad"></i>${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
+ ${lab}`;
  return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${infoBtn('d2fv_'+tk,'النطاق من القيمة الأساسية والمراجع الموجودة في البيانات. ده بيقلل التشتت المعروض، مش عدم اليقين.','القيمة العادلة')}${chip}</div>${bar}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
@@ -6820,7 +6833,7 @@ function azCard2(tk){
   const P=v=>Math.max(0,Math.min(100,(1-(v-sLo)/sp)*100));
   const badge=zi.side==='above'?'<span class="d2c">بعيد '+L(fmt(zi.pct,0)+'%')+'</span>':zi.side==='below'?'<span class="d2c">تحت النطاق</span>':'<span class="d2c">داخل النطاق</span>';
   return `<div class="card d2" id="az2"><div class="h"><span>نطاق الدخول</span>${badge}</div>
-  <div class="azbar"><i class="azband" style="left:${Math.min(P(hi),P(lo)).toFixed(1)}%;width:${Math.max(3,Math.abs(P(lo)-P(hi))).toFixed(1)}%"></i><span class="azlab" style="left:${Math.max(18,Math.min(82,(P(hi)+P(lo))/2)).toFixed(1)}%">${L(fmt(lo,2))} – ${L(fmt(hi,2))}</span><span class="azpl" style="left:${Math.max(8,Math.min(92,P(pr))).toFixed(1)}%">${L(fmt(pr,2))}</span><i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i></div></div>`;
+  <div class="azbar"><i class="azband" style="left:${Math.min(P(hi),P(lo)).toFixed(1)}%;width:${Math.max(3,Math.abs(P(lo)-P(hi))).toFixed(1)}%"></i><span class="azlab" style="left:${Math.max(18,Math.min(82,(P(hi)+P(lo))/2)).toFixed(1)}%">${L(fmt(lo,2))} – ${L(fmt(hi,2))}</span><span class="azpl" style="left:${Math.max(10,Math.min(90,P(pr))).toFixed(1)}%">${L(fmt(pr,2))}</span><i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i></div></div>`;
  }
  const az=addZoneRC(tk);if(!az||az.na||!isN(az.top))return `<div class="card d2" id="az2"><div class="h"><span>نطاق التعزيز</span><span class="d2c">غير متاح</span></div><div class="mut">نطاق التعزيز غير محسوب — بيانات ناقصة.</div></div>`;
  const top=az.top,bot=isN(az.bot)?az.bot:top,lo=Math.min(bot,top),hi=Math.max(bot,top);
@@ -6831,7 +6844,7 @@ function azCard2(tk){
   :'<span class="d2c">بعيد '+L(fmt(Math.max(0,(pr-hi)/pr*100),0)+'%')+'</span>';
  const _pad=Math.max((hi-lo)*0.6,Math.abs(pr-hi)*0.45,pr*0.02),sLo=Math.min(lo,pr)-_pad*0.35,sHi=Math.max(hi,pr)+_pad,sp=(sHi-sLo)||1,P=v=>Math.max(0,Math.min(100,(1-(v-sLo)/sp)*100));
  return `<div class="card d2" id="az2"><div class="h"><span>نطاق التعزيز</span>${badge}</div>
- <div class="azbar"><i class="azband" style="left:${Math.min(P(hi),P(lo)).toFixed(1)}%;width:${Math.max(3,Math.abs(P(lo)-P(hi))).toFixed(1)}%"></i><span class="azlab" style="left:${Math.max(18,Math.min(82,(P(hi)+P(lo))/2)).toFixed(1)}%">${L(fmt(lo,2))} – ${L(fmt(hi,2))}</span><span class="azpl" style="left:${Math.max(8,Math.min(92,P(pr))).toFixed(1)}%">${L(fmt(pr,2))}</span><i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i></div></div>`;}
+ <div class="azbar"><i class="azband" style="left:${Math.min(P(hi),P(lo)).toFixed(1)}%;width:${Math.max(3,Math.abs(P(lo)-P(hi))).toFixed(1)}%"></i><span class="azlab" style="left:${Math.max(18,Math.min(82,(P(hi)+P(lo))/2)).toFixed(1)}%">${L(fmt(lo,2))} – ${L(fmt(hi,2))}</span><span class="azpl" style="left:${Math.max(10,Math.min(90,P(pr))).toFixed(1)}%">${L(fmt(pr,2))}</span><i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i></div></div>`;}
 /* المخاطرة وجودة البيانات: نفس riskLevel و cq.comp، بدون تكرار عدّاد الشروط (بقى في الحلقة). */
 function levelsCard2(tk){const x=getRC()[tk]||{},D=px(tk),pl=x.plan||{},stop=isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null);
  const r=riskLevel(D,stop);
