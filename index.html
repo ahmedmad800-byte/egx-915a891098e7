@@ -844,11 +844,11 @@ html[data-theme=dark] .fin2{--canvas:#101419;--card:#181E25;--elevated:#222A34;-
 .metric-head{display:flex;align-items:flex-start;gap:8px}
 .metric-head .mt{flex:1;min-width:0}
 .metric-head .st{flex-shrink:0;align-self:flex-start;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
-.p-row{display:grid;grid-template-columns:56px minmax(20px,1fr) auto;align-items:center;gap:8px;margin-top:8px}
+.p-row{display:grid;grid-template-columns:56px minmax(0,1fr) 122px;align-items:center;gap:8px;margin-top:8px}
 .fin2-effbox{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:12px;font-weight:700}
 .p-row .pl{white-space:nowrap;font-size:12px;color:var(--ts)}
 .p-row .pv{white-space:nowrap;text-align:left;font-size:12px;min-width:0}
-.p-bar{height:11px;border-radius:999px;background:var(--track);overflow:hidden}
+.p-bar{width:100%;height:11px;border-radius:999px;background:var(--track);overflow:hidden}
 .p-bar i{display:block;height:100%;border-radius:999px}
 .per-chip{display:inline-block;padding:1px 7px;border-radius:999px;border:1px solid var(--border);font-size:12px;color:var(--ts);margin-inline-end:4px}
 .per-chip.on{color:var(--tp);font-weight:800;border-bottom:2px solid var(--brand)}
@@ -6643,6 +6643,7 @@ function otherBasisCard(){
   +rows+'</div>';
 }
 function Home(x){return _Home(x)+otherBasisCard()}
+function stkFilter(v){v=(v||'').trim().toLowerCase();let n=0;document.querySelectorAll('.sgrid>*').forEach(el=>{const hit=!v||el.textContent.toLowerCase().includes(v);el.style.display=hit?'':'none';if(hit)n++});const e=document.getElementById('stkNoRes');if(e)e.style.display=n?'none':''}
 function Stocks(q,f,srt){srt=srt||'tot';q=q||'';f=['all','own','watch','cmp','opp'].includes(f)?f:'opp';
  let list=RAW.map(r=>r[0]).filter(t=>{const g=(getRC()[t]||{}).generic;
   if(f=='all'||f=='cmp')return true;
@@ -6656,8 +6657,9 @@ function Stocks(q,f,srt){srt=srt||'tot';q=q||'';f=['all','own','watch','cmp','op
  const opts=v=>all.map(t=>`<option value="${t}" ${t==v?'selected':''}>${t} ${ST[t].name}</option>`).join('');
  if(f=='cmp')return `<div class="hd"><div class="t">الأسهم</div><div class="s">مقارنة بين سهمين</div></div><div class="stabs">${[['opp','فرص'],['all','الكل'],['own','المملوكة'],['watch','المراقبة'],['cmp','المقارنة']].map(([k,t])=>`<a href="#/stocks/${k}/${srt}" class="${f==k?'on':''}">${t}</a>`).join('')}</div><div class="card" style="margin-top:12px"><div class="h">المقارنة بين الأسهم</div><div class="cmps"><select id="cmpA">${opts(cm[0])}</select><select id="cmpB">${opts(cm[1])}</select></div><div id="cmpr">${cm[0]===cm[1]?'<div class="mut">اختر سهمين مختلفين للمقارنة.</div>':cmpCardPair(cm[0],cm[1])}</div></div>${tabs('stocks')}`;
  return `<div class="hd"><div class="t">الأسهم</div><div class="s">${list.length} سهماً معروضاً من ${RAW.length} · جلسة ${L(DMY(barDates().slice(-1)[0]))}</div></div>
+ <div style="display:flex;align-items:center;gap:8px;margin:10px 14px 0;padding:9px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="stkSearch" type="search" placeholder="ابحث بالاسم أو الرمز" aria-label="بحث في الأسهم" style="flex:1;min-width:0;border:0;outline:0;background:none;color:var(--tp);font:inherit;font-size:14px" oninput="stkFilter(this.value)"></div>
  <div class="stabs">${[['opp','فرص'],['all','الكل'],['own','المملوكة'],['watch','المراقبة'],['cmp','مقارنة']].map(([k,t])=>`<a href="#/stocks/${k}/${srt}" class="${f==k?'on':''}">${t}</a>`).join('')}</div>
- ${list.length?`<div class="sgrid">${list.map(t=>stRow(t)).join('')}</div>`:(f=='opp'?'<div class="card"><b>مفيش فرصة جاهزة دلوقتي</b><div class="mut" style="margin-top:4px">كل الأسهم عليها مانع النهاردة. الأسباب ظاهرة تحت كل سهم في تاب «الكل».</div></div>':'<div class="card mut">لا توجد نتائج</div>')}
+ ${list.length?`<div class="sgrid">${list.map(t=>stRow(t)).join('')}</div><div class="card mut" id="stkNoRes" style="display:none">لا توجد نتائج مطابقة للبحث</div>`:(f=='opp'?'<div class="card"><b>مفيش فرصة جاهزة دلوقتي</b><div class="mut" style="margin-top:4px">كل الأسهم عليها مانع النهاردة. الأسباب ظاهرة تحت كل سهم في تاب «الكل».</div></div>':'<div class="card mut">لا توجد نتائج</div>')}
 ${tabs('stocks')}`}
 function posCard3(tk){const ls=S.lots.filter(l=>l.tk===tk&&l.rem>0);if(!ls.length)return '';
  let q=0,cost=0;ls.forEach(l=>{const r=Number(l.rem)||0;q+=r;cost+=r*lotCost(l)});
@@ -7063,6 +7065,11 @@ function fin2Series(tk,m,per){
   if(per==='y'){for(let y=2025;y>=2023;y--)out.push({lab:String(y),v:fin2Sum(tk,m.key,y,[1,2,3,4])})}
   else if(per==='9'){for(let y=2026;y>=2024;y--)out.push({lab:'9م '+y,v:fin2Sum(tk,m.key,y,[1,2,3])})}
   else{const lq=fin2LatestQ(tk);if(lq){for(let y=+lq.period_end.slice(0,4);y>=+lq.period_end.slice(0,4)-2;y--){const p=fin2Q(tk).find(x=>+x.period_end.slice(0,4)===y&&x.quarter_number===lq.quarter_number);out.push({lab:'Q'+lq.quarter_number+' '+y,v:p&&isN(((p.key_items||{})[m.key]||{}).value)?p.key_items[m.key].value:null})}}}
+  if(!out.some(r=>isN(r.v))&&(per==='y'||per==='9')){ /* سنة مالية غير ميلادية (زي CPCI بتنتهي يونيو): آخر نافذة مالية كاملة من الأرباع الموجودة */
+   const ps=fin2Q(tk),need=per==='y'?[1,2,3,4]:[1,2,3],endQ=per==='y'?4:3;
+   for(let i=ps.length-1;i>=0;i--){if(ps[i].quarter_number!==endQ)continue;const win=ps.slice(i-need.length+1,i+1);
+    if(win.length===need.length&&win.every((p,j)=>p.quarter_number===need[j]&&isN(((p.key_items||{})[m.key]||{}).value))){
+     out[0]={lab:(per==='y'?'سنة حتى ':'9م حتى ')+ps[i].period_end.slice(5,7)+'/'+ps[i].period_end.slice(0,4),v:win.reduce((a,p)=>a+p.key_items[m.key].value,0)};break}}}
   return out}
  if(m.src==='eps'){if(per==='y'){for(let y=2025;y>=2023;y--)out.push({lab:String(y),v:finCell(tk,127,y-2020)});return out}return fin2Series(tk,{src:'qsum',key:'eps'},per)}
  if(m.src==='gmargin'||m.src==='invturn'){
