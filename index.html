@@ -212,9 +212,13 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 .fv5tick{position:absolute;top:50%;width:5px;height:20px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:3px;transform:translate(-50%,-50%);display:block;z-index:2}
 .fv5dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--bg-card);transform:translate(-50%,-50%);display:block;z-index:3}
 .fv5pl{position:absolute;top:-22px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
-.fv5lab2{margin-top:4px}
+.fv5lab2{margin-top:4px;padding:0 7%}
+.fv5lab3{padding:0 2%}
 .fv5lab2 span{white-space:nowrap}
 .fv5lab2 b{font-size:15px;font-weight:800;color:var(--ink);margin-inline-start:2px}
+/* خط 12px هو أرضية التطبيق، فالضغط في الشاشات الضيقة بيبقى على الهامش الجانبي مش على الخط. */
+@media(max-width:379px){.fv5lab2{padding:0 4%}.fv5lab3{padding:0 1%}}
+@media(max-width:339px){.fv5lab2{padding:0 1%}.fv5lab3{flex-wrap:wrap;row-gap:2px}}
 .rv3h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .rv3reco{margin:10px 12px 0;font-size:14px;line-height:1.6;color:var(--ink)}
 .rv3more{margin:10px 12px 12px}
@@ -6815,14 +6819,18 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const sLo=coreLo-_pad,sHi=coreHi+_pad,sp=(sHi-sLo)||1;
  const P=z=>Math.max(0,Math.min(100,(1-(z-sLo)/sp)*100));
  const xl=Math.max(10,Math.min(90,P(pr)));
- const pLo=P(lo),pHi=P(hi),pFv=P(fv!=null?fv:pr);
- /* التسميات بتقف على طرفي النطاق نفسه (مش على طرف البار)، فهي بتبعد عن الطرف بمقدار الهامش لما السعر يطلع برة.
-    لو النطاق ضيق أوي والقيم هتتراكب، بترجع لصف واحد مرن بدل التراكب. */
- /* التسميات على مسافة الهامش نفسه من طرفي البار (7%)، فهي مش لازقة في الطرف في أي حالة. */
- const lab=`<div class="d2lab fv5lab2" style="padding:0 7%"><span>أقل <b>${rg?L(fmtP(lo)):'—'}</b></span><span>الأساسية <b>${fv!=null?L(fmtP(fv)):'—'}</b></span><span>أعلى <b>${rg?L(fmtP(hi)):'—'}</b></span></div>`;
+ /* التسميات على مسافة الهامش نفسه من طرفي البار (7%). الأساسية لو واقعة على طرف، الخانتين بيتدموا في واحدة:
+    رقم واحد واسمين (مثال TMGH: «الأساسية · أقل تقدير 73.07»). الأساسية في النص = 3 خانات. مفيش رقم افتراضي. */
+ const _eqL=fv!=null&&rg&&Math.abs(fv-lo)<1e-9,_eqH=fv!=null&&rg&&Math.abs(fv-hi)<1e-9;
+ const _nmA='<span style="color:var(--cneg)">أقل تقدير</span>',_nmH='<span style="color:var(--cpos)">أعلى تقدير</span>',_nmB='<span class="mut">الأساسية · </span>';
+ const lab=(_eqL&&!_eqH)
+  ?`<div class="d2lab fv5lab2"><span>${_nmB}${_nmA} <b>${L(fmtP(lo))}</b></span><span>${_nmH} <b>${L(fmtP(hi))}</b></span></div>`
+  :(_eqH&&!_eqL)
+  ?`<div class="d2lab fv5lab2"><span>${_nmA} <b>${L(fmtP(lo))}</b></span><span>${_nmB}${_nmH} <b>${L(fmtP(hi))}</b></span></div>`
+  :`<div class="d2lab fv5lab2 fv5lab3"><span>${_nmA} <b>${rg?L(fmtP(lo)):'—'}</b></span><span>الأساسية <b>${fv!=null?L(fmtP(fv)):'—'}</b></span><span>${_nmH} <b>${rg?L(fmtP(hi)):'—'}</b></span></div>`;
  const bar=`<div class="fv5bar"><i class="fv5grad"></i>${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
  ${lab}`;
- return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${infoBtn('d2fv_'+tk,'النطاق من القيمة الأساسية والمراجع الموجودة في البيانات. ده بيقلل التشتت المعروض، مش عدم اليقين.','القيمة العادلة')}${chip}</div>${bar}</div>`;}
+ return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${infoBtn('d2fv_'+tk,'الأساسية = تقديرنا من القوائم، أو وسيط المصادر المؤهلة لو موجود. أقل/أعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين. السعر الحالي خارج الحساب.','القيمة العادلة')}${chip}</div>${bar}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
