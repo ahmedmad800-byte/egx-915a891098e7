@@ -219,13 +219,13 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 .fv5tick{position:absolute;top:50%;width:5px;height:22px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:3px;transform:translate(-50%,-50%);display:block;z-index:2;box-shadow:0 0 0 1px var(--bg-card)}
 .fv5dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--bg-card);transform:translate(-50%,-50%);display:block;z-index:3}
 .fv5pl{position:absolute;top:-22px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
-.fv5lab2{margin-top:4px;padding:0 7%}
-.fv5lab3{padding:0 2%}
-.fv5lab2 span{white-space:nowrap}
-.fv5lab2 b{font-size:15px;font-weight:800;color:var(--ink);margin-inline-start:2px}
-/* خط 12px هو أرضية التطبيق، فالضغط في الشاشات الضيقة بيبقى على الهامش الجانبي مش على الخط. */
-@media(max-width:379px){.fv5lab2{padding:0 4%}.fv5lab3{padding:0 1%}}
-@media(max-width:339px){.fv5lab2{padding:0 1%}.fv5lab3{flex-wrap:wrap;row-gap:2px}}
+.fv5lab2{position:relative;height:36px;margin-top:5px}
+.fv5blk{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.2}
+.fv5blk b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
+.fv5blk i{display:block;font-style:normal;font-size:12px;font-weight:500;color:var(--dmut);margin-top:1px}
+/* لو المساحة ضيقة، الخط اللي بيصغر هو خط الاسم مش خط الرقم، والكلام مايتقصّش. */
+@media(max-width:379px){.fv5blk i{font-size:11px}}
+@media(max-width:339px){.fv5blk i{font-size:10px}}
 .rv3h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .rv3reco{margin:10px 12px 0;font-size:14px;line-height:1.6;color:var(--ink)}
 .rv3more{margin:10px 12px 12px}
@@ -6833,15 +6833,25 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const sLo=coreLo-_pad,sHi=coreHi+_pad,sp=(sHi-sLo)||1;
  const P=z=>Math.max(0,Math.min(100,(1-(z-sLo)/sp)*100));
  const xl=Math.max(10,Math.min(90,P(pr)));
- /* التسميات على مسافة الهامش نفسه من طرفي البار (7%). الأساسية لو واقعة على طرف، الخانتين بيتدموا في واحدة:
-    رقم واحد واسمين (مثال TMGH: «الأساسية · أقل تقدير 73.07»). الأساسية في النص = 3 خانات. مفيش رقم افتراضي. */
+ /* التسميات بلوكات متراكمة: الرقم فوق والاسم تحته، وكل بلوك متوسّط تحت علامته على البار.
+    الأساسية لو واقعة على طرف، البلوك بيتدّم في واحد: رقم واحد وتحته الاسمين («الأساسية · أقل تقدير»). */
  const _eqL=fv!=null&&rg&&Math.abs(fv-lo)<1e-9,_eqH=fv!=null&&rg&&Math.abs(fv-hi)<1e-9;
- const _nmA='<span style="color:var(--cneg)">أقل تقدير</span>',_nmH='<span style="color:var(--cpos)">أعلى تقدير</span>',_nmB='<span class="mut">الأساسية · </span>';
- const lab=(_eqL&&!_eqH)
-  ?`<div class="d2lab fv5lab2"><span>${_nmB}${_nmA} <b>${L(fmtP(lo))}</b></span><span>${_nmH} <b>${L(fmtP(hi))}</b></span></div>`
-  :(_eqH&&!_eqL)
-  ?`<div class="d2lab fv5lab2"><span>${_nmA} <b>${L(fmtP(lo))}</b></span><span>${_nmB}${_nmH} <b>${L(fmtP(hi))}</b></span></div>`
-  :`<div class="d2lab fv5lab2 fv5lab3"><span>${_nmA} <b>${rg?L(fmtP(lo)):'—'}</b></span><span>الأساسية <b>${fv!=null?L(fmtP(fv)):'—'}</b></span><span>${_nmH} <b>${rg?L(fmtP(hi)):'—'}</b></span></div>`;
+ const _nmA='<i style="color:var(--cneg)">أقل تقدير</i>',_nmH='<i style="color:var(--cpos)">أعلى تقدير</i>',_nmB='<i>الأساسية</i>';
+ const _num=v=>`<b>${v!=null?L(fmtP(v)):'—'}</b>`;
+ /* عرض البلوك المقدّر بالنسبة لعرض البار (بلوك عادي ~60px، ومدموج ~116px) — بيتغيّر مع عرض الشاشة عشان الفرقعة تفضل صح. */
+ const _barW=Math.max(200,((typeof window!=='undefined'&&window.innerWidth)||390)-60);
+ const _w1=Math.round(60/_barW*100),_w2=Math.round(116/_barW*100);
+ let _bx;
+ if(!rg)_bx=[{c:(fv!=null?P(fv):50),w:_w1,html:_num(fv)+_nmB}];
+ else if(_eqL&&!_eqH)_bx=[{c:P(hi),w:_w1,html:_num(hi)+_nmH},{c:P(lo),w:_w2,html:_num(lo)+'<i>الأساسية · <span style="color:var(--cneg)">أقل تقدير</span></i>'}];
+ else if(_eqH&&!_eqL)_bx=[{c:P(hi),w:_w2,html:_num(hi)+'<i>الأساسية · <span style="color:var(--cpos)">أعلى تقدير</span></i>'},{c:P(lo),w:_w1,html:_num(lo)+_nmA}];
+ else _bx=[{c:P(hi),w:_w1,html:_num(hi)+_nmH},{c:(fv!=null?P(fv):P(pr)),w:_w1,html:_num(fv)+_nmB},{c:P(lo),w:_w1,html:_num(lo)+_nmA}];
+ /* فرقعة بسيطة: البلوكات بتتزق بعيد عن بعضها لو المسافة أقل من نص مجموع عرضيهم، وبعدها تتقصّر على حدود البار. */
+ _bx.sort((a,b)=>a.c-b.c);
+ _bx.forEach(b=>{b.c=Math.max(b.w/2,Math.min(100-b.w/2,b.c))});
+ for(let i=1;i<_bx.length;i++){const need=(_bx[i-1].w+_bx[i].w)/2+2;if(_bx[i].c-_bx[i-1].c<need)_bx[i].c=_bx[i-1].c+need}
+ for(let i=_bx.length-1;i>=0;i--){const h=_bx[i].w/2;if(_bx[i].c>100-h){_bx[i].c=100-h;if(i>0){const need=(_bx[i-1].w+_bx[i].w)/2+2;if(_bx[i].c-_bx[i-1].c<need)_bx[i-1].c=_bx[i].c-need}}}
+ const lab=`<div class="fv5lab2">${_bx.map(b=>`<span class="fv5blk" style="left:${b.c.toFixed(1)}%">${b.html}</span>`).join('')}</div>`;
  /* علامة صغيرة على البار عند أقل وأعلى تقدير؛ بتتشال لو واقعة على خط الأساسية نفسه (نفس القيمة) عشان مايبقاش شكلها مكرر. */
  const _pFv=fv!=null?P(fv):null,_mk=p=>`<i class="fv5mark" style="left:${p.toFixed(1)}%"></i>`;
  const _far=p=>_pFv==null||Math.abs(p-_pFv)>=2.5;
