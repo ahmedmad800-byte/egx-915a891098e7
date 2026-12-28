@@ -209,7 +209,8 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 /* V209: بار القيمة العادلة — أقل يمين (بداية القراءة) ← أعلى شمال، والتدرج أحمر عند الأقل وبرتقالي في النص وأخضر عند الأعلى. */
 .fv5bar{position:relative;height:10px;border-radius:6px;background:var(--soft);margin:22px 0 4px}
 .fv5grad{position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,var(--g),var(--am),var(--r));display:block}
-.fv5tick{position:absolute;top:50%;width:5px;height:20px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:3px;transform:translate(-50%,-50%);display:block;z-index:2}
+.fv5mark{position:absolute;top:50%;width:2px;height:11px;border-radius:1px;background:var(--bg-card);box-shadow:0 0 0 1px var(--border-subtle);transform:translate(-50%,-50%);display:block;z-index:2}
+.fv5tick{position:absolute;top:50%;width:5px;height:22px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:3px;transform:translate(-50%,-50%);display:block;z-index:2;box-shadow:0 0 0 1px var(--bg-card)}
 .fv5dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--bg-card);transform:translate(-50%,-50%);display:block;z-index:3}
 .fv5pl{position:absolute;top:-22px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
 .fv5lab2{margin-top:4px;padding:0 7%}
@@ -6828,7 +6829,11 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
   :(_eqH&&!_eqL)
   ?`<div class="d2lab fv5lab2"><span>${_nmA} <b>${L(fmtP(lo))}</b></span><span>${_nmB}${_nmH} <b>${L(fmtP(hi))}</b></span></div>`
   :`<div class="d2lab fv5lab2 fv5lab3"><span>${_nmA} <b>${rg?L(fmtP(lo)):'—'}</b></span><span>الأساسية <b>${fv!=null?L(fmtP(fv)):'—'}</b></span><span>${_nmH} <b>${rg?L(fmtP(hi)):'—'}</b></span></div>`;
- const bar=`<div class="fv5bar"><i class="fv5grad"></i>${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
+ /* علامة صغيرة على البار عند أقل وأعلى تقدير؛ بتتشال لو واقعة على خط الأساسية نفسه (نفس القيمة) عشان مايبقاش شكلها مكرر. */
+ const _pFv=fv!=null?P(fv):null,_mk=p=>`<i class="fv5mark" style="left:${p.toFixed(1)}%"></i>`;
+ const _far=p=>_pFv==null||Math.abs(p-_pFv)>=2.5;
+ const _marks=rg?((_far(P(lo))?_mk(P(lo)):'')+(_far(P(hi))?_mk(P(hi)):'')):'';
+ const bar=`<div class="fv5bar"><i class="fv5grad"></i>${_marks}${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
  ${lab}`;
  return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${infoBtn('d2fv_'+tk,'الأساسية = تقديرنا من القوائم، أو وسيط المصادر المؤهلة لو موجود. أقل/أعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين. السعر الحالي خارج الحساب.','القيمة العادلة')}${chip}</div>${bar}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
