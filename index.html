@@ -7058,6 +7058,11 @@ window.__FIN2=window.__FIN2||{per:'y',divY:null};
 function fin2Set(p){window.__FIN2.per=p;try{route()}catch(e){}}
 function fin2Div(y){window.__FIN2.divY=y;try{route()}catch(e){}}
 function fin2Q(tk){return (((window.QALL||{})[tk]||{}).periods||[]).filter(p=>p&&p.months===3&&p.period_end&&p.row_usable!==false)}
+function fin2Sum(tk,key,year,qs){ /* مجموع أرباع سنة التوزيع لربحية السهم؛ ناقص ربع = نقص بيانات مش صفر */
+ const ps=fin2Q(tk).filter(p=>String(p.period_end).slice(0,4)===String(year)&&(qs||[1,2,3,4]).includes(p.quarter_number));
+ if(ps.length!==(qs||[1,2,3,4]).length)return null;
+ let sum=0;for(const p of ps){const v=((p.key_items||{})[key]||{}).value;if(!isN(v))return null;sum+=v}
+ return sum}
 function fin2FYE(tk){const f=((window.FYE||{}).tickers||{})[tk];return f?f.current_month:12}
 function fin2Changed(tk){const f=((window.FYE||{}).tickers||{})[tk];return !!(f&&f.changes)}
 function fin2Lab(tk,per,end){const m=end.slice(5,7),y=end.slice(0,4);
