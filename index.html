@@ -842,9 +842,10 @@ html[data-theme=dark] .fin2{--canvas:#101419;--card:#181E25;--elevated:#222A34;-
 .metric-head{display:flex;align-items:flex-start;gap:8px}
 .metric-head .mt{flex:1;min-width:0}
 .metric-head .st{flex-shrink:0;align-self:flex-start;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
-.p-row{display:grid;grid-template-columns:62px minmax(0,1fr) 88px;align-items:center;gap:8px;margin-top:8px}
+.p-row{display:grid;grid-template-columns:56px minmax(20px,1fr) auto;align-items:center;gap:8px;margin-top:8px}
+.fin2-effbox{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:12px;font-weight:700}
 .p-row .pl{white-space:nowrap;font-size:12px;color:var(--ts)}
-.p-row .pv{white-space:nowrap;text-align:left;font-size:12px}
+.p-row .pv{white-space:nowrap;text-align:left;font-size:12px;min-width:0}
 .p-bar{height:11px;border-radius:999px;background:var(--track);overflow:hidden}
 .p-bar i{display:block;height:100%;border-radius:999px}
 .per-chip{display:inline-block;padding:1px 7px;border-radius:999px;border:1px solid var(--border);font-size:12px;color:var(--ts);margin-inline-end:4px}
@@ -7143,7 +7144,7 @@ function fin2MetricCard(tk,m,per){
   const q=ch==null?null:ch*m.good;
   const col=!isN(r.v)?'var(--track)':(ch==null||Math.abs(ch)<2?'var(--warn)':(q>0?'var(--pos)':'var(--neg)'));
   const w=isN(r.v)?Math.max(3,Math.abs(r.v)/mx*100):0;
-  const chTxt=ch==null?'':` <span style="color:${Math.abs(ch)<2?'var(--warn)':(q>0?'var(--pos)':'var(--neg)')}">${ch>=0?'▲':'▼'} <span class="num">${fmt(Math.abs(ch),1)}%</span></span>`;
+  const chTxt=ch==null?' <span class="mut">-</span>':` <span style="color:${Math.abs(ch)<2?'var(--warn)':(q>0?'var(--pos)':'var(--neg)')}">${ch>=0?'▲':'▼'} <span class="num">${fmt(Math.abs(ch),1)}%</span></span>`;
   return `<div class="p-row"><span class="pl">${L(r.lab)}</span><div class="p-bar"><i style="width:${w.toFixed(1)}%;background:${col}"></i></div><span class="pv"><span class="num">${L(fin2Fmt(r.v,m.f))}</span>${chTxt}</span></div>`}).join('');
  return `<div class="card"><div class="metric-head"><div class="mt"><b>${L(m.n)}</b><div class="mut" style="font-size:12px">${L(m.hint)}</div><div style="margin-top:4px">${chips}</div></div><span class="st" style="background:var(--${st.c}-soft);color:var(--${st.c})">${L(st.t)}</span></div>${body}</div>`}
 function fin2Tab(tk,fx){
@@ -7164,7 +7165,13 @@ function fin2Tab(tk,fx){
  const r0=26,C0=2*Math.PI*r0,off=score==null?C0:C0*(1-Math.max(0,Math.min(100,score))/100);
  const ring=`<svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><circle cx="32" cy="32" r="${r0}" fill="none" stroke="var(--track)" stroke-width="7"/><circle cx="32" cy="32" r="${r0}" fill="none" stroke="var(--${score==null?'warn':score>=55?'pos':score>=40?'warn':'neg'})" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C0.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="var(--tp)">${score==null?'—':Math.round(score)}</text></svg>`;
  const x=getRC()[tk]||{},v=x.val||{},fvC=isN(v.displayValue)?v.displayValue:null;
- const summary=`<div class="card"><div style="display:flex;gap:14px;align-items:center"><div style="text-align:center">${ring}<div class="mut" style="font-size:12px">من <span class="num">100</span></div></div>
+ const _chg=key=>{const r=fin2Series(tk,{src:'qsum',key},per);return (r[0]&&r[1]&&isN(r[0].v)&&isN(r[1].v)&&r[1].v!==0)?(r[0].v-r[1].v)/Math.abs(r[1].v)*100:null};
+ const _revCh=_chg('revenue'),_profCh=_chg('net_income');
+ const _eff=score==null?'نقص بيانات':score>=70?'قوية':score>=40?'متوسطة':'ضعيفة';
+ const _effCol=score==null?'warn':score>=70?'pos':score>=40?'warn':'neg';
+ const _dlt=(lab,ch)=>`<span>${lab} ${ch==null?'<span class="num">-</span>':`<span style="color:var(--${Math.abs(ch)<2?'warn':ch>0?'pos':'neg'})">${ch>=0?'▲':'▼'} <span class="num">${fmt(Math.abs(ch),1)}%</span></span>`}</span>`;
+ const _effBox=`<div class="fin2-effbox" style="background:var(--${_effCol}-soft);color:var(--${_effCol})">${cls==='قوية'?'':`<span>الكفاءة المالية: ${_eff}</span>`}${_dlt('إيرادات',_revCh)}${_dlt('أرباح',_profCh)}</div>`;
+ const summary=`<div class="card">${_effBox}<div style="display:flex;gap:14px;align-items:center"><div style="text-align:center">${ring}<div class="mut" style="font-size:12px">من <span class="num">100</span></div></div>
  <div style="flex:1;min-width:0"><span class="fin2-master-pill" style="background:var(--${pillCol}-soft);color:var(--${pillCol})">${pillCol==='pos'?'▲':pillCol==='neg'?'▼':'●'} ${L(tw||'اتجاه التسعة أشهر غير مكتمل')}</span>
  <div style="font-size:16px;font-weight:800;margin-top:8px">مؤشر القوة المالية: ${L(cls)}</div>
  <div class="mut" style="font-size:12px">${score==null?'القوائم المالية مش مكتملة لحساب المؤشر.':'درجة المحرك المالية من القوائم، مش احتمال نجاح.'}</div></div></div>
@@ -7177,7 +7184,7 @@ function fin2Tab(tk,fx){
  const capFmt=v=>!isN(v)?'نقص بيانات':(v>=1000?fmt(v/1000,1)+' مليار':fmt(v,0)+' مليون');
  const ff=isN(s.free_float_m)?s.free_float_m:null,ffp=isN(s.free_float_pct)?s.free_float_pct:null;
  const snap=`<div class="fin2-grid2">
- <div class="card snap-tile"><div class="mut" style="font-size:12px">القيمة السوقية الحالية</div><b style="font-size:16px"><span class="num">${L(capFmt(mc?mc.cap:null))}</span></b><div class="snap-sub mut" style="font-size:12px"><span>مقارنة بالقمة</span><span class="num">${(mc&&athCap)?L(fmt((mc.cap/athCap-1)*100,1)+'%'):'نقص بيانات'}</span></div></div>
+ <div class="card snap-tile"><div class="mut" style="font-size:12px">القيمة السوقية الحالية</div><b style="font-size:16px"><span class="num">${L(capFmt(mc?mc.cap:null))}</span></b><div class="snap-sub mut" style="font-size:12px"><span>مقارنة بالقمة</span><span class="num" style="font-weight:800;color:var(--${(mc&&athCap)?(((mc.cap/athCap-1)*100)>=-5?'pos':((mc.cap/athCap-1)*100)>=-25?'warn':'neg'):'warn'})">${(mc&&athCap)?L(fmt((mc.cap/athCap-1)*100,1)+'%'):'نقص بيانات'}</span></div></div>
  <div class="card snap-tile"><div class="mut" style="font-size:12px">أعلى قيمة سوقية (ATH)</div><b style="font-size:16px"><span class="num">${L(capFmt(athCap))}</span></b><div class="snap-sub mut" style="font-size:12px"><span>تاريخ القمة</span><span class="num">${ath?L(DMY(ath.d)):'نقص بيانات'}</span></div></div>
  <div class="card snap-tile"><div class="mut" style="font-size:12px">إجمالي الأسهم</div><b style="font-size:16px"><span class="num">${mc?L(fmt(mc.count,mc.count>=1000?0:2))+' مليون':'نقص بيانات'}</span></b><div class="mut" style="font-size:12px">المُصدَرة والمدفوعة</div></div>
  <div class="card snap-tile"><div class="mut" style="font-size:12px">الأسهم الحرة</div><b style="font-size:16px"><span class="num">${ff!=null?L(fmt(ff,2))+' مليون':'نقص بيانات'}</span></b>${ffp!=null?`<div class="mini-track"><i style="width:${Math.max(0,Math.min(100,ffp)).toFixed(1)}%"></i></div><div class="snap-sub mut" style="font-size:12px"><span>نسبة التداول الحر</span><span class="num">${L(fmt(ffp,1)+'%')}</span></div>`:'<div class="mut" style="font-size:12px">نسبة التداول الحر: نقص بيانات</div>'}</div></div>`;
