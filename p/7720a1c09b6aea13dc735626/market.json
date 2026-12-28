@@ -401,9 +401,9 @@
    "EFID",
    "ايديتا للصناعات الغذائية",
    "أغذية و مشروبات و تبغ",
-   22.15,
-   0.05,
-   46394.05
+   22.11,
+   -0.14,
+   46310.27
   ],
   [
    "AIFI",
@@ -969,9 +969,9 @@
    "RACC",
    "راية لخدمات مراكز الاتصالات",
    "اتصالات و اعلام و تكنولوجيا المعلومات",
-   8.29,
-   1.22,
-   1651.41
+   8.26,
+   0.85,
+   1645.43
   ],
   [
    "PRCL",
@@ -1177,9 +1177,9 @@
    "FAIT",
    "بنك فيصل الاسلامي المصرية بالجنية",
    "بنوك",
-   48.09,
-   0.19,
-   10864.09
+   47.94,
+   -0.13,
+   10830.2
   ],
   [
    "GOUR",
@@ -1473,9 +1473,9 @@
    "CPCI",
    "القاهرة للادوية والصناعات الكيماوية",
    "رعاية صحية و ادوية",
-   464.65,
-   0.01,
-   6939.28
+   465.48,
+   0.19,
+   6951.68
   ],
   [
    "ICID",
@@ -1980,6 +1980,50 @@
    "after_chg": 0.35,
    "src": "prices.json rewrite on 2026-12-24 — the 2026-12-23 close now equals the official previous close for 2026-12-24",
    "reason": "إقفال 2026-12-23 كان مؤقتًا وقت بناء الملف؛ prices.json بعد إضافة جلسة 2026-12-24 بقى فيه الإقفال الرسمي (previousClose)، فاتصحح الإقفال والنسبة والكاب."
+  },
+  {
+   "date": "2026-12-27",
+   "tk": "EFID",
+   "field": "c",
+   "before": 22.15,
+   "after": 22.11,
+   "before_chg": 0.05,
+   "after_chg": -0.14,
+   "src": "prices.json 2026-12-27 close corrected on 2026-12-28 (mubasher chartData previousClose = official close)",
+   "reason": "إقفال 2026-12-27 اتظبط في prices.json بعد ما previousClose الرسمي ظهر يوم 2026-12-28، فاتحدّث الإقفال والنسبة والكاب هنا كمان."
+  },
+  {
+   "date": "2026-12-27",
+   "tk": "RACC",
+   "field": "c",
+   "before": 8.29,
+   "after": 8.26,
+   "before_chg": 1.22,
+   "after_chg": 0.85,
+   "src": "prices.json 2026-12-27 close corrected on 2026-12-28 (mubasher chartData previousClose = official close)",
+   "reason": "إقفال 2026-12-27 اتظبط في prices.json بعد ما previousClose الرسمي ظهر يوم 2026-12-28، فاتحدّث الإقفال والنسبة والكاب هنا كمان."
+  },
+  {
+   "date": "2026-12-27",
+   "tk": "FAIT",
+   "field": "c",
+   "before": 48.09,
+   "after": 47.94,
+   "before_chg": 0.19,
+   "after_chg": -0.13,
+   "src": "prices.json 2026-12-27 close corrected on 2026-12-28 (mubasher chartData previousClose = official close)",
+   "reason": "إقفال 2026-12-27 اتظبط في prices.json بعد ما previousClose الرسمي ظهر يوم 2026-12-28، فاتحدّث الإقفال والنسبة والكاب هنا كمان."
+  },
+  {
+   "date": "2026-12-27",
+   "tk": "CPCI",
+   "field": "c",
+   "before": 464.65,
+   "after": 465.48,
+   "before_chg": 0.01,
+   "after_chg": 0.19,
+   "src": "prices.json 2026-12-27 close corrected on 2026-12-28 (mubasher chartData previousClose = official close)",
+   "reason": "إقفال 2026-12-27 اتظبط في prices.json بعد ما previousClose الرسمي ظهر يوم 2026-12-28، فاتحدّث الإقفال والنسبة والكاب هنا كمان."
   }
  ],
  "excluded": [
@@ -2005,5 +2049,5 @@
   "DEIN"
  ],
  "noprint_note": "last recorded close kept, change null, no zero and no estimate",
- "built_at": "2026-12-27T15:50:00+02:00"
+ "built_at": "2026-12-28T12:40:00+02:00"
 }
