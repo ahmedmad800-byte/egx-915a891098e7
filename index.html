@@ -209,6 +209,10 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 /* V209: بار القيمة العادلة — أقل يمين (بداية القراءة) ← أعلى شمال، والتدرج أحمر عند الأقل وبرتقالي في النص وأخضر عند الأعلى. */
 .fv5bar{position:relative;height:10px;border-radius:6px;background:var(--soft);margin:22px 0 4px}
 .fv5grad{position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,var(--g),var(--am),var(--r));display:block}
+.fv5cb{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.fv5pct{font-size:12px;font-weight:800;line-height:1.1;white-space:nowrap}
+.fv5pct.up{color:var(--cneg)}
+.fv5pct.dn{color:var(--cpos)}
 .fv5mark{position:absolute;top:50%;width:2px;height:11px;border-radius:1px;background:var(--bg-card);box-shadow:0 0 0 1px var(--border-subtle);transform:translate(-50%,-50%);display:block;z-index:2}
 .fv5tick{position:absolute;top:50%;width:5px;height:22px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:3px;transform:translate(-50%,-50%);display:block;z-index:2;box-shadow:0 0 0 1px var(--bg-card)}
 .fv5dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--bg-card);transform:translate(-50%,-50%);display:block;z-index:3}
@@ -6808,7 +6812,11 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  if(fvSuspended(tk))return `<div class="card d2"><div class="h"><span>القيمة العادلة</span></div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:(isN(v.AHcalc)?v.AHcalc:null);
  const chipTxt=(v.approved!=null)?'قيمة معتمدة':(isN(v.displayValue)?'تقديري':(v.fvState||v.fvLabel||'غير مكتملة'));
- const chip=`<span class="d2c">${L(chipTxt)}</span>`;
+ /* نسبة السعر عن الأساسية — نفس معادلة سطر الكارت «السعر أعلى/أقل من القيمة العادلة بـ X%»: (السعر ÷ الأساسية − 1) × 100.
+    فوق الأساسية = أحمر بعلامة +، تحتها = أخضر بعلامة −. لو الأساسية مش محسوبة، النسبة بتختفي (مفيش شرطة). */
+ const _fp=(fv!=null&&isN(pr)&&pr>0&&fv>0)?(pr/fv-1)*100:null;
+ const _fpTxt=_fp==null?'':((_fp>=0?'+':'−')+fmt(Math.abs(_fp),1)+'%');
+ const chip=`<span class="fv5cb"><span class="d2c">${L(chipTxt)}</span>${_fpTxt?`<span class="fv5pct ${_fp>=0?'up':'dn'}">${L(_fpTxt)}</span>`:''}</span>`;
  /* النطاق من refRange الموجود فقط؛ مفيش نطاق مخترع ولا قيمة أساسية من حساب بنك غير معتمد. */
  const _comp=[fv].concat(v.refs||[]).filter(isN);const rg=_comp.length>=2?[Math.min(..._comp),Math.max(..._comp)]:null;
  if(fv==null&&!rg)return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${chip}</div><div class="mut">${L(v.fvLabel||'لا قيمة معتمدة')} — مفيش رقم ولا نطاق مراجع معروض.</div></div>`;
