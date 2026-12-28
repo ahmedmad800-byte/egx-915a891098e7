@@ -6810,7 +6810,7 @@ function rulerCard2(tk){
  const X=v=>Math.max(0,Math.min(100,(1-(v-lo)/span)*100));
  const xt=X(tgt),xs=X(stop),xd=X(D),xl=Math.max(6,Math.min(94,xd));
  return `<div class="card d2" id="ruler2"><div class="rul5"><div class="d2bar"><i style="position:absolute;left:${Math.min(xt,xd).toFixed(1)}%;top:0;height:10px;width:${Math.abs(xd-xt).toFixed(1)}%;background:var(--g);display:block;border-radius:6px"></i><i style="position:absolute;left:${Math.min(xs,xd).toFixed(1)}%;top:0;height:10px;width:${Math.abs(xs-xd).toFixed(1)}%;background:var(--status-neg-soft);display:block;border-radius:6px"></i><span class="rul5pl" style="left:${xl.toFixed(1)}%">${L(fmt(D,2))}</span><i class="rul5dot" style="left:${xd.toFixed(1)}%"></i></div></div>
- <div class="rul5lab"><span class="s" style="color:var(--cneg)">وقف <b>${L(fmt(stop,2))}</b> ${L(pct((stop/D-1)*100,1))}</span><span class="t" style="color:var(--cpos)">الهدف <b>${L(fmt(tgt,2))}</b> ${L(pct((tgt/D-1)*100,1))}</span></div></div>`;}
+ <div class="rul5lab"><span class="s" style="color:var(--cneg)">وقف <b>${L(fmt(stop,2))}</b> ${L(pct((stop/D-1)*100,1))}</span><span class="t" style="color:var(--cpos)">الهدف (مقاومة) <b>${L(fmt(tgt,2))}</b> ${L(pct((tgt/D-1)*100,1))}</span></div></div>`;}
 /* كارت القرار: صندوق قرار المحفظة + صندوق القرار العام + عدّادي درجة الإشارة والشروط. */
 function decCard2(tk){
  const sg=signalOf(tk),x=(sg&&sg.x)||getRC()[tk]||{},d=decSix(tk),R=decReasons(tk),p=position(tk),pr=px(tk);
@@ -6854,10 +6854,12 @@ function rrCard2(tk){const x=getRC()[tk]||{},rr=rrShow(tk),pr=px(tk);
  const minRR=CF.P.minRR;
  if(!rr.ok)return `<div class="card d2" id="rr2"><div class="h"><span>العائد/المخاطرة</span>${infoBtn('d2rr_'+tk,'النسبة = المسافة للهدف ÷ المسافة للوقف. الوقف الأقرب من نصف المدى اليومي الوسيط بيخلي النسبة مضللة، فبتتعرض غير متاحة.','العائد/المخاطرة')}</div><div class="d2w"><b>${L(rr.txt||'غير متاح')}</b></div><div class="mut" style="margin-top:4px">${L(rr.note||'')}</div></div>`;
  const RR=x.lv.RR,max=Math.max(6,RR*1.05),wfill=Math.max(2,Math.min(100,RR/max*100)),wtick=minRR/max*100;
+ /* قاعدة أحمد 28 ديسمبر 2026: الشريط أخضر بس لو النسبة وصلت الحد الأدنى المقبول؛ تحته أحمر. */
+ const rrOK=RR>=minRR;
  return `<div class="card d2" id="rr2"><div class="h"><span>العائد/المخاطرة</span>${infoBtn('d2rr_'+tk,'النسبة = المسافة للهدف ÷ المسافة للوقف. العلامة على الشريط هي الحد الأدنى المقبول.','العائد/المخاطرة')}</div>
- <div class="d2w" style="direction:ltr"><b style="font-size:20px;color:var(--cpos)">${L(fmt(RR,1)+'×')}</b></div>
- <div class="d2bar" style="margin-top:6px"><i style="position:absolute;right:0;top:0;height:12px;width:${wfill.toFixed(1)}%;background:var(--g);display:block"></i><i style="position:absolute;right:${wtick.toFixed(1)}%;top:-3px;height:18px;width:2px;background:var(--ink)"></i></div>
- <div class="d2lab" style="margin-top:4px;position:relative"><span class="mut">0</span><span class="mut" style="position:absolute;right:${wtick.toFixed(1)}%;transform:translateX(50%)">الحد ${L(fmt(minRR,1))}</span><span class="mut">${L(fmt(max,1))}</span></div></div>`;}
+ <div class="d2w" style="direction:ltr"><b style="font-size:20px;color:${rrOK?'var(--cpos)':'var(--cneg)'}">${L(fmt(RR,1)+'×')}</b></div>
+ <div class="d2bar" style="margin-top:6px"><i style="position:absolute;right:0;top:0;height:12px;width:${wfill.toFixed(1)}%;background:${rrOK?'var(--g)':'var(--r)'};display:block"></i><i style="position:absolute;right:${wtick.toFixed(1)}%;top:-3px;height:18px;width:2px;background:var(--ink)"></i></div>
+ <div class="d2lab" style="margin-top:4px;position:relative"><span class="mut">0</span><span class="mut" style="position:absolute;right:${wtick.toFixed(1)}%;transform:translateX(50%)">الحد ${L(fmt(minRR,1))}</span><span class="mut">${L(fmt(max,1))}</span></div>${(function(){/* أحمد 28/12/2026: أقصى سعر دخول مجدٍ = (الهدف + 2×الوقف) ÷ 3 — أعلى سعر بيحقق الحد الأدنى للعائد/المخاطرة */const t2=isN(tgt)?tgt:null,st2=isN(stop)?stop:null;if(!(t2>0)||!(st2>0)||st2>=t2)return '';const me=(t2+minRR*st2)/(1+minRR);const zl=(zoneInfo(tk)||{}).lo;const gap=(isN(zl)&&zl>me)?(' — أدنى سعر في منطقة الدخول '+fmt(zl,2)+' أعلى منه، فمفيش سعر في المنطقة بيحقق '+fmt(minRR,1)+'×'):'';return '<div class="mut" style="margin-top:6px;font-size:12px;direction:rtl">أقصى سعر دخول مجدٍ <b class="num">'+fmt(me,2)+'</b> ج.م = (الهدف + '+fmt(minRR,1)+'×الوقف) ÷ '+(1+minRR)+gap+'</div>'})()}</div>`;}
 /* كارت القيمة العادلة: البلوكات متوسّطة على علاماتها بالظبط. لو بلوكين اتقاربوا، اللي بيصغر هو خط الاسم بس
    (الرقم ثابت)، ولو بلوك طلع برة الكارت الاسم بيلفّ سطر تاني — مفيش قصّ كلام ومفيش إزاحة. بتتنادى بعد كل رندر. */
 function fvFit(){
@@ -6898,7 +6900,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* نسبة السعر عن الأساسية — نفس معادلة سطر الكارت «السعر أعلى/أقل من القيمة العادلة بـ X%»: (السعر ÷ الأساسية − 1) × 100.
     فوق الأساسية = أحمر بعلامة +، تحتها = أخضر بعلامة −. لو الأساسية مش محسوبة، النسبة بتختفي (مفيش شرطة). */
  const _fp=(fv!=null&&isN(pr)&&pr>0&&fv>0)?(pr/fv-1)*100:null;
- const _fpTxt=_fp==null?'':((_fp>=0?'+':'−')+fmt(Math.abs(_fp),1)+'%');
+ const _fpTxt=_fp==null?'':((_fp>=0?'أعلى بـ ':'أقل بـ ')+fmt(Math.abs(_fp),1)+'%');
  const chip=`<span class="fv5cb"><span class="d2c">${L(chipTxt)}</span>${_fpTxt?`<span class="fv5pct ${_fp>=0?'up':'dn'}">${L(_fpTxt)}</span>`:''}</span>`;
  /* النطاق من refRange الموجود فقط؛ مفيش نطاق مخترع ولا قيمة أساسية من حساب بنك غير معتمد. */
  const _comp=[fv].concat(v.refs||[]).filter(isN);const rg=_comp.length>=2?[Math.min(..._comp),Math.max(..._comp)]:null;
@@ -6942,7 +6944,8 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _marks=rg?((_far(P(lo))?_mk(P(lo)):'')+(_far(P(hi))?_mk(P(hi)):'')):'';
  const bar=`<div class="fv5bar"><i class="fv5grad"></i>${_marks}${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
  ${lab}`;
- return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}</div>`;}
+ const _fpCap=(_fp==null||fv==null)?'':`<div class="mut" style="margin-top:6px;font-size:12px;direction:rtl">${L('السعر '+(_fp>=0?'أعلى من':'أقل من')+' القيمة الأساسية ('+fmtP(fv)+') بـ '+fmt(Math.abs(_fp),1)+'%')}</div>`;
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
@@ -7251,7 +7254,9 @@ function fin2Series(tk,m,per){
    ps.forEach(p=>{const e=String(p.end||'');out.push({lab:(nonCal||e.slice(5,7)!=='12')?('حتى '+e.slice(5,7)+'/'+e.slice(0,4)):e.slice(0,4),v:p[m.key]})});
    return fin2Pad(out,per)}
   if(per==='9'){/* ytd2026 ميلادي يناير-سبتمبر؛ لغير ديسمبر مش 9 شهور مالية فما يتعرضش كده */
-   out.push({lab:'9م 2026',v:(!nonCal&&isN(Q[m.qkey]))?Q[m.qkey]:null},{lab:'-',v:null},{lab:'-',v:null});return out}
+   /* أحمد 28/12/2026: شواشن المقارنة لازمة — نفس البند في 9م 2025 بجانب 9م 2026 (ولو مش موجود تتعرض ناقصة، مش صفر) */
+ const _q25=String(m.qkey).replace('2026','2025');
+ out.push({lab:'9م 2026',v:(!nonCal&&isN(Q[m.qkey]))?Q[m.qkey]:null},{lab:'9م 2025',v:(!nonCal&&isN(Q[_q25]))?Q[_q25]:null},{lab:'-',v:null});return out}
   const lq=fin2LatestQ(tk);for(let i=0;i<3;i++)out.push({lab:'-',v:null});return out}
  if(m.src==='ebitdam'){
   if(nonCal)return fin2Pad([],per); /* EBITDA ميلادي وإيراد مالي: أساسين مختلفين */
@@ -7273,9 +7278,9 @@ function fin2Metrics(tk){
  const common=[
   {n:bank?'إجمالي الدخل':'الإيرادات',hint:'الأعلى أفضل',src:'qsum',key:'revenue',f:'m',good:1},
   {n:'صافي الربح',hint:'الأعلى أفضل',src:'qsum',key:'net_income',f:'m',good:1},
-  {n:'ربحية السهم EPS',hint:'الأعلى أفضل',src:'eps',key:'eps',f:'2',good:1},
+  {n:'ربحية السهم EPS',hint:'الأعلى أفضل · رقم مطبوع من الإفصاح على عدد الأسهم السائد في فترته؛ معامل المنحة 1.496069 يتطبق على الأرقام القديمة بس',src:'eps',key:'eps',f:'2',good:1},
   {n:'القيمة الدفترية للسهم BVPS',hint:'الأعلى أفضل',src:'bvps',f:'2',good:1},
-  {n:'إجمالي الأصول',hint:'الأعلى أفضل',src:'bal',row:153,f:'m',good:1},
+  {n:'إجمالي الأصول',hint:'محايد — الحجم مش مقياس جودة',src:'bal',row:153,f:'m',good:0},
   {n:'حقوق الملكية',hint:'الأعلى أفضل',src:'bal',row:221,f:'m',good:1}];
  let sectorItems,banner;
  if(bank){banner='خاص بقطاع البنوك';sectorItems=[
@@ -7284,7 +7289,7 @@ function fin2Metrics(tk){
   {n:'العائد على حقوق الملكية ROAE',hint:'الأعلى أفضل',src:'bank',key:'roae_pct',fkey:'roe_pct',f:'p',good:1},
   {n:'العائد على الأصول ROAA',hint:'الأعلى أفضل',src:'bank',key:'roaa_pct',fkey:'roa_pct',f:'p',good:1}]}
  else if(sec==='أغذية'){banner='خاص بشركات الأغذية';sectorItems=[
-  {n:'هامش مجمل الربح',hint:'الأعلى أفضل',src:'gmargin',f:'p',good:1},
+  {n:'هامش مجمل الربح',hint:'الأعلى أفضل · مجمل الربح الربعي أعلى من (الإيراد − التكلفة) بـ 460.84م في 2025 و 352.81م في 2024 (صف التكلفة b.EFID[138]) — مطابقة مع بيان الشركة مطلوبة',src:'gmargin',f:'p',good:1},
   {n:'معدل دوران المخزون (مرة)',hint:'الأعلى أفضل',src:'invturn',f:'2',good:1},
   {n:'التدفق النقدي التشغيلي OCF',hint:'الأعلى أفضل',src:'fund',key:'ocf',qkey:'ocf_ytd2026',f:'m',good:1}]}
  else{const ind=['أسمدة وكيماويات','معادن وألومنيوم','صناعات كهربائية وهندسية','أسمنت','مواد بناء وخزف','نسيج','بترول وكيماويات','هندسة وإنشاءات'].includes(sec);
@@ -7299,7 +7304,7 @@ function fin2Fmt(v,f){if(!isN(v))return 'نقص بيانات';
 function fin2State(m,rows){ /* حالة أحدث فترة مقابل اللي قبلها باتجاه الجودة */
  const a=rows[0]&&rows[0].v,b=rows[1]&&rows[1].v;
  if(!isN(a)||!isN(b)||b===0)return {t:'نقص بيانات',c:'warn'};
- const ch=(a-b)/Math.abs(b)*100,q=ch*m.good;
+ const ch=(a-b)/Math.abs(b)*100;if(m.good===0)return {t:'محايد',c:'warn',ch};const q=ch*m.good;
  if(Math.abs(ch)<2)return {t:'مستقر',c:'warn',ch};
  if(q>=10)return {t:'أفضل',c:'pos',ch};if(q>0)return {t:'تحسن',c:'pos',ch};
  if(q<=-10)return {t:'أسوأ',c:'neg',ch};return {t:'تراجع',c:'neg',ch}}
@@ -7313,7 +7318,7 @@ function fin2MetricCard(tk,m,per){
   const prev=rows[i+1]&&rows[i+1].v;
   const ch=(isN(r.v)&&isN(prev)&&prev!==0)?(r.v-prev)/Math.abs(prev)*100:null;
   const q=ch==null?null:ch*m.good;
-  const col=!isN(r.v)?'var(--track)':(ch==null||Math.abs(ch)<2?'var(--warn)':(q>0?'var(--pos)':'var(--neg)'));
+  const col=!isN(r.v)?'var(--track)':(ch==null||m.good===0||Math.abs(ch)<2?'var(--warn)':(q>0?'var(--pos)':'var(--neg)'));
   const w=isN(r.v)?Math.max(3,Math.abs(r.v)/mx*100):0;
   const chTxt=ch==null?'<span class="mut">-</span>':`<span style="color:${Math.abs(ch)<2?'var(--warn)':(q>0?'var(--pos)':'var(--neg)')}">${ch>=0?'▲':'▼'} <span class="num">${fmt(Math.abs(ch),1)}%</span></span>`;
   return `<div class="p-row"><span class="pl">${L(r.lab)}</span><div class="p-bar"><i style="width:${w.toFixed(1)}%;background:${col}"></i></div><span class="pv"><span class="pvv num">${L(fin2Fmt(r.v,m.f))}</span><span class="pvp">${chTxt}</span></span></div>`}).join('');
@@ -7338,6 +7343,8 @@ function fin2Tab(tk,fx){
  const T9=trend9m(tk)||{},tw=T9.word||'';
  const pillCol=/تحسن|صاعد|قوي/.test(tw)?'pos':(/تراجع|هابط|ضعيف/.test(tw)?'neg':'warn');
  const r0=26,C0=2*Math.PI*r0,off=score==null?C0:C0*(1-Math.max(0,Math.min(100,score))/100);
+ const _fcX=(getRC()[tk]||{}).fin||{};
+ const _fcP=isN(_fcX.comp)?_fcX.comp:null;const _fcN=(isN(_fcX.nR)&&isN(_fcX.nT))?(_fcX.nR+' من '+_fcX.nT):null;
  const ring=`<svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><circle cx="32" cy="32" r="${r0}" fill="none" stroke="var(--track)" stroke-width="7"/><circle cx="32" cy="32" r="${r0}" fill="none" stroke="var(--${score==null?'warn':score>=55?'pos':score>=40?'warn':'neg'})" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C0.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="var(--tp)">${score==null?'—':Math.round(score)}</text></svg>`;
  const x=getRC()[tk]||{},v=x.val||{},fvC=isN(v.displayValue)?v.displayValue:null;
  const _chg=key=>{const r=fin2Series(tk,{src:'qsum',key},per);return (r[0]&&r[1]&&isN(r[0].v)&&isN(r[1].v)&&r[1].v!==0)?(r[0].v-r[1].v)/Math.abs(r[1].v)*100:null};
@@ -7346,10 +7353,10 @@ function fin2Tab(tk,fx){
  const _effCol=score==null?'warn':score>=70?'pos':score>=40?'warn':'neg';
  const _dlt=(lab,ch)=>`<span>${lab} ${ch==null?'<span class="num">-</span>':`<span style="color:var(--${Math.abs(ch)<2?'warn':ch>0?'pos':'neg'})">${ch>=0?'▲':'▼'} <span class="num">${fmt(Math.abs(ch),1)}%</span></span>`}</span>`;
  const _effBox=`<div class="fin2-effbox" style="background:var(--${_effCol}-soft);color:var(--${_effCol})">${cls==='قوية'?'':`<span>الكفاءة المالية: ${_eff}</span>`}${_dlt('إيرادات',_revCh)}${_dlt('أرباح',_profCh)}</div>`;
- const summary=`<div class="card">${_effBox}<div style="display:flex;gap:14px;align-items:center"><div style="text-align:center">${ring}<div class="mut" style="font-size:12px">من <span class="num">100</span></div></div>
+ const summary=`<div class="card">${_effBox}<div style="display:flex;gap:14px;align-items:center"><div style="text-align:center">${ring}<div class="mut" style="font-size:12px">من <span class="num">100</span></div><div class="mut" style="font-size:12px;line-height:1.35">اكتمال البيانات <span class="num">${_fcP!=null?fmt(_fcP,0)+'%':'—'}</span>${_fcN?' ('+_fcN+')':''}</div></div>
  <div style="flex:1;min-width:0"><span class="fin2-master-pill" style="background:var(--${pillCol}-soft);color:var(--${pillCol})">${pillCol==='pos'?'▲':pillCol==='neg'?'▼':'●'} ${L(tw||'اتجاه التسعة أشهر غير مكتمل')}</span>
  <div style="font-size:16px;font-weight:800;margin-top:8px">مؤشر القوة المالية: ${L(cls)}</div>
- <div class="mut" style="font-size:12px">${score==null?'القوائم المالية مش مكتملة لحساب المؤشر.':'درجة المحرك المالية من القوائم، مش احتمال نجاح.'}</div></div></div>
+ <div class="mut" style="font-size:12px">${score==null?'القوائم المالية مش مكتملة لحساب المؤشر.':'درجة المحرك المالية من القوائم، مش احتمال نجاح. · صافي الربح المعروض إجمالي القوائم (قبل حقوق الأقلية) · ربحية السهم على نصيب مساهمي الشركة الأم — الأساس محتاج قرار أحمد.'}</div></div></div>
  <div class="fv-box fin2-fvbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b>نطاق القيمة العادلة</b>${infoBtn('fin2fv_'+tk,'المنهجية: تقدير داخلي من القوائم والمضاعفات، والقرار يقرأ القيمة المركزية بس؛ النطاق تشتت مدخلات مش هدف ولا دعم. آخر مراجعة: '+(fvAsOf(tk)?DMY(fvAsOf(tk)):'غير مسجلة')+'. أبرز مخاطرة مالية: '+(tw?('اتجاه التسعة أشهر: '+tw):'اكتمال القوائم')+'. ده بيقلل التشتت المعروض، مش عدم اليقين.','نطاق القيمة العادلة')}</span></div>
  <div class="mut" style="font-size:12px;margin-top:6px">${fvC!=null?('القيمة المركزية المعتمدة للقرار: <b class="num" style="color:var(--tp)">'+L(fmt(fvC,2))+'</b> ج.م'):'مفيش قيمة مركزية معتمدة لهذا السهم — نقص بيانات.'}</div></div></div>`;
  /* ب) لقطة السوق 2×2 */
@@ -7390,23 +7397,33 @@ function fin2Tab(tk,fx){
  if(!recent.length){div=`<div class="card"><div class="h"><span>التوزيعات النقدية</span></div><div>لا توجد توزيعات نقدية حديثة — الشركة تحتجز الأرباح للتوسع أو تغطية الالتزامات</div></div>`}
  else{
   const selY=window.__FIN2.divY&&dpsYears.some(d=>d.y===window.__FIN2.divY)?window.__FIN2.divY:dpsYears.filter(d=>isN(d.v)&&d.v>0).slice(-1)[0].y;
-  const mxD=Math.max(...dpsYears.map(d=>isN(d.v)?d.v:0),0.01);
-  const cols=dpsYears.map(d=>`<button type="button" class="div-col${d.y===selY?' sel':''}" onclick="fin2Div(${d.y})"><span class="dv num">${isN(d.v)?L(fmt(d.v,2)):'—'}</span><span class="dc" style="height:${isN(d.v)&&d.v>0?Math.max(6,d.v/mxD*78):3}px"></span><span class="dy num">${d.y}</span></button>`).join('');
+  /* قاعدة 28/12/2026 (أحمد): التوزيعات المدفوعة قبل المنحة بتتعدل بمعاملها قبل أي مقارنة بسعر ما بعدها — الأعمدة والعائد والمتوسط.
+     الرقم المخزّن (قبل المنحة) بيفضل معروض في سطر القيمة المخزّنة. */
+  const BONUS_F={EFID:1.496069};
+  const _bf=BONUS_F[tk]||1;
+  const _adjV=d=>isN(d.v)?d.v/_bf:null;
+  const mxD=Math.max(...dpsYears.map(d=>isN(d.v)?(_adjV(d)||0):0),0.01);
+  const cols=dpsYears.map(d=>`<button type="button" class="div-col${d.y===selY?' sel':''}" onclick="fin2Div(${d.y})"><span class="dv num">${isN(_adjV(d))?L(fmt(_adjV(d),2)):'—'}</span><span class="dc" style="height:${isN(_adjV(d))&&_adjV(d)>0?Math.max(6,_adjV(d)/mxD*78):3}px"></span><span class="dy num">${d.y}</span></button>`).join('');
   const sel=dpsYears.find(d=>d.y===selY);
   const ce=selY===2026&&FIN2_DIV26[tk]?{d:FIN2_DIV26[tk][1]}:(EGXD.ce||[]).filter(en=>en&&en.t===tk&&isN(en.cpn)&&String(en.d||'').slice(0,4)===String(selY))[0];
-  const dpsVals=dpsYears.filter(d=>isN(d.v)&&d.v>0).map(d=>d.v);
+  const dpsVals=dpsYears.filter(d=>isN(d.v)&&d.v>0).map(d=>d.v/_bf);
   const avgYield=(dpsVals.length&&pr>0)?(dpsVals.reduce((a,b)=>a+b,0)/dpsVals.length)/pr*100:null;
-  const _latDps=dpsYears.filter(d=>isN(d.v)&&d.v>0).slice(-1)[0];const curYield=(_latDps&&pr>0)?_latDps.v/pr*100:(isN(s.dy)&&s.dy>0?s.dy:null);
+  const _latDps=dpsYears.filter(d=>isN(d.v)&&d.v>0).slice(-1)[0];const curYield=(_latDps&&pr>0)?(_latDps.v/_bf)/pr*100:(isN(s.dy)&&s.dy>0?s.dy:null);
   const _ent=ce?ce.d:(selY+'-12-31');const _epsW=fin2Win(tk,'eps',4).filter(w=>w.end<=_ent&&w.end>String(+_ent.slice(0,4)-1)+_ent.slice(4));const _fyeM=fin2FYE(tk);const _fyY=(+_ent.slice(5,7))>=_fyeM?+_ent.slice(0,4):+_ent.slice(0,4)-1;const epsY=_epsW.length?_epsW[0].v:finCell(tk,127,_fyY-2020);
-  const payout=(isN(sel.v)&&isN(epsY)&&epsY>0)?sel.v/epsY*100:null;
+  /* التوزيع المدفوع 2026 ÷ صافي الربح — أساس واحد معلن. EFID: 0.863918 × 1,389,021,139 (الأسهم قبل المنحة بعد استبعاد الخزينة) = 1,200,000,364 ج.م · صافي 2025: الأم 2,400م والإجمالي 2,749.57م */
+  const DIV_TOT={EFID:1200000364},NI_PAR={EFID:2400000000},NI_TOT={EFID:2749570000};
+  const payoutPar=(DIV_TOT[tk]&&NI_PAR[tk])?DIV_TOT[tk]/NI_PAR[tk]*100:null;
+  const payoutTot=(DIV_TOT[tk]&&NI_TOT[tk])?DIV_TOT[tk]/NI_TOT[tk]*100:null;
+  const payout=payoutPar!=null?payoutPar:((isN(sel.v)&&isN(epsY)&&epsY>0)?sel.v/epsY*100:null);
+  const basisNote=(payoutPar!=null&&payoutTot!=null)?('نسبة التوزيع على نصيب مساهمي الشركة الأم '+fmt(payoutPar,2)+'%، وعلى صافي الربح كله '+fmt(payoutTot,2)+'%، البسط '+fmt(DIV_TOT[tk],0)+' ج.م'):'';
   const _cc=FIN2_CONSEC[tk];const consec=_cc?(_cc[0]+(_cc[1]?'+':'')):'نقص بيانات'
-  const kpi=(lab,val,extra)=>`<div class="div-kpi"><div class="mut" style="font-size:12px">${L(lab)}</div><b style="font-size:16px;${extra||''}"><span class="num">${L(val)}</span></b></div>`;
+  const kpi=(lab,val,extra,labX)=>`<div class="div-kpi"><div class="mut" style="font-size:12px">${L(lab)}${labX||''}</div><b style="font-size:16px;${extra||''}"><span class="num">${L(val)}</span></b></div>`;
   div=`<div class="card"><div class="h"><span>التوزيعات النقدية</span></div><div class="div-cols">${cols}</div>
-  <div class="div-last-strip" style="margin-top:10px;font-size:12px"><span>نهاية الحق (${selY}): ${ce?L(DMY(ce.d)):'نقص بيانات'}</span><b class="num">${isN(sel.v)?L(fmt(sel.v,2))+' ج.م':'نقص بيانات'}</b></div>
+  <div class="div-last-strip" style="margin-top:10px;font-size:12px"><span>نهاية الحق (${selY}): ${ce?L(DMY(ce.d)):'نقص بيانات'}</span><b class="num">${isN(sel.v)?L(fmt(sel.v,3))+' ج.م':'نقص بيانات'}</b></div>
   <div class="div-grid">
   ${kpi('العائد الحالي',curYield!=null?fmt(curYield,1)+'%':'نقص بيانات',(curYield!=null&&avgYield!=null&&curYield>=avgYield)?'color:var(--pos)':'')}
   ${kpi('متوسط العائد 5 سنوات',avgYield!=null?fmt(avgYield,1)+'%':'نقص بيانات')}
-  ${kpi('نسبة التوزيع من الربح (Payout Ratio)',payout!=null?fmt(payout,1)+'%':'نقص بيانات')}
+  ${kpi('نسبة التوزيع من الربح (Payout Ratio)',payout!=null?fmt(payout,2)+'%':'نقص بيانات','',basisNote?infoBtn('divBasis_'+tk,basisNote,'نسبة التوزيع'):'')}
   ${kpi('سنوات توزيع متتالية',String(consec))}
   </div></div>`}
  const datablock=(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])?`<div class="card"><div class="h"><span>${L('بيانات تحت التحقق')}</span></div><div class="mut">${L(DATABLOCK[tk])}</div></div>`:'';
@@ -8019,7 +8036,7 @@ function More(sub,c){const back=`<a class="back" href="#/more">‹ المزيد<
   <div class="card"><div class="h">الإجازات (يتخطاها حساب الجلسات)</div><div class="mut">${cfg().holidays.map(DMY).join('، ')||'لا توجد إجازات مسجلة'}</div><div class="grid2" style="margin-top:6px">${DATEIN('hd')}<button id="addh">إضافة</button></div></div>
   <div class="card"><div class="h">خيارات التقييم</div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-sb="blendOn" ${c.blendOn!=0?'checked':''}> دمج المصادر الخارجية في القيمة العادلة</label><label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" data-sb="manualOn" ${c.manualOn!=0?'checked':''}> اعتماد القيمة العادلة اليدوية عند وجودها</label></div>
   <div class="card"><div class="h">اختبار الضغط</div><label>نسب هبوط السوق (مفصولة بفواصل)</label><input type="text" data-sl value="${stressLv().join(',')}"></div>
-  <div class="card"><div class="h">الأوزان والعتبات</div><div class="mut" style="margin-bottom:6px">أوزان الدرجة الكلية (مجموعها 100): فني، مالي، جاذبية السعر، أمان.</div><div class="grid2">${[0,1,2,3].map(i=>`<div><label>${['فني','مالي','جاذبية السعر','أمان'][i]}</label><input type="number" data-wt="${i}" value="${CF.wt[i]}" style="direction:ltr"></div>`).join('')}</div>${[['recBuy','حد الشراء (الدرجة الكلية)'],['recReduce','حد التقليل'],['recSell','حد البيع'],['recPartial','حد جني الربح الجزئي (كسر)'],['boost','حد التعزيز تحت المتوسط (كسر)'],['minRR','أقل عائد/مخاطرة'],['zone','عرض منطقة الدخول (كسر)'],['priceLag','أقصى تأخر للأسعار (جلسات)'],['riskFloor','أدنى درجة أمان'],['swGap','أقل فرق درجة للبديل بالكاش'],['swMin','أقل فرق عائد للبديل (كسر)'],['reserve','احتياطي كاش (كسر)'],['stockCap','أقصى وزن للسهم (كسر)'],['secCap','أقصى وزن للقطاع (كسر)']].map(([k,l])=>`<div class="row"><div class="grow">${l}</div><div style="width:100px"><input type="number" step="any" data-e="${k}" value="${CF.P[k]}"></div></div>`).join('')}<button id="eng0" style="margin-top:8px;background:var(--soft);color:var(--ink)">استعادة الافتراضي</button><div class="mut" style="margin-top:6px">تغيير هذه القيم يعيد حساب كل القرارات فورًا.</div></div>
+  <div class="card"><div class="h">الأوزان والعتبات</div><div class="mut" style="margin-bottom:6px">أوزان الدرجة الكلية (مجموعها 100): فني، مالي، جاذبية السعر، أمان.</div><div class="grid2">${[0,1,2,3].map(i=>`<div><label>${['فني','مالي','جاذبية السعر','أمان'][i]}</label><input type="number" data-wt="${i}" value="${CF.wt[i]}" style="direction:ltr"></div>`).join('')}</div>${[['recBuy','حد الشراء (الدرجة الكلية)'],['recReduce','حد التقليل'],['recSell','حد البيع — مقروء ومعروض، مش بوابة بيع'],['recPartial','حد جني الربح الجزئي (كسر)'],['boost','حد التعزيز تحت المتوسط (كسر)'],['minRR','أقل عائد/مخاطرة'],['zone','عرض منطقة الدخول (كسر)'],['priceLag','أقصى تأخر للأسعار (جلسات)'],['riskFloor','أدنى درجة أمان'],['swGap','أقل فرق درجة للبديل بالكاش'],['swMin','أقل فرق عائد للبديل (كسر)'],['reserve','احتياطي كاش (كسر)'],['stockCap','أقصى وزن للسهم (كسر)'],['secCap','أقصى وزن للقطاع (كسر)']].map(([k,l])=>`<div class="row"><div class="grow">${l}</div><div style="width:100px"><input type="number" step="any" data-e="${k}" value="${CF.P[k]}"></div></div>`).join('')}<button id="eng0" style="margin-top:8px;background:var(--soft);color:var(--ink)">استعادة الافتراضي</button><div class="mut" style="margin-top:6px">تغيير هذه القيم يعيد حساب كل القرارات فورًا.</div></div>
 ${tabs('more')}`}
  return c==='cred'?RevCredPage(hd):SignalsPage(hd,c)}
 /* ===== سجل القرارات =====
@@ -8356,7 +8373,7 @@ function histLine(tk){
 /* قرار أحمد 19/12 09:04: الوجه فيه الرقم والعنصر بس، وأي شرح أطول من سطر بيتنقل جوه (i). */
 /* البند 2.7: نافذة (i) موحدة في كل التطبيق — الضغط بيفتح نافذة صغيرة، وفيها «التفاصيل» بيوسّعها. */
 function infoBtn(id,text,title){return `<button class="btn ibtn" data-info="${id}" data-title="${title||'معلومات'}" style="padding:0 7px;font-size:12px;line-height:1.5;margin-inline-start:4px;vertical-align:middle;cursor:pointer" title="${title||'معلومات'}">i</button><div id="${id}" hidden style="display:none">${L(text)}</div>`}
-function ibSent(t){const a=[];let c='';for(let i=0;i<t.length;i++){c+=t[i];if(t[i]==='.'||t[i]==='؟'||t[i]==='!'){a.push(c.trim());c=''}}if(c.trim())a.push(c.trim());return a.filter(Boolean)}
+function ibSent(t){const a=[];let c='';for(let i=0;i<t.length;i++){c+=t[i];if((t[i]==='.'&&(!t[i+1]||/\s/.test(t[i+1])))||t[i]==='؟'||t[i]==='!'){a.push(c.trim());c=''}}if(c.trim())a.push(c.trim());return a.filter(Boolean)}
 function ibClose(){const o=document.getElementById('ibOv');if(!o)return;const c=document.getElementById('ibCard');if(c){c.style.opacity='0';c.style.transform='scale(.96)'}setTimeout(()=>{o.remove()},150)}
 function ibOpen(title,text){ibClose();
  const parts=ibSent(String(text||'').trim()),sum=parts.slice(0,2).join(' '),rest=parts.slice(2).join(' '),hasMore=rest.length>30;
@@ -8530,7 +8547,7 @@ function dPosCard(t,T,open){
   <div style="margin-top:12px">${dRuler(t)}</div>
   <div class="drow" style="margin-top:2px">
    <span class="r" style="font-size:12px;font-weight:700">${L('وقف')} ${isN(stop)?L(fmtP(stop)):'—'}${stopPct==null?'':' · '+L((stopPct>=0?'−':'+')+fmt(Math.abs(stopPct),1)+'%')}</span>
-   <span class="g" style="font-size:12px;font-weight:700">${L('الهدف')} ${isN(tg)?L(fmtP(tg)):'—'}${tgtPct==null?'':' · '+L((tgtPct>=0?'+':'−')+fmt(Math.abs(tgtPct),1)+'%')}</span>
+   <span class="g" style="font-size:12px;font-weight:700">${L('الهدف (مقاومة)')} ${isN(tg)?L(fmtP(tg)):'—'}${tgtPct==null?'':' · '+L((tgtPct>=0?'+':'−')+fmt(Math.abs(tgtPct),1)+'%')}</span>
   </div>
   <div class="dgrid g2" style="margin:12px 0 0">
    <div class="dbox"><span class="dl">${L('عدد الأسهم')}</span><b>${L(fmt(p.q,0))}</b></div>

@@ -19241,8 +19241,9 @@
       "source": "canonical"
      },
      "eps": {
-      "value": 0.09,
-      "source": "canonical"
+      "value": null,
+      "source": "excluded",
+      "note": "0.09 (canonical) invalid. Printed 0.47 is on the post-bonus count (0.47 x 2,094.5 = 984 vs NI 1,031.6), while Q1-26 0.59 and Q2-26 0.53 are on the pre-bonus count (0.59 x 1,400 = 826 vs 873.82). Summing them mixes share bases, so the quarter is excluded until a single-basis restatement. NI/new count = 0.4925; NI/old count = 0.737."
      }
     }
    }
