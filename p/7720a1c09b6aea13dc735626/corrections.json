@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24",
- "n": 64,
+ "updated": "2026-12-28",
+ "n": 71,
  "note": "Every cell here was published first and corrected later. before is what prices.json carried, after is the official close. No cell has been corrected more than once.",
  "corrections": [
   {
@@ -670,6 +670,38 @@
    "after": 8.19,
    "src": "Mubasher previousClose on the 2026-12-27 read (official close of the 2026-12-24 session)",
    "reason": "إقفال 2026-12-24 كان مؤقتًا وقت البناء؛ previousClose الرسمي في جلسة 2026-12-27 أكد الرقم الصح."
+  },
+  {
+   "date": "2026-12-27",
+   "t": "CPCI",
+   "field": "c",
+   "before": 464.65,
+   "after": 465.48,
+   "src": "mubasher chartData previousClose on 28/12 (official close)"
+  },
+  {
+   "date": "2026-12-27",
+   "t": "EFID",
+   "field": "c",
+   "before": 22.15,
+   "after": 22.11,
+   "src": "mubasher chartData previousClose on 28/12 (official close)"
+  },
+  {
+   "date": "2026-12-27",
+   "t": "FAIT",
+   "field": "c",
+   "before": 48.09,
+   "after": 47.94,
+   "src": "mubasher chartData previousClose on 28/12 (official close)"
+  },
+  {
+   "date": "2026-12-27",
+   "t": "RACC",
+   "field": "c",
+   "before": 8.29,
+   "after": 8.26,
+   "src": "mubasher chartData previousClose on 28/12 (official close)"
   }
  ]
 }
