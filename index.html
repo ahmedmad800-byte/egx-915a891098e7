@@ -2124,9 +2124,11 @@ const px=tk=>(S.prices[tk]??ST[tk].price);
 /* إصلاح 23 ديسمبر 2026 (مواصفة Muse): لافتة السعر لازم تقول الحقيقة.
    سعر لحظي وقت وجوده · «عن آخر جلسة» بس لما السعر يساوي فعلاً إغلاق آخر شمعة في السلسلة ·
    غير كده «سعر مخزّن» بتاريخ آخر جلسة معروفة. */
-function liveLine(tk){try{if(typeof LIVE==='undefined'||!LIVE||!LIVE.s||!(LIVE.s[tk]>0))return '';
- const age=Math.max(0,Math.round((Date.now()-Date.parse(LIVE.t))/60000));
- return '<div class="mut" style="font-size:12px">'+L('لحظي '+LIVE.t.slice(11,16)+(age>=2?' · متأخر '+age+' دقيقة':''))+'</div>'}catch(e){return ''}}
+function liveLine(tk){try{let txt='';
+ if(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0){const age=Math.max(0,Math.round((Date.now()-Date.parse(LIVE.t))/60000));txt='لحظي '+LIVE.t.slice(11,16)+(age>=2?' · متأخر '+age+' دقيقة':'')}
+ else if(window.__LIVETS&&String(window.__LIVETS).slice(0,10)===iso(TODAY))txt='إغلاق '+String(window.__LIVETS).slice(11,16);
+ else{const h=(S.hist[tk]||[]),lb=h.length?h[h.length-1]:null;txt=lb&&lb.d?('إغلاق '+DMY(lb.d)):'إغلاق آخر جلسة'}
+ return '<div class="mut" style="font-size:12px">'+L(txt)+'</div>'}catch(e){return ''}}
 function pxLabel(tk,price){try{/* Muse 22/12 item 7: a live quote must say how old it is. Age comes from LIVE.t, the same stamp the label already prints - no second threshold. */
  const pxAge=t=>{try{const ms=Date.now()-Date.parse(t);if(!isFinite(ms))return '';const m=Math.max(0,Math.floor(ms/60000));return m<1?'أقل من دقيقة':(m===1?'دقيقة واحدة':(m===2?'دقيقتين':(m<=10?m+' دقائق':m+' دقيقة')))}catch(e){return ''}};
  if(typeof LIVE!=='undefined'&&LIVE&&LIVE.s&&LIVE.s[tk]>0){const _a=pxAge(LIVE.t);
@@ -7282,6 +7284,8 @@ function fin2MetricCard(tk,m,per){
  return `<div class="card"><div class="metric-head"><div class="mt"><b>${L(m.n)}</b><div class="mut" style="font-size:12px">${L(m.hint)}</div><div style="margin-top:4px">${chips}</div></div><span class="st" style="background:var(--${st.c}-soft);color:var(--${st.c})">${L(st.t)}</span></div>${body}</div>`}
 /* توزيعات 2026 المؤكدة من إفصاحات EGX (events_calendar) + VLMRA: مجموع كوبونات السنة وآخر نهاية حق */
 const FIN2_DIV26={OLFI:[1.75,'2026-03-18'],AMIA:[0.10,'2026-04-07'],ARCC:[9.59,'2026-12-20'],FAIT:[1.906848,'2026-04-09'],SAUD:[1.10,'2026-04-09'],AMOC:[0.40,'2026-04-19'],MCQE:[10,'2026-04-22'],ISPH:[0.260004,'2026-10-11'],POUL:[2.23,'2026-11-15'],ETEL:[1.50,'2026-04-27'],MFPC:[3.9386,'2026-05-03'],EFID:[0.863918,'2026-05-11'],JUFO:[0.40,'2026-05-11'],ORWE:[1.50,'2026-05-17'],TMGH:[0.30,'2026-05-18'],RMDA:[0.03,'2026-06-01'],SWDY:[1.85,'2026-06-01'],EFIH:[0.232652,'2026-12-27'],MILS:[2.25,'2026-11-02'],EGAL:[16,'2026-11-16'],CPCI:[22,'2026-11-17'],MPCI:[17.50,'2026-11-25'],CIRA:[0.5354,'2026-12-21'],VLMRA:[2.37,'2026-04-26']};
+/* سنوات توزيع نقدي متتالية فعلية حتى آخر توزيع (سنة الاستحقاق/الصرف)، من تاريخ أطول من أعمدة الرسم الخمسة؛ + = السلسلة تمتد قبل أول سنة موثقة */
+const FIN2_CONSEC={ADIB:[0],AMIA:[3],AMOC:[6],ARCC:[4],BONY:[0],CIRA:[6,1],CLHO:[0],CPCI:[8,1],EFID:[11],EFIH:[5],EGAL:[5],ETEL:[15,1],FAIT:[5],ISPH:[2],JUFO:[5],LCSW:[0],MCQE:[6,1],MFPC:[10,1],MILS:[4],MPCI:[4],MTIE:[0],OLFI:[8],ORAS:[0],ORWE:[16,1],PHDC:[0],POUL:[1],RACC:[0],RMDA:[3],SAUD:[2],SWDY:[4],TMGH:[13],VLMRA:[5]};
 function fin2Tab(tk,fx){
  const s=ST[tk],per=window.__FIN2.per,pr=px(tk),mc=mcapOf(tk);
  const M=fin2Metrics(tk),all=M.sectorItems.concat(M.common);
@@ -7359,7 +7363,7 @@ function fin2Tab(tk,fx){
   const _latDps=dpsYears.filter(d=>isN(d.v)&&d.v>0).slice(-1)[0];const curYield=(_latDps&&pr>0)?_latDps.v/pr*100:(isN(s.dy)&&s.dy>0?s.dy:null);
   const _ent=ce?ce.d:(selY+'-12-31');const _epsW=fin2Win(tk,'eps',4).filter(w=>w.end<=_ent&&w.end>String(+_ent.slice(0,4)-1)+_ent.slice(4));const _fyeM=fin2FYE(tk);const _fyY=(+_ent.slice(5,7))>=_fyeM?+_ent.slice(0,4):+_ent.slice(0,4)-1;const epsY=_epsW.length?_epsW[0].v:finCell(tk,127,_fyY-2020);
   const payout=(isN(sel.v)&&isN(epsY)&&epsY>0)?sel.v/epsY*100:null;
-  let consec=0;for(let i=dpsYears.length-1;i>=0;i--){if(isN(dpsYears[i].v)&&dpsYears[i].v>0)consec++;else break}
+  const _cc=FIN2_CONSEC[tk];const consec=_cc?(_cc[0]+(_cc[1]?'+':'')):'نقص بيانات'
   const kpi=(lab,val,extra)=>`<div class="div-kpi"><div class="mut" style="font-size:12px">${L(lab)}</div><b style="font-size:16px;${extra||''}"><span class="num">${L(val)}</span></b></div>`;
   div=`<div class="card"><div class="h"><span>التوزيعات النقدية</span></div><div class="div-cols">${cols}</div>
   <div class="div-last-strip" style="margin-top:10px;font-size:12px"><span>نهاية الحق (${selY}): ${ce?L(DMY(ce.d)):'نقص بيانات'}</span><b class="num">${isN(sel.v)?L(fmt(sel.v,2))+' ج.م':'نقص بيانات'}</b></div>
@@ -9270,7 +9274,7 @@ window.addEventListener('hashchange',route);try{readyCommit()}catch(e){}window.F
 async function loadFinSplit(){try{const u=(EGXD.split&&EGXD.split.fin)||'';if(!u)return;const r=await fetch(u);if(!r.ok)throw new Error('fin_blocks HTTP '+r.status);const j=await r.json(),b=(j&&(j.b||j.blocks))||{};let n=0;if(EGXD.fin&&EGXD.fin.blocks)Object.keys(b).forEach(t=>{if(b[t]){EGXD.fin.blocks[t]=b[t];n++}});window.FINRDY=1;if(!n)throw new Error('fin_blocks فاضي');RCdirty++;route()}catch(e){window.FINRDY=1;throw e}}
 const _pfs=window.FINRDY?Promise.resolve():loadFinSplit();
 async function loadPrices(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/prices.json',{cache:'no-store'});if(!r.ok)throw new Error('prices HTTP '+r.status);const j=await r.json(),ds=Object.keys(j.days||{}).sort();if(!ds.length)throw new Error('prices فاضي');let ch=0;for(const d of ds){const x=j.days[d];Object.entries(x.s||{}).forEach(([t,v])=>{if(!v||!(v.c>0))return;const a=(S.hist[t]=S.hist[t]||[]);const o=a.find(q=>q.d==d);const co=!(v.h>0);if(o&&o.c==v.c&&(co?(o.co||!(o.h==o.c&&o.l==o.c&&!o.v)):o.h==v.h))return;const row=co?{d,c:v.c,h:null,l:null,v:null,co:1}:{d,c:v.c,h:v.h,l:v.l>0?v.l:v.c,v:v.v||0};S.hist[t]=a.filter(q=>q.d!=d).concat([row]).sort((p,q)=>p.d<q.d?-1:1);ch++});Object.entries(x.i||{}).forEach(([k,c])=>{if(!(c>0))return;S.idxH=S.idxH||{};S.idxH[k]=S.idxH[k]||{};if(S.idxH[k][d]!=c){S.idxH[k][d]=c;ch++}})}if(ch){save();applyHist();applyIdxH();try{readyCommit()}catch(e){}route()}}catch(e){throw e}}
-async function loadLive(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/live.json',{cache:'no-store'});let n=null;if(r.ok){const j=await r.json();const d=String(j.asof||'').slice(0,10),m={};Object.entries(j.s||{}).forEach(([k,v])=>{const p=v&&typeof v=='object'?v.p:v;if(p>0)m[k]=+p});const ok=d==iso(TODAY)&&Object.keys(m).length&&!Object.values(S.hist).some(a=>a.length&&a[a.length-1].d>=d);if(ok)n={d,t:j.asof,s:m}}const ch=JSON.stringify(n)!=JSON.stringify(LIVE);LIVE=n;liveBadge();if(ch){applyHist();try{readyCommit()}catch(e){}route()}}catch(e){_ldFail('live')}}
+async function loadLive(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/live.json',{cache:'no-store'});let n=null;if(r.ok){const j=await r.json();const d=String(j.asof||'').slice(0,10),m={};Object.entries(j.s||{}).forEach(([k,v])=>{const p=v&&typeof v=='object'?v.p:v;if(p>0)m[k]=+p});if(j.asof&&Object.keys(m).length)window.__LIVETS=j.asof;const ok=d==iso(TODAY)&&Object.keys(m).length&&!Object.values(S.hist).some(a=>a.length&&a[a.length-1].d>=d);if(ok)n={d,t:j.asof,s:m}}const ch=JSON.stringify(n)!=JSON.stringify(LIVE);LIVE=n;liveBadge();if(ch){applyHist();try{readyCommit()}catch(e){}route()}else if(window.__LIVETS)route()}catch(e){_ldFail('live')}}
 const _pp=loadPrices(),_pl=_pp.then(loadLive),_pf=loadFund(),_po=loadOpens(),_pbt=loadBT(),_pmk=loadMkt(),_pli=loadLiq();
 // تاريخ 2019 (802 كيلو) مش لازم للشاشة الأولى: بيتحمّل بعد ما بيانات الشاشة تخلص عشان ما يزاحمش على الشبكة
 const _pec=loadEvtCal(),_pev=loadEvents(),_prt=loadRates(),_pdv=loadDivs(),_pld=loadLadder(),_prg=loadRange();
