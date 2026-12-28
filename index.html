@@ -206,11 +206,26 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 .rul5pl{position:absolute;top:-20px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
 .rul5lab{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:6px}
 .rul5lab b{font-size:14px}
-.fv5bar{position:relative;height:10px;border-radius:6px;background:var(--soft);margin:20px 0 6px}
-.fv5seg{position:absolute;top:0;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--g),var(--am),var(--r));display:block}
-.fv5tick{position:absolute;top:-3px;width:3px;height:16px;background:var(--bg-card);border:1px solid var(--ink);border-radius:2px;transform:translateX(-50%);display:block;z-index:2}
-.fv5dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--bg-card);transform:translate(-50%,-50%);display:block;z-index:3}
-.fv5pl{position:absolute;top:-20px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+/* V209: بار القيمة العادلة — أقل يمين (بداية القراءة) ← أعلى شمال، والتدرج أحمر عند الأقل وبرتقالي في النص وأخضر عند الأعلى. */
+.fv5bar{position:relative;height:10px;border-radius:6px;background:var(--soft);margin:22px 0 4px}
+.fv5grad{position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,var(--g),var(--am),var(--r));display:block}
+.fv5hd{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.fv5hd>span{white-space:nowrap}
+.fv5cb{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.fv5pct{font-size:12px;font-weight:800;line-height:1.1;white-space:nowrap}
+.fv5pct.up{color:var(--cneg)}
+.fv5pct.dn{color:var(--cpos)}
+.fv5mark{position:absolute;top:50%;width:2px;height:11px;border-radius:1px;background:var(--bg-card);box-shadow:0 0 0 1px var(--border-subtle);transform:translate(-50%,-50%);display:block;z-index:2}
+.fv5tick{position:absolute;top:50%;width:5px;height:22px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:3px;transform:translate(-50%,-50%);display:block;z-index:2;box-shadow:0 0 0 1px var(--bg-card)}
+.fv5dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--bg-card);transform:translate(-50%,-50%);display:block;z-index:3}
+.fv5pl{position:absolute;top:-22px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+.fv5lab2{position:relative;height:36px;margin-top:5px}
+.fv5blk{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.2}
+.fv5blk b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
+.fv5blk i{display:block;font-style:normal;font-size:12px;font-weight:500;color:var(--dmut);margin-top:1px}
+/* لو المساحة ضيقة، الخط اللي بيصغر هو خط الاسم مش خط الرقم، والكلام مايتقصّش. */
+@media(max-width:379px){.fv5blk i{font-size:11px}}
+@media(max-width:339px){.fv5blk i{font-size:10px}}
 .rv3h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .rv3reco{margin:10px 12px 0;font-size:14px;line-height:1.6;color:var(--ink)}
 .rv3more{margin:10px 12px 12px}
@@ -6800,23 +6815,91 @@ function rrCard2(tk){const x=getRC()[tk]||{},rr=rrShow(tk),pr=px(tk);
  <div class="d2w" style="direction:ltr"><b style="font-size:20px;color:var(--cpos)">${L(fmt(RR,1)+'×')}</b></div>
  <div class="d2bar" style="margin-top:6px"><i style="position:absolute;right:0;top:0;height:12px;width:${wfill.toFixed(1)}%;background:var(--g);display:block"></i><i style="position:absolute;right:${wtick.toFixed(1)}%;top:-3px;height:18px;width:2px;background:var(--ink)"></i></div>
  <div class="d2lab" style="margin-top:4px;position:relative"><span class="mut">0</span><span class="mut" style="position:absolute;right:${wtick.toFixed(1)}%;transform:translateX(50%)">الحد ${L(fmt(minRR,1))}</span><span class="mut">${L(fmt(max,1))}</span></div></div>`;}
+/* كارت القيمة العادلة: البلوكات متوسّطة على علاماتها بالظبط. لو بلوكين اتقاربوا، اللي بيصغر هو خط الاسم بس
+   (الرقم ثابت)، ولو بلوك طلع برة الكارت الاسم بيلفّ سطر تاني — مفيش قصّ كلام ومفيش إزاحة. بتتنادى بعد كل رندر. */
+function fvFit(){
+ try{
+  document.querySelectorAll('#fv2 .fv5lab2').forEach(row=>{
+   const blks=[...row.children];if(!blks.length)return;
+   const card=row.closest('.card');if(!card)return;
+   const cr=card.getBoundingClientRect();
+   const names=[...row.querySelectorAll('.fv5blk i')];
+   blks.forEach(b=>b.style.top='');
+   const rs=()=>blks.map(b=>b.getBoundingClientRect());
+   const coll=(a,b)=>!(a.right<=b.left+0.5||b.right<=a.left+0.5);
+   const noOverlap=()=>{const a=rs();for(let i=1;i<a.length;i++)if(coll(a[i-1],a[i]))return false;return true};
+   const inside=()=>blks.every(b=>{const r=b.getBoundingClientRect();return r.left>=cr.left+1&&r.right<=cr.right-1});
+   /* 1) التصغير لخط الاسم بس (مش الرقم) لحد أرضية 9px */
+   if(names.length){
+    let fs=parseFloat(getComputedStyle(names[0]).fontSize)||12,n=0;
+    while(!noOverlap()&&fs>9&&n<8){fs-=0.5;names.forEach(x=>x.style.fontSize=fs+'px');n++}
+   }
+   if(!inside()){
+    blks.forEach(b=>{const r=b.getBoundingClientRect(),c=(r.left+r.right)/2;
+     const avail=Math.max(38,2*Math.min(c-cr.left,cr.right-c)-8);
+     const nm=b.querySelector('i');if(nm){nm.style.whiteSpace='normal';nm.style.maxWidth=avail+'px'}});
+   }
+   row.style.height=Math.ceil(Math.max(...blks.map(b=>b.getBoundingClientRect().height)))+2+'px';
+  });
+ }catch(e){}
+}
 /* القيمة العادلة: القيمة المعروضة (واحدة) + نطاق المراجع المؤهلة لو معروض. مفيش سيناريوهات. */
 function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
- if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h"><span>القيمة العادلة</span></div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
- if(fvSuspended(tk))return `<div class="card d2"><div class="h"><span>القيمة العادلة</span></div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
+ /* أيقونة (i) ملزوقة بالعنوان نفسه في كل حالات الكارت — مش في نص الصف ومابتتحركش مع الشارة أو النسبة. */
+ const _fvI=()=>infoBtn('d2fv_'+tk,'الأساسية = تقديرنا من القوائم، أو وسيط المصادر المؤهلة لو موجود. أقل/أعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين. السعر الحالي خارج الحساب.','القيمة العادلة');
+ const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
+ if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
+ if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:(isN(v.AHcalc)?v.AHcalc:null);
  const chipTxt=(v.approved!=null)?'قيمة معتمدة':(isN(v.displayValue)?'تقديري':(v.fvState||v.fvLabel||'غير مكتملة'));
- const chip=`<span class="d2c">${L(chipTxt)}</span>`;
+ /* نسبة السعر عن الأساسية — نفس معادلة سطر الكارت «السعر أعلى/أقل من القيمة العادلة بـ X%»: (السعر ÷ الأساسية − 1) × 100.
+    فوق الأساسية = أحمر بعلامة +، تحتها = أخضر بعلامة −. لو الأساسية مش محسوبة، النسبة بتختفي (مفيش شرطة). */
+ const _fp=(fv!=null&&isN(pr)&&pr>0&&fv>0)?(pr/fv-1)*100:null;
+ const _fpTxt=_fp==null?'':((_fp>=0?'+':'−')+fmt(Math.abs(_fp),1)+'%');
+ const chip=`<span class="fv5cb"><span class="d2c">${L(chipTxt)}</span>${_fpTxt?`<span class="fv5pct ${_fp>=0?'up':'dn'}">${L(_fpTxt)}</span>`:''}</span>`;
  /* النطاق من refRange الموجود فقط؛ مفيش نطاق مخترع ولا قيمة أساسية من حساب بنك غير معتمد. */
  const _comp=[fv].concat(v.refs||[]).filter(isN);const rg=_comp.length>=2?[Math.min(..._comp),Math.max(..._comp)]:null;
- if(fv==null&&!rg)return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${chip}</div><div class="mut">${L(v.fvLabel||'لا قيمة معتمدة')} — مفيش رقم ولا نطاق مراجع معروض.</div></div>`;
+ if(fv==null&&!rg)return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div><div class="mut">${L(v.fvLabel||'لا قيمة معتمدة')} — مفيش رقم ولا نطاق مراجع معروض.</div></div>`;
  const lo=rg?rg[0]:fv,hi=rg?rg[1]:fv;
- const sLo=Math.min(lo,hi,pr,fv==null?pr:fv),sHi=Math.max(lo,hi,pr,fv==null?pr:fv),sp=(sHi-sLo)||1;
+ /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
+    النطاق بهامش 7% من عرضه، فلو السعر برة النطاق المؤشر بيفضل جوه البار والتسميات بعيدة عن الطرف. مفيش أي تغيير في الأرقام. */
+ /* المقياس: النطاق (أقل..أعلى) لازم ياخد 35% من عرض البار على الأقل. لو السعر بعيد لدرجة إنه بيخنق
+    العلامات في مساحة ضيقة، محور البار بيبقى النطاق نفسه +7% هامش، والسعر بيتثبّت عند طرف البار
+    (رقمه فوق النقطة زي ما هو). كده العلامات التلاتة بتاخد مساحة كافية وأرقامها تفضل على سطر واحد. */
+ const _W=Math.abs(hi-lo)||0,_D=pr<lo?(lo-pr):(pr>hi?(pr-hi):0);
+ const coreLo=Math.min(lo,hi,pr),coreHi=Math.max(lo,hi,pr);
+ const _sp0=(coreHi-coreLo)||(Math.abs(coreHi)*0.02||1),_pad=_sp0*0.07;
+ /* الحصة المطلوبة للنطاق بتتحسب من أقرب علامتين لبعض: لازم بينهم مسافة تكفي رقم كامل (~20% من عرض البار). */
+ const _vals=[lo,hi].concat(fv!=null?[fv]:[]).filter(isN);
+ let _minPair=Infinity;
+ for(let _i=0;_i<_vals.length;_i++)for(let _j=_i+1;_j<_vals.length;_j++){const _d=Math.abs(_vals[_i]-_vals[_j]);if(_d>1e-9&&_d<_minPair)_minPair=_d}
+ const _need=(_W>0&&isFinite(_minPair))?Math.min(1,0.20*_W/_minPair):0;
+ const _nat=_W/((coreHi-coreLo)+2*_pad);
+ let sLo,sHi;
+ if(_W>0&&_nat<_need){const _q=_W*0.07;sLo=lo-_q;sHi=hi+_q}
+ else{sLo=coreLo-_pad;sHi=coreHi+_pad}
+ const sp=(sHi-sLo)||1;
  const P=z=>Math.max(0,Math.min(100,(1-(z-sLo)/sp)*100));
- const xl=Math.max(8,Math.min(92,P(pr)));
- const bar=`<div class="fv5bar">${rg?`<i class="fv5seg" style="left:${P(hi).toFixed(1)}%;width:${Math.max(2,P(lo)-P(hi)).toFixed(1)}%"></i>`:''}${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
- <div class="d2lab"><span style="color:var(--cneg)">أقل <b>${rg?L(fmtP(lo)):'—'}</b></span><span>الأساسية <b>${fv!=null?L(fmtP(fv)):'—'}</b></span><span style="color:var(--cpos)">أعلى <b>${rg?L(fmtP(hi)):'—'}</b></span></div>`;
- return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${infoBtn('d2fv_'+tk,'النطاق من القيمة الأساسية والمراجع الموجودة في البيانات. ده بيقلل التشتت المعروض، مش عدم اليقين.','القيمة العادلة')}${chip}</div>${bar}</div>`;}
+ const xl=Math.max(7,Math.min(93,P(pr)));
+ /* التسميات بلوكات متراكمة: الرقم فوق والاسم تحته، وكل بلوك متوسّط تحت علامته على البار.
+    الأساسية لو واقعة على طرف، البلوك بيتدّم في واحد: رقم واحد وتحته الاسمين («الأساسية · أقل تقدير»). */
+ const _eqL=fv!=null&&rg&&Math.abs(fv-lo)<1e-9,_eqH=fv!=null&&rg&&Math.abs(fv-hi)<1e-9;
+ const _nmA='<i style="color:var(--cneg)">أقل تقدير</i>',_nmH='<i style="color:var(--cpos)">أعلى تقدير</i>',_nmB='<i>الأساسية</i>';
+ const _num=v=>`<b>${v!=null?L(fmtP(v)):'—'}</b>`;
+ /* البلوك في منتصف علامته بالظبط — مفيش إزاحة ومفيش قصّ على طرف البار (ممكن يخرج شوية برة البار، بس جوه الكارت). */
+ let _bx;
+ if(!rg)_bx=[{c:(fv!=null?P(fv):50),html:_num(fv)+_nmB}];
+ else if(_eqL&&!_eqH)_bx=[{c:P(hi),html:_num(hi)+_nmH},{c:P(lo),html:_num(lo)+'<i>الأساسية ·'+(P(lo)>78||P(lo)<22?'<br>':' ')+'<span style="color:var(--cneg)">أقل تقدير</span></i>'}];
+ else if(_eqH&&!_eqL)_bx=[{c:P(hi),html:_num(hi)+'<i>الأساسية ·'+(P(hi)>78||P(hi)<22?'<br>':' ')+'<span style="color:var(--cpos)">أعلى تقدير</span></i>'},{c:P(lo),html:_num(lo)+_nmA}];
+ else _bx=[{c:P(hi),html:_num(hi)+_nmH},{c:(fv!=null?P(fv):P(pr)),html:_num(fv)+_nmB},{c:P(lo),html:_num(lo)+_nmA}];
+ const lab=`<div class="fv5lab2">${_bx.map(b=>`<span class="fv5blk" style="left:${b.c.toFixed(1)}%">${b.html}</span>`).join('')}</div>`;
+ /* علامة صغيرة على البار عند أقل وأعلى تقدير؛ بتتشال لو واقعة على خط الأساسية نفسه (نفس القيمة) عشان مايبقاش شكلها مكرر. */
+ const _pFv=fv!=null?P(fv):null,_mk=p=>`<i class="fv5mark" style="left:${p.toFixed(1)}%"></i>`;
+ const _far=p=>_pFv==null||Math.abs(p-_pFv)>=2.5;
+ const _marks=rg?((_far(P(lo))?_mk(P(lo)):'')+(_far(P(hi))?_mk(P(hi)):'')):'';
+ const bar=`<div class="fv5bar"><i class="fv5grad"></i>${_marks}${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
+ ${lab}`;
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
@@ -6827,7 +6910,7 @@ function azCard2(tk){
   const P=v=>Math.max(0,Math.min(100,(1-(v-sLo)/sp)*100));
   const badge=zi.side==='above'?'<span class="d2c">بعيد '+L(fmt(zi.pct,0)+'%')+'</span>':zi.side==='below'?'<span class="d2c">تحت النطاق</span>':'<span class="d2c">داخل النطاق</span>';
   return `<div class="card d2" id="az2"><div class="h"><span>نطاق الدخول</span>${badge}</div>
-  <div class="azbar"><i class="azband" style="left:${Math.min(P(hi),P(lo)).toFixed(1)}%;width:${Math.max(3,Math.abs(P(lo)-P(hi))).toFixed(1)}%"></i><span class="azlab" style="left:${Math.max(18,Math.min(82,(P(hi)+P(lo))/2)).toFixed(1)}%">${L(fmt(lo,2))} – ${L(fmt(hi,2))}</span><span class="azpl" style="left:${Math.max(8,Math.min(92,P(pr))).toFixed(1)}%">${L(fmt(pr,2))}</span><i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i></div></div>`;
+  <div class="azbar"><i class="azband" style="left:${Math.min(P(hi),P(lo)).toFixed(1)}%;width:${Math.max(3,Math.abs(P(lo)-P(hi))).toFixed(1)}%"></i><span class="azlab" style="left:${Math.max(18,Math.min(82,(P(hi)+P(lo))/2)).toFixed(1)}%">${L(fmt(lo,2))} – ${L(fmt(hi,2))}</span><span class="azpl" style="left:${Math.max(10,Math.min(90,P(pr))).toFixed(1)}%">${L(fmt(pr,2))}</span><i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i></div></div>`;
  }
  const az=addZoneRC(tk);if(!az||az.na||!isN(az.top))return `<div class="card d2" id="az2"><div class="h"><span>نطاق التعزيز</span><span class="d2c">غير متاح</span></div><div class="mut">نطاق التعزيز غير محسوب — بيانات ناقصة.</div></div>`;
  const top=az.top,bot=isN(az.bot)?az.bot:top,lo=Math.min(bot,top),hi=Math.max(bot,top);
@@ -6838,7 +6921,7 @@ function azCard2(tk){
   :'<span class="d2c">بعيد '+L(fmt(Math.max(0,(pr-hi)/pr*100),0)+'%')+'</span>';
  const _pad=Math.max((hi-lo)*0.6,Math.abs(pr-hi)*0.45,pr*0.02),sLo=Math.min(lo,pr)-_pad*0.35,sHi=Math.max(hi,pr)+_pad,sp=(sHi-sLo)||1,P=v=>Math.max(0,Math.min(100,(1-(v-sLo)/sp)*100));
  return `<div class="card d2" id="az2"><div class="h"><span>نطاق التعزيز</span>${badge}</div>
- <div class="azbar"><i class="azband" style="left:${Math.min(P(hi),P(lo)).toFixed(1)}%;width:${Math.max(3,Math.abs(P(lo)-P(hi))).toFixed(1)}%"></i><span class="azlab" style="left:${Math.max(18,Math.min(82,(P(hi)+P(lo))/2)).toFixed(1)}%">${L(fmt(lo,2))} – ${L(fmt(hi,2))}</span><span class="azpl" style="left:${Math.max(8,Math.min(92,P(pr))).toFixed(1)}%">${L(fmt(pr,2))}</span><i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i></div></div>`;}
+ <div class="azbar"><i class="azband" style="left:${Math.min(P(hi),P(lo)).toFixed(1)}%;width:${Math.max(3,Math.abs(P(lo)-P(hi))).toFixed(1)}%"></i><span class="azlab" style="left:${Math.max(18,Math.min(82,(P(hi)+P(lo))/2)).toFixed(1)}%">${L(fmt(lo,2))} – ${L(fmt(hi,2))}</span><span class="azpl" style="left:${Math.max(10,Math.min(90,P(pr))).toFixed(1)}%">${L(fmt(pr,2))}</span><i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i></div></div>`;}
 /* المخاطرة وجودة البيانات: نفس riskLevel و cq.comp، بدون تكرار عدّاد الشروط (بقى في الحلقة). */
 function levelsCard2(tk){const x=getRC()[tk]||{},D=px(tk),pl=x.plan||{},stop=isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null);
  const r=riskLevel(D,stop);
@@ -7058,11 +7141,6 @@ window.__FIN2=window.__FIN2||{per:'y',divY:null};
 function fin2Set(p){window.__FIN2.per=p;try{route()}catch(e){}}
 function fin2Div(y){window.__FIN2.divY=y;try{route()}catch(e){}}
 function fin2Q(tk){return (((window.QALL||{})[tk]||{}).periods||[]).filter(p=>p&&p.months===3&&p.period_end&&p.row_usable!==false)}
-function fin2Sum(tk,key,year,qs){ /* مجموع أرباع سنة التوزيع لربحية السهم؛ ناقص ربع = نقص بيانات مش صفر */
- const ps=fin2Q(tk).filter(p=>String(p.period_end).slice(0,4)===String(year)&&(qs||[1,2,3,4]).includes(p.quarter_number));
- if(ps.length!==(qs||[1,2,3,4]).length)return null;
- let sum=0;for(const p of ps){const v=((p.key_items||{})[key]||{}).value;if(!isN(v))return null;sum+=v}
- return sum}
 function fin2FYE(tk){const f=((window.FYE||{}).tickers||{})[tk];return f?f.current_month:12}
 function fin2Changed(tk){const f=((window.FYE||{}).tickers||{})[tk];return !!(f&&f.changes)}
 function fin2Lab(tk,per,end){const m=end.slice(5,7),y=end.slice(0,4);
@@ -8567,14 +8645,15 @@ function liqCls(tk){const D=liqDoc();if(!D)return{k:'nodata',r:null};const r=(D.
 function liqClock(){const D=liqDoc(),lg=(D&&D.mkt&&isN(D.mkt.minLag))?D.mkt.minLag:15;return `<div style="text-align:left;flex:none"><span class="dacc">${L('آخر قراءة '+liqAt())}</span><div class="dl">${L('متأخر '+lg+' دقيقة')}${liqOld()?' · '+L('قديم '+liqDate()):''}</div></div>`}
 /* ---- كروت السيولة — الشكل المعتمد في الصور (27/12/2026) ---- */
 function liqMoveCls(v,b){if(!isN(v)||!isN(b)||b<=0)return null;const m=v/b;return m>=3?'big':m>=1.5?'mid':'norm'}
-function lqVerdict(pct,low){
+function lqVerdict(pct,low,items){
  /* الحكم على أساس 1.2× و0.8× من وسيط 20 جلسة (القاعدة المعتمدة) — مش على متوسط 5 أيام */
  let cls='lo',word='سيولة ضعيفة',sub='أقل من المعتاد';
  if(!low&&isN(pct)){
   if(pct>=120){cls='hi';word='سيولة عالية';sub='أعلى من المعتاد'}
   else if(pct>=80){cls='mid';word='سيولة عادية';sub='حول المعتاد'}
  }else if(!low){cls='mid';word='سيولة غير معروفة';sub=''}
- return `<div class="lqband ${cls}"><span class="rl"><i></i>${L(word)}</span><span class="rr">${L(sub)}</span></div>`}
+ const lqib=(items&&items.length)?`<button type="button" class="ibtn" aria-label="${word}" data-pop="lqLowInfo" onclick="lqInfoToggle(this)">i</button>`:'';
+ return `<div class="lqband ${cls}"><span class="rl"><i></i>${L(word)}</span><span class="rr"${lqib?' style="display:flex;align-items:center;gap:6px"':''}>${L(sub)}${lqib}</span></div>${lqib?lqInfoPanel('lqLowInfo','',items):''}`}
 const LQDIR={u:['صاعد','lqdu'],d:['هابط','lqdd'],f:['ثابت','lqdf']};
 /* ---- تبويب «سيولة السهم»: خمس كروت بالترتيب المعتمد ---- */
 function liqCard(tk){
@@ -8593,7 +8672,25 @@ function liqCard(tk){
  const expS=(bpm!=null&&TM)?(bpm*TM.used):null, expS5=(bpm5!=null&&TM)?(bpm5*TM.used):null;
  const xS=(act!=null&&expS!=null&&expS>0)?(act/expS*100):null, xS5=(act!=null&&expS5!=null&&expS5>0)?(act/expS5*100):null;
  const gwordS=gd?({pre:'مفيش تداول بعد',g30:'جاري تكوين البيانات',g15:'مزاد الإغلاق'})[gd]:'';
- const gnoteS=gd?L({pre:'السوق لسه مفتحش — مفيش بيانات جلسة.',g30:'أول 30 دقيقة من البيانات — مفيش حكم قبل ما يتكوّن شكل التداول.',g15:'آخر 15 دقيقة — مزاد الإغلاق بيشوّه المقارنة، فمفيش حكم.'}[gd]):((TM&&TM.el>=dm)?L('الجلسة مكتملة — الفعلي جلسة كاملة مقابل وسيط جلسة كاملة.'):'');
+ const gnoteRaw=gd?({pre:'السوق لسه مفتحش — مفيش بيانات جلسة.',g30:'أول 30 دقيقة من البيانات — مفيش حكم قبل ما يتكوّن شكل التداول.',g15:'آخر 15 دقيقة — مزاد الإغلاق بيشوّه المقارنة، فمفيش حكم.'}[gd]):((TM&&TM.el>=dm)?'الجلسة مكتملة — الفعلي جلسة كاملة مقابل وسيط جلسة كاملة.':'');
+ const gnoteS=gnoteRaw?L(gnoteRaw):'';
+ /* التفاصيل بقت جوه أيقونة (i) في مربع الحكم — 28/12/2026 (طلب صاحب التطبيق): نفس النصوص والأرقام، من غير أي صياغة جديدة */
+ const hasBand=!(gd||xS==null), bandWeak=hasBand&&(low||xS<80);
+ const det=[];
+ if(hasBand){
+  if(bandWeak)det.push('لو متوسط قيمة التداول في الدقيقة أقل من 2,500 جنيه، الحكم: سيولة ضعيفة');
+  if(t){
+   det.push('الأساس (وسيط 20 جلسة ÷ '+dm+'): '+(bpm!=null?(liqMoney(bpm)+' ج/دقيقة'):'—'));
+   det.push('الدقايق المستخدمة: '+(TM?(TM.used+' من '+dm):'—'));
+   det.push('حجم التداول: '+liqInt(t.q)+' سهم');
+   det.push('الصفقات: '+((isN(t.tr)&&t.tr>0)?(liqInt(t.tr)+(t.trt?(' · '+t.trt):'')):'مش منشور'));
+   if(expS5!=null)det.push('متوسط 5 أيام (سياق، مش الحكم): المتوقع '+liqMoney(expS5)+(xS5!=null?(' · '+fmt(xS5,0)+'%'):''));
+  }
+  if(gnoteRaw)det.push(gnoteRaw);
+  if(bpm==null)det.push('الأساس مش محسوب للسهم ده في الملف (أقل من 20 جلسة مخزنة) — مفيش رقم بديل معروض.');
+  det.push('تقديري — يفترض توزيع منتظم للتداول، والبيانات متأخرة حوالي 20 دقيقة.');
+  if(bpm!=null)det.push('الأساس والفعلي على نفس السهم: وسيط '+((r.n&&r.n<n)?(r.n+' جلسة من '+n):(n+' جلسة'))+' مكتملة حتى '+DMY(D.lastCompleted)+'، والجلسة اللي السهم ماتداولش فيها بتحسب صفر — جلسة اليوم مستثناة.');
+ }
  const c1=`<div class="dcard" id="liqStock">
   <div class="drow top" style="flex-wrap:wrap;row-gap:4px"><div class="dh" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0">${L('سيولة السهم')}${lqInfoBtn('lqStockInfo','شرح سيولة السهم')}<span class="dpill m">${L('تقديري')}</span>${gd?`<span class="lqchip lqmut">${L(gwordS)}</span>`:((t&&xS==null)?`<span class="lqchip lqmut">${L('—')}</span>`:'')}</div>${liqClock()}</div>
   ${t?`<div class="lqm"${gd?' style="grid-template-columns:repeat(2,minmax(0,1fr))"':''}>
@@ -8601,8 +8698,8 @@ function liqCard(tk){
    <div class="c"><span>${L('المتوقع لحد دلوقتي')}</span><b>${expS!=null?L(liqMoney(expS)):'—'}</b><i>${L('جنيه')}</i></div>
    ${gd?'':`<div class="c"><span>${L('النسبة')}</span><b>${xS!=null?L(fmt(xS,0)+'%'):'—'}</b><i>${L('الفعلي ÷ المتوقع')}</i></div>`}
   </div>`:`<div class="lqempty"><div class="dl">${L('السهم ماتداولش في الجلسة دي — مفيش قيمة ولا حجم.')}</div></div>`}
-  ${(gd||xS==null)?'':lqVerdict(xS,low)}
-  ${(gd||!t)?'':`<div class="lqkv">
+  ${hasBand?lqVerdict(xS,low,det):''}
+  ${hasBand?'':`${(gd||!t)?'':`<div class="lqkv">
    <div class="k">${L('الأساس (وسيط 20 جلسة ÷ '+dm+')')}</div><div class="v">${bpm!=null?L(liqMoney(bpm)+' ج/دقيقة'):'—'}</div>
    <div class="k">${L('الدقايق المستخدمة')}</div><div class="v">${TM?L(TM.used+' من '+dm):'—'}</div>
    <div class="k">${L('حجم التداول')}</div><div class="v">${L(liqInt(t.q)+' سهم')}</div>
@@ -8612,7 +8709,7 @@ function liqCard(tk){
   ${gnoteS?`<div class="lqnote">${gnoteS}</div>`:''}
   ${bpm==null?`<div class="lqnote">${L('الأساس مش محسوب للسهم ده في الملف (أقل من 20 جلسة مخزنة) — مفيش رقم بديل معروض.')}</div>`:''}
   <div class="lqnote">${L('تقديري — يفترض توزيع منتظم للتداول، والبيانات متأخرة حوالي 20 دقيقة.')}</div>
-  ${bpm==null?'':`<div class="lqnote">${L('الأساس والفعلي على نفس السهم: وسيط '+((r.n&&r.n<n)?(r.n+' جلسة من '+n):(n+' جلسة'))+' مكتملة حتى '+DMY(D.lastCompleted)+'، والجلسة اللي السهم ماتداولش فيها بتحسب صفر — جلسة اليوم مستثناة.')}</div>`}
+  ${bpm==null?'':`<div class="lqnote">${L('الأساس والفعلي على نفس السهم: وسيط '+((r.n&&r.n<n)?(r.n+' جلسة من '+n):(n+' جلسة'))+' مكتملة حتى '+DMY(D.lastCompleted)+'، والجلسة اللي السهم ماتداولش فيها بتحسب صفر — جلسة اليوم مستثناة.')}</div>`}`}
   ${lqInfoPanel('lqStockInfo','شرح سيولة السهم',[
    'الدقايق بتتحسب من وقت البيانات نفسه (asof في liq.json) ناقص 10:00 — مش من ساعة الموبايل.',
    'المتوقع لحد دلوقتي = الأساس × (الدقايق المنقضية ÷ '+dm+') · والنسبة = الفعلي ÷ المتوقع.',
@@ -9006,7 +9103,7 @@ function route(){if(!window.DGATE_OK){try{$('#app').innerHTML=dgateSplash()}catc
  const _rk=location.hash,_same=_rk===window.__routeKey,_prevY=window.scrollY||0;window.__routeKey=_rk;
  if(a=='market'||!a||a=='home')html=marketPage(b);else if(a=='portfolio')html=Portfolio(b||'overview');else if(a=='stocks')html=Stocks('',b,c);else if(a=='stock')html=Analysis(b,c||'overview');else if(a=='more')html=More(b,c);else html=Home(a=='home'?b:'');
  try{document.body.classList.toggle('wide',a=='stocks')}catch(e){}
- $('#app').innerHTML=html;try{if(window.DGATE_MISS&&window.DGATE_MISS.length)$('#app').insertAdjacentHTML('afterbegin',dgateNote());}catch(e){}wire(a,b,c);try{wireDateEcho()}catch(e){}try{themeBtn()}catch(e){}
+ $('#app').innerHTML=html;try{if(window.DGATE_MISS&&window.DGATE_MISS.length)$('#app').insertAdjacentHTML('afterbegin',dgateNote());}catch(e){}wire(a,b,c);try{wireDateEcho()}catch(e){}try{themeBtn()}catch(e){}try{fvFit()}catch(e){}
  // التمركز: هدف معلن من رابط (زي بنود المراجعة) يتقدّم، وإلا إعادة رسم نفس الصفحة بتحافظ على المكان، والصفحة الجديدة بتبدأ من فوق
  const _tgt=window.__openTarget;window.__openTarget=null;
  if(_tgt){requestAnimationFrame(()=>{const el=document.getElementById(_tgt);if(!el)return;const dt=el.closest('details');if(dt)dt.open=true;requestAnimationFrame(()=>{try{el.scrollIntoView({block:'start'})}catch(e){}})})}
