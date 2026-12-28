@@ -209,6 +209,8 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 /* V209: بار القيمة العادلة — أقل يمين (بداية القراءة) ← أعلى شمال، والتدرج أحمر عند الأقل وبرتقالي في النص وأخضر عند الأعلى. */
 .fv5bar{position:relative;height:10px;border-radius:6px;background:var(--soft);margin:22px 0 4px}
 .fv5grad{position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,var(--g),var(--am),var(--r));display:block}
+.fv5hd{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.fv5hd>span{white-space:nowrap}
 .fv5cb{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
 .fv5pct{font-size:12px;font-weight:800;line-height:1.1;white-space:nowrap}
 .fv5pct.up{color:var(--cneg)}
@@ -6808,8 +6810,11 @@ function rrCard2(tk){const x=getRC()[tk]||{},rr=rrShow(tk),pr=px(tk);
  <div class="d2lab" style="margin-top:4px;position:relative"><span class="mut">0</span><span class="mut" style="position:absolute;right:${wtick.toFixed(1)}%;transform:translateX(50%)">الحد ${L(fmt(minRR,1))}</span><span class="mut">${L(fmt(max,1))}</span></div></div>`;}
 /* القيمة العادلة: القيمة المعروضة (واحدة) + نطاق المراجع المؤهلة لو معروض. مفيش سيناريوهات. */
 function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
- if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h"><span>القيمة العادلة</span></div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
- if(fvSuspended(tk))return `<div class="card d2"><div class="h"><span>القيمة العادلة</span></div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
+ /* أيقونة (i) ملزوقة بالعنوان نفسه في كل حالات الكارت — مش في نص الصف ومابتتحركش مع الشارة أو النسبة. */
+ const _fvI=()=>infoBtn('d2fv_'+tk,'الأساسية = تقديرنا من القوائم، أو وسيط المصادر المؤهلة لو موجود. أقل/أعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين. السعر الحالي خارج الحساب.','القيمة العادلة');
+ const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
+ if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
+ if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:(isN(v.AHcalc)?v.AHcalc:null);
  const chipTxt=(v.approved!=null)?'قيمة معتمدة':(isN(v.displayValue)?'تقديري':(v.fvState||v.fvLabel||'غير مكتملة'));
  /* نسبة السعر عن الأساسية — نفس معادلة سطر الكارت «السعر أعلى/أقل من القيمة العادلة بـ X%»: (السعر ÷ الأساسية − 1) × 100.
@@ -6819,7 +6824,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const chip=`<span class="fv5cb"><span class="d2c">${L(chipTxt)}</span>${_fpTxt?`<span class="fv5pct ${_fp>=0?'up':'dn'}">${L(_fpTxt)}</span>`:''}</span>`;
  /* النطاق من refRange الموجود فقط؛ مفيش نطاق مخترع ولا قيمة أساسية من حساب بنك غير معتمد. */
  const _comp=[fv].concat(v.refs||[]).filter(isN);const rg=_comp.length>=2?[Math.min(..._comp),Math.max(..._comp)]:null;
- if(fv==null&&!rg)return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${chip}</div><div class="mut">${L(v.fvLabel||'لا قيمة معتمدة')} — مفيش رقم ولا نطاق مراجع معروض.</div></div>`;
+ if(fv==null&&!rg)return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div><div class="mut">${L(v.fvLabel||'لا قيمة معتمدة')} — مفيش رقم ولا نطاق مراجع معروض.</div></div>`;
  const lo=rg?rg[0]:fv,hi=rg?rg[1]:fv;
  /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
     النطاق بهامش 7% من عرضه، فلو السعر برة النطاق المؤشر بيفضل جوه البار والتسميات بعيدة عن الطرف. مفيش أي تغيير في الأرقام. */
@@ -6843,7 +6848,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _marks=rg?((_far(P(lo))?_mk(P(lo)):'')+(_far(P(hi))?_mk(P(hi)):'')):'';
  const bar=`<div class="fv5bar"><i class="fv5grad"></i>${_marks}${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
  ${lab}`;
- return `<div class="card d2" id="fv2"><div class="h"><span>القيمة العادلة</span>${infoBtn('d2fv_'+tk,'الأساسية = تقديرنا من القوائم، أو وسيط المصادر المؤهلة لو موجود. أقل/أعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين. السعر الحالي خارج الحساب.','القيمة العادلة')}${chip}</div>${bar}</div>`;}
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
