@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28",
- "n": 71,
+ "updated": "2026-12-29",
+ "n": 78,
  "note": "Every cell here was published first and corrected later. before is what prices.json carried, after is the official close. No cell has been corrected more than once.",
  "corrections": [
   {
@@ -702,6 +702,62 @@
    "before": 8.29,
    "after": 8.26,
    "src": "mubasher chartData previousClose on 28/12 (official close)"
+  },
+  {
+   "date": "2026-12-28",
+   "t": "AMOC",
+   "field": "c",
+   "before": 11.23,
+   "after": 11.21,
+   "src": "mubasher chartData previousClose on 29/12 (official close)"
+  },
+  {
+   "date": "2026-12-28",
+   "t": "CIRA",
+   "field": "c",
+   "before": 38.25,
+   "after": 38.04,
+   "src": "mubasher chartData previousClose on 29/12 (official close)"
+  },
+  {
+   "date": "2026-12-28",
+   "t": "CPCI",
+   "field": "c",
+   "before": 463.18,
+   "after": 464.67,
+   "src": "mubasher chartData previousClose on 29/12 (official close)"
+  },
+  {
+   "date": "2026-12-28",
+   "t": "MILS",
+   "field": "c",
+   "before": 126.93,
+   "after": 125.47,
+   "src": "mubasher chartData previousClose on 29/12 (official close)"
+  },
+  {
+   "date": "2026-12-28",
+   "t": "OLFI",
+   "field": "c",
+   "before": 19.58,
+   "after": 19.52,
+   "src": "mubasher chartData previousClose on 29/12 (official close)"
+  },
+  {
+   "date": "2026-12-28",
+   "t": "RACC",
+   "field": "c",
+   "before": 8.22,
+   "after": 8.23,
+   "src": "mubasher chartData previousClose on 29/12 (official close)"
+  },
+  {
+   "date": "2026-12-28",
+   "t": "SAUD",
+   "field": "c",
+   "before": 23.08,
+   "after": 23.02,
+   "src": "mubasher chartData previousClose on 29/12 (official close)"
   }
  ]
 }
