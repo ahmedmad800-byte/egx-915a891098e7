@@ -9143,17 +9143,34 @@ function marketPage(subtab){
   const rowHtml=(r,s)=>{const known=RAW.some(z=>z[0]===r.tk);
     const inner=`${badge(r.tk)}<span class="secx-nm"><span class="secx-tk">${L(r.tk)}</span><span class="secx-name">${L(r.nm||r.tk)}</span><span class="secx-sub">${L(s.k)}</span></span><span class="pc" style="color:${r.ch>=0?'var(--g)':'var(--r)'}">${r.ch>=0?'▲':'▼'} ${L(pct(r.ch,1))}</span>`;
     return known?`<a class="secprow secx-row" href="#/stock/${r.tk}/overview">${inner}</a>`:`<div class="secprow secx-row">${inner}</div>`};
+  if(!window.secBoxToggle)window.secBoxToggle=function(btn,id){
+    const e=document.getElementById(id);if(!e)return;
+    const open=e.hidden;
+    document.querySelectorAll('.secpanel').forEach(x=>{if(x!==e){x.hidden=true;x.classList.remove('expanded')}});
+    document.querySelectorAll('.dsecbox').forEach(x=>x.setAttribute('aria-expanded','false'));
+    const al=document.getElementById('secall');if(al&&!al.hidden){al.hidden=true;const ab=document.querySelector('.secx-allbtn');if(ab)ab.setAttribute('aria-expanded','false')}
+    e.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+    if(!open)e.classList.remove('expanded');
+  };
+  if(!window.secAllToggle)window.secAllToggle=function(btn){
+    const e=document.getElementById('secall');if(!e)return;
+    const open=e.hidden,y0=btn.getBoundingClientRect().top;
+    document.querySelectorAll('.secpanel').forEach(x=>{x.hidden=true;x.classList.remove('expanded')});
+    document.querySelectorAll('.dsecbox').forEach(x=>x.setAttribute('aria-expanded','false'));
+    e.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+    const y1=btn.getBoundingClientRect().top;if(y1!==y0)window.scrollBy(0,y1-y0);
+  };
   const box=(s,dir)=>{if(!s)return '<div></div>';
    const id='secp_'+dir+'_'+s.k.replace(/[^A-Za-z0-9]/g,'_');
    const all=mem(s,dir),rest=Math.max(0,all.length-4);
    const rows=all.length?all.map(r=>rowHtml(r,s)).join(''):'<div class="dl" style="padding:6px 0">لا أسهم مسجلة في القطاع</div>';
    const more=rest>0?`<button type="button" class="secx-more" onclick="var p=this.closest('.secpanel');if(p){p.classList.add('expanded');this.setAttribute('aria-expanded','true')}" aria-expanded="false">${L('المزيد — '+rest+' '+(rest==1?'سهم':'أسهم')+' ‹')}</button>`:'';
    const side=dir=='up'?'inset-inline-start:0;inset-inline-end:auto;':'inset-inline-end:0;inset-inline-start:auto;';
-   return `<div class="secwrap"><button type="button" class="dsecbox ${dir}" aria-expanded="false" onclick="var e=document.getElementById('${id}');if(e){var open=e.hidden;document.querySelectorAll('.secpanel').forEach(x=>x.hidden=true);document.querySelectorAll('.dsecbox').forEach(x=>x.setAttribute('aria-expanded','false'));e.hidden=!open;this.setAttribute('aria-expanded',String(open))}"><span>${L(s.k)}</span><b style="white-space:nowrap">${dir=='up'?'▲':'▼'} ${L(secP(s.avg))}</b><span class="secx-cnt2">${L(cntTxt(s.n))}</span></button><div class="secpanel" id="${id}" hidden style="width:calc(100% + 84px);max-width:calc(100vw - 28px);${side}">${rows}${more}</div></div>`};
+   return `<div class="secwrap"><button type="button" class="dsecbox ${dir}" aria-expanded="false" onclick="secBoxToggle(this,'${id}')"><span>${L(s.k)}</span><b style="white-space:nowrap">${dir=='up'?'▲':'▼'} ${L(secP(s.avg))}</b><span class="secx-cnt2">${L(cntTxt(s.n))}</span></button><div class="secpanel" id="${id}" hidden style="width:calc(100% + 84px);max-width:calc(100vw - 28px);${side}">${rows}${more}</div></div>`};
   let cells='';for(let i=0;i<n;i++){cells+=box(pos[i],'up')+box(neg[i],'dn')}
   if(!n)return '';
   const allRows=DD.secs.slice().sort((a,b)=>b.avg-a.avg).map(s=>`<div class="secx-allrow"><span class="secx-name">${L(s.k)}</span><b class="pc" style="color:${s.avg>=0?'var(--g)':'var(--r)'}">${s.avg>=0?'▲':'▼'} ${L(secP(s.avg))}</b><span class="secx-cnt">${L(cntTxt(s.n))}</span></div>`).join('');
-  return `<div class="dcard seccard"><div class="dsec">${L('الأكثر صعوداً / الأكثر هبوطاً')}</div><div class="dsecgrid">${cells}</div><div class="secx-allwrap"><button type="button" class="secx-allbtn" aria-expanded="false" onclick="var e=document.getElementById('secall');if(e){var o=e.hidden;document.querySelectorAll('.secpanel').forEach(x=>x.hidden=true);e.hidden=!o;this.setAttribute('aria-expanded',String(o))}">${L('المزيد — كل القطاعات مصنفة ('+DD.secs.length+' قطاعاً) ‹')}</button><div id="secall" class="secx-all" hidden>${allRows}</div></div></div>`})();
+  return `<div class="dcard seccard"><div class="dsec">${L('الأكثر صعوداً / الأكثر هبوطاً')}</div><div class="dsecgrid">${cells}</div><div class="secx-allwrap"><button type="button" class="secx-allbtn" aria-expanded="false" onclick="secAllToggle(this)">${L('المزيد — كل القطاعات مصنفة ('+DD.secs.length+' قطاعاً) ‹')}</button><div id="secall" class="secx-all" hidden>${allRows}</div></div></div>`})();
  const mktHead=`<div class="mktop"><div class="mktname">${L('السوق')}</div><div class="mktdate">${L(mktToday)}</div><div class="mktstate"><span class="mktdot${mktOpen?' on':''}"></span>${L(mktOpen?'السوق مفتوح':'السوق مغلق')}</div></div>`;
  const condBlock=`<div class="mktcond"><div class="drow"><span class="mkttitle">${L('السوق')} <b style="color:${col}">${L(w)}</b></span><span class="condleft"><span class="dpill m">${L(String(m.tot))} ${L('من 6 شروط')}</span><button type="button" class="ibtn" aria-label="شرح الشروط الستة" onclick="mktWhyToggle(this)">i</button></span></div>`+dPill+why+`</div>`;
  const mergedIdx=idxRow.replace(/<\/div>$/,'')+condBlock+`</div>`;
