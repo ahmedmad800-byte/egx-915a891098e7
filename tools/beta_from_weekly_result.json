@@ -1,0 +1,27 @@
+{
+ "weeks_in_file": 94,
+ "first": "2025-W08",
+ "last": "2026-W49",
+ "method": "عائد بسيط · بلا تعديل توزيعات/تجزئة · ISO week · آخر إغلاق في الأسبوع · OLS على EGX30",
+ "ADIB": {
+  "beta": 1.1011709704958548,
+  "n_returns": 93,
+  "weeks_used": 94,
+  "first_week": "2025-W08",
+  "last_week": "2026-W49"
+ },
+ "SAUD": {
+  "beta": 0.7430515545606915,
+  "n_returns": 93,
+  "weeks_used": 94,
+  "first_week": "2025-W08",
+  "last_week": "2026-W49"
+ },
+ "FAIT": {
+  "beta": 0.28052245085095107,
+  "n_returns": 93,
+  "weeks_used": 94,
+  "first_week": "2025-W08",
+  "last_week": "2026-W49"
+ }
+}

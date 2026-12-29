@@ -1266,7 +1266,11 @@ const CF={supT:{JUFO:[20.58,4],MFPC:[34.84,4],TMGH:[74.7,8],MCQE:[166.7,5],CPCI:
  eps:{POUL:+((520.39+614.3+673.11+151.97)/1789.35).toFixed(2),MILS:+((49.67+16.9-6.7)/10.7).toFixed(2),JUFO:+(0.43+0.45+0.48+0.44).toFixed(2),ORWE:+((2711.754538+497.36)/665.107268).toFixed(2),EFID:+(0.47+0.53+0.59+0.63).toFixed(2),EFIH:+(0.25+0.15+0.22+0.23).toFixed(2),AMIA:+((631.419+90.624)/510.570561).toFixed(2),VLMRA:+((131.9*53.87)/1183).toFixed(2),BONY:+((219*4/3)/1874.8).toFixed(2),LCSW:+((144.3+1.5)/79.991).toFixed(2),FAIT:+(8301/635.83).toFixed(2),MCQE:+(21.18+19.27-13.84).toFixed(2),RACC:+((253.2+100.5)/199.206202).toFixed(2),ETEL:+(11.93+14.28-9.94).toFixed(2),EGAL:+(37.55+11.95-5.86).toFixed(2),ORAS:+((218.0+61.5)*53.87/207.445294).toFixed(2),SAUD:4.78,PHDC:1.41,CLHO:0.44,CIRA:1.67,ISPH:+(0.76-0.53+0.73).toFixed(2)},
  estList:{SAUD:'ربحية السهم المنشورة للبنك 2025 = 4.78 (بعد حصة العاملين). أرباح 9ش-26 ≈ 9ش-25 فالرقم يقارب آخر 12 شهرًا، لم تُراجع صفوف 9 أشهر',CLHO:'منشورة عبر مباشر (آخر 12 شهرًا)، لم تُراجع على القوائم الأصلية؛ إفصاح 9 أشهر متأخر',ORWE:'محسوبة: 9ش-26 منشور (2,711.75م بعد الأقلية) + Q4-25 مشتق (سنوي 2025 − 9ش-25)',LCSW:'محسوبة: 9ش-26 منشور من الشركة + Q4-25 منشور (1.5م)، مجموع أجزاء منشورة',AMIA:'محسوبة: 9ش-26 منشور (631.4م مجمع) + Q4-25 مشتق (سنوي 2025 − 9ش-25)',MILS:'محسوبة: ربح السنة المالية يونيو-26 من محضر الجمعية (49.67م) + ربع أول 26/27 (16.9م) − ربع أول 25/26 (6.7م). مصدر آخر يذكر 52.27م (يعطي 5.84)',ORAS:'محسوبة: 9ش-26 منشور 218.0م$ + Q4-25 منشور 61.5م$ (بيان الشركة)، تحويل بسعر 53.87 للجنيه، على 207.4م سهم بعد الدمج (أرباح OCI غير مضمّنة)',RACC:'محسوبة: 9ش-26 منشور من الشركة + Q4-25 مشتق (2025: 323.9م − 9ش-25: 223.4م)',VLMRA:'محسوبة: 9ش-26 منشور من الشركة 88.4م$ + Q4-25 مشتق، سعر صرف 53.87، 1183م سهم',BONY:'محسوبة: ربحية تشغيلية 9ش-26 منشورة 219م سنوية تقديرية (×4/3)، 2025 يتضمن أرباحًا استثنائية'},
  ext:{ADIB:[39.16,46.6],JUFO:[27.1,28],MFPC:[54.51,43],POUL:[7.51,null],ORWE:[30.85,33.5],TMGH:[92.23,130],AMOC:[15.14,15.14],EFIH:[26.51,26.65],EGAL:[345.39,343.84],ETEL:[136.65,135.61],MCQE:[182.07,182.05],MPCI:[263.89,272.17],ORAS:[1126,1040],RMDA:[5.47,5.35],SWDY:[122.79,121.57],ARCC:[78.49,70],CPCI:[548.02,574.4],EFID:[24.29,25.7],OLFI:[27.76,23.5],ISPH:[18.79,null],CLHO:[11.6,null]},
- blendOn:1,blendDiv:.4,manualOn:1,coe:.275,vLow:.8,vHigh:1.25,wt:[30,30,20,20],
+ blendOn:1,blendDiv:.4,manualOn:1,coe:.275,vLow:.8,vHigh:1.25,wt:[30,30,20,20],/* قرار أحمد 29/12/2026 (كلام ميوس): تكلفة حقوق الملكية لكل بنك = عائد سند 10 سنين + بيتا × علاوة مخاطرة السوق.
+   عائد السند 24.06% (إغلاق 29/12/2026) · العلاوة 4.23% · البيتا من tools/beta_from_weekly.py على weekly_closes.csv
+   (94 أسبوع / 93 عائد، آخر إغلاق كل أسبوع، ISO week، عائد بسيط بلا تعديل توزيعات، OLS على EGX30 — موثقة في CHANGELOG_day).
+   coe يفضل مسطح 27.5% كبديل لأي بنك من غير بيتا موثقة. */
+coeBase:.2406,erp:.0423,bankBeta:{ADIB:1.101171,SAUD:0.743052,FAIT:0.280522},
  // 0.6 = قرار حذر (2026-12-16): الاختبار التاريخي غير حاسم — عينة الهبوط القوي 136 صفقة، الفرق −0.16 نقطة، فاصل الثقة [−0.65,+0.35] بيشمل الصفر. العينة المرجعية 1,208 صفقة. يراجع لما العينة تكبر.
  P:{zone:.015,watch:.04,minRR:2,step:.04,maxTr:4,reserve:0,secCap:.4,r1:.3,r2:.3,r3:.4,mos:.1,smallBand:.1,entrySmall:.5,midSize:.7,t1:.1,trim:.33,mStep:1.5,mRR:.5,mSize:.6,divDays:7,gHi:.2,gMid:.05,peA:.7,peB:1,peC:1.3,deA:.3,deB:.6,deC:1,roeHi:.2,roeMid:.15,roeLo:.1,nplA:.03,nplB:.05,nplC:.08,finStrong:70,finMid:45,wFin:50,wTrend:35,wLiq:15,strStrong:70,strMid:45,liqA:5e6,liqB:1e6,liqC:25e4,ladder:3,autoSup:.2,recBuy:65,recReduce:45,recSell:30,recPartial:.1,boost:.05,riskFloor:25,confMin:50,priceLag:3,capMax:.25,sectorAlert:.35,swGap:10,swMin:.05,
 /* قرار المالك 22 ديسمبر 2026 13:51: تباعد القيمة العادلة تحذير عدم يقين فقط، بصياغة واضحة أن القيم متباعدة وغير موثوقة. لا حظر ولا حذف قرار ولا تقليل دفعة أو سقف بسببه. قرار 16 ديسمبر 21:16 ألغي. */
@@ -1318,17 +1322,17 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
     عدد أسهم مذكور في التقرير ومعدّل على العدد الحالي). بتدخل كصوت واحد لكل بيت جنب صوت النموذج،
     وبقاعدة التباعد (≤15% وسيط · >15% النموذج هو المعروض). أهداف الـ12 شهر بره. */
  qualified:{
-  'ADIB':[{value:40.80,source:'مباشر 5/5/2026 — قيمة عادلة 51.00 على 1,200 مليون سهم، معدّلة على 1,500 مليون',date:'2026-05-05',method:'fair_value',currency:'EGP',shares:1500,family:'mubasher'}],
-  'EFID':[{value:23.73,source:'مباشر 23/2/2026 — قيمة عادلة 35.50 على 1,400 مليون سهم، معدّلة على 2,094.5 مليون بعد منحة 1.496',date:'2026-02-23',method:'fair_value',currency:'EGP',shares:2094.537882,family:'mubasher'}],
-  'EFIH':[{value:21.40,source:'مباشر 17/5/2026 — قيمة عادلة 22.30 على 3,466.6 مليون سهم، معدّلة على 3,612.75 مليون',date:'2026-05-17',method:'fair_value',currency:'EGP',shares:3612.75,family:'mubasher'}],
-  'JUFO':[{value:26.40,source:'مباشر 2/6/2026 — قيمة عادلة 33.00 على 1,177 مليون سهم، معدّلة على 1,470.9 مليون بعد منحة 0.25',date:'2026-06-02',method:'fair_value',currency:'EGP',shares:1470.945441,family:'mubasher'}],
-  'ORWE':[{value:27.19,source:'مباشر 4/5/2026 — قيمة عادلة 27.19 على 665 مليون سهم (العدد الحالي 665.1 مليون)',date:'2026-05-04',method:'fair_value',currency:'EGP',shares:665.107268,family:'mubasher'}],
-  'OLFI':[{value:32.54,source:'بايونيرز 1/2/2026 — قيمة عادلة معدّلة على عدد الأسهم الحالي',date:'2026-02-01',method:'fair_value',currency:'EGP',shares:400,family:'pioneers'}],
-  'BONY':[{value:7.08,source:'مباشر 24/5/2026 — قيمة عادلة 7.94 على 1,704,403,226 سهم، معدّلة على 1,912,340,419 سهم',date:'2026-05-24',method:'fair_value',currency:'EGP',shares:1912.340419,family:'mubasher'}]
+  'ADIB':[{value:42.82,source:'مباشر 5/5/2026 — قيمة عادلة 51.00 قبل زيادة الحقوق؛ معدّلة بـTERP على اكتتاب 1 مقابل 4 بسعر 10.10 (استحقاق 16/11/2025): (4×51.00 + 10.10) ÷ 5 = 42.82 على 1,500 مليون سهم',date:'2026-05-05',method:'fair_value',currency:'EGP',shares:1500,family:'mubasher',w:.30}],
+  'EFID':[{value:23.73,source:'مباشر 23/2/2026 — قيمة عادلة 35.50 على 1,400 مليون سهم، معدّلة على 2,094.5 مليون بعد منحة 1.496',date:'2026-02-23',method:'fair_value',currency:'EGP',shares:2094.537882,family:'mubasher',w:.30}],
+  'EFIH':[{value:21.40,source:'مباشر 17/5/2026 — قيمة عادلة 22.30 على 3,466.6 مليون سهم، معدّلة على 3,612.75 مليون',date:'2026-05-17',method:'fair_value',currency:'EGP',shares:3612.75,family:'mubasher',w:.30}],
+  'JUFO':[{value:26.40,source:'مباشر 2/6/2026 — قيمة عادلة 33.00 على 1,177 مليون سهم، معدّلة على 1,470.9 مليون بعد منحة 0.25',date:'2026-06-02',method:'fair_value',currency:'EGP',shares:1470.945441,family:'mubasher',w:.30}],
+  'ORWE':[{value:27.19,source:'مباشر 4/5/2026 — قيمة عادلة 27.19 على 665 مليون سهم (العدد الحالي 665.1 مليون)',date:'2026-05-04',method:'fair_value',currency:'EGP',shares:665.107268,family:'mubasher',w:.30}],
+  'OLFI':[{value:32.54,source:'بايونيرز 1/2/2026 — قيمة عادلة معدّلة على عدد الأسهم الحالي',date:'2026-02-01',method:'fair_value',currency:'EGP',shares:400,family:'pioneers',w:0,noWeight:'تقرير بايونيرز لسه مش مفتوح: الرقم وتاريخه وعدد أسهمه غير متحققين — وزن صفر، مرجع معروض بس'}],
+  'BONY':[{value:7.08,source:'مباشر 24/5/2026 — قيمة عادلة 7.94 على 1,704,403,226 سهم، معدّلة على 1,912,340,419 سهم',date:'2026-05-24',method:'fair_value',currency:'EGP',shares:1912.340419,family:'mubasher',w:.30}]
  },
  analyst:{FAIT:[{value:23.70,source:'EFG Hermes — هدف محلل واحد وتوصية بيع',date:null,basis:'تاريخ الأساس وعدد الأسهم غير موثقين؛ لا يدخل وسيطًا ولا نطاق مراجع'}]},
- bankNotes:{ADIB:'حقوق الملكية المنسوبة الدقيقة ومتوسط ROE ثلاث سنوات والأرصدة الربعية وبيتا/تكلفة ملكية موثقة غير مكتملة',
-  SAUD:'متوسط ROE ثلاث سنوات والأرصدة الربعية وبيتا/تكلفة ملكية موثقة وأثر مبادلة التوفيق على الأسهم والحقوق غير مكتملة',
+ bankNotes:{ADIB:'حقوق الملكية المنسوبة الدقيقة ومتوسط ROE ثلاث سنوات والأرصدة الربعية غير مكتملة. تكلفة الملكية المستخدمة 28.72% = عائد سند 24.06% + بيتا 1.1012 × 4.23% (بيتا من tools/beta_from_weekly.py على 93 عائد أسبوعي، OLS على EGX30، بلا تعديل توزيعات)',
+  SAUD:'متوسط ROE ثلاث سنوات والأرصدة الربعية وأثر مبادلة التوفيق على الأسهم والحقوق غير مكتملة. تكلفة الملكية المستخدمة 27.20% = 24.06% + بيتا 0.7431 × 4.23% (نفس المصدر)',
   FAIT:'نقص إفصاح جودة الأصول وحقوق الملكية المنسوبة ومتوسط ROE ثلاث سنوات والأرصدة الربعية وبيتا/تكلفة ملكية موثقة'}};
 function sectorPEInfo(sec){const po=(S.sectPEo||{})[sec];
  if(isN(po))return {value:po,primary:null,reference:po,documented:false,source:'إدخال مالك بلا مصدر وتاريخ موثقين',date:null,sensitivity:null,definition:'غير موثق'};
@@ -1343,6 +1347,7 @@ function sectorPEInfo(sec){const po=(S.sectPEo||{})[sec];
  return {value:null,primary:null,reference:null,documented:false,source:'غير متاح',date:null,sensitivity:null,definition:'غير موثق'}}
 function sectorPE(sec){return sectorPEInfo(sec).value}
 function fvMedian(a){const x=(a||[]).filter(isN).slice().sort((m,n)=>m-n);if(!x.length)return null;return x.length%2?x[(x.length-1)/2]:(x[x.length/2-1]+x[x.length/2])/2}
+function bankCoe(t){const b=CF.bankBeta[t];return isN(b)?(CF.coeBase+b*CF.erp):CF.coe}
 function fvQualify(t){const rows=(FV131.qualified[t]||[]).filter(r=>r&&isN(r.value)&&r.value>0&&r.source&&r.date&&r.method&&r.currency==='EGP'&&isN(r.shares)&&r.shares>0&&r.family);
  const seen={},out=[];rows.forEach(r=>{const k=r.family+'|'+r.value;if(!seen[k]){seen[k]=1;out.push(r)}});return out}
 function marketState(){const pts=[];['EGX30','EGX70','EGX100'].forEach(k=>{const a=EGXD.idx[k],n=a.length;const w=a.slice(-200).filter(isN);const sm=w.length>=180?w.reduce((x,y)=>x+y,0)/w.length:null;const p1=sm==null?.5:(a[n-1]>=sm?1:0);const p2=n>125?(a[n-1]/a[n-1-125]-1>=0?1:0):.5;pts.push(p1+p2)});const tot=pts.reduce((x,y)=>x+y,0);return {tot,pts,state:tot>=5?'صاعد':tot<=2?'هابط':'مختلط',down:tot<=2?1:0}}
@@ -1741,30 +1746,49 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   let collapsed=0;if(!bank&&qa.every(x=>x!=null&&x>0)){const av=(qa[1]+qa[2]+qa[3])/3;if(av>0&&qa[0]<.5*av)collapsed=1}
   const AG=collapsed?.5+.5*Math.max(0,Math.min(1,4*qa[0]/(qa[0]+qa[1]+qa[2]+qa[3]))):1;
   const nonCoupon=EGXD.ce.concat(S.cex||[]).some(e=>e.t==t&&!(e.cpn>0)),hasEps=(function(){const _e=epsTTM(t);return !!(_e&&_e.v!=null)})();
-  let AY=null;if(!(nonCoupon&&!hasEps)){if(bank){if(BV>0&&roe>0)AY=BV*roe/CF.coe}else if(E>0&&pe>0)AY=E*pe*AG}
+  let AY=null;if(!(nonCoupon&&!hasEps)){if(bank){if(BV>0&&roe>0)AY=BV*roe/bankCoe(t)}else if(E>0&&pe>0)AY=E*pe*AG}
   const az=azs[t],AX=isN(az)&&med!=null?Math.max(.9,Math.min(1.1,1+.5*(az-med))):1,AH0=isN(AY)?AY*AX:null;const opx=((S.inp||{})[t]||{}).ownPE,AS_=(CF.manualOn==1&&opx>0&&E>0&&!bank)?E*opx*AG:null,AT_=isN(AH0)&&isN(AS_)?(AH0+AS_)/2:(isN(AH0)?AH0:AS_),AH=AH0;
   const x=extOv(t),AI=x[0]>0?x[0]:null,AJ=(x[1]>0&&x[1]!=(AI||0))?x[1]:null,AK=(AI!=null)+(AJ!=null);
   const FVM=(CF.manualOn==1&&m.fvman>0)?m.fvman:null;
   /* v1.4.3: AI/AJ واليدوي بلا مصدر وتاريخ وطريقة وعدد أسهم = مراجع فقط، لا تجميع ولا شارة اعتماد.
      أهداف المحللين منفصلة. القيمة المعتمدة وسيط مؤهلين كاملين فقط. */
   const refs=[];[AI,AJ,FVM].forEach(v0=>{if(isN(v0)&&v0>0&&refs.indexOf(v0)<0)refs.push(v0)});
-  /* v1.4.4 — قرار أحمد 29/12/2026 (قاعدة التباعد v1.4.3): القيمة الخارجية ما تدخلش متوسطًا أعمى.
-     التباعد = |البيت − النموذج| ÷ متوسطهما:
-       ≤15%   ⇒ القيمة المعتمدة = وسيط (النموذج + البيوت) — أكتر من مصدر متفق ⇒ الشارة «قيمة معتمدة»
-       15-40% ⇒ المعروض هو النموذج، والبيوت تظهر مدى بلا تحذير ⇒ «تقدير داخلي»
-       >40%   ⇒ المعروض هو النموذج، والبيوت تظهر مدى بتحذير ⇒ «تقدير داخلي» — ممنوع المتوسط
-     ولا نموذج ⇒ القيمة الخارجية مرجع مؤهل فقط، ومفيش قيمة معتمدة. */
+  /* v1.4.5 — قرار أحمد 29/12/2026 (تنفيذ كلام ميوس): الترجيح الهندسي بدل قاعدة التباعد.
+     القيمة = النموذج^(1−w) × البيت المعدّل^w، وبيت واحد أو أكتر بينهم متوسط هندسي موزون.
+     الوزن الأساسي: تقرير كامل ≤6 شهور 0.40 · من 6 لـ12 شهر 0.30 · هدف سنوي موثق 0.20 · معاد نشره أو أقدم من سنة 0.10 · غير موثق صفر.
+     الوزن الفعلي = الأساسي ÷ (1 + ما زاد عن تباعد 15%) — التباعد = |البيت − النموذج| ÷ متوسطهما، ومش بيوصل صفر.
+     سقف مشاركة البيوت: 0.40 لبيت واحد · 0.50 لبيتين مستقلين — النموذج يفضل صاحب الصوت الأكبر.
+     بيت وزنه صفر يظهر مرجعًا معروضًا فقط ولا يدخل القيمة المدمجة. */
   const qual=fvQualify(t);
-  let approved=null,fvExtRange=null,fvExtSpread=null,fvExtWhy=null;
+  let approved=null,fvExtRange=null,fvExtSpread=null,fvExtWhy=null,fvBlendW=null,fvExtTarget=null,fvExtHouses=0,fvExtZero=[];
   if(qual.length){
-    const qv=qual.map(r=>r.value).filter(v0=>isN(v0)&&v0>0);
-    if(qv.length){
-      fvExtRange=[Math.min(...qv),Math.max(...qv)];
-      if(isN(AH)&&AH>0){
-        fvExtSpread=Math.max(...qv.map(v0=>Math.abs(v0-AH)/((v0+AH)/2)));
-        if(fvExtSpread<=0.15)approved=fvMedian([AH].concat(qv));
-        else fvExtWhy='النموذج والبيت متباعدين '+(Math.round(fvExtSpread*1000)/10)+'% — المعروض هو النموذج'+(fvExtSpread>0.40?' · تحذير: فوق 40% وممنوع المتوسط':'');
-      }else fvExtWhy='قيمة خارجية مؤهلة بلا نموذج للمقارنة — مرجع فقط، مفيش قيمة معتمدة';
+    const qv=qual.filter(r=>isN(r.value)&&r.value>0).map(r=>r.value);
+    if(qv.length)fvExtRange=[Math.min(...qv),Math.max(...qv)];
+    const wRows=qual.filter(r=>isN(r.value)&&r.value>0&&isN(r.w)&&r.w>0);
+    fvExtZero=qual.filter(r=>isN(r.value)&&r.value>0&&!(isN(r.w)&&r.w>0)).map(r=>r.family+(r.noWeight?(' — '+r.noWeight):''));
+    fvExtHouses=wRows.length;
+    if(isN(AH)&&AH>0){
+      /* التباعد المعروض = أبعد مرجع عن النموذج، حتى لو وزنه صفر (مرجع معروض). */
+      const spAll=qual.filter(r=>isN(r.value)&&r.value>0).map(r=>Math.abs(r.value-AH)/((r.value+AH)/2));
+      if(spAll.length)fvExtSpread=Math.max.apply(null,spAll);
+    }
+    if(isN(AH)&&AH>0&&wRows.length){
+      const cap=wRows.length>=2?0.50:0.40;
+      let sw=0,lg=0;
+      wRows.forEach(r=>{const sp=Math.abs(r.value-AH)/((r.value+AH)/2);
+        const w=r.w/(1+Math.max(0,sp-0.15));sw+=w;lg+=w*Math.log(r.value)});
+      const W=Math.min(sw,cap);
+      if(W>0){
+        const target=Math.exp(lg/sw);
+        fvExtTarget=target;fvBlendW=W;
+        approved=Math.exp((1-W)*Math.log(AH)+W*Math.log(target));
+        const wp=Math.round(W*1000)/10;
+        fvExtWhy='قيمة مدمجة هندسيًا: النموذج^(1−'+wp+'%) × البيت^'+wp+'%'+((fvExtSpread>0.40)?(' · تحذير: تباعد '+(Math.round(fvExtSpread*1000)/10)+'% فوق 40%'):'');
+      }
+    } else if(!(isN(AH)&&AH>0)){
+      fvExtWhy='قيمة خارجية مؤهلة بلا نموذج للمقارنة — مرجع فقط، مفيش قيمة مدمجة';
+    } else {
+      fvExtWhy='كل المراجع الخارجية المؤهلة وزنها صفر — مرجع معروض بس، مفيش قيمة مدمجة';
     }
   }
   const analyst=(FV131.analyst[t]||[]).slice();
@@ -1779,7 +1803,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   if(!qual.length)fvReasons.push('لا مصدر خارجي مؤهل كامل؛ لا قيمة معتمدة');
   if(refs.length)fvReasons.push('المراجع غير المؤهلة لا تدخل التجميع');
   if(fvExtWhy)fvReasons.push(fvExtWhy);
-  const _fvNote={AMIA:'ربح غير مستمر جوهري داخل النافذة؛ التقدير قد يرسمل ربح خروج',MFPC:'فروق عملة جوهرية؛ الأثر بعد الضريبة والأقلية غير منشور رسميًا',BONY:'إعادة تقييم جوهرية وعدد أسهم محدث؛ لا EPS من ربح إعادة التقييم',VLMRA:'عملة وعدد أسهم وخط دولار غير محسومة',MPCI:'أساس ما قبل حقوق الاكتتاب؛ لا خلط بأساس ما بعد الحقوق',LCSW:'أساس اندماج وربح منسوب غير محسوم',MILS:'دخل عرضي جوهري وخصومات EPS غير موثقة',CPCI:'مضاعف غير موثق رغم مطابقة EPS'}[t];if(_fvNote)fvReasons.push(_fvNote);
+  const _fvNote={OLFI:'مرجع معروض بوزن صفر: تقرير بايونيرز لسه مش مفتوح — الرقم وتاريخه وعدد أسهمه غير متحققين، فمش داخل القيمة المدمجة',AMIA:'ربح غير مستمر جوهري داخل النافذة؛ التقدير قد يرسمل ربح خروج',MFPC:'فروق عملة جوهرية؛ الأثر بعد الضريبة والأقلية غير منشور رسميًا',BONY:'إعادة تقييم جوهرية وعدد أسهم محدث؛ لا EPS من ربح إعادة التقييم',VLMRA:'عملة وعدد أسهم وخط دولار غير محسومة',MPCI:'أساس ما قبل حقوق الاكتتاب؛ لا خلط بأساس ما بعد الحقوق',LCSW:'أساس اندماج وربح منسوب غير محسوم',MILS:'دخل عرضي جوهري وخصومات EPS غير موثقة',CPCI:'مضاعف غير موثق رغم مطابقة EPS'}[t];if(_fvNote)fvReasons.push(_fvNote);
   const refRange=refs.length?[Math.min(...refs),Math.max(...refs)]:null;
   const comparable=[internal,approved].concat(refs).filter(isN);
   const AM=comparable.length>=2&&Math.min(...comparable)>0?(Math.max(...comparable)-Math.min(...comparable))/Math.min(...comparable):null;
@@ -1788,8 +1812,10 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const showRange=!!(AM!=null&&AM>0.15)||qual.length===1||outsideRefs;
   const L=approved;
   const displayValue=isN(approved)?approved:internal;
-  const fvState=approved!=null?'قيمة معتمدة':(internal!=null?(internalComplete?'تقدير داخلي':'تقدير داخلي غير مكتمل'):(bank?'حسابي فقط/غير مكتمل':'غير مكتملة'));
-  const fvLabel=approved!=null?'قيمة معتمدة':(internal!=null?'':'لا قيمة معتمدة');
+  /* قرار أحمد 29/12/2026: أي قيمة عادلة تتعرض بوسم «تقديرية» واحد لكل السهام — لا «قيمة معتمدة» ولا «تقدير داخلي».
+     اللي مالهاش قيمة معروضة (بنك بلا قيمة أو سهم ناقص المدخلات) تفضل حالتها زي ما هي. */
+ const fvState=(approved!=null||internal!=null)?'تقديرية':(bank?'حسابي فقط/غير مكتمل':'غير مكتملة');
+  const fvLabel=(approved!=null||internal!=null)?'تقديرية':'لا قيمة معتمدة';
   const AL=null;
   const _spread0=AM;
   const _tierOn0=false;
@@ -1802,7 +1828,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const comps=[S1,T1,U1,V1].filter(isN),W=comps.reduce((a,b)=>a+b,0),X=comps.length>=3;
   const Y=X?100*W/(R.atr[0]+R.dd[0]+R.liq[0]+(isN(U1)?R.beta[0]:0)):null;
   const Z=(tc&&tc.ok&&f.ok)?1:0;
-  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,analyst,qual,AI,AJ,AL,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtRange,fvExtSpread,fvExtWhy,fvSpread0:_spread0,fvTierOn:_tierOn0}});
+  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,analyst,qual,AI,AJ,AL,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtRange,fvExtSpread,fvExtWhy,fvBlendW,fvExtTarget,fvExtHouses,fvExtZero,fvSpread0:_spread0,fvTierOn:_tierOn0}});
  // --- حسابات: المستويات والمراكز والبوابات
  const rows={};let portMV=0;
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t)>0?px(t):ST[t].price;const q=p?p.q:0;portMV+=q*d});
@@ -6814,7 +6840,7 @@ function fvRelBadge(tk){let v={};try{v=(getRC()[tk]||{}).val||{}}catch(e){}
  const sp=fvSpreadOf(v),susp=fvSuspended(tk);
  const st=susp?{t:'موقوفة لمراجعة مالية',c:'var(--r)',n:'القيمة موقوفة أثناء المراجعة، فلا تعرض كرقم تنفيذي.'}
   :isN(sp)&&sp>CF.P.fvSpreadMax?{t:'القيم العادلة متباعدة وغير موثوقة',c:'var(--am)',n:'التباعد '+fmt(sp*100,1)+'% = (الأعلى − الأقل) ÷ الأقل. تحذير عدم يقين فقط بقرار 22 ديسمبر 13:51؛ لا حظر ولا حذف قرار ولا تقليل دفعة أو سقف.'}
-  :v.approved!=null?{t:'قيمة معتمدة',c:'var(--g)',n:'وسيط مصادر خارجية مؤهلة كاملة فقط.'}
+  :v.approved!=null?{t:'تقديرية',c:'var(--am)',n:'قيمة مدمجة هندسيًا: النموذج^(1−w) × مرجع البيت^w. الوزن الأساسي حسب نوع التقرير وعمره، بينزل مع التباعد فوق 15%، وسقفه 0.40 لبيت واحد و0.50 لبيتين — النموذج صاحب الصوت الأكبر.'}
   :v.internal!=null?null
   :{t:'غير مكتملة — تحذير فقط',c:'var(--am)',n:'لا قيمة معتمدة ولا تقدير داخلي مكتمل؛ النقص لا يمنع الشراء وحده.'};
  if(!st)return '';
@@ -6953,7 +6979,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:(isN(v.AHcalc)?v.AHcalc:null);
- const chipTxt=(v.approved!=null)?'قيمة معتمدة':(isN(v.displayValue)?'تقديري':(v.fvState||v.fvLabel||'غير مكتملة'));
+ const chipTxt=isN(v.displayValue)?'تقديرية':(v.fvState||v.fvLabel||'غير مكتملة');
  /* نسبة السعر عن الأساسية — نفس معادلة سطر الكارت «السعر أعلى/أقل من القيمة العادلة بـ X%»: (السعر ÷ الأساسية − 1) × 100.
     فوق الأساسية = أحمر بعلامة +، تحتها = أخضر بعلامة −. لو الأساسية مش محسوبة، النسبة بتختفي (مفيش شرطة). */
  const _fp=(fv!=null&&isN(pr)&&pr>0&&fv>0)?(pr/fv-1)*100:null;
@@ -7003,7 +7029,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  ${lab}`;
  /* v1.4.4: سطر المرجع الخارجي — القيمة المعتمدة توضح إنها وسيط النموذج ومرجع خارجي متفق (تباعد ≤15%)،
     ولو المعروض هو النموذج يظهر المدى وسببه (وتحذير فوق 40%). مفيش متوسط مخفي. */
- const _extCap=(Array.isArray(v.fvExtRange)&&v.fvExtRange.length===2)?(()=>{const _lo=Math.min(v.fvExtRange[0],v.fvExtRange[1]),_hi=Math.max(v.fvExtRange[0],v.fvExtRange[1]),_sp=isN(v.fvExtSpread)?(Math.round(v.fvExtSpread*1000)/10):null,_pc=_sp==null?'':`<bdi dir="ltr" style="unicode-bidi:isolate">${_sp}%</bdi>`,_rg=(_lo===_hi)?L(fmt(_lo)):L(fmt(_lo)+' – '+fmt(_hi));return `<div class="mut" style="margin-top:6px;font-size:12px;direction:rtl">${v.approved!=null?(L('قيمة معتمدة = وسيط النموذج والمرجع الخارجي')+(_pc?(' · '+L('تباعد ')+_pc):'')):(L('مرجع خارجي مؤهل')+': <b>'+_rg+'</b>'+(_pc?(' · '+L('تباعد عن النموذج ')+_pc+(v.fvExtSpread>0.40?(' — '+L('تحذير: فوق 40%، المعروض هو النموذج')):'')):''))}</div>`})():'';
+ const _extCap=(Array.isArray(v.fvExtRange)&&v.fvExtRange.length===2)?(()=>{const _lo=Math.min(v.fvExtRange[0],v.fvExtRange[1]),_hi=Math.max(v.fvExtRange[0],v.fvExtRange[1]),_sp=isN(v.fvExtSpread)?(Math.round(v.fvExtSpread*1000)/10):null,_pc=_sp==null?'':`<bdi dir="ltr" style="unicode-bidi:isolate">${_sp}%</bdi>`,_rg=(_lo===_hi)?L(fmt(_lo)):L(fmt(_lo)+' – '+fmt(_hi));return `<div class="mut" style="margin-top:6px;font-size:12px;direction:rtl">${v.approved!=null?(L('قيمة مدمجة هندسيًا: النموذج والبيت بوزن خارجي '+(isN(v.fvBlendW)?((Math.round(v.fvBlendW*1000)/10)+'%'):'—'))+(_pc?(' · '+L('تباعد ')+_pc):'')):(L('مرجع خارجي مؤهل')+': <b>'+_rg+'</b>'+(_pc?(' · '+L('تباعد عن النموذج ')+_pc+(v.fvExtSpread>0.40?(' — '+L('تحذير: فوق 40%، المعروض هو النموذج')):'')):''))}</div>`})():'';
  const _fpCap=(_fp==null||fv==null)?'':`<div class="mut" style="margin-top:6px;font-size:12px;direction:rtl">${L('السعر '+(_fp>=0?'أعلى من':'أقل من')+' القيمة الأساسية ('+fmtP(fv)+') بـ '+fmt(Math.abs(_fp),1)+'%')}</div>`;
  return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_extCap}${_fpCap}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
@@ -7174,7 +7200,7 @@ function d3FvCard(tk){
  ${rg?`<div class="d3ph"><span class="mut">${L('النطاق المحسوب')}</span><b>${L(fmt(lo))} – ${L(fmt(hi))}</b></div>
  <div class="d3bar" style="margin-top:8px"><i style="position:absolute;inset-inline-start:0;top:0;height:16px;width:100%;background:var(--soft);display:block"></i><i style="position:absolute;inset-inline-start:${Math.min(P(lo),P(hi)).toFixed(1)}%;top:0;height:16px;width:${Math.max(2,Math.abs(P(hi)-P(lo))).toFixed(1)}%;background:var(--tl);display:block"></i><i class="d2dot" style="left:${P(pr).toFixed(1)}%"></i></div>
  <div class="d3lbl3" style="margin-top:8px"><span>${L('أقل')} <b>${L(fmt(lo))}</b></span><span>${L('السعر')} <b>${L(fmt(pr))}</b></span><span>${L('أعلى')} <b>${L(fmt(hi))}</b></span></div>`:''}
- ${(v.fvExtRange&&v.fvExtRange.length===2)?(()=>{const _lo=Math.min(v.fvExtRange[0],v.fvExtRange[1]),_hi=Math.max(v.fvExtRange[0],v.fvExtRange[1]),_sp=isN(v.fvExtSpread)?(Math.round(v.fvExtSpread*1000)/10):null,_pc=_sp==null?'':`<bdi dir="ltr" style="unicode-bidi:isolate">${_sp}%</bdi>`,_rg=(_lo===_hi)?L(fmt(_lo)):L(fmt(_lo)+' – '+fmt(_hi));return `<div class="mut" style="margin-top:8px">${isN(v.approved)?(L('قيمة معتمدة = وسيط النموذج والمرجع الخارجي')+(_pc?(' · '+L('تباعد ')+_pc):'')):(L('مرجع خارجي مؤهل')+': <b>'+_rg+'</b>'+(_pc?(' · '+L('تباعد عن النموذج ')+_pc+(v.fvExtSpread>0.40?(' — '+L('تحذير: فوق 40%')):'')):''))}</div>`})():''}
+ ${(v.fvExtRange&&v.fvExtRange.length===2)?(()=>{const _lo=Math.min(v.fvExtRange[0],v.fvExtRange[1]),_hi=Math.max(v.fvExtRange[0],v.fvExtRange[1]),_sp=isN(v.fvExtSpread)?(Math.round(v.fvExtSpread*1000)/10):null,_pc=_sp==null?'':`<bdi dir="ltr" style="unicode-bidi:isolate">${_sp}%</bdi>`,_rg=(_lo===_hi)?L(fmt(_lo)):L(fmt(_lo)+' – '+fmt(_hi));return `<div class="mut" style="margin-top:8px">${isN(v.approved)?(L('قيمة مدمجة هندسيًا: النموذج والبيت بوزن خارجي '+(isN(v.fvBlendW)?((Math.round(v.fvBlendW*1000)/10)+'%'):'—'))+(_pc?(' · '+L('تباعد ')+_pc):'')):(L('مرجع خارجي مؤهل')+': <b>'+_rg+'</b>'+(_pc?(' · '+L('تباعد عن النموذج ')+_pc+(v.fvExtSpread>0.40?(' — '+L('تحذير: فوق 40%')):'')):''))}</div>`})():''}
  ${why.length?`<div class="mut" style="margin-top:8px">${L(why[0])}</div>`:''}
  <div class="mut" style="margin-top:4px">${L('مفيش قيمة واحدة معتمدة لهذا السهم، فالمعروض هو النطاق المحسوب من أرقام التطبيق نفسه مع سبب عدم الاعتماد — مش قيمة تنفيذية.')}</div></div>`;
 }
