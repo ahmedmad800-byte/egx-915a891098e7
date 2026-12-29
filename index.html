@@ -1327,7 +1327,7 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
   'EFIH':[{value:21.40,source:'مباشر 17/5/2026 — قيمة عادلة 22.30 على 3,466.6 مليون سهم، معدّلة على 3,612.75 مليون',date:'2026-05-17',method:'fair_value',currency:'EGP',shares:3612.75,family:'mubasher',w:.30}],
   'JUFO':[{value:26.40,source:'مباشر 2/6/2026 — قيمة عادلة 33.00 على 1,177 مليون سهم، معدّلة على 1,470.9 مليون بعد منحة 0.25',date:'2026-06-02',method:'fair_value',currency:'EGP',shares:1470.945441,family:'mubasher',w:.30}],
   'ORWE':[{value:27.19,source:'مباشر 4/5/2026 — قيمة عادلة 27.19 على 665 مليون سهم (العدد الحالي 665.1 مليون)',date:'2026-05-04',method:'fair_value',currency:'EGP',shares:665.107268,family:'mubasher',w:.30}],
-  'OLFI':[{value:32.54,source:'بايونيرز 1/2/2026 — قيمة عادلة معدّلة على عدد الأسهم الحالي',date:'2026-02-01',method:'fair_value',currency:'EGP',shares:400,family:'pioneers',w:0,noWeight:'تقرير بايونيرز لسه مش مفتوح: الرقم وتاريخه وعدد أسهمه غير متحققين — وزن صفر، مرجع معروض بس'}],
+  'OLFI':[{value:32.54,source:'بايونيرز 1/2/2026 — قيمة عادلة معدّلة على عدد الأسهم الحالي',date:'2026-02-01',method:'fair_value',currency:'EGP',shares:400,family:'pioneers',w:.30}],
   'BONY':[{value:7.08,source:'مباشر 24/5/2026 — قيمة عادلة 7.94 على 1,704,403,226 سهم، معدّلة على 1,912,340,419 سهم',date:'2026-05-24',method:'fair_value',currency:'EGP',shares:1912.340419,family:'mubasher',w:.30}]
  },
  analyst:{FAIT:[{value:23.70,source:'EFG Hermes — هدف محلل واحد وتوصية بيع',date:null,basis:'تاريخ الأساس وعدد الأسهم غير موثقين؛ لا يدخل وسيطًا ولا نطاق مراجع'}]},
@@ -1760,12 +1760,11 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
      سقف مشاركة البيوت: 0.40 لبيت واحد · 0.50 لبيتين مستقلين — النموذج يفضل صاحب الصوت الأكبر.
      بيت وزنه صفر يظهر مرجعًا معروضًا فقط ولا يدخل القيمة المدمجة. */
   const qual=fvQualify(t);
-  let approved=null,fvExtRange=null,fvExtSpread=null,fvExtWhy=null,fvBlendW=null,fvExtTarget=null,fvExtHouses=0,fvExtZero=[];
+  let approved=null,fvExtRange=null,fvExtSpread=null,fvExtWhy=null,fvBlendW=null,fvExtTarget=null,fvExtHouses=0,fvExtDetail=null;
   if(qual.length){
     const qv=qual.filter(r=>isN(r.value)&&r.value>0).map(r=>r.value);
     if(qv.length)fvExtRange=[Math.min(...qv),Math.max(...qv)];
     const wRows=qual.filter(r=>isN(r.value)&&r.value>0&&isN(r.w)&&r.w>0);
-    fvExtZero=qual.filter(r=>isN(r.value)&&r.value>0&&!(isN(r.w)&&r.w>0)).map(r=>r.family+(r.noWeight?(' — '+r.noWeight):''));
     fvExtHouses=wRows.length;
     if(isN(AH)&&AH>0){
       /* التباعد المعروض = أبعد مرجع عن النموذج، حتى لو وزنه صفر (مرجع معروض). */
@@ -1775,8 +1774,12 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
     if(isN(AH)&&AH>0&&wRows.length){
       const cap=wRows.length>=2?0.50:0.40;
       let sw=0,lg=0;
+      const _hs=[];
+      const _fam=f=>({mubasher:'مباشر',pioneers:'بايونيرز'}[f]||f);
+      const _dm=d=>{const p=String(d||'').split('-');return p.length===3?(+p[2])+'/'+(+p[1])+'/'+p[0]:String(d||'')};
       wRows.forEach(r=>{const sp=Math.abs(r.value-AH)/((r.value+AH)/2);
-        const w=r.w/(1+Math.max(0,sp-0.15));sw+=w;lg+=w*Math.log(r.value)});
+        const w=r.w/(1+Math.max(0,sp-0.15));sw+=w;lg+=w*Math.log(r.value);
+        _hs.push({n:_fam(r.family),d:_dm(r.date),w:w,v:r.value})});
       const W=Math.min(sw,cap);
       if(W>0){
         const target=Math.exp(lg/sw);
@@ -1784,11 +1787,11 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
         approved=Math.exp((1-W)*Math.log(AH)+W*Math.log(target));
         const wp=Math.round(W*1000)/10;
         fvExtWhy='قيمة مدمجة هندسيًا: النموذج^(1−'+wp+'%) × البيت^'+wp+'%'+((fvExtSpread>0.40)?(' · تحذير: تباعد '+(Math.round(fvExtSpread*1000)/10)+'% فوق 40%'):'');
+        fvExtDetail='نموذج '+Math.round((1-W)*1000)/10+'%'+(W<sw?(' (الوزن الأصلي للبيوت '+Math.round(sw*1000)/10+'% مقيّد بسقف '+Math.round(cap*100)+'%)'):'')+
+          _hs.map(h=>' + '+h.n+' بتاريخ '+h.d+' وزن '+Math.round(h.w*1000)/10+'% ('+fmt(h.v)+')').join('');
       }
     } else if(!(isN(AH)&&AH>0)){
       fvExtWhy='قيمة خارجية مؤهلة بلا نموذج للمقارنة — مرجع فقط، مفيش قيمة مدمجة';
-    } else {
-      fvExtWhy='كل المراجع الخارجية المؤهلة وزنها صفر — مرجع معروض بس، مفيش قيمة مدمجة';
     }
   }
   const analyst=(FV131.analyst[t]||[]).slice();
@@ -1803,7 +1806,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   if(!qual.length)fvReasons.push('لا مصدر خارجي مؤهل كامل؛ لا قيمة معتمدة');
   if(refs.length)fvReasons.push('المراجع غير المؤهلة لا تدخل التجميع');
   if(fvExtWhy)fvReasons.push(fvExtWhy);
-  const _fvNote={OLFI:'مرجع معروض بوزن صفر: تقرير بايونيرز لسه مش مفتوح — الرقم وتاريخه وعدد أسهمه غير متحققين، فمش داخل القيمة المدمجة',AMIA:'ربح غير مستمر جوهري داخل النافذة؛ التقدير قد يرسمل ربح خروج',MFPC:'فروق عملة جوهرية؛ الأثر بعد الضريبة والأقلية غير منشور رسميًا',BONY:'إعادة تقييم جوهرية وعدد أسهم محدث؛ لا EPS من ربح إعادة التقييم',VLMRA:'عملة وعدد أسهم وخط دولار غير محسومة',MPCI:'أساس ما قبل حقوق الاكتتاب؛ لا خلط بأساس ما بعد الحقوق',LCSW:'أساس اندماج وربح منسوب غير محسوم',MILS:'دخل عرضي جوهري وخصومات EPS غير موثقة',CPCI:'مضاعف غير موثق رغم مطابقة EPS'}[t];if(_fvNote)fvReasons.push(_fvNote);
+  const _fvNote={AMIA:'ربح غير مستمر جوهري داخل النافذة؛ التقدير قد يرسمل ربح خروج',MFPC:'فروق عملة جوهرية؛ الأثر بعد الضريبة والأقلية غير منشور رسميًا',BONY:'إعادة تقييم جوهرية وعدد أسهم محدث؛ لا EPS من ربح إعادة التقييم',VLMRA:'عملة وعدد أسهم وخط دولار غير محسومة',MPCI:'أساس ما قبل حقوق الاكتتاب؛ لا خلط بأساس ما بعد الحقوق',LCSW:'أساس اندماج وربح منسوب غير محسوم',MILS:'دخل عرضي جوهري وخصومات EPS غير موثقة',CPCI:'مضاعف غير موثق رغم مطابقة EPS'}[t];if(_fvNote)fvReasons.push(_fvNote);
   const refRange=refs.length?[Math.min(...refs),Math.max(...refs)]:null;
   const comparable=[internal,approved].concat(refs).filter(isN);
   const AM=comparable.length>=2&&Math.min(...comparable)>0?(Math.max(...comparable)-Math.min(...comparable))/Math.min(...comparable):null;
@@ -1828,7 +1831,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const comps=[S1,T1,U1,V1].filter(isN),W=comps.reduce((a,b)=>a+b,0),X=comps.length>=3;
   const Y=X?100*W/(R.atr[0]+R.dd[0]+R.liq[0]+(isN(U1)?R.beta[0]:0)):null;
   const Z=(tc&&tc.ok&&f.ok)?1:0;
-  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,analyst,qual,AI,AJ,AL,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtRange,fvExtSpread,fvExtWhy,fvBlendW,fvExtTarget,fvExtHouses,fvExtZero,fvSpread0:_spread0,fvTierOn:_tierOn0}});
+  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,analyst,qual,AI,AJ,AL,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtRange,fvExtSpread,fvExtWhy,fvBlendW,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:_spread0,fvTierOn:_tierOn0}});
  // --- حسابات: المستويات والمراكز والبوابات
  const rows={};let portMV=0;
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t)>0?px(t):ST[t].price;const q=p?p.q:0;portMV+=q*d});
@@ -6974,7 +6977,8 @@ function fvFit(){
 /* القيمة العادلة: القيمة المعروضة (واحدة) + نطاق المراجع المؤهلة لو معروض. مفيش سيناريوهات. */
 function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* أيقونة (i) ملزوقة بالعنوان نفسه في كل حالات الكارت — مش في نص الصف ومابتتحركش مع الشارة أو النسبة. */
- const _fvI=()=>infoBtn('d2fv_'+tk,'الأساسية = تقديرنا من القوائم، أو وسيط المصادر المؤهلة لو موجود. أقل/أعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين. السعر الحالي خارج الحساب.','القيمة العادلة');
+ const _fvDet=(v.fvBlendW!=null&&v.fvExtDetail)?('تقديرية: '+v.fvExtDetail):'تقديرية: نموذج فقط';
+ const _fvI=()=>infoBtn('d2fv_'+tk,_fvDet+' · '+'الأساسية = تقديرنا من القوائم، أو مزيج هندسي مع المصادر المؤهلة لو موجودة. أقل/أعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين. السعر الحالي خارج الحساب.','القيمة العادلة');
  const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
@@ -7017,8 +7021,11 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* البلوك في منتصف علامته بالظبط — مفيش إزاحة ومفيش قصّ على طرف البار (ممكن يخرج شوية برة البار، بس جوه الكارت). */
  let _bx;
  if(!rg)_bx=[{c:(fv!=null?P(fv):50),html:_num(fv)+_nmB}];
- else if(_eqL&&!_eqH)_bx=[{c:P(hi),html:_num(hi)+_nmH},{c:P(lo),html:_num(lo)+'<i>الأساسية ·'+(P(lo)>78||P(lo)<22?'<br>':' ')+'<span style="color:var(--cneg)">أقل تقدير</span></i>'}];
- else if(_eqH&&!_eqL)_bx=[{c:P(hi),html:_num(hi)+'<i>الأساسية ·'+(P(hi)>78||P(hi)<22?'<br>':' ')+'<span style="color:var(--cpos)">أعلى تقدير</span></i>'},{c:P(lo),html:_num(lo)+_nmA}];
+ /* قرار أحمد 29/12/2026: النطاق ما يعرضش نفس الرقم مرتين. لو الأساسية واقعة على طرف، الطرف ده يبقى «الأساسية» بس
+    (من غير اسم «أعلى/أقل تقدير»)، والأطراف المختلفة عنها هي اللي تتعرض. */
+ else if(_eqL&&_eqH)_bx=[{c:P(fv),html:_num(fv)+_nmB}];
+ else if(_eqL)_bx=[{c:P(hi),html:_num(hi)+_nmH},{c:P(lo),html:_num(lo)+_nmB}];
+ else if(_eqH)_bx=[{c:P(hi),html:_num(hi)+_nmB},{c:P(lo),html:_num(lo)+_nmA}];
  else _bx=[{c:P(hi),html:_num(hi)+_nmH},{c:(fv!=null?P(fv):P(pr)),html:_num(fv)+_nmB},{c:P(lo),html:_num(lo)+_nmA}];
  const lab=`<div class="fv5lab2">${_bx.map(b=>`<span class="fv5blk" style="left:${b.c.toFixed(1)}%">${b.html}</span>`).join('')}</div>`;
  /* علامة صغيرة على البار عند أقل وأعلى تقدير؛ بتتشال لو واقعة على خط الأساسية نفسه (نفس القيمة) عشان مايبقاش شكلها مكرر. */
@@ -7029,9 +7036,8 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  ${lab}`;
  /* v1.4.4: سطر المرجع الخارجي — القيمة المعتمدة توضح إنها وسيط النموذج ومرجع خارجي متفق (تباعد ≤15%)،
     ولو المعروض هو النموذج يظهر المدى وسببه (وتحذير فوق 40%). مفيش متوسط مخفي. */
- const _extCap=(Array.isArray(v.fvExtRange)&&v.fvExtRange.length===2)?(()=>{const _lo=Math.min(v.fvExtRange[0],v.fvExtRange[1]),_hi=Math.max(v.fvExtRange[0],v.fvExtRange[1]),_sp=isN(v.fvExtSpread)?(Math.round(v.fvExtSpread*1000)/10):null,_pc=_sp==null?'':`<bdi dir="ltr" style="unicode-bidi:isolate">${_sp}%</bdi>`,_rg=(_lo===_hi)?L(fmt(_lo)):L(fmt(_lo)+' – '+fmt(_hi));return `<div class="mut" style="margin-top:6px;font-size:12px;direction:rtl">${v.approved!=null?(L('قيمة مدمجة هندسيًا: النموذج والبيت بوزن خارجي '+(isN(v.fvBlendW)?((Math.round(v.fvBlendW*1000)/10)+'%'):'—'))+(_pc?(' · '+L('تباعد ')+_pc):'')):(L('مرجع خارجي مؤهل')+': <b>'+_rg+'</b>'+(_pc?(' · '+L('تباعد عن النموذج ')+_pc+(v.fvExtSpread>0.40?(' — '+L('تحذير: فوق 40%، المعروض هو النموذج')):'')):''))}</div>`})():'';
  const _fpCap=(_fp==null||fv==null)?'':`<div class="mut" style="margin-top:6px;font-size:12px;direction:rtl">${L('السعر '+(_fp>=0?'أعلى من':'أقل من')+' القيمة الأساسية ('+fmtP(fv)+') بـ '+fmt(Math.abs(_fp),1)+'%')}</div>`;
- return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_extCap}${_fpCap}</div>`;}
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
