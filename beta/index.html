@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>/* معاينة /beta: مساحة تخزين منفصلة عشان ما تلمسش بيانات التطبيق الحقيقي. */(function(){try{var P=Storage.prototype,g=P.getItem,s=P.setItem,r=P.removeItem,k=function(x){return "BETA__"+x};P.getItem=function(x){return g.call(this,k(x))};P.setItem=function(x,v){return s.call(this,k(x),v)};P.removeItem=function(x){return r.call(this,k(x))};}catch(e){}})();</script><base href="/egx-915a891098e7/"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<html lang="ar" dir="rtl"><head><script>/* معاينة /beta: قراءة من مساحة التطبيق الحقيقي، وكتابة في مساحة منفصلة. */(function(){try{var P=Storage.prototype,g=P.getItem,s=P.setItem,r=P.removeItem,k=function(x){return "BETA__"+x},has=function(x){return g.call(localStorage,k(x))!==null};P.getItem=function(x){var v=g.call(this,k(x));return v!==null?v:g.call(this,x)};P.setItem=function(x,v){return s.call(this,k(x),v)};P.removeItem=function(x){return r.call(this,k(x))};}catch(e){}})();</script><base href="/egx-915a891098e7/"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f8b8d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
