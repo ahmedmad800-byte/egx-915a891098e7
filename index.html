@@ -8003,7 +8003,7 @@ h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
     لسهم مملوك، فمكانش بيظهر في صفحة السهم. دلوقتي بيتعرض على الكارت التنفيذي تحت القرار لكل سهم سعره فوق القيمة.
     تحذير مخاطرة — مش سبب منع ومش بيغيّر كلمة القرار. */
  if(x&&x.aboveFV&&x.val&&isN(x.val.displayValue)&&price>0){const _fv=x.val.displayValue,_up=(price/_fv-1)*100;
-  h=row('السعر فوق القيمة العادلة <span class="est">تحذير</span>','+'+fmt(_up,1)+'%','القيمة المعروضة '+f(_fv)+' · تحذير للمخاطرة، مش سبب منع'+infoBtn('aboveFvInfo','القيمة العادلة تقديرية. السعر فوقها بيزود مخاطرة الدخول فبيتعرض كتحذير — ومش بيمنع شراء ومش بيغيّر كلمة القرار ولا البوابة.','تحذير التقييم'),'var(--bad)')+h}
+  h=row('السعر فوق القيمة العادلة <span class="est">تحذير</span>','<bdi dir="ltr">+'+fmt(_up,1)+'%</bdi>','القيمة المعروضة '+f(_fv)+' · تحذير للمخاطرة، مش سبب منع'+infoBtn('aboveFvInfo','القيمة العادلة تقديرية. السعر فوقها بيزود مخاطرة الدخول فبيتعرض كتحذير — ومش بيمنع شراء ومش بيغيّر كلمة القرار ولا البوابة.','تحذير التقييم'),'var(--bad)')+h}
  return `<div class="card"><div class="h"><span>الخطة التنفيذية</span><span class="mut">الوقف والهدف والزمن والعائد/المخاطرة = نفس أرقام القرار</span></div><div class="mut" style="margin-bottom:6px">${L('منطقة الاهتمام للاسترشاد فقط')}${infoBtn('lvlInfo','منطقة الاهتمام للاسترشاد فقط، ومش وقف ومش هدف. الوقف والهدف والعائد/المخاطرة فوقها هي أرقام القرار نفسه. الدخول الآلي عند لمس الدعم اختُبر تاريخيًا ولم يُعتمد.','الخطة التنفيذية')}</div>${h}${own&&(pl.reinf!=null||pl.unc)&&GT0&&GT0.show?shockNote(tk):''}</div>`}
 const ANL_SRC={i:1,a:1}; // مصادر هدف المحللين: i=Investing.com (يتوقف بتحويلها إلى 0), a=AlphaSpread
 function analystLine(tk){const A=typeof ANL!=='undefined'&&ANL.t[tk];if(!A)return '';
