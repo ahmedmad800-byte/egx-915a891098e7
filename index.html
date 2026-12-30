@@ -6649,12 +6649,16 @@ function openLine(tk){const x=getRC()[tk];if(!x)return '';const P=CF.P,p=positio
 
 function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
  if(!position(tk)){const ec=entryConds(tk);if(!ec.conds.length)return '';
-  const pass=ec.conds.filter(z=>z.state==='met').length;
+  /* د3 (31/12): العدّاد هنا كان بيعدّ شروط الظل (13) والسطر المختصر في القرار بيعدّ 9 — رقمين لنفس الحاجة على نفس الصفحة.
+     القاعدة: الظل بيتعرض في قسم منفصل ومابيتحسبش في العدد، زي شروط التعزيز. */
+  const _ns=ec.conds.filter(z=>!z.shadow),_sh=ec.conds.filter(z=>z.shadow);
+  const pass=_ns.filter(z=>z.state==='met').length;
   return `<div class="card" id="gatesCard"><div class="h"><span>شروط الدخول</span><span class="mut" style="font-size:12px">قواعد 8 ديسمبر 2026</span></div>
  ${bandCard(tk)}${openLine(tk)}${sizeCard(tk)}
- ${ec.conds.filter(z=>z.state!=='met').map(gateRow).join('')}
- ${ec.conds.filter(z=>z.state==='met').length?`<details style="margin-top:6px"><summary class="mut" style="font-size:12px;cursor:pointer">الشروط المتحققة (${ec.conds.filter(z=>z.state==='met').length})</summary><div style="margin-top:4px">${ec.conds.filter(z=>z.state==='met').map(gateRow).join('')}</div></details>`:''}
- <div class="mut" style="font-size:12px;margin-top:4px">${pass} من ${ec.conds.length} متحققة.</div>
+ ${_ns.filter(z=>z.state!=='met').map(gateRow).join('')}
+ ${_ns.filter(z=>z.state==='met').length?`<details style="margin-top:6px"><summary class="mut" style="font-size:12px;cursor:pointer">الشروط المتحققة (${_ns.filter(z=>z.state==='met').length})</summary><div style="margin-top:4px">${_ns.filter(z=>z.state==='met').map(gateRow).join('')}</div></details>`:''}
+ <div class="mut" style="font-size:12px;margin-top:4px">${pass} من ${_ns.length} متحققة.</div>
+ ${_sh.length?`<details style="margin-top:6px"><summary class="mut" style="font-size:12px;cursor:pointer">شروط استرشادية (${_sh.length}) — مش محسوبة في العدد</summary><div style="margin-top:4px">${_sh.map(gateRow).join('')}</div></details>`:''}
  <details style="margin-top:8px"><summary class="mut" style="font-size:12px;cursor:pointer">شروط الأمان في السهم</summary><div style="margin-top:6px">${sf.conds.map(gateRow).join('')}</div></details></div>`}
  if(!rg.conds.length&&!sf.conds.length)return '';
  return `<div class="card" id="gatesCard"><div class="h"><span>شروط التعزيز</span><span class="mut" style="font-size:12px">قواعد 8 ديسمبر 2026</span></div>
@@ -6960,7 +6964,8 @@ function posCard3(tk){const ls=S.lots.filter(l=>l.tk===tk&&l.rem>0);if(!ls.lengt
    <div class="mut" style="font-size:12px;margin-top:3px">${_wok?(hcap?(over?'فوق السقف المسموح':'داخل السقف المسموح'):'السقف غير متاح — القرار معلق'):L('الوزن مش محسوب — راجع حركة النقد')} · ${L('عدد الدفعات المفتوحة: '+nLots)}</div>
    ${frozen?`<div style="margin-top:5px;display:flex;align-items:center;gap:4px"><span class="chip" style="background:var(--r);color:#fff;font-size:12px;padding:0 8px">${L('مجمّد — ممنوع الزيادة')}</span>${infoBtn('frzW_'+tk,'مجمّد للعرض: القرار التحليلي «تقليل» متحوّل لعرض مجمّد، مفيش بيع. الوزن وصل سقف السهم أو عدّاه، فالزيادة ممنوعة. قرار البيع أو المراجعة لو موجود بيفضل ظاهر فوق في بطاقة القرار.','مجمّد')}</div>`:''}</div></div>`}
 function levelsCard3(tk){if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card" style="margin-top:10px"><div class="h">المستويات التنفيذية</div><div class="mut">غير متاحة أثناء تعليق القرار: لا هدف ولا وقف ولا نطاق توقيت ولا حجم دفعة.</div></div>`;const x=getRC()[tk]||{},D=px(tk),pl=x.plan||{},stop=isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null);
- const ec=entryConds(tk),met=ec.conds.filter(z=>z.state==='met').length,n=ec.conds.length;
+ /* د3 (31/12): العدّاد كان بيعدّ شروط الظل (13) والسطر المختصر بيعدّ 9 — رقمين لنفس الحاجة. الظل مابيتحسبش. */
+ const ec=entryConds(tk),_ecNS=ec.conds.filter(z=>!z.shadow),met=_ecNS.filter(z=>z.state==='met').length,n=_ecNS.length;
  const ms=(()=>{try{return marketState()}catch(e){return null}})();
  const amb=(ms&&ms.state==='هابط')?`<div style="background:rgba(214,158,46,.14);border:1px solid var(--am);border-radius:8px;padding:7px 9px;margin-top:7px;font-size:12px;line-height:1.55">${L('حالة السوق هابطة — '+ms.tot+' من 6 شروط. في السوق الهابط الدخول محتاج شروط أكتر، والدرجة لوحدها مش إذن دخول.')}</div>`:'';
  return `<div class="card" style="margin-top:10px"><div class="h"><span>المستويات والمخاطرة</span></div>${mkRuler(tk)}
@@ -7045,7 +7050,8 @@ function decCard2(tk){
   portSub=short((execAction(tk)||{}).act||R[0]);
   genSub=(zi&&zi.side==='above')?'السعر فوق منطقة الدخول · المنطقة عامل توقيت وحجم، لا بوابة انتظار':(zi&&zi.side==='below')?'السعر تحت منطقة الدخول':short(R[0]);
  }
- const J=isN(x.J)?x.J:null,ec=entryConds(tk)||{},cm=ec.conds||[],met=cm.filter(c=>c.state==='met').length,n=cm.length;
+ /* د3 (31/12): عدّاد «الشروط» في كارت القرار كان بيعدّ شروط الظل (13) والسطر المختصر بيعدّ 9 — رقمين لنفس الحاجة على نفس الصفحة. الظل مابيتحسبش، زي شروط التعزيز. */
+ const J=isN(x.J)?x.J:null,ec=entryConds(tk)||{},cm=ec.conds||[],cms=cm.filter(c=>!c.shadow),met=cms.filter(c=>c.state==='met').length,n=cms.length;
  const conf=isN(sg&&sg.conf)?sg.conf:null;
  const extra=[d.sub,x.secAlert?('تنبيه تركيز قطاع '+fmt(x.secW*100,1)+'%'):null,x.resNear?'مقاومة قوية قريبة: الدفعة مخفضة':null,x.fvWarn?'القيم العادلة متباعدة وغير موثوقة — تحذير فقط':null,(x.mgInfo&&(x.mg||x.mgInfo.expired))?mgLine(x.mgInfo,x.mg):null].filter(Boolean).join(' · ');
  return `<div class="card d2" id="decBlock"><div class="d2dec">
@@ -8030,7 +8036,7 @@ function GlossaryPage(){const G=[
 ['الهدف','رقم واحد: أعلى سعر في 42 جلسة أو مقاومة مؤكدة، أيهما أعلى.'],
 ['العائد/المخاطرة','المسافة للهدف مقسومة على المسافة للوقف بعد التكاليف. لو الوقف أقرب من نص المدى اليومي الوسيط، النسبة مش بتتعرض لأنها مش مكافأة/مخاطرة حقيقية.'],
 ['الوزن والسقف','الوزن = قيمة السهم ÷ إجمالي المحفظة. السقف أقصى وزن مسموح للسهم، وفوقه بيظهر «فوق السقف».'],
-['اكتمال الشروط','عدد شروط الدخول المتحققة من 13. الدخول محتاج الشرط كله، وأول شرط ناقص هو اللي بيتكتب في «السبب».'],
+['اكتمال الشروط','عدد شروط الدخول المتحققة من إجمالي الشروط (شروط الظل مابتدخلش في العدد). الدخول محتاج الشرط كله، وأول شرط ناقص هو اللي بيتكتب في «السبب».'],
 ['اكتمال البيانات الأساسية','نسبة البيانات اللي القرار اتحسب منها: القوائم المالية، حداثة الأسعار، طول تاريخ الأسعار، وجود قيمة عادلة ومصدر خارجي للمقارنة.'],
 ['حالة السوق','صاعد أو هابط أو عرضي أو متضارب، من مؤشرات السوق الثلاثة (EGX30 · EGX70 · EGX100): كل مؤشر بياخد نقطة لو فوق متوسط 200 جلسة ونقطة لو عائد آخر 125 جلسة موجب.'],
 ['حجم الدفعة','عدد الأسهم المقترح للشراء، بحيث الخسارة عند الوقف تفضل في حدود المخاطرة المسموحة ومع سقف وزن السهم.'],
@@ -8547,7 +8553,7 @@ function mkOppCard(tk){
  const x=getRC()[tk],v=x.val||{},f=x.fin||{},D=px(tk);
  const d=decSix(tk);
  const stop=isN(x.TSe)?x.TSe:(isN((x.plan||{}).stop)?x.plan.stop:null);
- const ec=entryConds(tk),ecN=ec.conds.length,ecMet=ec.conds.filter(z=>z.state==='met').length;
+ const ec=entryConds(tk),_ecNS2=ec.conds.filter(z=>!z.shadow),ecN=_ecNS2.length,ecMet=_ecNS2.filter(z=>z.state==='met').length;
  return `<div class="card" style="padding:12px;margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><a href="#/stock/${tk}/overview" style="text-decoration:none;color:inherit;min-width:0"><b>${L(tk)}</b> <span class="mut" style="font-size:12px">${L((META[tk]||{}).sector||'')}</span></a><span style="flex:none">${chip(d.t)}</span></div>
   <div class="mut" style="font-size:12px;margin-top:2px">السعر ${L(fmtP(D))} · القيمة المعروضة ${isN(v.displayValue)?L(fmtP(v.displayValue)):'—'} · الدرجة ${isN(x.J)?L(fmt(x.J,0)):'—'}</div>
   <div style="margin-top:6px">${mkRuler(tk)}</div>
