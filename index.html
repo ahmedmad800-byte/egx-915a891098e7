@@ -1877,7 +1877,8 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const netPL=Q>0?((Q*D-(P.feeFixS+P.feeSE*Q*D))-K)/K:null;
   const BI=sectorPE(m.sector)||0,gIn=m.gr!=null?m.gr:(isN(azs[t])?azs[t]*2:null),epsIn=(function(){const _e=epsTTM(t);return (_e&&_e.v!=null)?_e.v:null})(),deIn=m.de!=null?m.de:(fin[t]&&isN(fin[t].de)?fin[t].de:null),roeIn=m.roe!=null?m.roe:(fin[t]&&isN(fin[t].roe)?fin[t].roe:null),nplIn=m.npl==null?null:m.npl,ocf=m.cfo||'';
   // BJ = القيمة العادلة المعتمدة نفسها اللي الكارت بيعرضها (val[t].L). مفيش رقم تاني للبوابة.
-  const BJ=(v&&isN(v.approved)&&v.approved>0)?v.approved:0;
+  /* 30/12/2026: القيمة اللي الكارت بيعرضها والقرار بيقراها هي displayValue — مفيش دمج خارجي بعد وزن صفر. */
+  const BJ=(v&&isN(v.displayValue)&&v.displayValue>0)?v.displayValue:0;
   const BM=gIn==null?null:(gIn>=P.gHi?100:gIn>=P.gMid?70:gIn>=0?40:0);
   const BN=(epsIn==null||D<=0)?null:(epsIn<=0?0:BI<=0?null:(D/epsIn<=P.peA*BI?100:D/epsIn<=P.peB*BI?70:D/epsIn<=P.peC*BI?40:0));
   const BO=bank?(roeIn==null?null:(roeIn>=P.roeHi?100:roeIn>=P.roeMid?70:roeIn>=P.roeLo?40:0)):(deIn==null?null:(deIn<=P.deA?100:deIn<=P.deB?75:deIn<=P.deC?40:0));
@@ -1959,8 +1960,8 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const ev=evs.filter(e=>e[0]==t&&e[7]==1).length>0;
   const mgInfo=mgLock(evs,t),mg=!!mgInfo&&!mgInfo.expired;
   const evNeg=evs.some(e=>e[0]==t&&evBlocks(e));
-  const trendBroken=!!((tc&&(tc.word=='هابط'||tc.word=='هابط قوي'))||(r.AN>0&&D<r.AN)),aboveFV=isN(v.approved)&&D>v.approved,trim2=trendBroken;
-  const trim2why=aboveFV?'السعر '+fmtP(D)+' فوق القيمة المعتمدة '+fmtP(v.approved)+' — تحذير فقط':(trendBroken?'الاتجاه '+((tc&&tc.word=='هابط'||tc&&tc.word=='هابط قوي')?tc.word:'تحت الدعم المحوري'):'');
+  const trendBroken=!!((tc&&(tc.word=='هابط'||tc.word=='هابط قوي'))||(r.AN>0&&D<r.AN)),aboveFV=isN(v.displayValue)&&D>v.displayValue,trim2=trendBroken;
+  const trim2why=aboveFV?'السعر '+fmtP(D)+' فوق القيمة المعروضة '+fmtP(v.displayValue)+' — تحذير فقط':(trendBroken?'الاتجاه '+((tc&&tc.word=='هابط'||tc&&tc.word=='هابط قوي')?tc.word:'تحت الدعم المحوري'):'');
   let dec;
   /* قرار 12 ديسمبر 2026: فلاج التدهور المؤكد يمنع الشراء في القرار نفسه، مش في العرض بس.
      نفس الدالة اللي بترسم سطر «تدهور مؤكد» (deterFlag) هي اللي بتقفل الشراء، فالسطر والقرار مايتناقضوش. */
@@ -4141,7 +4142,7 @@ function revAutoQ(tk){const s=ST[tk]||{},p=position(tk),z=stopStatus(tk),rc=getR
  const F=window.FUND&&window.FUND.s&&window.FUND.s[tk],Q=F&&F.quarterly;
  let fundChanged=false,ni=null,niFy=null;
  if(Q&&isN(Q.net_income_ttm)&&isN(Q.net_income_fy2025_qsum)&&Q.net_income_fy2025_qsum>0){ni=Q.net_income_ttm;niFy=Q.net_income_fy2025_qsum;fundChanged=(ni/niFy-1)<-0.10}
- const fv=rc&&rc.val&&isN(rc.val.approved)?rc.val.approved:null,fvOk=!!(fv!=null&&price>0&&fv>price);
+ const fv=rc&&rc.val&&isN(rc.val.displayValue)?rc.val.displayValue:null,fvOk=!!(fv!=null&&price>0&&fv>price);
  const capP=stockCapPct(tk),capF=capP/100;
  const mv=p?p.mv:0,wPct=wBase(T)>0?mv/wBase(T):0,sizeOk=wPct<=capF;
  const lo60=(()=>{const h=(S.hist[tk]||[]).filter(x=>x.c>0).slice(-60);return h.length?Math.min(...h.map(x=>x.l)):null})();
@@ -8171,7 +8172,7 @@ function dlDerive(tk,dec){
   const z=x.rein;
   if(z&&z.state==='zone')return {cat:'tech',reason:'zone'};
   if(z&&z.sup&&z.sup.level!=null)return {cat:'tech',reason:'support'};
-  if(x.val&&x.val.approved!=null&&px(tk)<x.val.approved)return {cat:'fund',reason:'value_gap'};
+  if(x.val&&x.val.displayValue!=null&&px(tk)<x.val.displayValue)return {cat:'fund',reason:'value_gap'};
   let cash=0;try{cash=cashBalance()}catch(e){}
   if(cash<1000)return {cat:'liq',reason:'cash_low'};
   return {cat:'tech',reason:'trend_up'};
@@ -8190,7 +8191,7 @@ function dlSnap(tk){
  return {app:{dec:x.dec||null,sig:sig?sig.sig:null,conf:sig?sig.conf:null,one:(sig&&sig.why&&sig.why[0])?String(sig.why[0]).slice(0,260):''},
   stop:st,
   snap:{px:pr,avg:p?+p.avg.toFixed(4):null,q:p?p.q:null,w:(p&&wBase(T)>0)?p.mv/wBase(T):null,
-   plPct:p?+p.plNetPct.toFixed(2):null,fv:(x.val&&x.val.approved!=null)?x.val.approved:null,score:isN(x.J)?Math.round(x.J):null,
+   plPct:p?+p.plNetPct.toFixed(2):null,fv:(x.val&&x.val.displayValue!=null)?x.val.displayValue:null,score:isN(x.J)?Math.round(x.J):null,
    cash:+(cash||0).toFixed(2),total:T?+T.total.toFixed(2):null}};
 }
 function dlExport(){try{const rows=(S.dlog||[]).slice();
