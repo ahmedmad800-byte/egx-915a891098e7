@@ -1862,7 +1862,10 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const outsideRefs=!!(isN(internal)&&refRange&&(internal<refRange[0]||internal>refRange[1]));
   const showRange=!!(AM!=null&&AM>0.15)||qual.length===1||outsideRefs;
   const L=approved;
-  const displayValue=isN(approved)?approved:internal;
+  /* قرار أحمد 30 ديسمبر 2026: البنوك بتصدّر internal=null وبتسيب AHcalc، فمع وزن خارجي صفر ماكانش
+     ليها قيمة معروضة أصلًا والقرار ماكانش بيشوفها. displayValue بتقرا AHcalc لما internal فاضي —
+     نفس الرقم اللي الكارت بيعرضه، والوسم «تقديرية» وحالة «حسابي فقط» زي ما هما. */
+  const displayValue=isN(approved)?approved:(isN(internal)?internal:(isN(calcOnly)?calcOnly:null));
   /* قرار أحمد 29/12/2026: أي قيمة عادلة تتعرض بوسم «تقديرية» واحد لكل السهام — لا «قيمة معتمدة» ولا «تقدير داخلي».
      اللي مالهاش قيمة معروضة (بنك بلا قيمة أو سهم ناقص المدخلات) تفضل حالتها زي ما هي. */
  const fvState=(approved!=null||internal!=null)?'تقديرية':(bank?'حسابي فقط/غير مكتمل':'غير مكتملة');
@@ -1988,7 +1991,10 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
      ماياخدش أفضلية من التطبيع. أي قرار/ترتيب بيقرا Jr، وأي رقم معروض بيقرا J. */
   const _NUM=(isN(F)?CF.wt[0]*F:0)+(isN(G)?CF.wt[1]*G:0)+(isN(H)?CF.wt[2]*H:0)+(isN(I)?CF.wt[3]*I:0);
   const _WAV=(isN(F)?CF.wt[0]:0)+(isN(G)?CF.wt[1]:0)+(isN(H)?CF.wt[2]:0)+(isN(I)?CF.wt[3]:0);
-  const J=cnt<3?null:(_WAV>0?_NUM/_WAV:null),Jr=J; /* المفقود يعاد ترجيحه بلا عقوبة ولا مكافأة */
+  /* قرار 30 ديسمبر 2026 (مراجعة المرحلة ١): القاعدة المكتوبة (14 ديسمبر) اتكسرت هنا — كان مكتوب
+     Jr = _NUM/_WSUM، والكود بيعمل Jr=J، فالقرار والترتيب بقوا بيقروا الدرجة المطبّعة بدل القديمة.
+     رجعنا الشقّين: J (المعروضة) على الأوزان المتاحة، Jr (القرار والترتيب) على 100 كاملة. */
+  const J=cnt<3?null:(_WAV>0?_NUM/_WAV:null),Jr=cnt<3?null:(_NUM/_WSUM);
   const lastPxDate=S.hist[t].slice(-1)[0].d,lastTrade=(()=>{let d=new Date(TODAY);while(!(d.getDay()<=4&&!isHoliday(d)))d.setDate(d.getDate()-1);return d})();
   /* قرار 13 ديسمبر 2026: عمر السعر لكل سهم من آخر بار للسهم نفسه (lastPxDate)، مش آخر بار في السوق كله.
      سهم واقف من 30 جلسة كان بيطلع «حديث» لأن المقام كان آخر جلسة للسوق. */
@@ -2725,7 +2731,7 @@ const score=s=>{if(!s)return null;try{const _c=(typeof RC!=='undefined'&&RC&&s.t
 /* قرار أحمد 14 ديسمبر 2026: رقمين بقصد — jDisp للعرض (تطبيع على الأوزان المتاحة)، jKey للترتيب
    (المكوّن الغائب صفر من 100) عشان السهم ناقص التقييم ماياخدش أفضلية من التطبيع. */
 const jKey=t=>{const x=getRC()[t];return (x&&isN(x.Jr))?x.Jr:score(ST[t])};
-const jDisp=t=>{const x=getRC()[t];return (x&&isN(x.Jr))?x.Jr:score(ST[t])};
+const jDisp=t=>{const x=getRC()[t];return (x&&isN(x.J))?x.J:score(ST[t])};
 /* قرار أحمد 14 ديسمبر 2026: كلمة «تقييم ناقص» تفضل جنب أي رقم معروض لسهم ناقص التقييم. */
 const valTag=t=>{const x=getRC()[t];return (x&&!isN(x.H))?' <span class="chip" style="background:var(--am);color:#fff;font-size:12px;padding:1px 5px;vertical-align:middle">تقييم ناقص</span>':''};
 function syncST(){const R=getRC();RAW.forEach(r=>{const t=r[0],s=ST[t],x=R[t];if(!x)return;
@@ -2829,7 +2835,7 @@ function swapEval(){const o=owned(),rc=getRC(),P=CF.P;
  const upA=isN(rc[y].target)&&px(y)>0?rc[y].target/px(y)-1:null,upW=isN(rc[w].target)&&px(w)>0?rc[w].target/px(w)-1:null;
  const net=(upA==null||upW==null)?null:upA-upW;
  const capY=(META[y]||{}).cap,tot=totals().total,amt=cash;
- const stW=stopFor(w).v,stA=rc[y].plan&&isN(rc[y].plan.stop)?rc[y].plan.stop:null,rkW=stW>0?px(w)/stW-1:null,rkA=stA>0?px(y)/stA-1:null;
+ const stW=stopFor(w).v,stA=isN(rc[y].TSe)?rc[y].TSe:null,rkW=stW>0?px(w)/stW-1:null,rkA=stA>0?px(y)/stA-1:null;
  const sec={};o.forEach(t=>{const k=ST[t].sector;sec[k]=(sec[k]||0)+position(t).mv});const sw_=ST[w].sector,sy_=ST[y].sector;
  const wBef={},wAft={};[sw_,sy_].forEach(k=>{wBef[k]=(sec[k]||0)/Math.max(tot,1);wAft[k]=((sec[k]||0)+(k==sy_?amt:0))/Math.max(tot,1)});
  const yAfter=amt/Math.max(tot,1),why=[];
@@ -4703,7 +4709,7 @@ function switchVerdict(t){const o=owned(),rc=getRC(),P=CF.P;
  const y=alts[0],gap=rc[y].J-me.J;
  if(gap<P.swGap)return {txt:'مفيش بديل أحسن بالكاش الجديد: أعلى بديل '+y+' أعلى بـ '+fmt(gap,0)+' نقطة فقط، والحد '+P.swGap,ok:false};
  const upA=isN(rc[y].target)&&px(y)>0?rc[y].target/px(y)-1:null,upT=isN(me.target)&&px(t)>0?me.target/px(t)-1:null;
- const stT=stopFor(t).v,stA=rc[y].plan&&isN(rc[y].plan.stop)?rc[y].plan.stop:null;
+ const stT=stopFor(t).v,stA=isN(rc[y].TSe)?rc[y].TSe:null;
  const rkT=stT>0?px(t)/stT-1:null,rkA=stA>0?px(y)/stA-1:null;
  if(rkT!=null&&rkA!=null&&rkA>rkT+0.10){const dT=(px(t)-stT)/px(t)*100,dA=(px(y)-stA)/px(y)*100;return {txt:'في بديل أعلى درجة ('+y+') بس وقفه أبعد: '+fmt(Math.abs(dA),1)+'% '+(dA>=0?'تحت':'فوق')+' السعر، والحالي '+fmt(Math.abs(dT),1)+'% '+(dT>=0?'تحت':'فوق')+' السعر، فالمخاطرة أعلى',ok:false}}
  const tot0=wBase(),sec0={};o.forEach(x2=>{const k=ST[x2].sector;sec0[k]=(sec0[k]||0)+position(x2).mv});
@@ -5816,7 +5822,9 @@ function opOf(tk){const arr=window.OPGATE||[];const r=arr.filter(x=>x&&x.ticker=
  const gd=opGuard(tk);
  return {ok:true,op25:r.nine_m_2025,op26:r.nine_m_2026,down:r.nine_m_2026<r.nine_m_2025,label:r.op_label,latest:(r.latest||{}).end||null,why:'ok',guard:gd,
   note:' · '+OP_DEF+(gd.hit?gd.txt:'')}}
-function fvOf(tk){if(fvSuspended(tk))return null;const pick=x=>{if(!x)return null;const v=(x.val&&typeof x.val==='object')?x.val:x;const L0=(v&&isFinite(v.approved)&&v.approved>0)?v.approved:null;return L0};try{const C=(typeof RC!=='undefined'&&RC)?RC:null;const a=pick(C?C[tk]:null);if(a)return a}catch(e){}try{const rc=getRC();const b=pick(rc?rc[tk]:null);if(b)return b}catch(e){}return null}
+/* قرار 30 ديسمبر 2026 (مراجعة المرحلة ١): القيمة اللي القرار بيحسب عليها = القيمة اللي الشاشة بتعرضها.
+   كانت بتقرا approved بس، فسهم مالوش مرجع خارجي (بنك) كان القرار بيشوفه «بلا قيمة» والكارت بيعرض AHcalc. */
+function fvOf(tk){if(fvSuspended(tk))return null;const pick=x=>{if(!x)return null;const v=(x.val&&typeof x.val==='object')?x.val:x;const L0=(v&&isFinite(v.displayValue)&&v.displayValue>0)?v.displayValue:null;return L0};try{const C=(typeof RC!=='undefined'&&RC)?RC:null;const a=pick(C?C[tk]:null);if(a)return a}catch(e){}try{const rc=getRC();const b=pick(rc?rc[tk]:null);if(b)return b}catch(e){}return null}
 /* آخر فترة دخلت في القيمة العادلة: أحدث عمود فيه ربحية السهم أو القيمة الدفترية */
 function fvAsOf(tk){const rows=[120,137,15];for(let i=0;i<rows.length;i++){for(let off=15;off>=7;off--){const v=finCell(tk,rows[i],off);if(v!=null&&isFinite(v)){const d=PENDS[FLAB[off]];if(d)return d}}}return null}
 /* القيمة العادلة تتحسب من جديد على أحدث فترة قبل أي استخدام في قرار البيع.
