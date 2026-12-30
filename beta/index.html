@@ -1266,7 +1266,7 @@ const CF={supT:{JUFO:[20.58,4],MFPC:[34.84,4],TMGH:[74.7,8],MCQE:[166.7,5],CPCI:
  eps:{POUL:+((520.39+614.3+673.11+151.97)/1789.35).toFixed(2),MILS:+((49.67+16.9-6.7)/10.7).toFixed(2),JUFO:+(0.43+0.45+0.48+0.44).toFixed(2),ORWE:+((2711.754538+497.36)/665.107268).toFixed(2),EFID:+(0.47+0.53+0.59+0.63).toFixed(2),EFIH:+(0.25+0.15+0.22+0.23).toFixed(2),AMIA:+((631.419+90.624)/510.570561).toFixed(2),VLMRA:+((131.9*53.87)/1183).toFixed(2),BONY:+((219*4/3)/1874.8).toFixed(2),LCSW:+((144.3+1.5)/79.991).toFixed(2),FAIT:+(8301/635.83).toFixed(2),MCQE:+(21.18+19.27-13.84).toFixed(2),RACC:+((253.2+100.5)/199.206202).toFixed(2),ETEL:+(11.93+14.28-9.94).toFixed(2),EGAL:+(37.55+11.95-5.86).toFixed(2),ORAS:+((218.0+61.5)*53.87/207.445294).toFixed(2),SAUD:4.78,PHDC:1.41,CLHO:0.44,CIRA:1.67,ISPH:+(0.76-0.53+0.73).toFixed(2)},
  estList:{SAUD:'ربحية السهم المنشورة للبنك 2025 = 4.78 (بعد حصة العاملين). أرباح 9ش-26 ≈ 9ش-25 فالرقم يقارب آخر 12 شهرًا، لم تُراجع صفوف 9 أشهر',CLHO:'منشورة عبر مباشر (آخر 12 شهرًا)، لم تُراجع على القوائم الأصلية؛ إفصاح 9 أشهر متأخر',ORWE:'محسوبة: 9ش-26 منشور (2,711.75م بعد الأقلية) + Q4-25 مشتق (سنوي 2025 − 9ش-25)',LCSW:'محسوبة: 9ش-26 منشور من الشركة + Q4-25 منشور (1.5م)، مجموع أجزاء منشورة',AMIA:'محسوبة: 9ش-26 منشور (631.4م مجمع) + Q4-25 مشتق (سنوي 2025 − 9ش-25)',MILS:'محسوبة: ربح السنة المالية يونيو-26 من محضر الجمعية (49.67م) + ربع أول 26/27 (16.9م) − ربع أول 25/26 (6.7م). مصدر آخر يذكر 52.27م (يعطي 5.84)',ORAS:'محسوبة: 9ش-26 منشور 218.0م$ + Q4-25 منشور 61.5م$ (بيان الشركة)، تحويل بسعر 53.87 للجنيه، على 207.4م سهم بعد الدمج (أرباح OCI غير مضمّنة)',RACC:'محسوبة: 9ش-26 منشور من الشركة + Q4-25 مشتق (2025: 323.9م − 9ش-25: 223.4م)',VLMRA:'محسوبة: 9ش-26 منشور من الشركة 88.4م$ + Q4-25 مشتق، سعر صرف 53.87، 1183م سهم',BONY:'محسوبة: ربحية تشغيلية 9ش-26 منشورة 219م سنوية تقديرية (×4/3)، 2025 يتضمن أرباحًا استثنائية'},
  ext:{ADIB:[39.16,46.6],JUFO:[27.1,28],MFPC:[54.51,43],POUL:[7.51,null],ORWE:[30.85,33.5],TMGH:[92.23,130],AMOC:[15.14,15.14],EFIH:[26.51,26.65],EGAL:[345.39,343.84],ETEL:[136.65,135.61],MCQE:[182.07,182.05],MPCI:[263.89,272.17],ORAS:[1126,1040],RMDA:[5.47,5.35],SWDY:[122.79,121.57],ARCC:[78.49,70],CPCI:[548.02,574.4],EFID:[24.29,25.7],OLFI:[27.76,23.5],ISPH:[18.79,null],CLHO:[11.6,null]},
- blendOn:1,blendDiv:.4,manualOn:1,coe:.283,vLow:.8,vHigh:1.25,wt:[30,30,20,20],/* قرار أحمد 29/12/2026 (كلام ميوس): تكلفة حقوق الملكية لكل بنك = عائد سند 10 سنين + بيتا × علاوة مخاطرة السوق.
+ blendOn:1,blendDiv:.4,manualOn:1,coe:.275,vLow:.8,vHigh:1.25,wt:[30,30,20,20],/* قرار أحمد 29/12/2026 (كلام ميوس): تكلفة حقوق الملكية لكل بنك = عائد سند 10 سنين + بيتا × علاوة مخاطرة السوق.
    عائد السند 24.06% (إغلاق 29/12/2026) · العلاوة 4.23% · البيتا من tools/beta_from_weekly.py على weekly_closes.csv
    (94 أسبوع / 93 عائد، آخر إغلاق كل أسبوع، ISO week، عائد بسيط بلا تعديل توزيعات، OLS على EGX30 — موثقة في CHANGELOG_day).
    coe يفضل مسطح 27.5% كبديل لأي بنك من غير بيتا موثقة. */
@@ -1323,9 +1323,9 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
     وبقاعدة التباعد (≤15% وسيط · >15% النموذج هو المعروض). أهداف الـ12 شهر بره. */
  qualified:{
   'ADIB':[{value:42.82,source:'مباشر 5/5/2026 — قيمة عادلة 51.00 قبل زيادة الحقوق؛ معدّلة بـTERP على اكتتاب 1 مقابل 4 بسعر 10.10 (استحقاق 16/11/2025): (4×51.00 + 10.10) ÷ 5 = 42.82 على 1,500 مليون سهم',date:'2026-05-05',method:'fair_value',currency:'EGP',shares:1500,family:'mubasher',w:.30}],
-  'EFID':[{value:23.667,source:'مباشر 23/2/2026 — قيمة عادلة 35.50 منشورة، معدّلة بمعامل استحقاق السهم 2/3 (منحة 0.5 لكل سهم انفصلت 29/9/2026) = 23.667',date:'2026-02-23',method:'fair_value',currency:'EGP',shares:2094.537882,family:'mubasher',w:.30}],
-  'EFIH':[{value:22.30,source:'مباشر 17/5/2026 — قيمة عادلة 22.30 منشورة كما هي على 3,466.6 مليون سهم (مفيش حدث استحقاق بعدها)',date:'2026-05-17',method:'fair_value',currency:'EGP',shares:3612.75,family:'mubasher',w:.30}],
-  'JUFO':[{value:26.368,source:'مباشر 3/11/2025 — قيمة عادلة 41.20 منشورة، معدّلة بمعامل استحقاق 0.64 (منحتين 1:4 انفصلوا 6/11/2025 و6/8/2026) = 26.368',date:'2025-11-03',method:'fair_value',currency:'EGP',shares:1470.945441,family:'mubasher',w:.10}],
+  'EFID':[{value:23.73,source:'مباشر 23/2/2026 — قيمة عادلة 35.50 على 1,400 مليون سهم، معدّلة على 2,094.5 مليون بعد منحة 1.496',date:'2026-02-23',method:'fair_value',currency:'EGP',shares:2094.537882,family:'mubasher',w:.30}],
+  'EFIH':[{value:21.40,source:'مباشر 17/5/2026 — قيمة عادلة 22.30 على 3,466.6 مليون سهم، معدّلة على 3,612.75 مليون',date:'2026-05-17',method:'fair_value',currency:'EGP',shares:3612.75,family:'mubasher',w:.30}],
+  'JUFO':[{value:26.40,source:'مباشر 2/6/2026 — قيمة عادلة 33.00 على 1,177 مليون سهم، معدّلة على 1,470.9 مليون بعد منحة 0.25',date:'2026-06-02',method:'fair_value',currency:'EGP',shares:1470.945441,family:'mubasher',w:.30}],
   'ORWE':[{value:27.19,source:'مباشر 4/5/2026 — قيمة عادلة 27.19 على 665 مليون سهم (العدد الحالي 665.1 مليون)',date:'2026-05-04',method:'fair_value',currency:'EGP',shares:665.107268,family:'mubasher',w:.30}],
   'OLFI':[{value:32.54,source:'بايونيرز 1/2/2026 — قيمة عادلة معدّلة على عدد الأسهم الحالي',date:'2026-02-01',method:'fair_value',currency:'EGP',shares:400,family:'pioneers',w:.30}],
   'BONY':[{value:7.08,source:'مباشر 24/5/2026 — قيمة عادلة 7.94 على 1,704,403,226 سهم، معدّلة على 1,912,340,419 سهم',date:'2026-05-24',method:'fair_value',currency:'EGP',shares:1912.340419,family:'mubasher',w:.30}]
@@ -1347,10 +1347,6 @@ function sectorPEInfo(sec){const po=(S.sectPEo||{})[sec];
  return {value:null,primary:null,reference:null,documented:false,source:'غير متاح',date:null,sensitivity:null,definition:'غير موثق'}}
 function sectorPE(sec){return sectorPEInfo(sec).value}
 function fvMedian(a){const x=(a||[]).filter(isN).slice().sort((m,n)=>m-n);if(!x.length)return null;return x.length%2?x[(x.length-1)/2]:(x[x.length/2-1]+x[x.length/2])/2}
-/* بيتا v2 (قرار المجلس 30/12/2026): انحدار سنتين أسبوعي على EGX30 + تعديل Blume، بلا هبوطية وبلا حد 0.70.
-   الأرقام محسوبة من 33 سلسلة مباشر (chartData) آخرها 30/12/2026 — التفاصيل في tools/beta_v2_shadow.md.
-   بتدخل درجة المخاطر بس؛ بيتا الهبوطية (betaH) لسه هي المستخدمة في كارت سيناريو الهبوط. */
-const BETA2={"ADIB": 0.8961, "JUFO": 0.9561, "MFPC": 0.6112, "POUL": 0.818, "ORWE": 0.8369, "TMGH": 1.1133, "AMOC": 0.5242, "EFIH": 1.1524, "EGAL": 0.6206, "ETEL": 1.1761, "FAIT": 0.544, "MCQE": 0.8803, "MPCI": 1.0108, "ORAS": 0.7778, "RMDA": 0.814, "SWDY": 0.8625, "AMIA": 0.9314, "ARCC": 0.8728, "BONY": 0.5156, "CPCI": 0.6016, "EFID": 0.8706, "LCSW": 0.9757, "MILS": 0.9015, "MTIE": 0.9666, "OLFI": 0.8323, "RACC": 0.9204, "VLMRA": 0.6398, "SAUD": 0.852, "PHDC": 1.0741, "CLHO": 0.6197, "CIRA": 0.7442, "ISPH": 0.9553};
 function bankCoe(t){const b=CF.bankBeta[t];return isN(b)?(CF.coeBase+b*CF.erp):CF.coe}
 function fvQualify(t){const rows=(FV131.qualified[t]||[]).filter(r=>r&&isN(r.value)&&r.value>0&&r.source&&r.date&&r.method&&r.currency==='EGP'&&isN(r.shares)&&r.shares>0&&r.family);
  const seen={},out=[];rows.forEach(r=>{const k=r.family+'|'+r.value;if(!seen[k]){seen[k]=1;out.push(r)}});return out}
@@ -1743,7 +1739,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   let az=null;if(n0(r(2))>0&&n0(r(5))>0)az=.5*(Math.pow(r(5)/r(2),1/3)-1);else if(n0(r(3))>0&&n0(r(5))>0)az=.5*(Math.pow(r(5)/r(3),1/2)-1);azs[t]=az});
  window.__azs=azs;const azv=Object.values(azs).filter(isN).sort((a,b)=>a-b),med=azv.length?(azv.length%2?azv[(azv.length-1)/2]:(azv[azv.length/2-1]+azv[azv.length/2])/2):null;
  tk.forEach(t=>{const m=META[t],bank=m.type=='بنك',s=ST[t],tc=s.tc,price=tc?tc.F:null,f=fin[t];
-  const epsObj=epsTTM(t),E=(epsObj&&epsObj.v!=null)?epsObj.v:null,BV=numStr(finRaw(t,26,0)),beta0=numStr(finRaw(t,25,0)),beta=(BETA2[t]!=null?BETA2[t]:(beta0!=null?beta0:(()=>{try{return betaH(t).used}catch(e){return null}})()));
+  const epsObj=epsTTM(t),E=(epsObj&&epsObj.v!=null)?epsObj.v:null,BV=numStr(finRaw(t,26,0)),beta0=numStr(finRaw(t,25,0)),beta=beta0!=null?beta0:(()=>{try{return betaH(t).used}catch(e){return null}})();
   const peInfo=sectorPEInfo(m.sector),pe=peInfo.value,roe=bank?(numStr(finRaw(t,21,0))>0?numStr(finRaw(t,21,0)):(f.roe)):(f.roe);
   const q=lab=>{const i=FLAB.indexOf(lab);return i<0?null:finCell(t,120,i)};
   const qa=[q('Q3-26'),q('Q2-26'),q('Q1-26'),q('Q4-25')];
@@ -1767,13 +1763,8 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   let approved=null,fvExtRange=null,fvExtSpread=null,fvExtWhy=null,fvBlendW=null,fvExtTarget=null,fvExtHouses=0,fvExtDetail=null;
   if(qual.length){
     const qv=qual.filter(r=>isN(r.value)&&r.value>0).map(r=>r.value);
-    if(false&&qv.length)fvExtRange=[Math.min(...qv),Math.max(...qv)];
-    /* قاعدة العمر آلية (30/12/2026): الوزن الأساسي بيتحسب من عمر المرجع وقت الحساب، مش من رقم مخزَّن.
-       ≤6 شهور 0.40 · 6–12 شهر 0.30 · أقدم من سنة أو معاد نشره 0.10. رقم w المخزَّن يفضل للعرض والتوثيق. */
-    const _w0=r=>{const _a=(isN(r.date)&&r.date)?((TODAY-pd(r.date))/864e5):null;if(_a==null)return isN(r.w)?r.w:0;return _a<=182?0.40:(_a<=365?0.30:0.10)};
-    /* قرار المجلس 30/12/2026 (ب): القيم الخارجية بوزن صفر — تخرج من الحساب والعرض نهائيًا.
-       الملف الداخلي (FV131.qualified) يفضل زي ما هو للتوثيق، لكن مفيش وزن ولا دمج ولا عرض. */
-    const wRows=[];
+    if(qv.length)fvExtRange=[Math.min(...qv),Math.max(...qv)];
+    const wRows=qual.filter(r=>isN(r.value)&&r.value>0&&isN(r.w)&&r.w>0);
     fvExtHouses=wRows.length;
     if(isN(AH)&&AH>0){
       /* التباعد المعروض = أبعد مرجع عن النموذج، حتى لو وزنه صفر (مرجع معروض). */
@@ -1787,8 +1778,8 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
       const _fam=f=>({mubasher:'مباشر',pioneers:'بايونيرز'}[f]||f);
       const _dm=d=>{const p=String(d||'').split('-');return p.length===3?(+p[2])+'/'+(+p[1])+'/'+p[0]:String(d||'')};
       wRows.forEach(r=>{const sp=Math.abs(r.value-AH)/((r.value+AH)/2);
-        const w=_w0(r)/(1+Math.max(0,sp-0.15));sw+=w;lg+=w*Math.log(r.value);
-        _hs.push({n:_fam(r.family),d:_dm(r.date),w:_w0(r),v:r.value})});
+        const w=r.w/(1+Math.max(0,sp-0.15));sw+=w;lg+=w*Math.log(r.value);
+        _hs.push({n:_fam(r.family),d:_dm(r.date),w:w,v:r.value})});
       const W=Math.min(sw,cap);
       if(W>0){
         const target=Math.exp(lg/sw);
