@@ -1969,7 +1969,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   /* smallBand (10%) قاعدة حجم مستقلة: قريب من القيمة العادلة ⇒ نص الحجم. مش هامش الأمان — ده بقى ظل. */
   /* قرار 16 ديسمبر 2026 (بند 1): السلسلة بقت دالة واحدة مدخلها قيمة المحفظة، وبتتنادى بقيمة النهاردة.
      كل دفعة بتعيد الحساب على قيمة المحفظة وقتها؛ مفيش حجم بيتجمّد عند الدخول الأول. */
-  const _SZ=sizeChain(portTotal,{cap:r.V,pos:r.Lmv+(r.pendBuy||0),secVal:r.BC,cashFree:r.CF0,dn:!!r.dn,/* د2 (31/12): القاعدة كانت بتتقفل لأي سهم ليه قيمة عادلة (BJ>0 ⇒ false) وبتقارن internal مش الرقم المعروض — يعني مابتفعّلش أبدًا. بقت تقارن القيمة اللي القرار بيستخدمها (displayValue = BJ). */ nearFV:(isN(r.BJ)&&r.BJ>0&&D>r.BJ*(1-P.smallBand)),mid:r.BW=='متوسط',resNear:r.resNear});r.size=_SZ;
+  const _SZ=sizeChain(portTotal,{cap:r.V,pos:r.Lmv+(r.pendBuy||0),secVal:r.BC,cashFree:r.CF0,dn:!!r.dn,/* د2 (31/12): القاعدة كانت بتتقفل لأي سهم ليه قيمة عادلة (BJ>0 ⇒ false) وبتقارن internal مش الرقم المعروض — يعني مابتفعّلش أبدًا. بقت تقارن القيمة اللي القرار بيستخدمها (displayValue = BJ). */ /* قرار أحمد 31/12/2026: قاعدة نص الحجم قرب القيمة العادلة تفضل **معطّلة**. التحذير لوحده كفاية، والحجم ما يتلمسش. */ nearFV:false,mid:r.BW=='متوسط',resNear:r.resNear});r.size=_SZ;
   const CC=_SZ.cc;
   const CW=_SZ.cw;
  if(out[t])out[t].siz={CS,TS:r.TS,RR:r.RR,AP:r.AP,D:r.D,CU};
