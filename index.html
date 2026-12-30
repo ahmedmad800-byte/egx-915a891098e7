@@ -7503,7 +7503,7 @@ function fin2Tab(tk,fx){
   const avgYield=(dpsVals.length&&pr>0)?(dpsVals.reduce((a,b)=>a+b,0)/dpsVals.length)/pr*100:null;
   const _latDps=dpsYears.filter(d=>isN(d.v)&&d.v>0).slice(-1)[0];const curYield=(_latDps&&pr>0)?(_latDps.v/_bf)/pr*100:(isN(s.dy)&&s.dy>0?s.dy:null);
   const _ent=ce?ce.d:(selY+'-12-31');const _epsW=fin2Win(tk,'eps',4).filter(w=>w.end<=_ent&&w.end>String(+_ent.slice(0,4)-1)+_ent.slice(4));const _fyeM=fin2FYE(tk);const _fyY=(+_ent.slice(5,7))>=_fyeM?+_ent.slice(0,4):+_ent.slice(0,4)-1;const epsY=_epsW.length?_epsW[0].v:finCell(tk,127,_fyY-2020);
-  /* التوزيع المدفوع 2026 ÷ صافي الربح — أساس واحد معلن. EFID: 0.863918 × 1,389,021,139 (الأسهم قبل المنحة بعد استبعاد الخزينة) = 1,200,000,364 ج.م · صافي 2025: الأم 2,400م والإجمالي 2,749.57م */
+  /* التوزيع المدفوع 2026 ÷ صافي الربح — أساس واحد معلن. EFID: الإجمالي المعلن 1,200,000,000 ج.م (جمعية عمومية 19/04/2026، القرار 4(1))، ونصيب السهم 0.863918 (مقرَّب لستة أرقام) = 1,200,000,000 ÷ 1,389,021,139 سهمًا (الأسهم قبل المنحة بعد استبعاد الخزينة) · استحقاق 11/05/2026 والدفع من 14/05/2026 معلنين (إفصاح EGX رقم 287113). الرقم في DIV_TOT (1,200,000,364) هو حاصل 0.863918 × 1,389,021,139 — أثر تقريب 364 ج.م على 1.2 مليار (0.00003%)، مش رقم معلن. صافي 2025: الأم 2,400م والإجمالي 2,749.57م */
   const DIV_TOT={EFID:1200000364},NI_PAR={EFID:2400000000},NI_TOT={EFID:2749570000};
   const payoutPar=(DIV_TOT[tk]&&NI_PAR[tk])?DIV_TOT[tk]/NI_PAR[tk]*100:null;
   const payoutTot=(DIV_TOT[tk]&&NI_TOT[tk])?DIV_TOT[tk]/NI_TOT[tk]*100:null;
