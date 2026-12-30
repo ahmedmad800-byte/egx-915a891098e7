@@ -1767,11 +1767,13 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   let approved=null,fvExtRange=null,fvExtSpread=null,fvExtWhy=null,fvBlendW=null,fvExtTarget=null,fvExtHouses=0,fvExtDetail=null;
   if(qual.length){
     const qv=qual.filter(r=>isN(r.value)&&r.value>0).map(r=>r.value);
-    if(qv.length)fvExtRange=[Math.min(...qv),Math.max(...qv)];
+    if(false&&qv.length)fvExtRange=[Math.min(...qv),Math.max(...qv)];
     /* قاعدة العمر آلية (30/12/2026): الوزن الأساسي بيتحسب من عمر المرجع وقت الحساب، مش من رقم مخزَّن.
        ≤6 شهور 0.40 · 6–12 شهر 0.30 · أقدم من سنة أو معاد نشره 0.10. رقم w المخزَّن يفضل للعرض والتوثيق. */
     const _w0=r=>{const _a=(isN(r.date)&&r.date)?((TODAY-pd(r.date))/864e5):null;if(_a==null)return isN(r.w)?r.w:0;return _a<=182?0.40:(_a<=365?0.30:0.10)};
-    const wRows=qual.filter(r=>isN(r.value)&&r.value>0&&_w0(r)>0);
+    /* قرار المجلس 30/12/2026 (ب): القيم الخارجية بوزن صفر — تخرج من الحساب والعرض نهائيًا.
+       الملف الداخلي (FV131.qualified) يفضل زي ما هو للتوثيق، لكن مفيش وزن ولا دمج ولا عرض. */
+    const wRows=[];
     fvExtHouses=wRows.length;
     if(isN(AH)&&AH>0){
       /* التباعد المعروض = أبعد مرجع عن النموذج، حتى لو وزنه صفر (مرجع معروض). */
