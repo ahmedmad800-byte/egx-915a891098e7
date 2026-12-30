@@ -2924,33 +2924,6 @@ function resScan(tk,win){const W=SUP_STOP,h=(S.hist[tk]||[]).filter(x=>isN(x.l)&
  if(!sw.length)return [];
  const cl=[];sw.forEach(x=>{const t=cl.find(c=>Math.abs(x.h/c.ref-1)<=W.cluster);if(t){t.pts.push(x);t.ref=t.pts.reduce((a,y)=>a+y.h,0)/t.pts.length}else cl.push({ref:x.h,pts:[x]})});
  return cl.map(c=>{const last=c.pts[c.pts.length-1];return {level:c.ref,touches:c.pts.length,lastDate:last.d,ago:n-1-last.i,win:n}})}
-function supportStop(tk){const W=SUP_STOP,out=[];
- W.windows.forEach(win=>{supScan(tk,win).forEach(c=>{if(c.touches>=W.minTouch&&c.ago<=W.recent){c.win=win;out.push(c)}})});
- if(!out.length)return null;
- out.sort((a,b)=>b.touches-a.touches||a.ago-b.ago);
- const w=out[0];
- return {level:w.level,touches:w.touches,lastDate:w.lastDate,win:w.win,months:6,alt:out[1]?out[1].level:null}}
-/* ===== منطقة التعزيز (قواعد أحمد، 8 ديسمبر 2026) =====
-   ١) المنطقة تفتح لما السعر ينزل 5% أو أكتر تحت متوسط التكلفة بعد التوزيعات، بشرط سلامة الوضع المالي
-      ومفيش دليل على تدهور الشركة.
-   ٢) المنطقة بتقفل عند أقوى منطقة دعم تاريخية معتبرة في آخر 126 جلسة — مش أي دعم عادي.
-   ٣) قوة الدعم بدرجة من 100: تكرار اللمسات، قوة الارتداد، أحجام التداول عند المستوى، حداثة المستوى،
-      التوافق مع القيعان التاريخية، والمستوى النفسي.
-   ٤) لما السعر يوصل منطقة الدعم القوي التعزيز يتوقف وحالة السهم تبقى «مراجعة».
-   ٥) الكسر لازم إغلاق مؤكد تحت منطقة الدعم بهامش يتناسب مع تقلب السهم (ATR 14)، مش لمسة داخل الجلسة.
-   ٦) تعريفان مقصودان مختلفان للدعم (قرار أحمد 14 ديسمبر 2026):
-      • الوقف = «دعم الوقف»: **سعري فقط** — أقوى رَنك في سلّم 390 جلسة بلمسات متدرجة (126 بلمسة ·
-        252 بلمستين · 390 بثلاث — ladder()/stopCalc())، وأدنى إغلاق في 126 جلسة كاحتياطي. مفيش حجم،
-        ومفيش درجة، ومفيش مؤشرات تانية. (وصف «أقرب مستوى بلمستين في 126 جلسة» كان التنفيذ القديم
-        supportStop قبل قرار 24/12/2026.)
-      • منطقة التعزيز = «دعم منطقة التعزيز»: درجة قوة من 100 بأوزان (لمسات 30 · ارتداد 25 ·
-        **حجم 15** · حداثة 15 · قيعان 10 · نفسي 5) وعتبة 60 (strongSupport).
-      اللفظ في الشاشة مفرّق بقصد: «دعم الوقف» مش «دعم منطقة التعزيز». توحيدهم بيغيّر مسافة الوقف
-      في 16 سهم من 32، فمش متوحّدين.
-   */
-const AZ={win:126,cluster:0.015,swingK:3,minTouch:2,strong:60,
- w:{freq:30,strength:25,vol:15,recency:15,lows:10,psych:5},
- freqCap:4,strengthCap:0.06,volCap:1.5,lowsTol:0.02,lowsFade:0.08,reboundWin:10};
 function _psychStep(lv){return lv>=200?25:lv>=100?10:lv>=50?5:lv>=20?2:lv>=10?1:lv>=5?0.5:0.25}
 function _psych(lv){if(!(lv>0))return 0;const st=_psychStep(lv),r=lv/st,k=Math.round(r);return Math.abs(lv-k*st)<=lv*0.01?1:0}
 function strongSupport(tk,price){
@@ -7995,7 +7968,7 @@ function planCard(tk,price,own,mode){if(typeof DATABLOCK!=='undefined'&&DATABLOC
   else h+=row('سعر التعزيز','<b style="color:var(--neu)">لا يوجد سعر تعزيز صالح</b>',((az&&az.failed&&az.failed[0])||'منطقة التعزيز مش متاحة')+' · نفس قاعدة القرار، مفيش رقم منفصل هنا','var(--neu)');
   if(gt.show){const _rg=reinfConds(tk),_bl=(_rg.conds||[]).filter(c=>c.state!=='met'&&!c.shadow).map(c=>(RGN[c.k]||c.name)+': '+(c.short||c.note||''));if(_bl.length)h+='<div class="mut" style="font-size:12px;line-height:1.7;margin:2px 0 6px;padding:6px 8px;border:1px dashed var(--line);border-radius:8px">التعزيز موقوف كمان — '+L(_bl.join(' · '))+'</div>'}
   h+=stopSetRow(tk,row,f,t.txt,null)}
- else if(pl.sup!=null){h+=row('منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01 · <b style="color:'+gCol((price-pl.reinf)/price<=0.03?'good':(price-pl.reinf)/price<=0.08?'warn':null)+'">'+((price-pl.reinf)/price<=0.03?'السعر قريب منه':(price-pl.reinf)/price<=0.08?'بعيد شوية':'بعيد')+'</b>','var(--bl)');
+ else if(pl.sup!=null){h+=row('منطقة الاهتمام',f(pl.reinf)+'<div class="mut" style="font-weight:400">'+pc(pl.reinf)+'</div>','الأدنى من السعر الحالي ودعم × 1.01 · <b style="color:'+gCol((price-pl.reinf)/price<=0.03?'good':(price-pl.reinf)/price<=0.08?'warn':null)+'">'+((price-pl.reinf)/price<=0.03?'السعر قريب منه':(price-pl.reinf)/price<=0.08?'بعيد شوية':'بعيد')+'</b> · <b style="color:var(--r)">مش الوقف</b>'+infoBtn('zoneInfo','منطقة الاهتمام = أقرب دعم محتمل محسوب من ارتدادات السعر، مش من سلم الوقف. الرقم ده استرشادي بس ومش الوقف — الوقف هو الرقم في سطر «الوقف الفعّال» فوق.','منطقة الاهتمام'),'var(--bl)');
 h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
  else if(pl.unc){h+=row((own?'سعر التعزيز':'منطقة الاهتمام')+' <span class="est">غير مؤكد</span>',f(pl.unc.reinf),'دعم محتمل '+f(pl.unc.lv)+' ('+pl.unc.n+' ارتداد) · مش وقف'+infoBtn('uncInfo','مفيش دعم مؤكد (لمستان على الأقل) تحت السعر. الدعم المحتمل '+f(pl.unc.lv)+' مش وقف فعّال ومش بيفتح كسر وقف: مفيش مركز في السهم فمفيش وقف شغّال.','منطقة الاهتمام'),'var(--bl)')}
  else h+=row('الدعم','لا يوجد','لا دعم مؤكد ولا مرشح تحت السعر','var(--neu)');
