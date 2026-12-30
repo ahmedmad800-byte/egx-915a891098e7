@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-29",
- "n": 78,
+ "updated": "2026-12-30",
+ "n": 79,
  "note": "Every cell here was published first and corrected later. before is what prices.json carried, after is the official close. No cell has been corrected more than once.",
  "corrections": [
   {
@@ -758,6 +758,16 @@
    "before": 23.08,
    "after": 23.02,
    "src": "mubasher chartData previousClose on 29/12 (official close)"
+  },
+  {
+   "date": "2026-12-29",
+   "t": "CPCI",
+   "field": "c",
+   "before": 466.24,
+   "after": 463.31,
+   "changed": "2026-12-30",
+   "src": "mubasher companyPrices/chartData previousClose",
+   "reason": "the 29/12 bar closed at 466.24 provisionally and was revised to 463.31 after the session; previousClose on 30/12 is the official close"
   }
  ]
 }
