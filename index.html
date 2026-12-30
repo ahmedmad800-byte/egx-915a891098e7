@@ -4125,9 +4125,14 @@ function breakRecord(tk){try{
  if(!(isN(gov)&&gov<brk.c))return null;
  return {date:brk.d,close:brk.c,stop:stop,stopDate:last.d,size:stop-brk.c,pct:(brk.c/stop-1)*100};
 }catch(e){return null}}
-function breakRecordLine(tk,f){const r=breakRecord(tk);if(!r)return '';
+/* قرار 31/12 (أحمد): اللي يظهر هو اللي بنشتغل عليه. الكسر المسجّل ده على وقف خرج من الحكم
+   (السلّم بقى مصدر الوقف الحاكم) — فمش بيتعرض على الوش ولا في (i). الحدث محفوظ في البيانات. */
+function breakRecordLine(tk,f){const r=breakRecord(tk);if(!r)return '';return '';
+ function _unusedBreak(){
  return '<div class="mut" style="font-weight:400">كسر مسجّل: <b>'+DMY(r.date)+'</b> · الإغلاق '+f(r.close)+' مقابل وقف كان '+f(r.stop)+' (مسجّل '+DMY(r.stopDate)+') — الكسر <b>'+fmt(r.size,2)+' ج.م · '+fmt(Math.abs(r.pct),2)+'٪</b> تحت الوقف · خرج من الحكم لأن السلّم بقى مصدر الوقف الحاكم (24/12/2026) — الحدث محفوظ، والحالة الشغّالة على الوقف الجديد.</div>'}
 /* قرار 30/12 (د5): سطر واحد يوضّح درجة الوقف ولمساته وعمره ومسافته — من نفس stopCalc اللي القرار بيقراه. */
+}
+
 function mAr(n){n=Math.max(1,Math.round(n));if(n===1)return 'حوالي شهر';if(n===2)return 'حوالي شهرين';if(n<=10)return 'حوالي '+n+' شهور';return 'حوالي '+n+' شهر'}
 function stopWhy(tk){const p=px(tk);let c=null;try{c=stopCalc(tk)}catch(e){return ''}
  if(!c||!isN(c.v)||!(p>0))return '';
@@ -4136,7 +4141,7 @@ function stopWhy(tk){const p=px(tk);let c=null;try{c=stopCalc(tk)}catch(e){retur
  if(c.rung===4||c.rung===5){let lo=null;const hh=(S.hist[tk]||[]).filter(x=>isN(c.rung===5?x.c:x.l)).slice(-126);
   hh.forEach(x=>{const v=(c.rung===5?x.c:x.l);if(isN(v)&&Math.abs(v-c.v)<1e-6&&(lo==null||x.d>lo.d))lo=x});if(lo&&lo.d)extra=' · أدنى نقطة '+DMY(lo.d)}
  return 'الدرجة '+(c.rung||'—')+': '+c.txt+extra+' · المسافة '+pct(d,1)+(_a?' = '+fmt(Math.abs(d)/100/_a,1)+'× ATR يومي':'')}
-function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.effective))return '';const nl=noLvl(tk);if(nl)return row('الوقف الفعال','مفيش مستوى','<div class="mut" style="font-weight:400">'+nl.replace('مفيش مستوى — ','')+' · مفيش مستوى اتأهل في سلم الوقف الخمس درجات (دعم مؤكد · دعم مختبر · قاع محوري · أدنى منخفض 126)، فمفيش رقم وقف يتقري كدعم. الإغلاق تحت أدنى إغلاق في 6 شهور = مراجعة بقرار مكتوب، مش بيع.</div>'+revLogHtml(tk),'var(--r)');
+function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.effective))return '';const nl=noLvl(tk);if(nl)return row('الوقف الفعال','مفيش مستوى','مفيش مستوى اتأهل في سلّم الوقف'+infoBtn('noLvlInfo','مفيش دعم مؤكد ولا دعم مختبر ولا قاع محوري ولا أدنى منخفض في 126 جلسة تحت السعر، فمفيش رقم وقف يتقري كدعم. الإغلاق تحت أدنى إغلاق في 6 شهور = مراجعة بقرار مكتوب، مش بيع.','الوقف')+revLogHtml(tk),'var(--r)');
  const def=String(defTxt||'').split(' · كسر')[0].replace(/\s*\([^)]*\)/g,'').trim();
  const role=(def?def+' · ':'')+'هو الوقف المستخدم في حجم المركز والتنبيهات وكسر الوقف.';
  /* قرار 30/12: رقم واحد على الشاشة ومصدره واحد — العائد/المخاطرة هنا هو نفسه اللي البوابة بتحسبه (x.lv.RR)،
@@ -4146,11 +4151,9 @@ function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.e
  const p0=position(tk),lot0=p0&&p0.lots&&p0.lots.length?p0.lots[0]:null,rr0=lot0&&isN(lot0.rr0)?lot0.rr0.toFixed(2):null;
  /* قرار 30/12 (ملاحظة أحمد): الكارت أرقام وسطور قصيرة والشرح في (i) — الشرح العام اتنقل للـ(i) وبقى على السطر سطر الدرجة بس. */
  let body='<div class="mut" style="font-weight:400">'+(stopWhy(tk)||role)+infoBtn('stopRoleInfo',role,'الوقف')+'</div>';
- const drp=(S.stopDrop||{})[tk];if(drp&&isN(drp.from)&&isN(drp.to))body+='<div class="mut" style="font-weight:400">الوقف المحسوب نزل من '+f(drp.from)+' لـ '+f(drp.to)+' في '+DMY(drp.d)+' — '+(drp.why==='tie'?'الكلستر القديم لسه موجود بنفس عدد اللمسات، والمحرك خد الكلستر الأحدث (تعادل في عدد اللمسات)':'كلستر خرج من نافذة 126 جلسة')+'، فالوقف المحسوب اتحرك لتحت. الوقف المخزّن مش بينزل.</div>';
  const _g=stopGate(tk);
  if(z.owned)body+='<div class="mut" style="font-weight:400">'+(_g.ok?(_g.floor!=null&&isN(z.effective)&&Math.abs(z.effective-_g.floor)<1e-6?'وقف محفوظ '+f(z.effective)+' = تكلفة + 5% ('+f(_g.avg)+' × 1.05)':_g.why):_g.why)+'</div>';
  const _sh=stopHist(tk),_se=_sh.length?_sh[_sh.length-1]:null;
- if(_se&&_se.ev==='seed')body+='<div class="mut" style="font-weight:400">سجل تاريخي: مستوى محفوظ بلا تاريخ '+f(_se.v)+' — مسجّل كسجل مش كوقف، ومش داخل في الوقف الفعّال ولا في التنبيهات ولا في حجم المركز.</div>';
  body+=breakRecordLine(tk,f);body+=revLogHtml(tk);if(z.owned)body+='<div class="mut" style="font-weight:400">R:R الحالي '+cur+' · R:R عند الشراء '+(rr0!=null?rr0:'غير مسجل')+'</div>';
  return row('الوقف الفعال',f(z.effective),body,'var(--r)')}
 
@@ -4258,7 +4261,12 @@ const REVHIST=[{"tk":"ADIB","from":"2026-11-19","to":"2026-11-26","rows":[["2026
 function seedRevHist(){try{const R=S.revLog=S.revLog||{};REVHIST.forEach(e=>{const L=R[e.tk]=R[e.tk]||[];if(L.some(x=>x.seed&&x.openD===e.from))return;
  const rr=e.rows,lo=rr.reduce((a,b)=>a[1]<=b[1]?a:b),lz=rr[rr.length-1];
  L.push({seed:true,st:e.st?1:0,openD:e.from,openClose:rr[0][1],openStop:rr[0][2],lastD:e.to,lastClose:lz[1],stop:lz[2],sessions:rr.length,low:lo[1],lowD:lo[0],closedD:e.to,verdict:'مراجعة لم تُفتح في وقتها',rows:rr})})}catch(e){}}
-function revLogHtml(tk){try{const L=(S.revLog||{})[tk]||[];if(!L.length)return '';
+function revLogHtml(tk){try{let L=(S.revLog||{})[tk]||[];if(!L.length)return '';
+ /* قرار 31/12 (أحمد): مراجعة على وقف اتشال أو وقف مش الوقف الفعّال ما تظهرش خالص — لا على الوش ولا في (i). */
+ const _cur=(()=>{try{const z=stopSet(tk);return z&&isN(z.effective)?z.effective:null}catch(e){return null}})();
+ L=L.filter(e=>{if(e.seed&&e.st)return false;const sv=(e.stop!=null?e.stop:e.openStop);
+  return _cur!=null&&sv!=null&&Math.abs(sv-_cur)<1e-6});
+ if(!L.length)return '';
  const it=L.slice().reverse().slice(0,3).map(e=>{
   if(e.seed)return '<div style="margin-top:2px">'+(e.st?'كسر مسجل على وقف محفوظ قديم (اتشال بالقاعدة الجديدة) — مش كسر على الوقف الفعّال':'كسر مسجل — مراجعة لم تُفتح في وقتها')+': '+DMY(e.openD)+((e.lastD||e.to)!==e.openD?' → '+DMY(e.lastD||e.to):'')+' · '+e.sessions+' جلسة · الوقف '+(e.openStop!=null&&Math.abs(e.openStop-e.stop)>1e-9?fmt(e.openStop)+' → '+fmtP(e.stop):fmtP(e.stop))+' · أقل إغلاق '+fmtP(e.low)+' ('+DMY(e.lowD)+')<details style="margin-top:2px"><summary style="cursor:pointer">أيام الكسر</summary>'+(e.rows||[]).map(r=>'<div style="padding-inline-start:10px">'+DMY(r[0])+' · إغلاق '+fmt(r[1])+' · وقف '+fmt(r[2])+'</div>').join('')+'</details></div>';
   if(!e.closedD)return '<div style="margin-top:2px">مراجعة مفتوحة من '+DMY(e.openD)+' · '+(e.sessions||0)+' جلسة'+(e.late?' · <b style="color:var(--r)">متأخرة</b>':'')+' · الوقف '+fmtP(e.stop||e.openStop)+'</div>';
