@@ -1432,7 +1432,12 @@ function planCalc(t,D,AN,AO,AP,hi42,tcm,fv){ // محرك التوصيات: ال�
  // الهدف — سلم أحمد 30/12: 3 لمسات ← 2 ← 1 ← القيمة العادلة. مفيش +10% ومفيش هدف من التذبذب.
  const TL=resLadder(t,D,fv,AP);
  const res=TL.t,resN=TL.touches,tier=TL.tier,tgtKind=TL.kind,touchMax=TL.max126||0,touchMin=TL.min126||0,
-  resSrc=TL.kind==='res'?('لمسات '+TL.touches+' من 126 جلسة · الدرجة '+TL.tier+(TL.wide?' (الدرجة من قراءة أوسع: '+TL.max126+' لمسات)':'')):(TL.kind==='fv'?'القيمة العادلة — مفيش مقاومة فوق السعر':''),
+  /* قرار 31/12 (أحمد): السلم 3 لمسات ← 2 ← 1 ← القيمة العادلة، فالدرجة بتتكتب بكلمة مش برقم.
+     ولو المستوى اتأهل من قراءة أوسع، الرقم على السطر هو اللي أهّله (أوسع قراءة) مش القراءة القياسية،
+     عشان الرقم والدرجة يتقابلوا بنفس التعريف. القراءة القياسية بتتكتب في (i). */
+  resCnt=(TL.kind==='res'?((TL.wide&&TL.max126>TL.touches)?TL.max126:TL.touches):0),
+  resGrd=(TL.kind!=='res'?'':(resCnt>=3?'الأولى':resCnt===2?'الثانية':resCnt===1?'الثالثة':'—')),
+  resSrc=TL.kind==='res'?('لمسات '+resCnt+' من 126 جلسة · الدرجة '+resGrd):(TL.kind==='fv'?'القيمة العادلة — مفيش مقاومة فوق السعر':''),
   weak=(TL.kind!=='res')||TL.tier<2||!!TL.wide;
  // المدة التاريخية
  const hz=[10,21,42,63,95,126],ar=hz.map(()=>[]);
@@ -1448,7 +1453,7 @@ function planCalc(t,D,AN,AO,AP,hi42,tcm,fv){ // محرك التوصيات: ال�
  let entry=null;if(first)entry={px:Math.min(D,first.lv*(1+X.exec)),n:first.n};else if(CK>0)entry={px:Math.min(D,CK*(1+X.exec)),n:0};
  /* قرار أحمد 20/12 13:57: سلم المستويات يتحسب من آخر إغلاق مؤكد مش من السعر اللحظي — عشان النطاق يثبت طول الجلسة. */
  const _hc=(S.hist[t]||[]).filter(x=>isN(x.c)),_Dc=_hc.length?_hc[_hc.length-1].c:null;
- return {sup,supN,supSrc,stop,reinf,res,resN,resSrc,weak,dur,first,strong,unc,entry,lo126,hi126,tier,tgtKind,touchMax,touchMin,tgtWide:!!TL.wide,rows:TL.rows||[],why:TL.why||'',lad:ladder(ser,isN(_Dc)&&_Dc>0?_Dc:D)}}
+ return {sup,supN,supSrc,stop,reinf,res,resN,resSrc,weak,dur,first,strong,unc,entry,lo126,hi126,tier,tgtKind,touchMax,touchMin,tgtWide:!!TL.wide,resCnt,resGrd,rows:TL.rows||[],why:TL.why||'',lad:ladder(ser,isN(_Dc)&&_Dc>0?_Dc:D)}}
 
 function applyInp(){S.inp=S.inp||{};if(!window.META0)window.META0=JSON.parse(JSON.stringify(META));
  Object.keys(META).forEach(t=>{const o=META0[t],i=S.inp[t]||{},m=META[t];['piv','sup','res','avgvol','cap','risk','gr','eps','de','roe','npl','cfo','fvman','fvmanAt','neg','negwhy'].forEach(k=>{m[k]=(i[k]!=null&&i[k]!=='')?i[k]:(k=='piv'||k=='sup'||k=='res')?null:o[k]});if(i.autoLv){m.piv=m.sup=m.res=null}});
@@ -2492,7 +2497,7 @@ function tgtInfo(tk){const x=getRC()[tk],pl=x&&x.plan,p=px(tk);
  if(res!=null&&p>0&&res>p){
   const pc=Math.round((res/p-1)*100);
   if(pl.tgtKind==='fv')return {t:res,kind:'fv',tier:0,touches:0,basis:'القيمة العادلة '+fmtP(res)+' ('+pc+'% فوق السعر) — مفيش مقاومة فوق السعر، فالقيمة العادلة هي الهدف'};
-  return {t:res,kind:'res',tier:pl.tier,touches:pl.resN,max:pl.touchMax,basis:'مقاومة مسجلة '+fmtP(res)+' ('+pc+'% فوق السعر) · '+pl.resN+' لمسة · الدرجة '+pl.tier+(isN(pl.touchMax)&&pl.touchMax>pl.resN?' · أوسع قراءة '+pl.touchMax:'')};
+  return {t:res,kind:'res',tier:pl.tier,touches:pl.resN,max:pl.touchMax,basis:'مقاومة مسجلة '+fmtP(res)+' ('+pc+'% فوق السعر) · '+((isN(pl.resCnt)?pl.resCnt:pl.resN))+' لمسة · الدرجة '+(pl.resGrd||pl.tier)+(isN(pl.touchMax)&&pl.touchMax>pl.resN?' · أوسع قراءة '+pl.touchMax:'')};
  }
  const why=(pl&&pl.why)?pl.why:'غير متاح — مفيش مقاومة فوق السعر ولا قيمة عادلة';
  return {t:null,kind:'na',tier:0,touches:0,basis:why};
@@ -7969,7 +7974,7 @@ h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
  else h+=row('الدعم','لا يوجد','لا دعم مؤكد ولا مرشح تحت السعر','var(--neu)');
  if(pl.sup==null&&!own){h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
  if(pl.res!=null){const dist=pl.res/price-1,xa=atrp?' = '+fmt(dist/atrp,1)+'× ATR يومي':'';
-  h+=row('المستهدف الفني'+(pl.weak?' <span class="est">ضعيف</span>':''),f(pl.res)+'<div class="mut" style="font-weight:400">'+pc(pl.res)+'</div>',('لمسات '+(isN(pl.resN)?pl.resN:'—')+' من 126 جلسة · الدرجة '+(isN(pl.tier)?pl.tier:'—')+(pl.tgtWide?infoBtn('tgtWideInfo','الدرجة جاية من قراءة أوسع من 126 جلسة ('+(isN(pl.touchMax)?pl.touchMax:'—')+' لمسة)؛ اللمسات اللي في نافذة 126 هي '+(isN(pl.resN)?pl.resN:'—')+'.','الدرجة'):''))+'<br>المسافة +'+Math.round(dist*100)+'%'+xa+' · <b style="color:'+gCol(gradeOf(dist,0.10,0.05))+'">'+(dist>=0.10?'مساحة كافية':dist>=0.05?'مساحة محدودة':'مساحة ضيقة')+'</b>',gCol(gradeOf(dist,0.10,0.05)));
+  h+=row('المستهدف الفني'+((pl.tgtWide||pl.weak)?(' <span class="est">'+(pl.tgtWide?'قراءة أوسع':'ضعيف')+'</span>'):''),f(pl.res)+'<div class="mut" style="font-weight:400">'+pc(pl.res)+'</div>',('لمسات '+(isN(pl.resCnt)?pl.resCnt:(isN(pl.resN)?pl.resN:'—'))+' من 126 جلسة · الدرجة '+(pl.resGrd||'—')+(pl.tgtWide?infoBtn('tgtWideInfo','القراءة القياسية على نفس المستوى: '+(isN(pl.resN)?pl.resN:'—')+' لمسة. الرقم على السطر من أوسع قراءة (6 قراءات للنافذة) — والدرجة متطابقة مع الرقم اللي أهّل المستوى.','الدرجة'):''))+'<br>المسافة +'+Math.round(dist*100)+'%'+xa+' · <b style="color:'+gCol(gradeOf(dist,0.10,0.05))+'">'+(dist>=0.10?'مساحة كافية':dist>=0.05?'مساحة محدودة':'مساحة ضيقة')+'</b>',gCol(gradeOf(dist,0.10,0.05)));
 }
  else{const _ti=tgtInfo(tk);h+=_ti.t!=null?row('مدى حركة متوقع من التذبذب <span class="est">مش مقاومة</span>',f(_ti.t)+'<div class="mut" style="font-weight:400">'+pc(_ti.t)+'</div>',_ti.basis+' · مبيبقاش سبب خروج','var(--bl)'):row('المستهدف الفني','لا يوجد','لا مقاومة مؤكدة ولا تاريخ كفاية لحساب تذبذب','var(--neu)')}
  }
@@ -7994,6 +7999,11 @@ h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
   if(pl.res!=null)r+=li('المستهدف'+(pl.weak?' (ضعيف)':''),pl.res,(pl.resSrc||'')+' · نفس المستهدف اللي في كارت القرار وخطة الدخول','var(--g)')+histLine(tk);
   r+=analystLine(tk);
   return `<div class="card"><div class="h"><span>مستويات الدعم والمقاومة</span><span class="mut">محسوب تلقائيًا</span></div>${r}</div>`}
+ /* د1 (بند 14): تحذير «السعر فوق القيمة العادلة» كان بيتحسب في aboveFV/trim2why وبيتعرض بس جوه مسار «تقليل»
+    لسهم مملوك، فمكانش بيظهر في صفحة السهم. دلوقتي بيتعرض على الكارت التنفيذي تحت القرار لكل سهم سعره فوق القيمة.
+    تحذير مخاطرة — مش سبب منع ومش بيغيّر كلمة القرار. */
+ if(x&&x.aboveFV&&x.val&&isN(x.val.displayValue)&&price>0){const _fv=x.val.displayValue,_up=(price/_fv-1)*100;
+  h=row('السعر فوق القيمة العادلة <span class="est">تحذير</span>','+'+fmt(_up,1)+'%','القيمة المعروضة '+f(_fv)+' · تحذير للمخاطرة، مش سبب منع'+infoBtn('aboveFvInfo','القيمة العادلة تقديرية. السعر فوقها بيزود مخاطرة الدخول فبيتعرض كتحذير — ومش بيمنع شراء ومش بيغيّر كلمة القرار ولا البوابة.','تحذير التقييم'),'var(--bad)')+h}
  return `<div class="card"><div class="h"><span>الخطة التنفيذية</span><span class="mut">الوقف والهدف والزمن والعائد/المخاطرة = نفس أرقام القرار</span></div><div class="mut" style="margin-bottom:6px">${L('منطقة الاهتمام للاسترشاد فقط')}${infoBtn('lvlInfo','منطقة الاهتمام للاسترشاد فقط، ومش وقف ومش هدف. الوقف والهدف والعائد/المخاطرة فوقها هي أرقام القرار نفسه. الدخول الآلي عند لمس الدعم اختُبر تاريخيًا ولم يُعتمد.','الخطة التنفيذية')}</div>${h}${own&&(pl.reinf!=null||pl.unc)&&GT0&&GT0.show?shockNote(tk):''}</div>`}
 const ANL_SRC={i:1,a:1}; // مصادر هدف المحللين: i=Investing.com (يتوقف بتحويلها إلى 0), a=AlphaSpread
 function analystLine(tk){const A=typeof ANL!=='undefined'&&ANL.t[tk];if(!A)return '';
