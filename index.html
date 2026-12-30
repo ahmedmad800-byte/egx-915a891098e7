@@ -7723,7 +7723,9 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   <div class="card"><div class="h">الأخبار المؤثرة</div><div class="mut">لا يوجد مصدر أخبار مربوط بالتطبيق. أي حدث مؤثر يأتي من الإفصاحات أعلاه، ولا تظهر الأخبار في تبويب القرار إلا كتحذير عند الحاجة.</div></div>${tabs('an')}`}
 }
 function valComp(tk){const rc=getRC()[tk],v=rc&&rc.val;if(!v)return '';const rr=[];
- if(isN(v.approved))rr.push(['قيمة معتمدة','<b>'+L(fmt(v.approved))+'</b> <span class="mut">وسيط مصادر خارجية مؤهلة كاملة فقط</span>']);
+ /* د4 (31/12): الرقم ده مزيج هندسي بين النموذج والمراجع الخارجية (approved = model^(1−W) × external^W)،
+    مش «قيمة معتمدة» ولا وسيط مصادر خارجية. العنوان بقى بوصفه الحقيقي مع الوزن الفعلي. */
+ if(isN(v.approved))rr.push(['قيمة مدمجة','<b>'+L(fmt(v.approved))+'</b> <span class="mut">'+(isN(v.fvBlendW)?('النموذج '+Math.round((1-v.fvBlendW)*1000)/10+'% + مراجع خارجية مؤهلة '+Math.round(v.fvBlendW*1000)/10+'%'):'مزيج هندسي بين النموذج والمراجع الخارجية المؤهلة')+' — مش وسيط مصادر خارجية']);
  if(isN(v.internal))rr.push(['قيمة النموذج','<b>'+L(fmt(v.internal))+'</b>']);
  if(!isN(v.approved)&&!isN(v.internal))rr.push(['الحالة','<b>'+L(v.fvState||'غير مكتملة')+'</b> <span class="mut">تحذير فقط؛ لا يمنع الشراء وحده</span>']);
  (v.refs||[]).forEach((z,i)=>rr.push(['مرجع غير مؤهل '+(i+1),'<b>'+L(fmt(z))+'</b> <span class="mut">لا يدخل التجميع</span>']));
