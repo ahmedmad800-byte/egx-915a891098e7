@@ -1432,8 +1432,8 @@ function planCalc(t,D,AN,AO,AP,hi42,tcm,fv){ // محرك التوصيات: ال�
  // الهدف — سلم أحمد 30/12: 3 لمسات ← 2 ← 1 ← القيمة العادلة. مفيش +10% ومفيش هدف من التذبذب.
  const TL=resLadder(t,D,fv,AP);
  const res=TL.t,resN=TL.touches,tier=TL.tier,tgtKind=TL.kind,touchMax=TL.max126||0,touchMin=TL.min126||0,
-  resSrc=TL.kind==='res'?('مقاومة '+TL.touches+' لمسة خلال 126 جلسة · الدرجة '+TL.tier+(TL.wide?' · الدرجة دي جاية من قراءة أوسع ('+TL.max126+' لمسات)':'')):(TL.kind==='fv'?'القيمة العادلة — مفيش مقاومة فوق السعر':''),
-  weak=(TL.kind!=='res')||TL.tier<2;
+  resSrc=TL.kind==='res'?('لمسات '+TL.touches+' من 126 جلسة · الدرجة '+TL.tier+(TL.wide?' (الدرجة من قراءة أوسع: '+TL.max126+' لمسات)':'')):(TL.kind==='fv'?'القيمة العادلة — مفيش مقاومة فوق السعر':''),
+  weak=(TL.kind!=='res')||TL.tier<2||!!TL.wide;
  // المدة التاريخية
  const hz=[10,21,42,63,95,126],ar=hz.map(()=>[]);
  for(let i=1;i<=400;i++){const c=C[i-1];if(c==null)continue;hz.forEach((h,k)=>{if(i+h>400)return;let m=null;for(let j=i+1;j<=i+h;j++){const x=H[j-1];if(x!=null&&(m==null||x>m))m=x}if(m!=null)ar[k].push(m/c-1)})}
@@ -2096,7 +2096,7 @@ function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أ
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
 /* تحذير تحت اسم السهم (قرار أحمد 30 ديسمبر 2026): السهم بيشتغل عادي والتحذير بيفضل ظاهر جنب الاسم. */
 const NAMEWARN={
- ORAS:'أوراسكوم: EPS محسوب من فترتين (9ش-26 المنشور + Q4-25 المنشور) على 207.4 مليون سهم بعد اندماج OCI — أرباح OCI مش مضمّنة. الرقم معلَّم، مش موقوف.'
+ ORAS:'تحذير: عدد الأسهم على الكارت 110.24 مليون (مطبوع 30/06/2026) والعدد بعد اندماج OCI 207.45 مليون — EPS والقيمة العادلة محسوبين على العدد الأصغر، فأي رقم مبني عليهما مرفوع بنحو 1.9×. الرقم معلَّم، مش موقوف.'
 };
 function nameWarn(tk){const w=NAMEWARN[tk];if(!w)return '';
  return '<div class="nwarn" style="font-size:11.5px;line-height:1.6;margin-top:3px;color:var(--am)">'+L(w)+'</div>'}
