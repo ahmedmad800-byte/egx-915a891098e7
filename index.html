@@ -1865,11 +1865,18 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   /* قرار أحمد 30 ديسمبر 2026: البنوك بتصدّر internal=null وبتسيب AHcalc، فمع وزن خارجي صفر ماكانش
      ليها قيمة معروضة أصلًا والقرار ماكانش بيشوفها. displayValue بتقرا AHcalc لما internal فاضي —
      نفس الرقم اللي الكارت بيعرضه، والوسم «تقديرية» وحالة «حسابي فقط» زي ما هما. */
-  const displayValue=isN(approved)?approved:(isN(internal)?internal:(isN(calcOnly)?calcOnly:null));
+  /* قرار 30 ديسمبر 2026 (طلب صاحب المشروع): سهم مالوش قيمة من النموذج ولا من دمج خارجي لازم يبقى له
+     رقم واحد معروض والقرار يقراه. المصدر: أفضل مرجع خارجي مؤهل موجود (بتاريخه ووزنه ومصدره)،
+     وبيتعرض موسوم «مرجع خارجي» — مش «تقديرية» ومش داخل في الدمج.
+     ملاحظة: ده استثناء على قرار 30/12 (ب) اللي بيطلّع القيم الخارجية من العرض — مرفوع للمراجعة. */
+  const _refOnly=(!isN(approved)&&!isN(internal)&&!isN(calcOnly)&&qual.length)?
+    (qual.filter(r=>isN(r.value)&&r.value>0).slice().sort((a,b)=>String(b.date||'')<String(a.date||'')?-1:1)[0]||null):null;
+  const fvRefOnly=!!_refOnly;
+  const displayValue=isN(approved)?approved:(isN(internal)?internal:(isN(calcOnly)?calcOnly:(_refOnly?_refOnly.value:null)));
   /* قرار أحمد 29/12/2026: أي قيمة عادلة تتعرض بوسم «تقديرية» واحد لكل السهام — لا «قيمة معتمدة» ولا «تقدير داخلي».
      اللي مالهاش قيمة معروضة (بنك بلا قيمة أو سهم ناقص المدخلات) تفضل حالتها زي ما هي. */
- const fvState=(approved!=null||internal!=null)?'تقديرية':(bank?'حسابي فقط/غير مكتمل':'غير مكتملة');
-  const fvLabel=(approved!=null||internal!=null)?'تقديرية':'لا قيمة معتمدة';
+ const fvState=fvRefOnly?'مرجع خارجي':((approved!=null||internal!=null)?'تقديرية':(bank?'حسابي فقط/غير مكتمل':'غير مكتملة'));
+  const fvLabel=fvRefOnly?'استرشادي — مرجع خارجي':((approved!=null||internal!=null)?'تقديرية':'لا قيمة معتمدة');
   const AL=null;
   const _spread0=AM;
   const _tierOn0=false;
@@ -1882,7 +1889,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const comps=[S1,T1,U1,V1].filter(isN),W=comps.reduce((a,b)=>a+b,0),X=comps.length>=3;
   const Y=X?100*W/(R.atr[0]+R.dd[0]+R.liq[0]+(isN(U1)?R.beta[0]:0)):null;
   const Z=(tc&&tc.ok&&f.ok)?1:0;
-  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,analyst,qual,AI,AJ,AL,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtRange,fvExtSpread,fvExtWhy,fvBlendW,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:_spread0,fvTierOn:_tierOn0}});
+  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,fvRefOnly,refOnly:_refOnly,analyst,qual,AI,AJ,AL,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtRange,fvExtSpread,fvExtWhy,fvBlendW,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:_spread0,fvTierOn:_tierOn0}});
  // --- حسابات: المستويات والمراكز والبوابات
  const rows={};let portMV=0;
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t)>0?px(t):ST[t].price;const q=p?p.q:0;portMV+=q*d});
@@ -5831,8 +5838,19 @@ function fvAsOf(tk){const rows=[120,137,15];for(let i=0;i<rows.length;i++){for(l
    لو اللي عندنا أقدم من فترة التدهور، أو مش معروف تاريخها، تبقى قديمة والقرار يتأجل. */
 function fvFresh(tk){const m=META[tk]||{},e=(S.inp||{})[tk]||{},D0=(typeof D!=='undefined'?null:null);
  const num=x=>(x!=null&&isFinite(x)&&x>0)?x:null;
- let asOf=null,src='قيمة معتمدة من مصدر خارجي مؤهل';
- try{const v=(getRC()[tk]||{}).val||{};const q=(v.qual||[]).map(r=>r.date).filter(Boolean).sort();asOf=q.length?q[q.length-1]:null}catch(err){asOf=null}
+ /* قرار 30 ديسمبر 2026: تاريخ القيمة يجي من مصدر القيمة نفسها، مش من المراجع الخارجية بس.
+     · القيمة مدمجة بمرجع خارجي (approved) → تاريخ آخر مرجع دخل فيها.
+     · القيمة من النموذج الداخلي (internal/AHcalc) → تاريخ فترة النموذج اللي اتحسبت عليه (fvAsOf).
+     · القيمة مرجع خارجي معروض لوحده → تاريخ المرجع.
+     قبل كده كان التاريخ بيتقرا من v.qual بس، والمراجع فاضية بعد وزن صفر، فكل الـ32 كانت «قديمة». */
+ let asOf=null,src='';
+ try{const v=(getRC()[tk]||{}).val||{};
+  const q=(v.qual||[]).map(r=>r.date).filter(Boolean).sort();
+  if(isN(v.approved)&&q.length){asOf=q[q.length-1];src='تاريخ آخر مرجع خارجي دخل في القيمة'}
+  else if(v.fvRefOnly){asOf=q.length?q[q.length-1]:((v.refOnly&&v.refOnly.date)||null);src='تاريخ المرجع الخارجي المعروض'}
+  else if(isN(v.displayValue)){asOf=fvAsOf(tk);src='تاريخ فترة النموذج الداخلي اللي القيمة اتحسبت عليه'}
+  else if(q.length){asOf=q[q.length-1];src='تاريخ المرجع الخارجي'}
+ }catch(err){asOf=null}
  const need=_p9end(tk);
  const stale=(asOf==null)||(need!=null&&asOf<need);
  return {value:fvOf(tk),asOf:asOf,src:src,need:need,stale:stale};
@@ -7048,7 +7066,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:(isN(v.AHcalc)?v.AHcalc:null);
- const chipTxt=isN(v.displayValue)?'تقديرية':(v.fvState||v.fvLabel||'غير مكتملة');
+ const chipTxt=v.fvRefOnly?'مرجع خارجي':(isN(v.displayValue)?'تقديرية':(v.fvState||v.fvLabel||'غير مكتملة'));
  /* نسبة السعر عن الأساسية — نفس معادلة سطر الكارت «السعر أعلى/أقل من القيمة العادلة بـ X%»: (السعر ÷ الأساسية − 1) × 100.
     فوق الأساسية = أحمر بعلامة +، تحتها = أخضر بعلامة −. لو الأساسية مش محسوبة، النسبة بتختفي (مفيش شرطة). */
  const _fp=(fv!=null&&isN(pr)&&pr>0&&fv>0)?(pr/fv-1)*100:null;
@@ -7058,6 +7076,15 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _comp=[fv].concat(v.refs||[]).filter(isN);const rg=_comp.length>=2?[Math.min(..._comp),Math.max(..._comp)]:null;
  if(fv==null&&!rg)return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div><div class="mut">${L(v.fvLabel||'لا قيمة معتمدة')} — مفيش رقم ولا نطاق مراجع معروض.</div></div>`;
  const lo=rg?rg[0]:fv,hi=rg?rg[1]:fv;
+ /* قرار 30 ديسمبر 2026: القيمة اللي مصدرها مرجع خارجي بتتكتب بمصدرها وتاريخها ونص تعديل عدد الأسهم،
+    ومكتوب إنها مش داخلة في الحساب. */
+ const _refSrc=(v.fvRefOnly&&v.refOnly)
+  ?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:6px">'
+    +L('المصدر: '+(v.refOnly.source||'مرجع خارجي'))
+    +' · '+L('تاريخ المرجع '+(v.refOnly.date||'غير معروف'))
+    +' · '+L('مرجع للعرض فقط — مش داخل في الحساب ولا في الدرجة')
+    +'</div>')
+  :'';
  /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
     النطاق بهامش 7% من عرضه، فلو السعر برة النطاق المؤشر بيفضل جوه البار والتسميات بعيدة عن الطرف. مفيش أي تغيير في الأرقام. */
  /* المقياس: النطاق (أقل..أعلى) لازم ياخد 35% من عرض البار على الأقل. لو السعر بعيد لدرجة إنه بيخنق
@@ -7102,7 +7129,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* v1.4.4: سطر المرجع الخارجي — القيمة المعتمدة توضح إنها وسيط النموذج ومرجع خارجي متفق (تباعد ≤15%)،
     ولو المعروض هو النموذج يظهر المدى وسببه (وتحذير فوق 40%). مفيش متوسط مخفي. */
  const _fpCap=(_fp==null||fv==null)?'':`<div class="mut" style="margin-top:6px;font-size:12px;direction:rtl">${L('السعر '+(_fp>=0?'أعلى من':'أقل من')+' القيمة الأساسية ('+fmtP(fv)+') بـ '+fmt(Math.abs(_fp),1)+'%')}</div>`;
- return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}</div>`;}
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_refSrc}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
