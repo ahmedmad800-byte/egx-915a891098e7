@@ -4010,20 +4010,33 @@ function reinfGate(tk){
  return {az,ok:!!az.ok,closed:!az.ok,show:!!az.ok,hidePrice:false,price:az.top,code:az.ok?'open':'closed',why:az.ok?'':'التعزيز مش متحقق'};
 }
 function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
- /* Muse 24/12 (ruling): the ladder governs the stop of every stock with a live decision.
-    Strongest rank by bounce count below the price, ties going to the nearer; where no rank exists at all,
-    the fifth tier — the lowest close of the last 126 sessions — so no live stock is left without a stop.
-    A suspended decision carries no governing stop. */
- /* Ahmed 24/12: a suspended decision shows everything; only the decision word says «موقوف». So a suspended stock
-    carries its governing stop like any other, and nothing is blanked because the decision is suspended. */
+ /* سلم الوقف الخمس درجات (اتفق عليه 23/12/2026، واتنفذ هنا 30/12/2026): أول درجة تتأهل تكسب.
+    ١) دعم مؤكد: لمستان على الأقل وحديث (≤20 جلسة) · ٢) دعم مختبر: لمستان على الأقل بلا حد حداثة (≤252)
+    ٣) قاع محوري · ٤) أدنى منخفض في 126 جلسة · ٥) أدنى إغلاق في 126 جلسة (احتياطي لكل سهم).
+    الشروط ١–٤: المستوى تحت السعر بنص المدى اليومي على الأقل (نفس حارس الضجيج اللي الكارت والبوابة بيستخدموه).
+    جوه الدرجة: الأكثر لمسات، والتعادل للأقرب. */
  const price=px(tk);if(!(price>0))return {v:null,txt:'مفيش سعر — مفيش وقف',owned:!!p,supp:null,prov:false,provD:null,fb:false};
- let lad=null;try{lad=(s&&s.tc&&s.tc.ser)?ladder(s.tc.ser,price):null}catch(e){lad=null}
- const below=((lad&&lad.S)||[]).filter(x=>isN(x.lv)&&x.lv<price);
- if(below.length){below.sort((a,b)=>(b.n-a.n)||(b.lv-a.lv));const w=below[0];
-  const tw=w.n===1?'لمسة واحدة':w.n===2?'لمستين':(w.n<=10?w.n+' لمسات':w.n+' لمسة');
-  return {v:w.lv,txt:'رَنك السلّم · '+tw+' · عمر '+w.age+' جلسة'+(w.flip?' · مستوى انقلب من مقاومة':''),lad:true,owned:!!p,n:w.n,age:w.age,supp:null,prov:false,provD:null,fb:false}}
+ const _nz=(typeof noisePct==='function')?noisePct(tk):null,_np=(_nz!=null&&_nz>0)?_nz:(atrPct(tk)||2);
+ const half=0.5*price*_np/100;
+ const okB=lv=>isN(lv)&&lv>0&&lv<price&&(price-lv)>=half;
+ const pick=a=>{if(!a||!a.length)return null;a.sort((x,y)=>y.touches-x.touches||x.ago-y.ago);return a[0]};
+ let sc=[];try{sc=supScan(tk,126)||[]}catch(e){sc=[]}
+ const r1=pick(sc.filter(c=>c.touches>=SUP_STOP.minTouch&&c.ago<=SUP_STOP.recent&&okB(c.level)));
+ if(r1)return {v:r1.level,txt:'دعم مؤكد · '+r1.touches+' لمسات · عمر '+r1.ago+' جلسة',lad:true,owned:!!p,n:r1.touches,age:r1.ago,rung:1,supp:null,prov:false,provD:null,fb:false};
+ const r2=pick(sc.filter(c=>c.touches>=SUP_STOP.minTouch&&c.ago<=252&&okB(c.level)));
+ if(r2)return {v:r2.level,txt:'دعم مختبر · '+r2.touches+' لمسات · عمر '+r2.ago+' جلسة',lad:true,owned:!!p,n:r2.touches,age:r2.age||r2.ago,rung:2,supp:null,prov:false,provD:null,fb:false};
+ /* القاع المحوري من نفس الشريط مباشرة — pivotLv بينادي getRC، وstopCalc بيتنادى جوه calcAll فالاستدعاء بيلف. */
+ let pv=null;try{const hb=(S.hist[tk]||[]).filter(x=>isN(x.l)),N2=hb.length,sw=[];
+  for(let i=Math.max(6,N2-390);i<=N2-6;i++){const v=hb[i].l;if(!isN(v))continue;let ok=true;
+   for(let j=i-5;j<=i+5&&ok;j++){if(j===i)continue;const w=hb[j]&&hb[j].l;if(isN(w)&&w<v)ok=false}
+   if(ok)sw.push(v)}
+  sw.sort((a,b)=>a-b);const cs=[];sw.forEach(v=>{const c=cs[cs.length-1];if(!c||v>c*1.015)cs.push(v)});
+  const bel=cs.filter(v=>v<price);pv=bel.length?Math.max.apply(null,bel):null}catch(e){pv=null}
+ if(okB(pv))return {v:pv,txt:'قاع محوري',lad:true,owned:!!p,n:null,age:null,rung:3,supp:null,prov:false,provD:null,fb:false};
+ let lo126=null;try{const ser=s&&s.tc&&s.tc.ser;if(ser)lo126=minMax(ser.L,401-126,400,(x,v)=>x<v)}catch(e){lo126=null}
+ if(okB(lo126))return {v:lo126,txt:'أدنى منخفض في آخر 126 جلسة',lad:true,owned:!!p,n:null,age:null,rung:4,supp:null,prov:false,provD:null,fb:false};
  const hh=(S.hist[tk]||[]).filter(x=>isN(x.c)),ww=hh.slice(-126);let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
- if(lo&&lo.c<price)return {v:lo.c,txt:'الطبقة الخامسة · أدنى إغلاق في آخر 126 جلسة',lad:true,owned:!!p,t5:true,supp:null,prov:true,provD:lo.d,fb:true};
+ if(lo&&lo.c<price)return {v:lo.c,txt:'الطبقة الخامسة · أدنى إغلاق في آخر 126 جلسة',lad:true,owned:!!p,t5:true,rung:5,supp:null,prov:true,provD:lo.d,fb:true};
  return {v:null,txt:'مفيش رَنك ومفيش إغلاق تحت السعر — مفيش وقف',owned:!!p,supp:null,prov:false,provD:null,fb:false}}
 // القاعدة (أحمد، 8 ديسمبر 2026، ومصححة 26/12/2026): الوقف = أقوى دعم في سلّم 390 جلسة، بلمسات متدرجة (126 جلسة بلمسة · 252 بلمستين · 390 بثلاث — ladder()/stopCalc())، وأدنى إغلاق في 126 جلسة كاحتياطي. مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
 /* قرار 14 ديسمبر 2026 (OLFI): الوقف لازم يبقى تحت آخر إغلاق — بوابة صريحة مش اعتماد على تحديث الأسعار.
