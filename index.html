@@ -2263,8 +2263,8 @@ async function loadEvents(){try{const r=await fetch('p/7720a1c09b6aea13dc735626/
  if(JSON.stringify(out)!=JSON.stringify(EXTEV)){EXTEV=out;RC=null;RCkey='';route()}}catch(e){_ldFail('events')}}
 function applyHist(){RCdirty++;RAW.forEach(r=>{const t=r[0];if(!S.hist[t]||S.hist[t].length<30)S.hist[t]=baseHist(t)});
  const cal=calDates(),i1=EGXD.idx.EGX100,n1=i1.length,idx100=[i1[n1-1],i1[n1-1-TP.rsw]];
- Object.entries(S.hist).forEach(([t,a0])=>{const a=withLive(t,a0),s=ST[t];if(!s)return;const r=histInd(a);if(!r)return;s.hi=r;s.rsi=r.rsi;s.atr=r.atr;s.vol=r.vol;s.tr=r.tr;s.sup=r.sup;s.r1=r.r1;s.r2=Math.max(r.r2,r.r1*1.001);s.chg=r.chg;S.prices[t]=r.last;s.price=r.last;
-  const m=META[t]||{};if(m.sup>0&&m.res>0&&m.piv>0&&m.res>m.sup&&m.sup>m.piv){s.sup=m.sup;s.r1=m.res;s.r2=Math.max(r.r2,m.res*1.001);s.piv=m.piv;s.lvSrc='يدوية (أدخلتها أنت)'}else s.lvSrc='تلقائية';
+ Object.entries(S.hist).forEach(([t,a0])=>{const a=withLive(t,a0),s=ST[t];if(!s)return;const r=histInd(a);if(!r)return;s.hi=r;s.rsi=r.rsi;s.atr=r.atr;s.vol=r.vol;s.tr=r.tr;s.sup=r.sup;s.r1=r.r1;s.chg=r.chg;S.prices[t]=r.last;s.price=r.last;
+  const m=META[t]||{};if(m.sup>0&&m.res>0&&m.piv>0&&m.res>m.sup&&m.sup>m.piv){s.sup=m.sup;s.r1=m.res;s.piv=m.piv;s.lvSrc='يدوية (أدخلتها أنت)'}else s.lvSrc='تلقائية';
   const calT=cal.filter(d=>d<=a[a.length-1].d),tc=techCalc(a,calT,idx100);s.tc=tc;if(tc){s.rsi=tc.rsi;s.atr=tc.atrp*100;s.vol=tc.vr==null?r.vol:tc.vr;s.tr=[tc.F>tc.e1?1:tc.F<tc.e1?-1:0,tc.e1>tc.e2?1:-1,tc.e2>tc.e3?1:-1];if(tc.ok)s.tech=tc.score;s.techOK=tc.ok}});fillOpens();try{syncRevLog()}catch(e){}}
 window.OPENS=null;window.OPENS_SRC='mubasher first print';
 // Open من opens.json: مسموح بس من مسار prints، وبس لو المصدر أول طبعة من مباشر، ومش عليه علامة حجر q.
@@ -2762,7 +2762,9 @@ function syncST(){const R=getRC();RAW.forEach(r=>{const t=r[0],s=ST[t],x=R[t];if
  s.total=x.J;s.tech=x.F!=null?x.F:s.tech;if(x.G!=null)s.fin=x.G;s.pa=isN(x.H)?x.H:null;/* قرار 14 ديسمبر 2026: مفيش «جاذبية سعر 50» قديمة — ناقص = ناقص */if(x.I!=null)s.safe=x.I;
  s.finOK=x.fin.ok;s.fv=(isN(x.val.displayValue)&&!x.fvSus)?{c:x.val.M,b:x.val.displayValue,o:x.val.N}:{c:null,b:null,o:null};
  s.eps=x.val.E!=null?x.val.E:null;if(x.val.AZ!=null)s.gr=x.val.AZ*200;if(x.val.pe!=null)s.spe=x.val.pe;if(x.val.beta!=null)s.beta=x.val.beta;
- s.est=x.est?1:0;s.estWhy=x.est;if(DATABLOCK[t]){s.piv=s.sup=s.r1=s.r2=null}else{s.piv=x.lv.AN;s.sup=x.lv.AO;s.r1=x.lv.AP;s.r2=Math.max(s.r2||0,x.lv.AP*1.001)}s.lvSrc=x.lv.lvSrc})}
+ s.est=x.est?1:0;s.estWhy=x.est;/* د6 (31/12): s.r2 كان بيتحط = المقاومة × 1.001 — رقم مخترع. واتأكدت إن الحقل ده مش مقروء في أي مكان
+   في الملف (كل ظهوراته كانت كتابة)، فاتشال خالص بدل ما يفضل رقم مزوّر على الحالة. */
+ if(DATABLOCK[t]){s.piv=s.sup=s.r1=null}else{s.piv=x.lv.AN;s.sup=x.lv.AO;s.r1=x.lv.AP}s.lvSrc=x.lv.lvSrc})}
 function signalOf(tk){const s=ST[tk],x=getRC()[tk],p=position(tk);if(!x)return {sig:'معلق: راجع البيانات',conf:0,why:['سهم مضاف يدويًا: لا توجد له بيانات كافية'],risk:'',ct:''};
  /* قرار 12 ديسمبر 2026: حكم واحد — سطر السبب بياخد كلمة البوابة (نفس اللي البانر وبلوك القرار بيقروا منها)،
    مش القرار التحليلي الخام. لو البوابة وقفت البيع، السطر يقول «احتفاظ» وتحته «البيع موقوف». */
