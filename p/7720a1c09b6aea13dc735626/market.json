@@ -1473,9 +1473,9 @@
    "CPCI",
    "القاهرة للادوية والصناعات الكيماوية",
    "رعاية صحية و ادوية",
-   466.24,
-   0.34,
-   6963.03
+   463.31,
+   -0.29,
+   6919.27
   ],
   [
    "ICID",
@@ -2024,6 +2024,17 @@
    "after_chg": 0.19,
    "src": "prices.json 2026-12-27 close corrected on 2026-12-28 (mubasher chartData previousClose = official close)",
    "reason": "إقفال 2026-12-27 اتظبط في prices.json بعد ما previousClose الرسمي ظهر يوم 2026-12-28، فاتحدّث الإقفال والنسبة والكاب هنا كمان."
+  },
+  {
+   "date": "2026-12-29",
+   "tk": "CPCI",
+   "field": "c",
+   "before": 466.24,
+   "after": 463.31,
+   "before_chg": 0.34,
+   "after_chg": -0.29,
+   "src": "prices.json 2026-12-29 close corrected on 2026-12-30 (mubasher chartData previousClose = official close)",
+   "reason": "بار 29/12 كان 466.24 مؤقتاً واتعدل لـ463.31 بعد الجلسة؛ previousClose يوم 30/12 هو الإقفال الرسمي، فاتحدّث الإقفال والنسبة والكاب هنا كمان."
   }
  ],
  "excluded": [
@@ -2049,5 +2060,5 @@
   "DEIN"
  ],
  "noprint_note": "last recorded close kept, change null, no zero and no estimate",
- "built_at": "2026-12-29T15:45:00+02:00"
+ "built_at": "2026-12-30T11:12:00+02:00"
 }
