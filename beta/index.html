@@ -9475,5 +9475,5 @@ Promise.allSettled([_pl,_pf,_po,_pbt,_pmk,_pec,_pev,_prt,_pdv,_pld,_prg,_pfs]).t
  setTimeout(()=>{window.__BOOT=0},5000);   /* سقف: لو المزامنة اتعلقت لأي سبب، الإقلاع بيخلص لوحده */
 });setInterval(loadEvents,3600000);setInterval(loadLive,300000);setInterval(loadLiq,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadLive();loadLiq()}});
 
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.addEventListener('controllerchange',function(){try{if(sessionStorage.getItem('egx_sw196'))return;sessionStorage.setItem('egx_sw196','1')}catch(e){}location.reload()});navigator.serviceWorker.register('sw.js').then(function(r){return r.update()}).catch(()=>{})}
+if(false&&'serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',function(){try{if(sessionStorage.getItem('egx_sw196'))return;sessionStorage.setItem('egx_sw196','1')}catch(e){}location.reload()});navigator.serviceWorker.register('sw.js').then(function(r){return r.update()}).catch(()=>{})}
 </script></body></html>
