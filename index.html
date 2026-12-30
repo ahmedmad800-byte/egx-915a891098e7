@@ -1379,7 +1379,48 @@ function ladder(ser,D){ // سلم المستويات: 3 دعوم، مقاومت�
  if(FL)S.push(FL);
  const dd=(a,asc)=>{a.sort((x,y)=>asc?x.lv-y.lv:y.lv-x.lv);const o=[];a.forEach(x=>{if(!o.length||Math.abs(x.lv/o[o.length-1].lv-1)>.03)o.push(x);else if(x.flip&&!o[o.length-1].flip)o[o.length-1]=x});return o};
  {const q=dd(S,false);let t=q.slice(0,3);if(FL&&!t.includes(FL)&&q.includes(FL)){t=q.slice(0,2).concat([FL]).sort((x,y)=>y.lv-x.lv)}out.S=t}out.R=dd(R,true).slice(0,2);return out}
-function planCalc(t,D,AN,AO,AP,hi42,tcm){ // محرك التوصيات: الدعم/المقاومة بالارتدادات والمستهدف والمدة
+/* ===== سلم الهدف (قرار أحمد 30 ديسمبر 2026) =====
+   الترتيب: مقاومة اتلمست 3 مرات خلال 126 جلسة ← لو مفيش، مرتين ← لو مفيش، مرة واحدة ←
+   لو مفيش أي مقاومة فوق السعر خالص، القيمة العادلة هي الهدف.
+   الـ+10% التقديري وهدف التذبذب (vol6m) اتشالوا من الحساب نهائيًا.
+   النزول من درجة لدرجة مش بيتقرر من قراءة واحدة: كل مستوى بيتقاس ٦ قراءات على نافذة 126 —
+   تعريف اللمسة (لمسة + ارتداد 3% · لمسة قمة بس) × التجميع (1.0% · 1.5% · 2.5%) —
+   والدرجة بتنزل بس لما كل القراءات تقول مفيش مستوى بالعدد ده. قراءة 252 بتتحسب وتتعرض للمراجعة
+   بس مش بتنزّل درجة (القاعدة بتقول خلال 126 جلسة). */
+const LV_TOLS=[0.010,0.015,0.025],LV_MODES=['bounce','swing'];
+function _lvCount(bars,lv,win,tol,mode){ // عدد اللمسات على مستوى: bounce = لمسة + ارتداد 3% خلال 5 جلسات، swing = لمسة قمة
+ if(!(lv>0))return 0;const n=bars.length,st=Math.max(0,n-win);let cnt=0,last=-99;
+ for(let i=st;i<n;i++){const a=bars[i]&&bars[i].h;if(!isN(a))continue;if(Math.abs(a/lv-1)>tol)continue;
+  const pv=i>0&&bars[i-1]?bars[i-1].h:null;
+  let ok;
+  if(mode==='bounce'){ok=(pv==null||!isN(pv)||Math.abs(pv/lv-1)>tol);const c5=bars[i+5];if(!c5||!isN(c5.c)||c5.c>lv*(1-0.03))ok=false}
+  else{const nx=(i<n-1&&bars[i+1])?bars[i+1].h:null;ok=(pv==null||!isN(pv)||Math.abs(pv/lv-1)>tol)&&(nx==null||!isN(nx)||Math.abs(nx/lv-1)>tol)}
+  if(ok&&i-last>=10){cnt++;last=i}}
+ return cnt}
+function resLadder(tk,D,fv,apMan){ // سلم المقاومة فوق السعر + الهدف النهائي
+ const bars=(S.hist[tk]||[]).filter(x=>x&&isN(x.h)&&isN(x.c)),n=bars.length;
+ if(!(D>0)||n<60)return {t:null,kind:'na',tier:0,touches:0,max126:0,rows:[],why:'تاريخ أقل من 60 جلسة'};
+ const sw=[];for(let i=Math.max(6,n-390);i<=n-6;i++){const v=bars[i].h;if(!isN(v))continue;let ok=true;
+  for(let j=i-5;j<=i+5&&ok;j++){if(j===i)continue;const w=bars[j]&&bars[j].h;if(isN(w)&&w>v)ok=false}
+  if(ok)sw.push(v)}
+ sw.sort((a,b)=>a-b);
+ const cs=[];sw.forEach(v=>{const c=cs[cs.length-1];if(!c||v>c.lv*1.015)cs.push({lv:v});else if(v>c.lv)c.lv=v});
+ if(isN(apMan)&&apMan>D*1.002&&!cs.some(c=>Math.abs(c.lv/apMan-1)<=0.015))cs.push({lv:apMan});
+ const rows=cs.filter(c=>c.lv>D*1.002).map(c=>{
+  const d126=LV_MODES.reduce((a,m)=>a.concat(LV_TOLS.map(tl=>_lvCount(bars,c.lv,126,tl,m))),[]);
+  const w252=LV_MODES.reduce((a,m)=>a.concat(LV_TOLS.map(tl=>_lvCount(bars,c.lv,252,tl,m))),[]);
+  return {lv:c.lv,canon:_lvCount(bars,c.lv,126,0.015,'bounce'),max126:Math.max.apply(null,d126),min126:Math.min.apply(null,d126),w252:Math.max.apply(null,w252),d126:d126}});
+ rows.sort((a,b)=>a.lv-b.lv);
+ let tier=0,pick=null,wide=false;
+ for(const k of [3,2,1]){
+  let hit=rows.filter(r=>r.canon>=k)[0];
+  if(!hit){hit=rows.filter(r=>r.max126>=k)[0];if(hit)wide=true}   /* الدرجة بتنزل بس لما كل القراءات الست تقول مفيش */
+  if(hit){tier=k;pick=hit;break}}
+ if(pick)return {t:pick.lv,kind:'res',tier:tier,wide:wide,touches:pick.canon,max126:pick.max126,min126:pick.min126,w252:pick.w252,rows:rows};
+ if(isN(fv)&&fv>D)return {t:fv,kind:'fv',tier:0,touches:0,max126:0,rows:rows,why:'مفيش مقاومة فوق السعر — القيمة العادلة هي الهدف'};
+ return {t:null,kind:'na',tier:0,touches:0,max126:0,rows:rows,why:(isN(fv)?'مفيش مقاومة فوق السعر والقيمة العادلة تحت السعر':'مفيش مقاومة فوق السعر والقيمة العادلة غير متاحة')};
+}
+function planCalc(t,D,AN,AO,AP,hi42,tcm,fv){ // محرك التوصيات: الدعم/المقاومة بالارتدادات والمستهدف والمدة
  const X=CF.lvl,ser=tcm&&tcm.ser;if(!ser||!(D>0))return null;const C=ser.C,H=ser.H,L=ser.L;
  const lo126=minMax(L,401-X.win,400,(x,v)=>x<v),hi126=minMax(H,401-X.win,400,(x,v)=>x>v),lo63=minMax(L,338,400,(x,v)=>x<v),hi250=minMax(H,151,400,(x,v)=>x>v);
  const mk=(lv,side)=>{const n=bounces(ser,lv,X.win,side);return {lv,n,pts:(side=='l'?(lv>0&&lv<D&&n>=X.minT):(lv>D&&n>=X.minT))?n+lv/D/100:0}};
@@ -1388,13 +1429,11 @@ function planCalc(t,D,AN,AO,AP,hi42,tcm){ // محرك التوصيات: الدع
  if(st){if(st[0]<D){sup=st[0];supN=st[1];supSrc='مؤكد من سجل الأسعار'}}
  else if(best>0){const b=best==S1.pts?S1:best==S2.pts?S2:S3;sup=b.lv;supN=b.n;supSrc=b===S1?'المحوري':b===S2?'دعم الدخول':'أدنى سعر بالنافذة'}
  const stop=sup!=null?Math.max(sup*(1-X.stopBuf),sup*0.5):null,reinf=sup!=null?Math.min(D,sup*(1+X.exec)):null;
- // المقاومة
- const R1=mk(AP,'h'),R2=mk(hi126,'h'),R3=mk(hi42,'h'),rb=Math.max(R1.pts,R2.pts,R3.pts);
- let res=null,resN=0,resSrc='',weak=false;
- if(rb>0){const b=rb==R1.pts?R1:rb==R2.pts?R2:R3;res=b.lv;resN=b.n;resSrc=b===R1?'المستوى اليدوي/أعلى 42':b===R2?'أعلى سعر بالنافذة':'أعلى إغلاق 42'}
- else{const c=[AP,hi126,hi42,hi126,hi250].filter(v=>v!=null&&v>D*1.003),ev=c.length?Math.min(...c):null;
-  if(ev!=null){res=ev;resSrc='أقرب قمة تاريخية (ضعيفة: لمسات أقل من المطلوب)';weak=true}
-  else{const hh=Math.max(hi126||0,hi250||0);if(hh>0&&lo126!=null){res=hh+.272*(hh-lo126);resSrc='السهم عند قمته: امتداد فيبوناتشي 127.2% (ضعيفة)';weak=true}}}
+ // الهدف — سلم أحمد 30/12: 3 لمسات ← 2 ← 1 ← القيمة العادلة. مفيش +10% ومفيش هدف من التذبذب.
+ const TL=resLadder(t,D,fv,AP);
+ const res=TL.t,resN=TL.touches,tier=TL.tier,tgtKind=TL.kind,touchMax=TL.max126||0,touchMin=TL.min126||0,
+  resSrc=TL.kind==='res'?('مقاومة '+TL.touches+' لمسة خلال 126 جلسة · الدرجة '+TL.tier+(TL.wide?' · الدرجة دي جاية من قراءة أوسع ('+TL.max126+' لمسات)':'')):(TL.kind==='fv'?'القيمة العادلة — مفيش مقاومة فوق السعر':''),
+  weak=(TL.kind!=='res')||TL.tier<2;
  // المدة التاريخية
  const hz=[10,21,42,63,95,126],ar=hz.map(()=>[]);
  for(let i=1;i<=400;i++){const c=C[i-1];if(c==null)continue;hz.forEach((h,k)=>{if(i+h>400)return;let m=null;for(let j=i+1;j<=i+h;j++){const x=H[j-1];if(x!=null&&(m==null||x>m))m=x}if(m!=null)ar[k].push(m/c-1)})}
@@ -1409,7 +1448,7 @@ function planCalc(t,D,AN,AO,AP,hi42,tcm){ // محرك التوصيات: الدع
  let entry=null;if(first)entry={px:Math.min(D,first.lv*(1+X.exec)),n:first.n};else if(CK>0)entry={px:Math.min(D,CK*(1+X.exec)),n:0};
  /* قرار أحمد 20/12 13:57: سلم المستويات يتحسب من آخر إغلاق مؤكد مش من السعر اللحظي — عشان النطاق يثبت طول الجلسة. */
  const _hc=(S.hist[t]||[]).filter(x=>isN(x.c)),_Dc=_hc.length?_hc[_hc.length-1].c:null;
- return {sup,supN,supSrc,stop,reinf,res,resN,resSrc,weak,dur,first,strong,unc,entry,lo126,hi126,lad:ladder(ser,isN(_Dc)&&_Dc>0?_Dc:D)}}
+ return {sup,supN,supSrc,stop,reinf,res,resN,resSrc,weak,dur,first,strong,unc,entry,lo126,hi126,tier,tgtKind,touchMax,touchMin,tgtWide:!!TL.wide,rows:TL.rows||[],why:TL.why||'',lad:ladder(ser,isN(_Dc)&&_Dc>0?_Dc:D)}}
 
 function applyInp(){S.inp=S.inp||{};if(!window.META0)window.META0=JSON.parse(JSON.stringify(META));
  Object.keys(META).forEach(t=>{const o=META0[t],i=S.inp[t]||{},m=META[t];['piv','sup','res','avgvol','cap','risk','gr','eps','de','roe','npl','cfo','fvman','fvmanAt','neg','negwhy'].forEach(k=>{m[k]=(i[k]!=null&&i[k]!=='')?i[k]:(k=='piv'||k=='sup'||k=='res')?null:o[k]});if(i.autoLv){m.piv=m.sup=m.res=null}});
@@ -1857,7 +1896,8 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const AR=(AN>0&&AO>AN&&AP>AO)?1:0,lvSrc=AR==0?'ناقصة':(Qm>0&&Rm>0&&Sm>0)?'يدوية':(Qm==0&&Rm==0&&Sm==0)?'تلقائية':'مختلطة';
   const word=tc?tc.word:null,trS={'صاعد قوي':100,'صاعد':75,'محايد':50,'هابط':25,'هابط قوي':0}[word],dn=(mk.down==1||word=='هابط قوي')?1:0; /* البند 23 (شيل حالة السوق من حجم الدفعة) على بيتا بس — النسخة المنشورة بتفضل على القاعدة الحالية: السوق الهابط أو اتجاه السهم */
   const stepE=P.step*(dn?P.mStep:1),rrE=P.minRR,BB=portTotal>0?Lmv/portTotal:0,BC=secVal[m.sector]||0,BD=portTotal>0?BC/portTotal:0;
-  const plan0=(tc&&D>0)?planCalc(t,D,AN,AO,AP,hi42,tc):null;
+  const _fv0=(v&&isN(v.displayValue)&&v.displayValue>0)?v.displayValue:null;
+  const plan0=(tc&&D>0)?planCalc(t,D,AN,AO,AP,hi42,tc,_fv0):null;
   /* قرار 15 ديسمبر 2026 (أحمد): وقف واحد لكل سهم — نفس الرقم في الكارت وفي حساب العائد/المخاطرة.
      الرقم المعتمد هو وقف القاعدة: أقوى دعم في سلّم 390 جلسة (لمسات متدرجة 126/252/390 — ladder()/stopCalc())،
      ولو مفيش دعم تحت السعر بيرجع لأدنى إغلاق في آخر 126 جلسة (وقف احتياطي). ده تنبيه كسر دعم ومش أمر بيع — مفيش بيع تلقائي (قرار 5 ديسمبر 2026). */
@@ -2029,7 +2069,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   if(_rl&&r.Q<=0&&/^(دخول أولي مسموح|بانتظار الإدخال|راقب)/.test(String(FO||'')))FO='ممنوع — اتباع في نفس الشهر · يتأهل من '+_rl.unlockLabel;
   const pl=(r.Q>0&&r.J>0)?D/r.J-1:null;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
-  const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc);
+  const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc,(v&&isN(v.displayValue)&&v.displayValue>0)?v.displayValue:null);
   const generic=(blocked||mg||evNeg||_degBlock||f.part||!isN(Jr))?(blocked?'معلق: راجع البيانات':'غير مؤهل'):(Jr>=P.recBuy&&g[2]===1&&g[4]===1&&g[5]===1?(dec==='شراء'?'فرصة جاهزة':'مؤهل ينتظر سيولة'):(Jr>=P.recReduce?'انتظار':'غير مؤهل'));
   out[t]={size:_SZ,fvSus:fvSus,band:{lo:BLO,hi:BHI,s0:_LV0,s1:_LV1},fvTier:null,fvBase:null,fvHigh:null,fvSpread:_fvSpread,fvWarn:_fvWarn,generic,capInfo:r.capInfo,secW:r.secW,secAlert:r.secAlert,secBlock:r.secBlock,resNear:r.resNear,tooClose:!!r.tooClose,rl:_rl,degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,Jr,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:((isN(v.displayValue)&&!fvSus)?v.displayValue:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
  });
@@ -2044,16 +2084,22 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
  out._mk=mk;out._portTotal=portTotal;return out;
 }
 
-/* قرار أحمد 21 ديسمبر 2026: ORAS — أرباح ما قبل اندماج OCI على عدد أسهم بعده (207,445,294). مفيش EPS ولا قيمة
-   عادلة ولا درجة ولا هدف/وقف/RR لحد ما تصدر قوائم تشمل OCI. الحجز مفتوح (مفيش تاريخ انتهاء).
-   قاعدة مقفولة: التعليق ما يترفعش إلا بموافقة صاحب المشروع بعد توفر أرباح 12 شهر كاملة تشمل OCI —
-   مفيش رفع تلقائي ومفيش رفع من الشاشة. الرفع = شيل ORAS من DATABLOCK بعد ما الأرباح والعدد يبقوا على نفس الفترة. */
-const DATABLOCK={ORAS:'بيانات غير متاحة — أرباح ما قبل اندماج OCI على عدد أسهم بعده (207,445,294). مستنية قوائم تشمل OCI.'};
+/* قرار أحمد 21 ديسمبر 2026 (ملغي) / قرار أحمد 30 ديسمبر 2026: ORAS — الحجز اترفع.
+   كان محجوز لأن أرباح ما قبل اندماج OCI كانت على عدد أسهم بعده (207,445,294).
+   القرار الجديد (30/12): أوراسكوم يشتغل عادي — EPS وقيمة عادلة ودرجة ومستويات ووقف وهدف وقرار،
+   والتحذير بيتكتب تحت اسم السهم (NAMEWARN) بدل وقف النشاط. الرفع = شيل السهم من DATABLOCK. */
+const DATABLOCK={};
 const DATABLOCK_LIFT={ORAS:{by:'صاحب المشروع',needs:'أرباح 12 شهر كاملة تشمل OCI',auto:false,fromUI:false}};
 let RC=null,RCkey='',RCdirty=0;
 function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أي مسار مبكر يرجع فاضي بدل ما يحسب ويدفن قيم */
  const k=RCdirty+'|'+JSON.stringify(S.inp||{}).length+JSON.stringify(S.settings.eng||{})+(S.evx||[]).length+JSON.stringify(S.sectPEo||{}).length+'|'+S.lots.map(l=>l.id+':'+l.rem).join(',')+'|'+S.cash.length+'|'+(S.sells||[]).length+'|'+Object.values(S.stopHist||{}).reduce((a,h)=>a+h.length,0)+'|'+TODAY.getTime()+'|'+(window.FUND?1:0)+(window.CMP9M26?1:0)+(window.CMP9M?1:0)+(window.OPGATE?1:0)+(window.DEBT?1:0)+(window.FHIST?1:0)+(window.EXPO?1:0)+(window.MACRO?1:0);if(RC&&k==RCkey)return RC;RC=calcAll();RCkey=k;return RC}
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
+/* تحذير تحت اسم السهم (قرار أحمد 30 ديسمبر 2026): السهم بيشتغل عادي والتحذير بيفضل ظاهر جنب الاسم. */
+const NAMEWARN={
+ ORAS:'أوراسكوم: EPS محسوب من فترتين (9ش-26 المنشور + Q4-25 المنشور) على 207.4 مليون سهم بعد اندماج OCI — أرباح OCI مش مضمّنة. الرقم معلَّم، مش موقوف.'
+};
+function nameWarn(tk){const w=NAMEWARN[tk];if(!w)return '';
+ return '<div class="nwarn" style="font-size:11.5px;line-height:1.6;margin-top:3px;color:var(--am)">'+L(w)+'</div>'}
 /* تصحيح 9 ديسمبر 2026: BONY = «بنيان للتنمية والتجارة» شركة مساهمة مصرية (مراجع Forvis Mazars)،
    مش بنك. تصنيف القطاع في البيانات غلط، والمسار المصرفي بيتشال في الكود مش في ملف الأسعار. */
 /* قرار 9 ديسمبر 2026: «صافي > إيراد» مش دليل فساد. BONY بياناتها سليمة ومطابقة للمطبوع بالقرش،
@@ -2416,19 +2462,16 @@ function lotCost(l){const g=l.qty*l.price,b=l.fee!=null?{comm:l.fee,stamp:0}:buy
    3) الهدف البديل معلَّم دايماً «مدى حركة متوقع من التذبذب» — مش «مقاومة» ولا «مستهدف مقاومة»،
       ومبيبقاش سبب خروج: مبيحوّلش القرار لـ«تقليل» ومبيطلعش «خروج مبكر مسموح».
    4) الهدف والقيمة العادلة بيتعرضوا جنب بعض، ومحدش فيهم بيغلب التاني في أي قرار. */
-function vol6m(tk){try{
- const h=(S.hist[tk]||[]).filter(x=>x&&isN(x.c)&&x.c>0).slice(-127);
- if(h.length<40)return null;
- const r=[];for(let i=1;i<h.length;i++)r.push(Math.log(h[i].c/h[i-1].c));
- const m=r.reduce((a,b)=>a+b,0)/r.length,v=r.reduce((a,b)=>a+(b-m)*(b-m),0)/r.length;
- const sd=Math.sqrt(v);if(!(sd>0))return null;
- return sd*Math.sqrt(126);
-}catch(e){return null}}
-function tgtInfo(tk){const x=getRC()[tk],pl=x&&x.plan,p=px(tk),res=pl&&isN(pl.res)?pl.res:null;
- if(res!=null&&p>0&&res>p)return {t:res,kind:'res',basis:'مقاومة مسجلة '+fmtP(res)+' ('+Math.round((res/p-1)*100)+'% فوق السعر)'};
- const vol=vol6m(tk);
- if(!(p>0)||vol==null||!(vol>0))return {t:res!=null?res:null,kind:res!=null?'res':'na',basis:res!=null?'مقاومة مسجلة':'غير متاح — مفيش مقاومة ولا تاريخ كفاية للتذبذب'};
- return {t:p*(1+vol),kind:'vol',basis:'مدى حركة متوقع من التذبذب (6 شهور · '+fmt(vol*100,1)+'%)'}}
+function tgtInfo(tk){const x=getRC()[tk],pl=x&&x.plan,p=px(tk);
+ const res=pl&&isN(pl.res)?pl.res:null;
+ if(res!=null&&p>0&&res>p){
+  const pc=Math.round((res/p-1)*100);
+  if(pl.tgtKind==='fv')return {t:res,kind:'fv',tier:0,touches:0,basis:'القيمة العادلة '+fmtP(res)+' ('+pc+'% فوق السعر) — مفيش مقاومة فوق السعر، فالقيمة العادلة هي الهدف'};
+  return {t:res,kind:'res',tier:pl.tier,touches:pl.resN,max:pl.touchMax,basis:'مقاومة مسجلة '+fmtP(res)+' ('+pc+'% فوق السعر) · '+pl.resN+' لمسة · الدرجة '+pl.tier+(isN(pl.touchMax)&&pl.touchMax>pl.resN?' · أوسع قراءة '+pl.touchMax:'')};
+ }
+ const why=(pl&&pl.why)?pl.why:'غير متاح — مفيش مقاومة فوق السعر ولا قيمة عادلة';
+ return {t:null,kind:'na',tier:0,touches:0,basis:why};
+}
 function TGT(tk){const t=tgtInfo(tk).t;return isN(t)?t:null}
 function position(tk){const ls=S.lots.filter(l=>l.tk==tk&&l.rem>0);if(!ls.length)return null;
  let q=0,cost=0,sq=0;ls.forEach(l=>{const r=Number(l.rem)||0;q+=r;cost+=r*lotCost(l);if(lotSellable(l))sq+=r});
@@ -7553,7 +7596,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   if(h.cell)body+=L('وخلية EPS في الربع المنتهي')+' '+B(DMY(h.cell.period))+' '+L('بتدل على')+' '+B(fmt(h.cell.implied,1))+' '+L('مليون سهم (فرق')+' '+B(fmt(h.cell.ratio,0)+'x')+'). ';
   body+=L('لحد ما البيان يتقرأ، المكرر والقيمة العادلة موقوفين.');
   return `<div class="card" style="margin-top:12px;border:1px solid var(--am)"><div class="h"><span>${L('بيانات تحت التحقق')}</span><span class="chip" style="background:var(--am);color:#fff">${L('المكرر والقيمة العادلة موقوفين')}</span></div>
-  <div class="mut" style="font-size:12px;line-height:1.7">${body}</div></div>`})()}<div class="sh5"><div class="sh5top"><button type="button" class="sh5q" aria-label="ابحث عن سهم آخر" onclick="(function(){var w=document.getElementById('sqw');if(!w)return;w.classList.toggle('on');if(w.classList.contains('on')){var i=document.getElementById('sq');if(i)i.focus();}})()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg></button><div class="sh5price"><div class="sh5p">${L(fmt(price,2))}</div><span class="d2pill ${s.chg>=0?'up':'dn'}">${L(pct(s.chg,2))} ${s.chg>=0?'▲':'▼'}</span>${liveLine(tk)}</div><div class="sh5name"><div class="sh5tk">${L(tk)}</div><div class="sh5n">${s.name}</div><div class="d2chips"><span class="d2c">${L(s.sector==='بنوك'?'بنك':s.sector)}</span>${p?'<span class="d2c own">مملوك</span>':''}</div></div><div class="sh5logo">${badge(tk)}</div></div><div id="sqw" class="sqw"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" class="sqf"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div></div>`;
+  <div class="mut" style="font-size:12px;line-height:1.7">${body}</div></div>`})()}<div class="sh5"><div class="sh5top"><button type="button" class="sh5q" aria-label="ابحث عن سهم آخر" onclick="(function(){var w=document.getElementById('sqw');if(!w)return;w.classList.toggle('on');if(w.classList.contains('on')){var i=document.getElementById('sq');if(i)i.focus();}})()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg></button><div class="sh5price"><div class="sh5p">${L(fmt(price,2))}</div><span class="d2pill ${s.chg>=0?'up':'dn'}">${L(pct(s.chg,2))} ${s.chg>=0?'▲':'▼'}</span>${liveLine(tk)}</div><div class="sh5name"><div class="sh5tk">${L(tk)}</div><div class="sh5n">${s.name}</div>${nameWarn(tk)}<div class="d2chips"><span class="d2c">${L(s.sector==='بنوك'?'بنك':s.sector)}</span>${p?'<span class="d2c own">مملوك</span>':''}</div></div><div class="sh5logo">${badge(tk)}</div></div><div id="sqw" class="sqw"><input id="sq" list="sl" placeholder="ابحث عن سهم آخر" class="sqf"><datalist id="sl">${RAW.map(r=>`<option value="${r[0]} ${r[1]}">`).join('')}</datalist></div></div>`;
  const head=ncard+(tab=='overview'?'':rulerCard2(tk))+'<div class="d2seg">'+seg([['overview','القرار'],['liq','سيولة السهم'],['finval','المالي والتقييم'],['tech','الفني'],['ev','الأحداث']].map(([k,n])=>[k,n,'#/stock/'+tk+'/'+k]),(tab=='fin'||tab=='val')?'finval':tab)+'</div>';
 
  const rc0=getRC()[tk]||{},_fm=window.__FINMEM=window.__FINMEM||{};let fx=rc0.fin;
