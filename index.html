@@ -2122,7 +2122,9 @@ const DATABLOCK={};
 const DATABLOCK_LIFT={ORAS:{by:'صاحب المشروع',needs:'أرباح 12 شهر كاملة تشمل OCI',auto:false,fromUI:false}};
 let RC=null,RCkey='',RCdirty=0;
 function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أي مسار مبكر يرجع فاضي بدل ما يحسب ويدفن قيم */
- const k=RCdirty+'|'+JSON.stringify(S.inp||{}).length+JSON.stringify(S.settings.eng||{})+(S.evx||[]).length+JSON.stringify(S.sectPEo||{}).length+'|'+S.lots.map(l=>l.id+':'+l.rem).join(',')+'|'+S.cash.length+'|'+(S.sells||[]).length+'|'+Object.values(S.stopHist||{}).reduce((a,h)=>a+h.length,0)+'|'+TODAY.getTime()+'|'+(window.FUND?1:0)+(window.CMP9M26?1:0)+(window.CMP9M?1:0)+(window.OPGATE?1:0)+(window.DEBT?1:0)+(window.FHIST?1:0)+(window.EXPO?1:0)+(window.MACRO?1:0);if(RC&&k==RCkey)return RC;RC=calcAll();RCkey=k;return RC}
+ /* د11 (31/12): المفتاح كان بيستخدم طول النص مش النص نفسه، فتعديل إدخال بطول مطابق (أو حذف/إضافة بنفس الطول)
+    كان بيرجّع نتيجة قديمة من الكاش — قرارات بايتة. المفتاح بقى النص الفعلي. */
+ const k=RCdirty+'|'+JSON.stringify(S.inp||{})+'|'+JSON.stringify(S.settings.eng||{})+'|'+JSON.stringify(S.evx||[])+'|'+JSON.stringify(S.sectPEo||{})+'|'+S.lots.map(l=>l.id+':'+l.rem).join(',')+'|'+JSON.stringify(S.cash||[])+'|'+(S.sells||[]).length+'|'+Object.values(S.stopHist||{}).reduce((a,h)=>a+h.length,0)+'|'+TODAY.getTime()+'|'+(window.FUND?1:0)+(window.CMP9M26?1:0)+(window.CMP9M?1:0)+(window.OPGATE?1:0)+(window.DEBT?1:0)+(window.FHIST?1:0)+(window.EXPO?1:0)+(window.MACRO?1:0);if(RC&&k==RCkey)return RC;RC=calcAll();RCkey=k;return RC}
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
 /* تحذير تحت اسم السهم (قرار أحمد 30 ديسمبر 2026): السهم بيشتغل عادي والتحذير بيفضل ظاهر جنب الاسم. */
 const NAMEWARN={
