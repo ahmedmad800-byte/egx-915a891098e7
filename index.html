@@ -6657,7 +6657,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
      القاعدة: الظل بيتعرض في قسم منفصل ومابيتحسبش في العدد، زي شروط التعزيز. */
   const _ns=ec.conds.filter(z=>!z.shadow),_sh=ec.conds.filter(z=>z.shadow);
   const pass=_ns.filter(z=>z.state==='met').length;
-  return `<div class="card" id="gatesCard"><div class="h"><span>شروط الدخول</span><span class="mut" style="font-size:12px">قواعد 8 ديسمبر 2026</span></div>
+  return `<div class="card" id="gatesCard"><div class="h"><span>شروط الدخول</span><span class="mut" style="font-size:12px">قواعد محدثة</span></div>
  ${bandCard(tk)}${openLine(tk)}${sizeCard(tk)}
  ${_ns.filter(z=>z.state!=='met').map(gateRow).join('')}
  ${_ns.filter(z=>z.state==='met').length?`<details style="margin-top:6px"><summary class="mut" style="font-size:12px;cursor:pointer">الشروط المتحققة (${_ns.filter(z=>z.state==='met').length})</summary><div style="margin-top:4px">${_ns.filter(z=>z.state==='met').map(gateRow).join('')}</div></details>`:''}
@@ -6665,7 +6665,7 @@ function gatesCard(tk){const rg=reinfConds(tk),sf=safetyConds(tk);
  ${_sh.length?`<details style="margin-top:6px"><summary class="mut" style="font-size:12px;cursor:pointer">شروط استرشادية (${_sh.length}) — مش محسوبة في العدد</summary><div style="margin-top:4px">${_sh.map(gateRow).join('')}</div></details>`:''}
  <details style="margin-top:8px"><summary class="mut" style="font-size:12px;cursor:pointer">شروط الأمان في السهم</summary><div style="margin-top:6px">${sf.conds.map(gateRow).join('')}</div></details></div>`}
  if(!rg.conds.length&&!sf.conds.length)return '';
- return `<div class="card" id="gatesCard"><div class="h"><span>شروط التعزيز</span><span class="mut" style="font-size:12px">قواعد 8 ديسمبر 2026</span></div>
+ return `<div class="card" id="gatesCard"><div class="h"><span>شروط التعزيز</span><span class="mut" style="font-size:12px">قواعد محدثة</span></div>
  ${(()=>{const x0=getRC()[tk],p0=position(tk);if(!p0||!x0)return '';
    const g=addZoneRC(tk);if(g.na)return '';
    const ss=g.sup||{},F=g.fund||{};
