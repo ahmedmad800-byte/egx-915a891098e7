@@ -6568,6 +6568,10 @@ function entryConds(tk){const x=getRC()[tk],r=x&&x.lv;if(!x||!r||!x.g)return {ok
  const out=Object.keys(names).map(k=>{const i=+k,st=x.g[i];
   const nop=(i>=8&&i<=10||i===12)&&noPortfolio();
   return {k:'e'+i,name:names[k],shadow:(i===1||i===3||i===4),note:(i===1||i===3)?'الدعم عامل توقيت وحجم، ليس بوابة انتظار':(i===4?'القيمة وتباعدها تحذير فقط؛ لا حظر ولا حذف قرار':(i===9&&x.secAlert?'تنبيه تركيز قطاع عند 35%، والحظر عند 40%':'')),state:nop?'noport':(st===1?'met':(st===0?'failed':'unknown'))}});
+ /* قرار أحمد 31/12/2026: حد مالي 50 كبوابة شراء (مش وزن). الدرجة المالية أقل من 50 = ما يعديش للشراء. */
+ const _fs=(x.fin&&isN(x.fin.score))?x.fin.score:null;
+ out.push({k:'fingate',name:'الدرجة المالية ≥ 50',state:(_fs==null?'unknown':(_fs>=50?'met':'failed')),shadow:false,
+   note:(_fs==null?'الدرجة المالية مش محسوبة':'الدرجة المالية '+Math.round(_fs)+' من 100 · الحد 50 كبوابة (قرار 31/12)'+(x.fin.part?' · جزئية':''))});
  /* قرار أحمد 14 ديسمبر 2026: بوابة مراجعة التقييم قبل الشراء — شرط مستقل في شروط الدخول كمان. */
  const vi=!isN(x.H);
  out.push({k:'valrev',name:'حالة القيمة — تحذير فقط',state:vi?'unknown':'met',shadow:true,
