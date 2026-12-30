@@ -2071,7 +2071,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const lad={px:[CR,CS,CT],amt:[f1,f2,f3],sh:ED,tot:DR,cap:CW};
   const plan=r.plan0!==undefined&&r.plan0!==null?r.plan0:planCalc(t,D,r.AN,r.AO,r.AP,r.hi42,tc,(v&&isN(v.displayValue)&&v.displayValue>0)?v.displayValue:null);
   const generic=(blocked||mg||evNeg||_degBlock||f.part||!isN(Jr))?(blocked?'معلق: راجع البيانات':'غير مؤهل'):(Jr>=P.recBuy&&g[2]===1&&g[4]===1&&g[5]===1?(dec==='شراء'?'فرصة جاهزة':'مؤهل ينتظر سيولة'):(Jr>=P.recReduce?'انتظار':'غير مؤهل'));
-  out[t]={size:_SZ,fvSus:fvSus,band:{lo:BLO,hi:BHI,s0:_LV0,s1:_LV1},fvTier:null,fvBase:null,fvHigh:null,fvSpread:_fvSpread,fvWarn:_fvWarn,generic,capInfo:r.capInfo,secW:r.secW,secAlert:r.secAlert,secBlock:r.secBlock,resNear:r.resNear,tooClose:!!r.tooClose,rl:_rl,degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,Jr,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:((isN(v.displayValue)&&!fvSus)?v.displayValue:r.AP),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
+  out[t]={size:_SZ,fvSus:fvSus,band:{lo:BLO,hi:BHI,s0:_LV0,s1:_LV1},fvTier:null,fvBase:null,fvHigh:null,fvSpread:_fvSpread,fvWarn:_fvWarn,generic,capInfo:r.capInfo,secW:r.secW,secAlert:r.secAlert,secBlock:r.secBlock,resNear:r.resNear,tooClose:!!r.tooClose,rl:_rl,degBlock:_degBlock,degNote:(_df&&_df.note)||'',GA:(dec==='شراء'?GA:''),posBlocked:(r.Q>0&&blocked)?blk.slice():null,t,tc,plan,lad,fin:f,val:v,lv:r,FO,g,F,G,H,I,J,Jr,blocked,blk,priceAge,dec,conf,cq,target:blocked?null:(plan&&isN(plan.res)?plan.res:null),stop:blocked?null:(isN(r.TSe)?r.TSe:r.TS),TS:r.TS,TSe:r.TSe,RRnet:r.RRnet,trim2,trim2why,trendBroken,aboveFV,pl,est:(isN(((S.inp||{})[t]||{}).eps)?null:(CF.estList[t]||null)),AV,mg,mgInfo,evNeg};
  });
   /* ORAS 21/12: تصفير EPS والقيمة العادلة والدرجة — الخلط بين فترتين ممنوع (قرار أحمد 21 ديسمبر 2026). */
  Object.keys(DATABLOCK).forEach(t=>{const o=out[t];if(!o)return;const why=DATABLOCK[t];
@@ -2096,7 +2096,7 @@ function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أ
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
 /* تحذير تحت اسم السهم (قرار أحمد 30 ديسمبر 2026): السهم بيشتغل عادي والتحذير بيفضل ظاهر جنب الاسم. */
 const NAMEWARN={
- ORAS:'تحذير: عدد الأسهم على الكارت 110.24 مليون (مطبوع 30/06/2026) والعدد بعد اندماج OCI 207.45 مليون — EPS والقيمة العادلة محسوبين على العدد الأصغر، فأي رقم مبني عليهما مرفوع بنحو 1.9×. الرقم معلَّم، مش موقوف.'
+ ORAS:'الأرقام محسوبة على عدد الأسهم بعد إتمام اندماج OCI: 207,445,294 سهم (العدد المعتمد). العدد المطبوع في القوائم 30/06/2026 كان 110,243,935 قبل الدمج، ومش مستخدم في أي رقم على الكارت.'
 };
 function nameWarn(tk){const w=NAMEWARN[tk];if(!w)return '';
  return '<div class="nwarn" style="font-size:11.5px;line-height:1.6;margin-top:3px;color:var(--am)">'+L(w)+'</div>'}
@@ -3088,7 +3088,11 @@ function epsCore(tk){try{
   const _sh=((window.SHARES||{}).tickers||{})[tk]||{};
   const _pr=(Array.isArray(_sh.printed)?_sh.printed:[]).filter(x=>x&&isN(x.issued_m)&&x.asof).sort((a,b)=>String(a.asof)<String(b.asof)?-1:1);
   let ec=null;
-  if(_pr.length){
+  /* قرار أحمد 30 ديسمبر 2026: العدد المعتمد بعد اندماج (count_second_status='accepted') هو قاسم EPS —
+     مش العدد المطبوع الأقدم. أوراسكوم: 207,445,294 بعد اندماج OCI، مش 110,243,935 المطبوع 30/06/2026. */
+  if(_sh&&_sh.count_second_status==='accepted'&&isN(_sh.count_second_m)&&_sh.count_second_m>0)
+    ec={count:_sh.count_second_m,basis:'owner:عدد ما بعد الدمج@'+String(_sh.count_asof||'').slice(0,10)};
+  if(!ec&&_pr.length){
     const le=_pr.filter(x=>String(x.asof).slice(0,10)<=String(to).slice(0,10));
     if(le.length){const x=le[le.length-1];ec={count:x.issued_m,basis:'printed@'+String(x.asof).slice(0,10)}}
     else{const x=_pr[0];ec={count:x.issued_m,basis:'printed@'+String(x.asof).slice(0,10)+' (أقدم عدد مسجل)'}}
