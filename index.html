@@ -7881,18 +7881,18 @@ function d3Tech(head,tk){
  const anlHi=_aV.length?Math.max.apply(null,_aV.map(z=>z.v)):null;
  const anlAvgSrc=(A&&A.i&&isN(A.i[0]))?'Investing.com':((A&&A.a&&isN(A.a[0]))?'AlphaSpread':null);
  const anlAvg=anlAvgSrc?(anlAvgSrc==='Investing.com'?A.i[0]:A.a[0]):null;
+ /* أحمد 1/1/2027: الرقم اللي في نص البار = (الأعلى + الأقل) ÷ 2 من كل القيم المجتمعة، مش متوسط مصدر بعينه. */
+ const anlMid=(anlLo!=null&&anlHi!=null&&anlHi>anlLo)?((anlLo+anlHi)/2):null;
  const anlSingle=(anlLo==null||anlHi==null||!(anlHi>anlLo))&&anlAvg!=null;
  const anlBar=(()=>{if(anlLo==null||anlHi==null||!(anlHi>anlLo))return '';
   const lo=Math.min(anlLo,price),hi=Math.max(anlHi,price),pad=(hi-lo)*.08||1;
   const P=v=>Math.max(0,Math.min(100,(v-(lo-pad))/((hi+pad)-(lo-pad))*100));
-  return `<div class="tbar rng"><span class="halopx tnum" style="inset-inline-start:${P(price).toFixed(1)}%">${fmt(price)}</span><span class="halo" style="inset-inline-start:${P(price).toFixed(1)}%"></span>${anlAvg!=null?`<span class="avg" style="inset-inline-start:${P(anlAvg).toFixed(1)}%"></span>`:''}</div>
-  <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(anlLo)}</span></span>${anlAvg!=null?`<span>${L('متوسط')} <span class="tnum">${fmt(anlAvg)}</span></span>`:''}<span>${L('أعلى')} <span class="tnum">${fmt(anlHi)}</span></span></div>
-  <div class="mut" style="font-size:11px;margin-top:2px">${L('أدنى وأعلى من كل القيم المجتمعة')}${anlAvg!=null?' · '+L('المتوسط: '+anlAvgSrc):''}</div>`})(); const anlSrc=[];
+  return `<div class="tbar rng"><span class="halopx tnum" style="inset-inline-start:${P(price).toFixed(1)}%">${fmt(price)}</span><span class="halo" style="inset-inline-start:${P(price).toFixed(1)}%"></span>${anlMid!=null?`<span class="avg" style="inset-inline-start:${P(anlMid).toFixed(1)}%"></span>`:''}</div>
+  <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(anlLo)}</span></span>${anlMid!=null?`<span>${L('متوسط')} <span class="tnum">${fmt(anlMid)}</span></span>`:''}<span>${L('أعلى')} <span class="tnum">${fmt(anlHi)}</span></span></div>`})(); const anlSrc=[];
  if(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))anlSrc.push('<div>Investing.com: متوسط '+fmt(A.i[0],2)+(A.i[1]!=null?' · '+(A.i[1]==1?'محلل واحد':A.i[1]+' محللين'):'')+'</div>');
  if(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))anlSrc.push('<div>AlphaSpread: '+fmt(A.a[0],2)+(A.a[1]!=null?' · '+(A.a[1]==1?'محلل واحد':A.a[1]+' محللين'):'')+'</div>');
  if(A&&A.v&&isN(A.v[0])&&isN(A.v[1]))anlSrc.push('<div>TradingView: نطاق '+fmt(A.v[0],2)+' – '+fmt(A.v[1],2)+'</div>');
- anlSrc.push('<div>'+L('البار: أدنى وأعلى من كل القيم المجتمعة')+' · '+L('أدنى')+' '+fmt(anlLo,2)+' · '+L('أعلى')+' '+fmt(anlHi,2)+'</div>');
- const anlCard=`<div class="card d3" id="techAnl"><div class="h"><span>${L('أهداف المحللين (12 شهرًا)')}${infoBtn('techAnlSrc_'+tk,(anlSrc.length?anlSrc.join(''):'')+'تقدير أساسي سنوي من مصادر خارجية مسجلة، بار النطاق أدنى ومتوسط وأعلى وموقع السعر الحالي منه، ولا يدخل هدف التطبيق ولا قراره.','مصادر أهداف المحللين')}</span><span class="tbadge">${L('تقدير أساسي سنوي'+(anlN!=null?' · '+anlN+' محللين':''))}</span></div>
+ const anlCard=`<div class="card d3" id="techAnl"><div class="h"><span>${L('أهداف المحللين (12 شهرًا)')}${infoBtn('techAnlSrc_'+tk,(anlSrc.length?anlSrc.join(''):''),'مصادر أهداف المحللين')}</span><span class="tbadge">${L('تقدير أساسي سنوي'+(anlN!=null?' · '+anlN+' محللين':''))}</span></div>
  ${anlBar?anlBar:(anlSingle?`<div>${L('هدف المحللين')} <b class="tnum">${fmt(anlAvg)}</b>${anlN!=null?' · '+anlN+' '+L('محللين'):''}</div>`:`<div class="mut">${L('لا تغطية محللين')}</div>`)}</div>`;
  return head+trendCard+chartCard+lvCard+tgtCard+rangeCard+indCard+volCard+rsCard+anlCard+tabs('an');
 }
