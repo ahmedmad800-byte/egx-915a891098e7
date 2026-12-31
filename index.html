@@ -1910,10 +1910,14 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const _tb=FV131.extTable||{},_tbv=(_tb.v&&isN(_tb.v[t]))?_tb.v[t]:null;
   let fvTblVal=_tbv,fvTblW=0,fvTblDrop=false,fvTblGap=null,fvTblStar=!!(_tb.star&&_tb.star.indexOf(t)>=0),fvTblNote=null;
   if(_tbv!=null&&isN(displayValue)&&displayValue>0){
-    /* الفارق = (رقم المصدر ÷ قيمتنا) − 1 — نفس الصياغة اللي اتقالت لأحمد: «أكتر من 15% عن قيمتنا». */
-    fvTblGap=_tbv/displayValue-1;
-    if(Math.abs(fvTblGap)<=_tb.cut){displayValue=Math.exp((1-_tb.w)*Math.log(displayValue)+_tb.w*Math.log(_tbv));fvTblW=_tb.w;}
+    /* شرط الدخول/الاستبعاد: (رقم المصدر ÷ قيمتنا قبل الوزن) − 1 — نفس الصياغة اللي اتقالت لأحمد، ومابتتغيرش. */
+    const _gapPre=_tbv/displayValue-1;
+    if(Math.abs(_gapPre)<=_tb.cut){displayValue=Math.exp((1-_tb.w)*Math.log(displayValue)+_tb.w*Math.log(_tbv));fvTblW=_tb.w;}
     else{fvTblDrop=true;}
+    /* الفارق المعروض = رقم المصدر ÷ الرقم المطبوع على نفس الكارت (بعد الوزن لو دخل) − 1،
+       عشان أي حد يقسم الرقمين على الشاشة يطلع نفس النسبة. مفيش رقم تاني ومفيش نسخة «قبل الوزن». */
+    const _dvP=Math.round(displayValue*100)/100;
+    fvTblGap=_dvP>0?(_tbv/_dvP-1):null;
   }
   /* قرار أحمد 29/12/2026: أي قيمة عادلة تتعرض بوسم «تقديرية» واحد لكل السهام — لا «قيمة معتمدة» ولا «تقدير داخلي».
      اللي مالهاش قيمة معروضة (بنك بلا قيمة أو سهم ناقص المدخلات) تفضل حالتها زي ما هي. */
