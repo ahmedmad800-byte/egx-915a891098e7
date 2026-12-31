@@ -72,19 +72,19 @@
   "freq": "يومي",
   "src": "مدير الصندوق AAIM — سعر الوثيقة المعلن",
   "src_url": "https://www.aaim.com.eg/en/what-we-offer/funds/misr-takaful",
-  "fetched_at": "2026-12-30T12:02:04+02:00",
+  "fetched_at": "2026-12-31T12:03:47+02:00",
   "fetched_ok": true,
   "fetched_error": null,
   "last": {
-   "d": "2026-12-29",
-   "v": 225.13116
+   "d": "2026-12-30",
+   "v": 225.23978
   },
   "sessions_behind": 1,
   "stale": false,
   "stale_rule": "أكثر من 3 جلسات (أحد-خميس) من غير قيمة جديدة = stale",
   "note": "سلسلة NAV يومية كاملة من 11/5/2022. الـbackfill من سجل NAV المنشور على startamarkets، والزيادة اليومية من صفحة المدير AAIM. النقاط الموسومة monthly هي تواريخ مفيش لها قيمة يومية منشورة. مفيش صفر ومفيش استكمال. العائد لأي نافذة يتحسب من السلسلة نفسها.",
-  "points": 1041,
-  "daily_points": 1038,
+  "points": 1042,
+  "daily_points": 1039,
   "monthly_points": 3,
   "series": [
    {
@@ -6330,6 +6330,12 @@
    {
     "d": "2026-12-29",
     "v": 225.13116,
+    "src": "aaim",
+    "g": "daily"
+   },
+   {
+    "d": "2026-12-30",
+    "v": 225.23978,
     "src": "aaim",
     "g": "daily"
    }
