@@ -466,6 +466,14 @@
      "data_ok": true
     }
    ]
+  },
+  {
+   "session": "2026-12-31",
+   "written_at": "2026-12-31T15:44:00+02:00",
+   "engine": "sw231",
+   "engine_commit": "ce03b0a",
+   "prices_asof": "2026-12-31",
+   "signals": []
   }
  ],
  "outcomes": []
