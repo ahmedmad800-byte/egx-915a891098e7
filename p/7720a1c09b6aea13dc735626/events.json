@@ -1,56 +1,6 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-31",
  "events": [
-  {
-   "t": "EFID",
-   "type": "bonus",
-   "date": "2026-09-28",
-   "ex": "2026-09-28",
-   "pay": null,
-   "amount": null,
-   "note": "Bonus shares",
-   "src": "https://www.mubasher.info/markets/EGX/stocks/EFID/calendar"
-  },
-  {
-   "t": "EFID",
-   "type": "dividend",
-   "date": "2026-09-28",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "توزيعات الأرباح — تاريخ أحقية الحصول على الأسهم المجانية, —",
-   "src": "https://www.mubasher.info/markets/EGX/stocks/EFID/calendar"
-  },
-  {
-   "t": "EFID",
-   "type": "bonus",
-   "date": "2026-09-29",
-   "ex": "2026-09-28",
-   "pay": "2026-09-29",
-   "amount": null,
-   "note": "Bonus shares distribution (ex = entitlement date as listed)",
-   "src": "https://www.mubasher.info/markets/CASE/stocks/EFID/calendar"
-  },
-  {
-   "t": "EFID",
-   "type": "dividend",
-   "date": "2026-09-29",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "توزيعات الأرباح — توزيع أسهم المنحة, —",
-   "src": "https://www.mubasher.info/markets/EGX/stocks/EFID/calendar"
-  },
-  {
-   "t": "ISPH",
-   "type": "agm",
-   "date": "2026-09-29",
-   "ex": null,
-   "pay": null,
-   "amount": null,
-   "note": "Extraordinary general assembly, 14:30",
-   "src": "https://www.mubasher.info/markets/CASE/stocks/ISPH/calendar"
-  },
   {
    "t": "EFIH",
    "type": "agm",
@@ -522,6 +472,17 @@
    "amount": null,
    "note": "إجتماع جمعية عامة عادية — مناقشة بنود جدول الأعمال, مقر الشركة, 14:30",
    "src": "https://www.mubasher.info/markets/EGX/stocks/ISPH/calendar"
+  },
+  {
+   "t": "EFIH",
+   "type": "agm",
+   "date": "2027-01-20",
+   "ex": null,
+   "pay": null,
+   "amount": null,
+   "unit": null,
+   "note": "إجتماع جمعية عامة غير عادية , 15:00",
+   "src": "https://www.mubasher.info/markets/EGX/stocks/EFIH/calendar"
   },
   {
    "t": "ORWE",
