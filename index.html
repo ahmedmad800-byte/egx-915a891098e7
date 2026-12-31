@@ -1997,6 +1997,8 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const hard=[2,7,8,9,10,11,12].some(i=>g[i]===0),hardCnt=[2,7,8,9,10,11,12].filter(i=>g[i]===0).length;
   const D0=D>0;let FO;
   if(!D0)FO='بانتظار السعر';else if(r.AR==0)FO='بانتظار المستويات';else if(r.Q>0&&g[1]==0)FO='مراجعة خروج';else if(r.Q>0&&(EL==1||EM==1)&&EP==1)FO='جني جزئي';
+  /* قياس 31/12: حد مالي 50 كبوابة شراء في سلسلة القرار (كان معروض في entryConds بس مش مقروء) — مش منشور. */
+  else if(f&&f.ok&&isN(f.score)&&f.score<50)FO='لا تدخل — ممنوع: الدرجة المالية '+Math.round(f.score)+' أقل من الحد 50';
   else if(nFail==0&&nPend==0)FO=r.Q>0?'تعزيز مسموح':'دخول أولي مسموح';else if(r.Q>0&&g[6]===0&&nFail===1&&nPend===0)FO='تعزيز مسموح مع تنبيه';else if(nFail==0&&nPend>0)FO='بانتظار الإدخال';
   else if(hard&&hardCnt===1&&g[12]===0&&[2,4,5,6,7,8,9,11].every(i=>g[i]===1))FO='جاهز عند كفاية رأس المال — أول دفعة '+fmt(_SZ.t[0],0)+' ج.م أقل من الحد الأدنى '+fmt(P.minTrade,0)
   else if(hard){if(hardCnt==1&&g[10]===0&&r.CO<P.minTrade)FO='ينتظر كاشاً كافياً';else if(hardCnt==1&&g[10]===0)FO=r.Q>0?'حجم التعزيز المقترح أقل من الحد الأدنى':'حجم الشراء المقترح أقل من الحد الأدنى';else if(hardCnt==1&&g[11]===0)FO='انتظر ما بعد الحدث';else FO=r.Q>0?'احتفاظ — التعزيز ممنوع':'لا تدخل — ممنوع'}
