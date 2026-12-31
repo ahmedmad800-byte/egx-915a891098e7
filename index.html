@@ -269,6 +269,46 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 .d3tbl td{padding:6px 2px;border-bottom:1px dashed var(--line);font-size:12px}
 .d3tbl tr:last-child td{border-bottom:0}
 .d3tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* فني: توكنز المواصفة حرفيًا داخل بطاقات الفني فقط */
+#techTrend,#techChart,#techLv,#techTgt,#techRange,#techInd,#techVol2,#techRS,#techAnl{--bg-canvas:#F6F5F2;--bg-card:#FFFFFF;--bg-elevated:#EBE9E4;--border-subtle:#E1DED8;--text-primary:#14181F;--text-secondary:#525C6B;--brand-primary:#1F4A6F;--brand-on-primary:#FFFFFF;--brand-soft:rgba(31,74,111,.10);--accent-gold-ui:#9C7628;--accent-gold-text:#7A5912;--accent-gold-soft:#F5ECDA;--status-pos:#0B734E;--status-pos-soft:#DCF2E9;--status-warn:#98490B;--status-warn-soft:#F9EBE0;--status-neg:#B42D38;--status-neg-soft:#F8E3E5;--track:#E3E0DA;background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--text-primary)}
+html[data-theme=dark] #techTrend,html[data-theme=dark] #techChart,html[data-theme=dark] #techLv,html[data-theme=dark] #techTgt,html[data-theme=dark] #techRange,html[data-theme=dark] #techInd,html[data-theme=dark] #techVol2,html[data-theme=dark] #techRS,html[data-theme=dark] #techAnl{--bg-canvas:#101419;--bg-card:#181E25;--bg-elevated:#222A34;--border-subtle:#2A3440;--text-primary:#EEF1F5;--text-secondary:#95A1B0;--brand-primary:#6BA3D6;--brand-on-primary:#0B1218;--brand-soft:rgba(107,163,214,.16);--accent-gold-ui:#D9B86C;--accent-gold-text:#D9B86C;--accent-gold-soft:rgba(217,184,108,.16);--status-pos:#34C98E;--status-pos-soft:rgba(52,201,142,.15);--status-warn:#E8944A;--status-warn-soft:rgba(232,148,74,.15);--status-neg:#EE6F79;--status-neg-soft:rgba(238,111,121,.15);--track:#26303B}
+.tnum{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.tgrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tgrid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.tbox{background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:8px;text-align:center;min-width:0}
+.tbox .n{font-size:12px;color:var(--text-secondary)}.tbox .v{font-size:16px;font-weight:700}.tbox .d{font-size:12px}
+.tbox.warn{background:var(--status-warn-soft);color:var(--status-warn);border-color:var(--status-warn)}
+.tbox.stop{background:var(--bg-card);color:var(--status-neg);border:1px solid var(--status-neg)}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border-subtle)}
+.trow:last-child{border-bottom:0}
+.tbadge{border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--brand-soft);color:var(--brand-primary);white-space:nowrap}
+.tbadge.pos{background:var(--status-pos-soft);color:var(--status-pos)}.tbadge.neg{background:var(--status-neg-soft);color:var(--status-neg)}.tbadge.warn{background:var(--status-warn-soft);color:var(--status-warn)}
+.tbar{position:relative;height:10px;border-radius:99px;background:var(--track);margin:24px 0 6px}
+.tbar .fill{position:absolute;top:0;bottom:0;inset-inline-start:0;border-radius:99px;background:var(--brand-primary)}
+.tbar .avg{position:absolute;top:-3px;width:2px;height:16px;background:var(--text-primary)}
+.tbar .halo{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;transform:translate(50%,-50%);background:var(--bg-card);border:2px solid var(--brand-primary);box-shadow:0 0 0 8px rgba(31,74,111,.16)}
+html[data-theme=dark] .tbar .halo{box-shadow:0 0 0 8px rgba(107,163,214,.24)}
+.tbar .halopx{position:absolute;bottom:14px;transform:translateX(50%);font-size:12px;font-weight:700;white-space:nowrap}
+.tbar.rng{background:linear-gradient(to left,var(--status-neg),var(--status-warn),var(--status-pos))}
+.tbar.rsi{background:linear-gradient(to left,var(--status-pos) 0 30%,var(--track) 30% 70%,var(--status-neg) 70% 100%)}
+.tends{display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary)}
+.chtools2{display:flex;align-items:center;gap:8px}
+.chicon{width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-secondary);border-radius:8px;cursor:pointer}
+.chicon.on{background:var(--brand-primary);color:var(--brand-on-primary);border-color:var(--brand-primary)}
+#tf{display:flex;gap:4px;direction:ltr;margin:8px 0}
+#tf a{flex:1;text-align:center;padding:5px 0;border-radius:8px;background:var(--bg-elevated);color:var(--text-secondary);font-size:12px;text-decoration:none}
+#tf a.on{background:var(--brand-primary);color:var(--brand-on-primary);font-weight:800}
+#tf a.toff{opacity:.4}
+#chRead{font-size:12px;min-height:20px;direction:ltr;text-align:left;font-variant-numeric:tabular-nums;unicode-bidi:isolate;white-space:nowrap;overflow:hidden}
+.tpills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tpill{padding:5px 12px;border-radius:99px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-primary);font-size:12px;cursor:pointer}
+.tpill.lvhid{opacity:.45;text-decoration:line-through}
+#chFull{position:fixed;inset:0;z-index:2000;background:var(--bg-canvas,#F6F5F2);display:flex;flex-direction:column;padding:10px}
+#chFull #techChart{flex:1;min-height:0;overflow:auto;margin:0}
+.chfullbar{display:none;gap:6px;direction:ltr;margin-top:8px}
+#chFull .chfullbar{display:flex}
+.chfullbar button{flex:1;padding:7px 0;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-primary);border-radius:8px;font-size:14px;cursor:pointer}
+
 .tpills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tpill{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:12px;cursor:pointer}.tpill.lvhid{opacity:.45;text-decoration:line-through}
 .tint a.toff{opacity:.4}.d3grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .rngbar{position:relative;height:10px;border-radius:99px;background:linear-gradient(to left,var(--cneg),var(--am),var(--cpos));margin:22px 0 6px}
@@ -7483,108 +7523,328 @@ function d3AnlCard(tk){
    ولا تغيير في أي قاعدة قرار أو بوابة أو درجة. التبويبات زي الحي، محور الشارت 12px،
    لا شموع ساعة تاريخية (تسجيل 10 دقائق يبنيها)، القوة النسبية EGX100، الوقف خانته المستقلة،
    إجماع المحللين عدد ونطاق فقط، نبض القطاع عام من ملف السوق 217 اسمًا. */
+
+/* ===== محرك شارت الفني طبق المواصفة: محور سعر يمين 40px، حجم ثابت 38px،
+   بلا أهداف على المقياس، قراءة V/Avg وH/M/L/C، قرص يغير العدد لا الفاصل ===== */
+function techAgg(tk,lab){
+ const h=(S.hist[tk]||[]).filter(z=>z&&isN(z.c)&&z.c>0);
+ const daily=h.map(z=>({d:z.d,o:isN(z.o)?z.o:z.c,h:isN(z.h)?z.h:z.c,l:isN(z.l)?z.l:z.c,c:z.c,v:isN(z.v)?z.v:0}));
+ if(lab!=='1W'&&lab!=='1M')return daily;
+ const key=d=>{if(lab==='1M')return d.slice(0,7);const t=new Date(d+'T00:00:00Z');const day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day);return t.toISOString().slice(0,10)};
+ const out=[];let cur=null;
+ daily.forEach(z=>{const k=key(z.d);if(!cur||cur.k!==k){cur={k,d:z.d,o:z.o,h:z.h,l:z.l,c:z.c,v:z.v};out.push(cur)}else{cur.d=z.d;cur.h=Math.max(cur.h,z.h);cur.l=Math.min(cur.l,z.l);cur.c=z.c;cur.v+=z.v}});
+ return out;
+}
+function techState(tk){
+ if(!window.__techCh||window.__techCh.tk!==tk)window.__techCh={tk,mode:'cnd',lab:'1D',count:60,off:0,hist:[],redo:[]};
+ return window.__techCh;
+}
+function techChartSvg(tk){
+ const st=techState(tk),all=techAgg(tk,st.lab),price=px(tk);
+ const q=getRC()[tk]||{},lad=(q.plan&&q.plan.lad)||{S:[],R:[]};
+ const sup=lad.S[0]?lad.S[0].lv:null,sup2=lad.S[1]?lad.S[1].lv:null,res=lad.R[0]?lad.R[0].lv:null,res2=lad.R[1]?lad.R[1].lv:null;
+ let stop=null;try{const v=stopFor(tk).v;if(isN(v))stop=v}catch(e){} if(stop==null)stop=isN(q.TSe)?q.TSe:((q.plan&&isN(q.plan.stop))?q.plan.stop:null);
+ const cnt=Math.max(10,Math.min(st.count,all.length||10));
+ const end=Math.max(cnt,all.length-st.off),a=all.slice(Math.max(0,end-cnt),end);
+ const W=360,H=280,pl=4,pr=40,pt=10,xh=18,vh=38,pb=xh+vh;
+ const dark=document.documentElement.getAttribute('data-theme')==='dark';
+ const C=dark?{brand:'#6BA3D6',sec:'#95A1B0',pos:'#34C98E',neg:'#EE6F79',warn:'#E8944A',line:'#2A3440',card:'#181E25',halo:'rgba(107,163,214,.24)',core:'#EEF1F5'}
+             :{brand:'#1F4A6F',sec:'#525C6B',pos:'#0B734E',neg:'#B42D38',warn:'#98490B',line:'#E1DED8',card:'#FFFFFF',halo:'rgba(31,74,111,.16)',core:'#FFFFFF'};
+ const ema=(n)=>{const k=2/(n+1);let e=null;const m={};techAgg(tk,'1D').forEach(z=>{e=e==null?z.c:z.c*k+e*(1-k);m[z.d]=e});return a.map(z=>m[z.d]!=null?m[z.d]:null)};
+ const e50=ema(50),e200=ema(200);
+ const pool=[];a.forEach(z=>{pool.push(z.h,z.l)});e50.concat(e200).forEach(v=>{if(isN(v))pool.push(v)});
+ if(!lineHid(tk,'sr'))[sup,sup2,res,res2].forEach(v=>{if(isN(v))pool.push(v)});
+ if(!lineHid(tk,'stop')&&isN(stop))pool.push(stop);
+ if(isN(price))pool.push(price);
+ let mn=Math.min.apply(null,pool),mx=Math.max.apply(null,pool);const pad=((mx-mn)||1)*.06;mn-=pad;mx+=pad;
+ const y=v=>pt+(mx-v)/(mx-mn)*(H-pb-pt),bw=(W-pl-pr)/Math.max(1,a.length),X=i=>pl+bw*(i+.5);
+ const F=v=>fmt(v,v<5?2:1);let g='';
+ for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;
+  g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+C.line+'"/>'
+    +'<text x="'+(W-pr+3)+'" y="'+(y(v)+4)+'" font-size="12" fill="'+C.sec+'">'+F(v)+'</text>'}
+ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const xd=d=>{const p=d.split('-');return (+p[2])+' '+MON[+p[1]-1]};
+ [0,Math.floor((a.length-1)/2),a.length-1].filter((v,i,z)=>z.indexOf(v)===i&&a[v]).forEach(i=>{
+  g+='<text x="'+X(i)+'" y="'+(H-4)+'" font-size="12" text-anchor="'+(i===0?'start':i===a.length-1?'end':'middle')+'" fill="'+C.sec+'">'+xd(a[i].d)+'</text>'});
+ const poly=(arr,col,dash)=>{const pts=arr.map((v,i)=>isN(v)?X(i)+','+y(v):null).filter(Boolean);
+  return pts.length>1?'<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="1" stroke-dasharray="'+dash+'"/>':''};
+ if(!lineHid(tk,'ema')){g+=poly(e50,C.sec,'1 3');g+=poly(e200,C.sec,'7 2 1 2')}
+ const lvl=(v,col,dash)=>isN(v)?'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+col+'" stroke-dasharray="'+dash+'"/>':'';
+ if(!lineHid(tk,'sr')){g+=lvl(res,C.warn,'5 3')+lvl(res2,C.warn,'5 3')+lvl(sup,C.sec,'12 4')+lvl(sup2,C.sec,'12 4')}
+ if(!lineHid(tk,'stop'))g+=lvl(stop,C.neg,'5 3');
+ if(st.mode==='line'){
+  g+='<polyline points="'+a.map((z,i)=>X(i)+','+y(z.c)).join(' ')+'" fill="none" stroke="'+C.brand+'" stroke-width="2" stroke-linejoin="round"/>';
+ }else{
+  a.forEach((z,i)=>{const up=z.c>=z.o,c=up?C.pos:C.neg,cx=X(i);
+   g+='<line x1="'+cx+'" x2="'+cx+'" y1="'+y(z.h)+'" y2="'+y(z.l)+'" stroke="'+c+'"/>'
+     +'<rect x="'+(cx-Math.max(1,bw*.35))+'" y="'+y(Math.max(z.o,z.c))+'" width="'+Math.max(1,bw*.7)+'" height="'+Math.max(1,Math.abs(y(z.o)-y(z.c)))+'" fill="'+c+'"/>'});
+ }
+ if(!lineHid(tk,'vol')){
+  const gmax=Math.max.apply(null,all.map(z=>z.v).concat([1]));
+  const vavg=a.length?a.reduce((t,z)=>t+z.v,0)/a.length:0;
+  const vy=H-xh;
+  g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(vy-vh)+'" y2="'+(vy-vh)+'" stroke="'+C.line+'" stroke-dasharray="3 3"/>';
+  a.forEach((z,i)=>{const bh=z.v/gmax*(vh-2);
+   g+='<rect x="'+(pl+bw*i+bw*.15)+'" y="'+(vy-bh)+'" width="'+Math.max(1,bw*.7)+'" height="'+bh+'" fill="'+(z.c>=z.o?C.pos:C.neg)+'" fill-opacity=".45"/>'});
+  if(vavg>0)g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(vy-vavg/gmax*(vh-2))+'" y2="'+(vy-vavg/gmax*(vh-2))+'" stroke="'+C.sec+'" stroke-dasharray="2 3" stroke-opacity=".7"/>';
+ }
+ if(isN(price)){
+  g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(price)+'" y2="'+y(price)+'" stroke="'+C.brand+'" stroke-dasharray="2 3"/>'
+    +'<rect x="'+(W-pr+1)+'" y="'+(y(price)-7)+'" width="38" height="14" fill="'+C.brand+'"/>'
+    +'<text x="'+(W-pr+3)+'" y="'+(y(price)+4)+'" font-size="12" fill="'+(dark?'#0B1218':'#FFFFFF')+'">'+F(price)+'</text>';
+  const li=a.length-1;
+  if(li>=0)g+='<circle cx="'+X(li)+'" cy="'+y(a[li].c)+'" r="8" fill="'+C.halo+'"/><circle cx="'+X(li)+'" cy="'+y(a[li].c)+'" r="4" fill="'+C.core+'" stroke="'+C.brand+'" stroke-width="2"/>';
+ }
+ g+='<g id="chCross" visibility="hidden"><line id="chCx" y1="'+pt+'" y2="'+(H-xh)+'" stroke="'+C.sec+'" stroke-dasharray="3 3"/>'
+   +'<line id="chCy" x1="'+pl+'" x2="'+(W-pr)+'" stroke="'+C.sec+'" stroke-dasharray="3 3"/>'
+   +'<rect id="chYBox" x="'+(W-pr+1)+'" width="38" height="14" fill="none" stroke="'+C.warn+'"/>'
+   +'<text id="chYTxt" x="'+(W-pr+3)+'" font-size="12" fill="'+C.sec+'"></text>'
+   +'<rect id="chXBox" y="'+(H-xh)+'" width="52" height="16" fill="none" stroke="'+C.warn+'"/>'
+   +'<text id="chXTxt" y="'+(H-4)+'" font-size="12" fill="'+C.sec+'"></text></g>';
+ return '<svg id="ch" data-pl="'+pl+'" data-pr="'+pr+'" data-pt="'+pt+'" data-pb="'+pb+'" data-mn="'+mn+'" data-mx="'+mx+'" viewBox="0 0 '+W+' '+H+'" width="100%" style="direction:ltr;touch-action:none">'+g+'</svg>';
+}
+function techReadout(tk,i){
+ const st=techState(tk),all=techAgg(tk,st.lab);
+ const cnt=Math.max(10,Math.min(st.count,all.length||10));
+ const end=Math.max(cnt,all.length-st.off),a=all.slice(Math.max(0,end-cnt),end);
+ const avg20=(()=>{const w=all.slice(-20);return w.length?w.reduce((t,z)=>t+z.v,0)/w.length:0})();
+ const vm=v=>v>=1e6?fmt(v/1e6,2)+'M':v>=1e3?fmt(v/1e3,1)+'K':fmt(v,0);
+ const vcol=v=>{if(!avg20)return 'var(--text-secondary)';const r=v/avg20;return r>=1.12?'var(--status-pos)':r>=.78?'var(--status-warn)':'var(--status-neg)'};
+ const el=document.getElementById('chRead');if(!el||!a.length)return;
+ if(i==null){const z=a[a.length-1];
+  el.innerHTML='<span style="color:'+vcol(z.v)+'">V: '+vm(z.v)+'</span> · Avg: '+vm(avg20);
+ }else{const z=a[Math.max(0,Math.min(a.length-1,i))],m=(z.h+z.l)/2;
+  el.innerHTML=z.d+' | H '+fmt(z.h)+' | M '+fmt(m)+' | L '+fmt(z.l)+' | C '+fmt(z.c)
+   +' · <span style="color:'+vcol(z.v)+'">V: '+vm(z.v)+'</span> · Avg: '+vm(avg20);
+ }
+ const cs=document.getElementById('chSum');
+ if(cs)cs.textContent=st.lab+' · '+a.length+' شمعة';
+}
+function techWire(tk){
+ const st=techState(tk);
+ const draw=()=>{const w=document.getElementById('chw');if(w)w.innerHTML=techChartSvg(tk);techReadout(tk,null);bind()};
+ const push=()=>{st.hist.push({count:st.count,off:st.off,lab:st.lab});if(st.hist.length>30)st.hist.shift();st.redo=[]};
+ function bind(){
+  const svg=document.getElementById('ch');if(!svg)return;
+  const all=techAgg(tk,st.lab);
+  const cnt=Math.max(10,Math.min(st.count,all.length||10));
+  const end=Math.max(cnt,all.length-st.off),a=all.slice(Math.max(0,end-cnt),end);
+  const W=360,pl=4,pr=40,bw=(W-pl-pr)/Math.max(1,a.length);
+  const mn=+svg.getAttribute('data-mn'),mx=+svg.getAttribute('data-mx'),pt=10,pb=56,H=280;
+  const y=v=>pt+(mx-v)/(mx-mn)*(H-pb-pt);
+  const pts=new Map();let dragX=null,pinchD=null;
+  const pos=e=>{const r=svg.getBoundingClientRect();
+   return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H,px:e.clientX}};
+  const show=e=>{const p=pos(e),i=Math.max(0,Math.min(a.length-1,Math.floor((p.x-pl)/bw))),z=a[i];if(!z)return;
+   const zones=[z.h,(z.h+z.l)/2,z.l];let best=zones[0];
+   zones.forEach(v=>{if(Math.abs(y(v)-p.y)<Math.abs(y(best)-p.y))best=v});
+   const g=document.getElementById('chCross');if(!g)return;
+   g.setAttribute('visibility','visible');
+   const cx=pl+bw*(i+.5);
+   const set=(id,at)=>{const el=document.getElementById(id);if(el)Object.keys(at).forEach(k=>el.setAttribute(k,at[k]))};
+   set('chCx',{x1:cx,x2:cx});set('chCy',{y1:y(best),y2:y(best)});
+   set('chYBox',{y:y(best)-7});set('chYTxt',{y:y(best)+4});
+   document.getElementById('chYTxt').textContent=fmt(best,best<5?2:1);
+   set('chXBox',{x:Math.max(pl,Math.min(W-pr-52,cx-26))});
+   set('chXTxt',{x:Math.max(pl+2,Math.min(W-pr-50,cx-24))});
+   document.getElementById('chXTxt').textContent=z.d.slice(5);
+   techReadout(tk,i)};
+  svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,pos(e));dragX=e.clientX;
+   if(pts.size===2){const v=[...pts.values()];pinchD=Math.hypot(v[0].px-v[1].px,0)}
+   else show(e)});
+  svg.addEventListener('pointermove',e=>{
+   if(!pts.has(e.pointerId)){show(e);return}
+   pts.set(e.pointerId,pos(e));
+   if(pts.size===2&&pinchD){const v=[...pts.values()],d=Math.abs(v[0].px-v[1].px);
+    if(d>10){const nc=Math.max(10,Math.min(452,Math.round(st.count*pinchD/d)));
+     if(nc!==st.count){st.count=nc;pinchD=d;draw()}}return}
+   if(dragX!=null&&Math.abs(e.clientX-dragX)>18){
+    const step=Math.round((e.clientX-dragX)/18);
+    st.off=Math.max(0,Math.min(Math.max(0,all.length-10),st.off+step));
+    dragX=e.clientX;draw();return}
+   show(e)});
+  const up=e=>{pts.delete(e.pointerId);if(!pts.size){dragX=null;pinchD=null}};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ }
+ window.__drawCh=draw;
+ document.querySelectorAll('#chmode .chicon').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#chmode .chicon').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');st.mode=b.dataset.m;draw()});
+ document.querySelectorAll('#tf a').forEach(x=>x.onclick=()=>{
+  if(x.dataset.lab==='1H')return;push();st.lab=x.dataset.lab;st.off=0;
+  st.count=x.dataset.lab==='1W'?52:x.dataset.lab==='1M'?36:60;
+  document.querySelectorAll('#tf a').forEach(y=>y.classList.remove('on'));x.classList.add('on');draw()});
+ document.querySelectorAll('#techChart [data-line]').forEach(el=>el.onclick=()=>{
+  const hid=lineTgl(tk,el.dataset.line);el.classList.toggle('lvhid',hid);
+  el.setAttribute('aria-pressed',hid?'true':'false');draw()});
+ document.querySelectorAll('.chfullbar button').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k;
+  if(k==='left'||k==='right'){push();st.off=Math.max(0,st.off+(k==='left'?10:-10))}
+  else if(k==='last'){push();st.off=0}
+  else if(k==='zin'){push();st.count=Math.max(10,Math.round(st.count*.8))}
+  else if(k==='zout'){push();st.count=Math.min(452,Math.round(st.count*1.25))}
+  else if(k==='undo'&&st.hist.length){st.redo.push({count:st.count,off:st.off,lab:st.lab});Object.assign(st,st.hist.pop())}
+  else if(k==='redo'&&st.redo.length){st.hist.push({count:st.count,off:st.off,lab:st.lab});Object.assign(st,st.redo.pop())}
+  draw()});
+ const ex=document.getElementById('chExpand');
+ if(ex)ex.onclick=()=>{const card=document.getElementById('techChart');
+  if(!card||document.getElementById('chFull'))return;
+  const ov=document.createElement('div');ov.id='chFull';
+  ov.setAttribute('role','dialog');ov.setAttribute('aria-label','الشارت بملء الصفحة');
+  const close=document.createElement('button');close.type='button';close.textContent='إغلاق ✕';
+  const holder=document.createElement('div');holder.id='chHolder';
+  card.parentNode.insertBefore(holder,card);ov.appendChild(close);ov.appendChild(card);
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const shut=()=>{holder.parentNode.insertBefore(card,holder);holder.remove();ov.remove();
+   document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});draw()};
+  close.onclick=shut;
+  if(ov.requestFullscreen)ov.requestFullscreen().catch(()=>{});
+  draw()};
+ bind();techReadout(tk,null);
+}
+
 function d3Tech(head,tk){
- const s=ST[tk],price=px(tk),x=getRC()[tk]||{},pl=x.plan||{},o=S.ohlc[tk];
+ const s=ST[tk],price=px(tk),x=getRC()[tk]||{},pl=x.plan||{};
  const lad=pl.lad||{S:[],R:[]};
  const hist=(S.hist[tk]||[]).filter(z=>z&&isN(z.c)&&z.c>0);
  const last=hist[hist.length-1]||null,prev=hist[hist.length-2]||null;
- const stop=(()=>{try{const v=stopFor(tk).v;if(isN(v))return v}catch(e){}return isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null)})();
- const emaLast=k=>{const m=igEmaSeries(tk,k),ds=Object.keys(m).sort();return ds.length&&isN(m[ds[ds.length-1]])?m[ds[ds.length-1]]:null};
+ let stop=null;try{const v=stopFor(tk).v;if(isN(v))stop=v}catch(e){}
+ if(stop==null)stop=isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null);
+ const emaLast=n=>{const k=2/(n+1);let e=null;hist.forEach(z=>{e=e==null?z.c:z.c*k+e*(1-k)});return hist.length>=n?e:null};
  const e20=emaLast(20),e50=(s.tc&&isN(s.tc.e2))?s.tc.e2:emaLast(50),e200=(s.tc&&s.tc.e3ok&&isN(s.tc.e3))?s.tc.e3:emaLast(200);
- const dirOf=v=>v==null?['غير متاح','var(--dmut)']:(price>v?['صاعد ▲','var(--cpos)']:price<v?['هابط ▼','var(--cneg)']:['محايد','var(--dmut)']);
+ /* أ) تصنيف الاتجاه الفني */
  const dirs=[['قصير المدى','EMA20',e20],['متوسط المدى','EMA50',e50],['طويل المدى','EMA200',e200]];
  const upN=dirs.filter(d=>d[2]!=null&&price>d[2]).length,dnN=dirs.filter(d=>d[2]!=null&&price<d[2]).length;
- const gen=upN===3?'اتجاه عام صاعد':dnN===3?'اتجاه عام هابط':(upN>dnN?'اتجاه عام يميل للصعود':dnN>upN?'اتجاه عام يميل للهبوط':'اتجاه عام محايد');
- const genCol=upN>dnN?'var(--cpos)':dnN>upN?'var(--cneg)':'var(--dmut)';
- const trendCard=`<div class="card d3" id="techTrend" style="margin-top:12px"><div class="h"><span>${L('تصنيف الاتجاه')}</span><span class="d2c" style="color:${genCol}">${L(gen)}</span></div>
- <div class="d3dirs">${dirs.map(([n,lab,v])=>{const d=dirOf(v);return `<div class="d3dir"><div class="n">${L(n)} · <bdi dir="ltr">${lab}</bdi></div><div class="v" style="color:${d[1]}">${L(d[0])}</div><div class="mut" style="font-size:12px">${v!=null?L(fmt(v))+' · '+L(pct((price/v-1)*100,1)):L('تاريخ غير كافٍ')}</div></div>`}).join('')}</div></div>`;
- const pill=(k,lab)=>`<button type="button" class="tpill${lineHid(tk,k)?' lvhid':''}" data-line="${k}" data-tk="${tk}" aria-pressed="${lineHid(tk,k)?'true':'false'}">${L(lab)}</button>`;
- const chartCard=`<div class="card d3" id="techChart"><div class="h chh"><span>${L('الشارت')} <span class="mut" style="font-size:12px" id="chSum">${L('1D · 21 شمعة')}</span></span><span class="pills chmode" id="chmode"><a href="javascript:void(0)" data-m="cnd">${L('شموع')}</a><a href="javascript:void(0)" data-m="line" class="on">${L('خط')}</a></span></div>
- <div class="chtools"><button type="button" id="chExpand" class="chexp" aria-label="تكبير الشارت لملء الصفحة"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button></div>
- <div class="pills tint" style="margin:0 0 8px;direction:ltr" id="tf">${[['1H',0],['1D',21],['1W',5],['1M',21],['3M',63],['6M',126],['1Y',250],['2Y',452]].map(([t,n],i)=>n?`<a href="javascript:void(0)" data-n="${n}" data-lab="${t}" class="${t==='1D'?'on':''}">${t}</a>`:`<a href="javascript:void(0)" data-n="0" data-lab="${t}" class="toff" title="لا شموع ساعة تاريخية — تسجيل 10 دقائق يبنيها من اليوم">${t}</a>`).join('')}</div>
- <div id="chw">${chartIg(tk,21)}</div>
- <div class="tpills">${pill('s1','دعم/مقاومة')}${pill('stop','وقف الخسارة')}${pill('ema50','EMA50/200')}${pill('vol','الحجم')}</div>
- <div class="mut" style="font-size:12px;margin-top:6px">${L('شموع الساعة غير متاحة تاريخيًا — تسجيل تجميع 10 دقائق بدأ ويبنيها. الهدف البعيد لا يدخل مقياس الشارت.')}</div></div>`;
- const lvBox=(n,z,cls,k)=>{const v=z&&isN(z.lv)?z.lv:(isN(z)?z:null);
-  if(v==null)return `<div class="d3lvb ${cls}"><div class="n">${L(n)}</div><div class="v">—</div><div class="d">${L('غير متاح')}</div></div>`;
-  const d=(v/price-1)*100;
-  return `<button type="button" class="d3lvb ${cls}${lineHid(tk,k)?' lvhid':''}" data-line="${k}" data-tk="${tk}" aria-pressed="${lineHid(tk,k)?'true':'false'}"><div class="n">${L(n)}</div><div class="v">${L(fmt(v))}</div><div class="d">${L(pct(d,1))}</div></button>`};
- const lvCard=`<div class="card d3" id="techLv"><div class="h"><span>${L('الدعم والمقاومة والوقف')}</span>${infoBtn('d3lv_'+tk,'المستويات من سلم التطبيق، والوقف محسوب في خانته المستقلة حتى لو ساوى دعمًا، ولا يُدمج ولا يُخترع مختلفًا. الوقف تنبيه ومراجعة، لا بيع تلقائي.','الدعم والمقاومة والوقف')}</div>
- <div class="d3lv">${lvBox('مقاومة 1',lad.R[0],'r','r1')}${lvBox('مقاومة 2',lad.R[1],'r','r2')}</div>
- <div class="d3lv" style="margin-top:8px">${lvBox('دعم 1',lad.S[0],'s','s1')}${lvBox('دعم 2',lad.S[1],'s','s2')}${lvBox('وقف الخسارة',stop,'s','stop')}</div></div>`;
+ const gen=upN===3?'اتجاه عام صاعد':dnN===3?'اتجاه عام هابط':'اتجاه عام عرضي';
+ const genCls=upN===3?'pos':dnN===3?'neg':'warn';
+ const trendCard=`<div class="card d3" id="techTrend" style="margin-top:12px"><div class="h"><span>${L('تصنيف الاتجاه الفني')}</span><span class="tbadge ${genCls}">${L(gen)}</span></div>
+ <div class="tgrid3">${dirs.map(([n,lab,v])=>{
+  const near=v!=null&&Math.abs(price/v-1)<.01;
+  const w=v==null?'غير متاح':near&&lab==='EMA200'?'قرب':price>v?'فوق':'تحت';
+  const col=v==null?'var(--text-secondary)':price>v?'var(--status-pos)':'var(--status-neg)';
+  return `<div class="tbox"><div class="n">${L(n)}</div><div class="v" style="color:${col};font-size:14px">${L(w)} <bdi dir="ltr">${lab}</bdi></div><div class="d tnum">${v!=null?fmt(v):'—'}</div></div>`}).join('')}</div></div>`;
+ /* ب) الشارت */
+ const pill=(k,lab)=>`<button type="button" class="tpill${lineHid(tk,k)?' lvhid':''}" data-line="${k}" aria-pressed="${lineHid(tk,k)?'true':'false'}">${L(lab)}</button>`;
+ const chartCard=`<div class="card d3" id="techChart">
+ <div class="chtools2">
+  <span id="chmode" style="display:flex;gap:6px">
+   <button type="button" class="chicon on" data-m="cnd" aria-label="شموع يابانية"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v18M17 3v18"/><rect x="4" y="7" width="6" height="7" fill="currentColor"/><rect x="14" y="10" width="6" height="7"/></svg></button>
+   <button type="button" class="chicon" data-m="line" aria-label="رسم خطي"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 3 8-8"/></svg></button>
+  </span>
+  <span class="mut tnum" id="chSum" style="flex:1">1D · 60 شمعة</span>
+  <button type="button" id="chExpand" class="chicon" style="width:auto;padding:0 10px" aria-label="تكبير الشارت">⛶ ${L('تكبير')}</button>
+ </div>
+ <div id="tf">${['1H','1D','1W','1M','3M','6M','1Y','2Y'].map(t=>t==='1H'
+   ?`<a href="javascript:void(0)" data-lab="1H" class="toff" title="لا شموع ساعة تاريخية — تسجيل 10 دقائق يبنيها">1H</a>`
+   :`<a href="javascript:void(0)" data-lab="${t}" class="${t==='1D'?'on':''}">${t}</a>`).join('')}</div>
+ <div id="chRead"></div>
+ <div id="chw">${techChartSvg(tk)}</div>
+ <div class="tpills">${pill('sr','دعم / مقاومة')}${pill('stop','وقف الخسارة')}${pill('ema','EMA50 / 200')}${pill('vol','الحجم')}</div>
+ <div class="chfullbar"><button data-k="left" aria-label="تحريك">◀</button><button data-k="right" aria-label="تحريك">▶</button><button data-k="last" aria-label="عودة لآخر شمعة">⇥</button><button data-k="zin" aria-label="تكبير">+</button><button data-k="zout" aria-label="تصغير">−</button><button data-k="undo" aria-label="تراجع">↶</button><button data-k="redo" aria-label="إعادة">↷</button></div>
+ <div class="mut" style="font-size:12px;margin-top:6px">${L('شموع الساعة غير متاحة تاريخيًا — تسجيل تجميع 10 دقائق يبنيها من اليوم.')}</div></div>`;
+ /* ج) الدعم والمقاومة والوقف */
+ const lvBox=(n,z,cls)=>{const v=z&&isN(z.lv)?z.lv:(isN(z)?z:null);
+  if(v==null)return `<div class="tbox ${cls}"><div class="n">${L(n)}</div><div class="v">—</div><div class="d">${L('غير متاح')}</div></div>`;
+  return `<div class="tbox ${cls}"><div class="n">${L(n)}</div><div class="v tnum">${fmt(v)}</div><div class="d tnum">${pct((v/price-1)*100,1)}</div></div>`};
+ const lvCard=`<div class="card d3" id="techLv">
+ <div class="tgrid2">${lvBox('مقاومة 1',lad.R[0],'warn')}${lvBox('مقاومة 2',lad.R[1],'warn')}</div>
+ <div class="tgrid3" style="margin-top:8px">${lvBox('دعم 1',lad.S[0],'')}${lvBox('دعم 2',lad.S[1],'')}${lvBox('وقف الخسارة',stop,'stop')}</div></div>`;
+ /* د) الأهداف الفنية ووقف الخسارة */
  const t1=isN(pl.res)?pl.res:(lad.R[0]?lad.R[0].lv:null);
  const t2=(lad.R[1]&&isN(lad.R[1].lv))?lad.R[1].lv:null;
  const rr=(t1!=null&&stop!=null&&price>stop)?(t1-price)/(price-stop):null;
- const dur=v=>{if(v==null||!(s.atr>0))return null;const dist=Math.abs(v/price-1),ses=Math.pow(dist/(s.atr/100*0.9),2);return isFinite(ses)?Math.max(1,Math.round(ses)):null};
- const tgtBox=(n,v)=>v==null?`<div class="d3cell"><div class="n">${L(n)}</div><div class="v">—</div><div class="s mut">${L('غير متاح')}</div></div>`
-  :`<div class="d3cell"><div class="n">${L(n)}</div><div class="v">${L(fmt(v))} <span style="color:var(--cpos);font-size:12px">${L(pct((v/price-1)*100,1))}</span></div><div class="s mut">${dur(v)!=null?L('مدة متوقعة نحو '+dur(v)+' جلسة من التذبذب'):L('المدة غير متاحة')}</div></div>`;
- const tgtCard=`<div class="card d3" id="techTgt"><div class="h"><span>${L('الأهداف الفنية والوقف')}</span>${rr!=null?`<span class="d2c" style="color:${rr>=2?'var(--cpos)':'var(--cneg)'}">${L('عائد/مخاطرة '+fmt(rr,2))}</span>`:''}</div>
- <div class="d3grid2">${tgtBox('هدف 1',t1)}${tgtBox('هدف 2',t2)}</div>
- <div class="d3grid2" style="margin-top:8px"><div class="d3cell"><div class="n">${L('وقف الخسارة')}</div><div class="v">${stop!=null?L(fmt(stop))+' <span style="color:var(--cneg);font-size:12px">'+L(pct((stop/price-1)*100,1))+'</span>':'—'}</div><div class="s mut">${L('إغلاق تحته تنبيه ومراجعة، لا بيع تلقائي')}</div></div>
- <div class="d3cell"><div class="n">${L('السعر')}</div><div class="v">${L(fmt(price))}</div><div class="s mut">${last?L('آخر جلسة '+DMY(last.d)):''}</div></div></div></div>`;
- const cd=candles(tk,250),cl=cd.map(z=>z.c);
+ const dur=v=>{if(v==null||!(s.atr>0))return null;const ses=Math.pow(Math.abs(v/price-1)/(s.atr/100*.9),2);return isFinite(ses)?Math.max(1,Math.round(ses)):null};
+ const tgtRow=(n,v)=>`<div class="trow"><span>${L(n)}<span class="mut" style="display:block;font-size:12px">${v!=null&&dur(v)!=null?L('مدة تقديرية (حسب ATR) نحو '+dur(v)+' جلسة'):L('المدة غير متاحة')}</span></span><b class="tnum">${v!=null?fmt(v)+' <span style="color:var(--status-pos)">'+pct((v/price-1)*100,1)+'</span>':'— '+L('غير متاح')}</b></div>`;
+ const tgtCard=`<div class="card d3" id="techTgt"><div class="h"><span>${L('الأهداف الفنية ووقف الخسارة')}</span>${rr!=null?`<span class="tbadge ${rr>=2?'pos':'neg'}"><bdi dir="ltr">R:R ${fmt(rr,2)}</bdi></span>`:''}</div>
+ ${tgtRow('هدف أول (فني)',t1)}${tgtRow('هدف ثانٍ (فني)',t2)}
+ <div class="trow"><span>${L('وقف الخسارة (إغلاق)')}</span><b class="tnum" style="color:var(--status-neg)">${stop!=null?fmt(stop)+' '+pct((stop/price-1)*100,1):'—'}</b></div></div>`;
+ /* هـ) نطاق 52 أسبوع + المدى اليومي + OHLC */
+ const cd=candles(tk,250);
  const r52=cd.length?{hi:Math.max.apply(null,cd.map(z=>z.h)),lo:Math.min.apply(null,cd.map(z=>z.l)),n:cd.length}:null;
- const rngBar=(lab,lo,hi)=>{if(lo==null||hi==null||!(hi>lo))return `<div class="mut">${L(lab+': غير متاح')}</div>`;
+ const rngBar=(lab,lo,hi,badge)=>{if(lo==null||hi==null||!(hi>lo))return `<div class="mut">${L(lab+': غير متاح')}</div>`;
   const pos=Math.max(0,Math.min(100,(price-lo)/(hi-lo)*100));
-  return `<div class="d3ph"><span>${L(lab)}</span><b>${L(fmt(pos,0)+'%')}</b></div>
-  <div class="rngbar"><i style="inset-inline-start:calc(${pos.toFixed(1)}% - 7px)"></i><b class="rngpx" style="inset-inline-start:calc(${pos.toFixed(1)}% - 24px)">${L(fmt(price))}</b></div>
-  <div class="d3ph mut" style="font-size:12px"><span>${L('الأدنى '+fmt(lo))}</span><span>${L('الأعلى '+fmt(hi))}</span></div>`};
- const ohlc=last?[['فتح',last.o],['أعلى',last.h],['أدنى',last.l],['إغلاق',last.c]]:[];
- const rangeCard=`<div class="card d3" id="techRange"><div class="h"><span>${L('نطاق السعر')}</span>${r52?`<span class="mut" style="font-size:12px">${L('آخر '+r52.n+' جلسة')}</span>`:''}</div>
- ${r52?rngBar('نطاق 52 أسبوع',r52.lo,r52.hi):''}
- ${last&&isN(last.h)&&isN(last.l)?rngBar('مدى اليوم',last.l,last.h):''}
- ${ohlc.length?`<div class="d3grid4">${ohlc.map(([n,v])=>`<div class="d3cell"><div class="n">${L(n)}</div><div class="v">${isN(v)?L(fmt(v)):'—'}</div></div>`).join('')}</div>`:''}</div>`;
+  return `<div class="trow" style="border:0;padding-bottom:0"><span>${L(lab)}</span>${badge?`<span class="tbadge">${L('عند '+fmt(pos,0)+'% من المدى')}</span>`:''}</div>
+  <div class="tbar rng"><span class="halopx tnum" style="inset-inline-start:${pos.toFixed(1)}%">${fmt(price)}</span><span class="halo" style="inset-inline-start:${pos.toFixed(1)}%"></span></div>
+  <div class="tends"><span class="tnum">${fmt(lo)}</span><span class="tnum">${fmt(hi)}</span></div>`};
+ const rangeCard=`<div class="card d3" id="techRange">
+ ${r52?rngBar('نطاق 52 أسبوع',r52.lo,r52.hi,true):''}
+ ${last&&isN(last.h)&&isN(last.l)?rngBar('المدى اليومي',last.l,last.h,false):''}
+ <div class="tgrid2" style="grid-template-columns:repeat(4,1fr);margin-top:8px">
+ ${[['فتح',last?last.o:null],['أعلى',last?last.h:null],['أدنى',last?last.l:null],['إغلاق سابق',prev?prev.c:null]]
+   .map(([n,v])=>`<div class="tbox"><div class="n">${L(n)}</div><div class="v tnum" style="font-size:14px">${isN(v)?fmt(v):'—'}</div></div>`).join('')}
+ </div></div>`;
+ /* و) مؤشرات الزخم والمتوسطات */
+ const cl=cd.map(z=>z.c);
  const emaArr=(arr,n)=>{if(!arr.length)return[];const k=2/(n+1),out=[arr[0]];for(let i=1;i<arr.length;i++)out.push(arr[i]*k+out[i-1]*(1-k));return out};
  const macd=(()=>{if(cl.length<35)return null;const e12=emaArr(cl,12),e26=emaArr(cl,26),d=e12.map((v,i)=>v-e26[i]),sig=emaArr(d,9),i=d.length-1;return{v:d[i]-sig[i],above:d[i]>=sig[i]}})();
- const obvDir=(()=>{const h=hist.slice(-21);if(h.length<10||h.some(z=>!isN(z.v)))return null;let sum=0;for(let i=1;i<h.length;i++)sum+=(h[i].c>h[i-1].c?1:h[i].c<h[i-1].c?-1:0)*h[i].v;return sum>0?'صاعد ▲':sum<0?'هابط ▼':'محايد'})();
- const cross=(e50!=null&&e200!=null)?(e50>e200?'EMA50 فوق EMA200 ▲':'EMA50 تحت EMA200 ▼'):null;
+ const obv=(()=>{const h=hist.slice(-21);if(h.length<10||h.some(z=>!isN(z.v)))return null;let sum=0;for(let i=1;i<h.length;i++)sum+=(h[i].c>h[i-1].c?1:h[i].c<h[i-1].c?-1:0)*h[i].v;return sum>0?'▲ تجميع':sum<0?'▼ تصريف':'محايد'})();
  const rsi=isN(s.rsi)?s.rsi:null;
- const indCard=`<div class="card d3" id="techInd"><div class="h"><span>${L('المؤشرات')}</span>${infoBtn('d3ind_'+tk,'مؤشرات عرض من محرك السهم وسلسلته المعدلة، لا تدخل درجة ولا قرارًا هنا. اتجاه الحجم التراكمي يعرض اتجاهًا فقط لا رقمًا خامًا.','المؤشرات')}</div>
- ${rsi!=null?`<div class="d3ph"><span><bdi dir="ltr">RSI(14)</bdi></span><b>${L(Math.round(rsi))} · ${L(rsi>70?'تشبع شراء':rsi<30?'تشبع بيع':'محايد')}</b></div>
- <div class="rsibar"><i style="inset-inline-start:calc(${Math.max(0,Math.min(100,rsi)).toFixed(1)}% - 7px)"></i></div>
- <div class="d3ph mut" style="font-size:12px"><span>${L('تشبع بيع أقل من 30')}</span><span>${L('تشبع شراء فوق 70')}</span></div>`:`<div class="mut">${L('مؤشر القوة النسبية غير متاح')}</div>`}
- <div class="d3grid2" style="margin-top:8px">
-  <div class="d3cell"><div class="n"><bdi dir="ltr">EMA50 / EMA200</bdi></div><div class="v" style="font-size:14px">${cross?L(cross):'—'}</div><div class="s mut">${e50!=null&&e200!=null?L(fmt(e50)+' / '+fmt(e200)):L('تاريخ غير كافٍ')}</div></div>
-  <div class="d3cell"><div class="n"><bdi dir="ltr">MACD(12,26,9)</bdi></div><div class="v">${macd?L(fmt(macd.v,2)):'—'}</div><div class="s" style="color:${macd?(macd.above?'var(--cpos)':'var(--cneg)'):'var(--dmut)'}">${macd?L(macd.above?'فوق الإشارة ▲':'تحت الإشارة ▼'):L('غير متاح')}</div></div>
-  <div class="d3cell"><div class="n">${L('اتجاه الحجم التراكمي')}</div><div class="v" style="font-size:14px">${obvDir?L(obvDir):'—'}</div><div class="s mut">${L('آخر 20 جلسة، اتجاه فقط')}</div></div>
-  <div class="d3cell"><div class="n"><bdi dir="ltr">EMA20</bdi></div><div class="v">${e20!=null?L(fmt(e20)):'—'}</div><div class="s mut">${e20!=null?L(price>e20?'السعر فوقه':'السعر تحته'):L('غير متاح')}</div></div>
+ const emaCell=(lab,v,sub)=>`<div class="tbox"><div class="n"><bdi dir="ltr">${lab}</bdi></div><div class="v tnum">${v!=null?fmt(v):'—'}</div><div class="d">${sub}</div></div>`;
+ const indCard=`<div class="card d3" id="techInd"><div class="h"><span>${L('مؤشرات الزخم والمتوسطات')}</span></div>
+ ${rsi!=null?`<div class="trow" style="border:0;padding-bottom:0"><span><bdi dir="ltr">RSI (14)</bdi></span><span class="tbadge ${rsi>70?'neg':rsi<30?'pos':'warn'}">${L(rsi>70?'تشبع شرائي':rsi<30?'تشبع بيعي':'حيادي')} <span class="tnum">${Math.round(rsi)}</span></span></div>
+ <div class="tbar rsi" style="margin-top:14px"><span class="halo" style="inset-inline-start:${Math.max(0,Math.min(100,rsi)).toFixed(1)}%"></span></div>
+ <div class="tends"><span>${L('تشبع بيعي <30')}</span><span>${L('حيادي 30–70')}</span><span>${L('تشبع شرائي >70')}</span></div>`
+ :`<div class="mut">${L('مؤشر القوة النسبية غير متاح')}</div>`}
+ <div class="tgrid2" style="margin-top:8px">
+ ${emaCell('EMA 50',e50,e50!=null?`<span class="tnum">${pct((price/e50-1)*100,1)}</span> ${L(price>e50?'السعر فوقه':'السعر تحته')}`:L('غير متاح'))}
+ ${emaCell('EMA 200',e200,e200!=null?`<span class="tnum">${pct((price/e200-1)*100,1)}</span> ${L(e50!=null?(e50>e200?'تقاطع صاعد ▲':'تقاطع هابط ▼'):'')}`:L('تاريخ غير كافٍ'))}
+ <div class="tbox"><div class="n"><bdi dir="ltr">MACD (12,26,9)</bdi></div><div class="v tnum" style="color:${macd?(macd.above?'var(--status-pos)':'var(--status-neg)'):'inherit'}">${macd?fmt(macd.v,2):'—'}</div><div class="d">${macd?`<span class="tbadge ${macd.above?'pos':'neg'}">${L(macd.above?'▲ زخم صاعد':'▼ زخم هابط')}</span>`:L('غير متاح')}</div></div>
+ <div class="tbox"><div class="n">${L('السيولة')} <bdi dir="ltr">OBV</bdi></div><div class="v" style="font-size:14px;color:${obv&&obv[0]==='▲'?'var(--status-pos)':obv&&obv[0]==='▼'?'var(--status-neg)':'inherit'}">${obv?L(obv):'—'}</div><div class="d">${L('اتجاه فقط')}</div></div>
  </div></div>`;
+ /* ز) التذبذب والمخاطرة والسيولة */
  const atrEgp=isN(s.atr)?price*s.atr/100:null;
- const volAnn=isN(s.atr)?s.atr*Math.sqrt(252):null;
  const rets=[];for(let i=1;i<hist.length;i++)rets.push(Math.log(hist[i].c/hist[i-1].c));
- const sd=a=>{if(a.length<10)return null;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)*(y-m),0)/(a.length-1))*Math.sqrt(252)*100};
+ const sd=a=>{if(a.length<10)return null;const m=a.reduce((t,v)=>t+v,0)/a.length;return Math.sqrt(a.reduce((t,v)=>t+(v-m)*(v-m),0)/(a.length-1))*Math.sqrt(252)*100};
  const volNow=sd(rets.slice(-63)),volHist=sd(rets.slice(-252));
- const volCard=`<div class="card d3" id="techVol2"><div class="h"><span>${L('التذبذب والحجم')}</span></div>
- <div class="d3grid2">
-  <div class="d3cell"><div class="n"><bdi dir="ltr">ATR(14)</bdi></div><div class="v">${atrEgp!=null?L(fmt(atrEgp)+' ج.م'):'—'}</div><div class="s mut">${isN(s.atr)?L(fmt(s.atr,1)+'% يوميًا'):''}</div></div>
-  <div class="d3cell"><div class="n">${L('بيتا مقابل EGX100')}</div><div class="v">${isN(s.beta)?L(fmt(s.beta,2)):'—'}</div><div class="s mut">${isN(s.beta)?L(s.beta>1?'أعنف من السوق':s.beta<1?'أهدأ من السوق':'مثل السوق'):L('غير متاح')}</div></div>
+ const volBadge=(volNow!=null&&volHist)?(volNow>volHist*1.25?'مرتفع':volNow>volHist*1.05?'أعلى قليلاً':'طبيعي'):null;
+ const volCard=`<div class="card d3" id="techVol2"><div class="h"><span>${L('التذبذب والمخاطرة والسيولة')}</span></div>
+ <div class="tgrid2">
+  <div class="tbox"><div class="n"><bdi dir="ltr">ATR (14)</bdi></div><div class="v tnum">${atrEgp!=null?fmt(atrEgp):'—'}</div><div class="d">${isN(s.atr)?`<span class="tnum">${fmt(s.atr,1)}%</span> ${L('يوميًا')}`:''}</div></div>
+  <div class="tbox"><div class="n">${L('بيتا السهم')} <bdi dir="ltr">(Beta)</bdi></div><div class="v tnum">${isN(s.beta)?fmt(s.beta,2):'—'}</div><div class="d">${isN(s.beta)?L(s.beta>1?'أعنف من السوق':'أهدأ من السوق'):L('غير متاح')}</div></div>
  </div>
- ${volNow!=null?`<div class="d3ph" style="margin-top:8px"><span>${L('التذبذب السنوي آخر 63 جلسة')}</span><b>${L(fmt(volNow,0)+'%')}</b></div>
- <div class="d3line2"><i style="width:${Math.max(2,Math.min(100,volNow/1.2)).toFixed(1)}%"></i>${volHist!=null?`<em style="inset-inline-start:${Math.max(0,Math.min(100,volHist/1.2)).toFixed(1)}%" title="المتوسط التاريخي"></em>`:''}</div>
- <div class="mut" style="font-size:12px">${volHist!=null?L('الخط متوسط تاريخي آخر 252 جلسة: '+fmt(volHist,0)+'%'):''}</div>`:''}
- <div class="d3ph" style="margin-top:8px"><span>${L('حجم اليوم مقابل متوسط 20 جلسة')}</span><b>${isN(s.vol)?L(fmt(s.vol,2)+'×'):'—'}</b></div>
- ${isN(s.vol)?`<div class="d3line2"><i class="${s.vol<0.78?'bad':s.vol>=1.12?'':'warn'}" style="width:${Math.max(2,Math.min(100,s.vol*50)).toFixed(1)}%"></i><em style="inset-inline-start:50%"></em></div><div class="mut" style="font-size:12px">${L('الخط متوسط الحجم 1.0×')}</div>`:''}</div>`;
- const rs=(s.tc&&isN(s.tc.retS)&&isN(s.tc.retM))?(s.tc.retS-s.tc.retM)*100:null;
+ ${volNow!=null?`<div class="trow" style="border:0;padding-bottom:0"><span>${L('التذبذب السنوي للسهم')}</span><span class="tbadge ${volBadge==='مرتفع'?'neg':volBadge==='أعلى قليلاً'?'warn':'pos'}">${L(volBadge||'')} <span class="tnum">${fmt(volNow,0)}%</span></span></div>
+ <div class="tbar" style="margin-top:14px"><span class="fill" style="width:${Math.max(2,Math.min(100,volNow/1.2)).toFixed(1)}%"></span>${volHist!=null?`<span class="avg" style="inset-inline-start:${Math.max(0,Math.min(100,volHist/1.2)).toFixed(1)}%"></span>`:''}</div>
+ <div class="tends"><span>${L('الخط: متوسطه التاريخي')}</span><span class="tnum">${volHist!=null?fmt(volHist,0)+'%':''}</span></div>`:''}
+ <div class="trow" style="border:0;padding-bottom:0"><span>${L('الحجم مقابل متوسط 20 يومًا')}</span><b class="tnum">${isN(s.vol)?fmt(s.vol,2)+'x':'—'}</b></div>
+ ${isN(s.vol)?`<div class="tbar" style="margin-top:14px"><span class="fill" style="width:${Math.max(2,Math.min(100,s.vol*50)).toFixed(1)}%;background:${s.vol<.78?'var(--status-neg)':s.vol>=1.12?'var(--status-pos)':'var(--status-warn)'}"></span><span class="avg" style="inset-inline-start:50%"></span></div>
+ <div class="tends"><span>${L('الخط: المتوسط')}</span><span class="tnum">1.0x</span></div>`:''}</div>`;
+ /* ح) القوة النسبية EGX100 + نبض القطاع */
+ const mRet=(()=>{const h21=hist.slice(-22);if(h21.length<22)return null;
+  const sr=h21[h21.length-1].c/h21[0].c-1;
+  const i0=idx100At(h21[0].d),i1=idx100At(h21[h21.length-1].d);
+  return {sr,mr:(i0&&i1)?i1/i0-1:null}})();
+ const rsBar=(lab,v)=>v==null?`<div class="mut">${L(lab+': غير متاح')}</div>`
+  :`<div class="trow" style="border:0;padding-bottom:0"><span>${L(lab)}</span><b class="tnum" style="color:${v>=0?'var(--status-pos)':'var(--status-neg)'}">${pct(v*100,1)}</b></div>
+    <div class="tbar" style="margin-top:10px"><span class="fill" style="width:${Math.max(2,Math.min(100,50+v*250)).toFixed(1)}%;background:${v>=0?'var(--status-pos)':'var(--status-neg)'}"></span><span class="avg" style="inset-inline-start:50%"></span></div>`;
  const MD=(typeof mkData==='function')?mkData():null;
- const peers=MD?MD.rows.filter(r=>r.sec===s.sector&&r.tk!==tk&&isN(r.ch)).sort((a,b)=>b.ch-a.ch):[];
- const secAvg=peers.length?peers.reduce((a,r)=>a+r.ch,0)/peers.length:null;
- const pulse=peers.length?[...peers.slice(0,2),...peers.slice(-2)].filter((r,i,a)=>a.indexOf(r)===i).slice(0,4):[];
- const rsCard=`<div class="card d3" id="techRS"><div class="h"><span>${L('القوة النسبية ونبض القطاع')}</span>${MD?`<span class="mut" style="font-size:12px">${L('جلسة '+DMY(MD.asof))}</span>`:''}</div>
- <div class="d3ph"><span>${L('مقابل EGX100 · 125 جلسة')}</span><b style="color:${rs==null?'var(--dmut)':rs>=0?'var(--cpos)':'var(--cneg)'}">${rs!=null?L(pct(rs,1)):'—'}</b></div>
- <div class="mut" style="font-size:12px;line-height:1.6">${L('تفسير الحركة: '+(rs==null?'غير متاح':rs>=0?'السهم أقوى من السوق في الفترة':'السهم أضعف من السوق في الفترة')+(isN(s.beta)?'، وبيتا '+fmt(s.beta,2)+' تعني حركة '+(s.beta>1?'أعنف':'أهدأ')+' من المؤشر.':'.'))}</div>
- <div class="d3ph" style="margin-top:8px"><span>${L('نبض القطاع اليوم ('+s.sector+')')}</span><b style="color:${secAvg==null?'var(--dmut)':secAvg>=0?'var(--cpos)':'var(--cneg)'}">${secAvg!=null?L(pct(secAvg,2)):'—'}</b></div>
- ${pulse.length?`<div class="d3grid4">${pulse.map(r=>`<div class="d3cell"><div class="n">${L(r.nm||r.tk)}</div><div class="v" style="color:${r.ch>=0?'var(--cpos)':'var(--cneg)'}">${L(pct(r.ch,2))}</div></div>`).join('')}</div>
- <div class="mut" style="font-size:12px;margin-top:6px">${L('قطاع عام من ملف السوق '+MD.n+' اسمًا، أعلى وأدنى تغير اليوم في القطاع، لا الـ32 فقط.')}</div>`
- :`<div class="mut">${L('نبض القطاع غير متاح — ملف السوق لم يصل بعد أو لا أسهم قطاع بتغير اليوم.')}</div>`}</div>`;
+ const peers=MD?MD.rows.filter(r=>r.sec===s.sector&&r.tk!==tk&&isN(r.ch)).sort((a,b)=>b.ch-a.ch).slice(0,4):[];
+ const rsCard=`<div class="card d3" id="techRS"><div class="h"><span>${L('القوة النسبية مقابل السوق')} <bdi dir="ltr">(EGX100)</bdi></span></div>
+ ${rsBar('السهم (شهر)',mRet?mRet.sr:null)}${rsBar('EGX100 (شهر)',mRet?mRet.mr:null)}
+ <div style="background:var(--bg-elevated);border-radius:12px;padding:8px;margin-top:8px">
+  <b>${L('تفسير الحركة')}</b>
+  <div style="font-size:12px;line-height:1.7">${L((!mRet||mRet.mr==null)?'غير متاح':(Math.sign(mRet.sr)===Math.sign(mRet.mr)?'السهم تحرك مع السوق':'السهم تحرك عكس السوق')+(isN(s.beta)?'، وبيتا '+fmt(s.beta,2)+' تعني مداه الطبيعي '+(s.beta>1?'أوسع':'أضيق')+' من المؤشر.':'.'))}</div></div>
+ <div style="border-top:1px solid var(--border-subtle);margin-top:10px;padding-top:8px">
+  <div class="trow" style="border:0;padding:0"><span><b>${L('نبض القطاع (اليوم)')}</b> <span class="mut">${L(s.sector||'')}</span></span>${MD?`<span class="mut" style="font-size:12px">${L('جلسة '+DMY(MD.asof))}</span>`:''}</div>
+  ${peers.length?`<div class="tgrid2" style="grid-template-columns:repeat(4,1fr);margin-top:8px">${peers.map(r=>`<div class="tbox"><div class="n">${L(r.nm||r.tk)}</div><div class="v tnum" style="font-size:14px;color:${r.ch>=0?'var(--status-pos)':'var(--status-neg)'}">${pct(r.ch,2)}</div></div>`).join('')}</div>`
+  :`<div class="mut">${L('نبض القطاع غير متاح — ملف السوق لم يصل بعد أو لا أسهم قطاع بتغير اليوم.')}</div>`}
+ </div></div>`;
+ /* ط) أهداف المحللين */
  const A=(typeof ANL!=='undefined'&&ANL.t)?ANL.t[tk]:null;
  const anlN=A?((A.i&&isN(A.i[1]))?A.i[1]:((A.a&&isN(A.a[1]))?A.a[1]:null)):null;
- const anlRange=(A&&A.v&&isN(A.v[0])&&isN(A.v[1]))?[A.v[0],A.v[1]]:null;
+ const anlLo=(A&&A.v&&isN(A.v[0]))?A.v[0]:null,anlHi=(A&&A.v&&isN(A.v[1]))?A.v[1]:null;
  const anlAvg=(A&&A.i&&isN(A.i[0]))?A.i[0]:((A&&A.a&&isN(A.a[0]))?A.a[0]:null);
- const anlCard=`<div class="card d3" id="techAnl"><div class="h"><span>${L('أهداف المحللين 12 شهرًا')}</span><span class="d2c">${L('تقدير أساسي سنوي'+(anlN!=null?' · '+anlN+' محللين':''))}</span></div>
- ${(anlRange||anlAvg!=null)?`${anlRange?rngBar('نطاق أهداف المحللين',anlRange[0],anlRange[1]):''}
- <div class="d3ph"><span>${L('متوسط هدف المحللين')}</span><b>${anlAvg!=null?L(fmt(anlAvg)):'—'}</b></div>
- <div class="mut" style="font-size:12px">${L('رأي محللين من مصدر مسجل، عدد ونطاق فقط بلا عمود شراء واحتفاظ وبيع ناقص، ولا يدخل هدف التطبيق ولا قراره. التاريخ غير متاح.')}</div>`
- :`<div class="mut">${L('لا تغطية محللين لهذا السهم في المصدر المسجل.')}</div>`}</div>`;
+ const anlBar=(()=>{if(anlLo==null||anlHi==null||!(anlHi>anlLo))return '';
+  const pos=Math.max(0,Math.min(100,(price-anlLo)/(anlHi-anlLo)*100));
+  const avgPos=anlAvg!=null?Math.max(0,Math.min(100,(anlAvg-anlLo)/(anlHi-anlLo)*100)):null;
+  return `<div class="tbar rng"><span class="halopx tnum" style="inset-inline-start:${pos.toFixed(1)}%">${fmt(price)}</span><span class="halo" style="inset-inline-start:${pos.toFixed(1)}%"></span>${avgPos!=null?`<span class="avg" style="inset-inline-start:${avgPos.toFixed(1)}%"></span>`:''}</div>
+  <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(anlLo)}</span></span><span>${L('متوسط')} <span class="tnum">${anlAvg!=null?fmt(anlAvg):'—'}</span></span><span>${L('أعلى')} <span class="tnum">${fmt(anlHi)}</span></span></div>`})();
+ const anlSrc=[];
+ if(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))anlSrc.push('Investing.com: '+fmt(A.i[0],2)+(A.i[1]!=null?' · '+(A.i[1]==1?'محلل واحد':A.i[1]+' محللين'):''));
+ if(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))anlSrc.push('AlphaSpread: '+fmt(A.a[0],2)+(A.a[1]!=null?' · '+(A.a[1]==1?'محلل واحد':A.a[1]+' محللين'):''));
+ if(A&&A.v&&isN(A.v[0])&&isN(A.v[1]))anlSrc.push('TradingView: نطاق '+fmt(A.v[0],2)+' – '+fmt(A.v[1],2));
+ const anlCard=`<div class="card d3" id="techAnl"><div class="h"><span>${L('أهداف المحللين (12 شهرًا)')}${infoBtn('techAnlSrc_'+tk,(anlSrc.length?anlSrc.join(' · ')+'. ':'')+'تقدير أساسي سنوي من مصادر خارجية مسجلة، بار النطاق أدنى ومتوسط وأعلى وموقع السعر الحالي منه، ولا يدخل هدف التطبيق ولا قراره.','مصادر أهداف المحللين')}</span><span class="tbadge">${L('تقدير أساسي سنوي'+(anlN!=null?' · '+anlN+' محللين':''))}</span></div>
+ ${(anlLo!=null||anlAvg!=null)?anlBar
+ :`<div class="mut">${L('لا تغطية محللين')}</div>`}</div>`;
  return head+trendCard+chartCard+lvCard+tgtCard+rangeCard+indCard+volCard+rsCard+anlCard+tabs('an');
 }
 
@@ -9649,7 +9909,7 @@ function wire(a,b,c){
  if(a=='stocks'){document.querySelectorAll('#app [data-mtg]').forEach(el=>{el.onclick=ev=>{ev.preventDefault();ev.stopPropagation();const box=document.getElementById(el.dataset.mtg);if(!box)return;box.hidden=!box.hidden;el.classList.toggle('open',!box.hidden)}})}
  if($('#cmpA')){const fc=()=>{window.__cmp=[$('#cmpA').value,$('#cmpB').value];$('#cmpr').innerHTML=window.__cmp[0]===window.__cmp[1]?'<div class="mut">اختر سهمين مختلفين للمقارنة.</div>':cmpCardPair(window.__cmp[0],window.__cmp[1])};$('#cmpA').onchange=fc;$('#cmpB').onchange=fc}
  const sq=$('#sq');if(sq)sq.onchange=()=>{const t=sq.value.trim().split(' ')[0].toUpperCase();if(ST[t])location.hash='#/stock/'+t+'/'+c;else sq.value=''};
- const tf=$('#tf');if(tf){window.__chN=21;window.__chMode='line';const draw=(n,m)=>{window.__chN=n;window.__chMode=m;if(m=='cnd'){const _c=chartSvg(b,n),_i=_c.indexOf('<svg id="ch"'),_e=_c.indexOf('</svg>');$('#chw').innerHTML=(_i>=0&&_e>_i)?_c.slice(_i,_e+6):_c}else{$('#chw').innerHTML=chartIg(b,n)}wireChart(b,n)};window.__drawCh=()=>draw(window.__chN||21,window.__chMode||'line');wireChart(b,21);tf.querySelectorAll('a').forEach(x=>x.onclick=()=>{if(!+x.dataset.n)return;tf.querySelectorAll('a').forEach(y=>y.classList.remove('on'));x.classList.add('on');const cs=document.getElementById('chSum');if(cs)cs.textContent=(x.dataset.lab||'')+' · '+x.dataset.n+' شمعة';draw(+x.dataset.n,window.__chMode||'line')});const cm=$('#chmode');if(cm)cm.querySelectorAll('a').forEach(x=>x.onclick=()=>{cm.querySelectorAll('a').forEach(y=>y.classList.remove('on'));x.classList.add('on');draw(window.__chN||21,x.dataset.m)});
+ const tf=$('#tf');if(tf&&document.getElementById('techChart')){techWire(b)}else if(tf){window.__chN=21;window.__chMode='line';const draw=(n,m)=>{window.__chN=n;window.__chMode=m;if(m=='cnd'){const _c=chartSvg(b,n),_i=_c.indexOf('<svg id="ch"'),_e=_c.indexOf('</svg>');$('#chw').innerHTML=(_i>=0&&_e>_i)?_c.slice(_i,_e+6):_c}else{$('#chw').innerHTML=chartIg(b,n)}wireChart(b,n)};window.__drawCh=()=>draw(window.__chN||21,window.__chMode||'line');wireChart(b,21);tf.querySelectorAll('a').forEach(x=>x.onclick=()=>{if(!+x.dataset.n)return;tf.querySelectorAll('a').forEach(y=>y.classList.remove('on'));x.classList.add('on');const cs=document.getElementById('chSum');if(cs)cs.textContent=(x.dataset.lab||'')+' · '+x.dataset.n+' شمعة';draw(+x.dataset.n,window.__chMode||'line')});const cm=$('#chmode');if(cm)cm.querySelectorAll('a').forEach(x=>x.onclick=()=>{cm.querySelectorAll('a').forEach(y=>y.classList.remove('on'));x.classList.add('on');draw(window.__chN||21,x.dataset.m)});
 document.querySelectorAll('#app [data-line]').forEach(el=>{el.onclick=()=>{const hid=lineTgl(el.dataset.tk,el.dataset.line);el.classList.toggle('lvhid',hid);el.setAttribute('aria-pressed',hid?'true':'false');const eye=el.querySelector('.lveye');if(eye)eye.innerHTML=hid?EYEOFF:EYE;const nm=(el.getAttribute('aria-label')||'').replace(/^(إخفاء|إظهار)/,hid?'إظهار':'إخفاء');el.setAttribute('aria-label',nm);if(window.__drawCh)window.__drawCh()}});
 const ex=$('#chExpand');if(ex)ex.onclick=()=>{const card=$('#techChart');if(!card||document.getElementById('chFull'))return;const ov=document.createElement('div');ov.id='chFull';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','الشارت بملء الصفحة');const close=document.createElement('button');close.type='button';close.id='chClose';close.textContent='إغلاق ✕';close.setAttribute('aria-label','إغلاق الشارت المكبر');const holder=document.createElement('div');holder.id='chHolder';card.parentNode.insertBefore(holder,card);ov.appendChild(close);ov.appendChild(card);document.body.appendChild(ov);document.body.style.overflow='hidden';const shut=()=>{holder.parentNode.insertBefore(card,holder);holder.remove();ov.remove();document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(window.__drawCh)window.__drawCh()};close.onclick=shut;ov.addEventListener('click',e=>{if(e.target===ov)shut()});if(ov.requestFullscreen)ov.requestFullscreen().catch(()=>{});if(window.__drawCh)window.__drawCh()}};
  const m=$('#msg');
