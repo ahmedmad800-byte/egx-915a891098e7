@@ -1787,7 +1787,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   let az=null;if(n0(r(2))>0&&n0(r(5))>0)az=.5*(Math.pow(r(5)/r(2),1/3)-1);else if(n0(r(3))>0&&n0(r(5))>0)az=.5*(Math.pow(r(5)/r(3),1/2)-1);azs[t]=az});
  window.__azs=azs;const azv=Object.values(azs).filter(isN).sort((a,b)=>a-b),med=azv.length?(azv.length%2?azv[(azv.length-1)/2]:(azv[azv.length/2-1]+azv[azv.length/2])/2):null;
  tk.forEach(t=>{const m=META[t],bank=m.type=='بنك',s=ST[t],tc=s.tc,price=tc?tc.F:null,f=fin[t];
-  const epsObj=epsTTM(t),E=(epsObj&&epsObj.v!=null)?epsObj.v:null,BV=numStr(finRaw(t,26,0)),beta0=numStr(finRaw(t,25,0)),beta=(BETA2[t]!=null?BETA2[t]:(beta0!=null?beta0:(()=>{try{return betaH(t).used}catch(e){return null}})()));
+  const epsObj=epsTTM(t),E=(epsObj&&epsObj.v!=null)?epsObj.v:null,BV=numStr(finRaw(t,26,0)),beta0=numStr(finRaw(t,25,0)),beta=(beta0!=null?beta0:(()=>{try{return betaH(t).used}catch(e){return null}})());
   const peInfo=sectorPEInfo(m.sector),pe=peInfo.value,roe=bank?(numStr(finRaw(t,21,0))>0?numStr(finRaw(t,21,0)):(f.roe)):(f.roe);
   const q=lab=>{const i=FLAB.indexOf(lab);return i<0?null:finCell(t,120,i)};
   const qa=[q('Q3-26'),q('Q2-26'),q('Q1-26'),q('Q4-25')];
