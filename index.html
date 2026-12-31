@@ -6737,7 +6737,7 @@ function openLine(tk){const x=getRC()[tk];if(!x)return '';const P=CF.P,p=positio
   if(drops.length)op.push('السعر ينزل لـ '+fmtP(Math.max(...drops))+(drops.length>1?' (يفتح الاتنين)':''));
   if(rrFail&&!isN(b.hi))op.push('أو الهدف يبعد');
   if(!isN(x.val&&x.val.displayValue))why.push('تحذير: لا قيمة معتمدة/تقدير داخلي مكتمل — لا يمنع الشراء وحده')
-  if(x.fvWarn)why.push('تحذير: القيم العادلة متباعدة وغير موثوقة، بلا حظر للقرار');
+  /* قرار أحمد 31/12 (23:04): تحذير القيم العادلة اتشال من سطر «مقفول بسبب» — مش مانع، ومكانه التحذير فوق القيمة العادلة. */
  }
  if(!why.length)return '';
  return `<div style="margin:6px 0 2px;padding:6px 8px;border-radius:8px;background:var(--soft);font-size:12px;line-height:1.7"><b>مقفول بسبب:</b> ${L(why.join(' · '))}${op.length?`<br><b>يفتح لو:</b> ${L(op.join(' · '))}`:''}</div>`;
