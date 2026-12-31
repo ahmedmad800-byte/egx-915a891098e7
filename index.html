@@ -7305,13 +7305,25 @@ function fvFit(){
 function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* أيقونة (i) ملزوقة بالعنوان نفسه في كل حالات الكارت — مش في نص الصف ومابتتحركش مع الشارة أو النسبة. */
  const _fvDet=(v.fvBlendW!=null&&v.fvExtDetail)?('تقديرية: '+v.fvExtDetail):'تقديرية: نموذج فقط';
- const _fvI=()=>infoBtn('d2fv_'+tk,[
-   'القيمة العادلة = تقديرنا من القوائم المالية، أو مزيج هندسي مع المصادر الخارجية المؤهلة لو موجودة.',
-   'المزيج الهندسي: الرقم المدمج = الأساسية^(1 − الوزن) × رقم المصدر^الوزن.',
-   'الوزن الحالي للمصادر الخارجية '+Math.round(((typeof FV131!=='undefined'&&FV131.extTable&&FV131.extTable.w)||0.15)*100)+'%، وبيتطبق على الرقم المعروض.',
-   'أقل/أعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين.',
-   'السعر الحالي خارج الحساب: النسبة المعروضة = السعر ÷ القيمة − 1.',
-   'القيمة العادلة مش هدف ولا بوابة؛ هدف التطبيق من سلم المستويات.'].join('\n'),'القيمة العادلة');
+ const _fvI=()=>{
+   /* ميوس 1/1/2027: في دمجين مش واحد — وزن المصادر المؤهلة لكل سهم فوقه وزن جدول المصادر الخارجية. */
+   const _w1=(isN(v.fvBlendW)&&v.fvBlendW>0)?v.fvBlendW:null;
+   const _w2=((typeof FV131!=='undefined'&&FV131.extTable&&FV131.extTable.w)||0.15);
+   const _c2=[fv].concat(v.refs||[]).filter(isN);
+   const _lo2=_c2.length?Math.min.apply(null,_c2):null,_hi2=_c2.length?Math.max.apply(null,_c2):null;
+   const _hasLo=(_lo2!=null&&isN(fv)&&_lo2<fv-1e-9),_hasHi=(_hi2!=null&&isN(fv)&&_hi2>fv+1e-9);
+   const it=[
+    'القيمة العادلة = تقديرنا من القوائم المالية، أو مزيج هندسي مع المصادر المؤهلة لو موجودة.',
+    'المزيج الأول (لكل سهم): الأساسية^(1 − الوزن) × رقم المصدر^الوزن، مع تقرير البيت المؤهل.'
+      +(_w1!=null?(' عند هذا السهم: وزن '+Math.round(_w1*100)+'%'+(v.fvExtDetail?(' — '+v.fvExtDetail):'')):' ومفيش تقرير بيت مؤهل لهذا السهم.'),
+    'المزيج التاني (فوقه): جدول المصادر الخارجية بوزن '+Math.round(_w2*100)+'% على الرقم المعروض؛ والمصدر الأبعد من '+Math.round(_w2*100)+'% ما بيدخلش المزيج وبيتعرض ببعده.'
+   ];
+   if(_hasLo&&_hasHi)it.push('أقل وأعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين.');
+   else if(_hasLo)it.push('أقل تقدير = أصغر رقم في {الأساسية + المراجع الخارجية المحفوظة}؛ مفيش أعلى تقدير لأن كل المراجع تحت الأساسية.');
+   else if(_hasHi)it.push('أعلى تقدير = أكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}؛ مفيش أقل تقدير لأن كل المراجع فوق الأساسية.');
+   it.push('السعر الحالي خارج الحساب: النسبة المعروضة = السعر ÷ القيمة − 1.');
+   it.push('القيمة العادلة مش هدف ولا بوابة؛ هدف التطبيق من سلم المستويات.');
+   return infoBtn('d2fv_'+tk,it.join('\n'),'القيمة العادلة')};
  const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
@@ -7341,8 +7353,9 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _tblSrc=(v.fvTblVal!=null&&isN(v.fvTblGap))
   ?('<div class="fvxt" data-fitline dir="rtl"><span>'+L('قيمة خارجية')+' <b>'+fmt(v.fvTblVal)+'</b>'
     +' · '+L(v.fvTblShort||'مصدر خارجي')+' '+String(v.fvTblDate||'').split('-').reverse().join('/')
-    +' · '+((v.fvTblGap>=0?'+':'−')+fmt(Math.abs(v.fvTblGap)*100,1)+'% '+L('عن قيمتنا'))
-    +(v.fvTblDrop?'':(' · '+L('بوزن '+Math.round((v.fvTblW||0)*100)+'%')))
+    +' · '+(v.fvTblDrop
+      ? L('المصدر بعيد '+fmt(Math.abs(v.fvTblGap)*100,1)+'% عن قيمتنا')
+      : ((v.fvTblGap>=0?'+':'−')+fmt(Math.abs(v.fvTblGap)*100,1)+'% '+L('عن قيمتنا')+' · '+L('بوزن '+Math.round((v.fvTblW||0)*100)+'%')))
     +(v.fvTblStar?' *':'')+'</span></div>')
   :'';
  /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
@@ -8544,7 +8557,7 @@ h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
     لسهم مملوك، فمكانش بيظهر في صفحة السهم. دلوقتي بيتعرض على الكارت التنفيذي تحت القرار لكل سهم سعره فوق القيمة.
     تحذير مخاطرة — مش سبب منع ومش بيغيّر كلمة القرار. */
  if(x&&x.aboveFV&&x.val&&isN(x.val.displayValue)&&price>0){const _fv=x.val.displayValue,_up=(price/_fv-1)*100;
-  h=row('السعر فوق القيمة العادلة <span class="est">تحذير</span>','<bdi dir="ltr">+'+fmt(_up,1)+'%</bdi>','القيمة المعروضة '+f(_fv)+' · تحذير للمخاطرة، مش سبب منع'+infoBtn('aboveFvInfo','القيمة العادلة تقديرية. السعر فوقها بيزود مخاطرة الدخول فبيتعرض كتحذير — ومش بيمنع شراء ومش بيغيّر كلمة القرار ولا البوابة.','تحذير التقييم'),'var(--bad)')+h}
+  h=row('السعر فوق القيمة العادلة<span class="tbadge" style="margin-inline-start:6px;vertical-align:middle">تحذير</span>','<bdi dir="ltr">+'+fmt(_up,1)+'%</bdi>','القيمة المعروضة '+f(_fv)+' · تحذير للمخاطرة، مش سبب منع'+infoBtn('aboveFvInfo','القيمة العادلة تقديرية. السعر فوقها بيزود مخاطرة الدخول فبيتعرض كتحذير — ومش بيمنع شراء ومش بيغيّر كلمة القرار ولا البوابة.','تحذير التقييم'),'var(--bad)')+h}
  return `<div class="card"><div class="h"><span>الخطة التنفيذية</span><span class="mut">الوقف والهدف والزمن والعائد/المخاطرة = نفس أرقام القرار</span></div><div class="mut" style="margin-bottom:6px">${L('منطقة الاهتمام للاسترشاد فقط')}${infoBtn('lvlInfo','منطقة الاهتمام للاسترشاد فقط، ومش وقف ومش هدف. الوقف والهدف والعائد/المخاطرة فوقها هي أرقام القرار نفسه. الدخول الآلي عند لمس الدعم اختُبر تاريخيًا ولم يُعتمد.','الخطة التنفيذية')}</div>${h}${own&&(pl.reinf!=null||pl.unc)&&GT0&&GT0.show?shockNote(tk):''}</div>`}
 const ANL_SRC={i:1,a:1}; // مصادر هدف المحللين: i=Investing.com (يتوقف بتحويلها إلى 0), a=AlphaSpread
 function analystLine(tk){const A=typeof ANL!=='undefined'&&ANL.t[tk];if(!A)return '';
