@@ -7174,7 +7174,7 @@ function fairCard3(tk){const x=getRC()[tk]||{},v=x.val||{},fx=x.fin||{};
  const eps=v.epsObj||{};
  const basis=bank?('حسابي فقط/غير مكتمل — '+(FV131.bankNotes[tk]||'مدخلات البنك غير موثقة')+(tk==='FAIT'?' · نقص جودة الأصول موسوم صراحة':''))
   :('المعادلة: ربحية السهم '+(isN(v.E)?fmt(v.E,3):'غير متاحة')+' × مضاعف القطاع '+(isN(v.pe)?fmt(v.pe,2)+'×':'غير متاح')+' × AG '+fmt(v.AG,3)+' × AX '+fmt(v.AX,3)
-   +' · فترة EPS '+(eps.from&&eps.to?(eps.from+' إلى '+eps.to):'غير موثقة')+' · عدد الأسهم '+(isN(eps.shares)?fmt(eps.shares,3)+' مليون':'غير موثق')
+   +' · فترة EPS '+(eps.from&&eps.to?(eps.from+' إلى '+eps.to):'غير موثقة')+(tk==='POUL'?(' · مجموع الأرباع كما أُعلنت؛ قوائم 9 أشهر أعادت توزيع حصة الأقلية (فرق 16.67 مليون)'):'')+' · عدد الأسهم '+(isN(eps.shares)?fmt(eps.shares,3)+' مليون':'غير موثق')
    +' · مضاعف الحساب المرجعي '+(isN(pi.reference)?fmt(pi.reference,2)+'×':'غير متاح')+(pi.primary!=null?(' · منشور مؤرخ للمقارنة '+fmt(pi.primary,2)+'× — '+pi.source+' · '+pi.date):(' · '+pi.source))
    +(pi.sensitivity!=null?(' · حساسية '+fmt(pi.sensitivity,2)+'× — '+pi.sensitivitySource+' · '+pi.sensitivityDate):'')
    +' · تعريف المضاعف: '+pi.definition);
@@ -8153,11 +8153,14 @@ function fin2Tab(tk,fx){
   const _latDps=dpsYears.filter(d=>isN(d.v)&&d.v>0).slice(-1)[0];const curYield=(_latDps&&pr>0)?(_latDps.v/_bf)/pr*100:(isN(s.dy)&&s.dy>0?s.dy:null);
   const _ent=ce?ce.d:(selY+'-12-31');const _epsW=fin2Win(tk,'eps',4).filter(w=>w.end<=_ent&&w.end>String(+_ent.slice(0,4)-1)+_ent.slice(4));const _fyeM=fin2FYE(tk);const _fyY=(+_ent.slice(5,7))>=_fyeM?+_ent.slice(0,4):+_ent.slice(0,4)-1;const epsY=_epsW.length?_epsW[0].v:finCell(tk,127,_fyY-2020);
   /* التوزيع المدفوع 2026 ÷ صافي الربح — أساس واحد معلن. EFID: 0.863918 × 1,389,021,139 (الأسهم قبل المنحة بعد استبعاد الخزينة) = 1,200,000,364 ج.م · صافي 2025: الأم 2,400م والإجمالي 2,749.57م */
-  const DIV_TOT={EFID:1200000364},NI_PAR={EFID:2400000000},NI_TOT={EFID:2749570000};
+  const DIV_TOT={EFID:1200000364,CPCI:328556250},NI_PAR={EFID:2400000000,CPCI:552540000},NI_TOT={EFID:2749570000};
+  /* مصادر البسط والمقام (تصحيح وكيل الإقفال 01/01/2027): CPCI = 22.00 ج.م × 14,934,375 سهم = 328.56 مليون ج.م،
+     عمومية 22/10/2026؛ المقام ربح FY2025/26 = 552.54 مليون ج.م → 59.46%. */
+  const DIV_SRC={EFID:'التوزيع المدفوع 2026 ÷ صافي الربح — 0.863918 × 1,389,021,139 سهم بعد استبعاد الخزينة',CPCI:'عمومية 22/10/2026 — 22.00 ج.م للسهم × 14,934,375 سهم = 328.56 مليون ج.م · المقام ربح FY2025/26 552.54 مليون ج.م'};
   const payoutPar=(DIV_TOT[tk]&&NI_PAR[tk])?DIV_TOT[tk]/NI_PAR[tk]*100:null;
   const payoutTot=(DIV_TOT[tk]&&NI_TOT[tk])?DIV_TOT[tk]/NI_TOT[tk]*100:null;
   const payout=payoutPar!=null?payoutPar:((isN(sel.v)&&isN(epsY)&&epsY>0)?sel.v/epsY*100:null);
-  const basisNote=(payoutPar!=null&&payoutTot!=null)?('نسبة التوزيع على نصيب مساهمي الشركة الأم '+fmt(payoutPar,2)+'%، وعلى صافي الربح كله '+fmt(payoutTot,2)+'%، البسط '+fmt(DIV_TOT[tk],0)+' ج.م'):'';
+  const basisNote=(payoutPar!=null)?('نسبة التوزيع على نصيب مساهمي الشركة الأم '+fmt(payoutPar,2)+'%'+(payoutTot!=null?('، وعلى صافي الربح كله '+fmt(payoutTot,2)+'%'):'')+'، البسط '+fmt(DIV_TOT[tk],0)+' ج.م، المقام '+fmt(NI_PAR[tk],0)+' ج.م'+(DIV_SRC[tk]?(' — '+DIV_SRC[tk]):'')):'';
   const _cc=FIN2_CONSEC[tk];const consec=_cc?(_cc[0]+(_cc[1]?'+':'')):'نقص بيانات'
   const kpi=(lab,val,extra,labX)=>`<div class="div-kpi"><div class="mut" style="font-size:12px">${L(lab)}${labX||''}</div><b style="font-size:16px;${extra||''}"><span class="num">${L(val)}</span></b></div>`;
   div=`<div class="card"><div class="h"><span>التوزيعات النقدية</span></div><div class="div-cols">${cols}</div>
