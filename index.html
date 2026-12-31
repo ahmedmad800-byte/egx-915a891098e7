@@ -294,6 +294,9 @@ html[data-theme=dark] .tbar .halo{box-shadow:0 0 0 8px rgba(107,163,214,.24)}
 .tbar .mka{position:absolute;top:0;bottom:0;width:0;pointer-events:none}
 .tbar .mka .halopx{position:absolute;bottom:14px;left:50%;transform:translateX(-50%)}
 .tbar .mka .halo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+/* أحمد 1/1/2027: في كارت أهداف المحللين السعر بيتكتب تحت علامته، والبار واخد مسافة تحت عشان ما يتلاصقش مع صف أدنى/متوسط/أعلى. */
+.tbar.anlb{margin-bottom:34px}
+.tbar.anlb .mka .halopx{top:14px;bottom:auto}
 .tbar.rng{background:linear-gradient(to left,var(--status-neg),var(--status-warn),var(--status-pos))}
 .tbar.rsi{background:linear-gradient(to left,var(--status-pos) 0 30%,var(--track) 30% 70%,var(--status-neg) 70% 100%)}
 
@@ -7302,7 +7305,13 @@ function fvFit(){
 function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* أيقونة (i) ملزوقة بالعنوان نفسه في كل حالات الكارت — مش في نص الصف ومابتتحركش مع الشارة أو النسبة. */
  const _fvDet=(v.fvBlendW!=null&&v.fvExtDetail)?('تقديرية: '+v.fvExtDetail):'تقديرية: نموذج فقط';
- const _fvI=()=>infoBtn('d2fv_'+tk,_fvDet+' · '+'الأساسية = تقديرنا من القوائم، أو مزيج هندسي مع المصادر المؤهلة لو موجودة. أقل/أعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين. السعر الحالي خارج الحساب.','القيمة العادلة');
+ const _fvI=()=>infoBtn('d2fv_'+tk,[
+   'القيمة العادلة = تقديرنا من القوائم المالية، أو مزيج هندسي مع المصادر الخارجية المؤهلة لو موجودة.',
+   'المزيج الهندسي: الرقم المدمج = الأساسية^(1 − الوزن) × رقم المصدر^الوزن.',
+   'الوزن الحالي للمصادر الخارجية '+Math.round(((typeof FV131!=='undefined'&&FV131.extTable&&FV131.extTable.w)||0.15)*100)+'%، وبيتطبق على الرقم المعروض.',
+   'أقل/أعلى تقدير = أصغر وأكبر رقم في {الأساسية + المراجع الخارجية المحفوظة}، مش أهداف محللين.',
+   'السعر الحالي خارج الحساب: النسبة المعروضة = السعر ÷ القيمة − 1.',
+   'القيمة العادلة مش هدف ولا بوابة؛ هدف التطبيق من سلم المستويات.'].join('\n'),'القيمة العادلة');
  const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
@@ -7894,7 +7903,7 @@ function d3Tech(head,tk){
  const anlBar=(()=>{if(anlLo==null||anlHi==null||!(anlHi>anlLo))return '';
   const lo=Math.min(anlLo,price),hi=Math.max(anlHi,price),pad=(hi-lo)*.08||1;
   const P=v=>Math.max(0,Math.min(100,(v-(lo-pad))/((hi+pad)-(lo-pad))*100));
-  return `<div class="tbar rng"><span class="mka" style="inset-inline-start:${P(price).toFixed(1)}%"><span class="halopx tnum">${fmt(price)}</span><span class="halo"></span></span>${anlMid!=null?`<span class="avg" style="inset-inline-start:${P(anlMid).toFixed(1)}%"></span>`:''}</div>
+  return `<div class="tbar rng anlb"><span class="mka" style="inset-inline-start:${P(price).toFixed(1)}%"><span class="halopx tnum">${fmt(price)}</span><span class="halo"></span></span>${anlMid!=null?`<span class="avg" style="inset-inline-start:${P(anlMid).toFixed(1)}%"></span>`:''}</div>
   <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(anlLo)}</span></span>${anlMid!=null?`<span>${L('متوسط')} <span class="tnum">${fmt(anlMid)}</span></span>`:''}<span>${L('أعلى')} <span class="tnum">${fmt(anlHi)}</span></span></div>`})(); const anlRows=[];
  if(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))anlRows.push(['Investing.com',fmt(A.i[0],2),(A.i[1]!=null?(A.i[1]==1?'محلل واحد':A.i[1]+' محللين'):'—')]);
  if(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))anlRows.push(['AlphaSpread',fmt(A.a[0],2),(A.a[1]!=null?(A.a[1]==1?'محلل واحد':A.a[1]+' محللين'):'—')]);
