@@ -2044,6 +2044,8 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
      «ممنوع — تدهور مؤكد» والسبب المكتوب تحته «المراجعة مفتوحة». degConvert هي المصدر الوحيد للتحويل. */
   const _dc=(_df&&_df.state==='ok'&&_df.flag===true)?(()=>{try{return degConvert(t,_df)}catch(e){return {flag:true,why:'',note:''}}})():null;
   const _degBlock=!!(_dc&&_dc.flag);
+  /* بوابة مالية (قرار أحمد 31/12): الدرجة المالية < 50 تمنع «شراء» — شرط في القرار نفسه، مش متغير عرض. */
+  const _finBlock=!!(f&&f.ok&&isN(f.score)&&f.score<50);
   /* Muse 22/12: a suspended fair value must not enter the decision. fvSus mirrors fvSuspended(). */
   /* قرار أحمد 24/12 12:13: دراسة الدمج مش سبب لوقف القيمة — قفل شراء بس. الوقف من فلاج التدهور وحده. */
   /* قرار أحمد 24/12 12:28: مفيش وقف قيمة، فالقيمة بتدخل الحساب بمدخلاتها الحالية. */
@@ -2066,7 +2068,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
    else if(frev)dec='مراجعة';
    else if(Jr<P.recReduce)dec='مراجعة';
    else if((()=>{if(blocked)return false;const az=addZone(t,{atr:atrPct(t),target:r.AP});r.rein=az;return !!az.ok})())dec='تعزيز';else dec='احتفاظ'}
-  else dec=(Jr>=P.recBuy&&GA=='شراء الآن'&&!mg&&!evNeg&&!f.part&&!_degBlock)?'شراء':'انتظار';
+  else dec=(Jr>=P.recBuy&&GA=='شراء الآن'&&!mg&&!evNeg&&!f.part&&!_degBlock&&!_finBlock)?'شراء':'انتظار';
   const cq=(()=>{let q=0;const pts=[];if(f.ok){q+=f.part?Math.round(25*f.comp/100)-3:25;if(f.part)pts.push('القوائم المالية جزئية ('+f.comp+'% من الأوزان) والدرجة المالية محسوبة من المتاح')}else pts.push('القوائم المالية ناقصة');
    if(priceAge<=P.priceLag){q+=20}else pts.push('الأسعار قديمة');
    if(tc&&tc.ok){q+=10+10*Math.min(1,tc.cnt/400)}else pts.push('تاريخ الأسعار غير كافٍ');
@@ -2086,7 +2088,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   /* قرار 13 ديسمبر 2026: سبب التنفيذ كان بيقول «حجم الشراء المقترح أقل من الحد الأدنى» لسهم درجته تحت
      حد الشراء (MCQE 60.5 · PHDC 50.8 مقابل 65)، لأن فرع الكاش كان بيتفحص قبل الدرجة. الدرجة الأول،
      والموانع الصريحة (_blk تحت) لسه بتغلبها. */
-  if(r.Q<=0&&dec!=='شراء'&&(!isN(Jr)||Jr<P.recBuy))FO='انتظار — درجة القرار '+(isN(Jr)?fmt(Jr,1):'—')+' أقل من حد الشراء '+P.recBuy;
+  if(r.Q<=0&&dec!=='شراء'&&!_finBlock&&(!isN(Jr)||Jr<P.recBuy))FO='انتظار — درجة القرار '+(isN(Jr)?fmt(Jr,1):'—')+' أقل من حد الشراء '+P.recBuy;
   /* قرار 12 ديسمبر 2026: حكم واحد على الكارت — حالة التنفيذ ماتقولش «مسموح» وفيه مانع في القرار. */
   if(dec!=='شراء'){
    const _blk=_degBlock?'ممنوع — تدهور مؤكد في الأرباح'
