@@ -4176,7 +4176,7 @@ function stopWhy(tk){const p=px(tk);let c=null;try{c=stopCalc(tk)}catch(e){retur
  return 'الدرجة '+(c.rung||'—')+': '+c.txt+extra+' · المسافة '+pct(d,1)+(_a?' = '+fmt(Math.abs(d)/100/_a,1)+'× ATR يومي':'')}
 function stopSetRow(tk,row,f,defTxt,reinfPx){const z=stopSet(tk);if(!z||!isN(z.effective))return '';const nl=noLvl(tk);if(nl)return row('الوقف الفعال','مفيش مستوى','مفيش مستوى اتأهل في سلّم الوقف'+infoBtn('noLvlInfo','مفيش دعم مؤكد ولا دعم مختبر ولا قاع محوري ولا أدنى منخفض في 126 جلسة تحت السعر، فمفيش رقم وقف يتقري كدعم. الإغلاق تحت أدنى إغلاق في 6 شهور = مراجعة بقرار مكتوب، مش بيع.','الوقف')+revLogHtml(tk),'var(--r)');
  const def=String(defTxt||'').split(' · كسر')[0].replace(/\s*\([^)]*\)/g,'').trim();
- const role=(def?def+' · ':'')+'هو الوقف المستخدم في حجم المركز والتنبيهات وكسر الوقف.';
+ const role=(def?def+' · ':'')+'هو الوقف المستخدم في حجم المركز والتنبيهات وكسر الوقف · فوليوم ≥ 40% من متوسط 60 جلسة';
  /* قرار 30/12: رقم واحد على الشاشة ومصدره واحد — العائد/المخاطرة هنا هو نفسه اللي البوابة بتحسبه (x.lv.RR)،
     مش حساب تاني من z.rr اللي كان بياخد مستوى مختلف عن الوقف الحاكم. */
  const _xr=getRC()[tk],_R=(_xr&&_xr.lv&&isN(_xr.lv.RR))?_xr.lv.RR:null,_RN=(_xr&&_xr.lv&&isN(_xr.lv.RRnet))?_xr.lv.RRnet:null;
