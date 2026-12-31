@@ -1330,6 +1330,16 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
   'OLFI':[{value:31.10,source:'مباشر تداول 10/5/2026 — DCF + مضاعفات نظراء',date:'2026-05-10',method:'fair_value',currency:'EGP',shares:400,family:'mubasher',w:.30},{value:32.54,source:'بايونيرز 1/2/2026 — قيمة عادلة معدّلة على عدد الأسهم الحالي',date:'2026-02-01',method:'fair_value',currency:'EGP',shares:400,family:'pioneers',w:.30},{value:35.50,source:'الأهلي فاروس 9/9/2025 — DCF',date:'2025-09-09',method:'fair_value',currency:'EGP',shares:400,family:'pharos',w:.30}],
   'BONY':[{value:7.08,source:'مباشر 24/5/2026 — قيمة عادلة 7.94 على 1,704,403,226 سهم، معدّلة على 1,912,340,419 سهم',date:'2026-05-24',method:'fair_value',currency:'EGP',shares:1912.340419,family:'mubasher',w:.30}]
  },
+ /* قرار أحمد 31/12/2026 (00:09، app chat): «القيم الي انا هبعتلك تدخل ب 15٪ ويتم استبعاد الشواذ بفارق كبير».
+    الجدول ده هو المصدر اللي بعته: ياسمين شاكر — القيم العادلة ومكررات الربحية، بيانات 19/12/2026.
+    الوزن 15% طبقة فوق الرقم المعروض الحالي (مش تغيير في أوزان المراجع المؤهلة اللي اتوافق عليها).
+    الاستبعاد: الفارق النسبي بين الرقمين > 15% (الحد اللي اتقال لأحمد قبل ما يوافق) — الرقم بيتستبعد ويتعرض تحذير.
+    الأرقام اللي عليها * في الجدول: SWDY · TMGH · VLMRA (معلّمة تقديرية عند المصدر). */
+ extTable:{date:'2026-12-19',src:'ياسمين شاكر — القيم العادلة ومكررات الربحية (بيانات 19/12/2026)',w:0.15,cut:0.15,
+  star:['SWDY','TMGH','VLMRA'],
+  v:{ADIB:39.63,AMOC:14.25,ARCC:74.28,BONY:3.99,CIRA:38.15,CLHO:14.86,EFIH:26.35,EGAL:342.09,ETEL:135.43,
+     ISPH:10.55,JUFO:25.94,LCSW:39.21,MCQE:157.20,MFPC:40.18,MPCI:254.83,MTIE:8.12,ORAS:856.29,ORWE:29.83,
+     PHDC:21.40,POUL:7.38,RMDA:5.50,SWDY:117.73,TMGH:136.50,VLMRA:39.10}},
  analyst:{FAIT:[{value:23.70,source:'EFG Hermes — هدف محلل واحد وتوصية بيع',date:null,basis:'تاريخ الأساس وعدد الأسهم غير موثقين؛ لا يدخل وسيطًا ولا نطاق مراجع'}]},
  bankNotes:{ADIB:'حقوق الملكية المنسوبة الدقيقة ومتوسط ROE ثلاث سنوات والأرصدة الربعية غير مكتملة. تكلفة الملكية المستخدمة 28.72% = عائد سند 24.06% + بيتا 1.1012 × 4.23% (بيتا من tools/beta_from_weekly.py على 93 عائد أسبوعي، OLS على EGX30، بلا تعديل توزيعات)',
   SAUD:'متوسط ROE ثلاث سنوات والأرصدة الربعية وأثر مبادلة التوفيق على الأسهم والحقوق غير مكتملة. تكلفة الملكية المستخدمة 27.20% = 24.06% + بيتا 0.7431 × 4.23% (نفس المصدر)',
@@ -1892,7 +1902,18 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
     {value:fvExtOnlyVal,w:fvExtW,source:(fvExtDetail||'مراجع خارجية مؤهلة'),
      date:fvExtRefDate}:null;
   const fvRefOnly=!!_refOnly;
-  const displayValue=isN(approved)?approved:(isN(internal)?internal:(isN(calcOnly)?calcOnly:(_refOnly?_refOnly.value:null)));
+  let displayValue=isN(approved)?approved:(isN(internal)?internal:(isN(calcOnly)?calcOnly:(_refOnly?_refOnly.value:null)));
+  /* قرار أحمد 31/12 (00:09): المصدر الخارجي اللي بعته يدخل بوزن 15%، والشاذ بفارق كبير يتستبعد.
+     الطبقة بتتطبق على الرقم المعروض الحالي: مدمج = الرقم^(1−15%) × رقم المصدر^15% (هندسي، زي بقية الدمج). */
+  const _tb=FV131.extTable||{},_tbv=(_tb.v&&isN(_tb.v[t]))?_tb.v[t]:null;
+  let fvTblVal=_tbv,fvTblW=0,fvTblDrop=false,fvTblGap=null,fvTblStar=!!(_tb.star&&_tb.star.indexOf(t)>=0),fvTblNote=null;
+  if(_tbv!=null&&isN(displayValue)&&displayValue>0){
+    fvTblGap=Math.abs(_tbv-displayValue)/((_tbv+displayValue)/2);
+    if(fvTblGap<=_tb.cut){displayValue=Math.exp((1-_tb.w)*Math.log(displayValue)+_tb.w*Math.log(_tbv));fvTblW=_tb.w;
+      fvTblNote='قيمة المصدر الخارجي '+fmt(_tbv)+' بتاريخ '+String(_tb.date||'').split('-').reverse().join('/')+' داخلة بوزن '+Math.round(_tb.w*100)+'%';}
+    else{fvTblDrop=true;
+      fvTblNote='قيمة المصدر الخارجي '+fmt(_tbv)+' مستبعدة — الفارق '+Math.round(fvTblGap*1000)/10+'% أكبر من '+Math.round(_tb.cut*100)+'%';}
+  }
   /* قرار أحمد 29/12/2026: أي قيمة عادلة تتعرض بوسم «تقديرية» واحد لكل السهام — لا «قيمة معتمدة» ولا «تقدير داخلي».
      اللي مالهاش قيمة معروضة (بنك بلا قيمة أو سهم ناقص المدخلات) تفضل حالتها زي ما هي. */
  const fvState=fvRefOnly?'مرجع خارجي':((approved!=null||internal!=null)?'تقديرية':(bank?'حسابي فقط/غير مكتمل':'غير مكتملة'));
@@ -1906,7 +1927,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const comps=[S1,T1,U1,V1].filter(isN),W=comps.reduce((a,b)=>a+b,0),X=comps.length>=3;
   const Y=X?100*W/(R.atr[0]+R.dd[0]+R.liq[0]+(isN(U1)?R.beta[0]:0)):null;
   const Z=(tc&&tc.ok&&f.ok)?1:0;
-  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,fvRefOnly,refOnly:_refOnly,analyst,qual,AI,AJ,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtSpread,fvExtWhy,fvBlendW,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:AM,fvTierOn:false}});
+  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,fvRefOnly,refOnly:_refOnly,analyst,qual,AI,AJ,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtSpread,fvExtWhy,fvBlendW,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:AM,fvTierOn:false,fvTblVal,fvTblW,fvTblDrop,fvTblGap,fvTblStar,fvTblNote,fvTblDate:(_tb.date||null),fvTblSrc:(_tb.src||null)}});
  // --- حسابات: المستويات والمراكز والبوابات
  const rows={};let portMV=0;
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t)>0?px(t):ST[t].price;const q=p?p.q:0;portMV+=q*d});
@@ -7208,6 +7229,13 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
     +' · '+L('داخل بوزن '+Math.round((v.refOnly.w||0)*100)+'% كمرجع خارجي — مفيش نموذج للمقارنة')
     +'</div>')
   :'';
+ /* قرار أحمد 31/12 (00:09): سطر المصدر الخارجي اللي بعته — الرقم والوزن، أو سبب الاستبعاد بتحذير ظاهر. */
+ const _tblSrc=(v.fvTblVal!=null&&v.fvTblNote)
+  ?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:6px">'
+    +L(v.fvTblNote)+(v.fvTblStar?' · '+L('الرقم معلَّم تقديري عند المصدر (*)'):'')
+    +((v.fvTblDrop)?' · <b style="color:var(--warn)">'+L('تحذير: الرقم مش داخل في القيمة المعروضة')+'</b>':'')
+    +'</div>')
+  :'';
  /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
     النطاق بهامش 7% من عرضه، فلو السعر برة النطاق المؤشر بيفضل جوه البار والتسميات بعيدة عن الطرف. مفيش أي تغيير في الأرقام. */
  /* المقياس: النطاق (أقل..أعلى) لازم ياخد 35% من عرض البار على الأقل. لو السعر بعيد لدرجة إنه بيخنق
@@ -7252,7 +7280,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* v1.4.4: سطر المرجع الخارجي — القيمة المعتمدة توضح إنها وسيط النموذج ومرجع خارجي متفق (تباعد ≤15%)،
     ولو المعروض هو النموذج يظهر المدى وسببه (وتحذير فوق 40%). مفيش متوسط مخفي. */
  const _fpCap=(_fp==null||fv==null)?'':`<div class="mut" style="margin-top:6px;font-size:12px;direction:rtl">${L('السعر '+(_fp>=0?'أعلى من':'أقل من')+' القيمة الأساسية ('+fmtP(fv)+') بـ '+fmt(Math.abs(_fp),1)+'%')}</div>`;
- return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_refSrc}</div>`;}
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_refSrc}${_tblSrc}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
