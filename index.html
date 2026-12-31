@@ -7251,7 +7251,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
   ?('<div class="fvxt" data-fitline dir="rtl"><span>'+L('قيمة خارجية')+' <b>'+fmt(v.fvTblVal)+'</b>'
     +' · '+L(v.fvTblShort||'مصدر خارجي')+' '+String(v.fvTblDate||'').split('-').reverse().join('/')
     +' · '+((v.fvTblGap>=0?'+':'−')+fmt(Math.abs(v.fvTblGap)*100,1)+'% '+L('عن قيمتنا'))
-    +' · '+L(v.fvTblDrop?'مش داخلة':'بوزن '+Math.round((v.fvTblW||0)*100)+'%')
+    +(v.fvTblDrop?'':(' · '+L('بوزن '+Math.round((v.fvTblW||0)*100)+'%')))
     +(v.fvTblStar?' *':'')+'</span></div>')
   :'';
  /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
