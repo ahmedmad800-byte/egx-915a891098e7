@@ -949,6 +949,20 @@ html[data-theme=dark] .fin2{--canvas:#101419;--card:#181E25;--elevated:#222A34;-
 .div-col .dy{font-size:12px;color:var(--ts);margin-top:4px}
 .div-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .div-kpi{background:var(--elevated);border-radius:12px;padding:10px}
+/* تعديلات أحمد 1/1/2027 */
+#chRead{white-space:normal;overflow:visible;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.idxbig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.idxbig .ib{border-radius:18px;padding:12px 6px 8px;text-align:center;color:#fff;min-width:0}
+.idxbig .ib.up{background:linear-gradient(160deg,#0b7a5c,#075f47)}
+.idxbig .ib.dn{background:linear-gradient(160deg,#b02a30,#8c1d23)}
+.idxbig .ib.flat{background:linear-gradient(160deg,#5b6672,#424b55)}
+.idxbig .nm{font-size:12px;font-weight:700;opacity:.85;direction:ltr}
+.idxbig .vl{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.idxbig .cap{display:inline-block;background:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;margin-top:4px}
+.idxbig .ib.up .cap{color:#075f47}.idxbig .ib.dn .cap{color:#8c1d23}.idxbig .ib.flat .cap{color:#424b55}
+.idxbig .idxspark{height:30px}
+.tgtgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.info-sec{margin:6px 0}.info-sec b{display:block}
 </style></head><body>
 <div id="app"></div>
 <script src="data.js?v=36"></script>
@@ -4778,7 +4792,7 @@ function chartIg(tk,n){
  const e50=D.map(d=>m50[d]!=null?m50[d]:null),e200=D.map(d=>m200[d]!=null?m200[d]:null);
  const pool=[].concat(P).concat(e50.filter(isN)).concat(e200.filter(isN));
  [sup,sup2,res,res2,stop,tgt].forEach(v=>{if(isN(v))pool.push(v)});
- let mn=Math.min.apply(null,pool),mx=Math.max.apply(null,pool);
+ if(!pool.length)pool.push(price||1);let mn=Math.min.apply(null,pool),mx=Math.max.apply(null,pool);if(!(mx>mn)){mx+=1;mn-=1}
  const pad=((mx-mn)||1)*0.06;mn-=pad;mx+=pad;
  const y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb),bw=(W-pl-pr)/a.length,X=i=>pl+bw*(i+.5);
  const cs=k=>{try{return getComputedStyle(document.documentElement).getPropertyValue(k).trim()||''}catch(e){return ''}};
@@ -7622,7 +7636,7 @@ function techReadout(tk,i){
 }
 function techWire(tk){
  const st=techState(tk);
- const draw=()=>{const w=document.getElementById('chw');if(w)w.innerHTML=techChartSvg(tk);techReadout(tk,null);bind()};
+ let raf=0;const draw=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{const w=document.getElementById('chw');if(w)w.innerHTML=techChartSvg(tk);techReadout(tk,null);bind()}catch(e){}})};
  const push=()=>{st.hist.push({count:st.count,off:st.off,lab:st.lab});if(st.hist.length>30)st.hist.shift();st.redo=[]};
  function bind(){
   const svg=document.getElementById('ch');if(!svg)return;
@@ -7672,7 +7686,7 @@ function techWire(tk){
   b.classList.add('on');st.mode=b.dataset.m;draw()});
  document.querySelectorAll('#tf a').forEach(x=>x.onclick=()=>{
   if(x.dataset.lab==='1H')return;push();st.lab=x.dataset.lab;st.off=0;
-  st.count=x.dataset.lab==='1W'?52:x.dataset.lab==='1M'?36:60;
+  st.count={'1W':52,'1M':36,'3M':63,'6M':126,'1Y':252,'2Y':452}[x.dataset.lab]||60;
   document.querySelectorAll('#tf a').forEach(y=>y.classList.remove('on'));x.classList.add('on');draw()});
  document.querySelectorAll('#techChart [data-line]').forEach(el=>el.onclick=()=>{
   const hid=lineTgl(tk,el.dataset.line);el.classList.toggle('lvhid',hid);
@@ -7748,16 +7762,19 @@ function d3Tech(head,tk){
   return `<div class="tbox ${cls}"><div class="n">${L(n)}</div><div class="v tnum">${fmt(v)}</div><div class="d tnum">${pct((v/price-1)*100,1)}</div></div>`};
  const lvCard=`<div class="card d3" id="techLv">
  <div class="tgrid2">${lvBox('مقاومة 1',lad.R[0],'warn')}${lvBox('مقاومة 2',lad.R[1],'warn')}</div>
- <div class="tgrid3" style="margin-top:8px">${lvBox('دعم 1',lad.S[0],'')}${lvBox('دعم 2',lad.S[1],'')}${lvBox('وقف الخسارة',stop,'stop')}</div></div>`;
+ <div class="tgrid3" style="margin-top:8px">${lvBox('وقف الخسارة',stop,'stop')}${lvBox('دعم 1',lad.S[0],'')}${lvBox('دعم 2',lad.S[1],'')}</div></div>`;
  /* د) الأهداف الفنية ووقف الخسارة */
  const t1=isN(pl.res)?pl.res:(lad.R[0]?lad.R[0].lv:null);
  const t2=(lad.R[1]&&isN(lad.R[1].lv))?lad.R[1].lv:null;
  const rr=(t1!=null&&stop!=null&&price>stop)?(t1-price)/(price-stop):null;
  const dur=v=>{if(v==null||!(s.atr>0))return null;const ses=Math.pow(Math.abs(v/price-1)/(s.atr/100*.9),2);return isFinite(ses)?Math.max(1,Math.round(ses)):null};
- const tgtRow=(n,v)=>`<div class="trow"><span>${L(n)}<span class="mut" style="display:block;font-size:12px">${v!=null&&dur(v)!=null?L('مدة تقديرية (حسب ATR) نحو '+dur(v)+' جلسة'):L('المدة غير متاحة')}</span></span><b class="tnum">${v!=null?fmt(v)+' <span style="color:var(--status-pos)">'+pct((v/price-1)*100,1)+'</span>':'— '+L('غير متاح')}</b></div>`;
+ const histDur=v=>{if(v==null)return null;let hits=[];for(let i=0;i<hist.length;i++){for(let j=i+1;j<Math.min(hist.length,i+253);j++){if(hist[j].c>=hist[i].c*(v/price)){hits.push(j-i);break}}}if(hits.length<5)return null;hits.sort((a,b)=>a-b);return hits[Math.floor(hits.length/2)]};
+ const lvlInfo=(id,title,z,calc,extra)=>infoBtn(id,'<span class="info-sec"><b>موقعه من السلم</b>'+(z?((z.n!=null?z.n+' لمسات':'')+(z.age!=null?' · آخر لمسة من '+z.age+' جلسة':'')):'غير مسجل في السلم')+'</span><span class="info-sec"><b>كيف تم احتسابه</b>'+calc+'</span>'+(extra||''),title);
+ const tgtBox=(n,v,z,id)=>`<div class="tbox"><div class="n">${L(n)}${lvlInfo(id,n,z,'أقرب مقاومة غير مكسورة فوق السعر في سلم المستويات.','<span class="info-sec"><b>المدة التاريخية للوصول</b>'+(histDur(v)!=null?'وسيط نحو '+histDur(v)+' جلسة تاريخيًا':'غير مثبتة بعدد كافٍ')+(dur(v)!=null?' · تقدير التذبذب نحو '+dur(v)+' جلسة':'')+'</span>')}</div><div class="v tnum" style="color:var(--status-pos)">${v!=null?fmt(v):'—'}</div><div class="d tnum" style="color:var(--status-pos)">${v!=null?pct((v/price-1)*100,1):L('غير متاح')}</div></div>`;
+ const stopZ=lad.S.find(z=>z&&Math.abs(z.lv-stop)<.01)||lad.S[0];
  const tgtCard=`<div class="card d3" id="techTgt"><div class="h"><span>${L('الأهداف الفنية ووقف الخسارة')}</span>${rr!=null?`<span class="tbadge ${rr>=2?'pos':'neg'}"><bdi dir="ltr">R:R ${fmt(rr,2)}</bdi></span>`:''}</div>
- ${tgtRow('هدف أول (فني)',t1)}${tgtRow('هدف ثانٍ (فني)',t2)}
- <div class="trow"><span>${L('وقف الخسارة (إغلاق)')}</span><b class="tnum" style="color:var(--status-neg)">${stop!=null?fmt(stop)+' '+pct((stop/price-1)*100,1):'—'}</b></div></div>`;
+ <div class="tgtgrid">${tgtBox('هدف أول (فني)',t1,lad.R[0],'tgt1_'+tk)}${tgtBox('هدف ثانٍ (فني)',t2,lad.R[1],'tgt2_'+tk)}</div>
+ <div class="trow"><span>${L('وقف الخسارة (إغلاق)')}${lvlInfo('stopI_'+tk,'وقف الخسارة',stopZ,'أقوى دعم حاكم في سلم المستويات تحت السعر، وإغلاقان متتاليان تحته يفتحان المراجعة.','')}</span><b class="tnum" style="color:var(--status-neg)">${stop!=null?fmt(stop)+' '+pct((stop/price-1)*100,1):'—'}</b></div></div>`;
  /* هـ) نطاق 52 أسبوع + المدى اليومي + OHLC */
  const cd=candles(tk,250);
  const r52=cd.length?{hi:Math.max.apply(null,cd.map(z=>z.h)),lo:Math.min.apply(null,cd.map(z=>z.l)),n:cd.length}:null;
@@ -7779,15 +7796,17 @@ function d3Tech(head,tk){
  const macd=(()=>{if(cl.length<35)return null;const e12=emaArr(cl,12),e26=emaArr(cl,26),d=e12.map((v,i)=>v-e26[i]),sig=emaArr(d,9),i=d.length-1;return{v:d[i]-sig[i],above:d[i]>=sig[i]}})();
  const obv=(()=>{const h=hist.slice(-21);if(h.length<10||h.some(z=>!isN(z.v)))return null;let sum=0;for(let i=1;i<h.length;i++)sum+=(h[i].c>h[i-1].c?1:h[i].c<h[i-1].c?-1:0)*h[i].v;return sum>0?'▲ تجميع':sum<0?'▼ تصريف':'محايد'})();
  const rsi=isN(s.rsi)?s.rsi:null;
- const emaCell=(lab,v,sub)=>`<div class="tbox"><div class="n"><bdi dir="ltr">${lab}</bdi></div><div class="v tnum">${v!=null?fmt(v):'—'}</div><div class="d">${sub}</div></div>`;
+ const emaCell=(lab,v,sub)=>{const c=v==null?'var(--text-secondary)':price>v?'var(--status-pos)':price<v?'var(--status-neg)':'var(--status-warn)';return `<div class="tbox"><div class="n"><bdi dir="ltr">${lab}</bdi></div><div class="v tnum">${v!=null?fmt(v):'—'}</div><div class="d" style="color:${c}">${sub}</div></div>`};
  const indCard=`<div class="card d3" id="techInd"><div class="h"><span>${L('مؤشرات الزخم والمتوسطات')}</span></div>
  ${rsi!=null?`<div class="trow" style="border:0;padding-bottom:0"><span><bdi dir="ltr">RSI (14)</bdi></span><span class="tbadge ${rsi>70?'neg':rsi<30?'pos':'warn'}">${L(rsi>70?'تشبع شرائي':rsi<30?'تشبع بيعي':'حيادي')} <span class="tnum">${Math.round(rsi)}</span></span></div>
  <div class="tbar rsi" style="margin-top:14px"><span class="halo" style="inset-inline-start:${Math.max(0,Math.min(100,rsi)).toFixed(1)}%"></span></div>
  <div class="tends"><span>${L('تشبع بيعي <30')}</span><span>${L('حيادي 30–70')}</span><span>${L('تشبع شرائي >70')}</span></div>`
  :`<div class="mut">${L('مؤشر القوة النسبية غير متاح')}</div>`}
- <div class="tgrid2" style="margin-top:8px">
+ <div class="tgrid3" style="margin-top:8px">
+ ${emaCell('EMA 20',e20,e20!=null?`<span class="tnum">${pct((price/e20-1)*100,1)}</span> ${L(price>e20?'السعر فوقه':'السعر تحته')}`:L('غير متاح'))}
  ${emaCell('EMA 50',e50,e50!=null?`<span class="tnum">${pct((price/e50-1)*100,1)}</span> ${L(price>e50?'السعر فوقه':'السعر تحته')}`:L('غير متاح'))}
  ${emaCell('EMA 200',e200,e200!=null?`<span class="tnum">${pct((price/e200-1)*100,1)}</span> ${L(e50!=null?(e50>e200?'تقاطع صاعد ▲':'تقاطع هابط ▼'):'')}`:L('تاريخ غير كافٍ'))}
+ </div><div class="tgrid2" style="margin-top:8px">
  <div class="tbox"><div class="n"><bdi dir="ltr">MACD (12,26,9)</bdi></div><div class="v tnum" style="color:${macd?(macd.above?'var(--status-pos)':'var(--status-neg)'):'inherit'}">${macd?fmt(macd.v,2):'—'}</div><div class="d">${macd?`<span class="tbadge ${macd.above?'pos':'neg'}">${L(macd.above?'▲ زخم صاعد':'▼ زخم هابط')}</span>`:L('غير متاح')}</div></div>
  <div class="tbox"><div class="n">${L('السيولة')} <bdi dir="ltr">OBV</bdi></div><div class="v" style="font-size:14px;color:${obv&&obv[0]==='▲'?'var(--status-pos)':obv&&obv[0]==='▼'?'var(--status-neg)':'inherit'}">${obv?L(obv):'—'}</div><div class="d">${L('اتجاه فقط')}</div></div>
  </div></div>`;
@@ -7799,8 +7818,8 @@ function d3Tech(head,tk){
  const volBadge=(volNow!=null&&volHist)?(volNow>volHist*1.25?'مرتفع':volNow>volHist*1.05?'أعلى قليلاً':'طبيعي'):null;
  const volCard=`<div class="card d3" id="techVol2"><div class="h"><span>${L('التذبذب والمخاطرة والسيولة')}</span></div>
  <div class="tgrid2">
-  <div class="tbox"><div class="n"><bdi dir="ltr">ATR (14)</bdi></div><div class="v tnum">${atrEgp!=null?fmt(atrEgp):'—'}</div><div class="d">${isN(s.atr)?`<span class="tnum">${fmt(s.atr,1)}%</span> ${L('يوميًا')}`:''}</div></div>
-  <div class="tbox"><div class="n">${L('بيتا السهم')} <bdi dir="ltr">(Beta)</bdi></div><div class="v tnum">${isN(s.beta)?fmt(s.beta,2):'—'}</div><div class="d">${isN(s.beta)?L(s.beta>1?'أعنف من السوق':'أهدأ من السوق'):L('غير متاح')}</div></div>
+  <div class="tbox"><div class="n"><bdi dir="ltr">ATR (14)</bdi></div><div class="v tnum">${atrEgp!=null?fmt(atrEgp):'—'}</div><div class="d" style="color:${isN(s.atr)?(s.atr>=4?'var(--status-neg)':s.atr>=2.5?'var(--status-warn)':'var(--status-pos)'):'inherit'}">${isN(s.atr)?`<span class="tnum">${fmt(s.atr,1)}%</span> ${L(s.atr>=4?'تذبذب عالٍ يوميًا':s.atr>=2.5?'تذبذب متوسط يوميًا':'تذبذب هادئ يوميًا')}`:''}</div></div>
+  <div class="tbox"><div class="n">${L('بيتا السهم')} <bdi dir="ltr">(Beta)</bdi></div><div class="v tnum">${isN(s.beta)?fmt(s.beta,2):'—'}</div><div class="d" style="color:${isN(s.beta)?(s.beta>1.2?'var(--status-neg)':s.beta>0.8?'var(--status-warn)':'var(--status-pos)'):'inherit'}">${isN(s.beta)?L(s.beta>1?'أعنف من السوق':'أهدأ من السوق'):L('غير متاح')}</div></div>
  </div>
  ${volNow!=null?`<div class="trow" style="border:0;padding-bottom:0"><span>${L('التذبذب السنوي للسهم')}</span><span class="tbadge ${volBadge==='مرتفع'?'neg':volBadge==='أعلى قليلاً'?'warn':'pos'}">${L(volBadge||'')} <span class="tnum">${fmt(volNow,0)}%</span></span></div>
  <div class="tbar" style="margin-top:14px"><span class="fill" style="width:${Math.max(2,Math.min(100,volNow/1.2)).toFixed(1)}%"></span>${volHist!=null?`<span class="avg" style="inset-inline-start:${Math.max(0,Math.min(100,volHist/1.2)).toFixed(1)}%"></span>`:''}</div>
@@ -7833,18 +7852,19 @@ function d3Tech(head,tk){
  const anlN=A?((A.i&&isN(A.i[1]))?A.i[1]:((A.a&&isN(A.a[1]))?A.a[1]:null)):null;
  const anlLo=(A&&A.v&&isN(A.v[0]))?A.v[0]:null,anlHi=(A&&A.v&&isN(A.v[1]))?A.v[1]:null;
  const anlAvg=(A&&A.i&&isN(A.i[0]))?A.i[0]:((A&&A.a&&isN(A.a[0]))?A.a[0]:null);
+ const anlVals=[anlLo,anlHi,anlAvg,price].filter(isN);
+ const anlSingle=(anlLo==null||anlHi==null||!(anlHi>anlLo))&&anlAvg!=null;
  const anlBar=(()=>{if(anlLo==null||anlHi==null||!(anlHi>anlLo))return '';
-  const pos=Math.max(0,Math.min(100,(price-anlLo)/(anlHi-anlLo)*100));
-  const avgPos=anlAvg!=null?Math.max(0,Math.min(100,(anlAvg-anlLo)/(anlHi-anlLo)*100)):null;
-  return `<div class="tbar rng"><span class="halopx tnum" style="inset-inline-start:${pos.toFixed(1)}%">${fmt(price)}</span><span class="halo" style="inset-inline-start:${pos.toFixed(1)}%"></span>${avgPos!=null?`<span class="avg" style="inset-inline-start:${avgPos.toFixed(1)}%"></span>`:''}</div>
+  const lo=Math.min.apply(null,anlVals),hi=Math.max.apply(null,anlVals),pad=(hi-lo)*.08||1;
+  const P=v=>Math.max(0,Math.min(100,(v-(lo-pad))/((hi+pad)-(lo-pad))*100));
+  return `<div class="tbar rng"><span class="halopx tnum" style="inset-inline-start:${P(price).toFixed(1)}%">${fmt(price)}</span><span class="halo" style="inset-inline-start:${P(price).toFixed(1)}%"></span>${anlAvg!=null?`<span class="avg" style="inset-inline-start:${P(anlAvg).toFixed(1)}%"></span>`:''}</div>
   <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(anlLo)}</span></span><span>${L('متوسط')} <span class="tnum">${anlAvg!=null?fmt(anlAvg):'—'}</span></span><span>${L('أعلى')} <span class="tnum">${fmt(anlHi)}</span></span></div>`})();
  const anlSrc=[];
- if(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))anlSrc.push('Investing.com: '+fmt(A.i[0],2)+(A.i[1]!=null?' · '+(A.i[1]==1?'محلل واحد':A.i[1]+' محللين'):''));
- if(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))anlSrc.push('AlphaSpread: '+fmt(A.a[0],2)+(A.a[1]!=null?' · '+(A.a[1]==1?'محلل واحد':A.a[1]+' محللين'):''));
- if(A&&A.v&&isN(A.v[0])&&isN(A.v[1]))anlSrc.push('TradingView: نطاق '+fmt(A.v[0],2)+' – '+fmt(A.v[1],2));
- const anlCard=`<div class="card d3" id="techAnl"><div class="h"><span>${L('أهداف المحللين (12 شهرًا)')}${infoBtn('techAnlSrc_'+tk,(anlSrc.length?anlSrc.join(' · ')+'. ':'')+'تقدير أساسي سنوي من مصادر خارجية مسجلة، بار النطاق أدنى ومتوسط وأعلى وموقع السعر الحالي منه، ولا يدخل هدف التطبيق ولا قراره.','مصادر أهداف المحللين')}</span><span class="tbadge">${L('تقدير أساسي سنوي'+(anlN!=null?' · '+anlN+' محللين':''))}</span></div>
- ${(anlLo!=null||anlAvg!=null)?anlBar
- :`<div class="mut">${L('لا تغطية محللين')}</div>`}</div>`;
+ if(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))anlSrc.push('<div>Investing.com: '+fmt(A.i[0],2)+(A.i[1]!=null?' · '+(A.i[1]==1?'محلل واحد':A.i[1]+' محللين'):'')+'</div>');
+ if(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))anlSrc.push('<div>AlphaSpread: '+fmt(A.a[0],2)+(A.a[1]!=null?' · '+(A.a[1]==1?'محلل واحد':A.a[1]+' محللين'):'')+'</div>');
+ if(A&&A.v&&isN(A.v[0])&&isN(A.v[1]))anlSrc.push('<div>TradingView: نطاق '+fmt(A.v[0],2)+' – '+fmt(A.v[1],2)+'</div>');
+ const anlCard=`<div class="card d3" id="techAnl"><div class="h"><span>${L('أهداف المحللين (12 شهرًا)')}${infoBtn('techAnlSrc_'+tk,(anlSrc.length?anlSrc.join(''):'')+'تقدير أساسي سنوي من مصادر خارجية مسجلة، بار النطاق أدنى ومتوسط وأعلى وموقع السعر الحالي منه، ولا يدخل هدف التطبيق ولا قراره.','مصادر أهداف المحللين')}</span><span class="tbadge">${L('تقدير أساسي سنوي'+(anlN!=null?' · '+anlN+' محللين':''))}</span></div>
+ ${anlBar?anlBar:(anlSingle?`<div>${L('هدف المحللين')} <b class="tnum">${fmt(anlAvg)}</b>${anlN!=null?' · '+anlN+' '+L('محللين'):''}</div>`:`<div class="mut">${L('لا تغطية محللين')}</div>`)}</div>`;
  return head+trendCard+chartCard+lvCard+tgtCard+rangeCard+indCard+volCard+rsCard+anlCard+tabs('an');
 }
 
@@ -8023,7 +8043,7 @@ function fin2Tab(tk,fx){
  const summary=`<div class="card">${_effBox}<div style="display:flex;gap:14px;align-items:center"><div style="text-align:center">${ring}<div class="mut" style="font-size:12px">من <span class="num">100</span></div><div class="mut" style="font-size:12px;line-height:1.35">اكتمال البيانات <span class="num">${_fcP!=null?fmt(_fcP,0)+'%':'—'}</span>${_fcN?' ('+_fcN+')':''}</div></div>
  <div style="flex:1;min-width:0"><span class="fin2-master-pill" style="background:var(--${pillCol}-soft);color:var(--${pillCol})">${pillCol==='pos'?'▲':pillCol==='neg'?'▼':'●'} ${L(tw||'اتجاه التسعة أشهر غير مكتمل')}</span>
  <div style="font-size:16px;font-weight:800;margin-top:8px">مؤشر القوة المالية: ${L(cls)}</div>
- <div class="mut" style="font-size:12px">${score==null?'القوائم المالية مش مكتملة لحساب المؤشر.':'درجة المحرك المالية من القوائم، مش احتمال نجاح. · صافي الربح المعروض إجمالي القوائم (قبل حقوق الأقلية) · ربحية السهم على نصيب مساهمي الشركة الأم — الأساس محتاج قرار أحمد.'}</div></div></div>
+ </div></div>
  <div class="fv-box fin2-fvbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b>نطاق القيمة العادلة</b>${infoBtn('fin2fv_'+tk,'المنهجية: تقدير داخلي من القوائم والمضاعفات، والقرار يقرأ القيمة المركزية بس؛ النطاق تشتت مدخلات مش هدف ولا دعم. آخر مراجعة: '+(fvAsOf(tk)?DMY(fvAsOf(tk)):'غير مسجلة')+'. أبرز مخاطرة مالية: '+(tw?('اتجاه التسعة أشهر: '+tw):'اكتمال القوائم')+'. ده بيقلل التشتت المعروض، مش عدم اليقين.','نطاق القيمة العادلة')}</span></div>
  <div class="mut" style="font-size:12px;margin-top:6px">${fvC!=null?('القيمة المركزية المعتمدة للقرار: <b class="num" style="color:var(--tp)">'+L(fmt(fvC,2))+'</b> ج.م'):'مفيش قيمة مركزية معتمدة لهذا السهم — نقص بيانات.'}</div></div></div>`;
  /* ب) لقطة السوق 2×2 */
@@ -9717,9 +9737,9 @@ function marketPage(subtab){
   const mn=Math.min(...a),mx=Math.max(...a),rg=(mx-mn)||1;
   const pts=a.map((v,i)=>(i/(a.length-1)*100).toFixed(1)+','+(30-(v-mn)/rg*26).toFixed(1)).join(' ');
   const up=dayCh==null?a[a.length-1]>=a[0]:dayCh>=0;
-  return `<svg class="idxspark" viewBox="0 0 100 34" preserveAspectRatio="none" role="img" aria-label="${L(k+' آخر '+a.length+' جلسة')}"><polyline points="${pts}" fill="none" stroke="${up?'var(--g)':'var(--r)'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="dl" style="text-align:center">${L('آخر '+a.length+' جلسة')}</div>`};
+  return `<svg class="idxspark" viewBox="0 0 100 34" preserveAspectRatio="none" role="img" aria-label="${L(k+' آخر '+a.length+' جلسة')}"><polyline points="${pts}" fill="none" stroke="${up?'#D9B86C':'#FFFFFF'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="dl" style="text-align:center">${L('آخر '+a.length+' جلسة')}</div>`};
  const _now=new Date(),_cp={};new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(_now).forEach(x=>_cp[x.type]=x.value);const _mins=(+_cp.hour)*60+(+_cp.minute);const _cairoDay=new Date(+_cp.year,+_cp.month-1,+_cp.day);const mktOpen=isTrading(_cairoDay)&&_mins>=600&&_mins<870;const mktToday=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',weekday:'long'}).format(_now)+' '+_cp.day+'/'+_cp.month+'/'+_cp.year;
- const idxRow=`<div class="dcard idxouter"><div class="dgrid g3">${idxs.map(x=>`<div class="dcard"><div class="dl">${L(x.k)}</div><div class="dv" style="margin-top:2px">${isN(x.l)?L(fmt(x.l,0)):'—'}</div><div style="margin-top:4px">${x.ch==null?'<span class="dl">—</span>':`<span class="idxch ${x.ch>=0?'up':'dn'}">${x.ch>=0?'▲':'▼'} ${L(pct(x.ch,1))}</span>`}</div>${spark(x.k,x.ch)}</div>`).join('')}</div><div class="idxsub">${L(sub)}</div></div>`;
+ const idxRow=`<div class="dcard idxouter"><div class="idxbig">${idxs.map(x=>`<div class="ib ${x.ch==null?'flat':x.ch>=0?'up':'dn'}"><div class="nm">${x.k==='EGX70'?'EGX70 EWI':x.k}</div><div class="vl">${isN(x.l)?fmt(x.l,2):'—'}</div><div><span class="cap">${x.ch==null?'—':(x.ch>=0?'▲ ':'▼ ')+fmt(Math.abs(x.ch),2)+'%'}</span></div>${spark(x.k,x.ch)}</div>`).join('')}</div><div class="idxsub">${L(sub)}</div></div>`;
  const al=mktAlign();
  const alCard=al?`<div class="dcard c"><div class="dh" title="${al.full.replace(/"/g,'')}">${al.head}</div><div style="margin-top:4px;font-size:12px"><b>${L(String(al.up))}</b> <span class="dl">${L('صاعد مقابل')}</span> <b>${L(String(al.dn))}</b> <span class="dl">${L('نازل')}</span></div></div>`:'';
  const bw=(()=>{const DD=mkData();if(!DD)return '';
