@@ -2924,6 +2924,9 @@ function resScan(tk,win){const W=SUP_STOP,h=(S.hist[tk]||[]).filter(x=>isN(x.l)&
  if(!sw.length)return [];
  const cl=[];sw.forEach(x=>{const t=cl.find(c=>Math.abs(x.h/c.ref-1)<=W.cluster);if(t){t.pts.push(x);t.ref=t.pts.reduce((a,y)=>a+y.h,0)/t.pts.length}else cl.push({ref:x.h,pts:[x]})});
  return cl.map(c=>{const last=c.pts[c.pts.length-1];return {level:c.ref,touches:c.pts.length,lastDate:last.d,ago:n-1-last.i,win:n}})}
+const AZ={win:126,cluster:0.015,swingK:3,minTouch:2,strong:60,
+ w:{freq:30,strength:25,vol:15,recency:15,lows:10,psych:5},
+ freqCap:4,strengthCap:0.06,volCap:1.5,lowsTol:0.02,lowsFade:0.08,reboundWin:10};
 function _psychStep(lv){return lv>=200?25:lv>=100?10:lv>=50?5:lv>=20?2:lv>=10?1:lv>=5?0.5:0.25}
 function _psych(lv){if(!(lv>0))return 0;const st=_psychStep(lv),r=lv/st,k=Math.round(r);return Math.abs(lv-k*st)<=lv*0.01?1:0}
 function strongSupport(tk,price){
