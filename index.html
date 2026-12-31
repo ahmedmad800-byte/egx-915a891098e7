@@ -4005,8 +4005,8 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
  const okB=lv=>isN(lv)&&lv>0&&lv<price&&(price-lv)>=half;
  const pick=a=>{if(!a||!a.length)return null;a.sort((x,y)=>y.touches-x.touches||x.ago-y.ago);return a[0]};
  const _v60=(()=>{const hh=(S.hist[tk]||[]).filter(x=>isN(x.v)&&x.v>0);if(hh.length<60)return null;const w60=hh.slice(-60);return w60.reduce((a,b)=>a+b.v,0)/w60.length})();
- /* قرار أحمد 31/12 (19:25): الفوليوم شرط تأهيل للدرجات ١ و٢ و٣ — متوسط فوليوم قيعان العنقود (نفس cluster 1.5%) ÷ متوسط آخر 60 جلسة.
-    هامش (hysteresis): يتأهل عند 0.45 ويفضل متأهل لحد ما ينزل تحت 0.35 · الدرجتان ٤ و٥ بلا فلتر · أقل من 60 جلسة الفلتر بيتعطل ·
+ /* قرار أحمد 31/12 (19:29): الفوليوم شرط تأهيل للدرجات ١ و٢ و٣ — متوسط فوليوم قيعان العنقود (نفس cluster 1.5%) ÷ متوسط آخر 60 جلسة.
+    هامش (hysteresis): يتأهل عند 0.40 ويفضل متأهل لحد ما ينزل تحت 0.35 · الدرجتان ٤ و٥ بلا فلتر · أقل من 60 جلسة الفلتر بيتعطل ·
     ومفيش وقف يطلع لفوق: بناخد الأقل بين السلم المفلتر وغير المفلتر. */
  const _vbars=(S.hist[tk]||[]).filter(x=>isN(x.h)&&isN(x.l)&&isN(x.c));
  const _vKeep=level=>{
@@ -4022,7 +4022,7 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
    const vv=_vbars.slice(Math.max(0,i+1-60),i+1).map(x=>x.v).filter(v=>isN(v)&&v>0);
    if(vv.length<60)return true;
    const r=(vs/vc)/(vv.reduce((a,b)=>a+b,0)/vv.length);
-   if(r>=0.45)return true;
+   if(r>=0.40)return true;
    if(r<0.35)return false;
   }
   return false;
@@ -4030,7 +4030,7 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
  const _vOKv=(lv,va)=>{
   if(_v60==null||!isN(va))return true;
   const r=va/_v60;
-  if(r>=0.45)return true;
+  if(r>=0.40)return true;
   if(r<0.35)return false;
   return _vKeep(lv);
  };
