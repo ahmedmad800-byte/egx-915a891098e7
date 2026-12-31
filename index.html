@@ -33,6 +33,8 @@ body{font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;font-size:14px;
 .idx{border-radius:12px;padding:8px;text-align:center}
 .tile{border-radius:12px;padding:8px 10px;background:var(--card2);border:1px solid var(--soft);cursor:pointer;min-height:58px}.tile.open{border-color:var(--bl);background:var(--tbl)}
 .tile .n{font-size:16px;font-weight:700;float:left}.tile .tt{font-weight:700;font-size:12px}
+.fvxt{display:flex;justify-content:center;margin-top:6px;overflow:hidden;max-width:100%}
+.fvxt>span{white-space:nowrap;font-size:11px;line-height:1.7;color:var(--mut);display:inline-block;transform-origin:center}
 .est{background:var(--tam);color:var(--amt);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;margin-inline-start:4px;white-space:nowrap}
 .dem{background:var(--soft);color:var(--dem-fg);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap}.prop{background:var(--tpu);color:var(--prop-fg);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap}
 input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;background:var(--card);color:var(--ink)}
@@ -1335,7 +1337,7 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
     الوزن 15% طبقة فوق الرقم المعروض الحالي (مش تغيير في أوزان المراجع المؤهلة اللي اتوافق عليها).
     الاستبعاد: الفارق النسبي بين الرقمين > 15% (الحد اللي اتقال لأحمد قبل ما يوافق) — الرقم بيتستبعد ويتعرض تحذير.
     الأرقام اللي عليها * في الجدول: SWDY · TMGH · VLMRA (معلّمة تقديرية عند المصدر). */
- extTable:{date:'2026-12-19',src:'ياسمين شاكر — القيم العادلة ومكررات الربحية (بيانات 19/12/2026)',w:0.15,cut:0.15,
+ extTable:{date:'2026-12-19',src:'ياسمين شاكر — القيم العادلة ومكررات الربحية (بيانات 19/12/2026)',short:'ياسمين شاكر',w:0.15,cut:0.15,
   star:['SWDY','TMGH','VLMRA'],
   v:{ADIB:39.63,AMOC:14.25,ARCC:74.28,BONY:3.99,CIRA:38.15,CLHO:14.86,EFIH:26.35,EGAL:342.09,ETEL:135.43,
      ISPH:10.55,JUFO:25.94,LCSW:39.21,MCQE:157.20,MFPC:40.18,MPCI:254.83,MTIE:8.12,ORAS:856.29,ORWE:29.83,
@@ -1908,11 +1910,10 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const _tb=FV131.extTable||{},_tbv=(_tb.v&&isN(_tb.v[t]))?_tb.v[t]:null;
   let fvTblVal=_tbv,fvTblW=0,fvTblDrop=false,fvTblGap=null,fvTblStar=!!(_tb.star&&_tb.star.indexOf(t)>=0),fvTblNote=null;
   if(_tbv!=null&&isN(displayValue)&&displayValue>0){
-    fvTblGap=Math.abs(_tbv-displayValue)/((_tbv+displayValue)/2);
-    if(fvTblGap<=_tb.cut){displayValue=Math.exp((1-_tb.w)*Math.log(displayValue)+_tb.w*Math.log(_tbv));fvTblW=_tb.w;
-      fvTblNote='قيمة المصدر الخارجي '+fmt(_tbv)+' بتاريخ '+String(_tb.date||'').split('-').reverse().join('/')+' داخلة بوزن '+Math.round(_tb.w*100)+'%';}
-    else{fvTblDrop=true;
-      fvTblNote='قيمة المصدر الخارجي '+fmt(_tbv)+' مستبعدة — الفارق '+Math.round(fvTblGap*1000)/10+'% أكبر من '+Math.round(_tb.cut*100)+'%';}
+    /* الفارق = (رقم المصدر ÷ قيمتنا) − 1 — نفس الصياغة اللي اتقالت لأحمد: «أكتر من 15% عن قيمتنا». */
+    fvTblGap=_tbv/displayValue-1;
+    if(Math.abs(fvTblGap)<=_tb.cut){displayValue=Math.exp((1-_tb.w)*Math.log(displayValue)+_tb.w*Math.log(_tbv));fvTblW=_tb.w;}
+    else{fvTblDrop=true;}
   }
   /* قرار أحمد 29/12/2026: أي قيمة عادلة تتعرض بوسم «تقديرية» واحد لكل السهام — لا «قيمة معتمدة» ولا «تقدير داخلي».
      اللي مالهاش قيمة معروضة (بنك بلا قيمة أو سهم ناقص المدخلات) تفضل حالتها زي ما هي. */
@@ -1927,7 +1928,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const comps=[S1,T1,U1,V1].filter(isN),W=comps.reduce((a,b)=>a+b,0),X=comps.length>=3;
   const Y=X?100*W/(R.atr[0]+R.dd[0]+R.liq[0]+(isN(U1)?R.beta[0]:0)):null;
   const Z=(tc&&tc.ok&&f.ok)?1:0;
-  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,fvRefOnly,refOnly:_refOnly,analyst,qual,AI,AJ,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtSpread,fvExtWhy,fvBlendW,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:AM,fvTierOn:false,fvTblVal,fvTblW,fvTblDrop,fvTblGap,fvTblStar,fvTblNote,fvTblDate:(_tb.date||null),fvTblSrc:(_tb.src||null)}});
+  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,fvRefOnly,refOnly:_refOnly,analyst,qual,AI,AJ,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtSpread,fvExtWhy,fvBlendW,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:AM,fvTierOn:false,fvTblVal,fvTblW,fvTblDrop,fvTblGap,fvTblStar,fvTblDate:(_tb.date||null),fvTblSrc:(_tb.src||null),fvTblShort:(_tb.short||_tb.src||'مصدر خارجي')}});
  // --- حسابات: المستويات والمراكز والبوابات
  const rows={};let portMV=0;
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t)>0?px(t):ST[t].price;const q=p?p.q:0;portMV+=q*d});
@@ -2764,6 +2765,16 @@ function fvFallLine(tk){try{const d=deterFlag(tk);if(!(d&&d.state==='ok'&&d.flag
  if(!parts)return '';
  return 'القيمة اتحركت مع مدخلاتها'+(w?(' — '+w):'')+' · '+parts+' — الرقم أقل لأن الربع ده داخل في ربحية السهم اللي بتتضرب في المضاعف، مش موقوف';
 }catch(e){return ''}}
+/* سطر واحد ما ينزلش لسطر تاني: بيصغّر الخط لحد 8px، ولو لسه مش داخل بيضغطه أفقيًا (scaleX).
+   ملاحظة للمراجعة: بعد 8px مش بنصغّر أكتر (قراءة أصعب من إن السطر يتقصّ). */
+function fitLine(el){try{const sp=el.firstElementChild;if(!sp)return;const avail=el.clientWidth;if(!avail)return;
+ let fs=11;sp.style.fontSize=fs+'px';sp.style.transform='none';
+ while(fs>8&&sp.scrollWidth>avail){fs-=0.5;sp.style.fontSize=fs+'px'}
+ if(sp.scrollWidth>avail&&sp.scrollWidth>0){const k=Math.max(0.6,avail/sp.scrollWidth);sp.style.transform='scaleX('+k+')'}
+ el.setAttribute('data-fit-done','1');}catch(e){}}
+function fitAllLines(){document.querySelectorAll('.fvxt[data-fitline]:not([data-fit-done])').forEach(fitLine)}
+(function(){const boot=()=>{fitAllLines();try{new MutationObserver(fitAllLines).observe(document.body,{childList:true,subtree:true})}catch(e){}};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()})();
 function fvSuspended(tk){return false}
 function monthRows(ps){if(!ps.ok)return [];const rows=[],by={};ps.days.forEach((d,i)=>{const m=d.slice(0,7);(by[m]=by[m]||[]).push(i)});
  Object.keys(by).sort().forEach(m=>{const ii=by[m],i0=ii[0],i1=ii[ii.length-1],prevI=i0-1,start=prevI>=0?ps.V[prevI]:0,end=ps.V[i1],fl=ii.reduce((a,i)=>a+ps.flows[i],0);
@@ -7229,12 +7240,15 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
     +' · '+L('داخل بوزن '+Math.round((v.refOnly.w||0)*100)+'% كمرجع خارجي — مفيش نموذج للمقارنة')
     +'</div>')
   :'';
- /* قرار أحمد 31/12 (00:09): سطر المصدر الخارجي اللي بعته — الرقم والوزن، أو سبب الاستبعاد بتحذير ظاهر. */
- const _tblSrc=(v.fvTblVal!=null&&v.fvTblNote)
-  ?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:6px">'
-    +L(v.fvTblNote)+(v.fvTblStar?' · '+L('الرقم معلَّم تقديري عند المصدر (*)'):'')
-    +((v.fvTblDrop)?' · <b style="color:var(--warn)">'+L('تحذير: الرقم مش داخل في القيمة المعروضة')+'</b>':'')
-    +'</div>')
+ /* قرار أحمد 31/12 (22:18): سطر واحد تحت بار القيمة العادلة: قيمة المصدر الخارجي · اسمه · تاريخه · الفارق عن قيمتنا.
+    للعلم بس — مابيدخلش في الرقم المدمج ولا الدرجة ولا القرار ولا أي بوابة (السطر بيقرا أرقام محسوبة، مايحسبش حاجة).
+    القاعدة: السطر ما ينزلش لسطر تاني — يتصغّر (fitLine) ولو لسه مش داخل يتقصّر بالمقياس. */
+ const _tblSrc=(v.fvTblVal!=null&&isN(v.fvTblGap))
+  ?('<div class="fvxt" data-fitline dir="rtl"><span>'+L('قيمة خارجية')+' <b>'+fmt(v.fvTblVal)+'</b>'
+    +' · '+L(v.fvTblShort||'مصدر خارجي')+' '+String(v.fvTblDate||'').split('-').reverse().join('/')
+    +' · '+((v.fvTblGap>=0?'+':'−')+fmt(Math.abs(v.fvTblGap)*100,1)+'% '+L('عن قيمتنا'))
+    +' · '+L(v.fvTblDrop?'مش داخلة':'بوزن '+Math.round((v.fvTblW||0)*100)+'%')
+    +(v.fvTblStar?' *':'')+'</span></div>')
   :'';
  /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
     النطاق بهامش 7% من عرضه، فلو السعر برة النطاق المؤشر بيفضل جوه البار والتسميات بعيدة عن الطرف. مفيش أي تغيير في الأرقام. */
