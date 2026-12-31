@@ -3993,9 +3993,11 @@ function reinfGate(tk){
   why:'مقفول: '+((_rc.failed&&_rc.failed[0])||(_rc.unk&&_rc.unk[0])||'شروط التعزيز مش مكتملة')};
  return {az,ok:!!az.ok,closed:!az.ok,show:!!az.ok,hidePrice:false,price:az.top,code:az.ok?'open':'closed',why:az.ok?'':'التعزيز مش متحقق'};
 }
-let _SVK=null,_svDirty=false;
-function _svLoad(){if(_SVK)return _SVK;try{_SVK=JSON.parse(localStorage.getItem('egx_stopvol_v1')||'{}')||{}}catch(e){_SVK={}}return _SVK}
-function _svSave(){if(!_svDirty)return;try{localStorage.setItem('egx_stopvol_v1',JSON.stringify(_SVK));_svDirty=false}catch(e){_svDirty=false}}
+/* قرار أحمد 31/12 (19:38): مفيش حالة محفوظة (لا localStorage ولا egx_stopvol_v1) — الهامش بيتحسب من التاريخ كل مرة،
+   فكل الأجهزة بتقرا نفس الرقم. آلة الحالة على نافذة 40 جلسة (أقدم ← أحدث):
+   نسبة ≥0.40 ⇒ مؤهل · نسبة <0.35 ⇒ خارج · بينهم ⇒ زي ما كان. النتيجة = مؤهل لو النسبة الحالية ≥0.40 أو الحالة آخر النافذة مؤهلة. */
+const SV_WIN=40;
+function _svState(a){let q=false;for(let i=0;i<a.length;i++){const r=a[i];if(!(r!=null))continue;if(r>=0.40)q=true;else if(r<0.35)q=false}return q}
 function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
  /* سلم الوقف الخمس درجات (اتفق عليه 23/12/2026، واتنفذ هنا 30/12/2026): أول درجة تتأهل تكسب.
     ١) دعم مؤكد: لمستان على الأقل وحديث (≤20 جلسة) · ٢) دعم مختبر: لمستان على الأقل بلا حد حداثة (≤252)
@@ -4013,8 +4015,35 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
     الهامش معناه حاجة واحدة: المستوى اللي بقى وقف فعلاً بيفضل وقف لحد ما نسبته الحالية تنزل تحت 0.35 (بيتسجل بتاريخ الجلسة).
     الدرجات ١ و٢ و٣ عليها الفلتر · ٤ و٥ بلا فلتر · أقل من 60 جلسة الفلتر بيتعطل · ومفيش وقف يطلع لفوق: بناخد الأقل. */
  const _vbars=(S.hist[tk]||[]).filter(x=>isN(x.h)&&isN(x.l)&&isN(x.c));
- const _vOKv=(lv,va)=>{if(_v60==null||!isN(va))return true;return (va/_v60)>=0.40};
+ const _vOKv=(lv,va)=>{
+  if(_v60==null||!isN(va))return true;
+  const r=va/_v60;
+  if(r>=0.40)return true;
+  if(r<0.35)return false;
+  const a=_vWin(lv);
+  return (a==null)?false:a;
+ };
  const _vOK=c=>_vOKv(c.level,c.volAvg);
+ const _vWin=lv=>{
+  if(_v60==null)return null;
+  const bars=_vbars;
+  if(bars.length<SV_WIN+62)return null;
+  const a=[];
+  for(let s=SV_WIN-1;s>=0;s--){
+   const i=bars.length-1-s;
+   if(i<130)return null;
+   const w=bars.slice(Math.max(0,i+1-126),i+1),n2=w.length,k=SUP_STOP.swingK;
+   let vs=0,vc=0;
+   for(let j=k;j<n2-k;j++){let ok=true;
+    for(let m2=j-k;m2<=j+k;m2++){if(m2!==j&&w[m2].l<w[j].l){ok=false;break}}
+    if(ok&&Math.abs(w[j].l/lv-1)<=SUP_STOP.cluster&&isN(w[j].v)&&w[j].v>0){vs+=w[j].v;vc++}}
+   const vv=bars.slice(Math.max(0,i+1-60),i+1).map(x=>x.v).filter(v=>isN(v)&&v>0);
+   if(!vc||vv.length<60){a.push(null);continue}
+   a.push((vs/vc)/(vv.reduce((x,y)=>x+y,0)/vv.length));
+  }
+  if(a.filter(x=>x!=null).length<SV_WIN-5)return null;
+  return _svState(a);
+ };
  const _ratioLv=lv=>{
   if(_v60==null)return null;
   const c=(supScan(tk,126)||[]).find(x=>Math.abs(x.level/lv-1)<=SUP_STOP.cluster);
@@ -4049,17 +4078,7 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
   return {v:null,txt:'مفيش رَنك ومفيش إغلاق تحت السعر — مفيش وقف',owned:!!p,supp:null,prov:false,provD:null,fb:false};
  };
  const _b=_lad(false),_v=_lad(true);
- let _fin=(_v.v!=null&&(_b.v==null||_v.v<_b.v-1e-9))?_v:_b;
- /* الهامش: مستوى اتسجل كوقف في جلسة سابقة يفضل وقف لحد ما نسبته الحالية تنزل تحت 0.35 (وبلا رفع فوق الوقف غير المفلتر). */
- const _dt=_vbars.length?String(_vbars[_vbars.length-1].d).slice(0,10):'';
- const _sv=_svLoad(),_svp=_sv[tk];
- if(_svp&&_svp.d&&_svp.d!==_dt&&isN(_svp.lv)&&_svp.lv<price&&(_b.v==null||_svp.lv<=_b.v+1e-9)){
-  const _r=_ratioLv(_svp.lv);
-  if(_r!=null&&_r>=0.35)_fin={v:_svp.lv,txt:'وقف مُبقى بالهامش · نسبة الفوليوم '+(_r*100).toFixed(0)+'% (الحد 0.35)',lad:true,owned:!!p,n:null,age:null,rung:9,supp:null,prov:false,provD:null,fb:false};
- }
- if(_fin.v!=null&&(!_svp||_svp.lv!==_fin.v||_svp.d!==_dt)){_sv[tk]={d:_dt,lv:_fin.v};_svDirty=true}
- _svSave();
- return _fin;
+ return (_v.v!=null&&(_b.v==null||_v.v<_b.v-1e-9))?_v:_b;
  }
 // القاعدة (أحمد، 8 ديسمبر 2026، ومصححة 26/12/2026): الوقف = أقوى دعم في سلّم 390 جلسة، بلمسات متدرجة (126 جلسة بلمسة · 252 بلمستين · 390 بثلاث — ladder()/stopCalc())، وأدنى إغلاق في 126 جلسة كاحتياطي. مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
 /* قرار 14 ديسمبر 2026 (OLFI): الوقف لازم يبقى تحت آخر إغلاق — بوابة صريحة مش اعتماد على تحديث الأسعار.
