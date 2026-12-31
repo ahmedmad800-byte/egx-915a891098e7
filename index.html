@@ -4005,9 +4005,36 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
  const okB=lv=>isN(lv)&&lv>0&&lv<price&&(price-lv)>=half;
  const pick=a=>{if(!a||!a.length)return null;a.sort((x,y)=>y.touches-x.touches||x.ago-y.ago);return a[0]};
  const _v60=(()=>{const hh=(S.hist[tk]||[]).filter(x=>isN(x.v)&&x.v>0);if(hh.length<60)return null;const w60=hh.slice(-60);return w60.reduce((a,b)=>a+b.v,0)/w60.length})();
- const _vOK=c=>(_v60==null)?true:(isN(c.volAvg)&&c.volAvg>=0.40*_v60);
- /* قرار أحمد 31/12 (18:55): الفوليوم شرط تأهيل للدرجتين ١ و٢ — متوسط فوليوم أيام اللمسات ≥ 0.40× متوسط فوليوم آخر 60 جلسة.
-    مش وزن في الترتيب · الدرجات ٣/٤/٥ بلا فلتر · سهم أقل من 60 جلسة الفلتر بيتعطل · ومفيش وقف يطلع لفوق: بناخد الأقل بس. */
+ /* قرار أحمد 31/12 (19:25): الفوليوم شرط تأهيل للدرجات ١ و٢ و٣ — متوسط فوليوم قيعان العنقود (نفس cluster 1.5%) ÷ متوسط آخر 60 جلسة.
+    هامش (hysteresis): يتأهل عند 0.45 ويفضل متأهل لحد ما ينزل تحت 0.35 · الدرجتان ٤ و٥ بلا فلتر · أقل من 60 جلسة الفلتر بيتعطل ·
+    ومفيش وقف يطلع لفوق: بناخد الأقل بين السلم المفلتر وغير المفلتر. */
+ const _vbars=(S.hist[tk]||[]).filter(x=>isN(x.h)&&isN(x.l)&&isN(x.c));
+ const _vKeep=level=>{
+  const N=_vbars.length;
+  for(let i=N-1,steps=0;i>=0&&steps<40;i--,steps++){
+   const w=_vbars.slice(Math.max(0,i+1-126),i+1),n2=w.length,k=SUP_STOP.swingK;
+   if(n2<2*k+1)break;
+   let vs=0,vc=0;
+   for(let j=k;j<n2-k;j++){let ok=true;
+    for(let m2=j-k;m2<=j+k;m2++){if(m2!==j&&w[m2].l<w[j].l){ok=false;break}}
+    if(ok&&Math.abs(w[j].l/level-1)<=SUP_STOP.cluster&&isN(w[j].v)&&w[j].v>0){vs+=w[j].v;vc++}}
+   if(!vc)return false;
+   const vv=_vbars.slice(Math.max(0,i+1-60),i+1).map(x=>x.v).filter(v=>isN(v)&&v>0);
+   if(vv.length<60)return true;
+   const r=(vs/vc)/(vv.reduce((a,b)=>a+b,0)/vv.length);
+   if(r>=0.45)return true;
+   if(r<0.35)return false;
+  }
+  return false;
+ };
+ const _vOKv=(lv,va)=>{
+  if(_v60==null||!isN(va))return true;
+  const r=va/_v60;
+  if(r>=0.45)return true;
+  if(r<0.35)return false;
+  return _vKeep(lv);
+ };
+ const _vOK=c=>_vOKv(c.level,c.volAvg);
  const _lad=volOn=>{
   let sc=[];try{sc=supScan(tk,126)||[]}catch(e){sc=[]}
   const _sc=volOn?sc.filter(_vOK):sc;
@@ -4016,12 +4043,14 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
   const r2=pick(_sc.filter(c=>c.touches>=SUP_STOP.minTouch&&c.ago<=252&&okB(c.level)));
   if(r2)return {v:r2.level,txt:'دعم مختبر · '+r2.touches+' لمسات · عمر '+r2.ago+' جلسة',lad:true,owned:!!p,n:r2.touches,age:r2.age||r2.ago,rung:2,supp:null,prov:false,provD:null,fb:false};
   /* القاع المحوري من نفس الشريط مباشرة — pivotLv بينادي getRC، وstopCalc بيتنادى جوه calcAll فالاستدعاء بيلف. */
-  let pv=null;try{const hb=(S.hist[tk]||[]).filter(x=>isN(x.l)),N2=hb.length,sw=[];
+  let pv=null,pvVol=null;try{const hb=_vbars,N2=hb.length,sw=[];
    for(let i=Math.max(6,N2-390);i<=N2-6;i++){const v=hb[i].l;if(!isN(v))continue;let ok=true;
     for(let j=i-5;j<=i+5&&ok;j++){if(j===i)continue;const w=hb[j]&&hb[j].l;if(isN(w)&&w<v)ok=false}
-    if(ok)sw.push(v)}
-   sw.sort((a,b)=>a-b);const cs=[];sw.forEach(v=>{const c=cs[cs.length-1];if(!c||v>c*1.015)cs.push(v)});
-   const bel=cs.filter(v=>v<price);pv=bel.length?Math.max.apply(null,bel):null}catch(e){pv=null}
+    if(ok)sw.push({v,i})}
+   sw.sort((a,b)=>a.v-b.v);const cs=[];sw.forEach(x=>{const c=cs[cs.length-1];if(!c||x.v>c.v*1.015)cs.push({v:x.v,pts:[x]});else c.pts.push(x)});
+   const bel=cs.filter(c=>c.v<price).map(c=>{let vs=0,vc=0;c.pts.forEach(x=>{const b3=hb[x.i];if(b3&&isN(b3.v)&&b3.v>0){vs+=b3.v;vc++}});return {v:c.v,vol:vc?vs/vc:null}});
+   const cand=bel.filter(c=>!volOn||_vOKv(c.v,c.vol));
+   if(cand.length){const c=cand.reduce((a,b2)=>b2.v>a.v?b2:a);pv=c.v;pvVol=c.vol;}}catch(e){pv=null}
   if(okB(pv))return {v:pv,txt:'قاع محوري',lad:true,owned:!!p,n:null,age:null,rung:3,supp:null,prov:false,provD:null,fb:false};
   let lo126=null;try{const ser=s&&s.tc&&s.tc.ser;if(ser)lo126=minMax(ser.L,401-126,400,(x,v)=>x<v)}catch(e){lo126=null}
   if(okB(lo126))return {v:lo126,txt:'أدنى منخفض في آخر 126 جلسة',lad:true,owned:!!p,n:null,age:null,rung:4,supp:null,prov:false,provD:null,fb:false};
