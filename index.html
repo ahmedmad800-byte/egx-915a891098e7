@@ -7087,7 +7087,9 @@ function rulerCard2(tk){
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h"><span>المستويات</span></div><div class="mut">الهدف والوقف غير متاحين — ${L(DATABLOCK[tk])}</div></div>`;
  const x=getRC()[tk]||{},pl=x.plan||{},D=px(tk);
  const stop=isN(x.TSe)?x.TSe:(isN(pl.stop)?pl.stop:null),tgt=isN(pl.res)?pl.res:null;
- if(!(stop>0)||!(D>0))return `<div class="card d2" id="ruler2"><div class="mut">الوقف والهدف غير متاحين — بيانات ناقصة</div></div>`;
+ if(!(D>0))return `<div class="card d2" id="ruler2"><div class="mut">الوقف والهدف غير متاحين — بيانات ناقصة</div></div>`;
+ /* 31/12: «ناقص» للبيانات الناقصة بس. وقف مش موجود = حالة معروفة (مفيش دعم مؤكد)، والهدف بيتكتب لو موجود. */
+ if(!(stop>0))return `<div class="card d2" id="ruler2"><div class="mut">الوقف غير متاح — مفيش وقف حاكم للسهم${(tgt>0)?(' · الهدف الفني <b>'+fmt(tgt,2)+'</b>'):''}</div></div>`;
  /* 31/12: مفيش مستوى غير مكسور فوق السعر ≠ بيانات ناقصة — البديل مدى متوقع من التذبذب (بلا مقاومة تاريخية)،
     ومش داخل في البوابة. الكارت بيقول الرقم وتعريفه بدل ما يقول «ناقص». */
  if(!(tgt>0)){const _tv=(()=>{try{return tgtInfo(tk)}catch(e){return null}})();return `<div class="card d2" id="ruler2"><div class="mut">الهدف الفني غير متاح — مفيش مستوى مقاومة غير مكسور فوق السعر${(_tv&&_tv.t!=null)?(' · مدى حركة متوقع من التذبذب <b>'+fmt(_tv.t,2)+'</b> (بلا مقاومة تاريخية)'):''} · البديل ده مش داخل في بوابة العائد/المخاطرة</div></div>`;}
