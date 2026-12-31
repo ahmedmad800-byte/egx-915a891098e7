@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-30",
- "n": 79,
+ "updated": "2026-12-31",
+ "n": 82,
  "note": "Every cell here was published first and corrected later. before is what prices.json carried, after is the official close. No cell has been corrected more than once.",
  "corrections": [
   {
@@ -793,6 +793,26 @@
    },
    "source": "إفصاح 9 شهور 2025 المنشور: 3,428.3 ناقص 6 شهور 1,955.9 = 1,472.4 (عبر صاحب المشروع)",
    "why": "الصف كان بيقرا 9ش2025 كـ2,319.9 فإيراد الربع طلع 364.0 وصافي الربح 4.3"
+  },
+  {
+   "date": "2026-12-30",
+   "t": "CIRA",
+   "field": "c",
+   "before": 38.49,
+   "after": 38.48,
+   "changed": "2026-12-31",
+   "src": "mubasher companyPrices/chartData previousClose",
+   "reason": "the 30/12 bar closed at 38.49 provisionally and was revised to 38.48 after the session; previousClose on 31/12 is the official close"
+  },
+  {
+   "date": "2026-12-30",
+   "t": "OLFI",
+   "field": "c",
+   "before": 19.65,
+   "after": 19.59,
+   "changed": "2026-12-31",
+   "src": "mubasher companyPrices/chartData previousClose",
+   "reason": "the 30/12 bar closed at 19.65 provisionally and was revised to 19.59 after the session; previousClose on 31/12 is the official close"
   }
  ]
 }
