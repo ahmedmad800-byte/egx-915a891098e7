@@ -2916,7 +2916,7 @@ function supScan(tk,win){const W=SUP_STOP,h=(S.hist[tk]||[]).filter(x=>isN(x.l)&
  for(let i=k;i<n-k;i++){let ok=true;for(let j=i-k;j<=i+k;j++)if(j!=i&&w[j].l<w[i].l){ok=false;break}if(ok)sw.push({d:w[i].d,l:w[i].l,i})}
  if(!sw.length)return [];
  const cl=[];sw.forEach(x=>{const t=cl.find(c=>Math.abs(x.l/c.ref-1)<=W.cluster);if(t){t.pts.push(x);t.ref=t.pts.reduce((a,y)=>a+y.l,0)/t.pts.length}else cl.push({ref:x.l,pts:[x]})});
- return cl.map(c=>{const last=c.pts[c.pts.length-1];return {level:c.ref,touches:c.pts.length,lastDate:last.d,ago:n-1-last.i,win:n}})};
+ return cl.map(c=>{const last=c.pts[c.pts.length-1];const _vv=c.pts.map(x=>isN(w[x.i].v)&&w[x.i].v>0?w[x.i].v:null).filter(v=>v!=null);const volAvg=_vv.length?_vv.reduce((a,b)=>a+b,0)/_vv.length:null;return {level:c.ref,touches:c.pts.length,lastDate:last.d,ago:n-1-last.i,win:n,volAvg}})};
 function resScan(tk,win){const W=SUP_STOP,h=(S.hist[tk]||[]).filter(x=>isN(x.l)&&isN(x.h));const N=h.length;if(N<12)return [];
  const w=h.slice(-Math.min(win,N)),n=w.length,k=W.swingK,sw=[];
  for(let i=k;i<n-k;i++){let ok=true;for(let j=i-k;j<=i+k;j++)if(j!=i&&w[j].h>w[i].h){ok=false;break}if(ok)sw.push({d:w[i].d,h:w[i].h,i})}
@@ -4004,24 +4004,34 @@ function stopCalc(tk,planArg){const s=ST[tk],p=position(tk);
  const half=0.5*price*_np/100;
  const okB=lv=>isN(lv)&&lv>0&&lv<price&&(price-lv)>=half;
  const pick=a=>{if(!a||!a.length)return null;a.sort((x,y)=>y.touches-x.touches||x.ago-y.ago);return a[0]};
- let sc=[];try{sc=supScan(tk,126)||[]}catch(e){sc=[]}
- const r1=pick(sc.filter(c=>c.touches>=SUP_STOP.minTouch&&c.ago<=SUP_STOP.recent&&okB(c.level)));
- if(r1)return {v:r1.level,txt:'دعم مؤكد · '+r1.touches+' لمسات · عمر '+r1.ago+' جلسة',lad:true,owned:!!p,n:r1.touches,age:r1.ago,rung:1,supp:null,prov:false,provD:null,fb:false};
- const r2=pick(sc.filter(c=>c.touches>=SUP_STOP.minTouch&&c.ago<=252&&okB(c.level)));
- if(r2)return {v:r2.level,txt:'دعم مختبر · '+r2.touches+' لمسات · عمر '+r2.ago+' جلسة',lad:true,owned:!!p,n:r2.touches,age:r2.age||r2.ago,rung:2,supp:null,prov:false,provD:null,fb:false};
- /* القاع المحوري من نفس الشريط مباشرة — pivotLv بينادي getRC، وstopCalc بيتنادى جوه calcAll فالاستدعاء بيلف. */
- let pv=null;try{const hb=(S.hist[tk]||[]).filter(x=>isN(x.l)),N2=hb.length,sw=[];
-  for(let i=Math.max(6,N2-390);i<=N2-6;i++){const v=hb[i].l;if(!isN(v))continue;let ok=true;
-   for(let j=i-5;j<=i+5&&ok;j++){if(j===i)continue;const w=hb[j]&&hb[j].l;if(isN(w)&&w<v)ok=false}
-   if(ok)sw.push(v)}
-  sw.sort((a,b)=>a-b);const cs=[];sw.forEach(v=>{const c=cs[cs.length-1];if(!c||v>c*1.015)cs.push(v)});
-  const bel=cs.filter(v=>v<price);pv=bel.length?Math.max.apply(null,bel):null}catch(e){pv=null}
- if(okB(pv))return {v:pv,txt:'قاع محوري',lad:true,owned:!!p,n:null,age:null,rung:3,supp:null,prov:false,provD:null,fb:false};
- let lo126=null;try{const ser=s&&s.tc&&s.tc.ser;if(ser)lo126=minMax(ser.L,401-126,400,(x,v)=>x<v)}catch(e){lo126=null}
- if(okB(lo126))return {v:lo126,txt:'أدنى منخفض في آخر 126 جلسة',lad:true,owned:!!p,n:null,age:null,rung:4,supp:null,prov:false,provD:null,fb:false};
- const hh=(S.hist[tk]||[]).filter(x=>isN(x.c)),ww=hh.slice(-126);let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
- if(lo&&lo.c<price)return {v:lo.c,txt:'الطبقة الخامسة · أدنى إغلاق في آخر 126 جلسة',lad:true,owned:!!p,t5:true,rung:5,supp:null,prov:true,provD:lo.d,fb:true};
- return {v:null,txt:'مفيش رَنك ومفيش إغلاق تحت السعر — مفيش وقف',owned:!!p,supp:null,prov:false,provD:null,fb:false}}
+ const _v60=(()=>{const hh=(S.hist[tk]||[]).filter(x=>isN(x.v)&&x.v>0);if(hh.length<60)return null;const w60=hh.slice(-60);return w60.reduce((a,b)=>a+b.v,0)/w60.length})();
+ const _vOK=c=>(_v60==null)?true:(isN(c.volAvg)&&c.volAvg>=0.40*_v60);
+ /* قرار أحمد 31/12 (18:55): الفوليوم شرط تأهيل للدرجتين ١ و٢ — متوسط فوليوم أيام اللمسات ≥ 0.40× متوسط فوليوم آخر 60 جلسة.
+    مش وزن في الترتيب · الدرجات ٣/٤/٥ بلا فلتر · سهم أقل من 60 جلسة الفلتر بيتعطل · ومفيش وقف يطلع لفوق: بناخد الأقل بس. */
+ const _lad=volOn=>{
+  let sc=[];try{sc=supScan(tk,126)||[]}catch(e){sc=[]}
+  const _sc=volOn?sc.filter(_vOK):sc;
+  const r1=pick(_sc.filter(c=>c.touches>=SUP_STOP.minTouch&&c.ago<=SUP_STOP.recent&&okB(c.level)));
+  if(r1)return {v:r1.level,txt:'دعم مؤكد · '+r1.touches+' لمسات · عمر '+r1.ago+' جلسة',lad:true,owned:!!p,n:r1.touches,age:r1.ago,rung:1,supp:null,prov:false,provD:null,fb:false};
+  const r2=pick(_sc.filter(c=>c.touches>=SUP_STOP.minTouch&&c.ago<=252&&okB(c.level)));
+  if(r2)return {v:r2.level,txt:'دعم مختبر · '+r2.touches+' لمسات · عمر '+r2.ago+' جلسة',lad:true,owned:!!p,n:r2.touches,age:r2.age||r2.ago,rung:2,supp:null,prov:false,provD:null,fb:false};
+  /* القاع المحوري من نفس الشريط مباشرة — pivotLv بينادي getRC، وstopCalc بيتنادى جوه calcAll فالاستدعاء بيلف. */
+  let pv=null;try{const hb=(S.hist[tk]||[]).filter(x=>isN(x.l)),N2=hb.length,sw=[];
+   for(let i=Math.max(6,N2-390);i<=N2-6;i++){const v=hb[i].l;if(!isN(v))continue;let ok=true;
+    for(let j=i-5;j<=i+5&&ok;j++){if(j===i)continue;const w=hb[j]&&hb[j].l;if(isN(w)&&w<v)ok=false}
+    if(ok)sw.push(v)}
+   sw.sort((a,b)=>a-b);const cs=[];sw.forEach(v=>{const c=cs[cs.length-1];if(!c||v>c*1.015)cs.push(v)});
+   const bel=cs.filter(v=>v<price);pv=bel.length?Math.max.apply(null,bel):null}catch(e){pv=null}
+  if(okB(pv))return {v:pv,txt:'قاع محوري',lad:true,owned:!!p,n:null,age:null,rung:3,supp:null,prov:false,provD:null,fb:false};
+  let lo126=null;try{const ser=s&&s.tc&&s.tc.ser;if(ser)lo126=minMax(ser.L,401-126,400,(x,v)=>x<v)}catch(e){lo126=null}
+  if(okB(lo126))return {v:lo126,txt:'أدنى منخفض في آخر 126 جلسة',lad:true,owned:!!p,n:null,age:null,rung:4,supp:null,prov:false,provD:null,fb:false};
+  const hh=(S.hist[tk]||[]).filter(x=>isN(x.c)),ww=hh.slice(-126);let lo=null;ww.forEach(x=>{if(lo==null||x.c<lo.c)lo=x});
+  if(lo&&lo.c<price)return {v:lo.c,txt:'الطبقة الخامسة · أدنى إغلاق في آخر 126 جلسة',lad:true,owned:!!p,t5:true,rung:5,supp:null,prov:true,provD:lo.d,fb:true};
+  return {v:null,txt:'مفيش رَنك ومفيش إغلاق تحت السعر — مفيش وقف',owned:!!p,supp:null,prov:false,provD:null,fb:false};
+ };
+ const _b=_lad(false),_v=_lad(true);
+ return (_v.v!=null&&(_b.v==null||_v.v<_b.v-1e-9))?_v:_b;
+}
 // القاعدة (أحمد، 8 ديسمبر 2026، ومصححة 26/12/2026): الوقف = أقوى دعم في سلّم 390 جلسة، بلمسات متدرجة (126 جلسة بلمسة · 252 بلمستين · 390 بثلاث — ladder()/stopCalc())، وأدنى إغلاق في 126 جلسة كاحتياطي. مفيش وقف متحرك ومفيش ATR ومفيش رفع للوقف من الربح.
 /* قرار 14 ديسمبر 2026 (OLFI): الوقف لازم يبقى تحت آخر إغلاق — بوابة صريحة مش اعتماد على تحديث الأسعار.
    الأساس اللي بيطلع دعم فوق الإغلاق (مستوى اتلمس قبل كده والسعر نزل تحته) بيترفض كوقف، والوقف بيرجع
