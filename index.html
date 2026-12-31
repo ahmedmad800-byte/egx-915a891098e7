@@ -7773,19 +7773,25 @@ function d3Tech(head,tk){
  /* د) الأهداف الفنية ووقف الخسارة */
  /* أحمد 1/1/2027: الهدف التاني كان بياخد lad.R[1] من غير فحص، فطلع تحت الهدف الأول.
     الدرجات اللي فوق السعر بس، مرتبة تصاعدي، t1 = هدف المحرك لو فوق السعر، وt2 = أول درجة أعلى من t1. */
+ /* أحمد 1/1/2027: مفيش سهم من غير هدف. مصدر الهدف الأول واحد مع النظرة العامة (tgtInfo):
+    مقاومة حقيقية فوق السعر، وإلا مدى متوقع من التذبذب (σ يومي × √126) معلّم «بلا مقاومة تاريخية» ومش مقاومة.
+    الهدف الثاني = أول مقاومة حقيقية فوق الهدف الأول؛ لو مفيش ⇒ «لا يوجد مستوى ثاني». الوقف ما بيظهرش في خانة هدف. */
+ const _TI=(function(){try{return tgtInfo(tk)}catch(e){return null}})();
+ const t1=(_TI&&isN(_TI.t))?_TI.t:null;
+ const t1Kind=_TI?_TI.kind:'na';
+ const t1Name=(t1Kind==='vol')?'مدى حركة متوقع من التذبذب':'هدف أول (فني)';
  const _rRows=(pl.rows||[]).filter(r=>r&&isN(r.lv)&&!r.brk&&(r.canon||0)>=1);
  const _rAbove=_rRows.filter(r=>r.lv>price).map(r=>r.lv).sort((a,b)=>a-b);
- const t1=(isN(pl.res)&&pl.res>price)?pl.res:(_rAbove.length?_rAbove[0]:null);
  const t2=(t1!=null)?(_rAbove.filter(v=>v>t1*1.0001)[0]||null):null;
  const t2z=(t2!=null)?(_rRows.find(r=>Math.abs(r.lv-t2)<.01)||null):null;
  const rr=(t1!=null&&stop!=null&&price>stop)?(t1-price)/(price-stop):null;
  const dur=v=>{if(v==null||!(s.atr>0))return null;const ses=Math.pow(Math.abs(v/price-1)/(s.atr/100*.9),2);return isFinite(ses)?Math.max(1,Math.round(ses)):null};
  const histDur=v=>{if(v==null)return null;let hits=[];for(let i=0;i<hist.length;i++){for(let j=i+1;j<Math.min(hist.length,i+253);j++){if(hist[j].c>=hist[i].c*(v/price)){hits.push(j-i);break}}}if(hits.length<5)return null;hits.sort((a,b)=>a-b);return hits[Math.floor(hits.length/2)]};
  const lvlInfo=(id,title,z,calc,extra)=>infoBtn(id,'<span class="info-sec"><b>موقعه من السلم</b>'+(z?((z.n!=null?z.n+' لمسات':'')+(z.age!=null?' · آخر لمسة من '+z.age+' جلسة':'')):'غير مسجل في السلم')+'</span><span class="info-sec"><b>كيف تم احتسابه</b>'+calc+'</span>'+(extra||''),title);
- const tgtBox=(n,v,z,id,emp)=>`<div class="tbox"><div class="n">${L(n)}${lvlInfo(id,n,z,'أقرب مقاومة غير مكسورة فوق السعر في سلم المستويات.','<span class="info-sec"><b>المدة التاريخية للوصول</b>'+(histDur(v)!=null?'وسيط نحو '+histDur(v)+' جلسة تاريخيًا':'غير مثبتة بعدد كافٍ')+(dur(v)!=null?' · تقدير التذبذب نحو '+dur(v)+' جلسة':'')+'</span>')}</div><div class="v tnum" style="color:var(--status-pos)">${v!=null?fmt(v):'—'}</div><div class="d tnum" style="color:var(--status-pos)">${v!=null?pct((v/price-1)*100,1):L(emp||'غير متاح')}</div></div>`;
+ const tgtBox=(n,v,z,id,emp,note,tag)=>`<div class="tbox"><div class="n">${L(n)}${note?infoBtn(id,L(note)):lvlInfo(id,n,z,'أقرب مقاومة غير مكسورة فوق السعر في سلم المستويات.','<span class="info-sec"><b>المدة التاريخية للوصول</b>'+(histDur(v)!=null?'وسيط نحو '+histDur(v)+' جلسة تاريخيًا':'غير مثبتة بعدد كافٍ')+(dur(v)!=null?' · تقدير التذبذب نحو '+dur(v)+' جلسة':'')+'</span>')}</div><div class="v tnum" style="color:var(--status-pos)">${v!=null?fmt(v):'—'}</div><div class="d tnum" style="color:var(--status-pos)">${v!=null?pct((v/price-1)*100,1):L(emp||'غير متاح')}</div>${tag?`<div class="d" style="font-size:10px;color:var(--mut);line-height:1.4">${L(tag)}</div>`:''}</div>`;
  const stopZ=lad.S.find(z=>z&&Math.abs(z.lv-stop)<.01)||lad.S[0];
  const tgtCard=`<div class="card d3" id="techTgt"><div class="h"><span>${L('الأهداف الفنية ووقف الخسارة')}</span>${rr!=null?`<span class="tbadge ${rr>=2?'pos':'neg'}"><bdi dir="ltr">R:R ${fmt(rr,2)}</bdi></span>`:''}</div>
- <div class="tgtgrid">${tgtBox('هدف أول (فني)',t1,lad.R[0],'tgt1_'+tk)}${tgtBox('هدف ثانٍ (فني)',t2,t2z,'tgt2_'+tk,'لا يوجد مستوى ثانٍ')}</div>
+ <div class="tgtgrid">${tgtBox(t1Name,t1,(t1Kind==='vol'?null:lad.R[0]),'tgt1_'+tk,'غير متاح',(t1Kind==='vol'?('مدى حركة متوقع من التذبذب — بلا مقاومة تاريخية، مش مقاومة · '+((_TI&&_TI.basis)||'')):null),(t1Kind==='vol'?'بلا مقاومة تاريخية':null))}${tgtBox('هدف ثانٍ (فني)',t2,t2z,'tgt2_'+tk,'لا يوجد مستوى ثانٍ')}</div>
  <div class="trow"><span>${L('وقف الخسارة (إغلاق)')}${lvlInfo('stopI_'+tk,'وقف الخسارة',stopZ,'أقوى دعم حاكم في سلم المستويات تحت السعر، وإغلاقان متتاليان تحته يفتحان المراجعة.','')}</span><b class="tnum" style="color:var(--status-neg)">${stop!=null?fmt(stop)+' '+pct((stop/price-1)*100,1):'—'}</b></div></div>`;
  /* هـ) نطاق 52 أسبوع + المدى اليومي + OHLC */
  const cd=candles(tk,250);
