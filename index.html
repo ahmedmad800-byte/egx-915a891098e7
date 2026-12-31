@@ -288,10 +288,17 @@ html[data-theme=dark] #techTrend,html[data-theme=dark] #techChart,html[data-them
 .tbar .avg{position:absolute;top:-3px;width:2px;height:16px;background:var(--text-primary)}
 .tbar .halo{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;transform:translate(50%,-50%);background:var(--bg-card);border:2px solid var(--brand-primary);box-shadow:0 0 0 8px rgba(31,74,111,.16)}
 html[data-theme=dark] .tbar .halo{box-shadow:0 0 0 8px rgba(107,163,214,.24)}
+/* أحمد 1/1/2027: الرقم كان بيتكتب بـinset-inline-start على عنصر اتجاهه ltr (يعني من الشمال) والعلامة rtl (من اليمين)،
+   فالاتنين ما كانوش على نفس النقطة. الحل: مرساة بعرض صفر، والرقم والعلامة الاتنين متوسّطين عليها. */
 .tbar .halopx{position:absolute;bottom:14px;transform:translateX(50%);font-size:12px;font-weight:700;white-space:nowrap}
+.tbar .mka{position:absolute;top:0;bottom:0;width:0;pointer-events:none}
+.tbar .mka .halopx{position:absolute;bottom:14px;left:50%;transform:translateX(-50%)}
+.tbar .mka .halo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
 .tbar.rng{background:linear-gradient(to left,var(--status-neg),var(--status-warn),var(--status-pos))}
 .tbar.rsi{background:linear-gradient(to left,var(--status-pos) 0 30%,var(--track) 30% 70%,var(--status-neg) 70% 100%)}
 
+.ibgrid{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 10px;align-items:baseline}
+.ibgrid .ibth{font-size:11px;font-weight:700;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:4px}
 .ibln{position:relative;padding:2px 0;padding-inline-start:12px;line-height:1.7}
 .ibln:before{content:'•';position:absolute;inset-inline-start:0;color:var(--tl,#0f6b6b);font-weight:700}
 .tends{display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary)}
@@ -7799,7 +7806,7 @@ function d3Tech(head,tk){
  const rngBar=(lab,lo,hi,badge)=>{if(lo==null||hi==null||!(hi>lo))return `<div class="mut">${L(lab+': غير متاح')}</div>`;
   const pos=Math.max(0,Math.min(100,(price-lo)/(hi-lo)*100));
   return `<div class="trow" style="border:0;padding-bottom:0"><span>${L(lab)}</span>${badge?`<span class="tbadge">${L('عند '+fmt(pos,0)+'% من المدى')}</span>`:''}</div>
-  <div class="tbar rng"><span class="halopx tnum" style="inset-inline-start:${pos.toFixed(1)}%">${fmt(price)}</span><span class="halo" style="inset-inline-start:${pos.toFixed(1)}%"></span></div>
+  <div class="tbar rng"><span class="mka" style="inset-inline-start:${pos.toFixed(1)}%"><span class="halopx tnum">${fmt(price)}</span><span class="halo"></span></span></div>
   <div class="tends"><span class="tnum">${fmt(lo)}</span><span class="tnum">${fmt(hi)}</span></div>`};
  const rangeCard=`<div class="card d3" id="techRange">
  ${r52?rngBar('نطاق 52 أسبوع',r52.lo,r52.hi,true):''}
@@ -7887,12 +7894,16 @@ function d3Tech(head,tk){
  const anlBar=(()=>{if(anlLo==null||anlHi==null||!(anlHi>anlLo))return '';
   const lo=Math.min(anlLo,price),hi=Math.max(anlHi,price),pad=(hi-lo)*.08||1;
   const P=v=>Math.max(0,Math.min(100,(v-(lo-pad))/((hi+pad)-(lo-pad))*100));
-  return `<div class="tbar rng"><span class="halopx tnum" style="inset-inline-start:${P(price).toFixed(1)}%">${fmt(price)}</span><span class="halo" style="inset-inline-start:${P(price).toFixed(1)}%"></span>${anlMid!=null?`<span class="avg" style="inset-inline-start:${P(anlMid).toFixed(1)}%"></span>`:''}</div>
-  <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(anlLo)}</span></span>${anlMid!=null?`<span>${L('متوسط')} <span class="tnum">${fmt(anlMid)}</span></span>`:''}<span>${L('أعلى')} <span class="tnum">${fmt(anlHi)}</span></span></div>`})(); const anlSrc=[];
+  return `<div class="tbar rng"><span class="mka" style="inset-inline-start:${P(price).toFixed(1)}%"><span class="halopx tnum">${fmt(price)}</span><span class="halo"></span></span>${anlMid!=null?`<span class="avg" style="inset-inline-start:${P(anlMid).toFixed(1)}%"></span>`:''}</div>
+  <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(anlLo)}</span></span>${anlMid!=null?`<span>${L('متوسط')} <span class="tnum">${fmt(anlMid)}</span></span>`:''}<span>${L('أعلى')} <span class="tnum">${fmt(anlHi)}</span></span></div>`})(); const anlRows=[];
+ if(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))anlRows.push(['Investing.com',fmt(A.i[0],2),(A.i[1]!=null?(A.i[1]==1?'محلل واحد':A.i[1]+' محللين'):'—')]);
+ if(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))anlRows.push(['AlphaSpread',fmt(A.a[0],2),(A.a[1]!=null?(A.a[1]==1?'محلل واحد':A.a[1]+' محللين'):'—')]);
+ if(A&&A.v&&isN(A.v[0])&&isN(A.v[1]))anlRows.push(['TradingView',fmt(A.v[0],2)+' – '+fmt(A.v[1],2),'—']);
+ const anlSrc=[];
  if(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))anlSrc.push('<div>Investing.com: متوسط '+fmt(A.i[0],2)+(A.i[1]!=null?' · '+(A.i[1]==1?'محلل واحد':A.i[1]+' محللين'):'')+'</div>');
  if(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))anlSrc.push('<div>AlphaSpread: '+fmt(A.a[0],2)+(A.a[1]!=null?' · '+(A.a[1]==1?'محلل واحد':A.a[1]+' محللين'):'')+'</div>');
  if(A&&A.v&&isN(A.v[0])&&isN(A.v[1]))anlSrc.push('<div>TradingView: نطاق '+fmt(A.v[0],2)+' – '+fmt(A.v[1],2)+'</div>');
- const anlCard=`<div class="card d3" id="techAnl"><div class="h"><span>${L('أهداف المحللين (12 شهرًا)')}${infoBtn('techAnlSrc_'+tk,(anlSrc.length?anlSrc.join(''):''),'مصادر أهداف المحللين')}</span><span class="tbadge">${L('تقدير أساسي سنوي'+(anlN!=null?' · '+anlN+' محللين':''))}</span></div>
+ const anlCard=`<div class="card d3" id="techAnl"><div class="h"><span>${L('أهداف المحللين (12 شهرًا)')}${anlRows.length?infoBtnTbl('techAnlSrc_'+tk,anlRows,'مصادر أهداف المحللين'):infoBtn('techAnlSrc_'+tk,'لا تغطية محللين مسجلة','مصادر أهداف المحللين')}</span><span class="tbadge">${L('تقدير أساسي سنوي'+(anlN!=null?' · '+anlN+' محللين':''))}</span></div>
  ${anlBar?anlBar:(anlSingle?`<div>${L('هدف المحللين')} <b class="tnum">${fmt(anlAvg)}</b>${anlN!=null?' · '+anlN+' '+L('محللين'):''}</div>`:`<div class="mut">${L('لا تغطية محللين')}</div>`)}</div>`;
  return head+trendCard+chartCard+lvCard+tgtCard+rangeCard+indCard+volCard+rsCard+anlCard+tabs('an');
 }
@@ -9120,9 +9131,15 @@ function ibItems(t){const out=[];String(t||'').split('\n').forEach(line=>{const 
  return out.filter(Boolean)}
 function ibFill(el,arr){el.innerHTML='';arr.forEach(s=>{const d=document.createElement('div');d.className='ibln';d.textContent=s;el.appendChild(d)})}
 function ibSent(t){const a=[];let c='';for(let i=0;i<t.length;i++){c+=t[i];if((t[i]==='.'&&(!t[i+1]||/\s/.test(t[i+1])))||t[i]==='؟'||t[i]==='!'){a.push(c.trim());c=''}}if(c.trim())a.push(c.trim());return a.filter(Boolean)}
+function infoBtnTbl(id,rows,title){const j=JSON.stringify(rows).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ return `<button class="btn ibtn" data-info="${id}" data-title="${title||'معلومات'}" style="padding:0 7px;font-size:12px;line-height:1.5;margin-inline-start:4px;vertical-align:middle;cursor:pointer" title="${title||'معلومات'}">i</button><div id="${id}" hidden style="display:none" data-ibtable="${j}"></div>`}
+function ibTableHtml(rows){
+ const head=`<div class="ibth">${L('المصدر')}</div><div class="ibth">${L('القيمة')}</div><div class="ibth">${L('عدد المحللين')}</div>`;
+ const body=rows.map(r=>`<div>${L(r[0])}</div><div class="tnum" style="text-align:start">${r[1]}</div><div class="mut" style="text-align:start">${r[2]}</div>`).join('');
+ return `<div class="ibgrid">${head}${body}</div>`}
 function ibClose(){const o=document.getElementById('ibOv');if(!o)return;const c=document.getElementById('ibCard');if(c){c.style.opacity='0';c.style.transform='scale(.96)'}setTimeout(()=>{o.remove()},150)}
-function ibOpen(title,text){ibClose();
- const items=ibItems(text),sum=items.slice(0,2),rest=items.slice(2),hasMore=rest.length>0;
+function ibOpen(title,text,html){ibClose();
+ const items=html?[]:ibItems(text),sum=html?[]:items.slice(0,2),rest=html?[]:items.slice(2),hasMore=html?false:(rest.length>0);
  const o=document.createElement('div');o.id='ibOv';
  o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(15,25,35,.45);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl';
  o.innerHTML='<div id="ibCard" role="dialog" aria-modal="true" style="background:#fff;color:var(--ink,#15202b);border-radius:14px;width:min(320px,calc(100vw - 32px));max-height:70vh;display:flex;flex-direction:column;box-shadow:0 12px 34px rgba(0,0,0,.28);opacity:0;transform:scale(.96);transition:opacity .15s ease,transform .15s ease">'
@@ -9133,7 +9150,7 @@ function ibOpen(title,text){ibClose();
   +'</div>';
  document.body.appendChild(o);
  const body=document.getElementById('ibBody');
- ibFill(body,sum.length?sum:['—']);
+ if(html){body.innerHTML=html}else{ibFill(body,sum.length?sum:['—'])}
  const more=document.getElementById('ibMore');
  if(more)more.onclick=()=>{ibFill(body,items);document.getElementById('ibMoreW').remove();body.scrollTop=0};
  o.addEventListener('click',e=>{if(e.target===o)ibClose()});
@@ -9141,7 +9158,9 @@ function ibOpen(title,text){ibClose();
  document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){ibClose();document.removeEventListener('keydown',esc)}});
  requestAnimationFrame(()=>{const c=document.getElementById('ibCard');if(c){c.style.opacity='1';c.style.transform='scale(1)'}});
 }
-document.addEventListener('click',function(ev){const b=ev.target&&ev.target.closest?ev.target.closest('[data-info]'):null;if(!b)return;ev.preventDefault();const src=document.getElementById(b.getAttribute('data-info'));ibOpen(b.getAttribute('data-title')||'معلومات',src?src.textContent:'')});
+document.addEventListener('click',function(ev){const b=ev.target&&ev.target.closest?ev.target.closest('[data-info]'):null;if(!b)return;ev.preventDefault();const src=document.getElementById(b.getAttribute('data-info'));const t=b.getAttribute('data-title')||'معلومات';
+ if(src&&src.hasAttribute('data-ibtable')){let rows=[];try{rows=JSON.parse(src.getAttribute('data-ibtable'))}catch(e){}if(rows&&rows.length){ibOpen(t,'',ibTableHtml(rows));return}}
+ ibOpen(t,src?src.textContent:'')});
 function splitBlock(){
  const N=x=>'<bdi>'+x+'</bdi>';
  const V=x=>'<bdi dir="ltr">'+x+'</bdi>';
