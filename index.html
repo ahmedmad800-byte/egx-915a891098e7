@@ -1991,7 +1991,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   rows[t]={t,TS,TSe,plan0,capInfo,secW,secAlert,secBlock,resNear,CF0:cashFree,pendBuy:pendBuyFor(t),RRnet,tooClose:_tooClose,bank,Q,J,K,Lmv,Mn,lastPx,AN,AO,AP:APg,AR,lvSrc,word,trS,dn,stepE,rrE,BB,BC,BD,RR,netPL,BJ,BI,BQ,BR,BS,BV,BW,flag,posUse:AU,CD,V,CM,CN,CO,CH,D,hi42,lo42,Mkt:mk};
  });
  tk.forEach(t=>{const r=rows[t],v=val[t],f=fin[t],s=ST[t],tc=s.tc,D=r.D,m=META[t];
-  const Prr=(r.AR==1&&r.TS!=null)?(r.AP+r.rrE*r.TS)/(1+r.rrE):0,CQ=(r.Q>0&&r.Mn>0&&r.lastPx>0)?r.lastPx*(1-r.stepE):1e6;
+  const Prr=(r.AR==1&&r.TS!=null)?(r.AP+r.rrE*r.TS)/((1+r.rrE)*(1+P.feeE+P.feeSE)):0,CQ=(r.Q>0&&r.Mn>0&&r.lastPx>0)?r.lastPx*(1-r.stepE):1e6;
   const CR=r.AR==1?Math.max(0,Math.min(r.AO*(1+P.zone),Prr,D,CQ)):0,CS=r.AR==1?Math.max(0,Math.min(r.AO,Prr,D,CQ)):0,CT=r.AR==1?Math.max(0,Math.min((r.AO+r.AN)/2,Prr,D,CQ)):0;
   const CU=(r.AR==1&&r.TS!=null)?Math.max(CS-r.TS,0):0;
   /* smallBand (10%) قاعدة حجم مستقلة: قريب من القيمة العادلة ⇒ نص الحجم. مش هامش الأمان — ده بقى ظل. */
@@ -6728,7 +6728,7 @@ function openLine(tk){const x=getRC()[tk];if(!x)return '';const P=CF.P,p=positio
  else{
   const b=x.band||{},above=isN(b.hi)&&pr>b.hi,below=isN(b.lo)&&pr<b.lo;
   const rrFail=!!(x.g&&x.g[5]===0&&isN(x.lv.TS)&&isN(x.lv.AP)&&x.lv.AP>pr);
-  const rrNeed=rrFail?((x.lv.AP+P.minRR*x.lv.TS)/(1+P.minRR)):null;
+  /* قرار 31/12: نفس معادلة الصافي المستخدمة في الكارت — المقام (1+الحد)×(1+التكاليف) */const rrNeed=rrFail?((x.lv.AP+P.minRR*x.lv.TS)/((1+P.minRR)*(1+CF.P.feeE+CF.P.feeSE))):null;
   if(!isN(J)||J<P.recBuy){why.push('الدرجة '+(isN(J)?fmt(J,1):'—')+' أقل من '+P.recBuy);op.push('الدرجة توصل '+P.recBuy)}
   if(above)why.push('السعر فوق نطاق التوقيت بـ '+fmt((pr/b.hi-1)*100,1)+'%');
   if(below){why.push('السعر تحت نطاق التوقيت');op.push('السعر يرجع فوق '+fmtP(b.lo))}
