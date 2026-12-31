@@ -1346,11 +1346,42 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
  bankNotes:{ADIB:'حقوق الملكية المنسوبة الدقيقة ومتوسط ROE ثلاث سنوات والأرصدة الربعية غير مكتملة. تكلفة الملكية المستخدمة 28.72% = عائد سند 24.06% + بيتا 1.1012 × 4.23% (بيتا من tools/beta_from_weekly.py على 93 عائد أسبوعي، OLS على EGX30، بلا تعديل توزيعات)',
   SAUD:'متوسط ROE ثلاث سنوات والأرصدة الربعية وأثر مبادلة التوفيق على الأسهم والحقوق غير مكتملة. تكلفة الملكية المستخدمة 27.20% = 24.06% + بيتا 0.7431 × 4.23% (نفس المصدر)',
   FAIT:'نقص إفصاح جودة الأصول وحقوق الملكية المنسوبة ومتوسط ROE ثلاث سنوات والأرصدة الربعية وبيتا/تكلفة ملكية موثقة'}};
+/* قرار أحمد 31/12/2026 (23:28): مضاعفات القطاع تتحول لتصنيف البورصة الرسمي (18 قطاع).
+   الأسماء من تصنيف البورصة، والأرقام من نشرة EGX الشهرية Average Sector P/E بتاريخ 2026-10-31 (نفس الأرقام اللي
+   التطبيق أخدها من النشرة للقطاعات الأدق). القطاع اللي النشرة مش منشورة له رقم عندنا مايتحطش له رقم من عندنا —
+   بيفضل على رقمه الحالي ومعلَّم «فجوة» وبيترفع للمراجعة. */
+const EGXMAP={'أسمنت':'مواد البناء','مواد بناء وخزف':'مواد البناء','أسمدة وكيماويات':'موارد أساسية','معادن وألومنيوم':'موارد أساسية',
+ 'أدوية':'رعاية صحية و ادوية','رعاية صحية':'رعاية صحية و ادوية','صناعات كهربائية وهندسية':'خدمات و منتجات صناعية وسيارات',
+ 'بترول وكيماويات':'طاقة وخدمات مساندة','أغذية':'أغذية و مشروبات و تبغ','نسيج':'منسوجات و سلع معمرة',
+ 'اتصالات وتقنية':'اتصالات و اعلام و تكنولوجيا المعلومات','خدمات أعمال':'اتصالات و اعلام و تكنولوجيا المعلومات',
+ 'هندسة وإنشاءات':'مقاولات و إنشاءات هندسية','تجارة وتوزيع':'تجارة و موزعون','بنوك':'بنوك','عقارات':'عقارات',
+ 'خدمات مالية غير مصرفية':'خدمات مالية غير مصرفية','أخرى':'خدمات تعليمية'};
+const EGXPE={
+ 'أغذية و مشروبات و تبغ':{v:22.2,date:'2026-10-31',st:'bulletin'},
+ 'موارد أساسية':{v:11.5,date:'2026-10-31',st:'bulletin'},
+ 'رعاية صحية و ادوية':{v:23.5,date:'2026-10-31',st:'bulletin'},
+ 'عقارات':{v:15.0,date:'2026-10-31',st:'bulletin'},
+ 'اتصالات و اعلام و تكنولوجيا المعلومات':{v:12.1,date:'2026-10-31',st:'bulletin'},
+ 'مقاولات و إنشاءات هندسية':{v:19.4,date:'2026-10-31',st:'bulletin'},
+ 'خدمات مالية غير مصرفية':{v:14.3,date:'2026-10-31',st:'bulletin'},
+ 'خدمات و منتجات صناعية وسيارات':{v:21.4,date:'2026-10-31',st:'bulletin-label',
+   note:'الرقم من النشرة تحت اسم «القطاع الصناعي»؛ مطابقة الاسم لقطاع «الخدمات والمنتجات الصناعية والسيارات» مش مؤكدة'},
+ 'بنوك':{v:null,st:'na',why:'البنوك بتتقيم بمسار حقوق الملكية/PPOP مش بمضاعف القطاع'},
+ 'مواد البناء':{v:null,st:'gap',why:'مفيش رقم من النشرة عندنا لقطاع مواد البناء؛ الموجود رقمين من وسيط مضاعفات أعضاء القطاع (EGX Pulse 17/12/2026): 6.2 للأسمنت و11.4 لمواد البناء والخزف'},
+ 'منسوجات و سلع معمرة':{v:null,st:'gap',why:'الرقم الحالي 12.26 من مقال منسوب لبيانات EGX بلا تاريخ بيانات'},
+ 'طاقة وخدمات مساندة':{v:null,st:'gap',why:'الرقم الحالي 4.79 من مقال منسوب لبيانات EGX بلا تاريخ بيانات'},
+ 'تجارة و موزعون':{v:null,st:'gap',why:'الرقم الحالي 15.8 من وسيط مضاعفات أعضاء القطاع (EGX Pulse 17/12/2026)'},
+ 'خدمات تعليمية':{v:null,st:'gap',why:'الرقم الحالي 38.3 من مقال منسوب لبيانات EGX بلا تاريخ بيانات'}};
+function egxSec(sec){return EGXMAP[sec]||sec}
 function sectorPEInfo(sec){const po=(S.sectPEo||{})[sec];
- if(isN(po))return {value:po,primary:null,reference:po,documented:false,source:'إدخال مالك بلا مصدر وتاريخ موثقين',date:null,sensitivity:null,definition:'غير موثق'};
+ const _eg=egxSec(sec),_E=EGXPE[_eg];
+ if(isN(po))return {value:po,primary:null,reference:po,documented:false,source:'إدخال مالك بلا مصدر وتاريخ موثقين',date:null,sensitivity:null,definition:'غير موثق',egx:_eg};
+ if(_E&&isN(_E.v))return {value:_E.v,primary:_E.v,reference:_E.v,documented:true,egx:_eg,
+   source:'نشرة EGX الشهرية عبر وزارة المالية — Average Sector P/E ('+_eg+')'+(_E.note?(' · '+_E.note):''),date:_E.date,sensitivity:null,
+   definition:'Average Sector P/E = سعر السوق ÷ الربحية السنوية، بتصنيف البورصة الرسمي',gap:false};
  const r=FV131.multiples[sec];
  if(r){const rec=CF.sectPE[sec],e=CF.est[sec],ref=rec!=null?rec:(e?Math.round((e[0]+Math.min(e[1],15))/2*100)/100:null);
-  return {value:ref,primary:r.v,reference:ref,documented:false,primaryDocumented:r.mapOk!==false,source:r.src,date:r.date,sensitivity:r.sens,sensitivitySource:r.sensSrc,sensitivityDate:r.sensDate,definition:'Average Sector P/E = سعر السوق ÷ الربحية السنوية؛ العينة ومعالجة الخسائر والتجميع غير منشورة، لذلك المنشور أساسي للعرض والمقارنة ولا يستبدل مضاعف الحساب قبل إثبات التعريف'}}
+  return {value:ref,primary:r.v,gap:!!(_E&&_E.st==='gap'),gapWhy:(_E&&_E.why)||null,egx:_eg,reference:ref,documented:false,primaryDocumented:r.mapOk!==false,source:r.src,date:r.date,sensitivity:r.sens,sensitivitySource:r.sensSrc,sensitivityDate:r.sensDate,definition:'Average Sector P/E = سعر السوق ÷ الربحية السنوية؛ العينة ومعالجة الخسائر والتجميع غير منشورة، لذلك المنشور أساسي للعرض والمقارنة ولا يستبدل مضاعف الحساب قبل إثبات التعريف'}}
  const p=CF.sectPE[sec];
  if(p!=null)return {value:p,primary:null,reference:p,documented:false,source:'مضاعف مسجل بلا مصدر وتاريخ وتعريف',date:null,sensitivity:null,definition:'غير موثق'};
  const e=CF.est[sec];
