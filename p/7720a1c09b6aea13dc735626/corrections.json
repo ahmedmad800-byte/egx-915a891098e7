@@ -768,6 +768,31 @@
    "changed": "2026-12-30",
    "src": "mubasher companyPrices/chartData previousClose",
    "reason": "the 29/12 bar closed at 466.24 provisionally and was revised to 463.31 after the session; previousClose on 30/12 is the official close"
+  },
+  {
+   "at": "2026-12-31",
+   "ticker": "ORAS",
+   "kind": "quarterly_row_fix",
+   "before": {
+    "period_end": "2025-09-30",
+    "revenue_cumulative_to": 2319.9,
+    "revenue_quarter": 364.0,
+    "eps_numerator_net": 4.3
+   },
+   "after": {
+    "period_end": "2025-09-30",
+    "revenue_cumulative_to": 3428.3,
+    "revenue_quarter": 1472.4,
+    "eps_numerator_net": 50.6
+   },
+   "cascade": {
+    "period_end": "2025-12-31",
+    "revenue_cumulative_before": 3428.3,
+    "revenue_quarter": 1621.5,
+    "note": "صافي الربع المشتق محتاج إعادة حساب — لسه 106.8 على الأساس القديم"
+   },
+   "source": "إفصاح 9 شهور 2025 المنشور: 3,428.3 ناقص 6 شهور 1,955.9 = 1,472.4 (عبر صاحب المشروع)",
+   "why": "الصف كان بيقرا 9ش2025 كـ2,319.9 فإيراد الربع طلع 364.0 وصافي الربح 4.3"
   }
  ]
 }

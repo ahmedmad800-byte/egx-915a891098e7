@@ -7576,10 +7576,15 @@ function fin2Tab(tk,fx){
  <div class="card snap-tile"><div class="mut" style="font-size:12px">إجمالي الأسهم</div><b style="font-size:16px"><span class="num">${mc?L(fmt(mc.count,mc.count>=1000?0:2))+' مليون':'نقص بيانات'}</span></b><div class="mut" style="font-size:12px">المُصدَرة والمدفوعة</div></div>
  <div class="card snap-tile"><div class="mut" style="font-size:12px">الأسهم الحرة</div><b style="font-size:16px"><span class="num">${ff!=null?L(fmt(ff,2))+' مليون':'نقص بيانات'}</span></b>${ffp!=null?`<div class="mini-track"><i style="width:${Math.max(0,Math.min(100,ffp)).toFixed(1)}%"></i></div><div class="snap-sub mut" style="font-size:12px"><span>نسبة التداول الحر</span><span class="num">${L(fmt(ffp,1)+'%')}</span></div>`:'<div class="mut" style="font-size:12px">نسبة التداول الحر: نقص بيانات</div>'}</div></div>`;
  /* ج) المضاعفات مقابل القطاع */
- const e=epsTTM(tk),pe=(e&&!e.na&&isN(e.v)&&e.v>0)?pr/e.v:null,spe=isN(s.spe)?s.spe:sectorPE(s.sector);
+ /* قرار 31/12/2026 (أحمد): مفيش مضاعف برة المدى المعقول يظهر على الشاشة ولا يدخل متوسط القطاع.
+    أوراسكوم كانت بتعرض مضاعف دفترية 135.4× ومكرر 5.2× — الأول برة المدى، والتاني على عدد أسهم قديم
+    في المقام مقابل سعر على العدد الجديد. الحد المعقول 0.5×–60× (سانيتي تشيك أحمد نفسه). */
+ const _okM=v=>isN(v)&&v>=0.5&&v<=60;
+ const e=epsTTM(tk),_pe=(e&&!e.na&&isN(e.v)&&e.v>0)?pr/e.v:null,pe=_okM(_pe)?_pe:null;
+ const _spe0=isN(s.spe)?s.spe:sectorPE(s.sector),spe=_okM(_spe0)?_spe0:null;
  const bvps=(mc&&isN(finCell(tk,221,15)))?finCell(tk,221,15)/mc.count:null;
- const pb=(bvps&&bvps>0)?pr/bvps:null;
- const secPBs=RAW.filter(r=>ST[r[0]]&&ST[r[0]].sector===s.sector).map(r=>{const m2=mcapOf(r[0]),eq=finCell(r[0],221,15);return (m2&&isN(eq)&&eq>0)?px(r[0])/(eq/m2.count):null}).filter(isN).sort((a,b)=>a-b);
+ const _pb=(bvps&&bvps>0)?pr/bvps:null,pb=_okM(_pb)?_pb:null;
+ const secPBs=RAW.filter(r=>ST[r[0]]&&ST[r[0]].sector===s.sector).map(r=>{const m2=mcapOf(r[0]),eq=finCell(r[0],221,15);return (m2&&isN(eq)&&eq>0)?px(r[0])/(eq/m2.count):null}).filter(v=>_okM(v)).sort((a,b)=>a-b);
  const spb=secPBs.length?(secPBs.length%2?secPBs[(secPBs.length-1)/2]:(secPBs[secPBs.length/2-1]+secPBs[secPBs.length/2])/2):null;
  const valCol=(name,val,secVal)=>{
   const tag=(!isN(val)||!isN(secVal))?'نقص بيانات':(val<secVal*0.9?'أرخص':val>secVal*1.1?'أغلى':'قريب');
