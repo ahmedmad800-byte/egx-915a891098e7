@@ -1396,28 +1396,30 @@ function _lvCount(bars,lv,win,tol,mode){ // عدد اللمسات على مست�
   else{const nx=(i<n-1&&bars[i+1])?bars[i+1].h:null;ok=(pv==null||!isN(pv)||Math.abs(pv/lv-1)>tol)&&(nx==null||!isN(nx)||Math.abs(nx/lv-1)>tol)}
   if(ok&&i-last>=10){cnt++;last=i}}
  return cnt}
-function resLadder(tk,D,fv,apMan){ // سلم المقاومة فوق السعر + الهدف النهائي
+function resLadder(tk,D,fv,apMan){ // سلم المقاومة فوق السعر — قرار أحمد 31/12 (20:06): الهدف الأول = أقرب مستوى فوق السعر لم يُكسر (5 إقفالات متتالية فوقه)
  const bars=(S.hist[tk]||[]).filter(x=>x&&isN(x.h)&&isN(x.c)),n=bars.length;
- if(!(D>0)||n<60)return {t:null,kind:'na',tier:0,touches:0,max126:0,rows:[],why:'تاريخ أقل من 60 جلسة'};
+ if(!(D>0)||n<60)return {t:null,kind:'na',tier:0,touches:0,max126:0,rows:[],t2:null,t2tier:null,t2touches:null,wide:false,why:'تاريخ أقل من 60 جلسة'};
  const sw=[];for(let i=Math.max(6,n-390);i<=n-6;i++){const v=bars[i].h;if(!isN(v))continue;let ok=true;
   for(let j=i-5;j<=i+5&&ok;j++){if(j===i)continue;const w=bars[j]&&bars[j].h;if(isN(w)&&w>v)ok=false}
   if(ok)sw.push(v)}
  sw.sort((a,b)=>a-b);
  const cs=[];sw.forEach(v=>{const c=cs[cs.length-1];if(!c||v>c.lv*1.015)cs.push({lv:v});else if(v>c.lv)c.lv=v});
  if(isN(apMan)&&apMan>D*1.002&&!cs.some(c=>Math.abs(c.lv/apMan-1)<=0.015))cs.push({lv:apMan});
+ /* الكسر = 5 إقفالات متتالية فوق المستوى في أي وقت داخل تاريخنا (قرار أحمد 31/12). */
+ const broken=lv=>{let run=0;for(let i=0;i<n;i++){const c=bars[i].c;if(isN(c)&&c>lv){run++;if(run>=5)return true}else run=0}return false};
+ /* الدرجة للعرض بس: 5 لمسات أو أكتر = الأولى · 4 = الثانية · 3 = الثالثة · 2 = الرابعة · 1 = الخامسة */
+ const deg=t=>t>=5?1:t===4?2:t===3?3:t===2?4:5;
  const rows=cs.filter(c=>c.lv>D*1.002).map(c=>{
   const d126=LV_MODES.reduce((a,m)=>a.concat(LV_TOLS.map(tl=>_lvCount(bars,c.lv,126,tl,m))),[]);
   const w252=LV_MODES.reduce((a,m)=>a.concat(LV_TOLS.map(tl=>_lvCount(bars,c.lv,252,tl,m))),[]);
-  return {lv:c.lv,canon:_lvCount(bars,c.lv,126,0.015,'bounce'),max126:Math.max.apply(null,d126),min126:Math.min.apply(null,d126),w252:Math.max.apply(null,w252),d126:d126}});
+  return {lv:c.lv,canon:_lvCount(bars,c.lv,126,0.015,'bounce'),max126:Math.max.apply(null,d126),min126:Math.min.apply(null,d126),w252:Math.max.apply(null,w252),d126:d126,brk:broken(c.lv)}});
  rows.sort((a,b)=>a.lv-b.lv);
- let tier=0,pick=null,wide=false;
- for(const k of [3,2,1]){
-  let hit=rows.filter(r=>r.canon>=k)[0];
-  if(!hit){hit=rows.filter(r=>r.max126>=k)[0];if(hit)wide=true}   /* الدرجة بتنزل بس لما كل القراءات الست تقول مفيش */
-  if(hit){tier=k;pick=hit;break}}
- if(pick)return {t:pick.lv,kind:'res',tier:tier,wide:wide,touches:pick.canon,max126:pick.max126,min126:pick.min126,w252:pick.w252,rows:rows};
- if(isN(fv)&&fv>D)return {t:fv,kind:'fv',tier:0,touches:0,max126:0,rows:rows,why:'مفيش مقاومة فوق السعر — القيمة العادلة هي الهدف'};
- return {t:null,kind:'na',tier:0,touches:0,max126:0,rows:rows,why:(isN(fv)?'مفيش مقاومة فوق السعر والقيمة العادلة تحت السعر':'مفيش مقاومة فوق السعر والقيمة العادلة غير متاحة')};
+ const free=rows.filter(r=>!r.brk),pick=free[0]||null,pick2=free[1]||null;
+ if(pick)return {t:pick.lv,kind:'res',tier:deg(pick.canon),touches:pick.canon,max126:pick.max126,min126:pick.min126,w252:pick.w252,
+  t2:pick2?pick2.lv:null,t2tier:pick2?deg(pick2.canon):null,t2touches:pick2?pick2.canon:null,
+  wide:(pick.lv/D-1)>=0.40,rows:rows};
+ if(isN(fv)&&fv>D)return {t:fv,kind:'fv',tier:0,touches:0,max126:0,rows:rows,t2:null,t2tier:null,t2touches:null,wide:(fv/D-1)>=0.40,why:'مفيش مقاومة غير مكسورة فوق السعر — القيمة العادلة هي الهدف'};
+ return {t:null,kind:'na',tier:0,touches:0,max126:0,rows:rows,t2:null,t2tier:null,t2touches:null,wide:false,why:(isN(fv)?'مفيش مقاومة غير مكسورة فوق السعر والقيمة العادلة تحت السعر':'مفيش مقاومة غير مكسورة فوق السعر والقيمة العادلة غير متاحة')};
 }
 function planCalc(t,D,AN,AO,AP,hi42,tcm,fv){ // محرك التوصيات: الدعم/المقاومة بالارتدادات والمستهدف والمدة
  const X=CF.lvl,ser=tcm&&tcm.ser;if(!ser||!(D>0))return null;const C=ser.C,H=ser.H,L=ser.L;
@@ -1434,10 +1436,10 @@ function planCalc(t,D,AN,AO,AP,hi42,tcm,fv){ // محرك التوصيات: ال�
   /* قرار 31/12 (أحمد): السلم 3 لمسات ← 2 ← 1 ← القيمة العادلة، فالدرجة بتتكتب بكلمة مش برقم.
      ولو المستوى اتأهل من قراءة أوسع، الرقم على السطر هو اللي أهّله (أوسع قراءة) مش القراءة القياسية،
      عشان الرقم والدرجة يتقابلوا بنفس التعريف. القراءة القياسية بتتكتب في (i). */
-  resCnt=(TL.kind==='res'?((TL.wide&&TL.max126>TL.touches)?TL.max126:TL.touches):0),
-  resGrd=(TL.kind!=='res'?'':(resCnt>=3?'الأولى':resCnt===2?'الثانية':resCnt===1?'الثالثة':'—')),
+  resCnt=(TL.kind==='res'?TL.touches:0),
+  resGrd=(TL.kind!=='res'?'':(TL.tier===1?'الأولى':TL.tier===2?'الثانية':TL.tier===3?'الثالثة':TL.tier===4?'الرابعة':TL.tier===5?'الخامسة':'—')),
   resSrc=TL.kind==='res'?('لمسات '+resCnt+' من 126 جلسة · الدرجة '+resGrd):(TL.kind==='fv'?'القيمة العادلة — مفيش مقاومة فوق السعر':''),
-  weak=(TL.kind!=='res')||TL.tier<2||!!TL.wide;
+  weak=(TL.kind!=='res')||TL.tier>=4;
  // المدة التاريخية
  const hz=[10,21,42,63,95,126],ar=hz.map(()=>[]);
  for(let i=1;i<=400;i++){const c=C[i-1];if(c==null)continue;hz.forEach((h,k)=>{if(i+h>400)return;let m=null;for(let j=i+1;j<=i+h;j++){const x=H[j-1];if(x!=null&&(m==null||x>m))m=x}if(m!=null)ar[k].push(m/c-1)})}
@@ -1452,7 +1454,7 @@ function planCalc(t,D,AN,AO,AP,hi42,tcm,fv){ // محرك التوصيات: ال�
  let entry=null;if(first)entry={px:Math.min(D,first.lv*(1+X.exec)),n:first.n};else if(CK>0)entry={px:Math.min(D,CK*(1+X.exec)),n:0};
  /* قرار أحمد 20/12 13:57: سلم المستويات يتحسب من آخر إغلاق مؤكد مش من السعر اللحظي — عشان النطاق يثبت طول الجلسة. */
  const _hc=(S.hist[t]||[]).filter(x=>isN(x.c)),_Dc=_hc.length?_hc[_hc.length-1].c:null;
- return {sup,supN,supSrc,stop,reinf,res,resN,resSrc,weak,dur,first,strong,unc,entry,lo126,hi126,tier,tgtKind,touchMax,touchMin,tgtWide:!!TL.wide,resCnt,resGrd,rows:TL.rows||[],why:TL.why||'',lad:ladder(ser,isN(_Dc)&&_Dc>0?_Dc:D)}}
+ return {sup,supN,supSrc,stop,reinf,res,resN,resSrc,weak,dur,first,strong,unc,entry,lo126,hi126,tier,tgtKind,touchMax,touchMin,tgtWide:!!TL.wide,resCnt,resGrd,t2:(TL.t2!=null?TL.t2:null),t2tier:(TL.t2tier||0),t2touches:(TL.t2touches||0),rows:TL.rows||[],why:TL.why||'',lad:ladder(ser,isN(_Dc)&&_Dc>0?_Dc:D)}}
 
 function applyInp(){S.inp=S.inp||{};if(!window.META0)window.META0=JSON.parse(JSON.stringify(META));
  Object.keys(META).forEach(t=>{const o=META0[t],i=S.inp[t]||{},m=META[t];['piv','sup','res','avgvol','cap','risk','gr','eps','de','roe','npl','cfo','fvman','fvmanAt','neg','negwhy'].forEach(k=>{m[k]=(i[k]!=null&&i[k]!=='')?i[k]:(k=='piv'||k=='sup'||k=='res')?null:o[k]});if(i.autoLv){m.piv=m.sup=m.res=null}});
@@ -8044,7 +8046,9 @@ h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
  else h+=row('الدعم','لا يوجد','لا دعم مؤكد ولا مرشح تحت السعر','var(--neu)');
  if(pl.sup==null&&!own){h+=stopSetRow(tk,row,f,null,pl.reinf!=null?pl.reinf:(pl.unc?pl.unc.reinf:null))}
  if(pl.res!=null){const dist=pl.res/price-1,xa=atrp?' = '+fmt(dist/atrp,1)+'× ATR يومي':'';
-  h+=row('المستهدف الفني'+((pl.tgtWide||pl.weak)?(' <span class="est">'+(pl.tgtWide?'قراءة أوسع':'ضعيف')+'</span>'):''),f(pl.res)+'<div class="mut" style="font-weight:400">'+pc(pl.res)+'</div>',('لمسات '+(isN(pl.resCnt)?pl.resCnt:(isN(pl.resN)?pl.resN:'—'))+' من 126 جلسة · الدرجة '+(pl.resGrd||'—')+(pl.tgtWide?infoBtn('tgtWideInfo','القراءة القياسية '+(isN(pl.resN)?pl.resN:'—')+' · أوسع قراءة '+(isN(pl.resCnt)?pl.resCnt:'—')+' — الرقم على السطر هو أوسع قراءة (6 قراءات للنافذة)، والدرجة متطابقة مع الرقم اللي أهّل المستوى.','الدرجة'):''))+'<br>المسافة +'+Math.round(dist*100)+'%'+xa+' · <b style="color:'+gCol(gradeOf(dist,0.10,0.05))+'">'+(dist>=0.10?'مساحة كافية':dist>=0.05?'مساحة محدودة':'مساحة ضيقة')+'</b>',gCol(gradeOf(dist,0.10,0.05)));
+  h+=row('المستهدف الفني'+((pl.tgtWide||pl.weak)?(' <span class="est">'+(pl.tgtWide?'ممتد':'ضعيف')+'</span>'):''),f(pl.res)+'<div class="mut" style="font-weight:400">'+pc(pl.res)+'</div>',('لمسات '+(isN(pl.resCnt)?pl.resCnt:(isN(pl.resN)?pl.resN:'—'))+' من 126 جلسة · الدرجة '+(pl.resGrd||'—')+(pl.tgtWide?infoBtn('tgtWideInfo','القراءة القياسية '+(isN(pl.resN)?pl.resN:'—')+' · أوسع قراءة '+(isN(pl.resCnt)?pl.resCnt:'—')+' — الرقم على السطر هو أوسع قراءة (6 قراءات للنافذة)، والدرجة متطابقة مع الرقم اللي أهّل المستوى.','الدرجة'):''))+'<br>المسافة +'+Math.round(dist*100)+'%'+xa+' · <b style="color:'+gCol(gradeOf(dist,0.10,0.05))+'">'+(dist>=0.10?'مساحة كافية':dist>=0.05?'مساحة محدودة':'مساحة ضيقة')+'</b>',gCol(gradeOf(dist,0.10,0.05)));
+  if(pl.t2!=null)h+=row('الهدف الثاني',f(pl.t2)+'<div class="mut" style="font-weight:400">'+pc(pl.t2)+'</div>','مستوى غير مكسور فوق الهدف الأول · لمسات '+pl.t2touches+' · الدرجة '+(pl.t2tier===1?'الأولى':pl.t2tier===2?'الثانية':pl.t2tier===3?'الثالثة':pl.t2tier===4?'الرابعة':pl.t2tier===5?'الخامسة':'—'),'var(--mut)');
+  else h+=row('الهدف الثاني','<b style="color:var(--neu)">لا يوجد مستوى ثانٍ</b>','مفيش مستوى غير مكسور فوق الهدف الأول','var(--neu)');
 }
  else{const _ti=tgtInfo(tk);h+=_ti.t!=null?row('مدى حركة متوقع من التذبذب <span class="est">مش مقاومة</span>',f(_ti.t)+'<div class="mut" style="font-weight:400">'+pc(_ti.t)+'</div>',_ti.basis+' · مبيبقاش سبب خروج','var(--bl)'):row('المستهدف الفني','لا يوجد','لا مقاومة مؤكدة ولا تاريخ كفاية لحساب تذبذب','var(--neu)')}
  }
