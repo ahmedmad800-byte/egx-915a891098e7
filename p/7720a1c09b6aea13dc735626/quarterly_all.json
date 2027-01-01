@@ -9844,8 +9844,8 @@
       "cumulative_before_period": 0.0
      },
      "gross_profit": {
-      "value": 142.18,
-      "source": "disclosure"
+      "value": 142.184193,
+      "source": "printed financial statements (EGP, /1e6) — closure 01/01/2027"
      },
      "operating_profit": {
       "value": 615.45,
@@ -9903,8 +9903,8 @@
       "cumulative_before_period": 179.86
      },
      "gross_profit": {
-      "value": 150.23,
-      "source": "canonical"
+      "value": 150.225134,
+      "source": "printed financial statements (EGP, /1e6) — closure 01/01/2027"
      },
      "operating_profit": {
       "value": 866.7,
@@ -9962,8 +9962,8 @@
       "cumulative_before_period": 379.27
      },
      "gross_profit": {
-      "value": 169.91,
-      "source": "canonical"
+      "value": 169.910275,
+      "source": "printed financial statements (EGP, /1e6) — closure 01/01/2027"
      },
      "operating_profit": {
       "value": 1075.48,
@@ -10030,6 +10030,10 @@
      "net_income": {
       "value": 196.23,
       "source": "canonical"
+     },
+     "gross_profit": {
+      "value": 221.380417,
+      "source": "printed financial statements (EGP, /1e6) — closure 01/01/2027"
      }
     }
    },
@@ -10075,8 +10079,8 @@
       "cumulative_before_period": 0.0
      },
      "gross_profit": {
-      "value": 179.59,
-      "source": "disclosure"
+      "value": 166.210832,
+      "source": "printed financial statements (EGP, /1e6) — closure 01/01/2027"
      },
      "operating_profit": {
       "value": 911.2,
@@ -10134,8 +10138,8 @@
       "cumulative_before_period": 370.41
      },
      "gross_profit": {
-      "value": 169.77,
-      "source": "canonical"
+      "value": 180.551039,
+      "source": "printed financial statements (EGP, /1e6) — closure 01/01/2027"
      },
      "operating_profit": {
       "value": 603.45,
@@ -10193,8 +10197,8 @@
       "cumulative_before_period": 605.29
      },
      "gross_profit": {
-      "value": 216.0,
-      "source": "canonical"
+      "value": 216.004447,
+      "source": "printed financial statements (EGP, /1e6) — closure 01/01/2027"
      },
      "operating_profit": {
       "value": 317.12,
@@ -10223,7 +10227,8 @@
    }
   ],
   "canonical_rows": 7,
-  "canonical_unusable": 0
+  "canonical_unusable": 0,
+  "gross_source_note": "مجمل الربح سبع أرباع من القوائم المطبوعة (إيراد − تكلفة) — تصحيح 01/01/2027؛ شبكة المورّد كانت غلط في 5 أرباع وQ3-26 فاضية."
  },
  "CIRA": {
   "fiscal_year_end_month": 8,
