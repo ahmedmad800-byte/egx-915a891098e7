@@ -7516,8 +7516,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
        ولا وزن — القيمة الخارجية بمصدرها وتاريخها بس. */
     +((typeof CMPNOTE!=='undefined'&&CMPNOTE[tk])
       ? ''
-      : (' · '+L('قيمتنا '+(v.fvTblGap>=0?'أعلى':'أقل')+' '+fmt(Math.abs(v.fvTblGap)*100,1)+'٪ من الجدول')
-        +(v.fvTblDrop?'':(' · '+L('بوزن '+Math.round((v.fvTblW||0)*100)+'%')))))
+      : ((v.fvTblDrop||!(v.fvTblW>0))?'':(' · '+L('داخل المزج بوزن '+Math.round((v.fvTblW||0)*100)+'٪'))))
     +(v.fvTblStar?' *':'')+'</span></div>')
   :'';
  /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
@@ -7585,7 +7584,10 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* المقياس المثبت (النماذج + ميوس 1/1/2027): |قيمتنا ÷ منتصف المراجع − 1| — رقم واحد على الشاشة،
     القارئ يقسم الرقمين اللي شايفهم ويطلع نفس النسبة، والاتجاه بالسالب/الموجب. التحذير فوق 40% على نفس الرقم.
     كلمة «تشتت» ممنوعة على مقياس قيمتنا — «تشتت» للمصادر بس. */
- const _gapLine=(!_cmpNote&&_ourGap!=null&&isN(_refMid))
+ /* 2/1/2027: الرقم يظهر مرة واحدة على الكارت — لو التحذير فوق 40٪ شايل رقم المراجع، سطر البعد يتشال. */
+ const _tblGapPct0=(v.fvTblVal!=null&&isN(v.fvTblGap))?Math.abs(v.fvTblGap)*100:null;
+ const _wRef0=(_ourGap!=null&&Math.abs(_ourGap)>CF.P.fvSpreadMax*100)?Math.abs(_ourGap):null;
+ const _gapLine=(!_cmpNote&&_ourGap!=null&&isN(_refMid)&&_wRef0==null)
   ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px">'+L('قيمتنا '+fmt(fv)+' '+(_ourGap>=0?'أعلى':'أقل')+' بـ'+fmt(Math.abs(_ourGap),1)+'٪ من منتصف المراجع ('+fmt(_refMid)+')')+'</div>'):'';
  const _outsideLine=v.outsideRefs
   ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('خارج نطاق المراجع — يستحق مراجعة')+'</div>'):'';
@@ -7595,11 +7597,13 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _tblGapPct=(v.fvTblVal!=null&&isN(v.fvTblGap))?Math.abs(v.fvTblGap)*100:null;
  const _wRef=(_ourGap!=null&&Math.abs(_ourGap)>CF.P.fvSpreadMax*100)?Math.abs(_ourGap):null;
  const _wTbl=(_tblGapPct!=null&&_tblGapPct>CF.P.fvSpreadMax*100)?_tblGapPct:null;
+ /* 2/1/2027: التحذير بالاتجاه (أعلى/أقل) ونفس صيغة الفرق — قيمتنا ÷ القيمة الخارجية − ١. */
+ const _dirGap=g=>L(g>=0?'أعلى بـ':'أقل بـ')+fmt(Math.abs(g),1)+'٪';
  const _spreadLine=(!_cmpNote&&(_wRef!=null||_wTbl!=null))
-  ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('قيمتنا تبعد '
-     +(_wRef!=null?fmt(_wRef,1)+'٪ عن منتصف المراجع':'')
-     +((_wRef!=null&&_wTbl!=null)?' و':'')
-     +(_wTbl!=null?fmt(_wTbl,1)+'٪ عن قيمة الجدول':'')
+  ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('قيمتنا '
+     +(_wRef!=null?_dirGap(_ourGap)+' '+L('من منتصف المراجع'):'')
+     +((_wRef!=null&&_wTbl!=null)?' · ':'')
+     +(_wTbl!=null?_dirGap(v.fvTblGap*100)+' '+L('من قيمة الجدول'):'')
      +' — فوق 40٪. لا حظر ولا حذف قرار بسببه.')+'</div>'):'';
  /* سطر الزيادة المعلنة (MPCI · EFIH) وسطر هدف المحلل (FAIT): عرض بس — مش داخلين في أي حساب ولا في التباعد. */
  const _ci=CAPINC[tk];
