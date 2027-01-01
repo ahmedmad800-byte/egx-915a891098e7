@@ -7378,6 +7378,15 @@ function fvFit(){
   });
  }catch(e){}
 }
+/* زيادة رأس مال معلنة ومش منفّذة (قرار النماذج 1/1/2027): القيمة ما تتغيرش — القوائم هي المرجع — بس الكارت
+   بيقولها بنفس الصياغة ونفس المكان للاتنين. MPCI: اكتتاب حقوق أولوية (إفصاح مطبوع 24/11/2026). EFIH: منحة
+   أسهم مجانية 2.3808 + إثابة موظفين 3% (إفصاح 12/11/2026). تاريخ جمعية MPCI غير مثبت في المطبوع ⇒ «ديسمبر 2026» بلا يوم. */
+const CAPINC={
+ MPCI:{date:'2026-11-24',head:'زيادة رأس مال معلنة — مش منفّذة',
+  body:'من 227.5 إلى 700 مليون ج · الأسهم من 22,750,000 إلى 70,000,000 · 2.0769 سهم جديد لكل سهم قائم · الجمعية العامة غير العادية: ديسمبر 2026 (اليوم مش مثبت في مطبوع)'},
+ EFIH:{date:'2026-11-12',head:'زيادة رأس مال معلنة — مش منفّذة',
+  body:'منحة أسهم مجانية بمعامل 2.3808 + إثابة موظفين 3% (معامل 1.03) · التنفيذ مشروط باستكمال قيد الزيادة'}
+};
 /* القيمة العادلة: القيمة المعروضة (واحدة) + نطاق المراجع المؤهلة لو معروض. مفيش سيناريوهات. */
 function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* أيقونة (i) ملزوقة بالعنوان نفسه في كل حالات الكارت — مش في نص الصف ومابتتحركش مع الشارة أو النسبة. */
@@ -7480,7 +7489,11 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
   ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('خارج نطاق المراجع — يستحق مراجعة')+'</div>'):'';
  const _spreadLine=(isN(_sp0v)&&_sp0v>CF.P.fvSpreadMax)
   ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('تحذير: القيم العادلة متباعدة — التباعد '+fmt(_sp0v*100,1)+'%. لا حظر ولا حذف قرار بسببه.')+'</div>'):'';
- return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_rangeLine}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}</div>`;}
+ /* سطر الزيادة المعلنة (MPCI · EFIH) وسطر هدف المحلل (FAIT): عرض بس — مش داخلين في أي حساب ولا في التباعد. */
+ const _ci=CAPINC[tk];
+ const _capLine=_ci?('<div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.7;color:var(--am)"><b>'+L(_ci.head)+'</b> — '+L(_ci.body)+'</div>'):'';
+ const _anLine=(v.analyst||[]).length?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:5px">'+L('هدف محلل: ')+(v.analyst||[]).map(a=>L(a.source)+' '+L(fmt(a.value))+(a.date?(' · '+L(a.date)):(' · '+L('التاريخ غير موثق')))).join(' · ')+' — '+L('هدف واحد وعدد أسهمه غير موثق؛ مش داخل الحساب ولا في التباعد')+'</div>'):'';
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_rangeLine}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
