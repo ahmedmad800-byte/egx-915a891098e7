@@ -1427,17 +1427,17 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
  bankNotes:{ADIB:'حقوق الملكية المنسوبة الدقيقة ومتوسط ROE ثلاث سنوات والأرصدة الربعية غير مكتملة. تكلفة الملكية المستخدمة 28.72% = عائد سند 24.06% + بيتا 1.1012 × 4.23% (بيتا من tools/beta_from_weekly.py على 93 عائد أسبوعي، OLS على EGX30، بلا تعديل توزيعات)',
   SAUD:'متوسط ROE ثلاث سنوات والأرصدة الربعية وأثر مبادلة التوفيق على الأسهم والحقوق غير مكتملة. تكلفة الملكية المستخدمة 27.20% = 24.06% + بيتا 0.7431 × 4.23% (نفس المصدر)',
   FAIT:'نقص إفصاح جودة الأصول وحقوق الملكية المنسوبة ومتوسط ROE ثلاث سنوات والأرصدة الربعية وبيتا/تكلفة ملكية موثقة'}};
-const SECMED={'بنوك':{v:5.24,n:13,s:'Banks'},'أغذية':{v:22.4,n:23,s:'Food, Beverages and Tobacco'},'أسمدة وكيماويات':{v:11.28,n:13,s:'Basic Resources'},'نسيج':{v:9.53,n:7,s:'Textile & Durables'},'عقارات':{v:13.66,n:26,s:'Real Estate'},'أسمنت':{v:11.2,n:9,s:'Building Materials'},'مواد بناء وخزف':{v:11.2,n:9,s:'Building Materials'},'اتصالات وتقنية':{v:8.99,n:7,s:'IT, Media & Communication Services'},'أدوية':{v:25.85,n:17,s:'Health Care & Pharmaceuticals'},'رعاية صحية':{v:25.85,n:17,s:'Health Care & Pharmaceuticals'},'معادن وألومنيوم':{v:11.28,n:13,s:'Basic Resources'},'هندسة وإنشاءات':{v:22.13,n:9,s:'Contracting & Construction Engineering'},'صناعات كهربائية وهندسية':{v:13.21,n:7,s:'Industrial Goods, Services and Automobiles'},'بترول وكيماويات':{v:5.41,n:3,s:'Energy & Support Services'},'أخرى':{v:34.84,n:5,s:'Education Services'},'خدمات مالية غير مصرفية':{v:13.34,n:31,s:'Non-bank financial services'},'تجارة وتوزيع':{v:15.93,n:6,s:'Trade & Distributors'},'خدمات أعمال':{v:8.99,n:7,s:'IT, Media & Communication Services'}};
-const SECMKT={v:14.38,n:192,date:'2026-11-24'};
-/* قرار أحمد 1/1/2027: مضاعف كل سهم = وسيط قطاعه من جدول نشرة البورصة الكامل (263 صف · 204 مضاعف موجب · 192 مؤهل)
-   بتاريخ 24/11/2026. القطاع بأقل من 3 أعضاء مؤهلين → وسيط السوق 14.38 موسوم. متوسط القطاع المنشور اتشال من الحساب والعرض. */
+const SECMED={'بنوك':{v:5.24,n:11,s:'Banks'},'أغذية':{v:16.995,n:20,s:'Food, Beverages and Tobacco'},'أسمدة وكيماويات':{v:10.99,n:11,s:'Basic Resources'},'نسيج':{v:9.53,n:7,s:'Textile & Durables'},'عقارات':{v:12.335,n:24,s:'Real Estate'},'أسمنت':{v:9.09,n:8,s:'Building Materials'},'مواد بناء وخزف':{v:9.09,n:8,s:'Building Materials'},'اتصالات وتقنية':{v:8.99,n:7,s:'IT, Media & Communication Services'},'أدوية':{v:21.69,n:13,s:'Health Care & Pharmaceuticals'},'رعاية صحية':{v:21.69,n:13,s:'Health Care & Pharmaceuticals'},'معادن وألومنيوم':{v:10.99,n:11,s:'Basic Resources'},'هندسة وإنشاءات':{v:16.39,n:7,s:'Contracting & Construction Engineering'},'صناعات كهربائية وهندسية':{v:13.21,n:7,s:'Industrial Goods, Services and Automobiles'},'بترول وكيماويات':{v:7.8,n:2,s:'Energy & Support Services'},'أخرى':{v:27.985,n:4,s:'Education Services'},'خدمات مالية غير مصرفية':{v:13.34,n:25,s:'Non-bank financial services'},'تجارة وتوزيع':{v:15.93,n:6,s:'Trade & Distributors'},'خدمات أعمال':{v:8.99,n:7,s:'IT, Media & Communication Services'}};
+const SECMKT={v:12.58,n:166,date:'2026-11-24'};
+/* قرار المجلس 1/1/2027: مضاعف كل سهم = قياس قطاعه من نشرة البورصة حتى 24/11/2026، عينة: مضاعف موجب · ≤100× · أيام تداول ≥20% من 216 (168 عضو).
+   ≥3 أعضاء: وسيط · عضوان: متوسط الاثنين موسوم «متوسط عضوين» · 1 أو 0: وسيط السوق 12.23. */
 function sectorPEInfo(sec){
  const po=(S.sectPEo||{})[sec];
  if(isN(po))return {value:po,primary:null,reference:po,documented:false,source:'إدخال مالك بلا مصدر وتاريخ موثقين',date:null,sensitivity:null,definition:'غير موثق'};
  const m=SECMED[sec];
- if(m&&m.n>=3)return {value:m.v,primary:null,reference:m.v,documented:true,members:m.n,flag:null,source:'وسيط مضاعف '+m.n+' شركة في قطاع «'+m.s+'» — نشرة البورصة حتى 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'وسيط مضاعف أسهم القطاع المؤهلة (متداول ومضاعف موجب)'};
- if(m)return {value:SECMKT.v,primary:null,reference:SECMKT.v,documented:true,members:SECMKT.n,flag:'القطاع أقل من 3 أعضاء',source:'وسيط السوق من '+SECMKT.n+' شركة — القطاع أقل من 3 أعضاء — نشرة البورصة 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'وسيط مضاعف السوق كله لعدم كفاية أعضاء القطاع'};
- return {value:SECMKT.v,primary:null,reference:SECMKT.v,documented:true,members:SECMKT.n,flag:'القطاع غير مصنّف في النشرة',source:'وسيط السوق من '+SECMKT.n+' شركة — نشرة البورصة 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'وسيط مضاعف السوق كله'};
+ if(m&&m.n>=3)return {value:m.v,primary:null,reference:m.v,documented:true,members:m.n,flag:null,meas:'وسيط '+m.n+' عضو',source:'وسيط '+m.n+' عضو في قطاع «'+m.s+'» — نشرة البورصة حتى 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'وسيط مضاعف أسهم القطاع المؤهلة (متداول · موجب · ≤100×)'};
+ if(m&&m.n===2)return {value:m.v,primary:null,reference:m.v,documented:true,members:2,flag:null,meas:'متوسط عضوين',source:'متوسط مضاعف عضوين في قطاع «'+m.s+'» — نشرة البورصة حتى 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'متوسط مضاعف عضوين مؤهلين (القطاع أقل من 3)'};
+ return {value:SECMKT.v,primary:null,reference:SECMKT.v,documented:true,members:SECMKT.n,flag:'وسيط السوق',meas:'وسيط السوق',source:'وسيط السوق من '+SECMKT.n+' عضو — نشرة البورصة 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'وسيط السوق كله لعدم كفاية أعضاء القطاع'};
 }
 function sectorPE(sec){return sectorPEInfo(sec).value}
 function fvMedian(a){const x=(a||[]).filter(isN).slice().sort((m,n)=>m-n);if(!x.length)return null;return x.length%2?x[(x.length-1)/2]:(x[x.length/2-1]+x[x.length/2])/2}
@@ -2236,7 +2236,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
    كان محجوز لأن أرباح ما قبل اندماج OCI كانت على عدد أسهم بعده (207,445,294).
    القرار الجديد (30/12): أوراسكوم يشتغل عادي — EPS وقيمة عادلة ودرجة ومستويات ووقف وهدف وقرار،
    والتحذير بيتكتب تحت اسم السهم (NAMEWARN) بدل وقف النشاط. الرفع = شيل السهم من DATABLOCK. */
-const DATABLOCK={};
+const DATABLOCK={};DATABLOCK['POUL']='موقوف — في انتظار أول قوائم مجمعة بعد اندماج 27/9/2026 (الربح للأرباع السابقة لـPOUL لوحدها مقابل أسهم ما بعد الاندماج)';
 const DATABLOCK_LIFT={ORAS:{by:'صاحب المشروع',needs:'أرباح 12 شهر كاملة تشمل OCI',auto:false,fromUI:false}};
 let RC=null,RCkey='',RCdirty=0;
 function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أي مسار مبكر يرجع فاضي بدل ما يحسب ويدفن قيم */
@@ -3349,9 +3349,7 @@ function signalFlip(tk){return null;try{ /* القيمة ليست بوابة ش�
     buyA:Math.round(buyA*100)/100,buyB:Math.round(buyB*100)/100};
 }catch(e){return null}}
 /* اللي بيوقف المكرر: عدد مطبوع بيخالف الكارت، أو مخرَج مستحيل. */
-function epsHold(tk){
-  if(tk==='POUL')return {verdict:'held_data',trusted:null,heldWhy:'موقوف — في انتظار أول قوائم مجمعة بعد اندماج 27/9/2026: أرباح الأرباع الحالية لـPOUL لوحدها ومقسومة على أسهم ما بعد الاندماج (1,789,351,397)'};
-  const c=countCheck(tk);
+function epsHold(tk){const c=countCheck(tk);
   if(c&&(c.verdict==='count_contradicted'||c.verdict==='output_implausible'||c.verdict==='held_data'))return c;
   const f=signalFlip(tk);
   if(f)return {verdict:'signal_flip',trusted:f.countA,drift:c?c.drift:null,cell:c?c.cell:null,pe:c?c.pe:null,flip:f};
@@ -5068,9 +5066,9 @@ function issuesList(){const out=[],rc=getRC(),P=CF.P;
   if(x.blocked)(x.blk||[]).forEach(b=>{if(/مالي|أسعار|تاريخ/.test(b))return;E(b,'k_neg')});
   if(x.est)W('ربحية تقديرية: '+x.est+' (أدخل الرقم المنشور)','k_eps');
   {const h=epsHold(t);if(h&&h.verdict==='signal_flip')W('عدد الأسهم مش محسوم، والإشارة بتتغير معاه: شراء تحت '+fmt(h.flip.buyA,2)+' على '+fmt(h.flip.countA,2)+' مليون مقابل '+fmt(h.flip.buyB,2)+' على '+fmt(h.flip.countB,2)+'، والسعر '+fmtP(h.flip.price)+' — المكرر والقيمة العادلة موقوفين','k_eps')}
-  {const h=epsHold(t);if(h&&h.verdict!=='signal_flip')W(h.verdict==='count_contradicted'
+  {const h=epsHold(t);if(h&&h.verdict!=='signal_flip')W(h.verdict==='held_data'?(h.heldWhy||'موقوف — البيانات غير مكتملة'):(h.verdict==='count_contradicted'
      ?('عدد الأسهم المطبوع في البيان بيخالف الكارت ('+fmt(h.second.printed,2)+' مقابل '+fmt(h.trusted,2)+' مليون) — المكرر والقيمة العادلة موقوفين')
-     :('المكرر الناتج '+fmt(h.pe,2)+'x مستحيل على أرباح موجبة — العدد هو المشكوك فيه، والمكرر والقيمة العادلة موقوفين'),'k_eps')}
+     :('المكرر الناتج '+fmt(h.pe,2)+'x مستحيل على أرباح موجبة — العدد هو المشكوك فيه، والمكرر والقيمة العادلة موقوفين')),'k_eps')}
   {const j=epsCellJunk(t);if(j&&j.cell)W('خلية EPS في المزوّد مش متسقة مع العدد (بتدل على '+fmt(j.cell.implied,1)+' مقابل '+fmt(j.trusted,2)+' مليون) — الخلية مش مستخدمة والعدد '+(j.verdict==='cell_junk'?'متفق عليه من مصدرين':(j.verdict==='cell_junk_single'?'من مصدر واحد':'اختلف بين نسختين من كودنا')),'k_eps')}
   {const j=epsCellJunk(t);if(j&&j.verdict==='note_count')W('عدد الأسهم في ملاحظة التقدير '+fmt(j.noteCount.count,2)+' مليون مقابل '+fmt(j.trusted,2)+' على الكارت ('+fmt(Math.abs(j.noteCount.pct),1)+'% فرق) — أعداد الملاحظات مش موثوقة، والعدد المعتمد من البيان','k_eps')}
   {const j=epsCellJunk(t);if(j&&j.drift&&!j.cell)W('عدد الأسهم اختلف بين نسختين من كودنا ('+fmt(j.drift.count,2)+' مقابل '+fmt(j.trusted,2)+' مليون) — العدد المستخدم '+fmt(j.trusted,2)+'، والفرق مش دليل على مين الغلط','k_eps')}
@@ -7178,7 +7176,7 @@ function fairCard3(tk){const x=getRC()[tk]||{},v=x.val||{},fx=x.fin||{};
  const basis=bank?('حسابي فقط/غير مكتمل — '+(FV131.bankNotes[tk]||'مدخلات البنك غير موثقة')+(tk==='FAIT'?' · نقص جودة الأصول موسوم صراحة':''))
   :('المعادلة: ربحية السهم '+(isN(v.E)?fmt(v.E,3):'غير متاحة')+' × مضاعف القطاع '+(isN(v.pe)?fmt(v.pe,2)+'×':'غير متاح')+' × AG '+fmt(v.AG,3)+' × AX '+fmt(v.AX,3)
    +' · فترة EPS '+(eps.from&&eps.to?(eps.from+' إلى '+eps.to):'غير موثقة')+(tk==='POUL'?(' · مجموع الأرباع كما أُعلنت؛ قوائم 9 أشهر أعادت توزيع حصة الأقلية (فرق 16.67 مليون)'):'')+' · عدد الأسهم '+(isN(eps.shares)?fmt(eps.shares,3)+' مليون':'غير موثق')
-   +' · مضاعف القطاع '+(isN(pi.value)?fmt(pi.value,2)+'×':'غير متاح')+(pi.members?(' · عدد الأعضاء '+pi.members):'')+(pi.flag?(' · '+pi.flag):'')+' · '+pi.source+' · '+pi.date
+   +' · مضاعف القطاع '+(isN(pi.value)?fmt(pi.value,2)+'×':'غير متاح')+(pi.meas?(' · '+pi.meas):'')+' · '+pi.source+' · '+pi.date
    +' · تعريف المضاعف: '+pi.definition);
  const refs=(v.refs||[]).length?('مراجع غير مؤهلة: '+v.refs.map(z=>fmtP(z)).join(' · ')+' · نطاق المراجع '+(v.refRange?fmtP(v.refRange[0])+'–'+fmtP(v.refRange[1]):'غير متاح')+' · لا حكم اتساق ولا وصف شاذ')
   :'مراجع غير مؤهلة: لا يوجد';
