@@ -1678,6 +1678,8 @@ function fcfBlock(tk){
  const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2)+'</bdi>';
  const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
  if(bank)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— بنك: التعريف مش مصرفي')+'</div></div>';
+ const lq=String(Q.latest_q_end||'');const okWin=(lq==='30-Sep-2026'||lq==='2026-09-30');
+ if(!okWin)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— نافذة ٣٠/٩/٢٠٢٦ مش متاحة — آخر نافذة مقروءة '+(lq?fcfWin(lq):'غير معروفة'))+'</div></div>';
  const o=Q.ocf_ttm,c=Q.capex_ttm,fc=(isN(o)&&isN(c))?o-c:null;
  if(!isN(o)||!isN(c))return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+(isN(o)?'الإنفاق الرأسمالي مش مقروء من القوائم المطبوعة':'التدفق التشغيلي مش مقروء من القوائم المطبوعة'))+'</div></div>';
  const usd=(ROCE[tk]&&ROCE[tk].ccy==='USD');
