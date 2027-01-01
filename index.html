@@ -7467,9 +7467,13 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
   ?('<div class="fvxt" data-fitline dir="rtl"><span>'+L('قيمة خارجية')+' <b>'+fmt(v.fvTblVal)+'</b>'
     +' · '+L(v.fvTblShort||'مصدر خارجي')+' '+String(v.fvTblDate||'').split('-').reverse().join('/')
     +((typeof TBLBASIS!=='undefined'&&TBLBASIS[tk])?(' · '+L(TBLBASIS[tk])):'')
-    +' · '+(v.fvTblDrop
-      ? L('المصدر بعيد '+fmt(Math.abs(v.fvTblGap)*100,1)+'% عن قيمتنا')
-      : ((v.fvTblGap>=0?'+':'−')+fmt(Math.abs(v.fvTblGap)*100,1)+'% '+L('عن قيمتنا')+' · '+L('بوزن '+Math.round((v.fvTblW||0)*100)+'%')))
+    /* قرار 1/1/2027: أي سهم عليه «مقارنة غير متكافئة» (CMPNOTE) ما بيتعرضش عليه أي نسبة فرق
+       ولا وزن — القيمة الخارجية بمصدرها وتاريخها بس. */
+    +((typeof CMPNOTE!=='undefined'&&CMPNOTE[tk])
+      ? ''
+      : (' · '+(v.fvTblDrop
+        ? L('المصدر بعيد '+fmt(Math.abs(v.fvTblGap)*100,1)+'% عن قيمتنا')
+        : ((v.fvTblGap>=0?'+':'−')+fmt(Math.abs(v.fvTblGap)*100,1)+'% '+L('عن قيمتنا')+' · '+L('بوزن '+Math.round((v.fvTblW||0)*100)+'%')))))
     +(v.fvTblStar?' *':'')+'</span></div>')
   :'';
  /* V209 (قرار 28/12): اتجاه البار معكوس — أقل على اليمين (بداية القراءة) وأعلى على الشمال، والمجال أوسع من حدود
