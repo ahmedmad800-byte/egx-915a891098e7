@@ -7542,8 +7542,17 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _outsideLine=v.outsideRefs
   ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('خارج نطاق المراجع — يستحق مراجعة')+'</div>'):'';
  /* التحذير على المقياس المثبت نفسه (|قيمتنا ÷ منتصف المراجع − 1| > 40%)، مش على fvSpread0. */
- const _spreadLine=(!_cmpNote&&_ourGap!=null&&Math.abs(_ourGap)>CF.P.fvSpreadMax*100)
-  ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('قيمتنا بعيدة عن منتصف المراجع '+fmt(Math.abs(_ourGap),1)+'٪ — فوق 40٪. لا حظر ولا حذف قرار بسببه.')+'</div>'):'';
+ /* قرار ميوس 1/1/2027: التحذير على أي مقارنة معروضة على الكارت — المراجع المؤهلة أو قيمة الجدول.
+    لو الاتنين فوق 40% السطر بيذكر الرقمين، ومفيش إخفاء للأكبر. MPCI مستثناة (مقارنة غير متكافئة بلا رقم). */
+ const _tblGapPct=(v.fvTblVal!=null&&isN(v.fvTblGap))?Math.abs(v.fvTblGap)*100:null;
+ const _wRef=(_ourGap!=null&&Math.abs(_ourGap)>CF.P.fvSpreadMax*100)?Math.abs(_ourGap):null;
+ const _wTbl=(_tblGapPct!=null&&_tblGapPct>CF.P.fvSpreadMax*100)?_tblGapPct:null;
+ const _spreadLine=(!_cmpNote&&(_wRef!=null||_wTbl!=null))
+  ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('قيمتنا تبعد '
+     +(_wRef!=null?fmt(_wRef,1)+'٪ عن منتصف المراجع':'')
+     +((_wRef!=null&&_wTbl!=null)?' و':'')
+     +(_wTbl!=null?fmt(_wTbl,1)+'٪ عن قيمة الجدول':'')
+     +' — فوق 40٪. لا حظر ولا حذف قرار بسببه.')+'</div>'):'';
  /* سطر الزيادة المعلنة (MPCI · EFIH) وسطر هدف المحلل (FAIT): عرض بس — مش داخلين في أي حساب ولا في التباعد. */
  const _ci=CAPINC[tk];
  const _capLine=_ci?('<div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.7;color:var(--am)"><b>'+L(_ci.head)+'</b> — '+L(_ci.body)+'</div>'):'';
