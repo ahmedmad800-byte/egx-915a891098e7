@@ -1888,7 +1888,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
      سقف مشاركة البيوت: 0.40 لبيت واحد · 0.50 لبيتين مستقلين — النموذج يفضل صاحب الصوت الأكبر.
      بيت وزنه صفر يظهر مرجعًا معروضًا فقط ولا يدخل القيمة المدمجة. */
   const qual=fvQualify(t);
-  let approved=null,fvExtSpread=null,fvExtWhy=null,fvBlendW=null,fvExtTarget=null,fvExtHouses=0,fvExtDetail=null,fvExtOnlyVal=null,fvExtW=0,fvExtRefDate=null;
+  let approved=null,fvBlendOff=false,fvExtSpread=null,fvExtWhy=null,fvBlendW=null,fvExtTarget=null,fvExtHouses=0,fvExtDetail=null,fvExtOnlyVal=null,fvExtW=0,fvExtRefDate=null;
   if(qual.length){
     const qv=qual.filter(r=>isN(r.value)&&r.value>0).map(r=>r.value);
     /* قاعدة العمر آلية (30/12/2026): الوزن الأساسي بيتحسب من عمر المرجع وقت الحساب، مش من رقم مخزَّن.
@@ -1926,7 +1926,9 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
       if(W>0){
         const target=Math.exp(lg/sw);
         fvExtTarget=target;fvBlendW=W;
-        approved=Math.exp((1-W)*Math.log(AH)+W*Math.log(target));
+        /* قرار النماذج 1/1/2027: الدمج 80/20 يتشال. القيمة العادلة = تقديرنا الداخلي، والمصادر الخارجية
+           تفضل مرجع جانبها (fvExtTarget/fvExtDetail) والتحذير فوق 40% بيفضل. الوزن بيتحفظ للتوثيق بس. */
+        approved=AH;fvBlendOff=true;
         const wp=Math.round(W*1000)/10;
         fvExtWhy='قيمة مدمجة هندسيًا: النموذج^(1−'+wp+'%) × البيت^'+wp+'%'+((fvExtSpread>0.40)?(' · تحذير: تباعد '+(Math.round(fvExtSpread*1000)/10)+'% فوق 40%'):'');
         fvExtDetail='نموذج '+Math.round((1-W)*1000)/10+'%'+' + '+
@@ -1995,7 +1997,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const comps=[S1,T1,U1,V1].filter(isN),W=comps.reduce((a,b)=>a+b,0),X=comps.length>=3;
   const Y=X?100*W/(R.atr[0]+R.dd[0]+R.liq[0]+(isN(U1)?R.beta[0]:0)):null;
   const Z=(tc&&tc.ok&&f.ok)?1:0;
-  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,fvRefOnly,refOnly:_refOnly,analyst,qual,AI,AJ,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtSpread,fvExtWhy,fvBlendW,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:AM,fvTierOn:false,fvTblVal,fvTblW,fvTblDrop,fvTblGap,fvTblStar,fvTblDate:(_tb.date||null),fvTblSrc:(_tb.src||null),fvTblShort:(_tb.short||_tb.src||'مصدر خارجي')}});
+  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,fvRefOnly,refOnly:_refOnly,analyst,qual,AI,AJ,AM,AN,L,displayValue,fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtSpread,fvExtWhy,fvBlendW,fvBlendOff,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:AM,fvTierOn:false,fvTblVal,fvTblW,fvTblDrop,fvTblGap,fvTblStar,fvTblDate:(_tb.date||null),fvTblSrc:(_tb.src||null),fvTblShort:(_tb.short||_tb.src||'مصدر خارجي')}});
  // --- حسابات: المستويات والمراكز والبوابات
  const rows={};let portMV=0;
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t)>0?px(t):ST[t].price;const q=p?p.q:0;portMV+=q*d});
@@ -3465,6 +3467,13 @@ function nrDed(tk,fromQ,to){try{
  return {sum:Math.round(s*1000000)/1000000,items:items,ccy:ccy,skipped:skipped};
 }catch(e){return null}}
 /* حالة فحص كل سهم: فيه بند / مفيش بند / لم يُفحص. ممنوع «مفيش بند» لسهم إيضاحاته ما اتقرأتش. */
+/* صياغة حالة الفحص على الشاشة (اعتراض Gemini 1/1/2027): «لم يُفحص» تتقرأ تقصير، فاللي إيضاحاته مش متاحة يتكتب
+   «بيانات الإيضاحات غير متاحة — لم يُتحقق». الحقل في البيانات: complete / partial / unchecked. */
+function nrAuditLabel(tk){const a=nrAudit(tk);const st=a.state;
+ if(st==='items'||st==='complete')return 'الإيضاحات مقروءة — فيه بند مسمّى';
+ if(st==='partial')return 'الإيضاحات مقروءة جزئيًا';
+ if(st==='none')return 'الإيضاحات مقروءة — مفيش بند';
+ return 'بيانات الإيضاحات غير متاحة — لم يُتحقق'}
 function nrAudit(tk){try{const A=((window.NONREC||{}).audit||{})[tk];if(A&&A.state)return A;return {state:'unchecked',why:'إيضاحات السهم ما اتقرأتش'}}catch(e){return {state:'unchecked',why:'إيضاحات السهم ما اتقرأتش'}}}
 function fyEndAt(tk,date){try{const r=window.FYE&&window.FYE.tickers&&window.FYE.tickers[tk];if(!r||!r.ends)return null;let m=r.ends[0];r.ends.forEach(e=>{if(!e.from||!date||String(e.from)<=String(date))m=e});return m}catch(e){return null}}
 function fyChanged(tk){try{const r=window.FYE&&window.FYE.tickers&&window.FYE.tickers[tk];return (r&&r.changes)?r:null}catch(e){return null}}
@@ -7370,7 +7379,7 @@ function fvFit(){
 /* القيمة العادلة: القيمة المعروضة (واحدة) + نطاق المراجع المؤهلة لو معروض. مفيش سيناريوهات. */
 function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* أيقونة (i) ملزوقة بالعنوان نفسه في كل حالات الكارت — مش في نص الصف ومابتتحركش مع الشارة أو النسبة. */
- const _fvDet=(v.fvBlendW!=null&&v.fvExtDetail)?('تقديرية: '+v.fvExtDetail):'تقديرية: نموذج فقط';
+ const _fvDet=(v.fvBlendOff&&v.fvExtDetail)?('تقديرية: نموذج داخلي · المصادر الخارجية مرجع ('+v.fvExtDetail+')'):((v.fvBlendW!=null&&v.fvExtDetail)?('تقديرية: '+v.fvExtDetail):'تقديرية: نموذج فقط');
  /* قرار أحمد 1/1/2027: (i) القيمة العادلة خمس سطور قصيرة بالظبط، مفيش شرح إضافي ولا تكرار. */
  const _fvI=()=>infoBtn('d2fv_'+tk,[
    'القيمة العادلة = تقديرنا من القوائم، مدمج مع المصادر الخارجية المؤهلة.',
