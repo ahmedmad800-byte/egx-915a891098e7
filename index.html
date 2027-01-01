@@ -7866,10 +7866,10 @@ function d3Tech(head,tk){
  /* قرار أحمد 1/1/2027 (مراجعة شريط المحللين): مصدر واحد على المحور — النطاق والمتوسط لازم يكونوا من نفس المصدر.
     Investing لو مسجّل عنده نطاق (أدنى/أعلى) هو اللي يرسم البار ومتوسطه هو العلامة؛ لو مفيش، نطاق TradingView لوحده
     بلا متوسط؛ ولو مفيش نطاق خالص، المتوسطات بس كل واحد جنبه مصدره. ممنوع خلط مصدرين على محور واحد. */
- const inv=(A&&A.i&&isN(A.i[0]))?A.i[0]:null, invN=(A&&A.i&&A.i[1]!=null)?A.i[1]:null;
- const invLo=(A&&A.i&&isN(A.i[2]))?A.i[2]:null, invHi=(A&&A.i&&isN(A.i[3]))?A.i[3]:null;
+ const inv=(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))?A.i[0]:null, invN=(A&&ANL_SRC.i&&A.i&&A.i[1]!=null)?A.i[1]:null;
+ const invLo=(A&&ANL_SRC.i&&A.i&&isN(A.i[2]))?A.i[2]:null, invHi=(A&&ANL_SRC.i&&A.i&&isN(A.i[3]))?A.i[3]:null;
  const tvLo=(A&&A.v&&isN(A.v[0]))?A.v[0]:null, tvHi=(A&&A.v&&isN(A.v[1]))?A.v[1]:null;
- const asV=(A&&A.a&&isN(A.a[0]))?A.a[0]:null, asN=(A&&A.a&&A.a[1]!=null)?A.a[1]:null;
+ const asV=(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))?A.a[0]:null, asN=(A&&ANL_SRC.a&&A.a&&A.a[1]!=null)?A.a[1]:null;
  const anlN=invN!=null?invN:asN;
  const invRng=(invLo!=null&&invHi!=null&&invHi>invLo), tvRng=(tvLo!=null&&tvHi!=null&&tvHi>tvLo);
  const barSrc=invRng?'investing':(tvRng?'tv':null);
