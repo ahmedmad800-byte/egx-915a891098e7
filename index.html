@@ -1423,6 +1423,51 @@ const SECMED={'بنوك':{v:5.24,n:9,s:'Banks'},'أغذية':{v:16.995,n:20,s:'F
 const SECMKT={v:12.705,n:158,date:'2026-11-24'};
 /* قرار المجلس 1/1/2027: مضاعف كل سهم = قياس قطاعه من نشرة البورصة حتى 24/11/2026، عينة: 1 < P/E ≤ 100× · أيام تداول ≥20% من 216 (158 عضو).
    ≥3 أعضاء: وسيط · عضوان: متوسط الاثنين موسوم «متوسط عضوين» · 1 أو 0: وسيط السوق 12.705. */
+/* قرار المجلس 2/1/2027 (مواصفة ميوس النهائية): مضاعف كل نشاط من نظرائه فقط، والشركة مستبعدة من نظرائها.
+   المصدر: نشرة البورصة 56097 (بيانات 24/11/2026، إصدار 25/11/2026). فلتر: 1<P/E≤100 · أيام ≥43.2 · سعر>0 · صف واحد؛
+   الشاذ مستبعد عند P/E>38.12 (3× وسيط السوق). ≥3 نظراء → وسيط · 2 → متوسطهما (النسبة ≤2) · ≤1 → مضاعف القطاع المختلط.
+   pe = P/E السهم نفسه في النشرة — بيتعرض جانب مضاعفنا لكل سهم. */
+const PE32={
+ ARCC:{v:6.6,act:'أسمنت',n:3,ex:"South Valley 48.73",pe:6.98},
+ MCQE:{v:6.98,act:'أسمنت',n:3,ex:"South Valley 48.73",pe:6.6},
+ MPCI:{v:15.05,act:'أدوية',n:7,ex:"El-Nile 56.36",pe:15.26},
+ RMDA:{v:15.05,act:'أدوية',n:7,ex:"El-Nile 56.36",pe:33.23},
+ CPCI:{v:15.26,act:'أدوية',n:7,ex:"El-Nile 56.36",pe:15.05},
+ MILS:{v:9.14,act:'مطاحن',n:5,ex:"Alexandria Flour 81.57",pe:22.4},
+ TMGH:{v:11.98,act:'تطوير عقاري',n:21,ex:"Gharbia 48.05 · Arab Developers 62.88",pe:8.84},
+ PHDC:{v:11.98,act:'تطوير عقاري',n:21,ex:"Gharbia 48.05 · Arab Developers 62.88",pe:7.43},
+ BONY:{v:11.98,act:'تطوير عقاري',n:21,ex:"Gharbia 48.05 · Arab Developers 62.88",pe:3.85},
+ ADIB:{v:4.77,act:'بنك (BV×ROE/coe)',n:8,ex:null,pe:5.49},
+ SAUD:{v:5.37,act:'بنك',n:8,ex:null,pe:4.04},
+ FAIT:{v:5.24,act:'بنك',n:9,ex:null,pe:6.25},
+ SWDY:{v:10.2,act:'كابلات',n:3,ex:"El Arabia 82.64",pe:13.21},
+ AMIA:{v:11.81,act:'خدمات مالية',n:20,ex:"Osool 45.18 · TAWASOA 54.57",pe:19.76},
+ VLMRA:{v:13.08,act:'خدمات مالية',n:21,ex:"Osool 45.18 · TAWASOA 54.57",pe:2.97},
+ ORWE:{v:10.53,act:'نسيج',n:5,ex:null,pe:7.26},
+ MTIE:{v:17.38,act:'تجارة',n:5,ex:null,pe:11.58},
+ CIRA:{v:26.76,act:'تعليم',n:2,ex:"Cairo Educational 96.62",pe:21.13},
+ MFPC:{v:10.86,act:'أسمدة',n:2,ex:null,pe:9.34},
+ ORAS:{v:15.72,act:'مقاولات',n:6,ex:null,pe:16.39},
+ ISPH:{v:21.69,act:'أدوية (مختلط)',n:0,ex:null,pe:10.57},
+ POUL:{v:17.0,act:'أغذية (مختلط)',n:0,ex:"Ismailia 38.57",pe:4.25},
+ EGAL:{v:10.99,act:'موارد أساسية (مختلط)',n:0,ex:null,pe:7.94},
+ AMOC:{v:7.8,act:'طاقة (مختلط)',n:0,ex:null,pe:10.19},
+ RACC:{v:8.99,act:'اتصالات (مختلط)',n:0,ex:null,pe:4.74},
+ CLHO:{v:21.69,act:'رعاية صحية (مختلط)',n:1,ex:null,pe:21.69},
+ LCSW:{v:9.09,act:'مواد بناء (مختلط)',n:1,ex:null,pe:3.6},
+ EFIH:{v:8.99,act:'اتصالات (مختلط)',n:1,ex:null,pe:35.69},
+ ETEL:{v:8.99,act:'اتصالات (مختلط)',n:0,ex:null,pe:10.66},
+ EFID:{v:17.0,act:'أغذية (مختلط)',n:0,ex:null,pe:16.3},
+ JUFO:{v:17.0,act:'أغذية (مختلط)',n:1,ex:"Domty 43.48",pe:17.09},
+ OLFI:{v:17.0,act:'أغذية (مختلط)',n:1,ex:"Domty 43.48",pe:9.6}
+};
+function peInfoOf(t,sec){const e=PE32[t];if(!e)return sectorPEInfo(sec);
+ const mixed=!e.n;
+ return {value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:mixed?'مختلط':null,mktPE:e.pe,activity:e.act,excluded:e.ex,
+  meas:mixed?('مضاعف القطاع (مختلط) — بلا نظراء كافيين'):(e.n>=3?('وسيط '+e.n+' نظراء'):('متوسط '+e.n+' نظراء')),
+  source:(mixed?'مضاعف نشاط «'+e.act+'» المختلط':'مضاعف نشاط «'+e.act+'» من '+e.n+' نظراء'+(e.ex?' بعد استبعاد '+e.ex:''))+' — نشرة البورصة 56097 (بيانات 24/11/2026، إصدار 25/11/2026)',
+  date:'2026-11-24',sensitivity:null,definition:'مضاعف النشاط من نظرائه فقط، والشركة مستبعدة من نظرائها'};
+}
 function sectorPEInfo(sec){
  const po=(S.sectPEo||{})[sec];
  if(isN(po))return {value:po,primary:null,reference:po,documented:false,source:'إدخال مالك بلا مصدر وتاريخ موثقين',date:null,sensitivity:null,definition:'غير موثق'};
@@ -1879,7 +1924,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
  window.__azs=azs;const azv=Object.values(azs).filter(isN).sort((a,b)=>a-b),med=azv.length?(azv.length%2?azv[(azv.length-1)/2]:(azv[azv.length/2-1]+azv[azv.length/2])/2):null;
  tk.forEach(t=>{const m=META[t],bank=m.type=='بنك',s=ST[t],tc=s.tc,price=tc?tc.F:null,f=fin[t];
   const epsObj=epsTTM(t),E=(epsObj&&epsObj.v!=null)?epsObj.v:null,BV=numStr(finRaw(t,26,0)),beta0=numStr(finRaw(t,25,0)),beta=(beta0!=null?beta0:(()=>{try{return betaH(t).used}catch(e){return null}})());
-  const peInfo=sectorPEInfo(m.sector),pe=peInfo.value,roe=bank?(numStr(finRaw(t,21,0))>0?numStr(finRaw(t,21,0)):(f.roe)):(f.roe);
+  const peInfo=peInfoOf(t,m.sector),pe=peInfo.value,roe=bank?(numStr(finRaw(t,21,0))>0?numStr(finRaw(t,21,0)):(f.roe)):(f.roe);
   const q=lab=>{const i=FLAB.indexOf(lab);return i<0?null:finCell(t,120,i)};
   const qa=[q('Q3-26'),q('Q2-26'),q('Q1-26'),q('Q4-25')];
   let collapsed=0;if(!bank&&qa.every(x=>x!=null&&x>0)){const av=(qa[1]+qa[2]+qa[3])/3;if(av>0&&qa[0]<.5*av)collapsed=1}
@@ -7477,13 +7522,13 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
    'النسبة المعروضة = السعر ÷ القيمة − 1.',
    'الفرق = قيمتنا ÷ القيمة الخارجية − ١ — سالب يعني إحنا أقل، وموجب يعني إحنا أعلى.',
    'مش هدف ولا بوابة.',
-   'الربحية منسوبة لمساهمي الشركة الأم. مضاعف القطاع من نشرة البورصة محسوب على إجمالي الربح شامل حقوق الأقلية — الفرق أقل من ١٪ في ٣٠ سهم من ٣٢.'
+   'الربحية منسوبة لمساهمي الشركة الأم. مضاعف النشاط من نظراء النشاط في نشرة البورصة 56097 (24/11/2026) والشركة مستبعدة من نظرائها؛ لو النظراء أقل من ٢ بنستخدم مضاعف القطاع المختلط.'
    ].concat(tk==='VLMRA'?['استثناء: حقوق الأقلية ٢٣.٣٪ من الربح — يفتح الباب لقيمة أعلى على أساس السوق.']:[])
     .concat(['حالة فحص الإيضاحات: '+nrAuditLabel(tk)]).join('\n'),'القيمة العادلة');
  const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  /* قرار المجلس 2/1/2027: القيمة تتوقف لعدم قابلية الأساس للمقارنة — الهدف والبوابة ما بيتوقفوش. */
- if(typeof FVBLOCK!=='undefined'&&FVBLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut" style="line-height:1.7">${L('غير متاحة — '+FVBLOCK[tk])}</div><div class="mut" style="font-size:11.5px;margin-top:4px">${L('القيمة العادلة مش معروضة لحد ما الأساس يتسوّى؛ الهدف والبوابة شغالين على بيانات تانية.')}</div></div>`;
+ if(typeof FVBLOCK!=='undefined'&&FVBLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut" style="line-height:1.7">${L('غير متاحة — '+FVBLOCK[tk]+' — الهدف والبوابة شغالين.')}</div>${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}</div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — ${L(SUSPEND_FV[tk]||'مراجعة مالية')}، فما بتتعرضش كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:(isN(v.AHcalc)?v.AHcalc:null);
  const chipTxt=(v.fvRefOnly?'مرجع خارجي':(isN(v.displayValue)?'تقديرية':(v.fvState||v.fvLabel||'غير مكتملة')))+((typeof NAMEWARN!=='undefined'&&NAMEWARN[tk])?' · مؤقت':'');
@@ -7608,11 +7653,18 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* سطر الزيادة المعلنة (MPCI · EFIH) وسطر هدف المحلل (FAIT): عرض بس — مش داخلين في أي حساب ولا في التباعد. */
  const _ci=CAPINC[tk];
  const _capLine=_ci?('<div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.7;color:var(--am)"><b>'+L(_ci.head)+'</b> — '+L(_ci.body)+'</div>'):'';
+ /* قرار المجلس 2/1/2027: مضاعف النشاط وP/E السهم في النشرة ظاهرين جانب بعض لكل سهم، وبلا لفظ «استرشادي». */
+ const _peI=v.peInfo||{};
+ const _peLine=(isN(_peI.value))?('<div class="mut" style="font-size:11.5px;margin-top:3px">'+L(
+    (_peI.members>=2
+      ? ('مضاعف النشاط '+fmt(_peI.value,2)+'× ('+(_peI.members>=3?'وسيط '+_peI.members+' نظراء':'متوسط نظرأين')+')')
+      : ('مضاعف القطاع (مختلط) — بلا نظراء كافيين'))
+    +(isN(_peI.mktPE)?(' · P/E السهم في النشرة '+fmt(_peI.mktPE,2)+'×'):''))+'</div>'):'';
  const _wLine=(isN(v.fvWeightW)&&v.fvWeightW>0&&isN(v.fvBlendVal))
   ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L('مزج تحوّطي — داخلي '+fmt(v.AH)+' · خارجي '+fmt(v.fvExtAvg)+' · وزن '+fmt(v.fvWeightW*100,0)+'٪ · الناتج '+fmt(v.fvBlendVal))+'</div>'):'';
  /* 2/1/2027: سطر هدف المحلل بيوضح المتوسط وعدد المحللين والمدى والتاريخ، والعبارة الأخيرة مرة واحدة بس. */
  const _anLine=(v.analyst||[]).length?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:5px">'+L('هدف محلل: ')+(v.analyst||[]).map(a=>L(a.source)+' '+L(fmt(a.value))+(isN(a.lo)&&isN(a.hi)?(' · '+L('المدى '+fmtP(a.lo)+'–'+fmtP(a.hi))):'')+(a.date?(' · '+L(a.date)):(' · '+L('التاريخ غير موثق')))).join(' · ')+' — '+L('مش داخل الحساب ولا في التباعد')+'</div>'):'';
- return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_rangeLine}${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}${_wLine}${_gapLine}${_cmpNote?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px;color:var(--am)">'+L(_cmpNote)+'</div>'):''}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_peLine}${_rangeLine}${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}${_wLine}${_gapLine}${_cmpNote?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px;color:var(--am)">'+L(_cmpNote)+'</div>'):''}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
