@@ -1350,11 +1350,11 @@ const CF={supT:{JUFO:[20.58,4],MFPC:[34.84,4],TMGH:[74.7,8],MCQE:[166.7,5],CPCI:
    لأن القيمة العادلة بتتقارن بسعر النهارده. كان 53.87 متكوّد بلا تاريخ. */
  eps:{POUL:+((520.39+614.3+656.44+151.97)/1789.35).toFixed(2),MILS:+((49.67+16.9-6.7)/10.7).toFixed(2),JUFO:+(0.43+0.45+0.48+0.44).toFixed(2),ORWE:+((2711.754538+497.36)/665.107268).toFixed(2),EFID:+(0.47+0.53+0.59+0.63).toFixed(2),EFIH:+(0.25+0.15+0.22+0.23).toFixed(2),AMIA:+((631.419+90.624)/510.570561).toFixed(2),VLMRA:+((131.9*54.1211)/1183).toFixed(2),BONY:+((219*4/3)/1874.8).toFixed(2),LCSW:+((144.3+1.5)/79.991).toFixed(2),FAIT:+(8301/635.83).toFixed(2),MCQE:+(21.18+19.27-13.84).toFixed(2),RACC:+((253.2+100.5)/199.206202).toFixed(2),ETEL:+(11.93+14.28-9.94).toFixed(2),EGAL:+(37.55+11.95-5.86).toFixed(2),ORAS:+((218.0+61.5)*54.1211/207.445294).toFixed(2),SAUD:4.78,PHDC:1.41,CLHO:0.44,CIRA:1.67,ISPH:+(0.76-0.53+0.73).toFixed(2)},
  estList:{SAUD:'ربحية السهم المنشورة للبنك 2025 = 4.78 (بعد حصة العاملين). أرباح 9ش-26 ≈ 9ش-25 فالرقم يقارب آخر 12 شهرًا، لم تُراجع صفوف 9 أشهر',CLHO:'منشورة عبر مباشر (آخر 12 شهرًا)، لم تُراجع على القوائم الأصلية؛ إفصاح 9 أشهر متأخر',ORWE:'محسوبة: 9ش-26 منشور (2,711.75م بعد الأقلية) + Q4-25 مشتق (سنوي 2025 − 9ش-25)',LCSW:'محسوبة: 9ش-26 منشور من الشركة + Q4-25 منشور (1.5م)، مجموع أجزاء منشورة',AMIA:'محسوبة: 9ش-26 منشور (631.4م مجمع) + Q4-25 مشتق (سنوي 2025 − 9ش-25)',MILS:'محسوبة: ربح السنة المالية يونيو-26 من محضر الجمعية (49.67م) + ربع أول 26/27 (16.9م) − ربع أول 25/26 (6.7م). مصدر آخر يذكر 52.27م (يعطي 5.84)',ORAS:'محسوبة: 9ش-26 منشور 218.0م$ + Q4-25 منشور 61.5م$ (بيان الشركة)، تحويل بسعر 53.87 للجنيه، على 207.4م سهم بعد الدمج (أرباح OCI غير مضمّنة)',RACC:'محسوبة: 9ش-26 منشور من الشركة + Q4-25 مشتق (2025: 323.9م − 9ش-25: 223.4م)',VLMRA:'محسوبة: 9ش-26 منشور من الشركة 88.4م$ + Q4-25 مشتق، سعر صرف 53.87، 1183م سهم',BONY:'محسوبة: ربحية تشغيلية 9ش-26 منشورة 219م سنوية تقديرية (×4/3)، 2025 يتضمن أرباحًا استثنائية'},
- /* قرار المجلس 1/1/2027 — تسوية أساس المنحة قبل أي مقارنة: EFIH عندها منحة أسهم مجانية معلنة بمعامل 2.3808
-    (قرار 11/11/2026، EGX NewsID 297603). أي قيمة خارجية محسوبة على أساس ما قبل المنحة لازم تتقسم على المعامل قبل
-    ما تتحول لمرجع أو لنسبة. الزوج القديم [26.51,26.65] كان على أساس ما قبل المنحة وبلا مصدر ولا تاريخ ولا عدد
-    أسهم مكتوب، فمش صالح مرجعًا؛ المرجع الموثّق الوحيد هو مباشر 22.30 (17/5/2026) ÷ 2.3808 = 9.3667. */
- ext:{ADIB:[39.16,46.6],JUFO:[27.1,28],MFPC:[54.51,43],POUL:[7.51,null],ORWE:[30.85,33.5],TMGH:[92.23,130],AMOC:[15.14,15.14],EFIH:[9.3667,null],EGAL:[345.39,343.84],ETEL:[136.65,135.61],MCQE:[182.07,182.05],MPCI:[263.89,272.17],ORAS:[1126,1040],RMDA:[5.47,5.35],SWDY:[122.79,121.57],ARCC:[78.49,70],CPCI:[548.02,574.4],EFID:[24.29,25.7],OLFI:[27.76,23.5],ISPH:[18.79,null],CLHO:[11.6,null]},
+ /* قرار 1/1/2027 — EFIH: المنحة (2.3808) والإثابة (3%) لسه ما اتنفذوش (الجمعية 20/1/2027، مفيش ex-date،
+    والسعر 25.50 في 31/12 مقابل 25.29 في 24/11 = +0.8% فمفيش هبوط ex). فالمرجع 22.30 (17/5/2026) يفضل زي ما
+    اتنشر، ويُقارن على أساس عدد أسهم موحّد: 22.30 × (3,612.75 ÷ 3,466.67) = 23.24 مقابل قيمتنا.
+    الزوج القديم [26.51,26.65] اتشال: بلا مصدر ولا تاريخ ولا عدد أسهم. */
+ ext:{ADIB:[39.16,46.6],JUFO:[27.1,28],MFPC:[54.51,43],POUL:[7.51,null],ORWE:[30.85,33.5],TMGH:[92.23,130],AMOC:[15.14,15.14],EFIH:[23.2397,null],EGAL:[345.39,343.84],ETEL:[136.65,135.61],MCQE:[182.07,182.05],MPCI:[263.89,272.17],ORAS:[1126,1040],RMDA:[5.47,5.35],SWDY:[122.79,121.57],ARCC:[78.49,70],CPCI:[548.02,574.4],EFID:[24.29,25.7],OLFI:[27.76,23.5],ISPH:[18.79,null],CLHO:[11.6,null]},
  blendOn:1,blendDiv:.4,manualOn:1,coe:.283,vLow:.8,vHigh:1.25,wt:[30,40,10,20],/* قرار أحمد 31/12/2026: الميزان 30 فني · 40 مالي · 10 جاذبية سعر · 20 أمان (كان 30/30/20/20). *//* قرار أحمد 29/12/2026 (كلام ميوس): تكلفة حقوق الملكية لكل بنك = عائد سند 10 سنين + بيتا × علاوة مخاطرة السوق.
    عائد السند 24.06% (إغلاق 29/12/2026) · العلاوة 4.23% · البيتا من tools/beta_from_weekly.py على weekly_closes.csv
    (94 أسبوع / 93 عائد، آخر إغلاق كل أسبوع، ISO week، عائد بسيط بلا تعديل توزيعات، OLS على EGX30 — موثقة في CHANGELOG_day).
@@ -1392,7 +1392,7 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
  qualified:{
   'ADIB':[{value:42.82,source:'مباشر 5/5/2026 — قيمة عادلة 51.00 قبل زيادة الحقوق؛ معدّلة بـTERP على اكتتاب 1 مقابل 4 بسعر 10.10 (استحقاق 16/11/2025): (4×51.00 + 10.10) ÷ 5 = 42.82 على 1,500 مليون سهم',date:'2026-05-05',method:'fair_value',currency:'EGP',shares:1500,family:'mubasher',w:.30}],
   'EFID':[{value:23.667,source:'مباشر 23/2/2026 — قيمة عادلة 35.50 منشورة، معدّلة بمعامل استحقاق السهم 2/3 (منحة 0.5 لكل سهم انفصلت 29/9/2026) = 23.667',date:'2026-02-23',method:'fair_value',currency:'EGP',shares:2094.537882,family:'mubasher',w:.30}],
-  'EFIH':[{value:9.3667,source:'مباشر 17/5/2026 — قيمة عادلة 22.30 منشورة على 3,466.6 مليون سهم (أساس ما قبل المنحة) ÷ 2.3808 (منحة أسهم مجانية معلنة 11/11/2026، EGX NewsID 297603) = 9.3667 على الأساس الحالي',date:'2026-05-17',method:'fair_value',currency:'EGP',shares:3612.75,family:'mubasher',w:.30}],
+  'EFIH':[{value:23.2397,source:'مباشر 17/5/2026 — قيمة عادلة 22.30 منشورة على 3,466.67 مليون سهم (الأساس وقت النشر، وقبل قيد أسهم المبادلة) × (3,612.75 ÷ 3,466.67) = 23.24 على العدد الساري 3,612,750,000 سهم (خطاب الرقابة المالية 20/12/2026). المنحة 2.3808 والإثابة 3% لسه ما اتنفذوش (جمعية 20/1/2027) — مفيش ex-date',date:'2026-05-17',method:'fair_value',currency:'EGP',shares:3612.75,family:'mubasher',w:.30}],
   'JUFO':[{value:26.368,source:'مباشر 3/11/2025 — قيمة عادلة 41.20 منشورة، معدّلة بمعامل استحقاق 0.64 (منحتين 1:4 انفصلوا 6/11/2025 و6/8/2026) = 26.368',date:'2025-11-03',method:'fair_value',currency:'EGP',shares:1470.945441,family:'mubasher',w:.10}],
   'ORWE':[{value:27.19,source:'مباشر 4/5/2026 — قيمة عادلة 27.19 على 665 مليون سهم (العدد الحالي 665.1 مليون)',date:'2026-05-04',method:'fair_value',currency:'EGP',shares:665.107268,family:'mubasher',w:.30}],
   'OLFI':[{value:31.10,source:'مباشر تداول 10/5/2026 — DCF + مضاعفات نظراء',date:'2026-05-10',method:'fair_value',currency:'EGP',shares:400,family:'mubasher',w:.30},{value:32.54,source:'بايونيرز 1/2/2026 — قيمة عادلة معدّلة على عدد الأسهم الحالي',date:'2026-02-01',method:'fair_value',currency:'EGP',shares:400,family:'pioneers',w:.30},{value:35.50,source:'الأهلي فاروس 9/9/2025 — DCF',date:'2025-09-09',method:'fair_value',currency:'EGP',shares:400,family:'pharos',w:.30}],
@@ -1404,9 +1404,8 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
     الاستبعاد: الفارق النسبي بين الرقمين > 15% (الحد اللي اتقال لأحمد قبل ما يوافق) — الرقم بيتستبعد ويتعرض تحذير.
     الأرقام اللي عليها * في الجدول: SWDY · TMGH · VLMRA (معلّمة تقديرية عند المصدر). */
  extTable:{date:'2026-12-19',src:'ياسمين شاكر — القيم العادلة ومكررات الربحية (بيانات 19/12/2026)',short:'ياسمين شاكر',w:0.15,cut:0.15,
-  /* تسوية أساس المنحة (قرار المجلس 1/1/2027): رقم المصدر لـEFIH محسوب على أساس ما قبل منحة 2.3808،
-     فبيتقسم على المعامل قبل الشرط والوزن والفارق. الرقم المنشور في الجدول زي ما هو (26.35). */
-  adj:{EFIH:2.3808},
+  /* 1/1/2027: تسوية 2.3808 اتشالت — المنحة ما اتنفذتش، فمفيش قسمة على معامل. الرقم زي ما اتنشر (26.35). */
+  adj:{},
   star:['SWDY','TMGH','VLMRA'],
   v:{ADIB:39.63,AMOC:14.25,ARCC:74.28,BONY:3.99,CIRA:38.15,CLHO:14.86,EFIH:26.35,EGAL:342.09,ETEL:135.43,
      ISPH:10.55,JUFO:25.94,LCSW:39.21,MCQE:157.20,MFPC:40.18,MPCI:254.83,MTIE:8.12,ORAS:856.29,ORWE:29.83,
@@ -2862,7 +2861,10 @@ function fitAllLines(){document.querySelectorAll('.fvxt[data-fitline]:not([data-
 /* قرار المجلس 1/1/2027: LCSW — أساس ربحية السهم (اندماج/ربح منسوب) غير محسوم: ربحيتنا 2.776
    (222.09 مليون ÷ 80 مليون سهم) والضمنية من السوق/المصدر 4.31 — فرق 55٪ مايتفسّرش بالمدخلات الموثّقة.
    القيمة العادلة متعلقة (مش معروضة) لحد ما الأساس يتحسم؛ مش داخلة في الدرجة ولا في القرار. */
-const SUSPEND_FV={LCSW:'أساس ربحية السهم (اندماج/ربح منسوب) غير محسوم — ربحيتنا 2.776 مقابل ضمنية 4.31'};
+/* قرار 1/1/2027 (بعد ملاحظة المجلس): مفيش وقف قيمة على الشاشة — حذف القيمة من العرض محتاج موافقة أحمد.
+   التحفظ بيتكتب سطر على الكارت نفسه بدل ما الرقم يختفي. الميكانيكا لسه موجودة وفاضية لو احتجناها. */
+const SUSPEND_FV={};
+const FVNOTE={LCSW:'أساس ربحية السهم غير محسوم (اندماج/ربح منسوب) — قيد المراجعة'};
 function fvSuspended(tk){return !!SUSPEND_FV[tk]}
 function monthRows(ps){if(!ps.ok)return [];const rows=[],by={};ps.days.forEach((d,i)=>{const m=d.slice(0,7);(by[m]=by[m]||[]).push(i)});
  Object.keys(by).sort().forEach(m=>{const ii=by[m],i0=ii[0],i1=ii[ii.length-1],prevI=i0-1,start=prevI>=0?ps.V[prevI]:0,end=ps.V[i1],fl=ii.reduce((a,i)=>a+ps.flows[i],0);
@@ -7383,12 +7385,24 @@ function fvFit(){
     let fs=parseFloat(getComputedStyle(names[0]).fontSize)||12,n=0;
     while(!noOverlap()&&fs>9&&n<8){fs-=0.5;names.forEach(x=>x.style.fontSize=fs+'px');n++}
    }
+   /* لو الرقمين نفسهم متقاربين لدرجة إن تصغير الاسم مش كفاية، التسمية التانية بتنزل سطر تحتها
+      (قرار 1/1/2027 بعد تراكب ORAS: 1,047.38 فوق 1,040.00). الرقم والاسم بيفضلوا مقروءين ومنفصلين. */
+   if(!noOverlap()){
+    let prevR=null,prevH=0;
+    blks.forEach((b,i)=>{
+     if(i===0){b.style.top='0px';prevR=b.getBoundingClientRect();prevH=prevR.height;return}
+     const r=b.getBoundingClientRect();
+     if(prevR&&coll(prevR,r)){b.style.top=(prevH+3)+'px'}else{b.style.top='0px'}
+     prevR=b.getBoundingClientRect();prevH=prevR.height;
+    });
+   }
    if(!inside()){
     blks.forEach(b=>{const r=b.getBoundingClientRect(),c=(r.left+r.right)/2;
      const avail=Math.max(38,2*Math.min(c-cr.left,cr.right-c)-8);
      const nm=b.querySelector('i');if(nm){nm.style.whiteSpace='normal';nm.style.maxWidth=avail+'px'}});
    }
-   row.style.height=Math.ceil(Math.max(...blks.map(b=>b.getBoundingClientRect().height)))+2+'px';
+   /* ارتفاع السطر بيحسب الإزاحة الرأسية كمان، عشان التسمية اللي نزلت سطر تحت مايجيش فوق النص اللي بعدها. */
+   row.style.height=Math.ceil(Math.max(...blks.map(b=>(parseFloat(b.style.top)||0)+b.getBoundingClientRect().height)))+2+'px';
   });
  }catch(e){}
 }
@@ -7528,7 +7542,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _ci=CAPINC[tk];
  const _capLine=_ci?('<div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.7;color:var(--am)"><b>'+L(_ci.head)+'</b> — '+L(_ci.body)+'</div>'):'';
  const _anLine=(v.analyst||[]).length?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:5px">'+L('هدف محلل: ')+(v.analyst||[]).map(a=>L(a.source)+' '+L(fmt(a.value))+(a.date?(' · '+L(a.date)):(' · '+L('التاريخ غير موثق')))).join(' · ')+' — '+L('هدف واحد وعدد أسهمه غير موثق؛ مش داخل الحساب ولا في التباعد')+'</div>'):'';
- return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_rangeLine}${_gapLine}${_cmpNote?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px;color:var(--am)">'+L(_cmpNote)+'</div>'):''}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_rangeLine}${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}${_gapLine}${_cmpNote?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px;color:var(--am)">'+L(_cmpNote)+'</div>'):''}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
