@@ -7524,9 +7524,10 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
    'أقل/أعلى تقدير = أصغر وأكبر رقم في {القيمة المعروضة + المراجع}.',
    'النسبة المعروضة = السعر ÷ القيمة − 1.',
    'الفرق = قيمتنا ÷ القيمة الخارجية − ١ — سالب يعني إحنا أقل، وموجب يعني إحنا أعلى.',
+   (isN(v.fvTblVal)?('إجماع بيوت البحث — '+fmtP(v.fvTblVal)+' · تجميع منشور 19/12/2026 · أسعاره 17/12/2026 · المصدر: ياسمين شاكر'):null),
    'مش هدف ولا بوابة.',
    'الربحية منسوبة لمساهمي الشركة الأم. مضاعف النشاط من نظراء النشاط في نشرة البورصة 56097 (24/11/2026) والشركة مستبعدة من نظرائها؛ لو النظراء أقل من ٢ بنستخدم مضاعف القطاع المختلط.'
-   ].concat(tk==='VLMRA'?['استثناء: حقوق الأقلية ٢٣.٣٪ من الربح — يفتح الباب لقيمة أعلى على أساس السوق.']:[])
+   ].filter(x=>x!=null).concat(tk==='VLMRA'?['استثناء: حقوق الأقلية ٢٣.٣٪ من الربح — يفتح الباب لقيمة أعلى على أساس السوق.']:[])
     .concat(['حالة فحص الإيضاحات: '+nrAuditLabel(tk)]).join('\n'),'القيمة العادلة');
  const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
@@ -7556,7 +7557,11 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* قرار أحمد 31/12 (22:18): سطر واحد تحت بار القيمة العادلة: قيمة المصدر الخارجي · اسمه · تاريخه · الفارق عن قيمتنا.
     للعلم بس — مابيدخلش في الرقم المدمج ولا الدرجة ولا القرار ولا أي بوابة (السطر بيقرا أرقام محسوبة، مايحسبش حاجة).
     القاعدة: السطر ما ينزلش لسطر تاني — يتصغّر (fitLine) ولو لسه مش داخل يتقصّر بالمقياس. */
- const _tblSrc=(v.fvTblVal!=null&&isN(v.fvTblGap))
+ /* قرار أحمد 2/1/2027: إجماع بيوت البحث علامة على البار · ولو الفرق عن قيمتنا أقل من ٥٪ الليبل يختفي ويفضل السطر التحتي.
+    وكل رقم يظهر مرة واحدة: لو الليبل ظاهر على البار، السطر التحتي بيتشال والمصدر والتاريخ في الأيقونة بس. */
+ const _consV=(isN(v.fvTblVal)&&v.fvTblVal>0)?v.fvTblVal:null;
+ const _consShown=!!(_consV!=null&&!(isN(v.displayValue)&&v.displayValue>0&&Math.abs(_consV/v.displayValue-1)<0.05));
+ const _tblSrc=(!_consShown&&v.fvTblVal!=null&&isN(v.fvTblGap))
   ?('<div class="fvxt" data-fitline dir="rtl"><span>'+L('قيمة خارجية')+' <b>'+fmt(v.fvTblVal)+'</b>'
     +' · '+L(v.fvTblShort||'مصدر خارجي')+' '+String(v.fvTblDate||'').split('-').reverse().join('/')
     +((typeof TBLBASIS!=='undefined'&&TBLBASIS[tk])?(' · '+L(TBLBASIS[tk])):'')
@@ -7573,16 +7578,24 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
     العلامات في مساحة ضيقة، محور البار بيبقى النطاق نفسه +7% هامش، والسعر بيتثبّت عند طرف البار
     (رقمه فوق النقطة زي ما هو). كده العلامات التلاتة بتاخد مساحة كافية وأرقامها تفضل على سطر واحد. */
  const _W=Math.abs(hi-lo)||0,_D=pr<lo?(lo-pr):(pr>hi?(pr-hi):0);
- const coreLo=Math.min(lo,hi,pr),coreHi=Math.max(lo,hi,pr);
+ /* محور البار = الأرقام اللي عليها ليبل (قيمتنا + المراجع + إجماع البحث) — السعر بيتثبّت عند الطرف لو بعيد،
+    فالأرقام القريبة من بعض بتاخد مساحة أوسع ومايحصلش تداخل. */
+ const _axVals=[lo,hi].concat(fv!=null?[fv]:[]).concat((isN(v.fvTblVal)&&v.fvTblVal>0)?[v.fvTblVal]:[]).filter(isN);
+ const _labLo=Math.min.apply(null,_axVals),_labHi=Math.max.apply(null,_axVals);
+ const _labSpan=(_labHi-_labLo)||((Math.abs(_labHi)*0.02)||1);
+ let coreLo=_labLo,coreHi=_labHi;
+ if(isN(pr)&&pr<_labLo&&(_labLo-pr)<=0.5*_labSpan)coreLo=pr;
+ if(isN(pr)&&pr>_labHi&&(pr-_labHi)<=0.5*_labSpan)coreHi=pr;
  const _sp0=(coreHi-coreLo)||(Math.abs(coreHi)*0.02||1),_pad=_sp0*0.07;
  /* الحصة المطلوبة للنطاق بتتحسب من أقرب علامتين لبعض: لازم بينهم مسافة تكفي رقم كامل (~20% من عرض البار). */
- const _vals=[lo,hi].concat(fv!=null?[fv]:[]).filter(isN);
+ const _consV0=(isN(v.fvTblVal)&&v.fvTblVal>0)?v.fvTblVal:null;
+ const _vals=[lo,hi].concat(fv!=null?[fv]:[]).concat(_consV0!=null?[_consV0]:[]).filter(isN);
  let _minPair=Infinity;
  for(let _i=0;_i<_vals.length;_i++)for(let _j=_i+1;_j<_vals.length;_j++){const _d=Math.abs(_vals[_i]-_vals[_j]);if(_d>1e-9&&_d<_minPair)_minPair=_d}
  const _need=(_W>0&&isFinite(_minPair))?Math.min(1,0.20*_W/_minPair):0;
  const _nat=_W/((coreHi-coreLo)+2*_pad);
  let sLo,sHi;
- if(_W>0&&_nat<_need){const _q=_W*0.07;sLo=lo-_q;sHi=hi+_q}
+ if(_W>0&&_nat<_need){const _q=_W*0.07;sLo=_labLo-_q;sHi=_labHi+_q}
  else{sLo=coreLo-_pad;sHi=coreHi+_pad}
  const sp=(sHi-sLo)||1;
  const P=z=>Math.max(0,Math.min(100,(1-(z-sLo)/sp)*100));
@@ -7593,19 +7606,24 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _nmA='<i style="color:var(--cneg)">أقل تقدير</i>',_nmH='<i style="color:var(--cpos)">أعلى تقدير</i>',_nmB='<i>القيمة المعروضة</i>';
  const _num=v=>`<b>${v!=null?L(fmtP(v)):'—'}</b>`;
  /* البلوك في منتصف علامته بالظبط — مفيش إزاحة ومفيش قصّ على طرف البار (ممكن يخرج شوية برة البار، بس جوه الكارت). */
+ /* سطر «نطاق المراجع» بيظهر مع refRange — فلو هيظهر، أقل/أعلى تقدير مش محتاجين ليبل على البار (الرقم مش بيضيع). */
+ const _showRefBlk=!(Array.isArray(v.refRange)&&isN(v.refRange[0])&&isN(v.refRange[1]));
  let _bx;
- if(!rg)_bx=[{v:fv,c:(fv!=null?P(fv):50),html:_num(fv)+_nmB}];
+ if(!_showRefBlk)_bx=[{v:fv,c:(fv!=null?P(fv):P(pr)),html:_num(fv)+_nmB}];
+ else if(!rg)_bx=[{v:fv,c:(fv!=null?P(fv):50),html:_num(fv)+_nmB}];
  /* قرار أحمد 29/12/2026: النطاق ما يعرضش نفس الرقم مرتين. لو الأساسية واقعة على طرف، الطرف ده يبقى «الأساسية» بس
     (من غير اسم «أعلى/أقل تقدير»)، والأطراف المختلفة عنها هي اللي تتعرض. */
  else if(_eqL&&_eqH)_bx=[{v:fv,c:P(fv),html:_num(fv)+_nmB}];
  else if(_eqL)_bx=[{v:hi,c:P(hi),html:_num(hi)+_nmH},{v:lo,c:P(lo),html:_num(lo)+_nmB}];
  else if(_eqH)_bx=[{v:hi,c:P(hi),html:_num(hi)+_nmB},{v:lo,c:P(lo),html:_num(lo)+_nmA}];
  else _bx=[{v:hi,c:P(hi),html:_num(hi)+_nmH},{v:(fv!=null?fv:pr),c:(fv!=null?P(fv):P(pr)),html:_num(fv)+_nmB},{v:lo,c:P(lo),html:_num(lo)+_nmA}];
- const lab=`<div class="fv5lab2">${_bx.map(b=>`<span class="fv5blk" style="left:${b.c.toFixed(1)}%">${b.html}</span>`).join('')}</div>`;
+ if(_consV!=null&&_consShown&&!_bx.some(b=>Math.abs((b.v||0)-_consV)<1e-9)){_bx=_bx.concat([{v:_consV,c:P(_consV),html:_num(_consV)+'<i>إجماع البحث</i>'}])}
+ /* الليبل بيتثبّت جوه الكارت — إزاحة صغيرة عند الطرف بدل ما الرقم يخرج برة. */
+ const lab=`<div class="fv5lab2">${_bx.map(b=>`<span class="fv5blk" style="left:${Math.max(13,Math.min(87,b.c)).toFixed(1)}%">${b.html}</span>`).join('')}</div>`;
  /* علامة صغيرة على البار عند أقل وأعلى تقدير؛ بتتشال لو واقعة على خط الأساسية نفسه (نفس القيمة) عشان مايبقاش شكلها مكرر. */
  const _pFv=fv!=null?P(fv):null,_mk=p=>`<i class="fv5mark" style="left:${p.toFixed(1)}%"></i>`;
  const _far=p=>_pFv==null||Math.abs(p-_pFv)>=2.5;
- const _marks=rg?((_far(P(lo))?_mk(P(lo)):'')+(_far(P(hi))?_mk(P(hi)):'')):'';
+ const _marks=(rg?((_far(P(lo))?_mk(P(lo)):'')+(_far(P(hi))?_mk(P(hi)):'')):'')+((_consV0!=null&&_far(P(_consV0)))?_mk(P(_consV0)):'');
  const bar=`<div class="fv5bar"><i class="fv5grad"></i>${_marks}${fv!=null?`<i class="fv5tick" style="left:${P(fv).toFixed(1)}%"></i>`:''}<span class="fv5pl" style="left:${xl.toFixed(1)}%">${L('السعر '+fmt(pr,2))}</span><i class="fv5dot" style="left:${P(pr).toFixed(1)}%"></i></div>
  ${lab}`;
  /* v1.4.4: سطر المرجع الخارجي — القيمة المعتمدة توضح إنها وسيط النموذج ومرجع خارجي متفق (تباعد ≤15%)،
@@ -7651,7 +7669,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
   ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('قيمتنا '
      +(_wRef!=null?_dirGap(_ourGap)+' '+L('من منتصف المراجع'):'')
      +((_wRef!=null&&_wTbl!=null)?' · ':'')
-     +(_wTbl!=null?_dirGap(v.fvTblGap*100)+' '+L('من قيمة الجدول'):'')
+     +(_wTbl!=null?_dirGap(v.fvTblGap*100)+' '+L('من إجماع البحث'):'')
      +' — فوق 40٪. لا حظر ولا حذف قرار بسببه.')+'</div>'):'';
  /* سطر الزيادة المعلنة (MPCI · EFIH) وسطر هدف المحلل (FAIT): عرض بس — مش داخلين في أي حساب ولا في التباعد. */
  const _ci=CAPINC[tk];
