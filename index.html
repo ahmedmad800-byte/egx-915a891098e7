@@ -2229,9 +2229,10 @@ function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أ
  const k=RCdirty+'|'+JSON.stringify(S.inp||{})+'|'+JSON.stringify(S.settings.eng||{})+'|'+JSON.stringify(S.evx||[])+'|'+JSON.stringify(S.sectPEo||{})+'|'+S.lots.map(l=>l.id+':'+l.rem).join(',')+'|'+JSON.stringify(S.cash||[])+'|'+(S.sells||[]).length+'|'+Object.values(S.stopHist||{}).reduce((a,h)=>a+h.length,0)+'|'+TODAY.getTime()+'|'+(window.FUND?1:0)+(window.CMP9M26?1:0)+(window.CMP9M?1:0)+(window.OPGATE?1:0)+(window.DEBT?1:0)+(window.FHIST?1:0)+(window.EXPO?1:0)+(window.MACRO?1:0);if(RC&&k==RCkey)return RC;RC=calcAll();RCkey=k;return RC}
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
 /* تحذير تحت اسم السهم (قرار أحمد 30 ديسمبر 2026): السهم بيشتغل عادي والتحذير بيفضل ظاهر جنب الاسم. */
+/* تحذير POUL اتشال 1/1/2027 بقرار main: الشركات الخمس كانت مجمّعة أصلاً في 2025، والاندماج غيّر عدد الأسهم
+   والأقلية بس مش محيط الأرباح — فمفيش «أرقام ما قبل الدمج». مفيش تحذير على POUL. */
 const NAMEWARN={
- ORAS:'أرقام مؤقتة: أرباح ما قبل الدمج على أسهم بعده، وشامل بند غير متكرر 7.5م$ — بتتحدّث بأول قوائم مجمعة.',
-  POUL:'أرقام مؤقتة: أرباح ما قبل اندماج 27/9/2026 على أسهم ما بعده (1,789.35 مليون) — بتتحدّث بأول قوائم مجمعة.'
+ ORAS:'أرقام مؤقتة: أرباح ما قبل الدمج على أسهم بعده، وشامل بند غير متكرر 7.5م$ — بتتحدّث بأول قوائم مجمعة.'
 };
 function nameWarn(tk){const w=NAMEWARN[tk];if(!w)return '';
  return '<div class="nwarn" style="font-size:11.5px;line-height:1.6;margin-top:3px;color:var(--am)">'+L(w)+'</div>'}
@@ -3176,6 +3177,13 @@ function sharesFromRow129(tk,w){const out=[],bad=[];
 const DOC_TTM={ORAS:{sum:279.5,ccy:'USD',from:'2025-10-01',to:'2026-09-30',
   src:'القوائم المجمعة المراجَعة 9 أشهر منتهية 30/9/2026 + بيان FY2025 — Q4-2025 61.5 + 9M-2026 218.0 = 279.5 مليون دولار (مطبوع ومتحقق من مستندين)',
   rowsNote:'صفوف الأرباع الأربعة لأوراسكوم مش موثقة ومش داخلة الجمع'}};
+/* قرار 1/1/2027 (main، بناءً على تصحيح أحمد): POUL — ربح الـTTM من المطبوع المجمّع مش من مجموع الصفوف.
+   الشركات الخمس كانت مجمّعة أصلاً في 2025 (97%–99.96%)، والاندماج 27/9/2026 غيّر عدد الأسهم والأقلية بس،
+   مش محيط الأرباح — فمفيش «أرباح ما قبل الدمج». الرقم: 9M-2026 المطبوع لمساهمي الأم 1,439.383998 + Q4-2025 520.39
+   = 1,959.77 مليون. مجموع الصفوف 1,943.10، والفرق 16.67 مليون جاي من إعادة توزيع حصة الأقلية في المطبوع المجمّع.
+   mode:'replace' معناها الرقم الموثّق هو البسط، مش cross-check (زي DOC_TTM لأوراسكوم). */
+const TTM_DOC={POUL:{sum:1959.77,mode:'replace',ccy:'EGP',from:'2025-10-01',to:'2026-09-30',
+  src:'9M-2026 المطبوع لمساهمي الأم 1,439.383998 + Q4-2025 520.39 = 1,959.77 مليون — مطبوع مجمّع، مش مجموع صفوف'}};
 function epsCore(tk){try{
   const o=(window.QALL||{})[tk]||{};
   const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&p.row_usable!==false&&isN(((p.key_items||{}).net_income||{}).value)).sort((a,b)=>a.period_end<b.period_end?-1:1);
@@ -3207,6 +3215,9 @@ function epsCore(tk){try{
   const scopes=[...new Set(w.map(p=>(p.eps_numerator_scope||'').trim()).filter(x=>x&&x!=='not_known'))];
   if(scopes.length>1)return {na:true,why:'نطاق البسط مختلف بين أرباع النافذة ('+scopes.join(' / ')+') — مفيش جمع لنطاقين'};
   const sum=Math.round(nums.reduce((a,x)=>a+x.v,0)*100)/100;
+  /* البسط الموثّق (TTM_DOC) بيحل محل مجموع الصفوف لما mode='replace' — المطبوع المجمّع أثق من الجمع. */
+  const _td=(typeof TTM_DOC!=='undefined')?TTM_DOC[tk]:null;
+  const sumEff=(_td&&_td.mode==='replace'&&isN(_td.sum))?_td.sum:sum;
   /* عملة النافذة، بأولوية: عمود العملة في الصف، وإلا سجل العملة (currency.json) اللي بيقرا كل إشارة عندنا
      — ملاحظة التقدير، كارت «أسهم بأساس مختلف»، سعر التحويل القديم — وإلا ملاحظة الصف، وإلا جنيه مفترض ومعلّم.
      ORAS فضل مفترضًا جنيه رغم إن التطبيق نفسه كان بيقول دولار في تلات حتت، وطلع مكرر 299x. */
@@ -3252,11 +3263,11 @@ function epsCore(tk){try{
     if(mc.asof&&String(mc.asof).slice(0,10)>String(to).slice(0,10))return {na:true,sum:sum,from:from,to:to,why:'عدد الأسهم غير متطابق مع الفترة — العدد بتاريخ '+String(mc.asof).slice(0,10)+' ونهاية الفترة '+String(to).slice(0,10)+' ومفيش سجل أعداد مطبوع'};
     ec=epsCount(tk)||{count:mc.count,basis:'issued_fallback'}
   }
-  const raw=Math.round(sum/ec.count*1000)/1000;
+  const raw=Math.round(sumEff/ec.count*1000)/1000;
   let v=raw,fx=null;
   if(ccy!=='EGP'){const r=(window.FX||{})[ccy];if(!r||!isN(r.rate))return {na:true,sum:sum,from:from,to:to,ccy:ccy,ccyRead:ccyRead,why:'القوائم بـ'+ccy+' ومفيش سعر تحويل موثق'};
     v=Math.round(raw*r.rate*1000)/1000;fx={rate:r.rate,asof:r.asof,src:r.src}}
-  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,numBasis:numBasis,docSum:_doc?{sum:_doc.sum,src:_doc.src,rowsNote:_doc.rowsNote,diff:Math.round((sum-_doc.sum)*100)/100}:null,numScope:(scopes.length===1?scopes[0]:null),shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
+  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sumEff,qSum:(sumEff!==sum?sum:null),sumBasis:(sumEff!==sum?'doc':null),numBasis:numBasis,docSum:(_doc?{sum:_doc.sum,src:_doc.src,rowsNote:_doc.rowsNote,diff:Math.round((sum-_doc.sum)*100)/100}:(_td?{sum:_td.sum,src:_td.src,rowsNote:'',diff:Math.round((sum-_td.sum)*100)/100}:null)),numScope:(scopes.length===1?scopes[0]:null),shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
     from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
  }catch(e){return {na:true,why:'خطأ في الحساب'}}}
 /* نصيب السهم المطبوع: بعض البيانات تطبع نصيب السهم على وجه القائمة بينما عدد الأسهم المطبوع ناقص،

@@ -58617,7 +58617,7 @@
     "eps_numerator_scope": "not_known",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "FROM THE PROVIDER ROWS (canonical), verified independently against the FY-2025 disclosure: FY-2025 total 2,890,068,750 - 9M-2025 total 2,365,410,070 = 524.66m total, and the 4.27m difference is the minority share -> 520.39m attributable. TTM 2027-01-01: the printed consolidated 9M-2026 (1,439.383998 attributable) + this Q4 = 1,959.77m replaces the four-quarter sum (1,943.10m); the 16.67m gap is the minority reallocation inside the printed consolidated figure.",
     "revenue_cumulative_to": 15824.8,
     "revenue_cumulative_before": 11977.72,
     "depreciation_m": -60.6,

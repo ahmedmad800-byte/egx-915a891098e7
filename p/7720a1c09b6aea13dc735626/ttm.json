@@ -655,7 +655,7 @@
    "ttm_to": "2026-09-30",
    "op_line": "operating_profit",
    "revenue_ttm": 15951.77,
-   "ni_ttm": 1943.1,
+   "ni_ttm": 1959.77,
    "op_ttm": 1437.02,
    "prev_from": "2024-12-31",
    "prev_to": "2025-09-30",
@@ -664,13 +664,14 @@
    "op_prev": 3244.71,
    "revenue_chg": -0.9,
    "op_chg": -55.7,
-   "ni_chg": -33.4,
+   "ni_chg": -32.8,
    "nonrec_rows": [],
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null,
-   "window_type": "ttm_quarters"
+   "window_type": "ttm_quarters",
+   "ni_ttm_basis": "printed consolidated: 9M-2026 attributable to parent 1,439.383998 + Q4-2025 520.39 (2027-01-01); the four-quarter sum 1943.10 is not used"
   },
   "RACC": {
    "periods": 38,
