@@ -7535,7 +7535,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* قرار أحمد 2/1/2027 (00:02): الكارت على الشاشة = العنوان + الشارة + البار + الليبلات بس.
     كل التفاصيل نزلت الأيقونة بترتيب إجباري: المصادر أولاً (سطر لكل مصدر) ← طريقة استنتاج قيمتنا وبنودها ← التحفظات آخر حاجة. */
  const _fvI=()=>infoBtn('d2fv_'+tk,[
-   ...(v.refs||[]).map((z,i)=>'مصدر خارجي '+(i+1)+' — '+fmtP(z)+' · بلا مصدر منشور ولا تاريخ — لا يدخل الحساب'),
+   ...((v.qual||[]).map(r=>'مصدر خارجي — '+fmtP(r&&r.value)+' · '+String((r&&r.source)||'بلا مصدر')+' · '+String((r&&r.date)||'بلا تاريخ'))),
    (isN(v.fvTblVal)?('إجماع بيوت البحث — '+fmtP(v.fvTblVal)+' · تجميع منشور 19/12/2026 (أسعاره 17/12/2026) · المصدر: ياسمين شاكر'):null),
    ...(v.analyst||[]).map(a=>'هدف محلل — '+String(a.source||'')+' '+fmtP(a.value)+(isN(a.lo)&&isN(a.hi)?(' · المدى '+'⁦'+fmtP(a.lo)+'–'+fmtP(a.hi)+'⁩'):'')+(a.date?(' · '+a.date):' · التاريخ غير موثق')),
    (function(){try{
@@ -7548,7 +7548,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
    (_fp!=null?('السعر '+( _fp>=0?'أعلى من':'أقل من')+' القيمة المعروضة ('+fmtP(fv)+') بـ '+fmt(Math.abs(_fp),1)+'٪'):null),
    (isN(_ourGap)?('قيمتنا '+fmt(fv)+' '+(_ourGap>=0?'أعلى':'أقل')+' بـ'+fmt(Math.abs(_ourGap),1)+'٪ من منتصف القيم الخارجية ('+fmt(_midAll)+')'):null),
    (_wTbl!=null?('قيمتنا '+_dirGap(v.fvTblGap*100)+' من إجماع البحث — فوق 40٪. لا حظر ولا حذف قرار بسببه.'):null),
-   (v.outsideRefs?'خارج نطاق القيم الخارجية — يستحق مراجعة':null),
+   ((isN(fv)&&_extLo!=null&&(fv>_extHi+1e-9||fv<_extLo-1e-9))?'خارج نطاق القيم الخارجية — يستحق مراجعة':null),
    ((typeof CMPNOTE!=='undefined'&&CMPNOTE[tk])?CMPNOTE[tk]:null),
    ((typeof FVNOTE!=='undefined'&&FVNOTE[tk])?FVNOTE[tk]:null),
    ((typeof CAPINC!=='undefined'&&CAPINC[tk])?(CAPINC[tk].head+' — '+CAPINC[tk].body):null),
@@ -7559,10 +7559,13 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
    'حالة فحص الإيضاحات: '+nrAuditLabel(tk)
    ].filter(x=>x!=null).join('\n'),'القيمة العادلة');
  const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
- if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
+ /* الحالات المحجوبة بترجع قبل تعريف fv/_fp/_extSet — فبتستخدم عنوان بلا أيقونة (الأيقونة بتقرأ قيم مش معرّفة بعد).
+    ده اللي كان بيكسر BONY: _fvI() بتقرأ _fp قبل تعريفه (استخدام قبل تعريف). */
+ const _fvT0=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span></div>`;
+ if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT0()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  /* قرار المجلس 2/1/2027: القيمة تتوقف لعدم قابلية الأساس للمقارنة — الهدف والبوابة ما بيتوقفوش. */
- if(typeof FVBLOCK!=='undefined'&&FVBLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut" style="line-height:1.7">${L('غير متاحة — '+FVBLOCK[tk]+' — الهدف والبوابة شغالين.')}</div>${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}</div>`;
- if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — ${L(SUSPEND_FV[tk]||'مراجعة مالية')}، فما بتتعرضش كرقم تنفيذي.</div></div>`;
+ if(typeof FVBLOCK!=='undefined'&&FVBLOCK[tk])return `<div class="card d2"><div class="h">${_fvT0()}</div><div class="mut" style="line-height:1.7">${L('غير متاحة — '+FVBLOCK[tk]+' — الهدف والبوابة شغالين.')}</div>${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}</div>`;
+ if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT0()}</div><div class="mut">غير متاحة أثناء الوقف — ${L(SUSPEND_FV[tk]||'مراجعة مالية')}، فما بتتعرضش كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:(isN(v.AHcalc)?v.AHcalc:null);
  const chipTxt=(v.fvRefOnly?'مرجع خارجي':(isN(v.displayValue)?'تقديرية':(v.fvState||v.fvLabel||'غير مكتملة')))+((typeof NAMEWARN!=='undefined'&&NAMEWARN[tk])?' · مؤقت':'');
  /* نسبة السعر عن الأساسية — نفس معادلة سطر الكارت «السعر أعلى/أقل من القيمة العادلة بـ X%»: (السعر ÷ الأساسية − 1) × 100.
@@ -7609,8 +7612,9 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _W=Math.abs(hi-lo)||0,_D=pr<lo?(lo-pr):(pr>hi?(pr-hi):0);
  /* قرار أحمد 2/1/2027 (المسائية): البار = أقل قيمة خارجية · قيمتنا · أعلى قيمة خارجية.
     القيمتين الخارجيتين عليهم ليبل واحد «مصدر خارجي»، والمجمّع (إجماع البحث) مش رقم على البار — سطر في الأيقونة بس. */
- /* قاعدة ١٫٤٫٣ المعتمدة: «إجماع واحد = مصدر واحد» — فالإجماع داخل مجموعة القيم الخارجية في الحساب (أقل/أعلى/متوسط/تشتت). */
- const _extV=(v.refs||[]).filter(z=>isN(z)&&z>0).slice();
+ /* قرار أحمد 2/1/2027: مجموعة القيم الخارجية = المؤهلة الموثقة (ناشر + تاريخ + عدد أسهم) + إجماع ياسمين (ناشر وتاريخ 19/12/2026).
+    زوج CF.ext (أهداف وسطاء بلا ناشر ولا تاريخ) اتشال من العرض والحساب — بيانات ميتة. */
+ const _extV=(v.qual||[]).map(r=>r&&r.value).filter(z=>isN(z)&&z>0);
  if(isN(v.fvTblVal)&&v.fvTblVal>0&&!_extV.some(z=>Math.abs(z-v.fvTblVal)<1e-9))_extV.push(v.fvTblVal);
  const _extSet=_extV;
  const _extLo=_extSet.length?Math.min.apply(null,_extSet):null;
@@ -7650,11 +7654,16 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* البلوك في منتصف علامته بالظبط — مفيش إزاحة ومفيش قصّ على طرف البار (ممكن يخرج شوية برة البار، بس جوه الكارت). */
  let _bx=[];
  if(fv!=null)_bx.push({v:fv,c:P(fv),html:_num(fv)+_nmB});
- /* متوسط واحد (تشتت ≤ ١٥٪) · أو أقل وأعلى كل واحد بقيمته (١٥–٤٠٪ وفوق). */
- if(_extOne&&_extAvg!=null){_bx.push({v:_extAvg,c:P(_extAvg),html:'<b>'+L(fmtP(_extAvg))+'</b><i>مصدر خارجي</i>'})}
- else if(!_extOne){
-   _bx.push({v:_extLo,c:P(_extLo),html:'<b>'+L(fmtP(_extLo))+'</b><i>مصدر خارجي · أقل</i>'});
-   if(Math.abs(_extHi-_extLo)>1e-9)_bx.push({v:_extHi,c:P(_extHi),html:'<b>'+L(fmtP(_extHi))+'</b><i>مصدر خارجي · أعلى</i>'});
+ /* قرار أحمد 2/2/2027: قيمة واحدة ⇒ «مصدر خارجي» · قيمتين ⇒ «أعلى» و«أقل» · ٣+ ⇒ الطرفين بأعلى/أقل والوسط بقيمته. */
+ const _extSort=_extSet.slice().sort((a,b)=>a-b);
+ if(_extSort.length===1){_bx.push({v:_extSort[0],c:P(_extSort[0]),html:'<b>'+L(fmtP(_extSort[0]))+'</b><i>مصدر خارجي</i>'})}
+ else if(_extSort.length===2){
+   _bx.push({v:_extSort[0],c:P(_extSort[0]),html:'<b>'+L(fmtP(_extSort[0]))+'</b><i>مصدر خارجي · أقل</i>'});
+   _bx.push({v:_extSort[1],c:P(_extSort[1]),html:'<b>'+L(fmtP(_extSort[1]))+'</b><i>مصدر خارجي · أعلى</i>'});
+ }else if(_extSort.length>=3){
+   _bx.push({v:_extSort[0],c:P(_extSort[0]),html:'<b>'+L(fmtP(_extSort[0]))+'</b><i>مصدر خارجي · أقل</i>'});
+   _bx.push({v:_extSort[_extSort.length-1],c:P(_extSort[_extSort.length-1]),html:'<b>'+L(fmtP(_extSort[_extSort.length-1]))+'</b><i>مصدر خارجي · أعلى</i>'});
+   _extSort.slice(1,-1).forEach(z=>{_bx.push({v:z,c:P(z),html:'<b>'+L(fmtP(z))+'</b><i>مصدر خارجي</i>'})});
  }
  /* الليبل بيتثبّت جوه الكارت — إزاحة صغيرة عند الطرف بدل ما الرقم يخرج برة. */
  const lab=`<div class="fv5lab2">${_bx.map(b=>`<span class="fv5blk" style="left:${Math.max(13,Math.min(87,b.c)).toFixed(1)}%">${b.html}</span>`).join('')}</div>`;
