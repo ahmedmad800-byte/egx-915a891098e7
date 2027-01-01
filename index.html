@@ -7532,27 +7532,32 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* قرار أحمد 1/1/2027: (i) القيمة العادلة خمس سطور قصيرة بالظبط، مفيش شرح إضافي ولا تكرار. */
  /* قرار أحمد 2/1/2027 (المسائية): الأيقونة بنود مرتبة — طريقة احتساب قيمتنا بمدخلاتها، وبعدها كل مصدر خارجي بقيمته.
     و«إجماع البحث» المجمّع بقى سطر هنا مش رقم على البار. */
- const _consDiff=(function(){try{const _r=(v.refs||[]).filter(z=>isN(z)&&z>0);
-   if(!isN(v.fvTblVal)||!_r.length)return '';
-   const _lo=Math.min.apply(null,_r),_hi=Math.max.apply(null,_r);
-   if(v.fvTblVal>_hi+1e-9||v.fvTblVal<_lo-1e-9)return ' · مجموعة مختلفة عن المصادر المعروضة — الرقم برة نطاقهم ومش متجمّع منهم';
-   return ' · من نفس مجموعة المصادر المعروضة';
-  }catch(e){return ''}})();
+ /* قرار أحمد 2/1/2027 (00:02): الكارت على الشاشة = العنوان + الشارة + البار + الليبلات بس.
+    كل التفاصيل نزلت الأيقونة بترتيب إجباري: المصادر أولاً (سطر لكل مصدر) ← طريقة استنتاج قيمتنا وبنودها ← التحفظات آخر حاجة. */
  const _fvI=()=>infoBtn('d2fv_'+tk,[
-   'القيمة العادلة = تقديرنا الداخلي من القوائم؛ المصادر الخارجية على البار للمقارنة ومش داخلة في الرقم.',
-   (function(){try{const _b=((META[tk]||{}).type==='بنك');
-     if(_b)return 'طريقة الاحتساب (حسابي فقط): حقوق الملكية × العائد على حقوق الملكية ÷ تكلفة الملكية — '+(FV131.bankNotes[tk]||'مدخلات البنك غير موثقة');
-     const _e=v.epsObj||{},_p=v.peInfo||{};
-     return 'طريقة الاحتساب: ربحية السهم '+(isN(v.E)?fmt(v.E,3):'غير متاحة')+' × مضاعف النشاط '+(isN(v.pe)?fmt(v.pe,2)+'×':'غير متاح')+(_p.meas?(' ('+_p.meas+')'):'')
-       +' × معامل النمو AG '+fmt(v.AG,3)+' × تعديل النشاط AX '+fmt(v.AX,3)+' = '+fmtP(v.displayValue)
-       +' · عدد الأسهم '+(isN(_e.shares)?fmt(_e.shares,3)+' مليون':'غير موثق')+' · فترة EPS '+((_e.from&&_e.to)?(_e.from+' إلى '+_e.to):'غير موثقة');
-   }catch(e){return 'طريقة الاحتساب: غير متاحة'}})(),
-   (v.refs||[]).length?(v.refs.map((z,i)=>'مصدر خارجي '+(i+1)+' — '+fmtP(z)+' · بلا مصدر منشور ولا تاريخ — لا يدخل الحساب').join('\n')):null,
-   (isN(v.fvTblVal)?('إجماع بيوت البحث — '+fmtP(v.fvTblVal)+' · تجميع منشور 19/12/2026 (أسعاره 17/12/2026) · المصدر: ياسمين شاكر'+_consDiff):null),
+   ...(v.refs||[]).map((z,i)=>'مصدر خارجي '+(i+1)+' — '+fmtP(z)+' · بلا مصدر منشور ولا تاريخ — لا يدخل الحساب'),
+   (isN(v.fvTblVal)?('إجماع بيوت البحث — '+fmtP(v.fvTblVal)+' · تجميع منشور 19/12/2026 (أسعاره 17/12/2026) · المصدر: ياسمين شاكر'):null),
+   ...(v.analyst||[]).map(a=>'هدف محلل — '+String(a.source||'')+' '+fmtP(a.value)+(isN(a.lo)&&isN(a.hi)?(' · المدى '+'⁦'+fmtP(a.lo)+'–'+fmtP(a.hi)+'⁩'):'')+(a.date?(' · '+a.date):' · التاريخ غير موثق')),
+   (function(){try{
+     if((META[tk]||{}).type==='بنك')return 'القيمة العادلة (حسابي فقط): حقوق الملكية × العائد على حقوق الملكية ÷ تكلفة الملكية — '+(FV131.bankNotes[tk]||'مدخلات البنك غير موثقة');
+     const _p=v.peInfo||{};
+     return 'القيمة العادلة = ربحية السهم '+(isN(v.E)?fmt(v.E,3):'غير متاحة')+' × مضاعف النشاط '+(isN(v.pe)?fmt(v.pe,2)+'×':'غير متاح')+(_p.meas?(' ('+_p.meas+')'):'')
+       +' × معامل النمو AG '+fmt(v.AG,3)+' × تعديل النشاط AX '+fmt(v.AX,3)+' = '+fmtP(v.displayValue);
+   }catch(e){return 'القيمة العادلة: غير متاحة'}})(),
+   (function(){const _e=v.epsObj||{};return 'عدد الأسهم '+(isN(_e.shares)?fmt(_e.shares,3)+' مليون':'غير موثق')+' · فترة EPS '+((_e.from&&_e.to)?(_e.from+' إلى '+_e.to):'غير موثقة')})(),
+   (_fp!=null?('السعر '+( _fp>=0?'أعلى من':'أقل من')+' القيمة المعروضة ('+fmtP(fv)+') بـ '+fmt(Math.abs(_fp),1)+'٪'):null),
+   (isN(_ourGap)?('قيمتنا '+fmt(fv)+' '+(_ourGap>=0?'أعلى':'أقل')+' بـ'+fmt(Math.abs(_ourGap),1)+'٪ من منتصف القيم الخارجية ('+fmt(_midAll)+')'):null),
+   (_wTbl!=null?('قيمتنا '+_dirGap(v.fvTblGap*100)+' من إجماع البحث — فوق 40٪. لا حظر ولا حذف قرار بسببه.'):null),
+   (v.outsideRefs?'خارج نطاق القيم الخارجية — يستحق مراجعة':null),
+   ((typeof CMPNOTE!=='undefined'&&CMPNOTE[tk])?CMPNOTE[tk]:null),
+   ((typeof FVNOTE!=='undefined'&&FVNOTE[tk])?FVNOTE[tk]:null),
+   ((typeof CAPINC!=='undefined'&&CAPINC[tk])?(CAPINC[tk].head+' — '+CAPINC[tk].body):null),
+   'الربحية منسوبة لمساهمي الشركة الأم.',
+   'مضاعف النشاط من نظراء النشاط في نشرة البورصة 56097 (24/11/2026) والشركة مستبعدة من نظرائها؛ لو النظراء أقل من ٢ بنستخدم مضاعف القطاع المختلط.',
    'مش هدف ولا بوابة.',
-   'الربحية منسوبة لمساهمي الشركة الأم. مضاعف النشاط من نظراء النشاط في نشرة البورصة 56097 (24/11/2026) والشركة مستبعدة من نظرائها؛ لو النظراء أقل من ٢ بنستخدم مضاعف القطاع المختلط.'
-   ].filter(x=>x!=null).concat(tk==='VLMRA'?['استثناء: حقوق الأقلية ٢٣.٣٪ من الربح — يفتح الباب لقيمة أعلى على أساس السوق.']:[])
-    .concat(['حالة فحص الإيضاحات: '+nrAuditLabel(tk)]).join('\n'),'القيمة العادلة');
+   (tk==='VLMRA'?'استثناء: حقوق الأقلية ٢٣.٣٪ من الربح — يفتح الباب لقيمة أعلى على أساس السوق.':null),
+   'حالة فحص الإيضاحات: '+nrAuditLabel(tk)
+   ].filter(x=>x!=null).join('\n'),'القيمة العادلة');
  const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  /* قرار المجلس 2/1/2027: القيمة تتوقف لعدم قابلية الأساس للمقارنة — الهدف والبوابة ما بيتوقفوش. */
@@ -7604,8 +7609,10 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _W=Math.abs(hi-lo)||0,_D=pr<lo?(lo-pr):(pr>hi?(pr-hi):0);
  /* قرار أحمد 2/1/2027 (المسائية): البار = أقل قيمة خارجية · قيمتنا · أعلى قيمة خارجية.
     القيمتين الخارجيتين عليهم ليبل واحد «مصدر خارجي»، والمجمّع (إجماع البحث) مش رقم على البار — سطر في الأيقونة بس. */
- const _extV=(v.refs||[]).filter(z=>isN(z)&&z>0);
- const _extSet=_extV.length?_extV:((isN(v.fvTblVal)&&v.fvTblVal>0)?[v.fvTblVal]:[]);
+ /* قاعدة ١٫٤٫٣ المعتمدة: «إجماع واحد = مصدر واحد» — فالإجماع داخل مجموعة القيم الخارجية في الحساب (أقل/أعلى/متوسط/تشتت). */
+ const _extV=(v.refs||[]).filter(z=>isN(z)&&z>0).slice();
+ if(isN(v.fvTblVal)&&v.fvTblVal>0&&!_extV.some(z=>Math.abs(z-v.fvTblVal)<1e-9))_extV.push(v.fvTblVal);
+ const _extSet=_extV;
  const _extLo=_extSet.length?Math.min.apply(null,_extSet):null;
  const _extHi=_extSet.length?Math.max.apply(null,_extSet):null;
  /* قرار أحمد 2/1/2027 (قاعدة ١٫٤٫٣): تشتت المصادر ≤ ١٥٪ ⇒ متوسط واحد على البار · ١٥–٤٠٪ ⇒ أقل وأعلى كل واحد بقيمته ·
@@ -7669,7 +7676,9 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _refLo=Array.isArray(v.refRange)?v.refRange[0]:null,_refHi=Array.isArray(v.refRange)?v.refRange[1]:null;
  const _refSpread=(isN(_refLo)&&isN(_refHi)&&_refLo>0)?((_refHi-_refLo)/_refLo):null;
  const _refMid=(isN(_refLo)&&isN(_refHi))?((_refLo+_refHi)/2):null;
- const _ourGap=(isN(_refMid)&&_refMid>0&&isN(fv))?((fv/_refMid-1)*100):null;
+ /* نفس المجموعة في كل مكان: منتصف القيم الخارجية = متوسط {المراجع + الإجماع}. */
+ const _midAll=((typeof _extSet!=='undefined'&&_extSet&&_extSet.length)?(_extSet.reduce((a,z)=>a+z,0)/_extSet.length):_refMid);
+ const _ourGap=(isN(_midAll)&&_midAll>0&&isN(fv))?((fv/_midAll-1)*100):null;
  /* قرار المجلس 1/1/2027: سطر النطاق وسطر منتصف المراجع يظهروا مع بعض أو يختفوا مع بعض (ORAS كان بيظهر عليه
     سطر منتصف من غير نطاق). ومرجع واحد مايتسمّاش «تشتت 0.0٪» — يتكتب «مرجع واحد». */
  const _singleRef=isN(_refLo)&&isN(_refHi)&&Math.abs(_refHi-_refLo)<1e-9;
@@ -7685,14 +7694,14 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _tblGapPct0=(v.fvTblVal!=null&&isN(v.fvTblGap))?Math.abs(v.fvTblGap)*100:null;
  const _wRef0=(_ourGap!=null&&Math.abs(_ourGap)>CF.P.fvSpreadMax*100)?Math.abs(_ourGap):null;
  const _gapLine=(!_cmpNote&&_ourGap!=null&&isN(_refMid)&&_wRef0==null)
-  ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px">'+L('قيمتنا '+fmt(fv)+' '+(_ourGap>=0?'أعلى':'أقل')+' بـ'+fmt(Math.abs(_ourGap),1)+'٪ من منتصف المراجع ('+fmt(_refMid)+')')+'</div>'):'';
+  ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px">'+L('قيمتنا '+fmt(fv)+' '+(_ourGap>=0?'أعلى':'أقل')+' بـ'+fmt(Math.abs(_ourGap),1)+'٪ من منتصف القيم الخارجية ('+fmt(_midAll)+')')+'</div>'):'';
  const _outsideLine=v.outsideRefs
   ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('خارج نطاق المراجع — يستحق مراجعة')+'</div>'):'';
  /* التحذير على المقياس المثبت نفسه (|قيمتنا ÷ منتصف المراجع − 1| > 40%)، مش على fvSpread0. */
  /* قرار ميوس 1/1/2027: التحذير على أي مقارنة معروضة على الكارت — المراجع المؤهلة أو قيمة الجدول.
     لو الاتنين فوق 40% السطر بيذكر الرقمين، ومفيش إخفاء للأكبر. MPCI مستثناة (مقارنة غير متكافئة بلا رقم). */
  const _tblGapPct=(v.fvTblVal!=null&&isN(v.fvTblGap))?Math.abs(v.fvTblGap)*100:null;
- const _wRef=(_ourGap!=null&&Math.abs(_ourGap)>CF.P.fvSpreadMax*100)?Math.abs(_ourGap):null;
+ const _wRef=(_ourGap!=null&&typeof _extSet!=='undefined'&&_extSet.length>=2&&Math.abs(_ourGap)>CF.P.fvSpreadMax*100)?Math.abs(_ourGap):null;
  const _wTbl=(_tblGapPct!=null&&_tblGapPct>CF.P.fvSpreadMax*100)?_tblGapPct:null;
  /* 2/1/2027: التحذير بالاتجاه (أعلى/أقل) ونفس صيغة الفرق — قيمتنا ÷ القيمة الخارجية − ١. */
  const _dirGap=g=>L(g>=0?'أعلى بـ':'أقل بـ')+fmt(Math.abs(g),1)+'٪';
@@ -7716,7 +7725,8 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
   ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L('مزج تحوّطي — داخلي '+fmt(v.AH)+' · خارجي '+fmt(v.fvExtAvg)+' · وزن '+fmt(v.fvWeightW*100,0)+'٪ · الناتج '+fmt(v.fvBlendVal))+'</div>'):'';
  /* 2/1/2027: سطر هدف المحلل بيوضح المتوسط وعدد المحللين والمدى والتاريخ، والعبارة الأخيرة مرة واحدة بس. */
  const _anLine=(v.analyst||[]).length?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:5px">'+L('هدف محلل: ')+(v.analyst||[]).map(a=>L(a.source)+' '+L(fmt(a.value))+(isN(a.lo)&&isN(a.hi)?(' · '+L('المدى '+'⁦'+fmtP(a.lo)+'–'+fmtP(a.hi)+'⁩')):'')+(a.date?(' · '+L(a.date)):(' · '+L('التاريخ غير موثق')))).join(' · ')+' — '+L('مش داخل الحساب ولا في التباعد')+'</div>'):'';
- return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_peLine}${_rangeLine}${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}${_wLine}${_gapLine}${_cmpNote?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px;color:var(--am)">'+L(_cmpNote)+'</div>'):''}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
+ /* قرار أحمد 2/2/2027: مفيش أي سطر تحت البار — التفاصيل كلها في الأيقونة. */
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
