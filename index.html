@@ -7390,7 +7390,8 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
    'النسبة المعروضة = السعر ÷ القيمة − 1.',
    'مش هدف ولا بوابة.',
    'الربحية منسوبة لمساهمي الشركة الأم. مضاعف القطاع من نشرة البورصة محسوب على إجمالي الربح شامل حقوق الأقلية — الفرق أقل من ١٪ في ٣٠ سهم من ٣٢.'
-   ].concat(tk==='VLMRA'?['استثناء: حقوق الأقلية ٢٣.٣٪ من الربح — يفتح الباب لقيمة أعلى على أساس السوق.']:[]).join('\n'),'القيمة العادلة');
+   ].concat(tk==='VLMRA'?['استثناء: حقوق الأقلية ٢٣.٣٪ من الربح — يفتح الباب لقيمة أعلى على أساس السوق.']:[])
+    .concat(['حالة فحص الإيضاحات: '+nrAuditLabel(tk)]).join('\n'),'القيمة العادلة');
  const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
