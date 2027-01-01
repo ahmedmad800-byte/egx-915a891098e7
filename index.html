@@ -1415,7 +1415,7 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
      PHDC:21.40,POUL:7.38,RMDA:5.50,SWDY:117.73,TMGH:136.50,VLMRA:39.10}},
  analyst:{FAIT:[{value:23.70,source:'EFG Hermes — هدف محلل واحد وتوصية بيع',date:null,basis:'تاريخ الأساس وعدد الأسهم غير موثقين؛ لا يدخل وسيطًا ولا نطاق مراجع'}],
   /* 2/1/2027: ARCC 70.00 كان أدنى هدف في إجماع 3 محللين — مش قيمة عادلة، فبقى سطر هدف محلل بلا وزن ولا نسبة. */
-  ARCC:[{value:78.00,source:'Simply Wall St — إجماع 3 محللين',date:null,basis:'متوسط 78.00 · أعلى 87.20 · أدنى 70.00؛ تاريخ الأساس وعدد الأسهم غير موثقين؛ لا يدخل وسيطًا ولا نطاق مراجع'}]},
+  ARCC:[{value:78.00,lo:70.00,hi:87.20,source:'Simply Wall St — متوسط 3 محللين',date:null,basis:'متوسط 3 محللين (70.00–87.20)؛ تاريخ الأساس وعدد الأسهم غير موثقين؛ لا يدخل وسيطًا ولا نطاق مراجع'}]},
  bankNotes:{ADIB:'حقوق الملكية المنسوبة الدقيقة ومتوسط ROE ثلاث سنوات والأرصدة الربعية غير مكتملة. تكلفة الملكية المستخدمة 28.72% = عائد سند 24.06% + بيتا 1.1012 × 4.23% (بيتا من tools/beta_from_weekly.py على 93 عائد أسبوعي، OLS على EGX30، بلا تعديل توزيعات)',
   SAUD:'متوسط ROE ثلاث سنوات والأرصدة الربعية وأثر مبادلة التوفيق على الأسهم والحقوق غير مكتملة. تكلفة الملكية المستخدمة 27.20% = 24.06% + بيتا 0.7431 × 4.23% (نفس المصدر)',
   FAIT:'نقص إفصاح جودة الأصول وحقوق الملكية المنسوبة ومتوسط ROE ثلاث سنوات والأرصدة الربعية وبيتا/تكلفة ملكية موثقة'}};
@@ -7610,7 +7610,8 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _capLine=_ci?('<div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.7;color:var(--am)"><b>'+L(_ci.head)+'</b> — '+L(_ci.body)+'</div>'):'';
  const _wLine=(isN(v.fvWeightW)&&v.fvWeightW>0&&isN(v.fvBlendVal))
   ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L('مزج تحوّطي — داخلي '+fmt(v.AH)+' · خارجي '+fmt(v.fvExtAvg)+' · وزن '+fmt(v.fvWeightW*100,0)+'٪ · الناتج '+fmt(v.fvBlendVal))+'</div>'):'';
- const _anLine=(v.analyst||[]).length?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:5px">'+L('هدف محلل: ')+(v.analyst||[]).map(a=>L(a.source)+' '+L(fmt(a.value))+(a.date?(' · '+L(a.date)):(' · '+L('التاريخ غير موثق')))).join(' · ')+' — '+L('هدف واحد وعدد أسهمه غير موثق؛ مش داخل الحساب ولا في التباعد')+'</div>'):'';
+ /* 2/1/2027: سطر هدف المحلل بيوضح المتوسط وعدد المحللين والمدى والتاريخ، والعبارة الأخيرة مرة واحدة بس. */
+ const _anLine=(v.analyst||[]).length?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:5px">'+L('هدف محلل: ')+(v.analyst||[]).map(a=>L(a.source)+' '+L(fmt(a.value))+(isN(a.lo)&&isN(a.hi)?(' · '+L('المدى '+fmtP(a.lo)+'–'+fmtP(a.hi))):'')+(a.date?(' · '+L(a.date)):(' · '+L('التاريخ غير موثق')))).join(' · ')+' — '+L('مش داخل الحساب ولا في التباعد')+'</div>'):'';
  return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_rangeLine}${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}${_wLine}${_gapLine}${_cmpNote?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px;color:var(--am)">'+L(_cmpNote)+'</div>'):''}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
