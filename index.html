@@ -1471,9 +1471,9 @@ function peInfoOf(t,sec){const e=PE32[t];if(!e)return sectorPEInfo(sec);
  if(e.out)meas=e.out;
  else if(e.n>=3)meas='وسيط '+e.n+' نظراء';
  else if(e.n===2)meas='متوسط نظيرين';
- else if(e.ref)meas='النظير الوحيد: '+e.ref;
+ else if(e.ref)meas='بلا نظراء كافيين';
  else meas='بلا نظير نشاط حقيقي';
- return {value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:null,mktPE:e.pe,activity:e.act,excluded:e.ex,meas:meas,
+ return {value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:(e.ref?'mixed1':null),mktPE:e.pe,activity:e.act,excluded:e.ex,meas:meas,
   source:(e.act263?'مضاعف نشاط «'+e.act+'» من نظراء بالنشاط الحقيقي من الـ263 شركة (مش تصنيف النشرة)':'مضاعف نشاط «'+e.act+'»'+(e.n>=2?' من '+e.n+' نظراء':'')+(e.ex?' بعد استبعاد '+e.ex:''))+' — مكررات النشرة 56097 (بيانات 24/11/2026، إصدار 25/11/2026)',
   date:'2026-11-24',sensitivity:null,definition:'مضاعف النشاط من نظرائه فقط، والشركة مستبعدة من نظرائها'};
 }
@@ -7730,7 +7730,9 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _peLine=(isN(_peI.value))?('<div class="mut" style="font-size:11.5px;margin-top:3px">'+L(
     ((_peI.members>=2)
       ? ('مضاعف النشاط '+fmt(_peI.value,2)+'× ('+_peI.meas+')')
-      : ('مضاعف القطاع '+fmt(_peI.value,2)+'× — '+_peI.meas))
+      : ((_peI.flag==='mixed1')
+          ? ('مضاعف القطاع المختلط '+fmt(_peI.value,2)+'× — '+_peI.meas)
+          : ('مضاعف القطاع '+fmt(_peI.value,2)+'× — '+_peI.meas)))
     +(isN(_peI.mktPE)?(' · P/E السهم في النشرة '+fmt(_peI.mktPE,2)+'×'):''))+'</div>'):'';
  const _wLine=(isN(v.fvWeightW)&&v.fvWeightW>0&&isN(v.fvBlendVal))
   ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L('مزج تحوّطي — داخلي '+fmt(v.AH)+' · خارجي '+fmt(v.fvExtAvg)+' · وزن '+fmt(v.fvWeightW*100,0)+'٪ · الناتج '+fmt(v.fvBlendVal))+'</div>'):'';
