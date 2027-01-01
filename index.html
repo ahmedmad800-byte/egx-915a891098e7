@@ -1448,24 +1448,33 @@ const PE32={
  CIRA:{v:26.76,act:'تعليم',n:2,ex:"Cairo Educational 96.62",pe:21.13},
  MFPC:{v:10.86,act:'أسمدة',n:2,ex:null,pe:9.34},
  ORAS:{v:15.72,act:'مقاولات',n:6,ex:null,pe:16.39},
- ISPH:{v:21.69,act:'أدوية (مختلط)',n:0,ex:null,pe:10.57},
- POUL:{v:17.0,act:'أغذية (مختلط)',n:0,ex:"Ismailia 38.57",pe:4.25},
- EGAL:{v:10.99,act:'موارد أساسية (مختلط)',n:0,ex:null,pe:7.94},
- AMOC:{v:7.8,act:'طاقة (مختلط)',n:0,ex:null,pe:10.19},
- RACC:{v:8.99,act:'اتصالات (مختلط)',n:0,ex:null,pe:4.74},
- CLHO:{v:21.69,act:'رعاية صحية (مختلط)',n:1,ex:null,pe:21.69},
- LCSW:{v:9.09,act:'مواد بناء (مختلط)',n:1,ex:null,pe:3.6},
- EFIH:{v:8.99,act:'اتصالات (مختلط)',n:1,ex:null,pe:35.69},
- ETEL:{v:8.99,act:'اتصالات (مختلط)',n:0,ex:null,pe:10.66},
- EFID:{v:17.0,act:'أغذية (مختلط)',n:0,ex:null,pe:16.3},
- JUFO:{v:17.0,act:'أغذية (مختلط)',n:1,ex:"Domty 43.48",pe:17.09},
- OLFI:{v:17.0,act:'أغذية (مختلط)',n:1,ex:"Domty 43.48",pe:9.6}
+ /* خريطة النظراء اتصححت 2/1/2027 (اعتراض أحمد): النظراء بالنشاط الحقيقي من الـ263 شركة كلها، مش تصنيف النشرة.
+    مكررات النظراء نفسها من نشرة 56097 (بيانات 24/11/2026، إصدار 25/11/2026). */
+ ISPH:{v:15.26,act:'أدوية',n:9,ex:null,pe:10.57,act263:1},
+ EGAL:{v:12.93,act:'ألومنيوم/معادن',n:2,ex:null,pe:7.94,act263:1},
+ JUFO:{v:16.3,act:'أغذية مصنعة',n:3,ex:null,pe:17.09,act263:1},
+ OLFI:{v:16.9,act:'أغذية مصنعة',n:3,ex:null,pe:9.6,act263:1},
+ EFID:{v:17.09,act:'أغذية مصنعة',n:5,ex:null,pe:16.3,act263:1},
+ /* POUL: 3 نظراء دواجن كلهم خارج نطاق المضاعف — مش «بلا نظراء»، والقيمة على مضاعف الأغذية المختلط زي ما هي. */
+ POUL:{v:17.0,act:'أغذية (مختلط)',n:0,ex:null,pe:4.25,out:'٣ نظراء دواجن، كلهم خارج نطاق المضاعف (38.57 · 1,403.78 · بلا ربح)'},
+ /* نظير واحد صالح لكل واحد — اسمه ورقمه على الشاشة، والقيمة على مضاعف القطاع زي ما هي. */
+ CLHO:{v:21.69,act:'رعاية صحية (مختلط)',n:1,ex:null,pe:21.69,ref:'النزهة 25.85×',act263:1},
+ LCSW:{v:9.09,act:'مواد بناء (مختلط)',n:1,ex:null,pe:3.6,ref:'ريماس 28.99×',act263:1},
+ EFIH:{v:8.99,act:'اتصالات (مختلط)',n:1,ex:null,pe:35.69,ref:'فوري 19.16×',act263:1},
+ /* بلا نظير نشاط حقيقي — مفيش نظراء ميكانيكيين (مرايديف/الحفر الوطني خدمات بترول مش تكرير). */
+ AMOC:{v:7.8,act:'طاقة (مختلط)',n:0,ex:null,pe:10.19,noPeer:1},
+ RACC:{v:8.99,act:'اتصالات (مختلط)',n:0,ex:null,pe:4.74,noPeer:1},
+ ETEL:{v:8.99,act:'اتصالات (مختلط)',n:0,ex:null,pe:10.66,noPeer:1}
 };
 function peInfoOf(t,sec){const e=PE32[t];if(!e)return sectorPEInfo(sec);
- const mixed=!e.n;
- return {value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:mixed?'مختلط':null,mktPE:e.pe,activity:e.act,excluded:e.ex,
-  meas:mixed?('مضاعف القطاع (مختلط) — بلا نظراء كافيين'):(e.n>=3?('وسيط '+e.n+' نظراء'):('متوسط '+e.n+' نظراء')),
-  source:(mixed?'مضاعف نشاط «'+e.act+'» المختلط':'مضاعف نشاط «'+e.act+'» من '+e.n+' نظراء'+(e.ex?' بعد استبعاد '+e.ex:''))+' — نشرة البورصة 56097 (بيانات 24/11/2026، إصدار 25/11/2026)',
+ let meas;
+ if(e.out)meas=e.out;
+ else if(e.n>=3)meas='وسيط '+e.n+' نظراء';
+ else if(e.n===2)meas='متوسط نظيرين';
+ else if(e.ref)meas='النظير الوحيد: '+e.ref;
+ else meas='بلا نظير نشاط حقيقي';
+ return {value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:null,mktPE:e.pe,activity:e.act,excluded:e.ex,meas:meas,
+  source:(e.act263?'مضاعف نشاط «'+e.act+'» من نظراء بالنشاط الحقيقي من الـ263 شركة (مش تصنيف النشرة)':'مضاعف نشاط «'+e.act+'»'+(e.n>=2?' من '+e.n+' نظراء':'')+(e.ex?' بعد استبعاد '+e.ex:''))+' — مكررات النشرة 56097 (بيانات 24/11/2026، إصدار 25/11/2026)',
   date:'2026-11-24',sensitivity:null,definition:'مضاعف النشاط من نظرائه فقط، والشركة مستبعدة من نظرائها'};
 }
 function sectorPEInfo(sec){
@@ -7656,9 +7665,9 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* قرار المجلس 2/1/2027: مضاعف النشاط وP/E السهم في النشرة ظاهرين جانب بعض لكل سهم، وبلا لفظ «استرشادي». */
  const _peI=v.peInfo||{};
  const _peLine=(isN(_peI.value))?('<div class="mut" style="font-size:11.5px;margin-top:3px">'+L(
-    (_peI.members>=2
-      ? ('مضاعف النشاط '+fmt(_peI.value,2)+'× ('+(_peI.members>=3?'وسيط '+_peI.members+' نظراء':'متوسط نظرأين')+')')
-      : ('مضاعف القطاع (مختلط) — بلا نظراء كافيين'))
+    ((_peI.members>=2)
+      ? ('مضاعف النشاط '+fmt(_peI.value,2)+'× ('+_peI.meas+')')
+      : ('مضاعف القطاع '+fmt(_peI.value,2)+'× — '+_peI.meas))
     +(isN(_peI.mktPE)?(' · P/E السهم في النشرة '+fmt(_peI.mktPE,2)+'×'):''))+'</div>'):'';
  const _wLine=(isN(v.fvWeightW)&&v.fvWeightW>0&&isN(v.fvBlendVal))
   ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L('مزج تحوّطي — داخلي '+fmt(v.AH)+' · خارجي '+fmt(v.fvExtAvg)+' · وزن '+fmt(v.fvWeightW*100,0)+'٪ · الناتج '+fmt(v.fvBlendVal))+'</div>'):'';
