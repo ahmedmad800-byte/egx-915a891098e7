@@ -3182,7 +3182,11 @@ const DOC_TTM={ORAS:{sum:279.5,ccy:'USD',from:'2025-10-01',to:'2026-09-30',
    مش محيط الأرباح — فمفيش «أرباح ما قبل الدمج». الرقم: 9M-2026 المطبوع لمساهمي الأم 1,439.383998 + Q4-2025 520.39
    = 1,959.77 مليون. مجموع الصفوف 1,943.10، والفرق 16.67 مليون جاي من إعادة توزيع حصة الأقلية في المطبوع المجمّع.
    mode:'replace' معناها الرقم الموثّق هو البسط، مش cross-check (زي DOC_TTM لأوراسكوم). */
-const TTM_DOC={POUL:{sum:1959.77,mode:'replace',ccy:'EGP',from:'2025-10-01',to:'2026-09-30',
+/* EFIH: صافي ربح TTM للمساهمين الأم مطبوع = FY-2025 2,405,402,468 − 9M-2025 1,829,733,731 = 575,668,737 لـQ4
+   + 9M-2026 2,593,375,260 = 3,169,043,997. مجموع صفوفنا 3,169.05 (فرق 0.006 من التقريب) — المطبوع يحكم. */
+const TTM_DOC={EFIH:{sum:3169.043997,mode:'replace',ccy:'EGP',from:'2025-10-01',to:'2026-09-30',
+  src:'مطبوع: Q4-2025 575.668737 (FY-2025 2,405.402468 − 9M-2025 1,829.733731) + 9M-2026 2,593.375260 = 3,169.043997'},
+ POUL:{sum:1959.77,mode:'replace',ccy:'EGP',from:'2025-10-01',to:'2026-09-30',
   src:'9M-2026 المطبوع لمساهمي الأم 1,439.383998 + Q4-2025 520.39 = 1,959.77 مليون — مطبوع مجمّع، مش مجموع صفوف'},
  AMIA:{sum:722.043074,mode:'replace',ccy:'EGP',from:'2025-10-01',to:'2026-09-30',
   src:'9M-2026 المطبوع لمساهمي الأم 631.418833 (قائمة الأرباح ص2) + Q4-2025 90.624241 (السنة 2025 المعلنة 353.99 − 9M-2025 المطبوع 263.365759) = 722.04 مليون. مجموع صفوفنا 808.53 والفرق 86.49 — المطبوع يحكم ومفيش توزيع للفرق على الأرباع'}};
@@ -3446,7 +3450,10 @@ function nrTol(printed){return Math.max(NR_TOL.abs,Math.abs(printed||0)*NR_TOL.p
 function nrWinStart(fromEnd){try{const d=new Date(String(fromEnd)+'T00:00:00Z');d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-2);return d.toISOString().slice(0,10)}catch(e){return String(fromEnd)}}
 function nrDed(tk,fromQ,to){try{
  const from=nrWinStart(fromQ);
- const D=((window.NONREC||{}).deductions||{}).items||[];
+ /* مسارين منفصلين: البنود غير المتكررة (items) والأعباء السنوية المتكررة المطبوعة (recurring_items).
+    الاتنين بيتخصموا من البسط، بس التاني مش بند غير متكرر ومش داخل في فحص البنود. */
+ const DD=(window.NONREC||{}).deductions||{};
+ const D=(DD.items||[]).concat(DD.recurring_items||[]);
  let s=0;const items=[];let ccy=null;const skipped=[];
  D.forEach(x=>{if(!x||x.ticker!==tk)return;
   if(x.apply!=='deduct'&&x.apply!=='comparison_only')return;
