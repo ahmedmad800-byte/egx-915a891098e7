@@ -4532,7 +4532,7 @@
     "reporting_framework": "unknown",
     "reporting_currency": "unknown",
     "eps_unit": "unknown",
-    "eps_numerator_net": 116.85,
+    "eps_numerator_net": 90.62443,
     "eps_numerator_basis": "printed",
     "eps_numerator_rule": "PDF5 note 26: all four EPS columns reproduce from net on 510,570,561",
     "count_treasury_basis": "unknown",
@@ -4541,7 +4541,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "CORRECTED 1/1/2027: كان 116.85 (مشتق من مجموع أرباعنا 2025 الناقص) — بقى المطبوع. القوائم المجمعة للسنة المنتهية 31/12/2025 (amic-eg.com، ص6): صافي أرباح العمليات المستمرة 406,641,437 · للمساهمين الأم 353,990,189 · حقوق غير مسيطرة 52,651,248 · نصيب السهم 0.52. ٩ أشهر 2025: 271,676,992 · للمساهمين 263,365,759 · 0.39. الربع الرابع = 353,990,189 − 263,365,759 = 90,624,430 (مطبوع صريحًا كذلك: إجمالي 134,964,445 · غير مسيطرة 44,340,015 · نصيب السهم 0.13). ملاحظة: صفوف 2025 عندنا (31.33 + 153.98 + 51.82 = 237.13) أقل من المطبوع 9M 263,365,759 بـ26.24 — التقسيم الربعي 2025 ناقص في ربع مش مطبوع ليه رقم منفصل، ومش جوه نافذة الـTTM.",
     "revenue_cumulative_to": 2439.04,
     "revenue_cumulative_before": 1741.88,
     "depreciation_m": -2.49,
@@ -4562,12 +4562,12 @@
       "source": "canonical"
      },
      "net_income": {
-      "value": 116.85,
-      "source": "canonical"
+      "value": 90.62443,
+      "source": "disclosure"
      },
      "eps": {
-      "value": 0.17,
-      "source": "canonical"
+      "value": 0.13,
+      "source": "disclosure"
      }
     }
    },
@@ -4718,7 +4718,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": "h1_broader_than_9m",
-    "row_note": "printed consolidated 3-month column, AMIA 9M-2026 FS p.5 (foudalens 2026-11-26_298642_1.pdf): revenue 55,522,333 / gross 21,013,328 / operating 9,700,147 / PBT 37,398,668 / net 405,911,844, of which 21,588,053 from CONTINUING operations and 384,323,291 from DISCONTINUED operations (94.7%) - the discontinued part is tagged non_recurring. Mubasher's column was unverified (no disclosure link) and contradicted the official consolidated 9M net 664,313,829 by 26.73. Mubasher's AMIA revenue row is a computed aggregate 5.5x the printed figure and is not used anywhere. SCOPE CHANGE - the 2026 cumulatives are not comparable across rows and must not be summed. Printed H1-2026 (foudalens.com/disclosures/AMIA.CA/financial_statement/2026-08-13_292927_1.pdf page 5): revenue from activity 1,235,851,000 for the six months to 30-6-2026, which equals the feed's Q1 782.33 + Q2 453.52 exactly; the same statement prints 540,795,402 for the three months to 30-6-2026, so the feed's Q1/Q2 split differs from the printed split even though the six-month total agrees. Printed 9M-2026 (2026-11-26_298642_1.pdf page 5): 381,959,082 for nine months, LOWER than its own six months, with profit from continuing operations 213,226,742 and from discontinued operations 451,087,087 on separate lines. The nine-month figure is therefore on a narrower scope than the half-year figure. Do not sum the 2026 rows into a cumulative, and do not compare a 2026 cumulative with 2025.",
+    "row_note": "printed consolidated 3-month column, AMIA 9M-2026 FS p.5 (foudalens 2026-11-26_298642_1.pdf): revenue 55,522,333 / gross 21,013,328 / operating 9,700,147 / PBT 37,398,668 / net 405,911,844, of which 21,588,053 from CONTINUING operations and 384,323,291 from DISCONTINUED operations (94.7%) - the discontinued part is tagged non_recurring. Mubasher's column was unverified (no disclosure link) and contradicted the official consolidated 9M net 664,313,829 by 26.73. Mubasher's AMIA revenue row is a computed aggregate 5.5x the printed figure and is not used anywhere. SCOPE CHANGE - the 2026 cumulatives are not comparable across rows and must not be summed. Printed H1-2026 (foudalens.com/disclosures/AMIA.CA/financial_statement/2026-08-13_292927_1.pdf page 5): revenue from activity 1,235,851,000 for the six months to 30-6-2026, which equals the feed's Q1 782.33 + Q2 453.52 exactly; the same statement prints 540,795,402 for the three months to 30-6-2026, so the feed's Q1/Q2 split differs from the printed split even though the six-month total agrees. Printed 9M-2026 (2026-11-26_298642_1.pdf page 5): 381,959,082 for nine months, LOWER than its own six months, with profit from continuing operations 213,226,742 and from discontinued operations 451,087,087 on separate lines. The nine-month figure is therefore on a narrower scope than the half-year figure. Do not sum the 2026 rows into a cumulative, and do not compare a 2026 cumulative with 2025. | 1/1/2027: صفوف 2026 عندنا (205.36 + 80.41 + 405.91 = 691.68) أعلى من المطبوع 9M منسوب 631,418,833 بـ60.26 — مش بتتجمع، البسط من المطبوع المجمّع (TTM_DOC replace).",
     "revenue_cumulative_to": 381.96,
     "revenue_cumulative_before": 326.44,
     "depreciation_m": 2.54,
