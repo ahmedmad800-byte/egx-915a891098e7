@@ -8416,6 +8416,59 @@ function fin2MetricCard(tk,m,per){
 const FIN2_DIV26={OLFI:[1.75,'2026-03-18'],AMIA:[0.10,'2026-04-07'],ARCC:[9.59,'2026-12-20'],FAIT:[1.906848,'2026-04-09'],SAUD:[1.10,'2026-04-09'],AMOC:[0.40,'2026-04-19'],MCQE:[10,'2026-04-22'],ISPH:[0.260004,'2026-10-11'],POUL:[2.23,'2026-11-15'],ETEL:[1.50,'2026-04-27'],MFPC:[3.9386,'2026-05-03'],EFID:[0.863918,'2026-05-11'],JUFO:[0.40,'2026-05-11'],ORWE:[1.50,'2026-05-17'],TMGH:[0.30,'2026-05-18'],RMDA:[0.03,'2026-06-01'],SWDY:[1.85,'2026-06-01'],EFIH:[0.232652,'2026-12-27'],MILS:[2.25,'2026-11-02'],EGAL:[16,'2026-11-16'],CPCI:[22,'2026-11-17'],MPCI:[17.50,'2026-11-25'],CIRA:[0.5354,'2026-12-21'],VLMRA:[2.37,'2026-04-26']};
 /* سنوات توزيع نقدي متتالية فعلية حتى آخر توزيع (سنة الاستحقاق/الصرف)، من تاريخ أطول من أعمدة الرسم الخمسة؛ + = السلسلة تمتد قبل أول سنة موثقة */
 const FIN2_CONSEC={ADIB:[0],AMIA:[3],AMOC:[6],ARCC:[4],BONY:[0],CIRA:[6,1],CLHO:[0],CPCI:[8,1],EFID:[11],EFIH:[5],EGAL:[5],ETEL:[15,1],FAIT:[5],ISPH:[2],JUFO:[5],LCSW:[0],MCQE:[6,1],MFPC:[10,1],MILS:[4],MPCI:[4],MTIE:[0],OLFI:[8],ORAS:[0],ORWE:[16,1],PHDC:[0],POUL:[1],RACC:[0],RMDA:[3],SAUD:[2],SWDY:[4],TMGH:[13],VLMRA:[5]};
+function fyWin(tk){
+ try{
+  const o=(window.QALL||{})[tk]||{};const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&p.row_usable!==false);
+  ps.sort((a,b)=>a.period_end<b.period_end?-1:1);
+  const m=(typeof fin2FYE==='function')?fin2FYE(tk):12;
+  const by={};ps.forEach(p=>{const e=p.period_end,y=+e.slice(0,4),mo=+e.slice(5,7),f=y+(mo<=m?0:1);(by[f]=by[f]||[]).push(p)});
+  const full={};
+  Object.keys(by).forEach(f=>{const a=by[f].slice().sort((x,y)=>x.period_end<y.period_end?-1:1);
+   if(a.length!==4)return;let ok=true;
+   for(let i=1;i<4;i++){const p0=new Date(a[i-1].period_end),p1=new Date(a[i].period_end);if(Math.round((p1-p0)/2629800000)!==3)ok=false}
+   if(+a[3].period_end.slice(5,7)!==m)ok=false;
+   if(ok)full[f]=a;});
+  const yrs=Object.keys(full).map(Number).sort((a,b)=>a-b).filter(y=>full[y][3].period_end<='2026-09-30');
+  const last5=yrs.slice(-5);
+  return {ok:last5.length===5,yrs:last5,full:full,all:by,latestYear:Object.keys(by).map(Number).sort((a,b)=>b-a)[0],m:m};
+ }catch(e){return {ok:false,err:e.message}}
+}
+const V=(p,k)=>{const v=(p&&p.key_items||{})[k];return (v&&typeof v==='object')?(v.value):null};
+function marginsBlock(tk){
+ const F=window.FUND&&window.FUND.s&&window.FUND.s[tk];if(!F)return '';
+ const bank=(F.kind=='bank')&&!NOT_BANK[tk];
+ const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
+ const ttl='<b style="font-size:12px">'+L('ثبات الهوامش والأرباح — خمس سنوات مالية')+'</b>';
+ const bad=w=>head+ttl+'<div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+w)+'</div></div>';
+ const w=fyWin(tk);
+ if(!w||w.ok===false&&w.err)return bad('مفيش بيانات أرباع كافية');
+ if(!w.ok){
+   const have=Object.keys(w.full||{}).map(Number).sort((x,y)=>x-y);
+   return bad('سنين مالية كاملة متاحة: '+String(have.length)+' من خمس ('+(have.join(' · ')||'مفيش')+') — المؤشر محتاج خمس سنوات كاملة بأرباع متجاورة');
+ }
+ const YRS=w.yrs;
+ const per=(k)=>{const out=[];for(const y of YRS){const a=w.full[y];let s=0;for(const p of a){const v=V(p,k);if(v==null)return null;s+=v}out.push(s)}return out};
+ const rev=per('revenue'),ni=per('net_income'),gp=per('gross_profit'),op=per('operating_profit');
+ if(!rev)return bad('الإيراد مش مطبوع في كل أرباع الخمس سنوات');
+ const pct=(arr)=>{if(!arr)return null;return arr.map((v,i)=>rev[i]>0?v/rev[i]*100:null)};
+ const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2)+'</bdi>';
+ const p1=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,1)+'٪</bdi>';
+ const line=(label,arr)=>{if(!arr)return '<div class="mut" style="font-size:12px;line-height:1.75">'+L(label+' — مش مطبوع في كل سنوات النافذة')+'</div>';
+   const valid=arr.every(x=>x!=null);if(!valid)return '<div class="mut" style="font-size:12px;line-height:1.75">'+L(label+' — إيراد سنة ≤ صفر')+'</div>';
+   const avg=arr.reduce((a,b)=>a+b,0)/arr.length,mx=Math.max(...arr),mn=Math.min(...arr);
+   const ys=YRS.map((y,i)=>String(y)+': '+fmt(arr[i],1)+'٪').join(' · ');
+   return '<div class="mut" style="font-size:12px;line-height:1.75"><b>'+L(label)+'</b> — '+L('متوسط ')+p1(avg)+L(' · المدى ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(mx-mn,1)+'</bdi>'+L(' نقطة')+'<br><span style="font-size:11px">'+L(ys)+'</span></div>'};
+ let s2=head+'<div style="font-size:12px;margin-bottom:2px">'+ttl+(bank?' <span class="mut">'+L('(بنك)')+'</span>':'')+'</div>';
+ s2+=line('الهامش المجمل',pct(gp));
+ s2+=line('الهامش التشغيلي',pct(op));
+ s2+=line('الهامش الصافي',pct(ni));
+ const dec=[];for(let i=1;i<ni.length;i++){if(ni[i-1]>0&&ni[i]<ni[i-1])dec.push((ni[i]/ni[i-1]-1)*100)}
+ const worst=dec.length?Math.min(...dec):null;
+ s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('سنوات هبوط صافي الربح: ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+String(dec.length)+'</bdi>'+L(' من ٤')+(worst!=null?L(' · أكبر هبوط سنوي ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(worst,1)+'٪</bdi>':L(' · مفيش هبوط'))+'</div>';
+ s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('الإيراد مليون: ')+L(YRS.map((y,i)=>String(y)+': '+fmt(rev[i],0)).join(' · '))+'<br>'+L('صافي الربح مليون: ')+L(YRS.map((y,i)=>String(y)+': '+fmt(ni[i],0)).join(' · '))+'</div>';
+ s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('سنوات مالية كاملة ('+String(YRS[0])+'–'+String(YRS[YRS.length-1])+') من أرباع مطبوعة متجاورة · نصيب الأغلبية')+'</div>';
+ return s2+'</div>';
+}
 function fin2Tab(tk,fx){
  const s=ST[tk],per=window.__FIN2.per,pr=px(tk),mc=mcapOf(tk);
  const M=fin2Metrics(tk),all=M.sectorItems.concat(M.common);
@@ -8478,7 +8531,7 @@ function fin2Tab(tk,fx){
   <b style="font-size:20px"><span class="num">${isN(val)?L(fmt(val,1)+'×'):'نقص بيانات'}</span></b>
   <div class="val-bar">${isN(val)?`<i style="width:${(val/mx*100).toFixed(1)}%;background:var(--${col})"></i>`:''}${isN(secVal)?`<span class="sec-line" style="inset-inline-start:${(secVal/mx*100).toFixed(1)}%"></span>`:''}</div>
   <div class="mut" style="font-size:12px">متوسط القطاع: <span class="num">${isN(secVal)?L(fmt(secVal,1)+'×'):'نقص بيانات'}</span></div></div>`};
- const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div></div>`;
+ const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div>${marginsBlock(tk)}</div>`;
  /* د) البنود */
  const metrics=`<div class="sector-banner">${L(M.banner)}</div>`
   +M.sectorItems.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
