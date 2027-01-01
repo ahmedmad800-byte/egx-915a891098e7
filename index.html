@@ -6762,7 +6762,7 @@ function zoneInfo(tk){try{const x=getRC()[tk];if(!x)return null;const b=x.band||
  return {side:'in',pct:0,lo:lo,hi:hi,D:D}}catch(e){return null}}
 function zoneLine(tk){const z=zoneInfo(tk);if(!z)return '';
  if(z.side==='in')return 'السعر داخل منطقة الدخول الآن';
- return 'السعر '+(z.side==='above'?'فوق':'تحت')+' منطقة الدخول بـ '+fmt(z.pct,2)+'% — المنطقة '+fmtP(z.lo)+'–'+fmtP(z.hi)+'، المنطقة عامل توقيت وحجم، لا بوابة انتظار'}
+ return 'السعر '+(z.side==='above'?'فوق':'تحت')+' منطقة الدخول بـ '+fmt(z.pct,2)+'% — المنطقة '+'⁦'+fmtP(z.lo)+'–'+fmtP(z.hi)+'⁩'+'، المنطقة عامل توقيت وحجم، لا بوابة انتظار'}
 function _st(x){return x?'met':null}
 function evNear30(tk){const now=TODAY.getTime();return (EXTEV||[]).some(e=>{if(e[0]!==tk||!e[2]||!e[9]||!e[9].type)return false;const dd=(pd(e[2])-now)/864e5;return dd<=0&&dd>=-30&&['merger','capital_increase'].includes(e[9].type)})}
 function priorRun(tk){const h=(S.hist[tk]||[]).filter(z=>z.c>0),n=h.length;if(n<30)return null;
@@ -7361,11 +7361,11 @@ function fairCard3(tk){const x=getRC()[tk]||{},v=x.val||{},fx=x.fin||{};
    +' · فترة EPS '+(eps.from&&eps.to?(eps.from+' إلى '+eps.to):'غير موثقة')+(tk==='POUL'?(' · مجموع الأرباع كما أُعلنت؛ قوائم 9 أشهر أعادت توزيع حصة الأقلية (فرق 16.67 مليون)'):'')+' · عدد الأسهم '+(isN(eps.shares)?fmt(eps.shares,3)+' مليون':'غير موثق')
    +' · مضاعف القطاع '+(isN(pi.value)?fmt(pi.value,2)+'×':'غير متاح')+(pi.meas?(' · '+pi.meas):'')+' · '+pi.source+' · '+pi.date
    +' · تعريف المضاعف: '+pi.definition);
- const refs=(v.refs||[]).length?('مراجع غير مؤهلة: '+v.refs.map(z=>fmtP(z)).join(' · ')+' · نطاق المراجع '+(v.refRange?fmtP(v.refRange[0])+'–'+fmtP(v.refRange[1]):'غير متاح')+' · لا حكم اتساق ولا وصف شاذ')
+ const refs=(v.refs||[]).length?('مراجع غير مؤهلة: '+v.refs.map(z=>fmtP(z)).join(' · ')+' · نطاق المراجع '+(v.refRange?'⁦'+fmtP(v.refRange[0])+'–'+fmtP(v.refRange[1])+'⁩':'غير متاح')+' · لا حكم اتساق ولا وصف شاذ')
   :'مراجع غير مؤهلة: لا يوجد';
  const analyst=(v.analyst||[]).length?('أهداف محللين (عمود منفصل): '+v.analyst.map(a=>fmtP(a.value)+' — '+a.source+' · '+(a.date||'بلا تاريخ موثق')+' · '+a.basis).join(' | '))
   :'أهداف محللين: لا هدف موثق منفصل';
- const rangeTxt=v.showRange&&v.refRange?('نطاق معروض: '+fmtP(v.refRange[0])+'–'+fmtP(v.refRange[1])+' (تشتت '+(am==null?'غير محسوب':fmt(am*100,1)+'%')+')'):'';
+ const rangeTxt=v.showRange&&v.refRange?('نطاق معروض: '+'⁦'+fmtP(v.refRange[0])+'–'+fmtP(v.refRange[1])+'⁩'+' (تشتت '+(am==null?'غير محسوب':fmt(am*100,1)+'%')+')'):'';
  return `<div class="card" style="margin-top:10px"><div class="h"><span>القيمة العادلة</span><span class="chip" style="background:${isN(fx.comp)&&fx.comp>=80?'var(--g)':isN(fx.comp)&&fx.comp>=60?'var(--am)':'var(--r)'};color:#fff;font-size:12px">${L('اكتمال القوائم '+(isN(fx.comp)?fmt(fx.comp,0)+'%':'—'))}</span>${fvRelBadge(tk)}${infoBtn('fvAcc_'+tk,'اكتمال القوائم نسبة أوزان البنود المتاحة، وليس دقة تنبؤ بالقيمة العادلة.','اكتمال القوائم')}</div>
   <div style="font-size:12px;font-weight:700">${L(v.fvLabel||(isN(v.displayValue)?'':'لا قيمة معتمدة'))}</div>
   <div style="font-size:20px;font-weight:700;line-height:1.2">${isN(v.displayValue)?L(fmtP(v.displayValue)):'—'}</div>
@@ -7643,7 +7643,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
     سطر منتصف من غير نطاق). ومرجع واحد مايتسمّاش «تشتت 0.0٪» — يتكتب «مرجع واحد». */
  const _singleRef=isN(_refLo)&&isN(_refHi)&&Math.abs(_refHi-_refLo)<1e-9;
  const _rangeLine=(isN(_refLo)&&isN(_refHi))
-  ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L(_singleRef?('مرجع واحد: '+fmt(_refLo)):('نطاق المراجع: '+fmt(_refLo)+'–'+fmt(_refHi)+(_refSpread!=null?(' · تشتت المصادر '+fmt(_refSpread*100,1)+'%'):'')))+'</div>'):'';
+  ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L(_singleRef?('مرجع واحد: '+fmt(_refLo)):('نطاق المراجع: '+'⁦'+fmt(_refLo)+'–'+fmt(_refHi)+'⁩'+(_refSpread!=null?(' · تشتت المصادر '+fmt(_refSpread*100,1)+'%'):'')))+'</div>'):'';
  /* قرار المجلس 1/1/2027: MPCI — المصدر بيحسب زيادة رأس مال مش منفّذة، فمقارنة قيمتنا بيه غير متكافئة.
     مفيش نسبة فرق على الشاشة؛ السطر بيقول إنها محتاجة تسوية، والنطاق المنشور يفضل معروض كمرجع. */
  const _cmpNote=(typeof CMPNOTE!=='undefined')?CMPNOTE[tk]:null;
@@ -7684,7 +7684,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _wLine=(isN(v.fvWeightW)&&v.fvWeightW>0&&isN(v.fvBlendVal))
   ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L('مزج تحوّطي — داخلي '+fmt(v.AH)+' · خارجي '+fmt(v.fvExtAvg)+' · وزن '+fmt(v.fvWeightW*100,0)+'٪ · الناتج '+fmt(v.fvBlendVal))+'</div>'):'';
  /* 2/1/2027: سطر هدف المحلل بيوضح المتوسط وعدد المحللين والمدى والتاريخ، والعبارة الأخيرة مرة واحدة بس. */
- const _anLine=(v.analyst||[]).length?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:5px">'+L('هدف محلل: ')+(v.analyst||[]).map(a=>L(a.source)+' '+L(fmt(a.value))+(isN(a.lo)&&isN(a.hi)?(' · '+L('المدى '+fmtP(a.lo)+'–'+fmtP(a.hi))):'')+(a.date?(' · '+L(a.date)):(' · '+L('التاريخ غير موثق')))).join(' · ')+' — '+L('مش داخل الحساب ولا في التباعد')+'</div>'):'';
+ const _anLine=(v.analyst||[]).length?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:5px">'+L('هدف محلل: ')+(v.analyst||[]).map(a=>L(a.source)+' '+L(fmt(a.value))+(isN(a.lo)&&isN(a.hi)?(' · '+L('المدى '+'⁦'+fmtP(a.lo)+'–'+fmtP(a.hi)+'⁩')):'')+(a.date?(' · '+L(a.date)):(' · '+L('التاريخ غير موثق')))).join(' · ')+' — '+L('مش داخل الحساب ولا في التباعد')+'</div>'):'';
  return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_peLine}${_rangeLine}${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}${_wLine}${_gapLine}${_cmpNote?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px;color:var(--am)">'+L(_cmpNote)+'</div>'):''}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
@@ -8558,7 +8558,7 @@ function valComp(tk){const rc=getRC()[tk],v=rc&&rc.val;if(!v)return '';const rr=
  if(!isN(v.approved)&&!isN(v.internal))rr.push(['الحالة','<b>'+L(v.fvState||'غير مكتملة')+'</b> <span class="mut">تحذير فقط؛ لا يمنع الشراء وحده</span>']);
  (v.refs||[]).forEach((z,i)=>rr.push(['مرجع غير مؤهل '+(i+1),'<b>'+L(fmt(z))+'</b> <span class="mut">لا يدخل التجميع</span>']));
  (v.analyst||[]).forEach(a=>rr.push(['هدف محلل — عمود منفصل','<b>'+L(fmt(a.value))+'</b> <span class="mut">'+L(a.source)+'</span>']));
- if(v.refRange)rr.push(['نطاق المراجع','<b>'+L(fmt(v.refRange[0])+'–'+fmt(v.refRange[1]))+'</b>']);
+ if(v.refRange)rr.push(['نطاق المراجع','<b>'+L('⁦'+fmt(v.refRange[0])+'–'+fmt(v.refRange[1])+'⁩')+'</b>']);
  if(isN(v.AM))rr.push(['تباعد معروض','<b>'+fmt(v.AM*100,0)+'%</b>'+(v.AN?' <span class="r">القيم العادلة متباعدة وغير موثوقة — تحذير فقط</span>':'')]);
  rr.push(['تنبيه','<span class="mut">'+L(FV131.honesty)+'</span>']);
  return '<div class="card"><div class="h">مكونات القيمة العادلة</div>'+rr.map(x=>'<div class="row"><div class="grow">'+x[0]+'</div><div style="text-align:left;max-width:62%">'+x[1]+'</div></div>').join('')+'</div>'}
