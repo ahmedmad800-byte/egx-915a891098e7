@@ -1458,9 +1458,10 @@ const PE32={
  /* POUL: 3 نظراء دواجن كلهم خارج نطاق المضاعف — مش «بلا نظراء»، والقيمة على مضاعف الأغذية المختلط زي ما هي. */
  POUL:{v:17.0,act:'أغذية (مختلط)',n:0,ex:null,pe:4.25,out:'٣ نظراء دواجن، كلهم خارج نطاق المضاعف (38.57 · 1,403.78 · بلا ربح)'},
  /* نظير واحد صالح لكل واحد — اسمه ورقمه على الشاشة، والقيمة على مضاعف القطاع زي ما هي. */
- CLHO:{v:21.69,act:'رعاية صحية (مختلط)',n:1,ex:null,pe:21.69,ref:'النزهة 25.85×',act263:1},
- LCSW:{v:9.09,act:'مواد بناء (مختلط)',n:1,ex:null,pe:3.6,ref:'ريماس 28.99×',act263:1},
- EFIH:{v:8.99,act:'اتصالات (مختلط)',n:1,ex:null,pe:35.69,ref:'فوري 19.16×',act263:1},
+ CLHO:{v:21.69,act:'رعاية صحية (مختلط)',n:1,ex:null,pe:21.69,ref:'النزهة 25.85×',mixSector:'رعاية صحية',act263:1},
+ LCSW:{v:9.09,act:'مواد بناء (مختلط)',n:1,ex:null,pe:3.6,ref:'ريماس 28.99×',mixSector:'مواد بناء وخزف',act263:1},
+ /* قرار ميوس 2/1/2027: EFIH وصف النشاط «فينتك/مدفوعات»، والمضاعف يفضل مضاعف قطاع النشرة (اتصالات وتقنية 8.99×) — والمجموعة «خدمات مالية غير مصرفية» مرفوضة. */
+ EFIH:{v:8.99,act:'فينتك/مدفوعات',actName:'فينتك/مدفوعات',n:1,ex:null,pe:35.69,ref:'فوري 19.16×',mixSector:'اتصالات وتقنية',act263:1},
  /* بلا نظير نشاط حقيقي — مفيش نظراء ميكانيكيين (مرايديف/الحفر الوطني خدمات بترول مش تكرير). */
  AMOC:{v:7.8,act:'طاقة (مختلط)',n:0,ex:null,pe:10.19,noPeer:1},
  RACC:{v:8.99,act:'اتصالات (مختلط)',n:0,ex:null,pe:4.74,noPeer:1},
@@ -1471,9 +1472,11 @@ function peInfoOf(t,sec){const e=PE32[t];if(!e)return sectorPEInfo(sec);
  if(e.out)meas=e.out;
  else if(e.n>=3)meas='وسيط '+e.n+' نظراء';
  else if(e.n===2)meas='متوسط نظيرين';
- else if(e.ref)meas='بلا نظراء كافيين';
+ else if(e.ref)meas='نظير النشاط مرجع فقط';
  else meas='بلا نظير نشاط حقيقي';
- return {value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:(e.ref?'mixed1':null),mktPE:e.pe,activity:e.act,excluded:e.ex,meas:meas,
+ /* قرار ميوس 2/1/2027: للسهم اللي عنده نظير واحد، الأساس هو مضاعف القطاع المختلط والنظير مرجع للمراجعة بس — والسطر بيقول ده صراحة. */
+ const _mx=(e.ref&&!e.out)?(function(){const m=SECMED[e.mixSector||'']||null;return (e.actName?('نشاط الشركة: '+e.actName+' · '):'')+'الأساس: مضاعف القطاع المختلط'+(m?(' (وسيط '+m.n+((m.n>=3&&m.n<=10)?' أعضاء':' عضو')+' في قطاع '+m.s+' — نشرة 56097)'):'')+' · نظير النشاط '+e.ref+' مرجع للمراجعة، مش أساس المضاعف'})():null;
+ return {mixLine:_mx,value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:(e.ref?'mixed1':null),mktPE:e.pe,activity:e.act,excluded:e.ex,meas:meas,
   source:(e.act263?'مضاعف نشاط «'+e.act+'» من نظراء بالنشاط الحقيقي من الـ263 شركة (مش تصنيف النشرة)':'مضاعف نشاط «'+e.act+'»'+(e.n>=2?' من '+e.n+' نظراء':'')+(e.ex?' بعد استبعاد '+e.ex:''))+' — مكررات النشرة 56097 (بيانات 24/11/2026، إصدار 25/11/2026)',
   date:'2026-11-24',sensitivity:null,definition:'مضاعف النشاط من نظرائه فقط، والشركة مستبعدة من نظرائها'};
 }
@@ -7546,6 +7549,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
      return 'القيمة العادلة = ربحية السهم '+(isN(v.E)?fmt(v.E,3):'غير متاحة')+' × مضاعف النشاط '+(isN(v.pe)?fmt(v.pe,2)+'×':'غير متاح')+(_p.meas?(' ('+_p.meas+')'):'')
        +' × معامل النمو AG '+fmt(v.AG,3)+' × تعديل النشاط AX '+fmt(v.AX,3)+' = '+fmtP(v.displayValue);
    }catch(e){return 'القيمة العادلة: غير متاحة'}})(),
+   (function(){const _q=v.peInfo||{};return _q.mixLine||null})(),
    (function(){const _e=v.epsObj||{};return 'عدد الأسهم '+(isN(_e.shares)?fmt(_e.shares,3)+' مليون':'غير موثق')+' · فترة EPS '+((_e.from&&_e.to)?(_e.from+' إلى '+_e.to):'غير موثقة')})(),
    (_fp!=null?('السعر '+( _fp>=0?'أعلى من':'أقل من')+' القيمة المعروضة ('+fmtP(fv)+') بـ '+fmt(Math.abs(_fp),1)+'٪'):null),
    (isN(_ourGap)?('قيمتنا '+fmt(fv)+' '+(_ourGap>=0?'أعلى':'أقل')+' بـ'+fmt(Math.abs(_ourGap),1)+'٪ من منتصف القيم الخارجية ('+fmt(_midAll)+')'):null),
