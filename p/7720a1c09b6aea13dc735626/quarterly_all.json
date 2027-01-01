@@ -51181,7 +51181,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "verified",
     "period_basis": null,
     "period_source": null,
     "figure_source": "feed",
@@ -51191,7 +51191,7 @@
     "reporting_framework": "unknown",
     "reporting_currency": "unknown",
     "eps_unit": "unknown",
-    "eps_numerator_net": 106.8,
+    "eps_numerator_net": 61.5,
     "eps_numerator_basis": "printed",
     "eps_numerator_rule": "EPS reproduces from attributable net (Q3 row defect tracked separately)",
     "count_treasury_basis": "unknown",
@@ -51200,7 +51200,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "Q4-2025 صافي منسوب 61.5 مليون دولار من بيان FY-2025 (194.8 − 9M-2025 133.3). كان 106.8 من المزوّد واتصلح 1/1/2027.",
     "revenue_cumulative_to": 5049.8,
     "revenue_cumulative_before": 3428.3,
     "depreciation_m": -7.4,
@@ -51221,12 +51221,13 @@
       "source": "canonical"
      },
      "net_income": {
-      "value": 106.8,
+      "value": 61.5,
       "source": "canonical"
      },
      "eps": {
-      "value": 0.98,
-      "source": "canonical"
+      "value": null,
+      "source": "canonical",
+      "note": "خلية EPS من المزوّد (0.98) مش متسقة مع الصافي المطبوع 61.5 — مش مستخدمة"
      }
     }
    },
@@ -51358,7 +51359,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "verified",
     "period_basis": null,
     "period_source": null,
     "figure_source": "feed",
@@ -51368,7 +51369,7 @@
     "reporting_framework": "unknown",
     "reporting_currency": "unknown",
     "eps_unit": "unknown",
-    "eps_numerator_net": 62.4,
+    "eps_numerator_net": 102.7,
     "eps_numerator_basis": "printed",
     "eps_numerator_rule": "EPS reproduces from attributable net (Q3 row defect tracked separately)",
     "count_treasury_basis": "unknown",
@@ -51377,7 +51378,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "Q3-2026 صافي منسوب 102.7 مليون دولار من قوائم 9 أشهر 30/9/2026 (عمود الـ3 شهور). كان 62.4 من المزوّد واتصلح 1/1/2027.",
     "revenue_cumulative_to": 4782.2,
     "revenue_cumulative_before": 2978.0,
     "depreciation_m": -18.9,
@@ -51398,7 +51399,7 @@
       "source": "canonical"
      },
      "net_income": {
-      "value": 62.4,
+      "value": 102.7,
       "source": "canonical"
      },
      "eps": {

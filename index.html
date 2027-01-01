@@ -3169,6 +3169,13 @@ function sharesFromRow129(tk,w){const out=[],bad=[];
  if(off.length)return {ok:false,odd:off,med:med};
  const mean=out.reduce((a,x)=>a+x.v,0)/out.length;
  return {ok:true,count:Math.round(mean*10000)/10000,parts:out};}
+/* قرار 1/1/2027: أوراسكوم — ربح الـTTM مطبوع ومتحقق من مستندين، مش مجموع صفوف:
+   Q4-2025 = 61.5 (FY2025 194.8 − 9M2025 133.3) + 9M-2026 = 218.0 (صافي منسوب بعد الأقلية 16.7) = 279.5 مليون دولار.
+   صفوف الأرباع اتصلحت على المطبوع 1/1/2027 (Q4-25 كان 106.8 → 61.5 · Q3-26 كان 62.4 → 102.7)، والجمع بقى 279.5.
+   الجدول ده cross-check: لو انحرف الجمع عن 279.5 بيظهر في docSum.diff — مش بيغيّر الرقم، بيقوله. */
+const DOC_TTM={ORAS:{sum:279.5,ccy:'USD',from:'2025-10-01',to:'2026-09-30',
+  src:'القوائم المجمعة المراجَعة 9 أشهر منتهية 30/9/2026 + بيان FY2025 — Q4-2025 61.5 + 9M-2026 218.0 = 279.5 مليون دولار (مطبوع ومتحقق من مستندين)',
+  rowsNote:'صفوف الأرباع الأربعة لأوراسكوم مش موثقة ومش داخلة الجمع'}};
 function epsCore(tk){try{
   const o=(window.QALL||{})[tk]||{};
   const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&p.row_usable!==false&&isN(((p.key_items||{}).net_income||{}).value)).sort((a,b)=>a.period_end<b.period_end?-1:1);
@@ -3189,7 +3196,9 @@ function epsCore(tk){try{
     if((bb==='printed'||bb==='derived')&&isN(vv))return {v:vv,b:bb};
     return {v:p.key_items.net_income.value,b:'unknown'}};
   const nums=w.map(numOf);
-  const numBasis=nums.some(x=>x.b==='unknown')?'unknown':(nums.some(x=>x.b==='derived')?'derived':'printed');
+  const _doc=(typeof DOC_TTM!=='undefined')?DOC_TTM[tk]:null;
+  const _nb=nums.some(x=>x.b==='unknown')?'unknown':(nums.some(x=>x.b==='derived')?'derived':'printed');
+  const numBasis=_nb;
   /* نطاق البسط: «منسوب للوالدة» ولا «إجمالي». الاتنين ممكن يطلعوا derived، فالعلم لوحده مش بيمسك الخلط.
      القاعدة: لو فيه أرباع نطاقها معروف وبيختلف، النافذة تتوقف — مفيش جمع لنطاقين. ولحد ما العمود يوصل،
      مفيش نطاق معروف ومفيش فحص (مش بنفترض نطاق). */
@@ -3247,7 +3256,7 @@ function epsCore(tk){try{
   let v=raw,fx=null;
   if(ccy!=='EGP'){const r=(window.FX||{})[ccy];if(!r||!isN(r.rate))return {na:true,sum:sum,from:from,to:to,ccy:ccy,ccyRead:ccyRead,why:'القوائم بـ'+ccy+' ومفيش سعر تحويل موثق'};
     v=Math.round(raw*r.rate*1000)/1000;fx={rate:r.rate,asof:r.asof,src:r.src}}
-  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,numBasis:numBasis,numScope:(scopes.length===1?scopes[0]:null),shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
+  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sum,numBasis:numBasis,docSum:_doc?{sum:_doc.sum,src:_doc.src,rowsNote:_doc.rowsNote,diff:Math.round((sum-_doc.sum)*100)/100}:null,numScope:(scopes.length===1?scopes[0]:null),shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
     from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
  }catch(e){return {na:true,why:'خطأ في الحساب'}}}
 /* نصيب السهم المطبوع: بعض البيانات تطبع نصيب السهم على وجه القائمة بينما عدد الأسهم المطبوع ناقص،
