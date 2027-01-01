@@ -1312,11 +1312,11 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
   'أخرى':{v:38.3,src:'مقال منسوب لبيانات EGX — التعليم؛ مطابقة تصنيف CIRA الرسمي غير مثبتة',date:'2026-08-22',sens:46.9,sensSrc:'جدول عكاظ بلا تعريف عينة',sensDate:'2026-11-03',mapOk:false},
   /* قرار أحمد 29/12/2026 (توصية المجلس، جولة أساس القيمة العادلة): المضاعف المحسوب بقى وسيط مضاعفات
      أعضاء القطاع الرسمي، كل مضاعف من صفحة سهمه على EGX Pulse بقراءة 17/12/2026. العضوية من نشرة البورصة
-     «Main Market Year to 24/11/2026 Statistics». الحساسية = وسيط مضاعف 110 شركة منشورة في نفس النشرة (12.71). */
-  'أسمنت':{v:6.2,src:'وسيط مضاعفات أعضاء قطاع الأسمنت الرسمي (ARCC · MCQE · MBSC · SCEM · SVCE) — EGX Pulse قراءة 17/12/2026',date:'2026-12-17',sens:12.71,sensSrc:'وسيط مضاعف 110 شركة منشورة — نشرة البورصة 24/11/2026',sensDate:'2026-11-24'},
-  'مواد بناء وخزف':{v:11.4,src:'وسيط مضاعفات أعضاء قطاع مواد البناء الرسمي (12 شركة، منهم ARCC · MCQE · MBSC · SCEM · SVCE · LCSW · ECAP · CERA · PRCL · RUBX · AMII · SUCE) — EGX Pulse قراءة 17/12/2026',date:'2026-12-17',sens:12.71,sensSrc:'وسيط مضاعف 110 شركة منشورة — نشرة البورصة 24/11/2026',sensDate:'2026-11-24'},
-  'تجارة وتوزيع':{v:15.8,src:'وسيط مضاعفات أعضاء قطاع التجارة والموزعين الرسمي (MTIE · GOUR · ICFC · IFAP · MFSC · SMFR · GMCI · HDST) — EGX Pulse قراءة 17/12/2026',date:'2026-12-17',sens:12.71,sensSrc:'وسيط مضاعف 110 شركة منشورة — نشرة البورصة 24/11/2026',sensDate:'2026-11-24'},
-  'خدمات أعمال':{v:9.6,src:'وسيط مضاعفات سلة «اتصالات وإعلام وتكنولوجيا» الرسمية (ETEL · FWRY · EFIH · OIH · RACC · MPRC · DGTZ · EGSA) — EGX Pulse قراءة 17/12/2026؛ القطاع في التطبيق اسمه «خدمات أعمال» وفيه RACC',date:'2026-12-17',sens:12.71,sensSrc:'وسيط مضاعف 110 شركة منشورة — نشرة البورصة 24/11/2026',sensDate:'2026-11-24'}
+     «Main Market Year to 24/11/2026 Statistics». الحساسية = وسيط السوق المحسوب من 81 شركة موجبة المضاعف في نفس النشرة (7.68). */
+  'أسمنت':{v:6.2,src:'وسيط مضاعفات أعضاء قطاع الأسمنت الرسمي (ARCC · MCQE · MBSC · SCEM · SVCE) — EGX Pulse قراءة 17/12/2026',date:'2026-12-17',sens:7.68,sensSrc:'وسيط السوق من 81 شركة — نشرة 24/11/2026',sensDate:'2026-11-24'},
+  'مواد بناء وخزف':{v:11.4,src:'وسيط مضاعفات أعضاء قطاع مواد البناء الرسمي (12 شركة، منهم ARCC · MCQE · MBSC · SCEM · SVCE · LCSW · ECAP · CERA · PRCL · RUBX · AMII · SUCE) — EGX Pulse قراءة 17/12/2026',date:'2026-12-17',sens:7.68,sensSrc:'وسيط السوق من 81 شركة — نشرة 24/11/2026',sensDate:'2026-11-24'},
+  'تجارة وتوزيع':{v:15.8,src:'وسيط مضاعفات أعضاء قطاع التجارة والموزعين الرسمي (MTIE · GOUR · ICFC · IFAP · MFSC · SMFR · GMCI · HDST) — EGX Pulse قراءة 17/12/2026',date:'2026-12-17',sens:7.68,sensSrc:'وسيط السوق من 81 شركة — نشرة 24/11/2026',sensDate:'2026-11-24'},
+  'خدمات أعمال':{v:9.6,src:'وسيط مضاعفات سلة «اتصالات وإعلام وتكنولوجيا» الرسمية (ETEL · FWRY · EFIH · OIH · RACC · MPRC · DGTZ · EGSA) — EGX Pulse قراءة 17/12/2026؛ القطاع في التطبيق اسمه «خدمات أعمال» وفيه RACC',date:'2026-12-17',sens:7.68,sensSrc:'وسيط السوق من 81 شركة — نشرة 24/11/2026',sensDate:'2026-11-24'}
  },
  /* قرار أحمد 29/12/2026: القيم الخارجية المؤهلة اللي اتوثقت (قيمة عادلة · جنيه · عمر ≤ 12 شهر ·
     عدد أسهم مذكور في التقرير ومعدّل على العدد الحالي). بتدخل كصوت واحد لكل بيت جنب صوت النموذج،
@@ -1334,17 +1334,18 @@ const FV131={honesty:'ده بيقلل التشتت المعروض، مش عدم 
  bankNotes:{ADIB:'حقوق الملكية المنسوبة الدقيقة ومتوسط ROE ثلاث سنوات والأرصدة الربعية غير مكتملة. تكلفة الملكية المستخدمة 28.72% = عائد سند 24.06% + بيتا 1.1012 × 4.23% (بيتا من tools/beta_from_weekly.py على 93 عائد أسبوعي، OLS على EGX30، بلا تعديل توزيعات)',
   SAUD:'متوسط ROE ثلاث سنوات والأرصدة الربعية وأثر مبادلة التوفيق على الأسهم والحقوق غير مكتملة. تكلفة الملكية المستخدمة 27.20% = 24.06% + بيتا 0.7431 × 4.23% (نفس المصدر)',
   FAIT:'نقص إفصاح جودة الأصول وحقوق الملكية المنسوبة ومتوسط ROE ثلاث سنوات والأرصدة الربعية وبيتا/تكلفة ملكية موثقة'}};
-function sectorPEInfo(sec){const po=(S.sectPEo||{})[sec];
+const SECMED={'بنوك':{v:5.24,n:13,s:'Banks'},'أغذية':{v:22.4,n:23,s:'Food, Beverages and Tobacco'},'أسمدة وكيماويات':{v:11.28,n:13,s:'Basic Resources'},'نسيج':{v:9.53,n:7,s:'Textile & Durables'},'عقارات':{v:13.66,n:26,s:'Real Estate'},'أسمنت':{v:11.2,n:9,s:'Building Materials'},'مواد بناء وخزف':{v:11.2,n:9,s:'Building Materials'},'اتصالات وتقنية':{v:8.99,n:7,s:'IT, Media & Communication Services'},'أدوية':{v:25.85,n:17,s:'Health Care & Pharmaceuticals'},'رعاية صحية':{v:25.85,n:17,s:'Health Care & Pharmaceuticals'},'معادن وألومنيوم':{v:11.28,n:13,s:'Basic Resources'},'هندسة وإنشاءات':{v:22.13,n:9,s:'Contracting & Construction Engineering'},'صناعات كهربائية وهندسية':{v:13.21,n:7,s:'Industrial Goods, Services and Automobiles'},'بترول وكيماويات':{v:5.41,n:3,s:'Energy & Support Services'},'أخرى':{v:34.84,n:5,s:'Education Services'},'خدمات مالية غير مصرفية':{v:13.34,n:31,s:'Non-bank financial services'},'تجارة وتوزيع':{v:15.93,n:6,s:'Trade & Distributors'},'خدمات أعمال':{v:8.99,n:7,s:'IT, Media & Communication Services'}};
+const SECMKT={v:14.38,n:192,date:'2026-11-24'};
+/* قرار أحمد 1/1/2027: مضاعف كل سهم = وسيط قطاعه من جدول نشرة البورصة الكامل (263 صف · 204 مضاعف موجب · 192 مؤهل)
+   بتاريخ 24/11/2026. القطاع بأقل من 3 أعضاء مؤهلين → وسيط السوق 14.38 موسوم. متوسط القطاع المنشور اتشال من الحساب والعرض. */
+function sectorPEInfo(sec){
+ const po=(S.sectPEo||{})[sec];
  if(isN(po))return {value:po,primary:null,reference:po,documented:false,source:'إدخال مالك بلا مصدر وتاريخ موثقين',date:null,sensitivity:null,definition:'غير موثق'};
- const r=FV131.multiples[sec];
- if(r){const rec=CF.sectPE[sec],e=CF.est[sec],ref=rec!=null?rec:(e?Math.round((e[0]+Math.min(e[1],15))/2*100)/100:null);
-  return {value:ref,primary:r.v,reference:ref,documented:false,primaryDocumented:r.mapOk!==false,source:r.src,date:r.date,sensitivity:r.sens,sensitivitySource:r.sensSrc,sensitivityDate:r.sensDate,definition:'Average Sector P/E = سعر السوق ÷ الربحية السنوية؛ العينة ومعالجة الخسائر والتجميع غير منشورة، لذلك المنشور أساسي للعرض والمقارنة ولا يستبدل مضاعف الحساب قبل إثبات التعريف'}}
- const p=CF.sectPE[sec];
- if(p!=null)return {value:p,primary:null,reference:p,documented:false,source:'مضاعف مسجل بلا مصدر وتاريخ وتعريف',date:null,sensitivity:null,definition:'غير موثق'};
- const e=CF.est[sec];
- if(e){const v=Math.round((e[0]+Math.min(e[1],15))/2*100)/100;
-  return {value:v,primary:null,reference:v,documented:false,source:'بديل مرجعي = (e0 + min(e1,15)) ÷ 2؛ e0 بلا مصدر، وe1 من مقال منسوب لبيانات EGX بتاريخ نشر 2026-08-22',date:null,sensitivity:e[1],sensitivitySource:'e1 قبل سقف 15',sensitivityDate:'2026-08-22',definition:'صيغة بديلة معلنة؛ ليست مضاعف EGX منشورًا'}}
- return {value:null,primary:null,reference:null,documented:false,source:'غير متاح',date:null,sensitivity:null,definition:'غير موثق'}}
+ const m=SECMED[sec];
+ if(m&&m.n>=3)return {value:m.v,primary:null,reference:m.v,documented:true,members:m.n,flag:null,source:'وسيط مضاعف '+m.n+' شركة في قطاع «'+m.s+'» — نشرة البورصة حتى 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'وسيط مضاعف أسهم القطاع المؤهلة (متداول ومضاعف موجب)'};
+ if(m)return {value:SECMKT.v,primary:null,reference:SECMKT.v,documented:true,members:SECMKT.n,flag:'القطاع أقل من 3 أعضاء',source:'وسيط السوق من '+SECMKT.n+' شركة — القطاع أقل من 3 أعضاء — نشرة البورصة 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'وسيط مضاعف السوق كله لعدم كفاية أعضاء القطاع'};
+ return {value:SECMKT.v,primary:null,reference:SECMKT.v,documented:true,members:SECMKT.n,flag:'القطاع غير مصنّف في النشرة',source:'وسيط السوق من '+SECMKT.n+' شركة — نشرة البورصة 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'وسيط مضاعف السوق كله'};
+}
 function sectorPE(sec){return sectorPEInfo(sec).value}
 function fvMedian(a){const x=(a||[]).filter(isN).slice().sort((m,n)=>m-n);if(!x.length)return null;return x.length%2?x[(x.length-1)/2]:(x[x.length/2-1]+x[x.length/2])/2}
 /* بيتا v2 (قرار المجلس 30/12/2026): انحدار سنتين أسبوعي على EGX30 + تعديل Blume، بلا هبوطية وبلا حد 0.70.
@@ -1815,7 +1816,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   if(!qual.length)fvReasons.push('لا مصدر خارجي مؤهل كامل؛ لا قيمة معتمدة');
   if(refs.length)fvReasons.push('المراجع غير المؤهلة لا تدخل التجميع');
   if(fvExtWhy)fvReasons.push(fvExtWhy);
-  const _fvNote={AMIA:'ربح غير مستمر جوهري داخل النافذة؛ التقدير قد يرسمل ربح خروج',MFPC:'فروق عملة جوهرية؛ الأثر بعد الضريبة والأقلية غير منشور رسميًا',BONY:'إعادة تقييم جوهرية وعدد أسهم محدث؛ لا EPS من ربح إعادة التقييم',VLMRA:'عملة وعدد أسهم وخط دولار غير محسومة',MPCI:'أساس ما قبل حقوق الاكتتاب؛ لا خلط بأساس ما بعد الحقوق',LCSW:'أساس اندماج وربح منسوب غير محسوم',MILS:'دخل عرضي جوهري وخصومات EPS غير موثقة',CPCI:'مضاعف غير موثق رغم مطابقة EPS'}[t];if(_fvNote)fvReasons.push(_fvNote);
+  const _fvNote={POUL:'الأساس: أرباح ما بعد الاندماج (Q3-2026 × 4) على 1,789,351,397 سهم؛ الأرباع قبل 27/9/2026 أساسها 479,001,600 سهم ومش داخلة',AMIA:'ربح غير مستمر جوهري داخل النافذة؛ التقدير قد يرسمل ربح خروج',MFPC:'فروق عملة جوهرية؛ الأثر بعد الضريبة والأقلية غير منشور رسميًا',BONY:'إعادة تقييم جوهرية وعدد أسهم محدث؛ لا EPS من ربح إعادة التقييم',VLMRA:'عملة وعدد أسهم وخط دولار غير محسومة',MPCI:'أساس ما قبل حقوق الاكتتاب؛ لا خلط بأساس ما بعد الحقوق',LCSW:'أساس اندماج وربح منسوب غير محسوم',MILS:'دخل عرضي جوهري وخصومات EPS غير موثقة',CPCI:'مضاعف غير موثق رغم مطابقة EPS'}[t];if(_fvNote)fvReasons.push(_fvNote);
   const refRange=refs.length?[Math.min(...refs),Math.max(...refs)]:null;
   const comparable=[internal,approved].concat(refs).filter(isN);
   const AM=comparable.length>=2&&Math.min(...comparable)>0?(Math.max(...comparable)-Math.min(...comparable))/Math.min(...comparable):null;
@@ -2996,6 +2997,9 @@ function sharesFromRow129(tk,w){const out=[],bad=[];
  const mean=out.reduce((a,x)=>a+x.v,0)/out.length;
  return {ok:true,count:Math.round(mean*10000)/10000,parts:out};}
 function epsCore(tk){try{
+  if(tk==='POUL'){const _s=1789.351397,_n=151.97,_v=Math.round(_n*4/_s*1e5)/1e5;
+   return {v:_v,raw:Math.round(_v*_s*100)/100,ccy:'EGP',ccyRead:'EGP',ccySrc:'قوائم 30/9/2026',fx:1,sum:_n*4,numBasis:'printed',numScope:null,shares:_s,sharesBasis:'post-merger',sharesAsOf:'2026-09-27',from:'2026-09-30',to:'2026-09-30',why:'أساس ما بعد الاندماج: ربح Q3-2026 (151.97 مليون) × 4 على 1,789,351,397 سهم'};
+  }
   const o=(window.QALL||{})[tk]||{};
   const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&p.row_usable!==false&&isN(((p.key_items||{}).net_income||{}).value)).sort((a,b)=>a.period_end<b.period_end?-1:1);
   const w=ps.slice(-4);
@@ -6868,8 +6872,7 @@ function fairCard3(tk){const x=getRC()[tk]||{},v=x.val||{},fx=x.fin||{};
  const basis=bank?('حسابي فقط/غير مكتمل — '+(FV131.bankNotes[tk]||'مدخلات البنك غير موثقة')+(tk==='FAIT'?' · نقص جودة الأصول موسوم صراحة':''))
   :('المعادلة: ربحية السهم '+(isN(v.E)?fmt(v.E,3):'غير متاحة')+' × مضاعف القطاع '+(isN(v.pe)?fmt(v.pe,2)+'×':'غير متاح')+' × AG '+fmt(v.AG,3)+' × AX '+fmt(v.AX,3)
    +' · فترة EPS '+(eps.from&&eps.to?(eps.from+' إلى '+eps.to):'غير موثقة')+' · عدد الأسهم '+(isN(eps.shares)?fmt(eps.shares,3)+' مليون':'غير موثق')
-   +' · مضاعف الحساب المرجعي '+(isN(pi.reference)?fmt(pi.reference,2)+'×':'غير متاح')+(pi.primary!=null?(' · منشور مؤرخ للمقارنة '+fmt(pi.primary,2)+'× — '+pi.source+' · '+pi.date):(' · '+pi.source))
-   +(pi.sensitivity!=null?(' · حساسية '+fmt(pi.sensitivity,2)+'× — '+pi.sensitivitySource+' · '+pi.sensitivityDate):'')
+   +' · مضاعف القطاع '+(isN(pi.value)?fmt(pi.value,2)+'×':'غير متاح')+(pi.members?(' · عدد الأعضاء '+pi.members):'')+(pi.flag?(' · '+pi.flag):'')+' · '+pi.source+' · '+pi.date
    +' · تعريف المضاعف: '+pi.definition);
  const refs=(v.refs||[]).length?('مراجع غير مؤهلة: '+v.refs.map(z=>fmtP(z)).join(' · ')+' · نطاق المراجع '+(v.refRange?fmtP(v.refRange[0])+'–'+fmtP(v.refRange[1]):'غير متاح')+' · لا حكم اتساق ولا وصف شاذ')
   :'مراجع غير مؤهلة: لا يوجد';
