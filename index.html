@@ -7475,6 +7475,8 @@ function fvFit(){
    const coll=(a,b)=>!(a.right<=b.left+0.5||b.right<=a.left+0.5);
    /* فحص كل الأزواج مش المتجاورين بس — fv ممكن يتداخل مع ليبل خارجي مش جاره في الترتيب. */
    const noOverlap=()=>{const a=rs();for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if(coll(a[i],a[j]))return false;return true};
+   /* قرار أحمد 2/2/2027: مش كفاية إن الليبلات ماتتداخلش — لازم فراغ مرئي ≥ ٨px بين أي ليبلين متجاورين. */
+   const gapOk=()=>{const a=rs().slice().sort((x,y)=>x.left-y.left);for(let i=1;i<a.length;i++)if(a[i].left-a[i-1].right<8)return false;return true};
    const inside=()=>blks.every(b=>{const r=b.getBoundingClientRect();return r.left>=cr.left+1&&r.right<=cr.right-1});
    /* 1) التصغير لخط الاسم بس (مش الرقم) لحد أرضية 9px */
    if(names.length){
@@ -7484,7 +7486,7 @@ function fvFit(){
    /* لو الرقمين نفسهم متقاربين لدرجة إن تصغير الاسم مش كفاية، التسمية التانية بتنزل سطر تحتها
       (قرار 1/1/2027 بعد تراكب ORAS: 1,047.38 فوق 1,040.00). الرقم والاسم بيفضلوا مقروءين ومنفصلين. */
    /* قرار أحمد 2/1/2027: مفيش ليبل بينزل سطر تاني — الليبل بيتزحزح أفقيًا جوه الكارت بدل التكديس. */
-   if(!noOverlap()){
+   if(!gapOk()){
     const sorted=blks.slice().sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left);
     sorted.forEach(b=>{b.style.top='0px';b.style.marginLeft=''});
     let prevRight=null;
@@ -7649,7 +7651,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* التسميات بلوكات متراكمة: الرقم فوق والاسم تحته، وكل بلوك متوسّط تحت علامته على البار.
     الأساسية لو واقعة على طرف، البلوك بيتدّم في واحد: رقم واحد وتحته الاسمين («الأساسية · أقل تقدير»). */
  const _eqL=fv!=null&&rg&&Math.abs(fv-lo)<1e-9,_eqH=fv!=null&&rg&&Math.abs(fv-hi)<1e-9;
- const _nmA='<i style="color:var(--cneg)">أقل تقدير</i>',_nmH='<i style="color:var(--cpos)">أعلى تقدير</i>',_nmB='<i>القيمة المعروضة</i>';
+ const _nmA='<i style="color:var(--cneg)">أقل تقدير</i>',_nmH='<i style="color:var(--cpos)">أعلى تقدير</i>',_nmB='<i>قيمتنا</i>';
  const _num=v=>`<b>${v!=null?L(fmtP(v)):'—'}</b>`;
  /* البلوك في منتصف علامته بالظبط — مفيش إزاحة ومفيش قصّ على طرف البار (ممكن يخرج شوية برة البار، بس جوه الكارت). */
  let _bx=[];
