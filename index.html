@@ -1956,7 +1956,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   if(!qual.length)fvReasons.push('لا مصدر خارجي مؤهل كامل؛ لا قيمة معتمدة');
   if(refs.length)fvReasons.push('المراجع غير المؤهلة لا تدخل التجميع');
   if(fvExtWhy)fvReasons.push(fvExtWhy);
-  const _fvNote={AMIA:'ربح غير مستمر جوهري داخل النافذة؛ التقدير قد يرسمل ربح خروج',MFPC:'فروق عملة جوهرية؛ الأثر بعد الضريبة والأقلية غير منشور رسميًا',BONY:'إعادة تقييم جوهرية وعدد أسهم محدث؛ لا EPS من ربح إعادة التقييم',VLMRA:'عملة وعدد أسهم وخط دولار غير محسومة',MPCI:'أساس ما قبل حقوق الاكتتاب؛ لا خلط بأساس ما بعد الحقوق',LCSW:'أساس اندماج وربح منسوب غير محسوم',MILS:'دخل عرضي جوهري وخصومات EPS غير موثقة',CPCI:'مضاعف غير موثق رغم مطابقة EPS'}[t];if(_fvNote)fvReasons.push(_fvNote);
+  const _fvNote={AMIA:'ربح غير مستمر جوهري داخل النافذة؛ التقدير قد يرسمل ربح خروج',MFPC:'فروق عملة جوهرية؛ الأثر بعد الضريبة والأقلية غير منشور رسميًا',BONY:'إعادة تقييم جوهرية وعدد أسهم محدث؛ لا EPS من ربح إعادة التقييم',VLMRA:'عملة وعدد أسهم وخط دولار غير محسومة',MPCI:'أساس ما قبل حقوق الاكتتاب؛ لا خلط بأساس ما بعد الحقوق',MILS:'دخل عرضي جوهري وخصومات EPS غير موثقة',CPCI:'مضاعف غير موثق رغم مطابقة EPS'}[t];if(_fvNote)fvReasons.push(_fvNote);
   const refRange=refs.length?[Math.min(...refs),Math.max(...refs)]:null;
   const comparable=[internal,approved].concat(refs).filter(isN);
   const AM=comparable.length>=2&&Math.min(...comparable)>0?(Math.max(...comparable)-Math.min(...comparable))/Math.min(...comparable):null;
@@ -1976,6 +1976,26 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
      date:fvExtRefDate}:null;
   const fvRefOnly=!!_refOnly;
   let displayValue=isN(approved)?approved:(isN(internal)?internal:(isN(calcOnly)?calcOnly:(_refOnly?_refOnly.value:null)));
+  /* قرار المجلس 2/1/2027: وزن تصحيحي للمدخلات الناقصة المسجلة (DEFW) — ٥٪/٥٪/١٠٪، سقف ٢٠٪.
+     الشرط: مرجع خارجي مؤهل على نفس أساس عدد الأسهم (نفس عدد أسهمنا في الحساب) — مفيش مرجع مطابق ⇒ الوزن صفر
+     والمرجع يفضل سطر على الكارت. الصيغة: نموذج^(1−W) × متوسط المراجع^W (هندسي). */
+  const _dw=(typeof DEFW!=='undefined')?DEFW[t]:null;
+  let fvWeightW=0,fvWeightWhy=null,fvBlendVal=null,fvExtAvg=null,fvWeightN=0;
+  if(_dw&&_dw.w>0){
+    const _ourSh=(epsObj&&isN(epsObj.shares)&&epsObj.shares>0)?epsObj.shares:null;
+    const _bs=(qual||[]).filter(r=>_okRef(r)&&_ourSh!=null&&isN(r.shares)&&Math.abs(r.shares/_ourSh-1)<=0.005);
+    fvWeightN=_bs.length;
+    if(isN(AH)&&AH>0&&_bs.length){
+      fvExtAvg=Math.exp(_bs.reduce((a,r)=>a+Math.log(r.value),0)/_bs.length);
+      fvWeightW=Math.min(0.20,_dw.w);
+      fvBlendVal=Math.exp((1-fvWeightW)*Math.log(AH)+fvWeightW*Math.log(fvExtAvg));
+      displayValue=fvBlendVal;
+    }else{
+      fvWeightWhy='الوزن '+Math.round(_dw.w*100)+'٪ مش مطبّق على '+t+': '+
+        (_bs.length?'':'مفيش مرجع خارجي مؤهل على نفس أساس عدد الأسهم')+
+        ' ('+_dw.why+') — المرجع فضل سطر ومش داخل في الرقم.';
+    }
+  }
   /* قرار أحمد 31/12 (00:09): المصدر الخارجي اللي بعته يدخل بوزن 15%، والشاذ بفارق كبير يتستبعد.
      الطبقة بتتطبق على الرقم المعروض الحالي: مدمج = الرقم^(1−15%) × رقم المصدر^15% (هندسي، زي بقية الدمج). */
   const _tb=FV131.extTable||{};
@@ -2006,7 +2026,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
   const comps=[S1,T1,U1,V1].filter(isN),W=comps.reduce((a,b)=>a+b,0),X=comps.length>=3;
   const Y=X?100*W/(R.atr[0]+R.dd[0]+R.liq[0]+(isN(U1)?R.beta[0]:0)):null;
   const Z=(tc&&tc.ok&&f.ok)?1:0;
-  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,fvRefOnly,refOnly:_refOnly,analyst,qual,AI,AJ,AM,AN,L,displayValue:(fvSuspended(t)?null:displayValue),fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtSpread,fvExtWhy,fvBlendW,fvBlendOff,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:AM,fvTierOn:false,fvTblVal,fvTblW,fvTblDrop,fvTblGap,fvTblStar,fvTblDate:(_tb.date||null),fvTblSrc:(_tb.src||null),fvTblShort:(_tb.short||_tb.src||'مصدر خارجي')}});
+  val[t]={E,epsObj,BV,beta,pe,peInfo,roe,collapsed,AG,AY,AX,AZ:az,AH:internal,AHcalc:calcOnly,internal,approved,refs,refRange,fvRefOnly,refOnly:_refOnly,analyst,qual,AI,AJ,AM,AN,L,displayValue:((fvSuspended(t)||(typeof FVBLOCK!=='undefined'&&FVBLOCK[t]))?null:displayValue),fvState,fvLabel,fvReasons,outsideRefs,showRange,M:Mv,N:Nv,O,atrp,dd,liqv,Y,Z,qa,medG:med,ext:qual.length,fvExtSpread,fvExtWhy,fvBlendW,fvBlendOff,fvExtTarget,fvExtHouses,fvExtDetail,fvSpread0:AM,fvTierOn:false,fvWeightW,fvWeightWhy,fvBlendVal,fvExtAvg,fvWeightN,fvBlock:(typeof FVBLOCK!=='undefined'?FVBLOCK[t]:null)||null,fvTblVal,fvTblW,fvTblDrop,fvTblGap,fvTblStar,fvTblDate:(_tb.date||null),fvTblSrc:(_tb.src||null),fvTblShort:(_tb.short||_tb.src||'مصدر خارجي')}});
  // --- حسابات: المستويات والمراكز والبوابات
  const rows={};let portMV=0;
  tk.forEach(t=>{const p=position(t),m=META[t],d=px(t)>0?px(t):ST[t].price;const q=p?p.q:0;portMV+=q*d});
@@ -2864,7 +2884,14 @@ function fitAllLines(){document.querySelectorAll('.fvxt[data-fitline]:not([data-
 /* قرار 1/1/2027 (بعد ملاحظة المجلس): مفيش وقف قيمة على الشاشة — حذف القيمة من العرض محتاج موافقة أحمد.
    التحفظ بيتكتب سطر على الكارت نفسه بدل ما الرقم يختفي. الميكانيكا لسه موجودة وفاضية لو احتجناها. */
 const SUSPEND_FV={};
-const FVNOTE={LCSW:'أساس ربحية السهم غير محسوم (اندماج/ربح منسوب) — قيد المراجعة',
+/* قرار المجلس 2/1/2027: القيمة تتوقف لأن الأساس مش قابل للمقارنة — الهدف والبوابة بيفضلوا شغالين
+   (عكس SUSPEND_FV اللي بيوقف كل حاجة). الرقم الداخلي AH بيفضل محسوب للهدف/البوابة، والمعروض بس هو اللي بيتوقف. */
+const FVBLOCK={BONY:'الأساس مش قابل للمقارنة (أرباح تقييم عقاري 1,386.8 مليون أكبر من الربح 1,267.8)'};
+/* أوزان المجلس 2/1/2027 للمدخلات الناقصة المسجلة — ٥٪ لعيب واحد من أربعة، ١٠٪ لعيبين. سقف ٢٠٪. */
+const DEFW={ARCC:{w:0.05,why:'بند مسمّى مش محسوب'},
+ CLHO:{w:0.05,why:'قاسم EPS بتاريخ 30/6 مش 30/9'},
+ RMDA:{w:0.10,why:'عدد الأسهم مشتق وأساسين (متوسط الصفوف مقابل القائم)'}};
+const FVNOTE={LCSW:'المصدر الخارجي مبني على ربح 2024 — أقدم من ١٢ شهر',
  /* قرار 1/1/2027: BONY — سطر واحد للعلم بس. الرقم 219 اللي كان المجلس بيتكلم عنه اتسحب (بلا مصدر)،
     والقيمة والدرجة والقرار ما بيتغيروش. الأرقام من البيان المطبوع 9 أشهر 2026 ص5 (Forvis Mazars، مراجعة محدودة 12/11/2026). */
  BONY:'الربح شامل 1,386.8 مليون جنيه أرباح تقييم عقاري غير محققة (9 أشهر 2026)'};
@@ -7261,6 +7288,7 @@ function fvRelBadge(tk){let v={};try{v=(getRC()[tk]||{}).val||{}}catch(e){}
  return `<span class="chip" style="background:${st.c};color:#fff;font-size:12px;margin-inline-start:4px">${L(st.t)}</span><button class="btn ibtn" data-info="fvRel_${tk}" data-title="حالة القيمة العادلة" style="padding:0 7px;font-size:12px;line-height:1.5;margin-inline-start:2px;vertical-align:middle;cursor:pointer" title="حالة القيمة العادلة">i</button><div id="fvRel_${tk}" hidden style="display:none">${L(st.n+' '+FV131.honesty)}</div>`}
 function fairCard3(tk){const x=getRC()[tk]||{},v=x.val||{},fx=x.fin||{};
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card" style="margin-top:10px"><div class="h"><span>القيمة العادلة</span></div><div style="font-size:20px;font-weight:700">غير متاحة</div><div class="mut" style="font-size:12px;margin-top:3px;line-height:1.6">${L(DATABLOCK[tk])}</div></div>`;
+ if(typeof FVBLOCK!=='undefined'&&FVBLOCK[tk])return `<div class="card" style="margin-top:10px"><div class="h"><span>القيمة العادلة</span>${fvRelBadge(tk)}</div><div style="font-size:16px;font-weight:700">غير متاحة</div><div class="mut" style="font-size:12px;margin-top:3px;line-height:1.6">${L(FVBLOCK[tk])} — الهدف والبوابة شغالين.</div></div>`;
  if(fvSuspended(tk))return `<div class="card" style="margin-top:10px"><div class="h"><span>القيمة العادلة</span>${fvRelBadge(tk)}</div><div style="font-size:20px;font-weight:700">غير متاحة أثناء الوقف</div><div class="mut" style="font-size:12px;margin-top:3px;line-height:1.6">${L(SUSPEND_FV[tk]||'مراجعة مالية')} — مفيش قيمة تنفيذية معروضة لحد ما الأساس يتحسم.</div></div>`;
  const bank=(META[tk]||{}).type=='بنك',am=fvSpreadOf(v),pi=v.peInfo||{};
  let tt=null;try{tt=ttmOf(tk)}catch(e){}
@@ -7439,6 +7467,8 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
     .concat(['حالة فحص الإيضاحات: '+nrAuditLabel(tk)]).join('\n'),'القيمة العادلة');
  const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
+ /* قرار المجلس 2/1/2027: القيمة تتوقف لعدم قابلية الأساس للمقارنة — الهدف والبوابة ما بيتوقفوش. */
+ if(typeof FVBLOCK!=='undefined'&&FVBLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut" style="line-height:1.7">${L('غير متاحة — '+FVBLOCK[tk])}</div><div class="mut" style="font-size:11.5px;margin-top:4px">${L('القيمة العادلة مش معروضة لحد ما الأساس يتسوّى؛ الهدف والبوابة شغالين على بيانات تانية.')}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — ${L(SUSPEND_FV[tk]||'مراجعة مالية')}، فما بتتعرضش كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:(isN(v.AHcalc)?v.AHcalc:null);
  const chipTxt=(v.fvRefOnly?'مرجع خارجي':(isN(v.displayValue)?'تقديرية':(v.fvState||v.fvLabel||'غير مكتملة')))+((typeof NAMEWARN!=='undefined'&&NAMEWARN[tk])?' · مؤقت':'');
@@ -7560,8 +7590,10 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* سطر الزيادة المعلنة (MPCI · EFIH) وسطر هدف المحلل (FAIT): عرض بس — مش داخلين في أي حساب ولا في التباعد. */
  const _ci=CAPINC[tk];
  const _capLine=_ci?('<div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.7;color:var(--am)"><b>'+L(_ci.head)+'</b> — '+L(_ci.body)+'</div>'):'';
+ const _wLine=(isN(v.fvWeightW)&&v.fvWeightW>0&&isN(v.fvBlendVal))
+  ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L('مزج تحوّطي — داخلي '+fmt(v.AH)+' · خارجي '+fmt(v.fvExtAvg)+' · وزن '+fmt(v.fvWeightW*100,0)+'٪ · الناتج '+fmt(v.fvBlendVal))+'</div>'):'';
  const _anLine=(v.analyst||[]).length?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:5px">'+L('هدف محلل: ')+(v.analyst||[]).map(a=>L(a.source)+' '+L(fmt(a.value))+(a.date?(' · '+L(a.date)):(' · '+L('التاريخ غير موثق')))).join(' · ')+' — '+L('هدف واحد وعدد أسهمه غير موثق؛ مش داخل الحساب ولا في التباعد')+'</div>'):'';
- return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_rangeLine}${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}${_gapLine}${_cmpNote?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px;color:var(--am)">'+L(_cmpNote)+'</div>'):''}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_rangeLine}${(typeof FVNOTE!=='undefined'&&FVNOTE[tk])?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px;color:var(--am)">'+L(FVNOTE[tk])+'</div>'):''}${_wLine}${_gapLine}${_cmpNote?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px;color:var(--am)">'+L(_cmpNote)+'</div>'):''}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
