@@ -688,56 +688,6 @@
     }
    ]
   },
-  "IT , Media & Communication Services": {
-   "median": 8.99,
-   "n": 7,
-   "kind": "median",
-   "own_value": 8.99,
-   "members": [
-    {
-     "name": "Raya Customer Experience",
-     "pe": 4.74,
-     "seq": 197,
-     "profit_date": "31/12/2025"
-    },
-    {
-     "name": "Egyptian Satellites (NileSat)",
-     "pe": 5.12,
-     "seq": 69,
-     "profit_date": "31/12/2025"
-    },
-    {
-     "name": "Digitize for Investment And Technology",
-     "pe": 8.33,
-     "seq": 258,
-     "profit_date": "31/12/2024"
-    },
-    {
-     "name": "Egyptian Media Production City",
-     "pe": 8.99,
-     "seq": 74,
-     "profit_date": "31/12/2025"
-    },
-    {
-     "name": "Telecom Egypt",
-     "pe": 10.66,
-     "seq": 14,
-     "profit_date": "31/12/2025"
-    },
-    {
-     "name": "Fawry For Banking Technology And Electronic Payment",
-     "pe": 19.16,
-     "seq": 121,
-     "profit_date": "31/12/2025"
-    },
-    {
-     "name": "E-finance For Digital and Financial Investments",
-     "pe": 35.69,
-     "seq": 63,
-     "profit_date": "31/12/2025"
-    }
-   ]
-  },
   "Paper & Packaging": {
    "median": 12.705,
    "n": 2,
@@ -1014,7 +964,103 @@
     }
    ]
   },
-  "Industrial Goods , Services and Automobiles": {
+  "Shipping & Transportation Services": {
+   "median": 14.17,
+   "n": 3,
+   "kind": "median",
+   "own_value": 14.17,
+   "members": [
+    {
+     "name": "Canal Shipping Agencies",
+     "pe": 11.16,
+     "seq": 116,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "Alexandria Containers and goods",
+     "pe": 14.17,
+     "seq": 77,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "Egyptian Transport & Commercial Services Co. - EGYTRANS NOSCO",
+     "pe": 19.16,
+     "seq": 62,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Utilities": {
+   "median": 18.69,
+   "n": 2,
+   "kind": "mean2",
+   "own_value": 18.69,
+   "members": [
+    {
+     "name": "Taqa Arabia",
+     "pe": 15.38,
+     "seq": 189,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Natural Gas & Mining Project (Egypt Gas)",
+     "pe": 22.0,
+     "seq": 111,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "IT, Media & Communication Services": {
+   "median": 8.99,
+   "n": 7,
+   "kind": "median",
+   "own_value": 8.99,
+   "members": [
+    {
+     "name": "Raya Customer Experience",
+     "pe": 4.74,
+     "seq": 197,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Egyptian Satellites (NileSat)",
+     "pe": 5.12,
+     "seq": 69,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Digitize for Investment And Technology",
+     "pe": 8.33,
+     "seq": 258,
+     "profit_date": "31/12/2024"
+    },
+    {
+     "name": "Egyptian Media Production City",
+     "pe": 8.99,
+     "seq": 74,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Telecom Egypt",
+     "pe": 10.66,
+     "seq": 14,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Fawry For Banking Technology And Electronic Payment",
+     "pe": 19.16,
+     "seq": 121,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "E-finance For Digital and Financial Investments",
+     "pe": 35.69,
+     "seq": 63,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Industrial Goods, Services and Automobiles": {
    "median": 13.21,
    "n": 7,
    "kind": "median",
@@ -1060,52 +1106,6 @@
      "name": "El Arabia Engineering Industries",
      "pe": 82.64,
      "seq": 210,
-     "profit_date": "31/12/2025"
-    }
-   ]
-  },
-  "Shipping & Transportation Services": {
-   "median": 14.17,
-   "n": 3,
-   "kind": "median",
-   "own_value": 14.17,
-   "members": [
-    {
-     "name": "Canal Shipping Agencies",
-     "pe": 11.16,
-     "seq": 116,
-     "profit_date": "30/06/2025"
-    },
-    {
-     "name": "Alexandria Containers and goods",
-     "pe": 14.17,
-     "seq": 77,
-     "profit_date": "30/06/2025"
-    },
-    {
-     "name": "Egyptian Transport & Commercial Services Co. - EGYTRANS NOSCO",
-     "pe": 19.16,
-     "seq": 62,
-     "profit_date": "31/12/2025"
-    }
-   ]
-  },
-  "Utilities": {
-   "median": 18.69,
-   "n": 2,
-   "kind": "mean2",
-   "own_value": 18.69,
-   "members": [
-    {
-     "name": "Taqa Arabia",
-     "pe": 15.38,
-     "seq": 189,
-     "profit_date": "31/12/2025"
-    },
-    {
-     "name": "Natural Gas & Mining Project (Egypt Gas)",
-     "pe": 22.0,
-     "seq": 111,
      "profit_date": "31/12/2025"
     }
    ]
