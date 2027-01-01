@@ -4768,8 +4768,8 @@
    "count_src": "printed_issued_post_merger",
    "count_basis": "issued_post_merger",
    "count_issued_m": 207.445294,
-   "count_wa_m": null,
-   "count_wa_vs_issued_pct": null,
+   "count_wa_m": 110.243935,
+   "count_wa_vs_issued_pct": 88.169,
    "cap_ours": 146251.01,
    "cap_vendor": 82317.95,
    "vendor_session": "2026-12-15",
@@ -4798,7 +4798,8 @@
    "count_next_from": null,
    "count_next_note": null,
    "held_why": null,
-   "count_note": "21/12/2026: العدد اتحدّث لعدد ما بعد اندماج OCI (207,445,294) وقيمته السوقية اتحسبت عليه. التعليق في التطبيق ما يترفعش إلا بأرباح 12 شهر كاملة تشمل OCI وبموافقة صاحب المشروع."
+   "count_note": "21/12/2026: العدد اتحدّث لعدد ما بعد اندماج OCI (207,445,294) وقيمته السوقية اتحسبت عليه. التعليق في التطبيق ما يترفعش إلا بأرباح 12 شهر كاملة تشمل OCI وبموافقة صاحب المشروع.",
+   "count_wa_src": "المتوسط الوزني من قائمة الدخل (ملاحظة 15 ص25: 110,243,935 في كل الأعمدة) — العدد القائم بعد اندماج 8/12/2026 = 207.445294 للسوقي فقط"
   },
   "ORHD": {
    "price": null,
@@ -5244,11 +5245,11 @@
   "RMDA": {
    "price": 4.75,
    "price_session": "2026-12-15",
-   "count_m": 2001.367389,
+   "count_m": 2032.817336,
    "count_asof": "2026-06-30",
-   "count_src": "printed_weighted_average",
-   "count_basis": "wa_fallback",
-   "count_issued_m": null,
+   "count_src": "العدد القائم بعد الزيادة المؤشرة في السجل التجاري 16/7/2026 — للقيمة السوقية",
+   "count_basis": "issued",
+   "count_issued_m": 2032.817336,
    "count_wa_m": 2001.367389,
    "count_wa_vs_issued_pct": null,
    "cap_ours": 9506.5,
@@ -5274,7 +5275,8 @@
    "count_next_m": null,
    "count_next_from": null,
    "count_next_note": null,
-   "held_why": null
+   "held_why": null,
+   "count_wa_src": "المتوسط الوزني من قوائم 30/6/2026 (ملاحظة 15 ص29) — للـEPS فقط"
   },
   "ROTO": {
    "price": null,

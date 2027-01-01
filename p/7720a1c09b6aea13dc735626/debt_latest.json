@@ -12,7 +12,8 @@
    "equity": 47429.164,
    "net_debt": -70249.054,
    "read": "visual",
-   "note": "consolidated; cash = cash+CB balances + due from banks, deposits excluded"
+   "note": "غير قابل للقياس على تعريف الدين المستخدم (تسهيلات + قروض + تأجير): البنك تمويله ودائع عملاء وبنوك. الرقم محفوظ للمرجع فقط ومش داخل أي حساب ولا عرض.",
+   "measurable": false
   },
   "AMIA": {
    "as_of": "2026-09-30",
@@ -122,7 +123,8 @@
    "equity": 51188.267,
    "net_debt": -76515.208,
    "read": "visual",
-   "note": "consolidated; published figure was standalone"
+   "note": "غير قابل للقياس على تعريف الدين المستخدم (تسهيلات + قروض + تأجير): البنك تمويله ودائع عملاء وبنوك. الرقم محفوظ للمرجع فقط ومش داخل أي حساب ولا عرض.",
+   "measurable": false
   },
   "ISPH": {
    "as_of": "2026-03-31",
@@ -252,7 +254,8 @@
    "equity": 8343.412218,
    "net_debt": -4027.45,
    "read": "visual",
-   "note": ""
+   "note": " · موقوف: في انتظار أول قوائم مجمعة بعد الاندماج.",
+   "measurable": false
   },
   "RACC": {
    "as_of": "2026-09-30",
@@ -282,7 +285,8 @@
    "equity": 17294.395,
    "net_debt": -21044.86,
    "read": "text",
-   "note": "subordinated and other islamic financing; interbank deposits excluded"
+   "note": "غير قابل للقياس على تعريف الدين المستخدم (تسهيلات + قروض + تأجير): البنك تمويله ودائع عملاء وبنوك. الرقم محفوظ للمرجع فقط ومش داخل أي حساب ولا عرض.",
+   "measurable": false
   },
   "SWDY": {
    "as_of": "2026-09-30",
