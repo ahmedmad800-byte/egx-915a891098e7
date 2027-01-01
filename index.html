@@ -7863,37 +7863,40 @@ function d3Tech(head,tk){
  </div></div>`;
  /* ط) أهداف المحللين */
  const A=(typeof ANL!=='undefined'&&ANL.t)?ANL.t[tk]:null;
- /* أحمد 1/1/2027: النطاق والمتوسط كانوا من مصدرين مختلفين على مقياس واحد (ADIB: متوسط 66.77 فوق أعلى 62.68).
-    القاعدة: النطاق والمتوسط من نفس المصدر لما يتوفر؛ ولو خلطنا، المتوسط ما بيتحطش على بار النطاق، وكل رقم بيتكتب جنبه مصدره. */
- /* أحمد 1/1/2027: البار بياخد أقل وأعلى قيمة من كل قيم المحللين مجتمعة (نطاق TradingView + متوسط Investing + AlphaSpread)،
-    فالمتوسط بيدخل جوه النطاق بالبناء وبيترسم على نفس البار. (i) بيسرد كل مصدر بقيمته وعدد محللينه. */
- const anlN=A?((A.i&&isN(A.i[1]))?A.i[1]:((A.a&&isN(A.a[1]))?A.a[1]:null)):null;
- const _aV=[];
- if(A&&A.v&&isN(A.v[0]))_aV.push({v:A.v[0],src:'TradingView'});
- if(A&&A.v&&isN(A.v[1]))_aV.push({v:A.v[1],src:'TradingView'});
- if(A&&A.i&&isN(A.i[0]))_aV.push({v:A.i[0],src:'Investing.com'});
- if(A&&A.a&&isN(A.a[0]))_aV.push({v:A.a[0],src:'AlphaSpread'});
- const anlLo=_aV.length?Math.min.apply(null,_aV.map(z=>z.v)):null;
- const anlHi=_aV.length?Math.max.apply(null,_aV.map(z=>z.v)):null;
- const anlAvgSrc=(A&&A.i&&isN(A.i[0]))?'Investing.com':((A&&A.a&&isN(A.a[0]))?'AlphaSpread':null);
- const anlAvg=anlAvgSrc?(anlAvgSrc==='Investing.com'?A.i[0]:A.a[0]):null;
- /* أحمد 1/1/2027: الرقم اللي في نص البار = (الأعلى + الأقل) ÷ 2 من كل القيم المجتمعة، مش متوسط مصدر بعينه. */
- const anlMid=(anlLo!=null&&anlHi!=null&&anlHi>anlLo)?((anlLo+anlHi)/2):null;
- const anlSingle=(anlLo==null||anlHi==null||!(anlHi>anlLo))&&anlAvg!=null;
- const anlBar=(()=>{if(anlLo==null||anlHi==null||!(anlHi>anlLo))return '';
-  const lo=Math.min(anlLo,price),hi=Math.max(anlHi,price),pad=(hi-lo)*.08||1;
+ /* قرار أحمد 1/1/2027 (مراجعة شريط المحللين): مصدر واحد على المحور — النطاق والمتوسط لازم يكونوا من نفس المصدر.
+    Investing لو مسجّل عنده نطاق (أدنى/أعلى) هو اللي يرسم البار ومتوسطه هو العلامة؛ لو مفيش، نطاق TradingView لوحده
+    بلا متوسط؛ ولو مفيش نطاق خالص، المتوسطات بس كل واحد جنبه مصدره. ممنوع خلط مصدرين على محور واحد. */
+ const inv=(A&&A.i&&isN(A.i[0]))?A.i[0]:null, invN=(A&&A.i&&A.i[1]!=null)?A.i[1]:null;
+ const invLo=(A&&A.i&&isN(A.i[2]))?A.i[2]:null, invHi=(A&&A.i&&isN(A.i[3]))?A.i[3]:null;
+ const tvLo=(A&&A.v&&isN(A.v[0]))?A.v[0]:null, tvHi=(A&&A.v&&isN(A.v[1]))?A.v[1]:null;
+ const asV=(A&&A.a&&isN(A.a[0]))?A.a[0]:null, asN=(A&&A.a&&A.a[1]!=null)?A.a[1]:null;
+ const anlN=invN!=null?invN:asN;
+ const invRng=(invLo!=null&&invHi!=null&&invHi>invLo), tvRng=(tvLo!=null&&tvHi!=null&&tvHi>tvLo);
+ const barSrc=invRng?'investing':(tvRng?'tv':null);
+ const barLo=barSrc==='investing'?invLo:(barSrc==='tv'?tvLo:null);
+ const barHi=barSrc==='investing'?invHi:(barSrc==='tv'?tvHi:null);
+ const barMark=barSrc==='investing'?inv:null;
+ const anlAvg=inv!=null?inv:asV;
+ const anlBar=(()=>{if(barSrc==null)return '';
+  const lo=Math.min(barLo,price),hi=Math.max(barHi,price),pad=(hi-lo)*.08||1;
   const P=v=>Math.max(0,Math.min(100,(v-(lo-pad))/((hi+pad)-(lo-pad))*100));
-  return `<div class="tbar rng anlb"><span class="mka" style="inset-inline-start:${P(price).toFixed(1)}%"><span class="halopx tnum">${fmt(price)}</span><span class="halo"></span></span>${anlMid!=null?`<span class="avg" style="inset-inline-start:${P(anlMid).toFixed(1)}%"></span>`:''}</div>
-  <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(anlLo)}</span></span>${anlMid!=null?`<span>${L('متوسط')} <span class="tnum">${fmt(anlMid)}</span></span>`:''}<span>${L('أعلى')} <span class="tnum">${fmt(anlHi)}</span></span></div>`})(); const anlRows=[];
- if(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))anlRows.push(['Investing.com',fmt(A.i[0],2),(A.i[1]!=null?(A.i[1]==1?'محلل واحد':A.i[1]+' محللين'):'—')]);
- if(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))anlRows.push(['AlphaSpread',fmt(A.a[0],2),(A.a[1]!=null?(A.a[1]==1?'محلل واحد':A.a[1]+' محللين'):'—')]);
- if(A&&A.v&&isN(A.v[0])&&isN(A.v[1]))anlRows.push(['TradingView',fmt(A.v[0],2)+' – '+fmt(A.v[1],2),'—']);
+  const cap=barSrc==='investing'?('Investing.com · '+(invN!=null?(invN==1?'محلل واحد':invN+' محللين'):'عدد المحللين غير متاح')):'TradingView · نطاق بلا متوسط';
+  return `<div class="tbar rng anlb"><span class="mka" style="inset-inline-start:${P(price).toFixed(1)}%"><span class="halopx tnum">${fmt(price)}</span><span class="halo"></span></span>${barMark!=null?`<span class="avg" style="inset-inline-start:${P(barMark).toFixed(1)}%"></span>`:''}</div>
+  <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(barLo)}</span></span>${barMark!=null?`<span>${L('متوسط')} <span class="tnum">${fmt(barMark)}</span></span>`:''}<span>${L('أعلى')} <span class="tnum">${fmt(barHi)}</span></span></div>
+  <div class="mut" style="font-size:11px;margin-top:2px">${L(cap)}</div>`})();
+ const anlAvgLines=[];
+ if(inv!=null)anlAvgLines.push('Investing.com '+fmt(inv,2)+(invN!=null?' · '+(invN==1?'محلل واحد':invN+' محللين'):''));
+ if(asV!=null)anlAvgLines.push('AlphaSpread '+fmt(asV,2)+(asN!=null?' · '+(asN==1?'محلل واحد':asN+' محللين'):''));
+ const anlRows=[];
+ if(A&&ANL_SRC.i&&inv!=null)anlRows.push(['Investing.com',fmt(inv,2)+(invRng?(' · '+fmt(invLo,2)+' – '+fmt(invHi,2)):''),(invN!=null?(invN==1?'محلل واحد':invN+' محللين'):'—')]);
+ if(A&&ANL_SRC.a&&asV!=null)anlRows.push(['AlphaSpread',fmt(asV,2),(asN!=null?(asN==1?'محلل واحد':asN+' محللين'):'—')]);
+ if(A&&tvLo!=null&&tvHi!=null)anlRows.push(['TradingView',fmt(tvLo,2)+' – '+fmt(tvHi,2),'—']);
  const anlSrc=[];
- if(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))anlSrc.push('<div>Investing.com: متوسط '+fmt(A.i[0],2)+(A.i[1]!=null?' · '+(A.i[1]==1?'محلل واحد':A.i[1]+' محللين'):'')+'</div>');
- if(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))anlSrc.push('<div>AlphaSpread: '+fmt(A.a[0],2)+(A.a[1]!=null?' · '+(A.a[1]==1?'محلل واحد':A.a[1]+' محللين'):'')+'</div>');
- if(A&&A.v&&isN(A.v[0])&&isN(A.v[1]))anlSrc.push('<div>TradingView: نطاق '+fmt(A.v[0],2)+' – '+fmt(A.v[1],2)+'</div>');
- const anlCard=`<div class="card d3" id="techAnl"><div class="h"><span>${L('أهداف المحللين (12 شهرًا)')}${anlRows.length?infoBtnTbl('techAnlSrc_'+tk,anlRows,'مصادر أهداف المحللين'):infoBtn('techAnlSrc_'+tk,'لا تغطية محللين مسجلة','مصادر أهداف المحللين')}</span><span class="tbadge">${L('تقدير أساسي سنوي'+(anlN!=null?' · '+anlN+' محللين':''))}</span></div>
- ${anlBar?anlBar:(anlSingle?`<div>${L('هدف المحللين')} <b class="tnum">${fmt(anlAvg)}</b>${anlN!=null?' · '+anlN+' '+L('محللين'):''}</div>`:`<div class="mut">${L('لا تغطية محللين')}</div>`)}</div>`;
+ if(A&&ANL_SRC.i&&inv!=null)anlSrc.push('<div>Investing.com: متوسط '+fmt(inv,2)+(invRng?' (نطاق '+fmt(invLo,2)+' – '+fmt(invHi,2)+')':'')+(invN!=null?' · '+(invN==1?'محلل واحد':invN+' محللين'):'')+'</div>');
+ if(A&&ANL_SRC.a&&asV!=null)anlSrc.push('<div>AlphaSpread: '+fmt(asV,2)+(asN!=null?' · '+(asN==1?'محلل واحد':asN+' محللين'):'')+'</div>');
+ if(A&&tvLo!=null&&tvHi!=null)anlSrc.push('<div>TradingView: نطاق '+fmt(tvLo,2)+' – '+fmt(tvHi,2)+'</div>');
+ const anlCard=`<div class="card d3" id="techAnl"><div class="h"><span>${L('أهداف المحللين (12 شهرًا)')}${anlRows.length?infoBtnTbl('techAnlSrc_'+tk,anlRows,'مصادر أهداف المحللين'):infoBtn('techAnlSrc_'+tk,'لا تغطية محللين مسجلة','مصادر أهداف المحللين')}</span><span class="tbadge">${L('تقدير أساسي سنوي'+(anlN!=null?' · '+(anlN==1?'محلل واحد':anlN+' محللين'):''))}</span></div>
+ ${anlBar?anlBar:(anlAvgLines.length?`<div>${L('هدف المحللين بلا نطاق منشور')}</div>`+anlAvgLines.map(x=>`<div class="mut">${L(x)}</div>`).join(''):`<div class="mut">${L('لا تغطية محللين')}</div>`)}</div>`;
  return head+trendCard+chartCard+lvCard+tgtCard+rangeCard+indCard+volCard+rsCard+anlCard+tabs('an');
 }
 
