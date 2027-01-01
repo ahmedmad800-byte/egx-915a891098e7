@@ -505,13 +505,14 @@
     "amount_m": 132.341331,
     "ccy": "EGP",
     "class": "pnl",
-    "span_from": "2025-10-01",
-    "span_to": "2026-09-30",
+    "span_from": "2025-09-01",
+    "span_to": "2026-05-31",
     "apply": "deduct",
     "note_ref": null,
     "note_ref_status": "printed",
     "basis": "same unit as the numerator (attributable to parent)",
-    "src": "ص10–11 — 132,341,331 جنيه ربح شراء بأقل من القيمة العادلة"
+    "src": "ص10–11 — 132,341,331 جنيه ربح شراء بأقل من القيمة العادلة",
+    "span_note": "السنة المالية لأوجست: البند جوه فترة 9 أشهر المنتهية 31/5/2026 — الربع بالظبط مش مثبت، والمبلغ مطبوع للفترة"
    },
    {
     "id": "RACC|2026-09-30|بيع أصول ثاب",
@@ -520,13 +521,14 @@
     "amount_m": 1.638104,
     "ccy": "EGP",
     "class": "pnl",
-    "span_from": "2025-10-01",
-    "span_to": "2026-09-30",
+    "span_from": "2025-07-01",
+    "span_to": "2026-03-31",
     "apply": "deduct",
     "note_ref": null,
     "note_ref_status": "printed",
     "basis": "same unit as the numerator (attributable to parent)",
-    "src": "إيضاح 5 — 1,638,104 جنيه"
+    "src": "إيضاح 5 — 1,638,104 جنيه",
+    "span_note": "البند جوه نافذة RACC (30/6/2025 → 31/3/2026) — الربع بالظبط مش مثبت، والمبلغ مطبوع للفترة"
    },
    {
     "id": "RMDA|2026-09-30|بيع أصول ثاب",
