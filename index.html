@@ -1660,6 +1660,7 @@ function pegBlock(tk){
  let s2=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><b>'+L('مضاعف النمو PEG')+'</b><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(peg)+'</b></div>'
   +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('البسط: مكرر الربحية ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(pe,1)+'×</bdi>'+L(' · المقام: نمو صافي الربح ٣ سنين ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(g*100,1)+'٪</bdi>'+L(' سنويًا — ٣٠/٩/٢٠٢٣ ← ٣٠/٩/٢٠٢٦')+'.</div>'
   +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('صافي الربح: '+fmt(s23,2)+' ← '+fmt(s26,2)+' مليون · نصيب الأغلبية من الحقول الكانونية · عدد الأسهم الحالي مطبَّق على النافذتين فالمعامل بيختصر')+'.</div>';
+ if(tk==='ORAS')s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('أرقام مؤقتة: أرباح قبل الاندماج على أسهم بعده')+'</div>';
  if(tk==='POUL')s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('بسط EPS مش مقروء من الإفصاح — الفرق المقيس 0.86%')+'</div>';
  return s2+'</div>';}
 function fcfBlock(tk){
