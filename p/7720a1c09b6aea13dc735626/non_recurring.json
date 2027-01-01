@@ -415,7 +415,7 @@
   }
  },
  "deductions": {
-  "rule": "النسخة النهائية (موافقة أربعة نماذج 1/1/2027): بند مسمّى بمبلغه جوه نافذة الـTTM يتشال من صافي ربح مساهمي الأم بعد الأقلية قبل القسمة على الأسهم. رقم الشركة المنشور والمفصّل للمتكرر يتقدم. مفيش توزيع لفرق المطابقة على الأرباع. ضريبة البند تتخصم الأول. ممنوع خلط بنود قائمة الدخل ببنود OCI. إعادة التقييم غير المحققة تتشال لو مسمّاة. مفيش عتبة 5%.",
+  "rule": "قاعدة المجلس النهائية 1/1/2027: «البند غير المتكرر يُخصم من نفس الوحدة اللي البسط بها.» البسط دلوقتي منسوب للأم ⇒ الخصم بالمنسوب (AMIA 410.175122). لما البسط يتحول لإجمالي في دفعة لاحقة ⇒ الخصم بالمبلغ المجمع كامل. صيغة «بعد الأقلية» اتشالت وحلّت محلها القاعدة دي. الباقي: بند مسمّى بمبلغه جوه نافذة الـTTM · مفيش توزيع لفرق المطابقة · مفيش عتبة 5% · ممنوع خلط OCI · رقم الشركة المنشور للبنود المتكررة يتقدم · إعادة التقييم غير المحققة تتشال لو مسمّاة.",
   "at": "2027-01-01",
   "tol": {
    "abs_m": 0.5,
@@ -435,7 +435,7 @@
     "apply": "deduct",
     "note_ref": null,
     "note_ref_status": "missing",
-    "basis": "after tax and minority",
+    "basis": "same unit as the numerator (attributable to parent)",
     "src": "بيان FY-2025 — 7.0 مليون دولار داخل صافي Q4-2025 المطبوع 61.5 (رقم الإيضاح مش مسجّل عندنا)"
    },
    {
@@ -450,7 +450,7 @@
     "apply": "deduct",
     "note_ref": null,
     "note_ref_status": "missing",
-    "basis": "after tax and minority",
+    "basis": "same unit as the numerator (attributable to parent)",
     "src": "قوائم 9 أشهر 30/9/2026 — 0.5 مليون دولار داخل صافي Q3-2026 المطبوع 102.7 (رقم الإيضاح مش مسجّل عندنا)"
    },
    {
@@ -465,7 +465,7 @@
     "apply": "comparison_only",
     "note_ref": null,
     "note_ref_status": "missing",
-    "basis": "after tax and minority",
+    "basis": "same unit as the numerator (attributable to parent)",
     "src": "بيان FY-2025 — 22.0 مليون دولار في Q2-2025، بره نافذة الـTTM فبيتشال من فترة المقارنة بس"
    },
    {
@@ -482,6 +482,111 @@
     "note_ref_status": "printed",
     "basis": "after tax and minority — المنسوب لمساهمي الأم",
     "src": "قائمة الأرباح المجمعة 9 أشهر 30/9/2026 ص2 — إيضاح 37: صافي الأرباح من العمليات غير المستمرة 451,087,087 إجمالي، منها 410,175,122 لمساهمي الشركة الأم و40,911,965 للحقوق غير المسيطرة. عمود الثلاثة أشهر: 384,223,291 إجمالي منها 371,524,016 للأم و12,799,275 للأقلية. الفرق بين 410.18 (9 أشهر) و371.52 (الربع) = 38.65 تراكم نفس بند العمليات غير المستمرة في H1-2026، مش بند تاني."
+   },
+   {
+    "id": "ORWE|2026-09-30|بيع أصول ثاب",
+    "ticker": "ORWE",
+    "label": "بيع أصول ثابتة",
+    "amount_m": 559.987709,
+    "ccy": "EGP",
+    "class": "pnl",
+    "span_from": "2025-10-01",
+    "span_to": "2026-09-30",
+    "apply": "deduct",
+    "note_ref": null,
+    "note_ref_status": "printed",
+    "basis": "same unit as the numerator (attributable to parent)",
+    "src": "قائمة الدخل ص5 — 559,987,709 جنيه بيع أصول ثابتة"
+   },
+   {
+    "id": "CIRA|2026-09-30|شراء بأقل من",
+    "ticker": "CIRA",
+    "label": "شراء بأقل من القيمة العادلة",
+    "amount_m": 132.341331,
+    "ccy": "EGP",
+    "class": "pnl",
+    "span_from": "2025-10-01",
+    "span_to": "2026-09-30",
+    "apply": "deduct",
+    "note_ref": null,
+    "note_ref_status": "printed",
+    "basis": "same unit as the numerator (attributable to parent)",
+    "src": "ص10–11 — 132,341,331 جنيه ربح شراء بأقل من القيمة العادلة"
+   },
+   {
+    "id": "RACC|2026-09-30|بيع أصول ثاب",
+    "ticker": "RACC",
+    "label": "بيع أصول ثابتة",
+    "amount_m": 1.638104,
+    "ccy": "EGP",
+    "class": "pnl",
+    "span_from": "2025-10-01",
+    "span_to": "2026-09-30",
+    "apply": "deduct",
+    "note_ref": null,
+    "note_ref_status": "printed",
+    "basis": "same unit as the numerator (attributable to parent)",
+    "src": "إيضاح 5 — 1,638,104 جنيه"
+   },
+   {
+    "id": "RMDA|2026-09-30|بيع أصول ثاب",
+    "ticker": "RMDA",
+    "label": "بيع أصول ثابتة",
+    "amount_m": 0.209357,
+    "ccy": "EGP",
+    "class": "pnl",
+    "span_from": "2025-10-01",
+    "span_to": "2026-09-30",
+    "apply": "deduct",
+    "note_ref": null,
+    "note_ref_status": "printed",
+    "basis": "same unit as the numerator (attributable to parent)",
+    "src": "قائمة التدفقات — 209,357 جنيه"
+   },
+   {
+    "id": "CLHO|2026-09-30|بيع أصول ثاب",
+    "ticker": "CLHO",
+    "label": "بيع أصول ثابتة",
+    "amount_m": 2.13824,
+    "ccy": "EGP",
+    "class": "pnl",
+    "span_from": "2025-10-01",
+    "span_to": "2026-09-30",
+    "apply": "deduct",
+    "note_ref": null,
+    "note_ref_status": "printed",
+    "basis": "same unit as the numerator (attributable to parent)",
+    "src": "التدفقات ص6 — 2,138,240 جنيه"
+   },
+   {
+    "id": "VLMRA|2026-09-30|بنود غير متك",
+    "ticker": "VLMRA",
+    "label": "بنود غير متكررة",
+    "amount_m": 6.46,
+    "ccy": "USD",
+    "class": "pnl",
+    "span_from": "2025-10-01",
+    "span_to": "2026-09-30",
+    "apply": "deduct",
+    "note_ref": null,
+    "note_ref_status": "printed",
+    "basis": "same unit as the numerator (attributable to parent)",
+    "src": "إصدار النتائج — 6,460,000 دولار"
+   },
+   {
+    "id": "EGAL|2026-09-30|خسائر غير عا",
+    "ticker": "EGAL",
+    "label": "خسائر غير عادية (بتتضاف للربح — سالب)",
+    "amount_m": -22.384634,
+    "ccy": "EGP",
+    "class": "pnl",
+    "span_from": "2025-10-01",
+    "span_to": "2026-09-30",
+    "apply": "deduct",
+    "note_ref": null,
+    "note_ref_status": "printed",
+    "basis": "same unit as the numerator (attributable to parent)",
+    "src": "خسائر غير عادية 22,384,634 جنيه في 9M-2026 — الخصم بالسالب يعني إضافة للربح"
    }
   ],
   "recurring_items": [
@@ -534,16 +639,16 @@
    "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
   },
   "ARCC": {
-   "state": "unchecked",
-   "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
+   "state": "named_not_computed",
+   "why": "بند مسمّى لكن المبلغ مش محسوب عندنا — مسجّل ومش متطبق"
   },
   "CIRA": {
-   "state": "unchecked",
-   "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
+   "state": "complete",
+   "why": "ص10–11 — بند مسمّى"
   },
   "CLHO": {
-   "state": "unchecked",
-   "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
+   "state": "complete",
+   "why": "التدفقات ص6 — بند مسمّى"
   },
   "CPCI": {
    "state": "unchecked",
@@ -558,8 +663,8 @@
    "why": "إيضاحات EFIH مقروءة (31 و39): حصة مجلس الإدارة والعاملين مسجلة كمرجع مش متطبقة — المضاعف على ربح قبل الخصم؛ مفيش بند غير متكرر مطبق"
   },
   "EGAL": {
-   "state": "unchecked",
-   "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
+   "state": "complete",
+   "why": "خسائر غير عادية 9M-2026 — بند مسمّى"
   },
   "ETEL": {
    "state": "unchecked",
@@ -574,8 +679,8 @@
    "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
   },
   "JUFO": {
-   "state": "unchecked",
-   "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
+   "state": "none",
+   "why": "تعويض متكرر سنويًا — مش بند غير متكرر"
   },
   "LCSW": {
    "state": "unchecked",
@@ -602,20 +707,20 @@
    "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
   },
   "ORWE": {
-   "state": "unchecked",
-   "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
+   "state": "complete",
+   "why": "قائمة الدخل ص5 — بند مسمّى"
   },
   "PHDC": {
    "state": "unchecked",
    "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
   },
   "RACC": {
-   "state": "unchecked",
-   "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
+   "state": "complete",
+   "why": "إيضاح 5 — بند مسمّى"
   },
   "RMDA": {
-   "state": "unchecked",
-   "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
+   "state": "complete",
+   "why": "التدفقات — بند مسمّى"
   },
   "SAUD": {
    "state": "unchecked",
@@ -630,8 +735,8 @@
    "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
   },
   "VLMRA": {
-   "state": "unchecked",
-   "why": "إيضاحات السهم ما اتقرأتش — مش «مفيش بند»"
+   "state": "complete",
+   "why": "إصدار النتائج — بند مسمّى"
   },
   "BONY": {
    "state": "none",
