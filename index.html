@@ -2864,7 +2864,12 @@ function fitAllLines(){document.querySelectorAll('.fvxt[data-fitline]:not([data-
 /* قرار 1/1/2027 (بعد ملاحظة المجلس): مفيش وقف قيمة على الشاشة — حذف القيمة من العرض محتاج موافقة أحمد.
    التحفظ بيتكتب سطر على الكارت نفسه بدل ما الرقم يختفي. الميكانيكا لسه موجودة وفاضية لو احتجناها. */
 const SUSPEND_FV={};
-const FVNOTE={LCSW:'أساس ربحية السهم غير محسوم (اندماج/ربح منسوب) — قيد المراجعة'};
+const FVNOTE={LCSW:'أساس ربحية السهم غير محسوم (اندماج/ربح منسوب) — قيد المراجعة',
+ /* قرار 1/1/2027: BONY — سطر واحد للعلم بس. الرقم 219 اللي كان المجلس بيتكلم عنه اتسحب (بلا مصدر)،
+    والقيمة والدرجة والقرار ما بيتغيروش. الأرقام من البيان المطبوع 9 أشهر 2026 ص5 (Forvis Mazars، مراجعة محدودة 12/11/2026). */
+ BONY:'الربح شامل 1,386.8 مليون جنيه أرباح تقييم عقاري غير محققة (9 أشهر 2026)'};
+ /* قرار 1/1/2027: أساس عدد الأسهم لسطر المصدر الخارجي لما يبقى مش موثّق — يتقال، ومفيش تسوية من غير مستند. */
+const TBLBASIS={EFIH:'أساس عدد الأسهم غير موثّق'};
 function fvSuspended(tk){return !!SUSPEND_FV[tk]}
 function monthRows(ps){if(!ps.ok)return [];const rows=[],by={};ps.days.forEach((d,i)=>{const m=d.slice(0,7);(by[m]=by[m]||[]).push(i)});
  Object.keys(by).sort().forEach(m=>{const ii=by[m],i0=ii[0],i1=ii[ii.length-1],prevI=i0-1,start=prevI>=0?ps.V[prevI]:0,end=ps.V[i1],fl=ii.reduce((a,i)=>a+ps.flows[i],0);
@@ -7461,6 +7466,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _tblSrc=(v.fvTblVal!=null&&isN(v.fvTblGap))
   ?('<div class="fvxt" data-fitline dir="rtl"><span>'+L('قيمة خارجية')+' <b>'+fmt(v.fvTblVal)+'</b>'
     +' · '+L(v.fvTblShort||'مصدر خارجي')+' '+String(v.fvTblDate||'').split('-').reverse().join('/')
+    +((typeof TBLBASIS!=='undefined'&&TBLBASIS[tk])?(' · '+L(TBLBASIS[tk])):'')
     +' · '+(v.fvTblDrop
       ? L('المصدر بعيد '+fmt(Math.abs(v.fvTblGap)*100,1)+'% عن قيمتنا')
       : ((v.fvTblGap>=0?'+':'−')+fmt(Math.abs(v.fvTblGap)*100,1)+'% '+L('عن قيمتنا')+' · '+L('بوزن '+Math.round((v.fvTblW||0)*100)+'%')))
