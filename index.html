@@ -7483,17 +7483,29 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
     الرسم بقى هنا بـspread0 (تباعد {قيمتنا + المراجع المؤهلة}) زي القاعدة المكتوبة، وسطر «المصدر بعيد» بلا تغيير.
     الأرقام زي ما هي — الرسم بس. */
  const _sp0v=isN(v.fvSpread0)?v.fvSpread0:null;
- const _rangeLine=(v.showRange&&v.refRange)
-  ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L('نطاق معروض: '+fmt(v.refRange[0])+'–'+fmt(v.refRange[1])+(isN(_sp0v)?(' (تشتت '+fmt(_sp0v*100,1)+'%)'):''))+'</div>'):'';
+ /* تصحيح 1/1/2027: «تشتت» لازم يكون تشتت المصادر نفسها (أعلى−أقل)÷أقل — مش فجوة قيمتنا عن المراجع.
+    الرقمين بقوا منفصلين باسمين صح: نطاق المراجع وتشتتها، وسطر مستقل لبعد قيمتنا عن منتصف المراجع. */
+ const _refLo=Array.isArray(v.refRange)?v.refRange[0]:null,_refHi=Array.isArray(v.refRange)?v.refRange[1]:null;
+ const _refSpread=(isN(_refLo)&&isN(_refHi)&&_refLo>0)?((_refHi-_refLo)/_refLo):null;
+ const _refMid=(isN(_refLo)&&isN(_refHi))?((_refLo+_refHi)/2):null;
+ const _ourGap=(isN(_refMid)&&_refMid>0&&isN(fv))?((fv/_refMid-1)*100):null;
+ const _rangeLine=(v.showRange&&isN(_refLo)&&isN(_refHi))
+  ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L('نطاق المراجع: '+fmt(_refLo)+'–'+fmt(_refHi)+(_refSpread!=null?(' · تشتت المصادر '+fmt(_refSpread*100,1)+'%'):''))+'</div>'):'';
+ /* المقياس المثبت (النماذج + ميوس 1/1/2027): |قيمتنا ÷ منتصف المراجع − 1| — رقم واحد على الشاشة،
+    القارئ يقسم الرقمين اللي شايفهم ويطلع نفس النسبة، والاتجاه بالسالب/الموجب. التحذير فوق 40% على نفس الرقم.
+    كلمة «تشتت» ممنوعة على مقياس قيمتنا — «تشتت» للمصادر بس. */
+ const _gapLine=(_ourGap!=null&&isN(_refMid))
+  ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:2px">'+L('قيمتنا '+fmt(fv)+' '+(_ourGap>=0?'أعلى':'أقل')+' بـ'+fmt(Math.abs(_ourGap),1)+'٪ من منتصف المراجع ('+fmt(_refMid)+')')+'</div>'):'';
  const _outsideLine=v.outsideRefs
   ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('خارج نطاق المراجع — يستحق مراجعة')+'</div>'):'';
- const _spreadLine=(isN(_sp0v)&&_sp0v>CF.P.fvSpreadMax)
-  ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('تحذير: القيم العادلة متباعدة — التباعد '+fmt(_sp0v*100,1)+'%. لا حظر ولا حذف قرار بسببه.')+'</div>'):'';
+ /* التحذير على المقياس المثبت نفسه (|قيمتنا ÷ منتصف المراجع − 1| > 40%)، مش على fvSpread0. */
+ const _spreadLine=(_ourGap!=null&&Math.abs(_ourGap)>CF.P.fvSpreadMax*100)
+  ?('<div style="color:var(--am);font-size:11.5px;font-weight:700;margin-top:3px">'+L('قيمتنا بعيدة عن منتصف المراجع '+fmt(Math.abs(_ourGap),1)+'٪ — فوق 40٪. لا حظر ولا حذف قرار بسببه.')+'</div>'):'';
  /* سطر الزيادة المعلنة (MPCI · EFIH) وسطر هدف المحلل (FAIT): عرض بس — مش داخلين في أي حساب ولا في التباعد. */
  const _ci=CAPINC[tk];
  const _capLine=_ci?('<div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.7;color:var(--am)"><b>'+L(_ci.head)+'</b> — '+L(_ci.body)+'</div>'):'';
  const _anLine=(v.analyst||[]).length?('<div class="mut" style="font-size:11.5px;line-height:1.7;margin-top:5px">'+L('هدف محلل: ')+(v.analyst||[]).map(a=>L(a.source)+' '+L(fmt(a.value))+(a.date?(' · '+L(a.date)):(' · '+L('التاريخ غير موثق')))).join(' · ')+' — '+L('هدف واحد وعدد أسهمه غير موثق؛ مش داخل الحساب ولا في التباعد')+'</div>'):'';
- return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_rangeLine}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
+ return `<div class="card d2" id="fv2"><div class="h">${_fvT()}${chip}</div>${bar}${_fpCap}${_rangeLine}${_gapLine}${_outsideLine}${_spreadLine}${_refSrc}${_tblSrc}${_anLine}${_capLine}</div>`;}
 /* نطاق التعزيز (للمملوك): نفس addZoneRC — الشريط بين السعر والنطاق، والشارة من حالة البوابة. */
 function azCard2(tk){
  const p=position(tk),pr=px(tk);
