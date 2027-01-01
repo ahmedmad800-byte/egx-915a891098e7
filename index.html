@@ -3301,7 +3301,12 @@ const TTM_DOC={EFIH:{sum:3169.043997,mode:'replace',ccy:'EGP',from:'2025-10-01',
  POUL:{sum:1959.77,mode:'replace',ccy:'EGP',from:'2025-10-01',to:'2026-09-30',
   src:'9M-2026 المطبوع لمساهمي الأم 1,439.383998 + Q4-2025 520.39 = 1,959.77 مليون — مطبوع مجمّع، مش مجموع صفوف'},
  AMIA:{sum:722.043074,mode:'replace',ccy:'EGP',from:'2025-10-01',to:'2026-09-30',
-  src:'9M-2026 المطبوع لمساهمي الأم 631.418833 (قائمة الأرباح ص2) + Q4-2025 90.624241 (السنة 2025 المعلنة 353.99 − 9M-2025 المطبوع 263.365759) = 722.04 مليون. مجموع صفوفنا 808.53 والفرق 86.49 — المطبوع يحكم ومفيش توزيع للفرق على الأرباع'}};
+  src:'9M-2026 المطبوع لمساهمي الأم 631.418833 (قائمة الأرباح ص2) + Q4-2025 90.624241 (السنة 2025 المعلنة 353.99 − 9M-2025 المطبوع 263.365759) = 722.04 مليون. مجموع صفوفنا 808.53 والفرق 86.49 — المطبوع يحكم ومفيش توزيع للفرق على الأرباع'},
+ /* RACC (1/1/2027): صفوف الربعين 2026-06 و2026-09 مش صالحة — المطبوع بيطلع صافي إجمالي (53.643224 و119.299190)
+    والمنسوب للربعين مش مطبوع. البسط من المطبوع المجمّع: Q4-2025 منسوب 98.766901 + 9M-2026 منسوب 247.443899
+    = 346.210800. الثلاثة أرباع 2026 تجمع بالمطبوع 253.186523 (80.244109 + 53.643224 + 119.299190). */
+ RACC:{sum:346.2108,mode:'replace',ccy:'EGP',from:'2025-10-01',to:'2026-09-30',
+  src:'مطبوع: Q4-2025 المنسوب 98.766901 (FY-2025 منسوب 316.300435 − 9M-2025 منسوب 217.533534) + 9M-2026 المنسوب المطبوع 247.443899 = 346.210800 — الربعان 2026-06 و2026-09 داخلين من المطبوع المجمّع'}};
 function epsCore(tk){try{
   const o=(window.QALL||{})[tk]||{};
   const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&p.row_usable!==false&&isN(((p.key_items||{}).net_income||{}).value)).sort((a,b)=>a.period_end<b.period_end?-1:1);
@@ -3349,7 +3354,11 @@ function epsCore(tk){try{
   else if(_reg&&_reg.ccy){ccy=_reg.ccy;ccyRead=true;ccySrc='register:'+(((_reg.evidence||[])[0]||{}).kind||'')}
   else if(noteHasEGP){ccyRead=true;ccySrc='row_note'}
   const mc=mcapOf(tk);
-  const from=w[0].period_end,to=w[3].period_end,last=qLatest();
+  /* 1/1/2027: لما البسط مطبوع مجمّع لفترة محددة (TTM_DOC.mode='replace' مع from/to)، نافذة الـEPS هي فترة
+     المطبوع نفسها، مش آخر أربع صفوف. RACC: الربعان 2026-06 و2026-09 صفوفهم مش صالحة (تقسيم المنسوب مش مطبوع)،
+     والمطبوع 9 أشهر 2026 منسوبًا بيغطيهم — فالنافذة 2025-10-01 → 2026-09-30. */
+  const _tdWin=(_td&&_td.mode==='replace'&&_td.from&&_td.to&&String(_td.to).slice(0,10)>String(w[3].period_end).slice(0,10))?{f:String(_td.from).slice(0,10),t:String(_td.to).slice(0,10)}:null;
+  const from=_tdWin?_tdWin.f:w[0].period_end,to=_tdWin?_tdWin.t:w[3].period_end,last=qLatest();
   /* الخصم على صافي ربح مساهمي الأم بعد الأقلية، وقبل القسمة على عدد الأسهم. */
   const _ded=(typeof nrDed==='function')?nrDed(tk,from,to):null;
   let dedSum=0,dedItems=[];
