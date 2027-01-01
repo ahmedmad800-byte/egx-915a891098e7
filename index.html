@@ -1346,7 +1346,9 @@ const CF={supT:{JUFO:[20.58,4],MFPC:[34.84,4],TMGH:[74.7,8],MCQE:[166.7,5],CPCI:
  rk:{atr:[30,.08,.015],dd:[25,.5,0],beta:[20,1.5,.5],liq:[25,2e5,5e6]},
  /* 2027-01-01: CF.sectPE اتشال — كان صفر قارئ. المكرر بيجي من sectorPEInfo() → SECMED / sector_pe_members.json. */
  est:{'أغذية':[12.3,30.93],'نسيج':[7.9,12.26],'اتصالات وتقنية':[9.3,13.51],'أدوية':[15,31.16],'معادن وألومنيوم':[13.8,12.9],'صناعات كهربائية وهندسية':[14.7,26.61],'بترول وكيماويات':[9.8,4.79],'خدمات مالية غير مصرفية':[15.61,15.03]},
- eps:{POUL:+((520.39+614.3+656.44+151.97)/1789.35).toFixed(2),MILS:+((49.67+16.9-6.7)/10.7).toFixed(2),JUFO:+(0.43+0.45+0.48+0.44).toFixed(2),ORWE:+((2711.754538+497.36)/665.107268).toFixed(2),EFID:+(0.47+0.53+0.59+0.63).toFixed(2),EFIH:+(0.25+0.15+0.22+0.23).toFixed(2),AMIA:+((631.419+90.624)/510.570561).toFixed(2),VLMRA:+((131.9*53.87)/1183).toFixed(2),BONY:+((219*4/3)/1874.8).toFixed(2),LCSW:+((144.3+1.5)/79.991).toFixed(2),FAIT:+(8301/635.83).toFixed(2),MCQE:+(21.18+19.27-13.84).toFixed(2),RACC:+((253.2+100.5)/199.206202).toFixed(2),ETEL:+(11.93+14.28-9.94).toFixed(2),EGAL:+(37.55+11.95-5.86).toFixed(2),ORAS:+((218.0+61.5)*53.87/207.445294).toFixed(2),SAUD:4.78,PHDC:1.41,CLHO:0.44,CIRA:1.67,ISPH:+(0.76-0.53+0.73).toFixed(2)},
+ /* سعر التحويل 54.1211 = fx.json (البنك المركزي المصري، 9/12/2026، متوسط بيع وشراء) — سعر اليوم مش سعر نهاية النافذة،
+   لأن القيمة العادلة بتتقارن بسعر النهارده. كان 53.87 متكوّد بلا تاريخ. */
+ eps:{POUL:+((520.39+614.3+656.44+151.97)/1789.35).toFixed(2),MILS:+((49.67+16.9-6.7)/10.7).toFixed(2),JUFO:+(0.43+0.45+0.48+0.44).toFixed(2),ORWE:+((2711.754538+497.36)/665.107268).toFixed(2),EFID:+(0.47+0.53+0.59+0.63).toFixed(2),EFIH:+(0.25+0.15+0.22+0.23).toFixed(2),AMIA:+((631.419+90.624)/510.570561).toFixed(2),VLMRA:+((131.9*54.1211)/1183).toFixed(2),BONY:+((219*4/3)/1874.8).toFixed(2),LCSW:+((144.3+1.5)/79.991).toFixed(2),FAIT:+(8301/635.83).toFixed(2),MCQE:+(21.18+19.27-13.84).toFixed(2),RACC:+((253.2+100.5)/199.206202).toFixed(2),ETEL:+(11.93+14.28-9.94).toFixed(2),EGAL:+(37.55+11.95-5.86).toFixed(2),ORAS:+((218.0+61.5)*54.1211/207.445294).toFixed(2),SAUD:4.78,PHDC:1.41,CLHO:0.44,CIRA:1.67,ISPH:+(0.76-0.53+0.73).toFixed(2)},
  estList:{SAUD:'ربحية السهم المنشورة للبنك 2025 = 4.78 (بعد حصة العاملين). أرباح 9ش-26 ≈ 9ش-25 فالرقم يقارب آخر 12 شهرًا، لم تُراجع صفوف 9 أشهر',CLHO:'منشورة عبر مباشر (آخر 12 شهرًا)، لم تُراجع على القوائم الأصلية؛ إفصاح 9 أشهر متأخر',ORWE:'محسوبة: 9ش-26 منشور (2,711.75م بعد الأقلية) + Q4-25 مشتق (سنوي 2025 − 9ش-25)',LCSW:'محسوبة: 9ش-26 منشور من الشركة + Q4-25 منشور (1.5م)، مجموع أجزاء منشورة',AMIA:'محسوبة: 9ش-26 منشور (631.4م مجمع) + Q4-25 مشتق (سنوي 2025 − 9ش-25)',MILS:'محسوبة: ربح السنة المالية يونيو-26 من محضر الجمعية (49.67م) + ربع أول 26/27 (16.9م) − ربع أول 25/26 (6.7م). مصدر آخر يذكر 52.27م (يعطي 5.84)',ORAS:'محسوبة: 9ش-26 منشور 218.0م$ + Q4-25 منشور 61.5م$ (بيان الشركة)، تحويل بسعر 53.87 للجنيه، على 207.4م سهم بعد الدمج (أرباح OCI غير مضمّنة)',RACC:'محسوبة: 9ش-26 منشور من الشركة + Q4-25 مشتق (2025: 323.9م − 9ش-25: 223.4م)',VLMRA:'محسوبة: 9ش-26 منشور من الشركة 88.4م$ + Q4-25 مشتق، سعر صرف 53.87، 1183م سهم',BONY:'محسوبة: ربحية تشغيلية 9ش-26 منشورة 219م سنوية تقديرية (×4/3)، 2025 يتضمن أرباحًا استثنائية'},
  ext:{ADIB:[39.16,46.6],JUFO:[27.1,28],MFPC:[54.51,43],POUL:[7.51,null],ORWE:[30.85,33.5],TMGH:[92.23,130],AMOC:[15.14,15.14],EFIH:[26.51,26.65],EGAL:[345.39,343.84],ETEL:[136.65,135.61],MCQE:[182.07,182.05],MPCI:[263.89,272.17],ORAS:[1126,1040],RMDA:[5.47,5.35],SWDY:[122.79,121.57],ARCC:[78.49,70],CPCI:[548.02,574.4],EFID:[24.29,25.7],OLFI:[27.76,23.5],ISPH:[18.79,null],CLHO:[11.6,null]},
  blendOn:1,blendDiv:.4,manualOn:1,coe:.283,vLow:.8,vHigh:1.25,wt:[30,40,10,20],/* قرار أحمد 31/12/2026: الميزان 30 فني · 40 مالي · 10 جاذبية سعر · 20 أمان (كان 30/30/20/20). *//* قرار أحمد 29/12/2026 (كلام ميوس): تكلفة حقوق الملكية لكل بنك = عائد سند 10 سنين + بيتا × علاوة مخاطرة السوق.
@@ -2218,7 +2220,7 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
 const DATABLOCK={};
 /* قرار أحمد 1/1/2027 (app chat): «سهم القاهره للدواجن واقف لي لاتوقف اي كارت … وأي بيانات منتظرة يتم العمل على القديمة حتى تصدر الجديدة مع تحذير بسيط في صفحة القرار».
    فـPOUL اترفع من الحجز وبيتحسب على البيانات القديمة المتاحة. سبب الحجز الأصلي في share_counts.json (held) بيفضل موثّق — الرفع قرار مالك هنا، مش مسح لسبب الحجز. */
-const HELD_RELEASE={POUL:{by:'صاحب المشروع',date:'2027-01-01',line:'أرقام مؤقتة على بيانات ما قبل اندماج 27/9/2026 — بتتحدّث بأول قوائم مجمعة.'}};
+const HELD_RELEASE={POUL:{by:'صاحب المشروع',date:'2027-01-01'}};   /* النص الظاهر الوحيد هو NAMEWARN[tk] — مفيش نص تاني مكرر */
 const DATABLOCK_LIFT={ORAS:{by:'صاحب المشروع',needs:'أرباح 12 شهر كاملة تشمل OCI',auto:false,fromUI:false}};
 let RC=null,RCkey='',RCdirty=0;
 function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أي مسار مبكر يرجع فاضي بدل ما يحسب ويدفن قيم */
@@ -2228,7 +2230,7 @@ function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أ
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
 /* تحذير تحت اسم السهم (قرار أحمد 30 ديسمبر 2026): السهم بيشتغل عادي والتحذير بيفضل ظاهر جنب الاسم. */
 const NAMEWARN={
- ORAS:'أرقام مؤقتة: أرباح ما قبل الدمج على أسهم ما بعده (207,445,294) — بتتحدّث بأول قوائم مجمعة.',
+ ORAS:'أرقام مؤقتة: أرباح ما قبل الدمج على أسهم بعده، وشامل بند غير متكرر 7.5م$ — بتتحدّث بأول قوائم مجمعة.',
   POUL:'أرقام مؤقتة: أرباح ما قبل اندماج 27/9/2026 على أسهم ما بعده (1,789.35 مليون) — بتتحدّث بأول قوائم مجمعة.'
 };
 function nameWarn(tk){const w=NAMEWARN[tk];if(!w)return '';
@@ -7221,12 +7223,13 @@ function decCard2(tk){
  const _fg=(x.fin&&x.fin.ok&&isN(x.fin.score)&&x.fin.score<50)?('البوابة المالية: الدرجة المالية '+Math.round(x.fin.score)+' أقل من الحد 50'):null;
  if(_fg){if(p)portSub=_fg;else genSub=_fg;}
  const _portGate=/مجمّد|تعزيز موقوف/.test(String(d.t))||/البيع موقوف|سقف|بوابة التعزيز/.test(String(d.sub||''));
- const _genW=p?(_portGate?(x.generic||'—'):d.t):(x.generic||'—');
+ const _tmpW=(typeof NAMEWARN!=='undefined'&&NAMEWARN[tk])?' · أرقام مؤقتة':'';   /* جنب كلمة القرار بنفس حجمها — قرار أحمد 1/1/2027 */
+  const _genW=p?(_portGate?(x.generic||'—'):d.t):(x.generic||'—');
  const _genS=p?(_portGate&&_genW!==d.t?('الفرق بسبب بوابة محفظة: '+short(d.sub||d.t)):genSub):genSub;
  const conf=isN(sg&&sg.conf)?sg.conf:null;
  const extra=[d.sub,x.secAlert?('تنبيه تركيز قطاع '+fmt(x.secW*100,1)+'%'):null,x.resNear?'مقاومة قوية قريبة: الدفعة مخفضة':null,x.fvWarn?'القيم العادلة متباعدة وغير موثوقة — تحذير فقط':null,(x.mgInfo&&(x.mg||x.mgInfo.expired))?mgLine(x.mgInfo,x.mg):null].filter(Boolean).join(' · ');
  return `<div class="card d2" id="decBlock"><div class="d2dec"${p?' style="grid-template-columns:1fr 1fr"':' style="grid-template-columns:1fr"'}>
-  ${p?`<div class="dbox ${d2c(d.t)}"><div class="lbl">قرار محفظة</div><div class="val">${L(d.t)}</div>${portSub?`<div class="sub">${L(portSub)}</div>`:''}</div><div class="dbox ${d2c(_genW)}"><div class="lbl">قرار عام</div><div class="val">${L(_genW)}</div>${_genS?`<div class="sub">${L(_genS)}</div>`:''}</div>`:`<div class="dbox ${d2c(x.generic)}"><div class="lbl">قرار عام</div><div class="val">${L(x.generic||'—')}</div>${genSub?`<div class="sub">${L(genSub)}</div>`:''}</div>`}</div>
+  ${p?`<div class="dbox ${d2c(d.t)}"><div class="lbl">قرار محفظة</div><div class="val">${L(d.t)}</div>${portSub?`<div class="sub">${L(portSub)}</div>`:''}</div><div class="dbox ${d2c(_genW)}"><div class="lbl">قرار عام</div><div class="val">${L(_genW)}${_tmpW?`<span style="color:var(--amt)">${L(_tmpW)}</span>`:''}</div>${_genS?`<div class="sub">${L(_genS)}</div>`:''}</div>`:`<div class="dbox ${d2c(x.generic)}"><div class="lbl">قرار عام</div><div class="val">${L(x.generic||'—')}${_tmpW?`<span style="color:var(--amt)">${L(_tmpW)}</span>`:''}</div>${genSub?`<div class="sub">${L(genSub)}</div>`:''}</div>`}</div>
   <div class="d2rings">${d2count(met,n,'الشروط','d2cond','عدد شروط الدخول المتحققة من إجماليها — نفس عدّاد البوابة، مش احتمال نجاح.')}${d2ring(J,'درجة الإشارة','من 100','d2sig','درجة السهم الكلية من 100 — نفس الرقم اللي في تفاصيل الدرجة، مش احتمال نجاح.'+(conf!=null?(' قوة الإشارة '+fmt(conf,0)+'%.'):'')+(extra?(' '+extra):''))}</div></div>`;}
 /* وزن السهم مقابل السقف — نفس أرقام كارت المركز (posCard3) بلا تكرار: مكان واحد للوزن. */
 function wcapCard2(tk){const p=position(tk);
@@ -7299,7 +7302,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
  const fv=isN(v.displayValue)?v.displayValue:(isN(v.AHcalc)?v.AHcalc:null);
- const chipTxt=v.fvRefOnly?'مرجع خارجي':(isN(v.displayValue)?'تقديرية':(v.fvState||v.fvLabel||'غير مكتملة'));
+ const chipTxt=(v.fvRefOnly?'مرجع خارجي':(isN(v.displayValue)?'تقديرية':(v.fvState||v.fvLabel||'غير مكتملة')))+((typeof NAMEWARN!=='undefined'&&NAMEWARN[tk])?' · مؤقت':'');
  /* نسبة السعر عن الأساسية — نفس معادلة سطر الكارت «السعر أعلى/أقل من القيمة العادلة بـ X%»: (السعر ÷ الأساسية − 1) × 100.
     فوق الأساسية = أحمر بعلامة +، تحتها = أخضر بعلامة −. لو الأساسية مش محسوبة، النسبة بتختفي (مفيش شرطة). */
  const _fp=(fv!=null&&isN(pr)&&pr>0&&fv>0)?(pr/fv-1)*100:null;
