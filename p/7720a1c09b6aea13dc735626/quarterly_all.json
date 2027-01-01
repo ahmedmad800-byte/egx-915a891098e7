@@ -51122,7 +51122,7 @@
     "status": "derived",
     "column_kind": "cumulative",
     "row_usable": true,
-    "row_state": "unverified",
+    "row_state": "verified",
     "period_basis": null,
     "period_source": null,
     "figure_source": "feed",
@@ -51141,7 +51141,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": null,
+    "row_note": "Q3-2025 صافي منسوب 50.6 مليون دولار — من قوائم 9 أشهر 2026 (عمود الـ3 شهور المقارن). الدليل: 9M-2025 المطبوع 133.3 − (25.1 + 57.6) = 50.6 · ومجموع أرباع 2025 بقى 194.8 = ربح السنة المطبوع في بيان FY-2025. كان 4.3 من المزوّد واتصلح 1/1/2027. الإيراد 364.0 في الصف لسه مش متحقق — مش من القوائم المقروءة.",
     "revenue_cumulative_to": 3428.3,
     "revenue_cumulative_before": 1955.9,
     "depreciation_m": -9.1,
@@ -51162,7 +51162,7 @@
       "source": "canonical"
      },
      "net_income": {
-      "value": 4.3,
+      "value": 50.6,
       "source": "canonical"
      },
      "eps": {

@@ -584,14 +584,15 @@
    "ttm_to": "2026-09-30",
    "op_line": "operating_profit",
    "revenue_ttm": 7512.1,
-   "ni_ttm": 284.5,
+   "ni_ttm": 279.5,
    "op_ttm": 435.3,
    "nonrec_rows": [],
    "nonrec_prev": [],
    "stale_quarters": 0,
    "stale": false,
    "stale_note": null,
-   "window_type": "ttm_quarters"
+   "window_type": "ttm_quarters",
+   "ni_ttm_note": "279.5 = Q4-2025 61.5 + 9M-2026 218.0 — مطبوع ومتحقق من مستندين. اتحدّث 1/1/2027 بعد تصحيح صفوف Q4-2025 وQ3-2026 وQ3-2025 في quarterly_all."
   },
   "ORWE": {
    "periods": 42,
