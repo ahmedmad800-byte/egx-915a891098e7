@@ -2215,7 +2215,10 @@ const T_=ttmScore(t,bank);if(T_){fin[t].ttm=T_;
    كان محجوز لأن أرباح ما قبل اندماج OCI كانت على عدد أسهم بعده (207,445,294).
    القرار الجديد (30/12): أوراسكوم يشتغل عادي — EPS وقيمة عادلة ودرجة ومستويات ووقف وهدف وقرار،
    والتحذير بيتكتب تحت اسم السهم (NAMEWARN) بدل وقف النشاط. الرفع = شيل السهم من DATABLOCK. */
-const DATABLOCK={};DATABLOCK['POUL']='موقوف — في انتظار أول قوائم مجمعة بعد اندماج 27/9/2026 (الربح للأرباع السابقة لـPOUL لوحدها مقابل أسهم ما بعد الاندماج)';
+const DATABLOCK={};
+/* قرار أحمد 1/1/2027 (app chat): «سهم القاهره للدواجن واقف لي لاتوقف اي كارت … وأي بيانات منتظرة يتم العمل على القديمة حتى تصدر الجديدة مع تحذير بسيط في صفحة القرار».
+   فـPOUL اترفع من الحجز وبيتحسب على البيانات القديمة المتاحة. سبب الحجز الأصلي في share_counts.json (held) بيفضل موثّق — الرفع قرار مالك هنا، مش مسح لسبب الحجز. */
+const HELD_RELEASE={POUL:{by:'صاحب المشروع',date:'2027-01-01',line:'أرقام مؤقتة على بيانات ما قبل اندماج 27/9/2026 — بتتحدّث بأول قوائم مجمعة.'}};
 const DATABLOCK_LIFT={ORAS:{by:'صاحب المشروع',needs:'أرباح 12 شهر كاملة تشمل OCI',auto:false,fromUI:false}};
 let RC=null,RCkey='',RCdirty=0;
 function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أي مسار مبكر يرجع فاضي بدل ما يحسب ويدفن قيم */
@@ -2225,7 +2228,8 @@ function getRC(){if(!window.DGATE_OK)return {};   /* حارس البوابة: أ
 const META={};EGXD.stocks.forEach(x=>META[x.t]=x);
 /* تحذير تحت اسم السهم (قرار أحمد 30 ديسمبر 2026): السهم بيشتغل عادي والتحذير بيفضل ظاهر جنب الاسم. */
 const NAMEWARN={
- ORAS:'الأرقام محسوبة على عدد الأسهم بعد إتمام اندماج OCI: 207,445,294 سهم (العدد المعتمد). العدد المطبوع في القوائم 30/06/2026 كان 110,243,935 قبل الدمج، ومش مستخدم في أي رقم على الكارت.'
+ ORAS:'الأرقام محسوبة على عدد الأسهم بعد إتمام اندماج OCI: 207,445,294 سهم (العدد المعتمد). العدد المطبوع في القوائم 30/06/2026 كان 110,243,935 قبل الدمج، ومش مستخدم في أي رقم على الكارت.',
+  POUL:'أرقام مؤقتة: أرباح ما قبل اندماج 27/9/2026 على أسهم ما بعده (1,789.35 مليون) — بتتحدّث بأول قوائم مجمعة.'
 };
 function nameWarn(tk){const w=NAMEWARN[tk];if(!w)return '';
  return '<div class="nwarn" style="font-size:11.5px;line-height:1.6;margin-top:3px;color:var(--am)">'+L(w)+'</div>'}
@@ -3271,7 +3275,7 @@ function countCheck(tk){try{
   const hasSecond=isN(r.count_second_m),kind=r.count_second_kind||null;
   /* اسم وقفه السجل نفسه: العدد مش محسوم أو المدخل غير متحقق (ISPH، FAIT). */
   const heldWhy=((window.SHARES||{}).held||{})[tk];
-  if(heldWhy)return {verdict:'held_data',trusted:mc.count,heldWhy:heldWhy,cell:null,drift:null,pe:null};
+  if(heldWhy&&!(typeof HELD_RELEASE!=='undefined'&&HELD_RELEASE[tk]))return {verdict:'held_data',trusted:mc.count,heldWhy:heldWhy,cell:null,drift:null,pe:null};
   /* انزياح القاسم بين نسختين من كودنا: سطر يتكتب، مش سبب لوقف المكرر. */
   const drift=(kind==='old_divisor'&&hasSecond&&isN(r.count_second_vs_count_pct)&&Math.abs(r.count_second_vs_count_pct)>SECOND_TOL)
     ?{count:r.count_second_m,pct:r.count_second_vs_count_pct}:null;
@@ -7863,27 +7867,29 @@ function d3Tech(head,tk){
  </div></div>`;
  /* ط) أهداف المحللين */
  const A=(typeof ANL!=='undefined'&&ANL.t)?ANL.t[tk]:null;
- /* قرار أحمد 1/1/2027 (مراجعة شريط المحللين): مصدر واحد على المحور — النطاق والمتوسط لازم يكونوا من نفس المصدر.
-    Investing لو مسجّل عنده نطاق (أدنى/أعلى) هو اللي يرسم البار ومتوسطه هو العلامة؛ لو مفيش، نطاق TradingView لوحده
-    بلا متوسط؛ ولو مفيش نطاق خالص، المتوسطات بس كل واحد جنبه مصدره. ممنوع خلط مصدرين على محور واحد. */
+ /* قرار أحمد 1/1/2027 (app chat): «حتى لو من كذا مصدر، اقل واعلي قيمة، وتكتب تحت اقل قيمة مصدرها وتحت اعلي قيمة
+    مصدرها، والتفاصيل لكل المصادر وأرقامها وعدد محللينها في الأيقونة زي ما اتفقنا قبل كدا».
+    فالبار من أقل قيمة لأعلى قيمة عبر كل المصادر، وتحت كل طرف اسم مصدره، وكل رقم في (i) بمصدره وعدد محللينه. */
  const inv=(A&&ANL_SRC.i&&A.i&&isN(A.i[0]))?A.i[0]:null, invN=(A&&ANL_SRC.i&&A.i&&A.i[1]!=null)?A.i[1]:null;
  const invLo=(A&&ANL_SRC.i&&A.i&&isN(A.i[2]))?A.i[2]:null, invHi=(A&&ANL_SRC.i&&A.i&&isN(A.i[3]))?A.i[3]:null;
  const tvLo=(A&&A.v&&isN(A.v[0]))?A.v[0]:null, tvHi=(A&&A.v&&isN(A.v[1]))?A.v[1]:null;
  const asV=(A&&ANL_SRC.a&&A.a&&isN(A.a[0]))?A.a[0]:null, asN=(A&&ANL_SRC.a&&A.a&&A.a[1]!=null)?A.a[1]:null;
  const anlN=invN!=null?invN:asN;
- const invRng=(invLo!=null&&invHi!=null&&invHi>invLo), tvRng=(tvLo!=null&&tvHi!=null&&tvHi>tvLo);
- const barSrc=invRng?'investing':(tvRng?'tv':null);
- const barLo=barSrc==='investing'?invLo:(barSrc==='tv'?tvLo:null);
- const barHi=barSrc==='investing'?invHi:(barSrc==='tv'?tvHi:null);
- const barMark=barSrc==='investing'?inv:null;
+ const invRng=(invLo!=null&&invHi!=null&&invHi>invLo);
+ const _aV=[];
+ if(tvLo!=null)_aV.push({v:tvLo,src:'TradingView'});
+ if(tvHi!=null)_aV.push({v:tvHi,src:'TradingView'});
+ if(inv!=null)_aV.push({v:inv,src:'Investing.com'});
+ if(asV!=null)_aV.push({v:asV,src:'AlphaSpread'});
+ const _loE=_aV.length?_aV.reduce((a,b)=>(b.v<a.v?b:a)):null;
+ const _hiE=_aV.length?_aV.reduce((a,b)=>(b.v>a.v?b:a)):null;
+ const anlLo=_loE?_loE.v:null, anlHi=_hiE?_hiE.v:null, anlLoSrc=_loE?_loE.src:null, anlHiSrc=_hiE?_hiE.src:null;
  const anlAvg=inv!=null?inv:asV;
- const anlBar=(()=>{if(barSrc==null)return '';
-  const lo=Math.min(barLo,price),hi=Math.max(barHi,price),pad=(hi-lo)*.08||1;
+ const anlBar=(()=>{if(anlLo==null||anlHi==null||!(anlHi>anlLo))return '';
+  const lo=Math.min(anlLo,price),hi=Math.max(anlHi,price),pad=(hi-lo)*.08||1;
   const P=v=>Math.max(0,Math.min(100,(v-(lo-pad))/((hi+pad)-(lo-pad))*100));
-  const cap=barSrc==='investing'?('Investing.com · '+(invN!=null?(invN==1?'محلل واحد':invN+' محللين'):'عدد المحللين غير متاح')):'TradingView · نطاق بلا متوسط';
-  return `<div class="tbar rng anlb"><span class="mka" style="inset-inline-start:${P(price).toFixed(1)}%"><span class="halopx tnum">${fmt(price)}</span><span class="halo"></span></span>${barMark!=null?`<span class="avg" style="inset-inline-start:${P(barMark).toFixed(1)}%"></span>`:''}</div>
-  <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(barLo)}</span></span>${barMark!=null?`<span>${L('متوسط')} <span class="tnum">${fmt(barMark)}</span></span>`:''}<span>${L('أعلى')} <span class="tnum">${fmt(barHi)}</span></span></div>
-  <div class="mut" style="font-size:11px;margin-top:2px">${L(cap)}</div>`})();
+  return `<div class="tbar rng anlb"><span class="mka" style="inset-inline-start:${P(price).toFixed(1)}%"><span class="halopx tnum">${fmt(price)}</span><span class="halo"></span></span></div>
+  <div class="tends"><span>${L('أدنى')} <span class="tnum">${fmt(anlLo)}</span> <span class="mut" style="font-size:10.5px">${L(anlLoSrc)}</span></span><span>${L('أعلى')} <span class="tnum">${fmt(anlHi)}</span> <span class="mut" style="font-size:10.5px">${L(anlHiSrc)}</span></span></div>`})();
  const anlAvgLines=[];
  if(inv!=null)anlAvgLines.push('Investing.com '+fmt(inv,2)+(invN!=null?' · '+(invN==1?'محلل واحد':invN+' محللين'):''));
  if(asV!=null)anlAvgLines.push('AlphaSpread '+fmt(asV,2)+(asN!=null?' · '+(asN==1?'محلل واحد':asN+' محللين'):''));
