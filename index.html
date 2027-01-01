@@ -3183,7 +3183,9 @@ const DOC_TTM={ORAS:{sum:279.5,ccy:'USD',from:'2025-10-01',to:'2026-09-30',
    = 1,959.77 مليون. مجموع الصفوف 1,943.10، والفرق 16.67 مليون جاي من إعادة توزيع حصة الأقلية في المطبوع المجمّع.
    mode:'replace' معناها الرقم الموثّق هو البسط، مش cross-check (زي DOC_TTM لأوراسكوم). */
 const TTM_DOC={POUL:{sum:1959.77,mode:'replace',ccy:'EGP',from:'2025-10-01',to:'2026-09-30',
-  src:'9M-2026 المطبوع لمساهمي الأم 1,439.383998 + Q4-2025 520.39 = 1,959.77 مليون — مطبوع مجمّع، مش مجموع صفوف'}};
+  src:'9M-2026 المطبوع لمساهمي الأم 1,439.383998 + Q4-2025 520.39 = 1,959.77 مليون — مطبوع مجمّع، مش مجموع صفوف'},
+ AMIA:{sum:722.043074,mode:'replace',ccy:'EGP',from:'2025-10-01',to:'2026-09-30',
+  src:'9M-2026 المطبوع لمساهمي الأم 631.418833 (قائمة الأرباح ص2) + Q4-2025 90.624241 (السنة 2025 المعلنة 353.99 − 9M-2025 المطبوع 263.365759) = 722.04 مليون. مجموع صفوفنا 808.53 والفرق 86.49 — المطبوع يحكم ومفيش توزيع للفرق على الأرباع'}};
 function epsCore(tk){try{
   const o=(window.QALL||{})[tk]||{};
   const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end&&!pBasis(tk,p.period_end)&&p.row_usable!==false&&isN(((p.key_items||{}).net_income||{}).value)).sort((a,b)=>a.period_end<b.period_end?-1:1);
@@ -3215,9 +3217,11 @@ function epsCore(tk){try{
   const scopes=[...new Set(w.map(p=>(p.eps_numerator_scope||'').trim()).filter(x=>x&&x!=='not_known'))];
   if(scopes.length>1)return {na:true,why:'نطاق البسط مختلف بين أرباع النافذة ('+scopes.join(' / ')+') — مفيش جمع لنطاقين'};
   const sum=Math.round(nums.reduce((a,x)=>a+x.v,0)*100)/100;
-  /* البسط الموثّق (TTM_DOC) بيحل محل مجموع الصفوف لما mode='replace' — المطبوع المجمّع أثق من الجمع. */
+  /* البسط الموثّق (TTM_DOC) بيحل محل مجموع الصفوف لما mode='replace'. ولو مجموع الصفوف اختلف عن المطبوع
+     أكتر من السماحية، المطبوع يحكم والصفوف تتعلّم — مفيش توزيع للفرق على الأرباع. */
   const _td=(typeof TTM_DOC!=='undefined')?TTM_DOC[tk]:null;
-  const sumEff=(_td&&_td.mode==='replace'&&isN(_td.sum))?_td.sum:sum;
+  let sumEff=(_td&&_td.mode==='replace'&&isN(_td.sum))?_td.sum:sum;
+  const _rowMismatch=(_td&&isN(_td.sum))?{rowSum:sum,printed:_td.sum,diff:Math.round((sum-_td.sum)*100)/100,tol:Math.round(nrTol(_td.sum)*100)/100,exceeds:Math.abs(sum-_td.sum)>nrTol(_td.sum)}:null;
   /* عملة النافذة، بأولوية: عمود العملة في الصف، وإلا سجل العملة (currency.json) اللي بيقرا كل إشارة عندنا
      — ملاحظة التقدير، كارت «أسهم بأساس مختلف»، سعر التحويل القديم — وإلا ملاحظة الصف، وإلا جنيه مفترض ومعلّم.
      ORAS فضل مفترضًا جنيه رغم إن التطبيق نفسه كان بيقول دولار في تلات حتت، وطلع مكرر 299x. */
@@ -3230,6 +3234,10 @@ function epsCore(tk){try{
   else if(noteHasEGP){ccyRead=true;ccySrc='row_note'}
   const mc=mcapOf(tk);
   const from=w[0].period_end,to=w[3].period_end,last=qLatest();
+  /* الخصم على صافي ربح مساهمي الأم بعد الأقلية، وقبل القسمة على عدد الأسهم. */
+  const _ded=(typeof nrDed==='function')?nrDed(tk,from,to):null;
+  let dedSum=0,dedItems=[];
+  if(_ded&&_ded.items&&_ded.items.length&&(!_ded.ccy||_ded.ccy===ccy)){dedSum=_ded.sum;dedItems=_ded.items;sumEff=Math.round((sumEff-dedSum)*1000000)/1000000}
   if(!mc)return {na:true,sum:sum,from:from,to:to,why:'مفيش عدد أسهم موثوق'};
   /* S7 (14 ديسمبر 2026، قرار أحمد): العدد الساري في تاريخ نهاية الفترة، من سجل الأعداد المطبوعة
      (share_counts.printed: كل عدد بتاريخه). القاعدة:
@@ -3267,7 +3275,7 @@ function epsCore(tk){try{
   let v=raw,fx=null;
   if(ccy!=='EGP'){const r=(window.FX||{})[ccy];if(!r||!isN(r.rate))return {na:true,sum:sum,from:from,to:to,ccy:ccy,ccyRead:ccyRead,why:'القوائم بـ'+ccy+' ومفيش سعر تحويل موثق'};
     v=Math.round(raw*r.rate*1000)/1000;fx={rate:r.rate,asof:r.asof,src:r.src}}
-  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sumEff,qSum:(sumEff!==sum?sum:null),sumBasis:(sumEff!==sum?'doc':null),numBasis:numBasis,docSum:(_doc?{sum:_doc.sum,src:_doc.src,rowsNote:_doc.rowsNote,diff:Math.round((sum-_doc.sum)*100)/100}:(_td?{sum:_td.sum,src:_td.src,rowsNote:'',diff:Math.round((sum-_td.sum)*100)/100}:null)),numScope:(scopes.length===1?scopes[0]:null),shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
+  return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sumEff,sumBeforeDed:Math.round((sumEff+dedSum)*1000000)/1000000,dedSum:dedSum,dedItems:dedItems,rowMatch:_rowMismatch,qSum:(sum!==sumEff+dedSum?sum:null),sumBasis:((sumEff+dedSum)!==sum?'doc':null),numBasis:numBasis,docSum:(_doc?{sum:_doc.sum,src:_doc.src,rowsNote:_doc.rowsNote,diff:Math.round((sum-_doc.sum)*100)/100}:(_td?{sum:_td.sum,src:_td.src,rowsNote:'',diff:Math.round((sum-_td.sum)*100)/100}:null)),numScope:(scopes.length===1?scopes[0]:null),shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
     from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
  }catch(e){return {na:true,why:'خطأ في الحساب'}}}
 /* نصيب السهم المطبوع: بعض البيانات تطبع نصيب السهم على وجه القائمة بينما عدد الأسهم المطبوع ناقص،
@@ -3418,6 +3426,39 @@ function pLabel(tk,pe){const b=pBasis(tk,pe);return b?b.period_label:null}
    لو البنود مفسّرة من المطبوع بند بند، ومرفوض لو مفيش توثيق. الوسم بيتبع الصف، وأي نمو
    جوه نافذة فيها صف معلّم ممنوع يتعرض كنمو تشغيلي. */
 function nrOf(tk,pe){try{const r=window.NONREC&&window.NONREC.rows;return (r&&r[String(tk)+'|'+String(pe)])||null}catch(e){return null}}
+/* ===== قاعدة البنود غير المتكررة — النسخة النهائية (موافقة أربعة نماذج، 1/1/2027) =====
+   1) الاستبعاد على صافي ربح مساهمي الشركة الأم بعد الأقلية، قبل القسمة على عدد الأسهم.
+   2) رقم الشركة المنشور والمفصّل للمتكرر يتقدم على إعادة احتسابنا (company_published_recurring ⇒ مفيش خصم تاني).
+   3) مطابقة الأرباع: مجموع أرباعنا لازم يساوي رقم الفترة المطبوع لمساهمي الأم. لو ما طابقش، المطبوع يحكم،
+      والصفوف تتعلّم، ومفيش توزيع للفرق على الأرباع. سماحية التقريب: max(0.5 مليون جنيه، 0.1% من المطبوع).
+   4) بند يتشال بس لو مسمّى بمبلغه في القوائم أو الإيضاحات. السهم اللي إيضاحاته ما اتقرأتش يتعلّم «لم يُفحص».
+   5) ضريبة البند المفصح عنها تتخصم الأول، والبند اللي يخص الأم ما تتخصمش منه أقلية.
+   6) ممنوع نشيل مصروف تشغيلي متكرر لمجرد إنه مسمّى «استثنائي».
+   7) ممنوع خلط بنود قائمة الدخل ببنود OCI.
+   8) إعادة التقييم غير المحققة تتشال لو مسمّاة — مش معفاة.
+   9) مفيش عتبة نسبة (5% أو غيرها).
+   10) نفس الاختبار على الـ32؛ المعيار وجود بند مسمّى جوه النافذة، مش اسم السهم.
+   البنود في non_recurring.json ← deductions.items، ولكل بند span_from/span_to والفئة class
+   (pnl = قائمة الدخل · oci = دخل شامل) عشان منع الخلط، وnote_ref وnote_ref_status. */
+const NR_TOL={abs:0.5,pct:0.001};   /* max(0.5 مليون، 0.1%) — المستخدمة في فحص مطابقة الأرباع */
+function nrTol(printed){return Math.max(NR_TOL.abs,Math.abs(printed||0)*NR_TOL.pct)}
+/* بداية النافذة = أول يوم في أول ربع، مش تاريخ نهاية الربع الأول — وإلا بند في الربع الأول نفسه بيتحسب بره النافذة. */
+function nrWinStart(fromEnd){try{const d=new Date(String(fromEnd)+'T00:00:00Z');d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-2);return d.toISOString().slice(0,10)}catch(e){return String(fromEnd)}}
+function nrDed(tk,fromQ,to){try{
+ const from=nrWinStart(fromQ);
+ const D=((window.NONREC||{}).deductions||{}).items||[];
+ let s=0;const items=[];let ccy=null;const skipped=[];
+ D.forEach(x=>{if(!x||x.ticker!==tk)return;
+  if(x.apply!=='deduct'&&x.apply!=='comparison_only')return;
+  if(x.company_published_recurring)return;
+  if(x.class==='oci')return;                       /* بنود OCI مالهاش علاقة بصافي قائمة الدخل */
+  if(!x.span_from||!x.span_to||!isN(x.amount_m))return;
+  if(!(String(x.span_from)>=String(from)&&String(x.span_to)<=String(to))){skipped.push(x);return}
+  items.push(x);s+=x.amount_m;ccy=x.ccy||ccy});
+ return {sum:Math.round(s*1000000)/1000000,items:items,ccy:ccy,skipped:skipped};
+}catch(e){return null}}
+/* حالة فحص كل سهم: فيه بند / مفيش بند / لم يُفحص. ممنوع «مفيش بند» لسهم إيضاحاته ما اتقرأتش. */
+function nrAudit(tk){try{const A=((window.NONREC||{}).audit||{})[tk];if(A&&A.state)return A;return {state:'unchecked',why:'إيضاحات السهم ما اتقرأتش'}}catch(e){return {state:'unchecked',why:'إيضاحات السهم ما اتقرأتش'}}}
 function fyEndAt(tk,date){try{const r=window.FYE&&window.FYE.tickers&&window.FYE.tickers[tk];if(!r||!r.ends)return null;let m=r.ends[0];r.ends.forEach(e=>{if(!e.from||!date||String(e.from)<=String(date))m=e});return m}catch(e){return null}}
 function fyChanged(tk){try{const r=window.FYE&&window.FYE.tickers&&window.FYE.tickers[tk];return (r&&r.changes)?r:null}catch(e){return null}}
 /* رقم الربع (قرار 10 ديسمبر 2026): من البيانات — quarter_number المحسوب من period_end على السنة المالية الصح.
@@ -3632,7 +3673,12 @@ function ttmOf(tk){
  if(_ov.every(x=>x!=null))rec[_opk]=sum(ttm,_opk);else{rec[_opk]=null;rec.opWhy='الربح التشغيلي مش موجود في كل أرباع النافذة'}
  if(prev){rec.pfrom=prev[0].period_end;rec.pto=prev[3].period_end;
   const R=k=>{const a=sum(ttm,k),b=sum(prev,k);return b?a/b-1:null};
-  rec.rev=R('revenue');rec.op=R(_opk);rec.ni=R('net_income');rec.prevNet=sum(prev,'net_income');rec.prevOp=sum(prev,_opk);rec.curOp=sum(ttm,_opk)}
+  rec.rev=R('revenue');rec.op=R(_opk);rec.ni=R('net_income');rec.prevNet=sum(prev,'net_income');rec.prevOp=sum(prev,_opk);rec.curOp=sum(ttm,_opk)
+  /* البند اللي بره نافذة الـTTM بيتشال من فترة المقارنة عشان النمو ما يتشوهش (نفس البنود المطبوعة). */
+  try{const _cd=nrDed(tk,ttm[0].period_end,ttm[3].period_end),_pd=nrDed(tk,prev[0].period_end,prev[3].period_end);
+    const _cs=Math.round((sum(ttm,'net_income')-(_cd?_cd.sum:0))*100)/100,_ps=Math.round((sum(prev,'net_income')-(_pd?_pd.sum:0))*100)/100;
+    if((_cd&&_cd.sum)||(_pd&&_pd.sum)){rec.niClean=(_ps?_cs/_ps-1:null);rec.niCleanCur=_cs;rec.niCleanPrev=_ps;rec.nrDedCur=(_cd?_cd.sum:0);rec.nrDedPrev=(_pd?_pd.sum:0)}
+  }catch(e){} }
  /* وسم البند غير المتكرر على النافذة */
  const _nrk=e=>!!nrOf(tk,e);
  rec.nrRows=ttm.map(p=>p.period_end).filter(_nrk);
@@ -7324,7 +7370,8 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
    'الدمج: الأساسية^(1−الوزن) × رقم المصدر^الوزن — وزن لكل سهم، وفوقه الجدول الخارجي بوزن '+Math.round(((typeof FV131!=='undefined'&&FV131.extTable&&FV131.extTable.w)||0.15)*100)+'%.',
    'أقل/أعلى تقدير = أصغر وأكبر رقم في {القيمة المعروضة + المراجع}.',
    'النسبة المعروضة = السعر ÷ القيمة − 1.',
-   'مش هدف ولا بوابة.'].join('\n'),'القيمة العادلة');
+   'مش هدف ولا بوابة.',
+   'مضاعف القطاع محسوب من أرباح غير منقّاة لباقي السوق، فإحنا بنطبقه على ربح نضيف.'].join('\n'),'القيمة العادلة');
  const _fvT=()=>`<div class="fv5hd"><span>${L('القيمة العادلة')}</span>${_fvI()}</div>`;
  if(typeof DATABLOCK!=='undefined'&&DATABLOCK[tk])return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة — ${L(DATABLOCK[tk])}</div></div>`;
  if(fvSuspended(tk))return `<div class="card d2"><div class="h">${_fvT()}</div><div class="mut">غير متاحة أثناء الوقف — القيمة موقوفة لمراجعة مالية، فلا تعرض كرقم تنفيذي.</div></div>`;
