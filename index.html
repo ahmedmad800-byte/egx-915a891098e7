@@ -7490,7 +7490,7 @@ function fvFit(){
     let prevRight=null;
     sorted.forEach(b=>{
      let r=b.getBoundingClientRect();
-     if(prevRight!=null&&r.left<prevRight+6){b.style.marginLeft=Math.round(prevRight+6-r.left)+'px';r=b.getBoundingClientRect()}
+     if(prevRight!=null&&r.left<prevRight+20){b.style.marginLeft=Math.round(prevRight+20-r.left)+'px';r=b.getBoundingClientRect()}
      prevRight=r.right;
     });
     /* آخر ليبل لو خرج برة الكارت يرجع لجوه بالمسافة الزيادة بس */
@@ -7499,7 +7499,7 @@ function fvFit(){
     for(let i=sorted.length-1;i>0;i--){
      const a=sorted[i-1],b=sorted[i];
      const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
-     if(ra.right>rb.left-6){a.style.marginLeft=((parseFloat(a.style.marginLeft)||0)-(ra.right-(rb.left-6)))+'px'}
+     if(ra.right>rb.left-20){a.style.marginLeft=((parseFloat(a.style.marginLeft)||0)-(ra.right-(rb.left-20)))+'px'}
     }
     sorted.forEach(b=>{const r=b.getBoundingClientRect();if(r.left<cr.left+1){b.style.marginLeft=((parseFloat(b.style.marginLeft)||0)+(cr.left+1-r.left))+'px'}});
    }
@@ -7532,6 +7532,12 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  /* قرار أحمد 1/1/2027: (i) القيمة العادلة خمس سطور قصيرة بالظبط، مفيش شرح إضافي ولا تكرار. */
  /* قرار أحمد 2/1/2027 (المسائية): الأيقونة بنود مرتبة — طريقة احتساب قيمتنا بمدخلاتها، وبعدها كل مصدر خارجي بقيمته.
     و«إجماع البحث» المجمّع بقى سطر هنا مش رقم على البار. */
+ const _consDiff=(function(){try{const _r=(v.refs||[]).filter(z=>isN(z)&&z>0);
+   if(!isN(v.fvTblVal)||!_r.length)return '';
+   const _lo=Math.min.apply(null,_r),_hi=Math.max.apply(null,_r);
+   if(v.fvTblVal>_hi+1e-9||v.fvTblVal<_lo-1e-9)return ' · مجموعة مختلفة عن المصادر المعروضة — الرقم برة نطاقهم ومش متجمّع منهم';
+   return ' · من نفس مجموعة المصادر المعروضة';
+  }catch(e){return ''}})();
  const _fvI=()=>infoBtn('d2fv_'+tk,[
    'القيمة العادلة = تقديرنا الداخلي من القوائم؛ المصادر الخارجية على البار للمقارنة ومش داخلة في الرقم.',
    (function(){try{const _b=((META[tk]||{}).type==='بنك');
@@ -7541,9 +7547,8 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
        +' × معامل النمو AG '+fmt(v.AG,3)+' × تعديل النشاط AX '+fmt(v.AX,3)+' = '+fmtP(v.displayValue)
        +' · عدد الأسهم '+(isN(_e.shares)?fmt(_e.shares,3)+' مليون':'غير موثق')+' · فترة EPS '+((_e.from&&_e.to)?(_e.from+' إلى '+_e.to):'غير موثقة');
    }catch(e){return 'طريقة الاحتساب: غير متاحة'}})(),
-   (v.refs||[]).length?(v.refs.map((z,i)=>'مصدر خارجي '+(i+1)+' — '+fmtP(z)+' · بلا ناشر مسمّى ولا تاريخ (لا يدخل الحساب)').join('\n')):null,
-   (isN(v.fvTblVal)?('إجماع بيوت البحث — '+fmtP(v.fvTblVal)+' · تجميع منشور 19/12/2026 · أسعاره 17/12/2026 · المصدر: ياسمين شاكر'):null),
-   'النسبة المعروضة = السعر ÷ القيمة − 1 · الفرق = قيمتنا ÷ القيمة الخارجية − ١ (سالب = إحنا أقل).',
+   (v.refs||[]).length?(v.refs.map((z,i)=>'مصدر خارجي '+(i+1)+' — '+fmtP(z)+' · بلا مصدر منشور ولا تاريخ — لا يدخل الحساب').join('\n')):null,
+   (isN(v.fvTblVal)?('إجماع بيوت البحث — '+fmtP(v.fvTblVal)+' · تجميع منشور 19/12/2026 (أسعاره 17/12/2026) · المصدر: ياسمين شاكر'+_consDiff):null),
    'مش هدف ولا بوابة.',
    'الربحية منسوبة لمساهمي الشركة الأم. مضاعف النشاط من نظراء النشاط في نشرة البورصة 56097 (24/11/2026) والشركة مستبعدة من نظرائها؛ لو النظراء أقل من ٢ بنستخدم مضاعف القطاع المختلط.'
    ].filter(x=>x!=null).concat(tk==='VLMRA'?['استثناء: حقوق الأقلية ٢٣.٣٪ من الربح — يفتح الباب لقيمة أعلى على أساس السوق.']:[])
