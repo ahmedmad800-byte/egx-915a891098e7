@@ -1,0 +1,1851 @@
+{
+ "bulletin_date": "2026-11-24",
+ "bulletin_url": "https://www.egx.com.eg/get_pdf.aspx?ID=56097&Lang=ENG",
+ "bulletin_title": "Main Market Year to 24/11/2026 Statistics (EGX, issued 25/11/2026, 7 pages, 263 rows)",
+ "rules": {
+  "min_trading_days_pct": 0.2,
+  "trading_days_reference": 216,
+  "trading_days_threshold": 43.2,
+  "pe_min_exclusive": 1,
+  "pe_max_inclusive": 100,
+  "price_positive": true,
+  "one_row_per_company": "EGP line when dual-listed",
+  "exclude_pe_basis_mismatch": "|mktcap/pe − printed profit| > 5% of printed profit (1.14% treated as rounding, not a conflict)",
+  "min_profit_date": "2024-11-24",
+  "sector_value_rule": "n>=3 → median of members · n=2 → their mean if max/min <= 2, else market median · n<=1 → market median",
+  "pe_floor_reason": "P/E <= 1 means earnings exceed the whole market cap — bad data or a one-off; it is not a multiple that measures anything (Remco 0.27, profit 2,810m on ~762m market cap)"
+ },
+ "market_median": 12.705,
+ "market_members": 158,
+ "sectors": {
+  "Health Care & Pharmaceuticals": {
+   "median": 21.69,
+   "n": 13,
+   "kind": "median",
+   "own_value": 21.69,
+   "members": [
+    {
+     "name": "Ibnsina Pharma",
+     "pe": 10.57,
+     "seq": 214,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Egyptian International Pharmaceuticals (EIPICO)",
+     "pe": 11.69,
+     "seq": 73,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Arab Pharmaceuticals",
+     "pe": 11.83,
+     "seq": 93,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Alexandria Pharmaceuticals",
+     "pe": 12.72,
+     "seq": 30,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Cairo Pharmaceuticals",
+     "pe": 15.05,
+     "seq": 15,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Memphis Pharmaceuticals",
+     "pe": 15.26,
+     "seq": 12,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "Cleopatra Hospital Company",
+     "pe": 21.69,
+     "seq": 120,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "October Pharma",
+     "pe": 22.6,
+     "seq": 188,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Nozha International Hospital",
+     "pe": 25.85,
+     "seq": 49,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Tenth Of Ramadan Pharmaceutical Industries&Diagnostic-Rameda",
+     "pe": 33.23,
+     "seq": 39,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Medical Packaging Company",
+     "pe": 35.14,
+     "seq": 241,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Macro Group Pharmaceuticals -Macro Capital",
+     "pe": 37.81,
+     "seq": 105,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "El-Nile Co. For Pharmaceuticals And Chemical Industries",
+     "pe": 56.36,
+     "seq": 6,
+     "profit_date": "30/06/2026"
+    }
+   ]
+  },
+  "Real Estate": {
+   "median": 12.335,
+   "n": 24,
+   "kind": "median",
+   "own_value": 12.335,
+   "members": [
+    {
+     "name": "Madinet Masr For Housing and Development",
+     "pe": 3.72,
+     "seq": 47,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Bonyan for Development and Trade",
+     "pe": 3.85,
+     "seq": 123,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "El Kahera Housing",
+     "pe": 4.4,
+     "seq": 252,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "A Capital Holding",
+     "pe": 6.48,
+     "seq": 232,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Six of October Development & Investment (SODIC)",
+     "pe": 6.83,
+     "seq": 65,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Orascom Development Egypt",
+     "pe": 7.1,
+     "seq": 259,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Palm Hills Development Company",
+     "pe": 7.43,
+     "seq": 64,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Zahraa Maadi Investment & Development",
+     "pe": 8.75,
+     "seq": 119,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "T M G Holding",
+     "pe": 8.84,
+     "seq": 185,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Pioneers Properties For Urban Development - PRE Group",
+     "pe": 9.69,
+     "seq": 54,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Elsaeed Contracting& Real Estate Investment Company SCCD",
+     "pe": 11.09,
+     "seq": 190,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Emaar Misr for Development",
+     "pe": 11.98,
+     "seq": 82,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Naeem Real Estate Holding Group",
+     "pe": 12.69,
+     "seq": 28,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "El Shams Housing & Urbanization",
+     "pe": 14.63,
+     "seq": 83,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "National Housing for Professional Syndicates",
+     "pe": 15.44,
+     "seq": 237,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "United Housing & Development",
+     "pe": 16.55,
+     "seq": 53,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Amer Group Holding",
+     "pe": 16.76,
+     "seq": 34,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Arab Real Estate Investment CO.-ALICO",
+     "pe": 17.11,
+     "seq": 204,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "El Obour Real Estate Investment",
+     "pe": 17.6,
+     "seq": 250,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Egyptians Housing Development & Reconstruction",
+     "pe": 18.66,
+     "seq": 219,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Heliopolis Housing",
+     "pe": 18.72,
+     "seq": 25,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Tanmiya for Real Estate Investment",
+     "pe": 20.5,
+     "seq": 108,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Gharbia Islamic Housing Development",
+     "pe": 48.05,
+     "seq": 122,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Arab Developers Holding",
+     "pe": 62.88,
+     "seq": 97,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Travel & Leisure": {
+   "median": 9.9,
+   "n": 5,
+   "kind": "median",
+   "own_value": 9.9,
+   "members": [
+    {
+     "name": "El Wadi For International and Investement Development",
+     "pe": 2.79,
+     "seq": 182,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Misr Hotels",
+     "pe": 8.63,
+     "seq": 249,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Pyramisa Hotels",
+     "pe": 9.9,
+     "seq": 19,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Rowad Tourism (Al Rowad)",
+     "pe": 11.74,
+     "seq": 216,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Sharm Dreams Co. for Tourism Investment",
+     "pe": 20.05,
+     "seq": 3,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Non-bank financial services": {
+   "median": 13.34,
+   "n": 23,
+   "kind": "median",
+   "own_value": 13.34,
+   "members": [
+    {
+     "name": "Act Financial",
+     "pe": 5.02,
+     "seq": 231,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "O B Financial Holding",
+     "pe": 5.59,
+     "seq": 80,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "EFG Holding",
+     "pe": 6.01,
+     "seq": 126,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "CI Capital Holding For Financial Investments",
+     "pe": 6.62,
+     "seq": 115,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Prime Holding",
+     "pe": 6.71,
+     "seq": 72,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Al Tawfeek Leasing Company- A.T.LEASE",
+     "pe": 7.69,
+     "seq": 81,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Raya Holding For Financial Investments",
+     "pe": 8.77,
+     "seq": 26,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Egyptians Real Estate Fund Certificates",
+     "pe": 8.94,
+     "seq": 27,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Contact Financial Holding",
+     "pe": 9.74,
+     "seq": 238,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "ODIN Investments",
+     "pe": 10.54,
+     "seq": 202,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "Grand Investment Capital",
+     "pe": 13.08,
+     "seq": 103,
+     "profit_date": "31/03/2026"
+    },
+    {
+     "name": "Certificates of Odin Egyptian Equity Investment Fund- KASAB",
+     "pe": 13.34,
+     "seq": 29,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Beltone Holding",
+     "pe": 16.05,
+     "seq": 248,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "El Orouba Securities Brokerage",
+     "pe": 16.83,
+     "seq": 61,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "El Kahera El Watania Investment",
+     "pe": 16.99,
+     "seq": 192,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "B Investments Holding",
+     "pe": 17.62,
+     "seq": 56,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Aspire Capital Holding For Financial Investments",
+     "pe": 19.4,
+     "seq": 177,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Arab Moltaka Investments Co",
+     "pe": 19.76,
+     "seq": 4,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Mohandes Insurance",
+     "pe": 20.79,
+     "seq": 176,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Egyptian Arabian(Themar)Comp. For Securities&Bonds Brok. EAC",
+     "pe": 22.73,
+     "seq": 41,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "U Consumer Finance",
+     "pe": 25.49,
+     "seq": 181,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Osool ESB Securities Brokerage",
+     "pe": 45.18,
+     "seq": 240,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "TAWASOA For Factoring",
+     "pe": 54.57,
+     "seq": 183,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Textile & Durables": {
+   "median": 10.03,
+   "n": 6,
+   "kind": "median",
+   "own_value": 10.03,
+   "members": [
+    {
+     "name": "Oriental Weavers",
+     "pe": 7.26,
+     "seq": 124,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Arab Cotton Ginning",
+     "pe": 7.68,
+     "seq": 40,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "GTEX For Commercial And Industrial",
+     "pe": 9.53,
+     "seq": 104,
+     "profit_date": "31/01/2026"
+    },
+    {
+     "name": "Dice Sport & Casual Wear",
+     "pe": 10.53,
+     "seq": 223,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Golden Textiles & Clothes Wool",
+     "pe": 17.84,
+     "seq": 5,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "El Nasr Clothes & Textiles (Kabo)",
+     "pe": 28.38,
+     "seq": 92,
+     "profit_date": "30/06/2025"
+    }
+   ]
+  },
+  "Contracting & Construction Engineering": {
+   "median": 15.72,
+   "n": 6,
+   "kind": "median",
+   "own_value": 15.72,
+   "members": [
+    {
+     "name": "Engineering Industries (ICON)",
+     "pe": 5.28,
+     "seq": 101,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Giza General Contracting",
+     "pe": 7.92,
+     "seq": 226,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Wadi Kom Ombo Land Reclamation",
+     "pe": 9.31,
+     "seq": 253,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Nasr Company for Civil Works",
+     "pe": 22.13,
+     "seq": 209,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Creast Mark For Contracting And Real Estate Development",
+     "pe": 22.83,
+     "seq": 7,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Industrial & Engineering Enterprises Co.",
+     "pe": 34.63,
+     "seq": 75,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Education Services": {
+   "median": 27.985,
+   "n": 4,
+   "kind": "median",
+   "own_value": 27.985,
+   "members": [
+    {
+     "name": "Sues Canal Company For Technology Settling",
+     "pe": 18.68,
+     "seq": 37,
+     "profit_date": "31/08/2026"
+    },
+    {
+     "name": "Cairo For Investment And Real Estate Developments-CIRA Edu",
+     "pe": 21.13,
+     "seq": 10,
+     "profit_date": "31/08/2026"
+    },
+    {
+     "name": "Taaleem Management Services",
+     "pe": 34.84,
+     "seq": 66,
+     "profit_date": "31/08/2026"
+    },
+    {
+     "name": "Cairo Educational Services",
+     "pe": 96.62,
+     "seq": 42,
+     "profit_date": "31/08/2026"
+    }
+   ]
+  },
+  "Food, Beverages and Tobacco": {
+   "median": 16.995,
+   "n": 20,
+   "kind": "median",
+   "own_value": 16.995,
+   "members": [
+    {
+     "name": "Cairo Poultry",
+     "pe": 4.25,
+     "seq": 262,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Middle & West Delta Flour Mills",
+     "pe": 8.4,
+     "seq": 128,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Middle Egypt Flour Mills",
+     "pe": 9.14,
+     "seq": 87,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "East Delta Flour Mills",
+     "pe": 9.14,
+     "seq": 99,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "Obour Land For Food Industries",
+     "pe": 9.6,
+     "seq": 221,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "General Silos & Storage",
+     "pe": 11.15,
+     "seq": 186,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Upper Egypt Flour Mills",
+     "pe": 12.47,
+     "seq": 130,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "South Cairo & Giza Mills & Bakeries",
+     "pe": 14.28,
+     "seq": 224,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Edita Food Industries S.A.E",
+     "pe": 16.3,
+     "seq": 234,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Eastern Company",
+     "pe": 16.9,
+     "seq": 200,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Juhayna Food Industries",
+     "pe": 17.09,
+     "seq": 207,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "North Cairo Mills",
+     "pe": 22.4,
+     "seq": 129,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "Al Khair River For Development Agricultural Investment&Envir",
+     "pe": 23.07,
+     "seq": 254,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Gogreen for Agricultural Investment",
+     "pe": 24.17,
+     "seq": 260,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Misr Oils & Soap",
+     "pe": 34.1,
+     "seq": 36,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "Ismailia Misr Poultry",
+     "pe": 38.57,
+     "seq": 57,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Extracted Oils",
+     "pe": 38.7,
+     "seq": 48,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Ismailia National Food Industries",
+     "pe": 42.32,
+     "seq": 98,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Arabian Food Industries DOMTY",
+     "pe": 43.48,
+     "seq": 187,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Alexandria Flour Mills",
+     "pe": 81.57,
+     "seq": 13,
+     "profit_date": "30/06/2025"
+    }
+   ]
+  },
+  "IT , Media & Communication Services": {
+   "median": 8.99,
+   "n": 7,
+   "kind": "median",
+   "own_value": 8.99,
+   "members": [
+    {
+     "name": "Raya Customer Experience",
+     "pe": 4.74,
+     "seq": 197,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Egyptian Satellites (NileSat)",
+     "pe": 5.12,
+     "seq": 69,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Digitize for Investment And Technology",
+     "pe": 8.33,
+     "seq": 258,
+     "profit_date": "31/12/2024"
+    },
+    {
+     "name": "Egyptian Media Production City",
+     "pe": 8.99,
+     "seq": 74,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Telecom Egypt",
+     "pe": 10.66,
+     "seq": 14,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Fawry For Banking Technology And Electronic Payment",
+     "pe": 19.16,
+     "seq": 121,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "E-finance For Digital and Financial Investments",
+     "pe": 35.69,
+     "seq": 63,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Paper & Packaging": {
+   "median": 12.705,
+   "n": 2,
+   "kind": "market",
+   "own_value": 38.135,
+   "members": [
+    {
+     "name": "National Printing",
+     "pe": 23.58,
+     "seq": 17,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Universal For Paper and Packaging Materials (Unipack",
+     "pe": 52.69,
+     "seq": 174,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Trade & Distributors": {
+   "median": 15.93,
+   "n": 6,
+   "kind": "median",
+   "own_value": 15.93,
+   "members": [
+    {
+     "name": "Misr Duty Free Shops",
+     "pe": 10.13,
+     "seq": 140,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "MM Group For Industry And International Trade",
+     "pe": 11.58,
+     "seq": 198,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "International Company For Fertilizers & Chemicals",
+     "pe": 14.48,
+     "seq": 20,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "International Agricultural Products",
+     "pe": 17.38,
+     "seq": 217,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Gourmet Egypt.Com Foods",
+     "pe": 26.1,
+     "seq": 18,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Samad Misr -EGYFERT",
+     "pe": 32.2,
+     "seq": 110,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Energy & Support Services": {
+   "median": 7.8,
+   "n": 2,
+   "kind": "mean2",
+   "own_value": 7.8,
+   "members": [
+    {
+     "name": "Maridive & oil services",
+     "pe": 5.41,
+     "seq": 50,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Alexandria Mineral Oils Company",
+     "pe": 10.19,
+     "seq": 24,
+     "profit_date": "30/06/2025"
+    }
+   ]
+  },
+  "Building Materials": {
+   "median": 9.09,
+   "n": 8,
+   "kind": "median",
+   "own_value": 9.09,
+   "members": [
+    {
+     "name": "Lecico Egypt",
+     "pe": 3.6,
+     "seq": 32,
+     "profit_date": "31/12/2024"
+    },
+    {
+     "name": "Misr Beni Suef Cement",
+     "pe": 4.52,
+     "seq": 78,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Misr Cement (Qena)",
+     "pe": 6.6,
+     "seq": 134,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Arabian Cement Company",
+     "pe": 6.98,
+     "seq": 68,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Sinai Cement",
+     "pe": 11.2,
+     "seq": 35,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "The Arab Ceramic CO.- Ceramica Remas",
+     "pe": 28.99,
+     "seq": 227,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Rubex International for Plastic and Acrylic Manufacturing",
+     "pe": 41.07,
+     "seq": 91,
+     "profit_date": "31/12/2024"
+    },
+    {
+     "name": "South Valley Cement",
+     "pe": 48.73,
+     "seq": 175,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Banks": {
+   "median": 5.24,
+   "n": 9,
+   "kind": "median",
+   "own_value": 5.24,
+   "members": [
+    {
+     "name": "Al Baraka Bank Egypt",
+     "pe": 4.04,
+     "seq": 51,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Qatar National Bank",
+     "pe": 4.06,
+     "seq": 90,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Credit Agricole Egypt",
+     "pe": 4.16,
+     "seq": 131,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Export Development Bank of Egypt",
+     "pe": 4.29,
+     "seq": 191,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Commercial International Bank-Egypt (CIB)",
+     "pe": 5.24,
+     "seq": 89,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Abu Dhabi Islamic Bank- Egypt",
+     "pe": 5.49,
+     "seq": 38,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Housing & Development Bank",
+     "pe": 5.89,
+     "seq": 100,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "The United Bank",
+     "pe": 7.45,
+     "seq": 107,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Suez Canal Bank S.A.E",
+     "pe": 7.77,
+     "seq": 206,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Basic Resources": {
+   "median": 10.99,
+   "n": 11,
+   "kind": "median",
+   "own_value": 10.99,
+   "members": [
+    {
+     "name": "ASEC Company For Mining - ASCOM",
+     "pe": 7.18,
+     "seq": 135,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Egypt Aluminum",
+     "pe": 7.94,
+     "seq": 79,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Misr Chemical Industries",
+     "pe": 9.26,
+     "seq": 44,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Misr Fertilizers Production Company - Mopco",
+     "pe": 9.34,
+     "seq": 94,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Abou Kir Fertilizers",
+     "pe": 9.94,
+     "seq": 52,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "Egyptian Chemical Industries (Kima)",
+     "pe": 10.99,
+     "seq": 228,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Kafr El Zayat Pesticides",
+     "pe": 11.28,
+     "seq": 136,
+     "profit_date": "31/12/2024"
+    },
+    {
+     "name": "FERCHEM MISR CO. FOR FERTILLIZERS & CHEMICALS",
+     "pe": 11.77,
+     "seq": 230,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Sidi Kerir Petrochemicals - SIDPEC",
+     "pe": 14.88,
+     "seq": 235,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Iron And Steel for Mines and Quarries",
+     "pe": 15.87,
+     "seq": 195,
+     "profit_date": "30/06/2026"
+    },
+    {
+     "name": "Egyptian Financial & Industrial",
+     "pe": 18.9,
+     "seq": 242,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Industrial Goods , Services and Automobiles": {
+   "median": 13.21,
+   "n": 7,
+   "kind": "median",
+   "own_value": 13.21,
+   "members": [
+    {
+     "name": "Gadwa For Industrial Development",
+     "pe": 5.44,
+     "seq": 255,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "GB Corp",
+     "pe": 8.63,
+     "seq": 222,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Electro Cable Egypt",
+     "pe": 10.2,
+     "seq": 257,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "ELSWEDY ELECTRIC",
+     "pe": 13.21,
+     "seq": 45,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Delta For Printing & Packaging",
+     "pe": 18.14,
+     "seq": 256,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "M.B Engineering",
+     "pe": 29.98,
+     "seq": 85,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "El Arabia Engineering Industries",
+     "pe": 82.64,
+     "seq": 210,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Shipping & Transportation Services": {
+   "median": 14.17,
+   "n": 3,
+   "kind": "median",
+   "own_value": 14.17,
+   "members": [
+    {
+     "name": "Canal Shipping Agencies",
+     "pe": 11.16,
+     "seq": 116,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "Alexandria Containers and goods",
+     "pe": 14.17,
+     "seq": 77,
+     "profit_date": "30/06/2025"
+    },
+    {
+     "name": "Egyptian Transport & Commercial Services Co. - EGYTRANS NOSCO",
+     "pe": 19.16,
+     "seq": 62,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  },
+  "Utilities": {
+   "median": 18.69,
+   "n": 2,
+   "kind": "mean2",
+   "own_value": 18.69,
+   "members": [
+    {
+     "name": "Taqa Arabia",
+     "pe": 15.38,
+     "seq": 189,
+     "profit_date": "31/12/2025"
+    },
+    {
+     "name": "Natural Gas & Mining Project (Egypt Gas)",
+     "pe": 22.0,
+     "seq": 111,
+     "profit_date": "31/12/2025"
+    }
+   ]
+  }
+ },
+ "excluded": [
+  {
+   "name": "Glaxo Smith Kline",
+   "seq": 1,
+   "sector": "Health Care & Pharmaceuticals",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 150.56 خارج المدى (1, 100]"
+  },
+  {
+   "name": "International Co For Investment & Development",
+   "seq": 2,
+   "sector": "Real Estate",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 128.1 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Arabia Investments Holding",
+   "seq": 8,
+   "sector": "Non-bank financial services",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "GPI For Urban Growth",
+   "seq": 9,
+   "sector": "Contracting & Construction Engineering",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 146.06 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Minapharm Pharmaceuticals",
+   "seq": 11,
+   "sector": "Health Care & Pharmaceuticals",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 192.6 خارج المدى (1, 100]"
+  },
+  {
+   "name": "AJWA for Food Industries company Egypt",
+   "seq": 16,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Orascom Construction PLC",
+   "seq": 21,
+   "sector": "Contracting & Construction Engineering",
+   "reason": "profit_older_than_24m",
+   "detail": "تاريخ الربح 31/12/2020 أقدم من 24/11/2024"
+  },
+  {
+   "name": "TransOceans Tours",
+   "seq": 22,
+   "sector": "Travel & Leisure",
+   "reason": "pe_basis_mismatch",
+   "detail": "القيمة السوقية÷المضاعف = 0.3م مقابل ربح مطبوع 14.6م (فرق 98.2%)"
+  },
+  {
+   "name": "Catalyst Partners Middle East ?CPME",
+   "seq": 23,
+   "sector": "Non-bank financial services",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Marsa Marsa Alam For Tourism Development",
+   "seq": 31,
+   "sector": "Travel & Leisure",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 803.0 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Egyptian Gulf Bank",
+   "seq": 33,
+   "sector": "Banks",
+   "reason": "pe_basis_mismatch",
+   "detail": "القيمة السوقية÷المضاعف = 77.1م مقابل ربح مطبوع 4,188.5م (فرق 98.2%)"
+  },
+  {
+   "name": "Egyptian for Tourism Resorts",
+   "seq": 43,
+   "sector": "Travel & Leisure",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "QALAA For Financial Investments",
+   "seq": 46,
+   "sector": "Non-bank financial services",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Faisal Islamic Bank of Egypt - In EGP",
+   "seq": 55,
+   "sector": "Banks",
+   "reason": "pe_basis_mismatch",
+   "detail": "القيمة السوقية÷المضاعف = 1,657.3م مقابل ربح مطبوع 4,679.1م (فرق 64.6%)"
+  },
+  {
+   "name": "Alexandria Spinning & Weaving (SPINALEX)",
+   "seq": 58,
+   "sector": "Textile & Durables",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Egyptian Gulf Marseilia For Real Estate Investment",
+   "seq": 59,
+   "sector": "Real Estate",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Mena Touristic & Real Estate Investment",
+   "seq": 60,
+   "sector": "Real Estate",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Orascom Investment Holding",
+   "seq": 67,
+   "sector": "IT , Media & Communication Services",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Sabaa International Company for Pharmaceutical and Chemical",
+   "seq": 70,
+   "sector": "Health Care & Pharmaceuticals",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "El Ahli Investment and Development",
+   "seq": 71,
+   "sector": "Non-bank financial services",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 151.36 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Copper For Commercial Investment & Real Estate Development",
+   "seq": 76,
+   "sector": "Contracting & Construction Engineering",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Saudi Egyptian Investment & Finance",
+   "seq": 84,
+   "sector": "Non-bank financial services",
+   "reason": "pe_basis_mismatch",
+   "detail": "القيمة السوقية÷المضاعف = 22.6م مقابل ربح مطبوع 45.2م (فرق 50.0%)"
+  },
+  {
+   "name": "Future Care for Medical Industries - FCMI",
+   "seq": 86,
+   "sector": "Health Care & Pharmaceuticals",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Egypt for Poultry",
+   "seq": 88,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "General Company For Land Reclamation,Development & Reconstru",
+   "seq": 95,
+   "sector": "Contracting & Construction Engineering",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Societe Arabe Internationale De Banque S.A.E.",
+   "seq": 96,
+   "sector": "Banks",
+   "reason": "trading_days",
+   "detail": "16 جلسة أقل من 20% من 216 جلسة (43.2)"
+  },
+  {
+   "name": "Mansourah Poultry",
+   "seq": 102,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 1403.78 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Naeem Holding",
+   "seq": 106,
+   "sector": "Non-bank financial services",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Gulf Canadian Real Estate Investment Co.",
+   "seq": 109,
+   "sector": "Real Estate",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Arabia for Investment and Development",
+   "seq": 112,
+   "sector": "Non-bank financial services",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 267.81 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Sharkia National Food",
+   "seq": 113,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 2337.15 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Arab Co. for Asset Management And Development",
+   "seq": 114,
+   "sector": "Real Estate",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Ceramic & Porcelain",
+   "seq": 117,
+   "sector": "Building Materials",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Lotus For Agricultural Investments And Development",
+   "seq": 118,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 106.62 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Delta Sugar",
+   "seq": 125,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Valmore Holding-EGP",
+   "seq": 127,
+   "sector": "Non-bank financial services",
+   "reason": "pe_basis_mismatch",
+   "detail": "القيمة السوقية÷المضاعف = 3,010.1م مقابل ربح مطبوع 186.0م (فرق 1518.2%)"
+  },
+  {
+   "name": "Northern Upper Egypt Development & Agricultural Production",
+   "seq": 132,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "El Nasr For Manufacturing Agricultural Crops",
+   "seq": 133,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Banque Du Caire",
+   "seq": 137,
+   "sector": "Banks",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Arabian Metal Industries And Industrial Investments",
+   "seq": 138,
+   "sector": "Building Materials",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 1393.44 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Faisal Islamic Bank of Egypt - In US Dollars",
+   "seq": 139,
+   "sector": "Banks",
+   "reason": "pe_basis_mismatch",
+   "detail": "القيمة السوقية÷المضاعف = 55.6م مقابل ربح مطبوع 4,679.1م (فرق 98.8%)"
+  },
+  {
+   "name": "ALNAHDA Industrial Co",
+   "seq": 141,
+   "sector": "Building Materials",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "ALNASR For Building And Construction Company",
+   "seq": 142,
+   "sector": "Contracting & Construction Engineering",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Alamal Alsharif for Plastics",
+   "seq": 143,
+   "sector": "Building Materials",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Alexandria Company For Refractories",
+   "seq": 144,
+   "sector": "Building Materials",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Alexandria For Investment and Urban Development",
+   "seq": 145,
+   "sector": "Real Estate",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Chemical Industries Development - CID",
+   "seq": 146,
+   "sector": "Health Care & Pharmaceuticals",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Damietta Container and Cargo Handling",
+   "seq": 147,
+   "sector": "Shipping & Transportation Services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "EL Nasr Mining",
+   "seq": 148,
+   "sector": "Basic Resources",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "EL- Nasr Glass And Crystal ?NGC",
+   "seq": 149,
+   "sector": "Industrial Goods , Services and Automobiles",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "ELNASR Co For Fertilizers And Chemical Industries",
+   "seq": 150,
+   "sector": "Basic Resources",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Egypt Education Platform",
+   "seq": 151,
+   "sector": "Education Services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Egyptian Company for Pipes and Cement Products Siegwart",
+   "seq": 152,
+   "sector": "Building Materials",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Egyptian Ferroalloys Co.- EFACO",
+   "seq": 153,
+   "sector": "Basic Resources",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "El MAAMOURA For Construction And Tourism Development Company",
+   "seq": 154,
+   "sector": "Travel & Leisure",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "El Masreyah Tourism & Hotels (EGOTH)",
+   "seq": 155,
+   "sector": "Travel & Leisure",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "El Nasr Housing and Development",
+   "seq": 156,
+   "sector": "Real Estate",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Engineering for the Petroleum and Process Industries-Enppi",
+   "seq": 157,
+   "sector": "Energy & Support Services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Geos for trading and contracting",
+   "seq": 158,
+   "sector": "Contracting & Construction Engineering",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Grova Special Purpose Acquisition Company",
+   "seq": 159,
+   "sector": "Non-bank financial services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Middle East Glass Manufacturing",
+   "seq": 160,
+   "sector": "Paper & Packaging",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Misr Life Insurance",
+   "seq": 161,
+   "sector": "Non-bank financial services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Misr Travel",
+   "seq": 162,
+   "sector": "Travel & Leisure",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "National Drilling",
+   "seq": 163,
+   "sector": "Energy & Support Services",
+   "reason": "trading_days",
+   "detail": "2 جلسة أقل من 20% من 216 جلسة (43.2)"
+  },
+  {
+   "name": "O G Capital For Investments SPAC",
+   "seq": 164,
+   "sector": "Non-bank financial services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Paper Middle East (Simo)",
+   "seq": 165,
+   "sector": "Paper & Packaging",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Petroleum Marine Services Co ?P.M.S",
+   "seq": 166,
+   "sector": "Energy & Support Services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Port Said Containers And Cargo Handling Co.",
+   "seq": 167,
+   "sector": "Shipping & Transportation Services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "QALA For Financial Investments - Preferred Shares",
+   "seq": 168,
+   "sector": "Non-bank financial services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Saudi Egyptian Investment & Finance $",
+   "seq": 169,
+   "sector": "Non-bank financial services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Sinai Manganese Company",
+   "seq": 170,
+   "sector": "Basic Resources",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Spring And Transportation Needs Manufacturing Co",
+   "seq": 171,
+   "sector": "Industrial Goods , Services and Automobiles",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "The Egyptian Contracting Co.- AL- ABD",
+   "seq": 172,
+   "sector": "Contracting & Construction Engineering",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "The Egyptian Linear Alkyl Benzene co.-ELAB",
+   "seq": 173,
+   "sector": "Energy & Support Services",
+   "reason": "missing_data",
+   "detail": "موقوف/غير متداول: مفيش سعر إقفال ولا جلسات"
+  },
+  {
+   "name": "Golden Pyramids Plaza",
+   "seq": 178,
+   "sector": "Travel & Leisure",
+   "reason": "trading_days",
+   "detail": "20 جلسة أقل من 20% من 216 جلسة (43.2)"
+  },
+  {
+   "name": "Rakta Paper Manufacturing",
+   "seq": 179,
+   "sector": "Paper & Packaging",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Misr National Steel - Ataqa",
+   "seq": 180,
+   "sector": "Basic Resources",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 386.75 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Ismailia Development and Real Estate Co",
+   "seq": 184,
+   "sector": "Real Estate",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 1118.94 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Development & Engineering Consultants",
+   "seq": 193,
+   "sector": "Real Estate",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Concrete Fashion Group For Commercial& Industrial Investment",
+   "seq": 194,
+   "sector": "Textile & Durables",
+   "reason": "profit_older_than_24m",
+   "detail": "تاريخ الربح 31/01/2024 أقدم من 24/11/2024"
+  },
+  {
+   "name": "Valmore Holding",
+   "seq": 196,
+   "sector": "Non-bank financial services",
+   "reason": "pe_basis_mismatch",
+   "detail": "القيمة السوقية÷المضاعف = 130.7م مقابل ربح مطبوع 186.0م (فرق 29.7%)"
+  },
+  {
+   "name": "Subscription Rights Of Lotus For Agricultural Invest&Dev-1",
+   "seq": 199,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Delta Insurance",
+   "seq": 201,
+   "sector": "Non-bank financial services",
+   "reason": "trading_days",
+   "detail": "16 جلسة أقل من 20% من 216 جلسة (43.2)"
+  },
+  {
+   "name": "El Ezz Porcelain (Gemma)",
+   "seq": 203,
+   "sector": "Building Materials",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Arab Aluminum",
+   "seq": 205,
+   "sector": "Basic Resources",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 395.82 خارج المدى (1, 100]"
+  },
+  {
+   "name": "GMC GROUP FOR INDUSTRIAL COMMERCIAL & FINANCIAL INVESTMENTS",
+   "seq": 208,
+   "sector": "Trade & Distributors",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Cairo Oils & Soap",
+   "seq": 211,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "MNT Tech Holding For Financial Investments",
+   "seq": 212,
+   "sector": "Non-bank financial services",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Speed Medical",
+   "seq": 213,
+   "sector": "Health Care & Pharmaceuticals",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "El Ahram Co. For Printing And Packing",
+   "seq": 215,
+   "sector": "Paper & Packaging",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "ARAB POLVARA SPINNING & WEAVING CO.",
+   "seq": 218,
+   "sector": "Textile & Durables",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Remco for Touristic Villages Construction",
+   "seq": 220,
+   "sector": "Travel & Leisure",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 0.27 خارج المدى (1, 100] — أقل من 1 معناه أرباح أكبر من القيمة السوقية"
+  },
+  {
+   "name": "El Arabia for Land Reclamation",
+   "seq": 225,
+   "sector": "Contracting & Construction Engineering",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 303.07 خارج المدى (1, 100]"
+  },
+  {
+   "name": "Premium HealthCare Group",
+   "seq": 229,
+   "sector": "Health Care & Pharmaceuticals",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 213.45 خارج المدى (1, 100]"
+  },
+  {
+   "name": "The Arab Dairy Products Co. Arab Dairy - Panda",
+   "seq": 233,
+   "sector": "Food, Beverages and Tobacco",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "El Shams Pyramids For Hotels& Touristic Projects",
+   "seq": 236,
+   "sector": "Travel & Leisure",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Egyptian Real Estate Group",
+   "seq": 239,
+   "sector": "Real Estate",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Egyptian Iron & Steel",
+   "seq": 243,
+   "sector": "Basic Resources",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Atlas For Investment and Food Industries",
+   "seq": 244,
+   "sector": "Real Estate",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Alexandria New Medical Center",
+   "seq": 245,
+   "sector": "Health Care & Pharmaceuticals",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 166.63 خارج المدى (1, 100]"
+  },
+  {
+   "name": "KORRA",
+   "seq": 246,
+   "sector": "Contracting & Construction Engineering",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "Subscription Rights Of KORRA -1",
+   "seq": 247,
+   "sector": "Contracting & Construction Engineering",
+   "reason": "missing_data",
+   "detail": "مفيش مضاعف مطبوع (ربح سالب أو غير متاح)"
+  },
+  {
+   "name": "The Egyptian Modern Education Systems",
+   "seq": 251,
+   "sector": "Education Services",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 138.16 خارج المدى (1, 100]"
+  },
+  {
+   "name": "International Company For Leasing (IncoLEASE)",
+   "seq": 261,
+   "sector": "Non-bank financial services",
+   "reason": "trading_days",
+   "detail": "14 جلسة أقل من 20% من 216 جلسة (43.2)"
+  },
+  {
+   "name": "Tycoon Holding Company For Financial Investments",
+   "seq": 263,
+   "sector": "Non-bank financial services",
+   "reason": "pe_out_of_range",
+   "detail": "P/E = 207.66 خارج المدى (1, 100]"
+  }
+ ]
+}
