@@ -1639,9 +1639,9 @@ function fcfBlock(tk){
  if(!isN(o)||!isN(c))return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+(isN(o)?'الإنفاق الرأسمالي مش مقروء من القوائم المطبوعة':'التدفق التشغيلي مش مقروء من القوائم المطبوعة'))+'</div></div>';
  const usd=(ROCE[tk]&&ROCE[tk].ccy==='USD');
  let s2=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><b>'+L('التدفق النقدي الحر FCF')+'</b><span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(fc)+'</b>'+(usd?'<div class="mut" style="font-size:12px">'+L('بالدولار')+'</div>':'')+'</span></div>'
-  +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('البسط: التدفق التشغيلي ')+n2(o)+L(' مليون · المقام: الإنفاق الرأسمالي ')+n2(c)+L(' مليون · الناتج ')+n2(fc)+L(' مليون — نافذة ١٢ شهر حتى ')+L(fcfWin(Q.latest_q_end))+'.</div>';
+  +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('البسط: التدفق التشغيلي ')+n2(o)+L(' مليون · المطروح: الإنفاق الرأسمالي ')+n2(c)+L(' مليون · الناتج ')+n2(fc)+L(' مليون — نافذة ١٢ شهر حتى ')+L(fcfWin(Q.latest_q_end))+'.</div>';
  if(c<0)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('إنفاق رأسمالي سالب — البند صافي بيع أصول، فالتدفق الحر أعلى من التشغيلي')+'</div>';
- if(usd)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('قوائم بالدولار — فروق عملات محتملة عند مقارنة الفترات')+'</div>';
+ if(usd)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('القوائم بالدولار — الرقم مش بالجنيه')+'</div>';
  if(fc<0)s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('التدفق الحر سالب: الإنفاق الرأسمالي أكبر من التدفق التشغيلي في النافذة.')+'</div>';
  s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L(usd?'المصدر مطبوع بالدولار — معروض بالمليون.':'المصدر مطبوع بالجنيه — معروض بالمليون.')+' · '+L('قوائم '+fcfWin(Q.latest_q_end)+' (الحقول الكانونية)')+'</div></div>';
  return s2;
