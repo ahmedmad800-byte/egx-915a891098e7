@@ -1472,10 +1472,10 @@ function peInfoOf(t,sec){const e=PE32[t];if(!e)return sectorPEInfo(sec);
  if(e.out)meas=e.out;
  else if(e.n>=3)meas='وسيط '+e.n+' نظراء';
  else if(e.n===2)meas='متوسط نظيرين';
- else if(e.ref)meas='نظير النشاط مرجع فقط';
+ else if(e.ref)meas='بلا نظراء كافيين';
  else meas='بلا نظير نشاط حقيقي';
  /* قرار ميوس 2/1/2027: للسهم اللي عنده نظير واحد، الأساس هو مضاعف القطاع المختلط والنظير مرجع للمراجعة بس — والسطر بيقول ده صراحة. */
- const _mx=(e.ref&&!e.out)?(function(){const m=SECMED[e.mixSector||'']||null;return (e.actName?('نشاط الشركة: '+e.actName+' · '):'')+'الأساس: مضاعف القطاع المختلط'+(m?(' (وسيط '+m.n+((m.n>=3&&m.n<=10)?' أعضاء':' عضو')+' في قطاع '+m.s+' — نشرة 56097)'):'')+' · نظير النشاط '+e.ref+' مرجع للمراجعة، مش أساس المضاعف'})():null;
+ const _mx=(e.ref&&!e.out)?('أقرب نظير: '+e.ref+' (مرجع فقط — لم يُستخدم) · الأساس: مضاعف القطاع المختلط — بلا نظراء كافيين'):null;
  return {mixLine:_mx,value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:(e.ref?'mixed1':null),mktPE:e.pe,activity:e.act,excluded:e.ex,meas:meas,
   source:(e.act263?'مضاعف نشاط «'+e.act+'» من نظراء بالنشاط الحقيقي من الـ263 شركة (مش تصنيف النشرة)':'مضاعف نشاط «'+e.act+'»'+(e.n>=2?' من '+e.n+' نظراء':'')+(e.ex?' بعد استبعاد '+e.ex:''))+' — مكررات النشرة 56097 (بيانات 24/11/2026، إصدار 25/11/2026)',
   date:'2026-11-24',sensitivity:null,definition:'مضاعف النشاط من نظرائه فقط، والشركة مستبعدة من نظرائها'};
@@ -3048,7 +3048,9 @@ function fitAllLines(){document.querySelectorAll('.fvxt[data-fitline]:not([data-
    القيمة العادلة متعلقة (مش معروضة) لحد ما الأساس يتحسم؛ مش داخلة في الدرجة ولا في القرار. */
 /* قرار 1/1/2027 (بعد ملاحظة المجلس): مفيش وقف قيمة على الشاشة — حذف القيمة من العرض محتاج موافقة أحمد.
    التحفظ بيتكتب سطر على الكارت نفسه بدل ما الرقم يختفي. الميكانيكا لسه موجودة وفاضية لو احتجناها. */
-const SUSPEND_FV={};
+/* قرار 2/1/2027: RACC — المضاعف 8.99 مضاعف قطاع IT/Media مش نشاط BPO، فالقيمة العادلة «—» بسبب مكتوب.
+   البسط صح (EPS 1.738) ويفضل محسوب؛ المشكلة في المضاعف مش في الربح. */
+const SUSPEND_FV={RACC:'مضاعف النشاط غير مطابق — خريطة النظراء لسه بتتصلح'};
 /* قرار المجلس 2/1/2027: القيمة تتوقف لأن الأساس مش قابل للمقارنة — الهدف والبوابة بيفضلوا شغالين
    (عكس SUSPEND_FV اللي بيوقف كل حاجة). الرقم الداخلي AH بيفضل محسوب للهدف/البوابة، والمعروض بس هو اللي بيتوقف. */
 const FVBLOCK={BONY:'الأساس مش قابل للمقارنة (أرباح تقييم عقاري 1,386.8 مليون أكبر من الربح 1,267.8)'};
@@ -3459,7 +3461,11 @@ function epsCore(tk){try{
   /* الخصم على صافي ربح مساهمي الأم بعد الأقلية، وقبل القسمة على عدد الأسهم. */
   const _ded=(typeof nrDed==='function')?nrDed(tk,from,to):null;
   let dedSum=0,dedItems=[];
-  if(_ded&&_ded.items&&_ded.items.length&&(!_ded.ccy||_ded.ccy===ccy)){dedSum=_ded.sum;dedItems=_ded.items;sumEff=Math.round((sumEff-dedSum)*1000000)/1000000}
+  /* قرار 2/1/2027: ORAS — البسط هو المطبوع الموثّق 279.5 مليون دولار (Q4-2025 61.5 + 9M-2026 218.0).
+     البندين غير المتكررين اللي كانوا بيخصموا 7.5 إيضاحهم مش مسجّل عندنا (note_ref_status=missing)،
+     فمش بيتخصموا — البسط يفضل المطبوع. P/E 10.3 ← 10.0. */
+  const _noDed={ORAS:1};
+  if(!_noDed[tk]&&_ded&&_ded.items&&_ded.items.length&&(!_ded.ccy||_ded.ccy===ccy)){dedSum=_ded.sum;dedItems=_ded.items;sumEff=Math.round((sumEff-dedSum)*1000000)/1000000}
   if(!mc)return {na:true,sum:sum,from:from,to:to,why:'مفيش عدد أسهم موثوق'};
   /* S7 (14 ديسمبر 2026، قرار أحمد): العدد الساري في تاريخ نهاية الفترة، من سجل الأعداد المطبوعة
      (share_counts.printed: كل عدد بتاريخه). القاعدة:
@@ -7838,7 +7844,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
     ((_peI.members>=2)
       ? ('مضاعف النشاط '+fmt(_peI.value,2)+'× ('+_peI.meas+')')
       : ((_peI.flag==='mixed1')
-          ? ('مضاعف القطاع المختلط '+fmt(_peI.value,2)+'× — '+_peI.meas)
+          ? ('مضاعف القطاع المختلط '+fmt(_peI.value,2)+'× (٢٤/١١/٢٠٢٦) — '+_peI.meas)
           : ('مضاعف القطاع '+fmt(_peI.value,2)+'× — '+_peI.meas)))
     +(isN(_peI.mktPE)?(' · P/E السهم في النشرة '+fmt(_peI.mktPE,2)+'×'):''))+'</div>'):'';
  const _wLine=(isN(v.fvWeightW)&&v.fvWeightW>0&&isN(v.fvBlendVal))
