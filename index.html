@@ -1697,8 +1697,8 @@ function roce3Block(tk){
     .p-row (ليب 86px | بار 11px بعرض العمود | القيمة 76px + وسم الفرق 52px في أقصى الشمال)،
     والتلوين من نفس دالة التبويب: --pos تحسّن · --neg تراجع · --warn مفيش مقارنة أو الفرق < 2% — وبلا أي أزرق. */
  const _lab=y=>{const m=String(y.end).slice(5,7);return m==='12'?String(y.y):('حتى '+m+'/'+String(y.y))};
- const _missY=ys.filter(y=>!isN(y.v)),_whySet=[...new Set(_missY.map(y=>y.why||''))];
- const _whyOnce=(_missY.length>1&&_whySet.length===1&&_whySet[0])?_whySet[0]:null;
+ const _missY=ys.filter(y=>!isN(y.v));
+ _missY.forEach(y=>{if(y.why)det.push('— '+_lab(y)+': '+y.why)});
  ys.forEach(y=>{
   const _pr=ys.filter(z=>isN(z.v)&&String(z.end)<String(y.end)).sort((a,b)=>String(b.end).localeCompare(String(a.end)))[0]||null;
   const _pv=(_pr&&isN(_pr.v))?_pr.v:null;
@@ -1708,9 +1708,9 @@ function roce3Block(tk){
   const _chTxt=chBadge(y.v,_pv,' نقطة');
   const _pw=(isN(y.v)&&_pv!=null&&isN(_pv)&&!(_pv>0&&y.v>=0))?' pw':'';
   s+='<div class="p-row'+_pw+'"><span class="pl">'+L(_lab(y))+'</span><div class="p-bar"><i style="width:'+_w.toFixed(1)+'%;background:'+_col+'"></i></div><span class="pv"><span class="pvv num">'+L(isN(y.v)?fmt(y.v,2)+'%':'—')+'</span><span class="pvp">'+_chTxt+'</span></span></div>';
-  if(!isN(y.v)&&y.why&&!_whyOnce)s+='<div class="mut" style="font-size:12px;line-height:1.6;margin:2px 0 0">'+L('— '+y.why)+'</div>';
+  /* قرار 2/1/2027 (قاعدة أحمد): مفيش سطر سبب على وش الكارت — السبب كله في (i). */
  });
- if(_whyOnce)s+='<div class="mut" style="font-size:12px;line-height:1.6;margin:4px 0 0">'+L('— '+_whyOnce)+'</div>';
+
  s+='</div>';
  return s;}
 
@@ -1748,7 +1748,8 @@ function chBadge(cur,prev,u){
  /* قرار 2/1/2027 (أحمد، 16:05): الأساس ≤ صفر والإشارة واحدة ⇒ النسبة مالهاش معنى،
     والفرق المطلق واضح ومفيد — يتكتب بالقيمة بلون الاتجاه. «مقارنة غير ممكنة» تفضل بس لما مفيش وحدة. */
  if(u){
-  const d=cur-prev,sg=d<0?'\u2212':(d>0?'+':'');
+  /* الفرق من القيم المعروضة (مقربة لخانتين) عشان الطرح يطابق اللي على الشاشة. */
+  const d=Math.round(cur*100)/100-Math.round(prev*100)/100,sg=d<0?'\u2212':(d>0?'+':'');
   return '<span style="color:'+dirCol+'"><bdi dir="ltr" style="unicode-bidi:isolate">'+sg+fmt(Math.abs(d),2)+'</bdi>'+L(u)+'</span>';
  }
  return '<span style="color:'+dirCol+'">'+L('مقارنة غير ممكنة')+'</span>';
@@ -1766,13 +1767,12 @@ function finBarRows(rows,opt){
   const chTxt=chBadge(r.v,prev,opt.u);
   const _pw=(isN(r.v)&&prev!=null&&isN(prev)&&!(prev>0&&r.v>=0))?' pw':'';
   const valTxt=isN(r.v)?(opt.fmt?opt.fmt(r.v):fmt(r.v,2)):'—';
-  return '<div class="p-row'+_pw+'"><span class="pl">'+L(r.lab)+'</span><div class="p-bar"><i style="width:'+w.toFixed(1)+'%;background:'+col+'"></i></div><span class="pv"><span class="pvv num">'+L(valTxt)+'</span><span class="pvp">'+chTxt+'</span></span></div>'
-   +((isN(r.v)||!r.why)?'':'<div class="mut" style="font-size:12px;line-height:1.6;margin:2px 0 0">'+L('— '+r.why)+'</div>');
+  return '<div class="p-row'+_pw+'"><span class="pl">'+L(r.lab)+'</span><div class="p-bar"><i style="width:'+w.toFixed(1)+'%;background:'+col+'"></i></div><span class="pv"><span class="pvv num">'+L(valTxt)+'</span><span class="pvp">'+chTxt+'</span></span></div>';
  }).join('');
 }
 function surplusBlock(tk){const R=ROCE[tk]||{},S=SURPLUS[tk];const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
  const ttl='<b style="font-size:12px">'+L('العائد على رأس المال الإضافي')+'</b>';
- if(!S||S.na){return head+ttl+'<div class="mut" style="font-size:12px;line-height:1.75"><bdi dir="rtl">'+L('— '+((S&&S.why)||'ميزانية ٣٠/٩/٢٠٢٣ مش متاحة'))+'</bdi></div></div>';}
+ if(!S||S.na){const _w=((S&&S.why)||'ميزانية ٣٠/٩/٢٠٢٣ مش متاحة');return head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span>'+ttl+infoBtn('surp_'+tk,'<div class="ibln">'+L(_w)+'</div>','سبب تعذر العائد الإضافي')+'</span><b class="mut" style="white-space:nowrap">'+L('—')+'</b></div></div>';}
  const ce23=S.a23-S.cl23,dce=R.ce-ce23,deb=R.ebit-S.e23;
  const bad=(dce<=0)?'رأس المال الإضافي صفر أو سالب — القسمة مش معناها حاجة':((Math.abs(dce)<0.10*ce23)?'رأس المال الإضافي أقل من ١٠٪ من رأس مال ٢٠٢٣ — النسبة مش دالة':null);
  const ccy=(R.ccy==='USD')?'دولار':'جنيه';
@@ -1794,7 +1794,7 @@ function surplusBlock(tk){const R=ROCE[tk]||{},S=SURPLUS[tk];const head='<div st
  const detHtml=det.map(x=>'<div class="ibln">'+L(x)+'</div>').join('');
  let s=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span>'+ttl+infoBtnHtml('surp_'+tk,detHtml,'العائد على رأس المال الإضافي')+'</span>'
   +'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate'+(amber?';color:var(--am)':'')+'">'+L(bad?'—':rt)+'</b></span></div>';
- if(bad)s+='<div class="mut" style="font-size:12px;line-height:1.7;margin-top:4px">'+L(bad)+'</div>';
+
  /* سلسلة سنوية بنفس المعادلة بين كل سنتين متتاليتين — بار ووسم فرق زي باقي التبويب المالي. */
  const _Y=(ROCE3[tk]&&ROCE3[tk].yrs)||[];
  const _ok=_Y.filter(y=>isN(y.v)&&y.num&&y.den).sort((a,b)=>String(b.end).localeCompare(String(a.end)));
@@ -8899,10 +8899,13 @@ function netCashBlock(tk){
   if(y===dY&&D&&isN(D.net_debt)&&cnt)return {lab:(dM===12?String(y):('حتى '+String(dM).padStart(2,'0')+'/'+String(y))),v:(-D.net_debt/cnt),why:null};
   return {lab:String(y),v:null,why:(cnt?'مفيش ميزانية منشورة مسجلة لسنة '+y:'عدد الأسهم مش متاح')};
  });
+ const _missR=rows.filter(r=>!isN(r.v)&&r.why);
+ const _detAll=det.concat(_missR.map(r=>'— '+r.lab+': '+r.why));
+ const _detHtml2=_detAll.map(x=>'<div class="ibln">'+L(x)+'</div>').join('');
  const top=rows[0]||null,nc=(top&&isN(top.v))?top.v:null;
  const pos=nc!=null&&nc>=0;
  const badge=nc==null?{t:'نقص بيانات',c:'warn'}:(pos?{t:'صافي كاش',c:'pos'}:{t:'دين صافي',c:'neg'});
- let s=head+'<div class="metric-head"><div class="mt"><span>'+ttl+infoBtnHtml('ncp_'+tk,detHtml,'صافي الكاش للسهم')+'</span></div>'
+ let s=head+'<div class="metric-head"><div class="mt"><span>'+ttl+infoBtnHtml('ncp_'+tk,_detHtml2,'صافي الكاش للسهم')+'</span></div>'
   +'<span class="st" style="background:var(--'+badge.c+'-soft);color:var(--'+badge.c+')">'+L(badge.t)+'</span></div>';
  s+='<div style="margin-top:6px">'+(nc!=null
    ?'<b style="font-size:20px;white-space:nowrap;direction:ltr;unicode-bidi:isolate;color:var(--'+(pos?'pos':'neg')+')">'+L(fmt(nc,2))+'</b> <span class="mut" style="font-size:12px">'+L(ccy+' للسهم')+'</span>'
