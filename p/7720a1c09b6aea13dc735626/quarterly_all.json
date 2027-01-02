@@ -4532,7 +4532,7 @@
     "reporting_framework": "unknown",
     "reporting_currency": "unknown",
     "eps_unit": "unknown",
-    "eps_numerator_net": 90.62443,
+    "eps_numerator_net": 116.85,
     "eps_numerator_basis": "printed",
     "eps_numerator_rule": "PDF5 note 26: all four EPS columns reproduce from net on 510,570,561",
     "count_treasury_basis": "unknown",
@@ -4541,7 +4541,7 @@
     "eps_numerator_scope": "parent_attributable",
     "departs_from_printed": "no",
     "cumulative_scope_break": null,
-    "row_note": "CORRECTED 1/1/2027: كان 116.85 (مشتق من مجموع أرباعنا 2025 الناقص) — بقى المطبوع. القوائم المجمعة للسنة المنتهية 31/12/2025 (amic-eg.com، ص6): صافي أرباح العمليات المستمرة 406,641,437 · للمساهمين الأم 353,990,189 · حقوق غير مسيطرة 52,651,248 · نصيب السهم 0.52. ٩ أشهر 2025: 271,676,992 · للمساهمين 263,365,759 · 0.39. الربع الرابع = 353,990,189 − 263,365,759 = 90,624,430 (مطبوع صريحًا كذلك: إجمالي 134,964,445 · غير مسيطرة 44,340,015 · نصيب السهم 0.13). ملاحظة: صفوف 2025 عندنا (31.33 + 153.98 + 51.82 = 237.13) أقل من المطبوع 9M 263,365,759 بـ26.24 — التقسيم الربعي 2025 ناقص في ربع مش مطبوع ليه رقم منفصل، ومش جوه نافذة الـTTM.",
+    "row_note": null,
     "revenue_cumulative_to": 2439.04,
     "revenue_cumulative_before": 1741.88,
     "depreciation_m": -2.49,
@@ -4562,12 +4562,12 @@
       "source": "canonical"
      },
      "net_income": {
-      "value": 90.62443,
-      "source": "disclosure"
+      "value": 116.85,
+      "source": "canonical"
      },
      "eps": {
-      "value": 0.13,
-      "source": "disclosure"
+      "value": 0.17,
+      "source": "canonical"
      }
     }
    },
