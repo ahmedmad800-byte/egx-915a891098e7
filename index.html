@@ -1701,16 +1701,29 @@ function pegBlock(tk){
 function fcfBlock(tk){
  const F=window.FUND&&window.FUND.s&&window.FUND.s[tk];if(!F)return '';
  const Q=F.quarterly||{},bank=(F.kind=='bank')&&!NOT_BANK[tk];
- const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2)+'</bdi>';
+ const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2).replace('-','\u2212')+'</bdi>';
  const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
  if(bank)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— بنك: التعريف مش مصرفي')+'</div></div>';
- const lq=String(Q.latest_q_end||'');const okWin=(lq==='30-Sep-2026'||lq==='2026-09-30');
- if(!okWin)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— نافذة ٣٠/٩/٢٠٢٦ مش متاحة — آخر نافذة مقروءة '+(lq?fcfWin(lq):'غير معروفة'))+'</div></div>';
+ /* قرار 2/1/2027 (عكس قاعدة «نافذة واحدة»): كل رقم بنافذته المكتوبة طولها وعمرها.
+    النافذة ١٢ شهرًا، واللي بيتفاوت هو عمرها (القدم من ٣٠/٩/٢٠٢٦)، والحد الأقصى ٢٤ شهرًا وإلا «—».
+    EGAL · ORWE · CIRA · PHDC · CLHO كانوا «—» بسبب شرط النافذة الواحدة — أرقامهم رجعت بنافذتهم. */
+ const lq=String(Q.latest_q_end||'');
+ const _pd=x=>{const t=String(x||'');let m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t);if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+  const n=/^(\d{1,2})-([A-Za-z]{3})-(\d{4})/.exec(t);if(!n)return null;
+  const mm={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11}[n[2]];
+  return (mm==null)?null:new Date(+n[3],mm,+n[1]);};
+ const _dEnd=_pd(lq),_dRef=new Date(2026,8,30);
+ const _ageM=(_dEnd&&_dRef)?((_dRef.getFullYear()-_dEnd.getFullYear())*12+(_dRef.getMonth()-_dEnd.getMonth())):null;
+ const _winTxt=(_dEnd?('نافذة ١٢ شهرًا حتى '+fcfWin(lq)):'');
+ const _ageTxt=(_ageM!=null&&_ageM>0)?('عمرها '+_ageM+' شهرًا حتى ٣٠/٩/٢٠٢٦'):'';
+ if(!_dEnd)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— تاريخ نافذة التدفق مش مقروء')+'</div></div>';
+ if(_ageM!=null&&_ageM>24)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— النافذة أقدم من ٢٤ شهرًا ('+_ageTxt+')')+'</div></div>';
  const o=Q.ocf_ttm,c=Q.capex_ttm,fc=(isN(o)&&isN(c))?o-c:null;
  if(!isN(o)||!isN(c))return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+(isN(o)?'الإنفاق الرأسمالي مش مقروء من القوائم المطبوعة':'التدفق التشغيلي مش مقروء من القوائم المطبوعة'))+'</div></div>';
  const usd=(ROCE[tk]&&ROCE[tk].ccy==='USD');
  let s2=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><b>'+L('التدفق النقدي الحر FCF')+'</b><span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(fc)+'</b>'+(usd?'<div class="mut" style="font-size:12px">'+L('بالدولار')+'</div>':'')+'</span></div>'
-  +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('البسط: التدفق التشغيلي ')+n2(o)+L(' مليون · المطروح: الإنفاق الرأسمالي ')+n2(c)+L(' مليون · الناتج ')+n2(fc)+L(' مليون — نافذة ١٢ شهر حتى ')+L(fcfWin(Q.latest_q_end))+'.</div>';
+  +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('البسط: التدفق التشغيلي ')+n2(o)+L(' مليون · المطروح: الإنفاق الرأسمالي ')+n2(c)+L(' مليون · الناتج ')+n2(fc)+L(' مليون — ')+L(_winTxt)+(_ageTxt?L(' ('+_ageTxt+')'):'')+'.</div>';
+ if(_ageM!=null&&_ageM>0)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('النافذة أقدم من ٣٠/٩/٢٠٢٦ بـ'+_ageM+' شهرًا — الرقم معروض بنافذته المكتوبة، ومش بيتجمع ولا بيتضرب في رقم على نافذة تانية.')+'</div>';
  if(c<0)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('إنفاق رأسمالي سالب — البند صافي بيع أصول، فالتدفق الحر أعلى من التشغيلي')+'</div>';
  if(usd)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('القوائم بالدولار — الرقم مش بالجنيه')+'</div>';
  if(fc<0)s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('التدفق الحر سالب: الإنفاق الرأسمالي أكبر من التدفق التشغيلي في النافذة.')+'</div>';
@@ -8647,7 +8660,7 @@ function fin2Tab(tk,fx){
   return `<div class="val-col"><div class="val-col-top"><b>${L(name)}</b><span class="st" style="background:var(--${col}-soft);color:var(--${col});padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700">${L(tag)}</span></div>
   <b style="font-size:20px"><span class="num">${isN(val)?L(fmt(val,1)+'×'):'نقص بيانات'}</span></b>
   <div class="val-bar">${isN(val)?`<i style="width:${(val/mx*100).toFixed(1)}%;background:var(--${col})"></i>`:''}${isN(secVal)?`<span class="sec-line" style="inset-inline-start:${(secVal/mx*100).toFixed(1)}%"></span>`:''}</div>
-  <div class="mut" style="font-size:12px">متوسط القطاع: <span class="num">${isN(secVal)?L(fmt(secVal,1)+'×'):'نقص بيانات'}</span></div></div>`};
+  <div class="mut" style="font-size:12px">متوسط القطاع (٢٤/١١/٢٠٢٦): <span class="num">${isN(secVal)?L(fmt(secVal,1)+'×'):'نقص بيانات'}</span></div></div>`};
  const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div>${roceBlock(tk)}${surplusBlock(tk)}${fcfBlock(tk)}${pegBlock(tk)}${marginsBlock(tk)}</div>`; /* د) البنود */
  const metrics=`<div class="sector-banner">${L(M.banner)}</div>`
   +M.sectorItems.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
