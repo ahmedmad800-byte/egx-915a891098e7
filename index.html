@@ -1734,6 +1734,8 @@ const SURPLUS_AT='2027-01-02';
    والسنة اللي مفيش فيها رقم بتطلع «—» بسببها وبلا بار. */
 /* قرار 2/1/2027 (أحمد): النسبة المئوية على أساس ≤ صفر أو عبر تغيّر الإشارة مالهاش معنى.
    بدالها كلمة، واللون من الاتجاه (الأحدث مقابل الأقدم) مش من النسبة. */
+/* وسم بطاقة — نفس شكل شارات التبويب (st). */
+function stChip(t,c){return '<span class="st" style="background:var(--'+c+'-soft);color:var(--'+c+')">'+L(t)+'</span>'}
 function chBadge(cur,prev){
  /* نفس صيغة التبويب المالي الأصلية بالحرف (main e54e08e سطر 8408): (الجديد − القديم) ÷ |القديم| × 100.
     مفيش كلمات ولا تقريب ولا وحدة — التبويب هو المرجع. */
@@ -1818,7 +1820,7 @@ function pegBlock(tk){
  const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
  const ttl='<b style="font-size:12px">'+L('مضاعف النمو PEG')+'</b>';
  /* قاعدة أحمد: الوش = وسم + «—» بس، والسبب جوّه (i). */
- const bad=w=>head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span>'+ttl+infoBtn('pegw_'+tk,'<div class="ibln">'+L(w)+'</div>','سبب تعذر PEG')+'</span><b class="mut" style="white-space:nowrap">'+L('—')+'</b></div></div>';
+ const bad=w=>head+'<div class="metric-head" style="margin-bottom:2px"><div class="mt">'+ttl+infoBtn('pegw_'+tk,'<div class="ibln">'+L(w)+'</div>','سبب تعذر PEG')+'</div>'+stChip('مش قابل للقياس','warn')+'</div><b class="mut">'+L('—')+'</b></div>';
  if(bank)return bad('بنك: النمو مش قابل للقياس بنفس الطريقة');
  if(PEG_OFF[tk])return bad(PEG_OFF[tk]);
  const e=epsTTM(tk),pr=px(tk);
@@ -1840,7 +1842,7 @@ function pegBlock(tk){
  const _pw=[];
  const _pdet=['البسط: مكرر الربحية '+fmt(pe,1)+'×','المقام: نمو صافي الربح '+fmt(yrs,1)+' سنة '+fmt(g*100,1)+'٪ سنويًا — '+fcfWin(b.to)+' ← '+fcfWin(e.to),
   'صافي الربح: '+fmt(b.sum,2)+' ← '+fmt(s26,2)+' مليون · نصيب الأغلبية من الحقول الكانونية · عدد الأسهم الحالي مطبَّق على النافذتين فالمعامل بيختصر'];
- let s2=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span><b>'+L('مضاعف النمو PEG')+'</b>'+infoBtnHtml('pegi_'+tk,_pdet.concat(_pw).map(x=>'<div class="ibln">'+L(x)+'</div>').join(''),'تفاصيل PEG')+'</span><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(peg)+'</b></div>'
+ let s2=head+'<div class="metric-head" style="margin-bottom:2px"><div class="mt"><b>'+L('مضاعف النمو PEG')+'</b>'+infoBtnHtml('pegi_'+tk,_pdet.concat(_pw).map(x=>'<div class="ibln">'+L(x)+'</div>').join(''),'تفاصيل PEG')+'</div>'+stChip('للعرض','warn')+'</div><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span></span><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(peg)+'</b></div>'
   ;
  if(g>0.4)_pw.push('نمو فوق ٤٠٪ — الـPEG مش مضبوط');
  if(tk==='POUL')_pw.push('بسط EPS مش مقروء من الإفصاح — الفرق المقيس 0.86%');
@@ -1865,7 +1867,7 @@ function fcfYearRows(tk,F,extra){
 function fcfNA(tk,reason,extra){
  const det=(reason?[reason]:[]).concat(extra||[]);
  const ih=det.length?infoBtn('fcfa_'+tk,det.map(x=>'<div class="ibln">'+L(x)+'</div>').join(''),'سبب عدم تعرض التدفق'):'';
- return '<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span><b>'+L('التدفق النقدي الحر FCF')+'</b>'+ih+'</span><b class="mut" style="white-space:nowrap">'+L('—')+'</b></div></div>';
+ return '<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="metric-head" style="margin-bottom:2px"><div class="mt"><b>'+L('التدفق النقدي الحر FCF')+'</b>'+ih+'</div>'+stChip('نقص بيانات','warn')+'</div><b class="mut">'+L('—')+'</b></div>';
 }
 function fcfAnnualFallback(tk,F,why){
  const ps=((F&&F.periods)||[]).filter(p=>p&&p.months===12&&isN(p.ocf)&&isN(p.capex)).sort((a,b)=>String(b.end).localeCompare(String(a.end)));
@@ -1877,7 +1879,7 @@ function fcfAnnualFallback(tk,F,why){
  if(why)det.push(why);
  const detHtml=det.map(x=>'<div class="ibln">'+L(x)+'</div>').join('');
  return '<div style="padding:8px 0;border-top:1px solid var(--line)">'
-  +'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span><b>'+L('التدفق النقدي الحر FCF')+'</b>'+infoBtnHtml('fcfa_'+tk,detHtml,'التدفق النقدي الحر')+'</span>'
+  +'<div class="metric-head" style="margin-bottom:2px"><div class="mt"><b>'+L('التدفق النقدي الحر FCF')+'</b>'+infoBtnHtml('fcfa_'+tk,detHtml,'التدفق النقدي الحر')+'</div>'+stChip(fc>=0?'تدفق موجب':'تدفق سالب',(fc>=0?'pos':'neg'))+'</div>'
   +'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+L(fmt(fc,2))+'</b><div class="mut" style="font-size:12px">'+L('سنة منتهية '+win)+'</div></span></div>'
   +fcfYearRows(tk,F)
 
@@ -1888,7 +1890,7 @@ function fcfBlock(tk){
  const Q=F.quarterly||{},bank=(F.kind=='bank')&&!NOT_BANK[tk];
  const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2).replace('-','\u2212')+'</bdi>';
  const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
- if(bank)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— بنك: التعريف مش مصرفي')+'</div></div>';
+ if(bank)return head+'<div class="metric-head" style="margin-bottom:2px"><div class="mt"><b>'+L('التدفق النقدي الحر FCF')+'</b></div>'+stChip('مش قابل للقياس','warn')+'</div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— بنك: الودائع مش دين، والتعريف مش مصرفي')+'</div></div>';
  const W=(typeof FINWIN!=='undefined')?FINWIN[tk]:null;
  if(W){
   const mm=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v/1e6,2)+'</bdi>';
@@ -1901,7 +1903,7 @@ function fcfBlock(tk){
    if(!same)det.push('النافذتين مختلفتين — مفيش طرح بينهم');
    det.push(W.ocf[2]<12?'نافذة جزئية ('+W.ocf[2]+' أشهر) — الرقم مش سنوي':'نافذة ١٢ شهرًا');
    det.push('الصفوف سنوية (١٢ شهرًا): التدفق التشغيلي − الإنفاق الرأسمالي، بنفس تعريف الرقم اللي فوق');
-   const body=ttlF+'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+mm(fc)+'</b><div class="mut" style="font-size:12px">'+L(W.ocf[2]<12?('نافذة '+W.ocf[2]+' أشهر — مش سنوي'+(W.ocf[1]?(' · '+W.ocf[1]):'')):(W.ocf[1]||'—'))+'</div></span></div>'
+   const body='<div class="metric-head" style="margin-bottom:2px"><div class="mt"><b>'+L('التدفق النقدي الحر FCF')+'</b>'+infoBtn('fcfi_'+tk,det.join('\n'),'تفاصيل التدفق')+'</div>'+stChip(fc>=0?'تدفق موجب':'تدفق سالب',(fc>=0?'pos':'neg'))+'</div>'+'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+mm(fc)+'</b><div class="mut" style="font-size:12px">'+L(W.ocf[2]<12?('نافذة '+W.ocf[2]+' أشهر — مش سنوي'+(W.ocf[1]?(' · '+W.ocf[1]):'')):(W.ocf[1]||'—'))+'</div></span></div>'
     +fcfYearRows(tk,F,(W.end&&isN(fc))?{lab:(Number(String(W.end).slice(5,7))===12?String(W.end).slice(0,4):('حتى '+String(W.end).slice(5,7)+'/'+String(W.end).slice(0,4))),v:fc/1e6}:null);
    return head+body+'</div>';
   }
@@ -1939,7 +1941,7 @@ function fcfBlock(tk){
  _fdet.push('قوائم '+fcfWin(Q.latest_q_end)+' (الحقول الكانونية)');
  _fdet.push('الصفوف سنوية (١٢ شهرًا): التدفق التشغيلي − الإنفاق الرأسمالي، بنفس تعريف الرقم اللي فوق');
  const _fdetHtml=_fdet.map(x=>'<div class="ibln">'+L(x)+'</div>').join('');
- let s2=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span><b>'+L('التدفق النقدي الحر FCF')+'</b>'+infoBtnHtml('fcff_'+tk,_fdetHtml,'التدفق النقدي الحر')+'</span><span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(fc)+'</b>'+(usd?'<div class="mut" style="font-size:12px">'+L('بالدولار')+'</div>':'')+'</span></div>';
+ let s2=head+'<div class="metric-head" style="margin-bottom:2px"><div class="mt"><b>'+L('التدفق النقدي الحر FCF')+'</b>'+infoBtnHtml('fcff_'+tk,_fdetHtml,'التدفق النقدي الحر')+'</div>'+stChip(fc>=0?'تدفق موجب':'تدفق سالب',(fc>=0?'pos':'neg'))+'</div><span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(fc)+'</b>'+(usd?'<div class="mut" style="font-size:12px">'+L('بالدولار')+'</div>':'')+'</span></div>';
  if(_ageM!=null&&_ageM>0)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('النافذة أقدم من ٣٠/٩/٢٠٢٦ بـ'+_ageM+' شهرًا — الرقم معروض بنافذته المكتوبة، ومش بيتجمع ولا بيتضرب في رقم على نافذة تانية.')+'</div>';
  if(c<0)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('إنفاق رأسمالي سالب — البند صافي بيع أصول، فالتدفق الحر أعلى من التشغيلي')+'</div>';
  if(usd)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('القوائم بالدولار — الرقم مش بالجنيه')+'</div>';
@@ -8823,7 +8825,7 @@ function marginsBlock(tk){
   const _fw='— '+_fy.note+'، وأعمدة القوائم سنين مالية: '+_lb+'. مفيش هامش معروض لحد ما الأساس يتوحد.';
   return '<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span>'+ttl+infoBtn('margw_'+tk,'<div class="ibln">'+L(_fw)+'</div>','سبب تعذر الهوامش')+'</span><b class="mut" style="white-space:nowrap">'+L('—')+'</b></div></div>';}}
  /* قاعدة أحمد: الوش = وسم + «—» بس، والسبب جوّه (i). */
- const bad=w=>head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span>'+ttl+infoBtn('pegw_'+tk,'<div class="ibln">'+L(w)+'</div>','سبب تعذر PEG')+'</span><b class="mut" style="white-space:nowrap">'+L('—')+'</b></div></div>';
+ const bad=w=>head+'<div class="metric-head" style="margin-bottom:2px"><div class="mt">'+ttl+infoBtn('pegw_'+tk,'<div class="ibln">'+L(w)+'</div>','سبب تعذر PEG')+'</div>'+stChip('مش قابل للقياس','warn')+'</div><b class="mut">'+L('—')+'</b></div>';
  const w=fyWin(tk);
  if(!w||w.ok===false&&w.err)return bad('مفيش بيانات أرباع كافية');
  if(!w.ok){
