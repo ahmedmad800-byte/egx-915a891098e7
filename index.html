@@ -1628,6 +1628,32 @@ function roceBlock(tk){const R=ROCE[tk];if(!R)return '';const _h='<div style="pa
  s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L(R.ccy==='USD'?'المصدر مطبوع بالدولار — معروض بالمليون.':'المصدر مطبوع بالجنيه — معروض بالمليون.')+' · '+L(R.src)+'</div></div>';
  return s;}
 
+const SURPLUS={"SWDY":{"a23":141710.505191,"cl23":96246.338691,"e23":15288.32,"src":"SWDY ص4 (مجمعة)"},"TMGH":{"a23":197723.537182,"cl23":158401.508905,"e23":6277.92,"src":"TMGH ص5-6 (مجمعة)"},"ARCC":{"a23":3377.628876,"cl23":1692.429616,"e23":1085.67,"src":"ARCC ص4 (مجمعة)"},"JUFO":{"a23":2714.319266,"cl23":1313.336758,"e23":1677.84,"src":"JUFO ص5 (مجمع)"},"MFPC":{"a23":52669.586674,"cl23":10461.336816,"e23":8335.16,"src":"MFPC ص5 (مجمعة)"},"EFID":{"a23":7119.621078,"cl23":2565.936415,"e23":2009.21,"src":"EFID ص4 (مجمعة)"},"POUL":{"a23":5145.726380,"cl23":2377.641018,"e23":2085.09,"src":"POUL ص4 (مجمعة)"},"MTIE":{"na":true,"why":"ميزانية ٢٠٢٣ منفصلة مقابل ٢٠٢٦ مجمعة — الأساس مختلف","src":"MTIE ص4 (مستقلة)"},"ISPH":{"na":true,"why":"ميزانية ٢٠٢٣ منفصلة مقابل ٢٠٢٦ مجمعة — الأساس مختلف","src":"ISPH ص4 (مستقلة)"},"ETEL":{"na":true,"why":"ميزانية ٢٠٢٣ منفصلة مقابل ٢٠٢٦ مجمعة — الأساس مختلف","src":"ETEL ص16 (مستقلة)"},"ORAS":{"na":true,"why":"ميزانية ٢٠٢٣ منفصلة مقابل ٢٠٢٦ مجمعة — الأساس مختلف","src":"ORAS ص6 (منفصلة)"}};
+const SURPLUS_AT='2027-01-02';
+/* قرار 2/1/2027: العائد على رأس المال الإضافي = ΔEBIT(TTM ٣٠/٩/٢٠٢٦ − أرباع ٢٠٢٣) ÷ ΔCE.
+   البسط ٢٠٢٦ = نفس ebit من كارت ROCE منقولًا زي ما هو. المقام من ميزانية ٣٠/٩/٢٠٢٣ المجمعة.
+   أساس مختلف ⇒ «—» بسببه. النسبة تظهر مع ΔEBIT وΔCE وتاريخي النافذتين. */
+function surplusBlock(tk){const R=ROCE[tk]||{},S=SURPLUS[tk];const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
+ const ttl='<b style="font-size:12px">'+L('العائد على رأس المال الإضافي')+'</b>';
+ if(!S||S.na){return head+ttl+'<div class="mut" style="font-size:12px;line-height:1.75"><bdi dir="rtl">'+L('— '+((S&&S.why)||'ميزانية ٣٠/٩/٢٠٢٣ مش متاحة'))+'</bdi></div></div>';}
+ const ce23=S.a23-S.cl23,dce=R.ce-ce23,deb=R.ebit-S.e23;
+ const bad=(dce<=0)?'رأس المال الإضافي صفر أو سالب — القسمة مش معناها حاجة':((Math.abs(dce)<0.10*ce23)?'رأس المال الإضافي أقل من ١٠٪ من رأس مال ٢٠٢٣ — النسبة مش دالة':null);
+ const ccy=(R.ccy==='USD')?'دولار':'جنيه';
+ const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2)+'</bdi>';
+ const sg=v=>(v>=0?'+':'−')+fmt(Math.abs(v),2);
+ const amber=(!bad&&deb<0);const rt=(deb/dce*100<0?'\u2212':'')+fmt(Math.abs(deb/dce*100),1)+'%';
+ let s=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">'+ttl+'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate'+(amber?';color:var(--am)':'')+'">'+L(bad?'—':rt)+'</b></span></div>';
+ if(bad){s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L(bad)+'</div>';}
+ else{
+  s+='<div class="mut" style="font-size:12px;line-height:1.75"><bdi dir="ltr" style="unicode-bidi:isolate">'+sg(deb)+' ÷ '+sg(dce)+' = '+rt+'</bdi> — '+L('٣٠/٩/٢٠٢٣ ← ٣٠/٩/٢٠٢٦')+'</div>';
+  if(amber)s+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('رأس مال اتضاف والأرباح نزلت — العائد على الإضافة سالب.')+'</div>';
+  s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('البسط: EBIT ')+n2(R.ebit)+' \u2212 '+n2(S.e23)+' = '+n2(deb)+L(' مليون '+ccy)+'.</div>';
+  s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('المقام: رأس المال ')+n2(R.ce)+' \u2212 '+n2(ce23)+' = '+n2(dce)+L(' مليون '+ccy)+'.</div>';
+  s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('رأس مال ٢٠٢٣ = إجمالي الأصول ')+n2(S.a23)+L(' − الالتزامات المتداولة ')+n2(S.cl23)+L(' مليون '+ccy)+'.</div>';
+ }
+ s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('المصدر: ميزانية ٣٠/٩/٢٠٢٣ ')+L(S.src)+L(' · وأرقام ٢٠٢٦ من كارت ROCE فوق.')+'</div></div>';
+ return s;}
+
 function fcfWin(x){if(!x)return '';var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x),d,mo,y;if(m){y=m[1];mo=+m[2];d=+m[3];}else{var n=/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec(x);if(!n)return x;var mm={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12}[n[2]];y=n[3];mo=mm;d=+n[1];}return (String(d)+'/'+String(mo)+'/'+y).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
 function pegWin23(tk){
  const o=(window.QALL||{})[tk]||{};const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end);
@@ -8559,7 +8585,7 @@ function fin2Tab(tk,fx){
   <b style="font-size:20px"><span class="num">${isN(val)?L(fmt(val,1)+'×'):'نقص بيانات'}</span></b>
   <div class="val-bar">${isN(val)?`<i style="width:${(val/mx*100).toFixed(1)}%;background:var(--${col})"></i>`:''}${isN(secVal)?`<span class="sec-line" style="inset-inline-start:${(secVal/mx*100).toFixed(1)}%"></span>`:''}</div>
   <div class="mut" style="font-size:12px">متوسط القطاع: <span class="num">${isN(secVal)?L(fmt(secVal,1)+'×'):'نقص بيانات'}</span></div></div>`};
- const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div>${roceBlock(tk)}${fcfBlock(tk)}${pegBlock(tk)}</div>`;
+ const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div>${roceBlock(tk)}${surplusBlock(tk)}${fcfBlock(tk)}${pegBlock(tk)}</div>`;
  /* د) البنود */
  const metrics=`<div class="sector-banner">${L(M.banner)}</div>`
   +M.sectorItems.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
