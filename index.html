@@ -170,6 +170,10 @@ html[data-theme=light] .dbox.hold{background:var(--hold2-bg);color:var(--hold2-f
 .dbox.wait{background:var(--cwait-bg);color:var(--cwait-fg)}
 .dbox.rev{background:var(--crev-bg);color:var(--crev-fg)}
 .dbox.sell{background:var(--csell-bg);color:var(--csell-fg)}
+.d2why{margin-top:6px;padding:6px 8px;border-top:1px solid var(--line)}
+.d2why .lb2{font-size:12px;font-weight:700;color:var(--mut,#666)}
+.d2why .tx2{font-size:12.5px;line-height:1.8}
+.d2why .sr2{font-size:11.5px;line-height:1.7;opacity:.75;margin-top:3px}
 .d2rings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .d2ring{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
 .d2rl{font-size:12px;color:var(--dmut);font-weight:700}
@@ -1635,7 +1639,7 @@ const ROCE3_AT='2027-01-02';
 const CHKALL={LCSW:'أصول ٢٠٢٣ الكانونية 5,455.42 من مباشر مقابل مطبوع 4,043.74، والمطلوبات المتداولة ٢٠٢٤ 2,881.61 مقابل 2,909.92'};
 if(typeof ROCE3!=='undefined'&&ROCE3.LCSW){(ROCE3.LCSW.yrs||[]).forEach(y=>{if(y.state=='ok'){y.state='chk';y.why='قيد التحقق — '+CHKALL.LCSW;}});}
 
-const ROCE3_SRC='قوائم مجمعة، نهاية السنة — ص١٥٣ إجمالي الأصول · ص١٩٤ الالتزامات المتداولة · ص١٣٦ EBIT · ص٢٢١ حقوق الملكية';
+const ROCE3_SRC='قوائم مجمعة، نهاية السنة — البسط: ربح التشغيل المطبوع (fundamentals.periods[].ebit) · المقام: ص١٥٣ إجمالي الأصول − ص١٩٤ الالتزامات المتداولة · ص٢٢١ حقوق الملكية للفحص';
 function roce3Block(tk){
  const R=ROCE3[tk];if(!R)return '';
  const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
@@ -7604,8 +7608,11 @@ function decCard2(tk){
  const _genS=p?(_portGate&&_genW!==d.t?('الفرق بسبب بوابة محفظة: '+short(d.sub||d.t)):genSub):genSub;
  const conf=isN(sg&&sg.conf)?sg.conf:null;
  const extra=[d.sub,x.secAlert?('تنبيه تركيز قطاع '+fmt(x.secW*100,1)+'%'):null,x.resNear?'مقاومة قوية قريبة: الدفعة مخفضة':null,x.fvWarn?'القيم العادلة متباعدة وغير موثوقة — تحذير فقط':null,(x.mgInfo&&(x.mg||x.mgInfo.expired))?mgLine(x.mgInfo,x.mg):null].filter(Boolean).join(' · ');
+ const _whyFull=(R||[]).filter(Boolean).join(' · ');
+ const _srcLine='المصدر: شروط القرار والبوابات (decReasons) — نفس أرقام الدرجة والبوابات على الكارت ده، مش حساب تاني.';
  return `<div class="card d2" id="decBlock"><div class="d2dec"${p?' style="grid-template-columns:1fr 1fr"':' style="grid-template-columns:1fr"'}>
   ${p?`<div class="dbox ${d2c(d.t)}"><div class="lbl">قرار محفظة</div><div class="val">${L(d.t)}</div>${portSub?`<div class="sub">${L(portSub)}</div>`:''}</div><div class="dbox ${d2c(_genW)}"><div class="lbl">قرار عام</div><div class="val">${L(_genW)}${_tmpW?`<span style="color:var(--amt)">${L(_tmpW)}</span>`:''}</div>${_genS?`<div class="sub">${L(_genS)}</div>`:''}</div>`:`<div class="dbox ${d2c(x.generic)}"><div class="lbl">قرار عام</div><div class="val">${L(x.generic||'—')}${_tmpW?`<span style="color:var(--amt)">${L(_tmpW)}</span>`:''}</div>${genSub?`<div class="sub">${L(genSub)}</div>`:''}</div>`}</div>
+  <div class="d2why"><div class="lb2">${L('السبب')}</div><div class="tx2">${L(_whyFull||d.sub||'—')}</div><div class="sr2">${L(_srcLine)}</div></div>
   <div class="d2rings">${d2count(met,n,'الشروط','d2cond','عدد شروط الدخول المتحققة من إجماليها — نفس عدّاد البوابة، مش احتمال نجاح.')}${d2ring(J,'درجة الإشارة','من 100','d2sig','درجة السهم الكلية من 100 — نفس الرقم اللي في تفاصيل الدرجة، مش احتمال نجاح.'+(conf!=null?(' قوة الإشارة '+fmt(conf,0)+'%.'):'')+(extra?(' '+extra):''))}</div></div>`;}
 /* وزن السهم مقابل السقف — نفس أرقام كارت المركز (posCard3) بلا تكرار: مكان واحد للوزن. */
 function wcapCard2(tk){const p=position(tk);
