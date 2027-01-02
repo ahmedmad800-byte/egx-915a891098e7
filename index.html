@@ -2998,7 +2998,7 @@ const valTag=t=>{const x=getRC()[t];return (x&&!isN(x.H))?' <span class="chip" s
 function syncST(){const R=getRC();RAW.forEach(r=>{const t=r[0],s=ST[t],x=R[t];if(!x)return;
  s.total=x.J;s.tech=x.F!=null?x.F:s.tech;if(x.G!=null)s.fin=x.G;s.pa=isN(x.H)?x.H:null;/* قرار 14 ديسمبر 2026: مفيش «جاذبية سعر 50» قديمة — ناقص = ناقص */if(x.I!=null)s.safe=x.I;
  s.finOK=x.fin.ok;s.fv=(isN(x.val.displayValue)&&!x.fvSus)?{c:x.val.M,b:x.val.displayValue,o:x.val.N}:{c:null,b:null,o:null};
- s.eps=x.val.E!=null?x.val.E:null;if(x.val.AZ!=null)s.gr=x.val.AZ*200;if(x.val.pe!=null)s.spe=x.val.pe;if(x.val.beta!=null)s.beta=x.val.beta;
+ s.eps=x.val.E!=null?x.val.E:null;if(x.val.AZ!=null)s.gr=x.val.AZ*200;/* ٢/١/٢٠٢٧: كان بيسيب قيمة الشيت القديمة لما val.pe يبقى null (AMOC وراية كانوا بيعرضوا ١٠٫٠×). */s.spe=isN(x.val.pe)?x.val.pe:null;if(x.val.beta!=null)s.beta=x.val.beta;
  s.est=x.est?1:0;s.estWhy=x.est;/* د6 (31/12): s.r2 كان بيتحط = المقاومة × 1.001 — رقم مخترع. واتأكدت إن الحقل ده مش مقروء في أي مكان
    في الملف (كل ظهوراته كانت كتابة)، فاتشال خالص بدل ما يفضل رقم مزوّر على الحالة. */
  if(DATABLOCK[t]){s.piv=s.sup=s.r1=null}else{s.piv=x.lv.AN;s.sup=x.lv.AO;s.r1=x.lv.AP}s.lvSrc=x.lv.lvSrc})}
@@ -8466,20 +8466,23 @@ function fin2Tab(tk,fx){
     في المقام مقابل سعر على العدد الجديد. الحد المعقول 0.5×–60× (سانيتي تشيك أحمد نفسه). */
  const _okM=v=>isN(v)&&v>=0.5&&v<=60;
  const e=epsTTM(tk),_pe=(e&&!e.na&&isN(e.v)&&e.v>0)?pr/e.v:null,pe=_okM(_pe)?_pe:null;
- const _spe0=isN(s.spe)?s.spe:sectorPE(s.sector),spe=_okM(_spe0)?_spe0:null;
+ /* ٢/١/٢٠٢٧ (قرارا ١٧ و١٨): سهم بلا نظراء نشاط (PE32.v = null) ممنوع ياخد وسيط نشرة أو وسيط سوق بديل
+    في سطر المقارنة. AMOC وراية كانوا بيعرضوا ١٠٫٠× من خلية الشيت القديمة. */
+ const _noPeer=!!(PE32[tk]&&!isN(PE32[tk].v));
+ const _spe0=_noPeer?null:(isN(s.spe)?s.spe:sectorPE(s.sector)),spe=_okM(_spe0)?_spe0:null;
  const bvps=(mc&&isN(finCell(tk,221,15)))?finCell(tk,221,15)/mc.count:null;
  const _pb=(bvps&&bvps>0)?pr/bvps:null,pb=_okM(_pb)?_pb:null;
  const secPBs=RAW.filter(r=>ST[r[0]]&&ST[r[0]].sector===s.sector).map(r=>{const m2=mcapOf(r[0]),eq=finCell(r[0],221,15);return (m2&&isN(eq)&&eq>0)?px(r[0])/(eq/m2.count):null}).filter(v=>_okM(v)).sort((a,b)=>a-b);
  const spb=secPBs.length?(secPBs.length%2?secPBs[(secPBs.length-1)/2]:(secPBs[secPBs.length/2-1]+secPBs[secPBs.length/2])/2):null;
- const valCol=(name,val,secVal)=>{
-  const tag=(!isN(val)||!isN(secVal))?'نقص بيانات':(val<secVal*0.9?'أرخص':val>secVal*1.1?'أغلى':'قريب');
+ const valCol=(name,val,secVal,noCmp)=>{
+  const tag=noCmp?'—':((!isN(val)||!isN(secVal))?'نقص بيانات':(val<secVal*0.9?'أرخص':val>secVal*1.1?'أغلى':'قريب'));
   const col=tag==='أرخص'?'pos':tag==='أغلى'?'neg':'warn';
   const mx=Math.max(val||0,secVal||0)*1.2||1;
   return `<div class="val-col"><div class="val-col-top"><b>${L(name)}</b><span class="st" style="background:var(--${col}-soft);color:var(--${col});padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700">${L(tag)}</span></div>
   <b style="font-size:20px"><span class="num">${isN(val)?L(fmt(val,1)+'×'):'نقص بيانات'}</span></b>
   <div class="val-bar">${isN(val)?`<i style="width:${(val/mx*100).toFixed(1)}%;background:var(--${col})"></i>`:''}${isN(secVal)?`<span class="sec-line" style="inset-inline-start:${(secVal/mx*100).toFixed(1)}%"></span>`:''}</div>
-  <div class="mut" style="font-size:12px">متوسط القطاع: <span class="num">${isN(secVal)?L(fmt(secVal,1)+'×'):'نقص بيانات'}</span></div></div>`};
- const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div></div>`;
+  <div class="mut" style="font-size:12px">${noCmp?L('بلا نظراء نشاط — مفيش مضاعف نشاط يُقارن، ووسيط النشرة مش بديل'):('متوسط القطاع: <span class="num">'+(isN(secVal)?L(fmt(secVal,1)+'×'):'نقص بيانات')+'</span>')}</div></div>`};
+ const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe,_noPeer)}${valCol('مضاعف الدفترية P/B',pb,spb,false)}</div></div>`;
  /* د) البنود */
  const metrics=`<div class="sector-banner">${L(M.banner)}</div>`
   +M.sectorItems.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
