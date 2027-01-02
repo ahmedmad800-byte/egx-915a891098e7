@@ -3618,7 +3618,11 @@ function epsCore(tk){try{
   if(ccy!=='EGP'){const r=(window.FX||{})[ccy];if(!r||!isN(r.rate))return {na:true,sum:sum,from:from,to:to,ccy:ccy,ccyRead:ccyRead,why:'القوائم بـ'+ccy+' ومفيش سعر تحويل موثق'};
     v=Math.round(raw*r.rate*1000)/1000;fx={rate:r.rate,asof:r.asof,src:r.src}}
   return {v:v,raw:raw,ccy:ccy,ccyRead:ccyRead,ccySrc:ccySrc,fx:fx,sum:sumEff,sumBeforeDed:Math.round((sumEff+dedSum)*1000000)/1000000,dedSum:dedSum,dedItems:dedItems,rowMatch:_rowMismatch,qSum:(sum!==sumEff+dedSum?sum:null),sumBasis:((sumEff+dedSum)!==sum?'doc':null),numBasis:numBasis,docSum:(_doc?{sum:_doc.sum,src:_doc.src,rowsNote:_doc.rowsNote,diff:Math.round((sum-_doc.sum)*100)/100}:(_td?{sum:_td.sum,src:_td.src,rowsNote:'',diff:Math.round((sum-_td.sum)*100)/100}:null)),numScope:(scopes.length===1?scopes[0]:null),shares:ec.count,sharesBasis:ec.basis,sharesAsOf:mc.asof,
-    from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length};
+    from:from,to:to,stale:!!(last&&to<last),nver:w.filter(p=>p.row_state==='valid').length,
+    /* قرار 2/1/2027: أي ليبل نافذة يتولد من from/to نفسهم، مش من حقل تاني — AMOC كان مكتوب «٩ شهور» والنافذة ١٢ شهر من 1/10/2025. */
+    winMonths:(function(){const a=/^(\d{4})-(\d{2})/.exec(String(from||'')),b=/^(\d{4})-(\d{2})/.exec(String(to||''));if(!a||!b)return null;const m=(+b[1]-+a[1])*12+(+b[2]-+a[2])+3;return m>0?m:null})(),
+    winStart:(function(){const b=/^(\d{4})-(\d{2})/.exec(String(to||''));if(!b)return null;return new Date(Date.UTC(+b[1],+b[2]-1-11,1)).toISOString().slice(0,10)})(),
+    get winLabel(){return this.winMonths==null?'—':(this.winMonths===12?'١٢ شهر':(this.winMonths===9?'٩ شهور':(this.winMonths===6?'٦ شهور':this.winMonths+' شهر')))}};
  }catch(e){return {na:true,why:'خطأ في الحساب'}}}
 /* نصيب السهم المطبوع: بعض البيانات تطبع نصيب السهم على وجه القائمة بينما عدد الأسهم المطبوع ناقص،
    فالحساب (صافي ÷ عدد) بيقف. الرقم المطبوع مش محتاج العدد، فبيتعرض بلافتة «منشور» ومش بيتسمى مكرر سنة. */
@@ -7161,8 +7165,8 @@ function sectorLeader(tk){const sec=ST[tk]&&ST[tk].sector;if(!sec)return null;
   basis:'مقابل قطاع '+sec+' في 60 جلسة: '+(rs>=0?'أقوى بـ ':'أضعف بـ ')+fmt(Math.abs(rs)*100,1)+' نقطة'+(hit==null?'':' · في أيام صعود القطاع صعد معه في '+fmt(hit*100,0)+' من 100 يوم')+(ml.ok?' · أكبر وزن في قطاعه: '+capTxt(ml.cap):'')};
 }
 function leaderBadge(tk,cls){const ml=mktLeader(tk);if(!ml||!ml.ok)return '';
- if(cls==='secb')return ` <span class="secb">قائد القطاع</span>`;
- return ` <span class="chip" style="background:var(--g);color:#fff;font-size:12px">قائد القطاع</span>`}
+ if(cls==='secb')return ` <span class="secb">قائد القطاع</span><span class="mut" style="font-size:12px"> (محسوب على الـ٣٢ سهم)</span>`;
+ return ` <span class="chip" style="background:var(--g);color:#fff;font-size:12px">قائد القطاع</span><span class="mut" style="font-size:12px"> (محسوب على الـ٣٢ سهم)</span>`}
 function gateRow(z){const sh=!!z.shadow;const col=sh?'var(--neu)':stCol(z.state);const lab=sh?'ظل':(z.state==='met'?'متحقق':z.state==='failed'?'غير متحقق':(z.state==='noport'?'محتاجة محفظة':'غير معروف'));
  return `<div class="row" style="align-items:flex-start;border:0;padding:4px 0"><span class="chip" style="background:${col};color:#fff;font-size:12px;min-width:52px;text-align:center">${lab}</span><div class="grow"><div style="font-size:12px">${z.name}</div><div class="mut" style="font-size:12px">${z.note||''}</div></div></div>`}
 // تعزيز واحد بس في المرة (قرار أحمد 6 ديسمبر): الاقتراح الوحيد هو الأعلى أولوية بين الأسهم المملوكة اللي الستة شروط متحققة عندها،
