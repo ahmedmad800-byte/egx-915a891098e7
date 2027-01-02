@@ -1,0 +1,170 @@
+origin,group,member_name,ticker,pe_24nov2026,profit_window,status,note
+CIRA,Education Services,Sues Canal Company For Technology Settling,SCTS,18.68,31/08/2026,ok,
+CIRA,Education Services,Cairo For Investment And Real Estate Developments-CIRA Edu,CIRA,21.13,31/08/2026,ok,
+CIRA,Education Services,Taaleem Management Services,TALM,34.84,31/08/2026,ok,
+CIRA,Education Services,Cairo Educational Services,CAED,96.62,31/08/2026,ok,
+CIRA,Education Services,Egypt Education Platform,—,,,ex,موقوف/غير متداول
+CIRA,Education Services,The Egyptian Modern Education Systems,MOED,138.16,,ex,خارج المدى (١–١٠٠]
+CIRA,NARROW:تعليم,Sues Canal Company For Technology Settling,SCTS,18.68,31/08/2026,ok,
+CIRA,NARROW:تعليم,Cairo For Investment And Real Estate Developments-CIRA Edu,CIRA,21.13,31/08/2026,ok,
+CIRA,NARROW:تعليم,Taaleem Management Services,TALM,34.84,31/08/2026,ok,
+CIRA,NARROW:تعليم,Cairo Educational Services,CAED,96.62,31/08/2026,ok,
+CIRA,NARROW:تعليم,Egypt Education Platform,—,,,ex,موقوف/غير متداول
+CIRA,NARROW:تعليم,The Egyptian Modern Education Systems,MOED,138.16,,ex,خارج المدى (١–١٠٠]
+MFPC,Basic Resources,ASEC Company For Mining - ASCOM,ASCM,7.18,31/12/2025,ok,
+MFPC,Basic Resources,Egypt Aluminum,EGAL,7.94,30/06/2026,ok,
+MFPC,Basic Resources,Misr Chemical Industries,MICH,9.26,30/06/2026,ok,
+MFPC,Basic Resources,Misr Fertilizers Production Company - Mopco,MFPC,9.34,31/12/2025,ok,
+MFPC,Basic Resources,Abou Kir Fertilizers,ABUK,9.94,30/06/2025,ok,
+MFPC,Basic Resources,Egyptian Chemical Industries (Kima),EGCH,10.99,30/06/2026,ok,
+MFPC,Basic Resources,Kafr El Zayat Pesticides,KZPC,11.28,31/12/2024,ok,
+MFPC,Basic Resources,FERCHEM MISR CO. FOR FERTILLIZERS & CHEMICALS,FERC,11.77,31/12/2025,ok,
+MFPC,Basic Resources,Sidi Kerir Petrochemicals - SIDPEC,SKPC,14.88,31/12/2025,ok,
+MFPC,Basic Resources,Iron And Steel for Mines and Quarries,ISMQ,15.87,30/06/2026,ok,
+MFPC,Basic Resources,Egyptian Financial & Industrial,EFIC,18.9,31/12/2025,ok,
+MFPC,Basic Resources,EL Nasr Mining,—,,,ex,موقوف/غير متداول
+MFPC,Basic Resources,ELNASR Co For Fertilizers And Chemical Industries,—,,,ex,موقوف/غير متداول
+MFPC,Basic Resources,Egyptian Ferroalloys Co.- EFACO,—,,,ex,موقوف/غير متداول
+MFPC,Basic Resources,Sinai Manganese Company,—,,,ex,موقوف/غير متداول
+MFPC,Basic Resources,Misr National Steel - Ataqa,ATQA,386.75,,ex,خارج المدى (١–١٠٠]
+MFPC,Basic Resources,Arab Aluminum,ALUM,395.82,,ex,خارج المدى (١–١٠٠]
+MFPC,Basic Resources,Egyptian Iron & Steel,IRON,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+MFPC,NARROW:أسمدة نيتروجينية,Misr Fertilizers Production Company - Mopco,MFPC,9.34,31/12/2025,ok,
+MFPC,NARROW:أسمدة نيتروجينية,Abou Kir Fertilizers,ABUK,9.94,30/06/2025,ok,
+MFPC,NARROW:أسمدة نيتروجينية,Egyptian Chemical Industries (Kima),EGCH,10.99,30/06/2026,ok,
+MFPC,NARROW:أسمدة نيتروجينية,FERCHEM MISR CO. FOR FERTILLIZERS & CHEMICALS,FERC,11.77,31/12/2025,ok,
+MFPC,NARROW:أسمدة نيتروجينية,ELNASR Co For Fertilizers And Chemical Industries,—,,,ex,موقوف/غير متداول
+EGAL,Basic Resources,ASEC Company For Mining - ASCOM,ASCM,7.18,31/12/2025,ok,
+EGAL,Basic Resources,Egypt Aluminum,EGAL,7.94,30/06/2026,ok,
+EGAL,Basic Resources,Misr Chemical Industries,MICH,9.26,30/06/2026,ok,
+EGAL,Basic Resources,Misr Fertilizers Production Company - Mopco,MFPC,9.34,31/12/2025,ok,
+EGAL,Basic Resources,Abou Kir Fertilizers,ABUK,9.94,30/06/2025,ok,
+EGAL,Basic Resources,Egyptian Chemical Industries (Kima),EGCH,10.99,30/06/2026,ok,
+EGAL,Basic Resources,Kafr El Zayat Pesticides,KZPC,11.28,31/12/2024,ok,
+EGAL,Basic Resources,FERCHEM MISR CO. FOR FERTILLIZERS & CHEMICALS,FERC,11.77,31/12/2025,ok,
+EGAL,Basic Resources,Sidi Kerir Petrochemicals - SIDPEC,SKPC,14.88,31/12/2025,ok,
+EGAL,Basic Resources,Iron And Steel for Mines and Quarries,ISMQ,15.87,30/06/2026,ok,
+EGAL,Basic Resources,Egyptian Financial & Industrial,EFIC,18.9,31/12/2025,ok,
+EGAL,Basic Resources,EL Nasr Mining,—,,,ex,موقوف/غير متداول
+EGAL,Basic Resources,ELNASR Co For Fertilizers And Chemical Industries,—,,,ex,موقوف/غير متداول
+EGAL,Basic Resources,Egyptian Ferroalloys Co.- EFACO,—,,,ex,موقوف/غير متداول
+EGAL,Basic Resources,Sinai Manganese Company,—,,,ex,موقوف/غير متداول
+EGAL,Basic Resources,Misr National Steel - Ataqa,ATQA,386.75,,ex,خارج المدى (١–١٠٠]
+EGAL,Basic Resources,Arab Aluminum,ALUM,395.82,,ex,خارج المدى (١–١٠٠]
+EGAL,Basic Resources,Egyptian Iron & Steel,IRON,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+EGAL,NARROW:ألومنيوم,Egypt Aluminum,EGAL,7.94,30/06/2026,ok,
+EGAL,NARROW:ألومنيوم,Arab Aluminum,ALUM,395.82,,ex,خارج المدى (١–١٠٠]
+POUL,"Food, Beverages and Tobacco",Cairo Poultry,POUL,4.25,31/12/2025,ok,
+POUL,"Food, Beverages and Tobacco",Middle & West Delta Flour Mills,WCDF,8.4,30/06/2026,ok,
+POUL,"Food, Beverages and Tobacco",Middle Egypt Flour Mills,CEFM,9.14,30/06/2026,ok,
+POUL,"Food, Beverages and Tobacco",East Delta Flour Mills,EDFM,9.14,30/06/2025,ok,
+POUL,"Food, Beverages and Tobacco",Obour Land For Food Industries,OLFI,9.6,31/12/2025,ok,
+POUL,"Food, Beverages and Tobacco",General Silos & Storage,GSSC,11.15,30/06/2026,ok,
+POUL,"Food, Beverages and Tobacco",Upper Egypt Flour Mills,UEFM,12.47,30/06/2025,ok,
+POUL,"Food, Beverages and Tobacco",South Cairo & Giza Mills & Bakeries,SCFM,14.28,30/06/2026,ok,
+POUL,"Food, Beverages and Tobacco",Edita Food Industries S.A.E,EFID,16.3,31/12/2025,ok,
+POUL,"Food, Beverages and Tobacco",Eastern Company,EAST,16.9,31/12/2025,ok,
+POUL,"Food, Beverages and Tobacco",Juhayna Food Industries,JUFO,17.09,31/12/2025,ok,
+POUL,"Food, Beverages and Tobacco",North Cairo Mills,MILS,22.4,30/06/2025,ok,
+POUL,"Food, Beverages and Tobacco",Al Khair River For Development Agricultural Investment&Envir,KRDI,23.07,31/12/2025,ok,
+POUL,"Food, Beverages and Tobacco",Gogreen for Agricultural Investment,GGRN,24.17,31/12/2025,ok,
+POUL,"Food, Beverages and Tobacco",Misr Oils & Soap,MOSC,34.1,30/06/2025,ok,
+POUL,"Food, Beverages and Tobacco",Ismailia Misr Poultry,ISMA,38.57,31/12/2025,ok,
+POUL,"Food, Beverages and Tobacco",Extracted Oils,ZEOT,38.7,30/06/2026,ok,
+POUL,"Food, Beverages and Tobacco",Ismailia National Food Industries,INFI,42.32,31/12/2025,ok,
+POUL,"Food, Beverages and Tobacco",Arabian Food Industries DOMTY,DOMT,43.48,31/12/2025,ok,
+POUL,"Food, Beverages and Tobacco",Alexandria Flour Mills,AFMC,81.57,30/06/2025,ok,
+POUL,"Food, Beverages and Tobacco",AJWA for Food Industries company Egypt,AJWA,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+POUL,"Food, Beverages and Tobacco",Egypt for Poultry,EPCO,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+POUL,"Food, Beverages and Tobacco",Mansourah Poultry,MPCO,1403.78,,ex,خارج المدى (١–١٠٠]
+POUL,"Food, Beverages and Tobacco",Sharkia National Food,SNFC,2337.15,,ex,خارج المدى (١–١٠٠]
+POUL,"Food, Beverages and Tobacco",Lotus For Agricultural Investments And Development,LUTS,106.62,,ex,خارج المدى (١–١٠٠]
+POUL,"Food, Beverages and Tobacco",Delta Sugar,SUGR,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+POUL,"Food, Beverages and Tobacco",Northern Upper Egypt Development & Agricultural Production,NEDA,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+POUL,"Food, Beverages and Tobacco",El Nasr For Manufacturing Agricultural Crops,ELNA,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+POUL,"Food, Beverages and Tobacco",Subscription Rights Of Lotus For Agricultural Invest&Dev-1,—,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+POUL,"Food, Beverages and Tobacco",Cairo Oils & Soap,COSG,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+POUL,"Food, Beverages and Tobacco",The Arab Dairy Products Co. Arab Dairy - Panda,ADPC,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+POUL,NARROW:دواجن,Cairo Poultry,POUL,4.25,31/12/2025,ok,
+POUL,NARROW:دواجن,Ismailia Misr Poultry,ISMA,38.57,31/12/2025,ok,
+POUL,NARROW:دواجن,Egypt for Poultry,EPCO,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+POUL,NARROW:دواجن,Mansourah Poultry,MPCO,1403.78,,ex,خارج المدى (١–١٠٠]
+CLHO,Health Care & Pharmaceuticals,Ibnsina Pharma,ISPH,10.57,31/12/2025,ok,
+CLHO,Health Care & Pharmaceuticals,Egyptian International Pharmaceuticals (EIPICO),PHAR,11.69,31/12/2025,ok,
+CLHO,Health Care & Pharmaceuticals,Arab Pharmaceuticals,ADCI,11.83,30/06/2026,ok,
+CLHO,Health Care & Pharmaceuticals,Alexandria Pharmaceuticals,AXPH,12.72,30/06/2026,ok,
+CLHO,Health Care & Pharmaceuticals,Cairo Pharmaceuticals,CPCI,15.05,30/06/2026,ok,
+CLHO,Health Care & Pharmaceuticals,Memphis Pharmaceuticals,MPCI,15.26,30/06/2025,ok,
+CLHO,Health Care & Pharmaceuticals,Cleopatra Hospital Company,CLHO,21.69,31/12/2025,ok,
+CLHO,Health Care & Pharmaceuticals,October Pharma,OCPH,22.6,31/12/2025,ok,
+CLHO,Health Care & Pharmaceuticals,Nozha International Hospital,NINH,25.85,31/12/2025,ok,
+CLHO,Health Care & Pharmaceuticals,Tenth Of Ramadan Pharmaceutical Industries&Diagnostic-Rameda,RMDA,33.23,31/12/2025,ok,
+CLHO,Health Care & Pharmaceuticals,Medical Packaging Company,MEPA,35.14,31/12/2025,ok,
+CLHO,Health Care & Pharmaceuticals,Macro Group Pharmaceuticals -Macro Capital,MCRO,37.81,31/12/2025,ok,
+CLHO,Health Care & Pharmaceuticals,El-Nile Co. For Pharmaceuticals And Chemical Industries,NIPH,56.36,30/06/2026,ok,
+CLHO,Health Care & Pharmaceuticals,Glaxo Smith Kline,BIOC,150.56,,ex,خارج المدى (١–١٠٠]
+CLHO,Health Care & Pharmaceuticals,Minapharm Pharmaceuticals,MIPH,192.6,,ex,خارج المدى (١–١٠٠]
+CLHO,Health Care & Pharmaceuticals,Sabaa International Company for Pharmaceutical and Chemical,SIPC,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+CLHO,Health Care & Pharmaceuticals,Future Care for Medical Industries - FCMI,—,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+CLHO,Health Care & Pharmaceuticals,Chemical Industries Development - CID,—,,,ex,موقوف/غير متداول
+CLHO,Health Care & Pharmaceuticals,Speed Medical,SPMD,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+CLHO,Health Care & Pharmaceuticals,Premium HealthCare Group,PHGC,213.45,,ex,خارج المدى (١–١٠٠]
+CLHO,Health Care & Pharmaceuticals,Alexandria New Medical Center,AMES,166.63,,ex,خارج المدى (١–١٠٠]
+CLHO,NARROW:مستشفيات,Cleopatra Hospital Company,CLHO,21.69,31/12/2025,ok,
+CLHO,NARROW:مستشفيات,Nozha International Hospital,NINH,25.85,31/12/2025,ok,
+CLHO,NARROW:مستشفيات,Speed Medical,SPMD,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+CLHO,NARROW:مستشفيات,Premium HealthCare Group,PHGC,213.45,,ex,خارج المدى (١–١٠٠]
+CLHO,NARROW:مستشفيات,Alexandria New Medical Center,AMES,166.63,,ex,خارج المدى (١–١٠٠]
+LCSW,Building Materials,Lecico Egypt,LCSW,3.6,31/12/2024,ok,
+LCSW,Building Materials,Misr Beni Suef Cement,MBSC,4.52,31/12/2025,ok,
+LCSW,Building Materials,Misr Cement (Qena),MCQE,6.6,31/12/2025,ok,
+LCSW,Building Materials,Arabian Cement Company,ARCC,6.98,31/12/2025,ok,
+LCSW,Building Materials,Sinai Cement,SCEM,11.2,31/12/2025,ok,
+LCSW,Building Materials,The Arab Ceramic CO.- Ceramica Remas,CERA,28.99,31/12/2025,ok,
+LCSW,Building Materials,Rubex International for Plastic and Acrylic Manufacturing,RUBX,41.07,31/12/2024,ok,
+LCSW,Building Materials,South Valley Cement,SVCE,48.73,31/12/2025,ok,
+LCSW,Building Materials,Ceramic & Porcelain,PRCL,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+LCSW,Building Materials,Arabian Metal Industries And Industrial Investments,AMII,1393.44,,ex,خارج المدى (١–١٠٠]
+LCSW,Building Materials,ALNAHDA Industrial Co,—,,,ex,موقوف/غير متداول
+LCSW,Building Materials,Alamal Alsharif for Plastics,—,,,ex,موقوف/غير متداول
+LCSW,Building Materials,Alexandria Company For Refractories,—,,,ex,موقوف/غير متداول
+LCSW,Building Materials,Egyptian Company for Pipes and Cement Products Siegwart,—,,,ex,موقوف/غير متداول
+LCSW,Building Materials,El Ezz Porcelain (Gemma),ECAP,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+LCSW,NARROW:سيراميك وأدوات صحية,Lecico Egypt,LCSW,3.6,31/12/2024,ok,
+LCSW,NARROW:سيراميك وأدوات صحية,The Arab Ceramic CO.- Ceramica Remas,CERA,28.99,31/12/2025,ok,
+LCSW,NARROW:سيراميك وأدوات صحية,Ceramic & Porcelain,PRCL,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+LCSW,NARROW:سيراميك وأدوات صحية,El Ezz Porcelain (Gemma),ECAP,,,ex,مفيش مضاعف مطبوع (ربح سالب/غير متاح)
+EFIH,"IT, Media & Communication Services",Raya Customer Experience,RACC,4.74,31/12/2025,ok,
+EFIH,"IT, Media & Communication Services",Egyptian Satellites (NileSat),EGSA,5.12,31/12/2025,ok,
+EFIH,"IT, Media & Communication Services",Digitize for Investment And Technology,DGTZ,8.33,31/12/2024,ok,
+EFIH,"IT, Media & Communication Services",Egyptian Media Production City,MPRC,8.99,31/12/2025,ok,
+EFIH,"IT, Media & Communication Services",Telecom Egypt,ETEL,10.66,31/12/2025,ok,
+EFIH,"IT, Media & Communication Services",Fawry For Banking Technology And Electronic Payment,FWRY,19.16,31/12/2025,ok,
+EFIH,"IT, Media & Communication Services",E-finance For Digital and Financial Investments,EFIH,35.69,31/12/2025,ok,
+EFIH,NARROW:مدفوعات/فينتك,Digitize for Investment And Technology,DGTZ,8.33,31/12/2024,ok,
+EFIH,NARROW:مدفوعات/فينتك,Fawry For Banking Technology And Electronic Payment,FWRY,19.16,31/12/2025,ok,
+EFIH,NARROW:مدفوعات/فينتك,E-finance For Digital and Financial Investments,EFIH,35.69,31/12/2025,ok,
+RACC,"IT, Media & Communication Services",Raya Customer Experience,RACC,4.74,31/12/2025,ok,
+RACC,"IT, Media & Communication Services",Egyptian Satellites (NileSat),EGSA,5.12,31/12/2025,ok,
+RACC,"IT, Media & Communication Services",Digitize for Investment And Technology,DGTZ,8.33,31/12/2024,ok,
+RACC,"IT, Media & Communication Services",Egyptian Media Production City,MPRC,8.99,31/12/2025,ok,
+RACC,"IT, Media & Communication Services",Telecom Egypt,ETEL,10.66,31/12/2025,ok,
+RACC,"IT, Media & Communication Services",Fawry For Banking Technology And Electronic Payment,FWRY,19.16,31/12/2025,ok,
+RACC,"IT, Media & Communication Services",E-finance For Digital and Financial Investments,EFIH,35.69,31/12/2025,ok,
+RACC,NARROW:مراكز اتصال BPO,Raya Customer Experience,RACC,4.74,31/12/2025,ok,
+ETEL,"IT, Media & Communication Services",Raya Customer Experience,RACC,4.74,31/12/2025,ok,
+ETEL,"IT, Media & Communication Services",Egyptian Satellites (NileSat),EGSA,5.12,31/12/2025,ok,
+ETEL,"IT, Media & Communication Services",Digitize for Investment And Technology,DGTZ,8.33,31/12/2024,ok,
+ETEL,"IT, Media & Communication Services",Egyptian Media Production City,MPRC,8.99,31/12/2025,ok,
+ETEL,"IT, Media & Communication Services",Telecom Egypt,ETEL,10.66,31/12/2025,ok,
+ETEL,"IT, Media & Communication Services",Fawry For Banking Technology And Electronic Payment,FWRY,19.16,31/12/2025,ok,
+ETEL,"IT, Media & Communication Services",E-finance For Digital and Financial Investments,EFIH,35.69,31/12/2025,ok,
+ETEL,NARROW:مشغل اتصالات,Telecom Egypt,ETEL,10.66,31/12/2025,ok,
+AMOC,Energy & Support Services,Maridive & oil services,MOIL,5.41,31/12/2025,ok,
+AMOC,Energy & Support Services,Alexandria Mineral Oils Company,AMOC,10.19,30/06/2025,ok,
+AMOC,Energy & Support Services,Engineering for the Petroleum and Process Industries-Enppi,—,,,ex,موقوف/غير متداول
+AMOC,Energy & Support Services,National Drilling,—,,,ex,سيولة ضعيفة (أقل من ٢٠٪ جلسات)
+AMOC,Energy & Support Services,Petroleum Marine Services Co ?P.M.S,—,,,ex,موقوف/غير متداول
+AMOC,Energy & Support Services,The Egyptian Linear Alkyl Benzene co.-ELAB,—,,,ex,موقوف/غير متداول
+AMOC,NARROW:تكرير وزيوت تشحيم,Alexandria Mineral Oils Company,AMOC,10.19,30/06/2025,ok,
+AMOC,NARROW:تكرير وزيوت تشحيم,The Egyptian Linear Alkyl Benzene co.-ELAB,—,,,ex,موقوف/غير متداول
