@@ -7912,6 +7912,9 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
     و«إجماع البحث» المجمّع بقى سطر هنا مش رقم على البار. */
  /* قرار أحمد 2/1/2027 (00:02): الكارت على الشاشة = العنوان + الشارة + البار + الليبلات بس.
     كل التفاصيل نزلت الأيقونة بترتيب إجباري: المصادر أولاً (سطر لكل مصدر) ← طريقة استنتاج قيمتنا وبنودها ← التحفظات آخر حاجة. */
+ /* إصلاح TDZ (2/1/2027): _fvI بيقرأ الخمسة دول، والمسار المبكر (fv==null&&!rg) بينادي _fvT() قبل
+    تعريفهم. اتعرفوا let هنا واتسندوا في مكانهم الأصلي — نفس نوع كسر _fp اللي اتصلح في BONY. */
+ let _extLo=null,_extHi=null,_midAll=null,_ourGap=null,_wTbl=null;
  const _fvI=()=>infoBtn('d2fv_'+tk,[
    ...((v.qual||[]).map(r=>'مصدر خارجي — '+fmtP(r&&r.value)+' · '+String((r&&r.source)||'بلا مصدر')+' · '+String((r&&r.date)||'بلا تاريخ'))),
    (isN(v.fvTblVal)?('إجماع بيوت البحث — '+fmtP(v.fvTblVal)+' · تجميع منشور 19/12/2026 (أسعاره 17/12/2026) · المصدر: ياسمين شاكر'):null),
@@ -7996,8 +7999,8 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _extV=(v.qual||[]).map(r=>r&&r.value).filter(z=>isN(z)&&z>0);
  if(isN(v.fvTblVal)&&v.fvTblVal>0&&!_extV.some(z=>Math.abs(z-v.fvTblVal)<1e-9))_extV.push(v.fvTblVal);
  const _extSet=_extV;
- const _extLo=_extSet.length?Math.min.apply(null,_extSet):null;
- const _extHi=_extSet.length?Math.max.apply(null,_extSet):null;
+ _extLo=_extSet.length?Math.min.apply(null,_extSet):null;
+ _extHi=_extSet.length?Math.max.apply(null,_extSet):null;
  /* قرار أحمد 2/1/2027 (قاعدة ١٫٤٫٣): تشتت المصادر ≤ ١٥٪ ⇒ متوسط واحد على البار · ١٥–٤٠٪ ⇒ أقل وأعلى كل واحد بقيمته ·
     فوق ٤٠٪ ⇒ أقل وأعلى + التحذير. التجميع للعرض على البار بس — الأيقونة بتعرض كل مصدر بقيمته زي ما هي. */
  const _extSpread=(_extLo!=null&&_extHi!=null&&_extLo>0)?((_extHi-_extLo)/_extLo):0;
@@ -8065,8 +8068,8 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _refSpread=(isN(_refLo)&&isN(_refHi)&&_refLo>0)?((_refHi-_refLo)/_refLo):null;
  const _refMid=(isN(_refLo)&&isN(_refHi))?((_refLo+_refHi)/2):null;
  /* نفس المجموعة في كل مكان: منتصف القيم الخارجية = متوسط {المراجع + الإجماع}. */
- const _midAll=((typeof _extSet!=='undefined'&&_extSet&&_extSet.length)?(_extSet.reduce((a,z)=>a+z,0)/_extSet.length):_refMid);
- const _ourGap=(isN(_midAll)&&_midAll>0&&isN(fv))?((fv/_midAll-1)*100):null;
+ _midAll=((typeof _extSet!=='undefined'&&_extSet&&_extSet.length)?(_extSet.reduce((a,z)=>a+z,0)/_extSet.length):_refMid);
+ _ourGap=(isN(_midAll)&&_midAll>0&&isN(fv))?((fv/_midAll-1)*100):null;
  /* قرار المجلس 1/1/2027: سطر النطاق وسطر منتصف المراجع يظهروا مع بعض أو يختفوا مع بعض (ORAS كان بيظهر عليه
     سطر منتصف من غير نطاق). ومرجع واحد مايتسمّاش «تشتت 0.0٪» — يتكتب «مرجع واحد». */
  const _singleRef=isN(_refLo)&&isN(_refHi)&&Math.abs(_refHi-_refLo)<1e-9;
@@ -8090,7 +8093,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
     لو الاتنين فوق 40% السطر بيذكر الرقمين، ومفيش إخفاء للأكبر. MPCI مستثناة (مقارنة غير متكافئة بلا رقم). */
  const _tblGapPct=(v.fvTblVal!=null&&isN(v.fvTblGap))?Math.abs(v.fvTblGap)*100:null;
  const _wRef=(_ourGap!=null&&typeof _extSet!=='undefined'&&_extSet.length>=2&&Math.abs(_ourGap)>CF.P.fvSpreadMax*100)?Math.abs(_ourGap):null;
- const _wTbl=(_tblGapPct!=null&&_tblGapPct>CF.P.fvSpreadMax*100)?_tblGapPct:null;
+ _wTbl=(_tblGapPct!=null&&_tblGapPct>CF.P.fvSpreadMax*100)?_tblGapPct:null;
  /* 2/1/2027: التحذير بالاتجاه (أعلى/أقل) ونفس صيغة الفرق — قيمتنا ÷ القيمة الخارجية − ١. */
  const _dirGap=g=>L(g>=0?'أعلى بـ':'أقل بـ')+fmt(Math.abs(g),1)+'٪';
  const _spreadLine=(!_cmpNote&&(_wRef!=null||_wTbl!=null))
