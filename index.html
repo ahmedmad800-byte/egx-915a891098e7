@@ -8458,15 +8458,17 @@ function marginsBlock(tk){
    const avg=arr.reduce((a,b)=>a+b,0)/arr.length,mx=Math.max(...arr),mn=Math.min(...arr);
    const ys=YRS.map((y,i)=>String(y)+': '+fmt(arr[i],1)+'٪').join(' · ');
    return '<div class="mut" style="font-size:12px;line-height:1.75"><b>'+L(label)+'</b> — '+L('متوسط ')+p1(avg)+L(' · المدى ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(mx-mn,1)+'</bdi>'+L(' نقطة')+'<br><span style="font-size:11px">'+L(ys)+'</span></div>'};
+ const gaps=[];for(let i=1;i<YRS.length;i++){for(let y=YRS[i-1]+1;y<YRS[i];y++)gaps.push(y)}
  let s2=head+'<div style="font-size:12px;margin-bottom:2px">'+ttl+(bank?' <span class="mut">'+L('(بنك)')+'</span>':'')+'</div>';
- s2+=line('الهامش المجمل',pct(gp));
- s2+=line('الهامش التشغيلي',pct(op));
+ if(gaps.length)s2+='<div class="mut" style="font-size:11px;line-height:1.6">'+L('خمس سنوات متاحة (فيها فجوة: '+gaps.join(' · ')+') — الهبوط بيتعدّ بين سنتين متتاليتين بس')+'</div>';
+ const bankWhy='<div class="mut" style="font-size:12px;line-height:1.75">'+L('— بنك: المجمل والتشغيلي مش مقاييس مصرفية')+'</div>';
+ s2+=(bank?bankWhy:(line('الهامش المجمل',pct(gp))+line('الهامش التشغيلي',pct(op))));
  s2+=line('الهامش الصافي',pct(ni));
- const dec=[];for(let i=1;i<ni.length;i++){if(ni[i-1]>0&&ni[i]<ni[i-1])dec.push((ni[i]/ni[i-1]-1)*100)}
+ const dec=[];for(let i=1;i<ni.length;i++){if(YRS[i]===YRS[i-1]+1&&ni[i-1]>0&&ni[i]<ni[i-1])dec.push((ni[i]/ni[i-1]-1)*100)}
  const worst=dec.length?Math.min(...dec):null;
  s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('سنوات هبوط صافي الربح: ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+String(dec.length)+'</bdi>'+L(' من ٤')+(worst!=null?L(' · أكبر هبوط سنوي ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(worst,1)+'٪</bdi>':L(' · مفيش هبوط'))+'</div>';
  s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('الإيراد مليون: ')+L(YRS.map((y,i)=>String(y)+': '+fmt(rev[i],0)).join(' · '))+'<br>'+L('صافي الربح مليون: ')+L(YRS.map((y,i)=>String(y)+': '+fmt(ni[i],0)).join(' · '))+'</div>';
- s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('سنوات مالية كاملة ('+String(YRS[0])+'–'+String(YRS[YRS.length-1])+') من أرباع مطبوعة متجاورة · نصيب الأغلبية')+'</div>';
+ s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('سنوات مالية كاملة ('+String(YRS[0])+'–'+String(YRS[YRS.length-1])+') من أرباع مطبوعة'+(gaps.length?'':' متجاورة')+' · نصيب الأغلبية')+'</div>';
  return s2+'</div>';
 }
 function fin2Tab(tk,fx){
