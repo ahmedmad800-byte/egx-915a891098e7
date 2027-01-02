@@ -1639,7 +1639,7 @@ function surplusBlock(tk){const R=ROCE[tk]||{},S=SURPLUS[tk];const head='<div st
  const ce23=S.a23-S.cl23,dce=R.ce-ce23,deb=R.ebit-S.e23;
  const bad=(dce<=0)?'رأس المال الإضافي صفر أو سالب — القسمة مش معناها حاجة':((Math.abs(dce)<0.10*ce23)?'رأس المال الإضافي أقل من ١٠٪ من رأس مال ٢٠٢٣ — النسبة مش دالة':null);
  const ccy=(R.ccy==='USD')?'دولار':'جنيه';
- const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2)+'</bdi>';
+ const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2).replace('-','\u2212')+'</bdi>';
  const sg=v=>(v>=0?'+':'−')+fmt(Math.abs(v),2);
  const amber=(!bad&&deb<0);const rt=(deb/dce*100<0?'\u2212':'')+fmt(Math.abs(deb/dce*100),1)+'%';
  let s=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">'+ttl+'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate'+(amber?';color:var(--am)':'')+'">'+L(bad?'—':rt)+'</b></span></div>';
