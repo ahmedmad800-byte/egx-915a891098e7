@@ -99,6 +99,13 @@ for t, o in out.items():
 legacy = os.path.join(BASE, 'quarterly_all_legacy.json')
 if not os.path.exists(legacy):
     json.dump(old, open(legacy, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+# قرار 2/1/2027: تصحيحات موثقة على السلسلة تعيش في canonical_overrides.json وبتتطبق بعد
+# إعادة بناء الصفوف — الـoverride بيتشال من نفسه لو الـCSV بقى يحمل القيمة الصح.
+try:
+    import canonical_overrides
+    canonical_overrides.apply(out, BASE, log=print)
+except ImportError:
+    pass
 json.dump(out, open(os.path.join(BASE, 'quarterly_all.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 c = collections.Counter()
 for t, o in out.items():
