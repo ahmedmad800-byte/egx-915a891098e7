@@ -1445,7 +1445,7 @@ const PE32={
  VLMRA:{v:13.08,act:'خدمات مالية',n:21,ex:"Osool 45.18 · TAWASOA 54.57",pe:2.97},
  ORWE:{v:10.53,act:'نسيج',n:5,ex:null,pe:7.26},
  MTIE:{v:17.38,act:'تجارة',n:5,ex:null,pe:11.58},
- CIRA:{v:26.76,act:'تعليم',n:2,ex:"Cairo Educational 96.62",pe:21.13},
+ CIRA:{mixSector:'خدمات تعليمية',v:26.76,act:'تعليم',n:2,ex:"Cairo Educational 96.62",pe:21.13},
  MFPC:{v:11.13,act:'أسمدة',n:10,ex:null,pe:9.34},
  ORAS:{v:15.72,act:'مقاولات',n:6,ex:null,pe:16.39},
  /* خريطة النظراء اتصححت 2/1/2027 (اعتراض أحمد): النظراء بالنشاط الحقيقي من الـ263 شركة كلها، مش تصنيف النشرة.
@@ -1470,7 +1470,7 @@ function peInfoOf(t,sec){const e=PE32[t];if(!e)return sectorPEInfo(sec);
  let meas;
  if(e.out)meas=e.out;
  else if(e.n>=3)meas='وسيط '+e.n+' نظراء';
- else if(e.n===2)meas='متوسط نظيرين';
+ else if(e.n===2)meas='متوسط نظيرين'+(e.mixSector?(' ('+e.mixSector+')'):'')+' — العينة صغيرة';
  else if(e.ref)meas='النظير الوحيد: '+e.ref;
  else meas='بلا نظير نشاط حقيقي';
  return {value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:null,mktPE:e.pe,activity:e.act,excluded:e.ex,meas:meas,
