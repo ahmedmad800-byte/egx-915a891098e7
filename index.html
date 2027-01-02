@@ -8468,7 +8468,7 @@ function marginsBlock(tk){
  const worst=dec.length?Math.min(...dec):null;
  s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('سنوات هبوط صافي الربح: ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+String(dec.length)+'</bdi>'+L(' من ٤')+(worst!=null?L(' · أكبر هبوط سنوي ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(worst,1)+'٪</bdi>':L(' · مفيش هبوط'))+'</div>';
  s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('الإيراد مليون: ')+L(YRS.map((y,i)=>String(y)+': '+fmt(rev[i],0)).join(' · '))+'<br>'+L('صافي الربح مليون: ')+L(YRS.map((y,i)=>String(y)+': '+fmt(ni[i],0)).join(' · '))+'</div>';
- s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('سنوات مالية كاملة ('+String(YRS[0])+'–'+String(YRS[YRS.length-1])+') من أرباع مطبوعة'+(gaps.length?'':' متجاورة')+' · نصيب الأغلبية')+'</div>';
+ s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L(gaps.length?('خمس سنوات مالية متاحة ('+YRS.join(' · ')+') — كل سنة من أرباع مطبوعة متجاورة · نصيب الأغلبية'):('سنوات مالية كاملة ('+String(YRS[0])+'–'+String(YRS[YRS.length-1])+') من أرباع مطبوعة متجاورة · نصيب الأغلبية'))+'</div>';
  return s2+'</div>';
 }
 function fin2Tab(tk,fx){
