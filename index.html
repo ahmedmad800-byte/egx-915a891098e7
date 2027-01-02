@@ -1638,7 +1638,7 @@ const FINWIN={
  AMOC:{eb:[1165899954,'سنة ١/٧/٢٠٢٤–٣٠/٦/٢٠٢٥',12,'مطبوع مطابق'],ocf:[3607557612,'سنة ١/٧/٢٠٢٤–٣٠/٦/٢٠٢٥',12],capex:[444334385,'سنة ١/٧/٢٠٢٤–٣٠/٦/٢٠٢٥',12]},
  ORWE:{ocf:[3191165733,'سنة ٢٠٢٥',12],capex:[974456834,'سنة ٢٠٢٥',12],eb:null,whyEb:'سطر الربح التشغيلي مش مقروء من القوائم'},
  EGAL:{ocf:[2447384579,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤ (منفردة)',6],capex:[727616960,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤ (منفردة)',6],eb:null,whyEb:'سطر الربح التشغيلي مش مقروء من القوائم'},
- CIRA:{eb:[1000852876,'سنة ١/٩/٢٠٢٣–٣١/٨/٢٠٢٤',12,'مطبوع مطابق'],ocf:[715638561,'٩ أشهر',9],capex:[594916719,'٩ أشهر',9]},
+ CIRA:{eb:[1000852876,'سنة ١/٩/٢٠٢٣–٣١/٨/٢٠٢٤',12,'مطبوع مطابق'],ocf:null,capex:null,whyOcf:'التدفق التشغيلي والإنفاق الرأسمالي لنافذة ٩ أشهر مش متحققين — نشرة 9M 2026 (٢٠/٧/٢٠٢٦، عشرة صفحات) فيها قائمة دخل وميزانية بس ومفيش قائمة تدفقات، والمستند اللي كان الرقم منه مش متاح للتحقق'},
  MPCI:{eb:null,ocf:null,capex:null,whyAll:'المركّب مش مطابق لرقم مطبوع'},
  MILS:{eb:null,ocf:null,capex:null,whyAll:'المستند المطبوع مفيهوش قائمة تدفقات ولا سطر ربح تشغيلي'}
 };
@@ -1848,7 +1848,7 @@ function fcfBlock(tk){
    if(W.capex[1])det.push('الإنفاق الرأسمالي: '+fmt(W.capex[0]/1e6,2)+' مليون — '+W.capex[1]);
    if(!same)det.push('النافذتين مختلفتين — مفيش طرح بينهم');
    det.push(W.ocf[2]<12?'نافذة جزئية ('+W.ocf[2]+' أشهر) — الرقم مش سنوي':'نافذة ١٢ شهرًا');
-   const body=ttlF+'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+mm(fc)+'</b><div class="mut" style="font-size:12px">'+L(W.ocf[1]||'—')+'</div></span></div>'
+   const body=ttlF+'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+mm(fc)+'</b><div class="mut" style="font-size:12px">'+L(W.ocf[2]<12?('نافذة '+W.ocf[2]+' أشهر — مش سنوي'+(W.ocf[1]?(' · '+W.ocf[1]):'')):(W.ocf[1]||'—'))+'</div></span></div>'
     +'<div class="mut" style="font-size:12px;line-height:1.7;margin-top:4px">'+L((W.ocf[2]<12?'تدفق حر لنافذة '+W.ocf[2]+' أشهر — مش سنوي':'تدفق حر — '+W.ocf[1]))+infoBtn('fcfi_'+tk,det.join('\n'),'تفاصيل التدفق')+'</div>'
     +fcfYearRows(tk,F);
    return head+body+'</div>';
