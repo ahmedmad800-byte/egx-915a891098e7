@@ -847,8 +847,8 @@
      "end": "2025-12-31",
      "months": 12,
      "ocf": 37623.55,
-     "capex": 1837.86,
-     "fcf": 35785.69,
+     "capex": 27778.91,
+     "fcf": 9844.64,
      "interest_expense": 13753.38,
      "ebit": 28768.67,
      "ebitda": null,
@@ -857,7 +857,8 @@
      "cash": 8312.47,
      "net_debt": 66793.84,
      "interest_cover_calc": 2.09,
-     "interest_cover_mubasher": 2.09
+     "interest_cover_mubasher": 2.09,
+     "capex_override": "٢/١/٢٠٢٧: الكابكس الصحيح من ETEL_2025-12-31.pdf ص٩ (أصول ثابتة ومشروعات تحت التنفيذ 27,778.91). القيمة السابقة 1,837.86 كانت بند «مدفوعات أصول غير ملموسة». override متعهد ومؤرخ."
     },
     {
      "end": "2024-12-31",
@@ -899,7 +900,7 @@
     "ocf_ttm": 54137.89,
     "ocf_ytd2026": 39182.56,
     "ocf_fy2025_qsum": 37623.55,
-    "capex_ttm": 1383.89,
+    "capex_ttm": 27778.91,
     "capex_ytd2026": 968.07,
     "capex_fy2025_qsum": 1837.86,
     "investing_cf_ttm": -27295.74,
@@ -912,8 +913,9 @@
     "cash_latest": 7957.98,
     "net_debt_latest": 50169.23,
     "interest_cover_ttm_calc": 2.4,
-    "fcf_ttm": 52754.0,
-    "ocf_plus_investing_cf_ttm": 26842.15
+    "fcf_ttm": 26358.98,
+    "ocf_plus_investing_cf_ttm": 26842.15,
+    "capex_ttm_override": "٢/١/٢٠٢٧: override متعهد — المصدر ETEL_2025-12-31.pdf ص٩. ملاحظة: الرقم كابكس السنة المالية ٢٠٢٥، ونافذة الـTTM لسه غير متاحة منفصلة. أُعيد حساب fcf_ttm = التدفق التشغيلي 54,137.89 − الكابكس 27,778.91 = 26,358.98 (القيمة السابقة 52,754.00)."
    },
    "quarterly_note": "complete",
    "ebitda_disclosure": {
