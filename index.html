@@ -1679,9 +1679,13 @@ function roce3Block(tk){
  const _fw=(typeof FINWIN!=='undefined')?FINWIN[tk]:null;
  if(_fw){if(_fw.eb)det.push('ربح التشغيل: '+fmt(_fw.eb[0]/1e6,2)+' مليون — '+_fw.eb[1]+(_fw.eb[3]?' ('+_fw.eb[3]+')':''));else det.push('ربح التشغيل: ' + (_fw.whyEb||_fw.whyAll||'—'));}
  const _sum=_allNa?(R.whyS||_naWhy||'مفيش أرقام مطبوعة'):('سنة منتهية '+dmy(last.end)+' · المصدر: القوائم المجمعة المطبوعة');
- let s=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">'
-  +'<span>'+ttl+infoBtn('roce3i_'+tk,det.join('\n'),'تفاصيل ROCE')+'</span>'
-  +'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+L(last?fmt(last.v,2)+'%':'—')+'</b><div class="mut" style="font-size:12px">'+L(last?('سنة منتهية '+dmy(last.end)):'—')+'</div></span></div>';
+ /* قرار 2/1/2027 (main): هيدر الكارت نسخة حرفية من هيدر التبويب المالي — عنوان وتلميح وشارة حالة،
+    ومفيش رقم كبير في الهيدر (الرقم في صفه، والتكرار مع صف السنة الأحدث كان غلط). */
+ const _lastCh=(function(){const a=ys.filter(y=>isN(y.v));if(a.length<2)return null;const p1=a[1];return (p1&&isN(p1.v)&&p1.v!==0)?((a[0].v-p1.v)/Math.abs(p1.v)*100):null})();
+ const _st=_allNa?{t:'نقص بيانات',c:'warn'}:(_lastCh==null?{t:'مفيش مقارنة',c:'warn'}:(Math.abs(_lastCh)<2?{t:'مستقر',c:'warn'}:(_lastCh>=10?{t:'أفضل',c:'pos'}:(_lastCh>0?{t:'تحسن',c:'pos'}:(_lastCh<=-10?{t:'أسوأ',c:'neg'}:{t:'تراجع',c:'neg'})))));
+ let s=head+'<div class="metric-head"><div class="mt"><span>'+ttl+infoBtn('roce3i_'+tk,det.join('\n'),'تفاصيل ROCE')+'</span>'
+  +'<div class="mut" style="font-size:12px">'+L('الأعلى أفضل')+'</div></div>'
+  +'<span class="st" style="background:var(--'+_st.c+'-soft);color:var(--'+_st.c+')">'+L(_st.t)+'</span></div>';
  /* قرار 2/1/2027 (أحمد، 13:57): صفوف الكارت تمشي بنفس نظام التبويب المالي بالحرف —
     .p-row (ليب 86px | بار 11px بعرض العمود | القيمة 76px + وسم الفرق 52px في أقصى الشمال)،
     والتلوين من نفس دالة التبويب: --pos تحسّن · --neg تراجع · --warn مفيش مقارنة أو الفرق < 2% — وبلا أي أزرق. */
