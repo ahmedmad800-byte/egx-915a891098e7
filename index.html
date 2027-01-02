@@ -1740,10 +1740,14 @@ function chBadge(cur,prev,u){
  /* النسبة = نفس صيغة التبويب المالي الأصلية: (الجديد − القديم) ÷ |القديم| × 100.
     قرار أحمد 2/1/2027 16:43: الشكل زي plHTML (سطر 3184) — المبلغ + الوحدة ثم النسبة بين قوسين،
     إشارة +/−، بلا سهم، واللون واحد على العنصر كله. والاتنين من نفس القيم غير المقربة. */
- if(!isN(cur)||!isN(prev)||prev===0)return '<span class="mut">-</span>';
- const ch=(cur-prev)/Math.abs(prev)*100;
+ /* قرار أحمد 2/1/2027 16:45: الدلتا والنسبة الاتنين من القيم المعروضة (مقرّبة لخانتين)،
+    فالطرح اللي على الشاشة يطابق بالحرف: 31.88 \u2212 17.84 = 14.04 \u21d2 \u221214.04 و\u221278.7%. */
+ if(!isN(cur)||!isN(prev))return '<span class="mut">-</span>';
+ const _c=Math.round(cur*100)/100,_p=Math.round(prev*100)/100;
+ if(_p===0)return '<span class="mut">-</span>';
+ const ch=(_c-_p)/Math.abs(_p)*100;
  const col=Math.abs(ch)<2?'var(--warn)':(ch>0?'var(--pos)':'var(--neg)');
- const d=cur-prev,ds=d<0?'\u2212':'+';
+ const d=_c-_p,ds=d<0?'\u2212':'+';
  const amt='<bdi dir="ltr" style="unicode-bidi:isolate">'+ds+fmt(Math.abs(d),2)+'</bdi>'+(u?L(u):'');
  const pct='<bdi dir="ltr" style="unicode-bidi:isolate">('+(ch<0?'\u2212':'+')+fmt(Math.abs(ch),1)+'%)</bdi>';
  return '<span style="color:'+col+'">'+amt+' '+pct+'</span>';
@@ -8769,6 +8773,8 @@ function fin2Metrics(tk){
 function fin2Fmt(v,f){if(!isN(v))return 'نقص بيانات';
  if(f==='m')return Math.abs(v)>=1000?fmt(v/1000,1)+' مليار':fmt(v,0)+' مليون';
  if(f==='p')return fmt(v,1)+'%';if(f==='x')return fmt(v,2)+'×';return fmt(v,2)}
+/* قيمة الرقم كما تظهر على الشاشة بنفس دقة fin2Fmt — أساس حساب النسبة (قرار 2/1/2027 16:45). */
+function fin2Rnd(v,f){if(!isN(v))return null;return Math.round(v*100)/100}
 function fin2State(m,rows){ /* حالة أحدث فترة مقابل اللي قبلها باتجاه الجودة */
  const a=rows[0]&&rows[0].v,b=rows[1]&&rows[1].v;
  if(!isN(a)||!isN(b)||b===0)return {t:'نقص بيانات',c:'warn'};
@@ -8784,7 +8790,8 @@ function fin2MetricCard(tk,m,per){
   .map(x=>`<span class="per-chip${x[0]===per?' on':''}">${x[1]}</span>`).join('');
  const body=rows.map((r,i)=>{
   const prev=rows[i+1]&&rows[i+1].v;
-  const ch=(isN(r.v)&&isN(prev)&&prev!==0)?(r.v-prev)/Math.abs(prev)*100:null;
+  const _rv=fin2Rnd(r.v,m.f),_rp=fin2Rnd(prev,m.f);
+  const ch=(_rv!=null&&_rp!=null&&_rp!==0)?(_rv-_rp)/Math.abs(_rp)*100:null;
   const q=ch==null?null:ch*m.good;
   const col=!isN(r.v)?'var(--track)':(ch==null||m.good===0||Math.abs(ch)<2?'var(--warn)':(q>0?'var(--pos)':'var(--neg)'));
   const w=isN(r.v)?Math.max(3,Math.abs(r.v)/mx*100):0;
