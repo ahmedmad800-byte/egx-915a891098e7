@@ -3720,7 +3720,7 @@ function epsPrinted(tk){try{
   ps.sort((a,b)=>a.period_end<b.period_end?1:-1);const p=ps[0];
   return {v:p.eps_printed.value,period:p.period_end,span:p.eps_printed.span||'',note:p.eps_printed.note||''};
 }catch(e){return null}}
-function epsTTM(tk){const h=epsHold(tk);if(h)return {na:true,hold:h,why:'العدد مش موثوق — المكرر والقيمة العادلة موقوفين'};return epsCore(tk)}
+function epsTTM(tk){const h=epsHold(tk);if(h)return {na:true,hold:h,why:(h.why||'العدد مش موثوق — المكرر والقيمة العادلة موقوفين')};return epsCore(tk)}
 /* قرار 10 ديسمبر 2026 (مراجعة أحمد التانية، والمبدأ مش التلات حالات): العدد مش موثوق غير لما مصدر مستقل
    يخالفه، والبيان المقروء مصدر مستقل. القاسم اللي النسخة القديمة من كودنا كانت بتقسم عليه مش مصدر مستقل:
    هو نفسه الكود اللي طلّع خلايا EPS الغلط، فاختلافه بيقول إن حاجة اتغيرت — مش مين الغلط. على المبدأ ده:
@@ -3796,7 +3796,11 @@ function signalFlip(tk){return null;try{ /* القيمة ليست بوابة ش�
     buyA:Math.round(buyA*100)/100,buyB:Math.round(buyB*100)/100};
 }catch(e){return null}}
 /* اللي بيوقف المكرر: عدد مطبوع بيخالف الكارت، أو مخرَج مستحيل. */
-function epsHold(tk){const c=countCheck(tk);
+/* قرار 2/1/2027 (main، 16:05): POUL اندمجت ٥ شركات في ٩/٢٠٢٦ — رأس المال من 479.001 لـ1,789.35 مليون (٣٫٧٣٥×).
+   سلسلة السعر معدّلة (ملساء عند تاريخ الاندماج) والبسط أرباح أرباع قبل الاندماج، والقاسم عدد أسهم بعد الاندماج.
+   أساسين مختلفين في نفس القسمة ⇒ المكرر والقيمة العادلة موقوفين لحد ما تتوفر أرباح ١٢ شهر على الأساس الجديد. */
+const EPS_MANUAL_HOLD={POUL:{verdict:'held_data',why:'اندماج ٥ شركات في ٩/٢٠٢٦: رأس المال من 479.001 لـ1,789.35 مليون (معامل 3.735) — البسط أرباح أرباع قبل الاندماج والقاسم عدد أسهم بعد الاندماج، والمكرر بيطلع أقل/أكبر من الحقيقة بالمعامل. موقوف لحد ما تتوفر أرباح ١٢ شهر على الأساس الجديد'}};
+function epsHold(tk){if(EPS_MANUAL_HOLD[tk])return EPS_MANUAL_HOLD[tk];const c=countCheck(tk);
   if(c&&(c.verdict==='count_contradicted'||c.verdict==='output_implausible'||c.verdict==='held_data'))return c;
   const f=signalFlip(tk);
   if(f)return {verdict:'signal_flip',trusted:f.countA,drift:c?c.drift:null,cell:c?c.cell:null,pe:c?c.pe:null,flip:f};
@@ -8959,10 +8963,11 @@ function fin2Tab(tk,fx){
   const col=tag==='أرخص'?'pos':tag==='أغلى'?'neg':'warn';
   const mx=Math.max(val||0,secVal||0)*1.2||1;
   return `<div class="val-col"><div class="val-col-top"><b>${L(name)}</b><span class="st" style="background:var(--${col}-soft);color:var(--${col});padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700">${L(tag)}</span></div>
-  <b style="font-size:20px"><span class="num">${isN(val)?L(fmt(val,1)+'×'):'نقص بيانات'}</span></b>
+  <b style="font-size:20px"><span class="num">${isN(val)?L(fmt(val,1)+'×'):'—'}</span></b>
   <div class="val-bar">${isN(val)?`<i style="width:${(val/mx*100).toFixed(1)}%;background:var(--${col})"></i>`:''}${isN(secVal)?`<span class="sec-line" style="inset-inline-start:${(secVal/mx*100).toFixed(1)}%"></span>`:''}</div>
   <div class="mut" style="font-size:12px">متوسط القطاع (٢٤/١١/٢٠٢٦): <span class="num">${isN(secVal)?L(fmt(secVal,1)+'×'):'نقص بيانات'}</span></div></div>`};
- const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div>${roce3Block(tk)}${netCashBlock(tk)}${surplusBlock(tk)}${fcfBlock(tk)}${pegBlock(tk)}${marginsBlock(tk)}</div>`; /* د) البنود */
+ const _peWhy=(!isN(pe)&&e&&e.why)?('<div class="mut" style="font-size:12px;line-height:1.6;padding:2px 4px 0">'+L('— '+e.why)+'</div>'):'';
+ const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div>${_peWhy}${roce3Block(tk)}${netCashBlock(tk)}${surplusBlock(tk)}${fcfBlock(tk)}${pegBlock(tk)}${marginsBlock(tk)}</div>`; /* د) البنود */
  const metrics=`<div class="sector-banner">${L(M.banner)}</div>`
   +M.sectorItems.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
   +M.common.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
@@ -9016,7 +9021,7 @@ function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
   const B=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+L(v)+'</bdi>';
   let body='';
   if(h.verdict==='held_data'){
-    body=L('العدد مش محسوم، فمفيش مكرر ولا قيمة عادلة على الكارت:')+' '+L(h.heldWhy)+'. ';
+    body=L('العدد مش محسوم، فمفيش مكرر ولا قيمة عادلة على الكارت:')+' '+L(h.heldWhy||h.why||'')+'. ';
   }else if(h.verdict==='signal_flip'){
     const f=h.flip;
     body=L('عدد الأسهم مش محسوم، والعددين بيدّوا إشارتين مختلفين. على العدد اللي على الكارت')+' '+B(fmt(f.countA,2))+' '+L('مليون: القيمة العادلة')+' '+B(fmt(f.valA,2))+' '+L('والشراء تحت')+' '+B(fmt(f.buyA,2))+'. '+L('وعلى العدد التاني')+' '+B(fmt(f.countB,2))+' '+L('مليون: القيمة')+' '+B(fmt(f.valB,2))+' '+L('والشراء تحت')+' '+B(fmt(f.buyB,2))+'. '+L('والسعر')+' '+B(fmtP(f.price))+' '+L('بين الاتنين — يعني نفس الملف بيقول اشتري أو لا، حسب أي عدد هو الصح.')+' ';
