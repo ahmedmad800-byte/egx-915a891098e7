@@ -1486,7 +1486,9 @@ function sectorPEInfo(sec){
  const m=SECMED[sec];
  if(m&&m.n>=3)return {value:m.v,primary:null,reference:m.v,documented:true,members:m.n,flag:null,meas:'وسيط '+m.n+' عضو',source:'وسيط '+m.n+' عضو في قطاع «'+m.s+'» — نشرة البورصة حتى 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'وسيط مضاعف أسهم القطاع المؤهلة (متداول · P/E>1 · ≤100×)'};
  if(m&&m.n===2&&(!m.mm||Math.max(m.mm[0],m.mm[1])/Math.min(m.mm[0],m.mm[1])<=2))return {value:m.v,primary:null,reference:m.v,documented:true,members:2,flag:null,meas:'متوسط عضوين',source:'متوسط مضاعف عضوين في قطاع «'+m.s+'» — نشرة البورصة حتى 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'متوسط مضاعف عضوين مؤهلين (القطاع أقل من 3)'};
- return {value:SECMKT.v,primary:null,reference:SECMKT.v,documented:true,members:SECMKT.n,flag:'وسيط السوق',meas:'وسيط السوق',source:'وسيط السوق من '+SECMKT.n+' عضو — نشرة البورصة 24/11/2026',date:'2026-11-24',sensitivity:null,definition:'وسيط السوق كله لعدم كفاية أعضاء القطاع'};
+ /* قرار ١٨ (٢/١/٢٠٢٧): قاعدة «n≤1 ⇒ وسيط السوق» اتشالت — وسيط السوق مش مضاعف نشاط، وتطبيقه على سهم
+    بلا نظراء هو نفس الخطأ اللي شلنا بسببه RACC. السهم اللي مالوش نظراء نشاط بياخد «—» في SUSPEND_FV. */
+ return {value:null,primary:null,reference:null,documented:true,members:SECMKT.n,flag:'بلا نظراء نشاط',meas:'بلا نظراء نشاط',source:'— مفيش نظراء نشاط موثقين (قاعدة وسيط السوق اتشالت ٢/١/٢٠٢٧)',date:'2026-11-24',sensitivity:null,definition:'مضاعف النشاط من نظرائه فقط؛ مفيش نظراء ⇒ مفيش مضاعف'};
 }
 function sectorPE(sec){return sectorPEInfo(sec).value}
 function fvMedian(a){const x=(a||[]).filter(isN).slice().sort((m,n)=>m-n);if(!x.length)return null;return x.length%2?x[(x.length-1)/2]:(x[x.length/2-1]+x[x.length/2])/2}
