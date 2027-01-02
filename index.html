@@ -1688,11 +1688,11 @@ function roce3Block(tk){
    const w=Math.max(2,Math.min(100,mx>0?(y.v/mx*100):0));
    const _pr=ys.filter(z=>isN(z.v)&&String(z.end)<String(y.end)).sort((a,b)=>String(b.end).localeCompare(String(a.end)))[0]||null;
    const _ch=(_pr&&isN(_pr.v)&&_pr.v!==0)?((y.v/_pr.v-1)*100):null;
-   const _bg=(_ch==null)?'bl':(_ch>0?'g':'r');
+   const _bg=(y.v>=0)?'g':'r';
    s+='<div style="margin:4px 0"><div class="row" style="border:0;padding:1px 0"><div class="grow mut" style="font-size:12px">'+lab+'</div><b style="font-size:12px">'+L(fmt(y.v,2)+'%')+'</b>'
     +(_ch==null?'':'<span class="'+(_ch>0?'g':'r')+'" style="font-size:12px;font-weight:700;white-space:nowrap;direction:ltr;unicode-bidi:isolate;margin-inline-start:6px">'+L((_ch>0?'+':'')+fmt(_ch,1)+'%')+'</span>')
     +'</div>'
-    +'<div class="mini-track"><i style="width:'+w.toFixed(1)+'%;background:var(--'+_bg+')"></i></div></div>';
+    +'<div style="width:60%"><div class="mini-track"><i style="width:'+w.toFixed(1)+'%;background:var(--'+_bg+')"></i></div></div></div>';
   } else {
    s+='<div style="margin:4px 0"><div class="row" style="border:0;padding:1px 0"><div class="grow mut" style="font-size:12px">'+lab+'</div><b class="mut">—</b></div></div>';
   }
