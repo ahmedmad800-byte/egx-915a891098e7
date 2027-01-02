@@ -1842,7 +1842,7 @@ function pegBlock(tk){
  const _pw=[];
  const _pdet=['البسط: مكرر الربحية '+fmt(pe,1)+'×','المقام: نمو صافي الربح '+fmt(yrs,1)+' سنة '+fmt(g*100,1)+'٪ سنويًا — '+fcfWin(b.to)+' ← '+fcfWin(e.to),
   'صافي الربح: '+fmt(b.sum,2)+' ← '+fmt(s26,2)+' مليون · نصيب الأغلبية من الحقول الكانونية · عدد الأسهم الحالي مطبَّق على النافذتين فالمعامل بيختصر'];
- let s2=head+'<div class="metric-head" style="margin-bottom:2px"><div class="mt"><b>'+L('مضاعف النمو PEG')+'</b>'+infoBtnHtml('pegi_'+tk,_pdet.concat(_pw).map(x=>'<div class="ibln">'+L(x)+'</div>').join(''),'تفاصيل PEG')+'</div>'+stChip('للعرض','warn')+'</div><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span></span><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(peg)+'</b></div>'
+ let s2=head+'<div class="metric-head" style="margin-bottom:2px"><div class="mt"><b>'+L('مضاعف النمو PEG')+'</b>'+infoBtnHtml('pegi_'+tk,_pdet.concat(_pw).map(x=>'<div class="ibln">'+L(x)+'</div>').join(''),'تفاصيل PEG')+'</div>'+stChip('غير داخل في القرار','warn')+'</div><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span></span><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(peg)+'</b></div>'
   ;
  if(g>0.4)_pw.push('نمو فوق ٤٠٪ — الـPEG مش مضبوط');
  if(tk==='POUL')_pw.push('بسط EPS مش مقروء من الإفصاح — الفرق المقيس 0.86%');
