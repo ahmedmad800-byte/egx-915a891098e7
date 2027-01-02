@@ -18,9 +18,9 @@ if(Object.keys(R).length){
  const get=(t,y)=>{const r=(R[t]||{}).yrs||[];return r.find(x=>x.y===y)||null};
  const near=(v,x)=>v!=null&&Math.abs(v-x)<0.011;
  const cases=[['CLHO','2024',22.0],['CLHO','2025',21.5],['TMGH','2024',7.5],['TMGH','2025',10.9],
-              ['RACC','2024',30.0],['RACC','2025',30.2],['VLMRA','2024',18.9],['VLMRA','2025',20.5],['ARCC','2024',60.2]];
+              ['RACC','2024',30.0],['RACC','2025',30.2],['VLMRA','2024',18.9],['VLMRA','2025',20.5],['ARCC','2024',60.1]];
  cases.forEach(([t,y,v])=>{const c=get(t,y);ok('4 '+t+' '+y+' = '+v,c&&near(c.v,v),c&&c.v)});
- const old=[['VLMRA','2024',18.70],['VLMRA','2025',16.66],['RACC','2024',37.97],['RACC','2025',41.82],['ARCC','2024',61.91]];
+ const old=[['VLMRA','2024',18.70],['VLMRA','2025',16.66],['RACC','2024',37.97],['RACC','2025',41.82],['ARCC','2024',61.91],['ARCC','2024',60.2]];
  old.forEach(([t,y,v])=>{const c=get(t,y);ok('5 '+t+' '+y+' مش الرقم القديم '+v,!(c&&near(c.v,v)),c&&c.v)});
  const na=[];Object.keys(R).forEach(t=>{(R[t].yrs||[]).forEach(y=>{if(y.v==null&&!(y.why||'').trim())na.push(t+':'+y.y)})});
  ok('6 كل «—» معاه سبب مكتوب',na.length===0,na.slice(0,5));
