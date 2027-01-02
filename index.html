@@ -1458,9 +1458,10 @@ const PE32={
  /* POUL: 3 نظراء دواجن كلهم خارج نطاق المضاعف — مش «بلا نظراء»، والقيمة على مضاعف الأغذية المختلط زي ما هي. */
  POUL:{v:17.0,act:'أغذية (مختلط)',n:0,ex:null,pe:4.25,out:'٣ نظراء دواجن، كلهم خارج نطاق المضاعف (38.57 · 1,403.78 · بلا ربح)'},
  /* نظير واحد صالح لكل واحد — اسمه ورقمه على الشاشة، والقيمة على مضاعف القطاع زي ما هي. */
- CLHO:{v:21.69,act:'رعاية صحية (مختلط)',n:1,ex:null,pe:21.69,ref:'النزهة 25.85×',act263:1},
- LCSW:{v:9.09,act:'مواد بناء (مختلط)',n:1,ex:null,pe:3.6,ref:'ريماس 28.99×',act263:1},
- EFIH:{v:8.99,act:'اتصالات (مختلط)',n:1,ex:null,pe:35.69,ref:'فوري 19.16×',act263:1},
+ CLHO:{v:21.69,act:'رعاية صحية (مختلط)',n:1,ex:null,pe:21.69,ref:'النزهة 25.85×',mixSector:'رعاية صحية',act263:1},
+ LCSW:{v:9.09,act:'مواد بناء (مختلط)',n:1,ex:null,pe:3.6,ref:'ريماس 28.99×',mixSector:'مواد بناء وخزف',act263:1},
+ /* قرار ميوس 2/1/2027: EFIH وصف النشاط «فينتك/مدفوعات»، والمضاعف يفضل مضاعف قطاع النشرة (اتصالات وتقنية 8.99×) — والمجموعة «خدمات مالية غير مصرفية» مرفوضة. */
+ EFIH:{v:8.99,act:'فينتك/مدفوعات',actName:'فينتك/مدفوعات',n:1,ex:null,pe:35.69,ref:'فوري 19.16×',mixSector:'اتصالات وتقنية',act263:1},
  /* بلا نظير نشاط حقيقي — مفيش نظراء ميكانيكيين (مرايديف/الحفر الوطني خدمات بترول مش تكرير). */
  AMOC:{v:7.8,act:'طاقة (مختلط)',n:0,ex:null,pe:10.19,noPeer:1},
  RACC:{v:8.99,act:'اتصالات (مختلط)',n:0,ex:null,pe:4.74,noPeer:1},
@@ -1471,9 +1472,11 @@ function peInfoOf(t,sec){const e=PE32[t];if(!e)return sectorPEInfo(sec);
  if(e.out)meas=e.out;
  else if(e.n>=3)meas='وسيط '+e.n+' نظراء';
  else if(e.n===2)meas='متوسط نظيرين';
- else if(e.ref)meas='النظير الوحيد: '+e.ref;
+ else if(e.ref)meas='نظير النشاط مرجع فقط';
  else meas='بلا نظير نشاط حقيقي';
- return {value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:null,mktPE:e.pe,activity:e.act,excluded:e.ex,meas:meas,
+ /* قرار ميوس 2/1/2027: للسهم اللي عنده نظير واحد، الأساس هو مضاعف القطاع المختلط والنظير مرجع للمراجعة بس — والسطر بيقول ده صراحة. */
+ const _mx=(e.ref&&!e.out)?(function(){const m=SECMED[e.mixSector||'']||null;return (e.actName?('نشاط الشركة: '+e.actName+' · '):'')+'الأساس: مضاعف القطاع المختلط'+(m?(' (وسيط '+m.n+((m.n>=3&&m.n<=10)?' أعضاء':' عضو')+' في قطاع '+m.s+' — نشرة 56097)'):'')+' · نظير النشاط '+e.ref+' مرجع للمراجعة، مش أساس المضاعف'})():null;
+ return {mixLine:_mx,value:e.v,primary:null,reference:e.v,documented:true,members:e.n,flag:(e.ref?'mixed1':null),mktPE:e.pe,activity:e.act,excluded:e.ex,meas:meas,
   source:(e.act263?'مضاعف نشاط «'+e.act+'» من نظراء بالنشاط الحقيقي من الـ263 شركة (مش تصنيف النشرة)':'مضاعف نشاط «'+e.act+'»'+(e.n>=2?' من '+e.n+' نظراء':'')+(e.ex?' بعد استبعاد '+e.ex:''))+' — مكررات النشرة 56097 (بيانات 24/11/2026، إصدار 25/11/2026)',
   date:'2026-11-24',sensitivity:null,definition:'مضاعف النشاط من نظرائه فقط، والشركة مستبعدة من نظرائها'};
 }
@@ -1613,6 +1616,107 @@ function applyInp(){S.inp=S.inp||{};if(!window.META0)window.META0=JSON.parse(JSO
 function fundExtra(t,bank){return fundM(t).ex}
 const FQ=q=>{const m=String(q||'').match(/(\d+)-([A-Za-z]+)-(\d+)/);if(!m)return '';const mo={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12}[m[2]];return (mo?mo+'/':'')+m[3]};
 const FNUM=v=>typeof v=='number'&&isFinite(v);
+const ROCE={"SWDY":{"v":32.57,"assets":395046.638332,"cl":296586.887488,"ce":98459.750844,"ebit":32065.27,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"SWDY_2026-11-12_297464.pdf ص4","ccy":"EGP","flags":[]},"TMGH":{"v":12.11,"assets":507907.873806,"cl":251350.646146,"ce":256557.22766,"ebit":31063.98,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"TMGH_2026-11-15_297746.pdf ص4-5","ccy":"EGP","flags":[]},"ARCC":{"v":72.19,"assets":10757.973535,"cl":3492.553174,"ce":7265.420361,"ebit":5245.0,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"ARCC_2026-11-12_297525.pdf ص4","ccy":"EGP","flags":["بند مسمّى غير متكرر — المبلغ مش محسوب","بند التشغيل مُركّب مش مطبوع","خارج أي مقارنة أو ترتيب"]},"MTIE":{"v":22.29,"assets":9763.862588,"cl":3668.502993,"ce":6095.359595,"ebit":1358.42,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"MTIE_2026-11-16_298015.pdf ص4","ccy":"EGP","flags":[]},"JUFO":{"v":37.02,"assets":22282.217466,"cl":9903.479002,"ce":12378.738464,"ebit":4582.61,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"JUFO_2026-11-11_297365.pdf ص5","ccy":"EGP","flags":[]},"ISPH":{"v":67.14,"assets":44692.424546,"cl":39546.619783,"ce":5145.804763,"ebit":3455.0,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"ISPH 2026-11-17_298110_1.pdf ص17","ccy":"EGP","flags":["بند التشغيل مُركّب مش مطبوع"]},"MFPC":{"v":30.07,"assets":61046.245298,"cl":5977.168961,"ce":55069.076337,"ebit":16559.68,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"MFPC 2026-12-09_299269_1.pdf ص4","ccy":"EGP","flags":[]},"EFID":{"v":56.84,"assets":14116.060331,"cl":5985.395204,"ce":8130.665127,"ebit":4621.51,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"نص إفصاح ١٦/١١/٢٠٢٦ — قراءة نصية مباشرة (EFID_2026-11-16_297951_2.pdf)","ccy":"EGP","flags":[]},"ETEL":{"v":24.47,"assets":242594.556,"cl":92350.7,"ce":150243.856,"ebit":36762.84,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"نص إفصاح ١٢/١١/٢٠٢٦ — قراءة نصية مباشرة (ETEL_2026-11-12_297456_1.pdf)","ccy":"EGP","flags":[]},"POUL":{"v":16.8,"assets":10844.831122,"cl":2293.134904,"ce":8551.696218,"ebit":1437.02,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"POUL 2026-11-12_297562.pdf ص4","ccy":"EGP","flags":[]},"ORAS":{"v":35.78,"assets":5585.1,"cl":4368.6,"ce":1216.5,"ebit":435.3,"window":"٣٠/٩/٢٠٢٦","months":12,"src":"ORAS 298186_2.pdf ص7","ccy":"USD","flags":[]},"RMDA":{"na":true,"why":"القوائم المتاحة مستقلة مش مجمعة"},"RACC":{"na":true,"why":"عمودان متطابقان في المطبوعة"},"EFIH":{"na":true,"why":"الالتزامات المتداولة مش مطبوع في البيان المتاح"},"AMIA":{"na":true,"why":"أنشطة متوقفة — البسط والمقام على أساسين مختلفين"},"ADIB":{"na":true,"why":"بنك — ROCE مش مقياس مصرفي"},"AMOC":{"na":true,"why":"مفيش EBIT لنافذة ٣٠/٩"},"BONY":{"na":true,"why":"مفيش EBIT لنافذة ٣٠/٩"},"CPCI":{"na":true,"why":"نافذة EBIT مش منتهية في ٣٠/٩ (٣٠/٦/٢٠٢٦)"},"EGAL":{"na":true,"why":"نافذة EBIT مش منتهية في ٣٠/٩ (٣٠/٦/٢٠٢٦)"},"FAIT":{"na":true,"why":"بنك — ROCE مش مقياس مصرفي"},"LCSW":{"na":true,"why":"مفيش EBIT لنافذة ٣٠/٩"},"MCQE":{"na":true,"why":"مفيش EBIT لنافذة ٣٠/٩"},"MILS":{"na":true,"why":"مفيش EBIT لنافذة ٣٠/٩"},"MPCI":{"na":true,"why":"مفيش EBIT لنافذة ٣٠/٩"},"OLFI":{"na":true,"why":"مفيش EBIT لنافذة ٣٠/٩"},"ORWE":{"na":true,"why":"نافذة EBIT مش منتهية في ٣٠/٩ (٣٠/٦/٢٠٢٦)"},"PHDC":{"na":true,"why":"نافذة EBIT مش منتهية في ٣٠/٩ (٣٠/٦/٢٠٢٦)"},"CLHO":{"na":true,"why":"نافذة EBIT مش منتهية في ٣٠/٩ (٣٠/٦/٢٠٢٦)"},"CIRA":{"na":true,"why":"نافذة EBIT مش منتهية في ٣٠/٩ (٣١/٨/٢٠٢٦)"},"SAUD":{"na":true,"why":"بنك — ROCE مش مقياس مصرفي"},"VLMRA":{"na":true,"why":"أنشطة متوقفة في نافذة الـTTM (بيع Delta Insurance 2025) — مش مثبت إن البسط مستبعد المستمر"}};
+const ROCE_AT='2027-01-02';
+function roceBlock(tk){const R=ROCE[tk];if(!R)return '';const _h='<div style="padding:8px 0;border-top:1px solid var(--line)">';
+ if(R.na){return _h+'<div style="font-size:12px"><b>'+L('العائد على رأس المال المستخدم ROCE')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75"><bdi dir="rtl">'+L('— '+R.why)+'</bdi></div></div>';}
+ const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2)+'</bdi>';
+ let s=_h+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><b>'+L('العائد على رأس المال المستخدم ROCE')+'</b><span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+L(fmt(R.v,2))+'%</b>'+(R.ccy==='USD'?'<div class="mut" style="font-size:12px">'+L('بالدولار')+'</div>':'')+'</span></div>'
+ +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('البسط: EBIT ')+n2(R.ebit)+L(' مليون — نافذة ')+(R.months===12?L('١٢ شهر'):L(String(R.months)+' أشهر'))+L(' حتى ')+L(R.window)+'.</div>'
+ +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('المقام: إجمالي الأصول ')+n2(R.assets)+L(' − الالتزامات المتداولة ')+n2(R.cl)+' '+L('=')+' '+n2(R.ce)+L(' مليون.')+'</div>';
+ (R.flags||[]).forEach(f=>{s+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L(f)+'</div>'});
+ s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L(R.ccy==='USD'?'المصدر مطبوع بالدولار — معروض بالمليون.':'المصدر مطبوع بالجنيه — معروض بالمليون.')+' · '+L(R.src)+'</div></div>';
+ return s;}
+
+const SURPLUS={"SWDY":{"a23":141710.505191,"cl23":96246.338691,"e23":15288.32,"src":"SWDY ص4 (مجمعة)"},"TMGH":{"a23":197723.537182,"cl23":158401.508905,"e23":6277.92,"src":"TMGH ص5-6 (مجمعة)"},"ARCC":{"a23":3377.628876,"cl23":1692.429616,"e23":1085.67,"src":"ARCC ص4 (مجمعة)"},"JUFO":{"a23":2714.319266,"cl23":1313.336758,"e23":1677.84,"src":"JUFO ص5 (مجمع)"},"MFPC":{"a23":52669.586674,"cl23":10461.336816,"e23":8335.16,"src":"MFPC ص5 (مجمعة)"},"EFID":{"a23":7119.621078,"cl23":2565.936415,"e23":2009.21,"src":"EFID ص4 (مجمعة)"},"POUL":{"a23":5145.726380,"cl23":2377.641018,"e23":2085.09,"src":"POUL ص4 (مجمعة)"},"MTIE":{"na":true,"why":"ميزانية ٢٠٢٣ منفصلة مقابل ٢٠٢٦ مجمعة — الأساس مختلف","src":"MTIE ص4 (مستقلة)"},"ISPH":{"na":true,"why":"ميزانية ٢٠٢٣ منفصلة مقابل ٢٠٢٦ مجمعة — الأساس مختلف","src":"ISPH ص4 (مستقلة)"},"ETEL":{"na":true,"why":"ميزانية ٢٠٢٣ منفصلة مقابل ٢٠٢٦ مجمعة — الأساس مختلف","src":"ETEL ص16 (مستقلة)"},"ORAS":{"na":true,"why":"ميزانية ٢٠٢٣ منفصلة مقابل ٢٠٢٦ مجمعة — الأساس مختلف","src":"ORAS ص6 (منفصلة)"}};
+const SURPLUS_AT='2027-01-02';
+/* قرار 2/1/2027: العائد على رأس المال الإضافي = ΔEBIT(TTM ٣٠/٩/٢٠٢٦ − أرباع ٢٠٢٣) ÷ ΔCE.
+   البسط ٢٠٢٦ = نفس ebit من كارت ROCE منقولًا زي ما هو. المقام من ميزانية ٣٠/٩/٢٠٢٣ المجمعة.
+   أساس مختلف ⇒ «—» بسببه. النسبة تظهر مع ΔEBIT وΔCE وتاريخي النافذتين. */
+function surplusBlock(tk){const R=ROCE[tk]||{},S=SURPLUS[tk];const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
+ const ttl='<b style="font-size:12px">'+L('العائد على رأس المال الإضافي')+'</b>';
+ if(!S||S.na){return head+ttl+'<div class="mut" style="font-size:12px;line-height:1.75"><bdi dir="rtl">'+L('— '+((S&&S.why)||'ميزانية ٣٠/٩/٢٠٢٣ مش متاحة'))+'</bdi></div></div>';}
+ const ce23=S.a23-S.cl23,dce=R.ce-ce23,deb=R.ebit-S.e23;
+ const bad=(dce<=0)?'رأس المال الإضافي صفر أو سالب — القسمة مش معناها حاجة':((Math.abs(dce)<0.10*ce23)?'رأس المال الإضافي أقل من ١٠٪ من رأس مال ٢٠٢٣ — النسبة مش دالة':null);
+ const ccy=(R.ccy==='USD')?'دولار':'جنيه';
+ const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2).replace('-','\u2212')+'</bdi>';
+ const sg=v=>(v>=0?'+':'−')+fmt(Math.abs(v),2);
+ const amber=(!bad&&deb<0);const rt=(deb/dce*100<0?'\u2212':'')+fmt(Math.abs(deb/dce*100),1)+'%';
+ let s=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">'+ttl+'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate'+(amber?';color:var(--am)':'')+'">'+L(bad?'—':rt)+'</b></span></div>';
+ if(bad){s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L(bad)+'</div>';}
+ else{
+  s+='<div class="mut" style="font-size:12px;line-height:1.75"><bdi dir="ltr" style="unicode-bidi:isolate">'+sg(deb)+' ÷ '+sg(dce)+' = '+rt+'</bdi> — '+L('٣٠/٩/٢٠٢٣ ← ٣٠/٩/٢٠٢٦')+'</div>';
+  if(amber)s+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('رأس مال اتضاف والأرباح نزلت — العائد على الإضافة سالب.')+'</div>';
+  s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('البسط: EBIT ')+n2(R.ebit)+' \u2212 '+n2(S.e23)+' = '+n2(deb)+L(' مليون '+ccy)+'.</div>';
+  s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('المقام: رأس المال ')+n2(R.ce)+' \u2212 '+n2(ce23)+' = '+n2(dce)+L(' مليون '+ccy)+'.</div>';
+  s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('رأس مال ٢٠٢٣ = إجمالي الأصول ')+n2(S.a23)+L(' − الالتزامات المتداولة ')+n2(S.cl23)+L(' مليون '+ccy)+'.</div>';
+ }
+ s+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('المصدر: ميزانية ٣٠/٩/٢٠٢٣ ')+L(S.src)+L(' · وأرقام ٢٠٢٦ من كارت ROCE فوق.')+'</div></div>';
+ return s;}
+
+function fcfWin(x){if(!x)return '';var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x),d,mo,y;if(m){y=m[1];mo=+m[2];d=+m[3];}else{var n=/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec(x);if(!n)return x;var mm={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12}[n[2]];y=n[3];mo=mm;d=+n[1];}return (String(d)+'/'+String(mo)+'/'+y).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+function pegWin23(tk){
+ const o=(window.QALL||{})[tk]||{};const ps=(o.periods||[]).filter(p=>p&&p.months===3&&p.period_end);
+ const d={};ps.forEach(p=>{d[p.period_end]=p});
+ const W=['2022-12-31','2023-03-31','2023-06-30','2023-09-30'];let sum=0;
+ for(const e of W){const p=d[e];if(!p)return null;const ki=p.key_items||{};
+  const v=((p.eps_numerator_basis==='printed'||p.eps_numerator_basis==='derived')&&isN(p.eps_numerator_net))?p.eps_numerator_net:((ki.net_income||{}).value);
+  if(!isN(v))return null;sum+=v;}
+ return {sum:Math.round(sum*100)/100,from:W[0],to:W[3]};}
+/* قرار 2/1/2027 (main عن ميوس): PEG بيظهر بس للسهم اللي اتفحص بسط ٢٠٢٣ بتاعه، ونافذته سنتين+،
+   وأساسه > 0 ونموه > 0. أي سهم تاني «—» بسببه المكتوب — نفس أسلوب ROCE وFCF.
+   والأسّ والليبل بيتحسبوا من تواريخ النافذة الفعلية، مش 1/3 ثابت. */
+const PEG_OFF={AMIA:'أنشطة متوقفة: الأساس مش قابل للمقارنة',VLMRA:'أنشطة متوقفة: الأساس مش قابل للمقارنة'};
+function pegBlock(tk){
+ const F=window.FUND&&window.FUND.s&&window.FUND.s[tk];if(!F)return '';
+ const bank=(F.kind=='bank')&&!NOT_BANK[tk];
+ const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
+ const ttl='<b style="font-size:12px">'+L('مضاعف النمو PEG')+'</b>';
+ const bad=w=>head+ttl+'<div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+w)+'</div></div>';
+ if(bank)return bad('بنك: النمو مش قابل للقياس بنفس الطريقة');
+ if(PEG_OFF[tk])return bad(PEG_OFF[tk]);
+ const e=epsTTM(tk),pr=px(tk);
+ const peRaw=(e&&!e.na&&isN(e.v)&&e.v>0&&isN(pr))?pr/e.v:null;
+ const pe=isN(peRaw)?Math.round(peRaw*10)/10:null;
+ const b=pegWin23(tk),s26=(e&&isN(e.sum))?e.sum:null;
+ if(!isN(pe))return bad('مكرر الربحية مش متاح');
+ if(!b||!isN(b.sum))return bad('أرباح نافذة ٣٠/٩/٢٠٢٣ مش مقروءة من أرباع متصلة');
+ if(!isN(s26)||!e.from||!e.to)return bad('أرباح النافذة الحالية مش متاحة');
+ const mo=Math.round((new Date(e.to)-new Date(b.to))/2629800000),yrs=mo/12;
+ if(Math.abs(yrs-3)>0.05)return bad('النافذة الحالية بتنتهي '+fcfWin(e.to)+' — لازم ٣ سنين منتهية ٣٠/٩/٢٠٢٦');
+ if(b.sum<=0)return bad('أرباح ٢٠٢٣ ≤ صفر — النمو مش قابل للقياس');
+ if(s26<=0)return bad('أرباح النافذة الحالية ≤ صفر');
+ const g=Math.pow(s26/b.sum,1/yrs)-1;
+ if(g<=0)return bad('النمو ٣ سنين سالب — PEG مالوش معنى');
+ if(g>1)return bad('قاعدة ٢٠٢٣ أقل من ثُمن المستوى الحالي — مش نمو، ده أثر قاعدة');
+ const peg=pe/(g*100);
+ const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2)+'</bdi>';
+ let s2=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><b>'+L('مضاعف النمو PEG')+'</b><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(peg)+'</b></div>'
+  +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('البسط: مكرر الربحية ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(pe,1)+'×</bdi>'+L(' · المقام: نمو صافي الربح ')+L(fmt(yrs,1))+L(' سنة ')+'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(g*100,1)+'٪</bdi>'+L(' سنويًا — ')+L(fcfWin(b.to))+' ← '+L(fcfWin(e.to))+'.</div>'
+  +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('صافي الربح: '+fmt(b.sum,2)+' ← '+fmt(s26,2)+' مليون · نصيب الأغلبية من الحقول الكانونية · عدد الأسهم الحالي مطبَّق على النافذتين فالمعامل بيختصر')+'.</div>';
+ if(g>0.4)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('نمو فوق ٤٠٪ — الـPEG مش مضبوط')+'</div>';
+ if(tk==='POUL')s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('بسط EPS مش مقروء من الإفصاح — الفرق المقيس 0.86%')+'</div>';
+ if(tk==='ORAS')s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('أرقام مؤقتة: أرباح قبل الاندماج على أسهم بعده')+'</div>';
+ return s2+'</div>';}
+function fcfBlock(tk){
+ const F=window.FUND&&window.FUND.s&&window.FUND.s[tk];if(!F)return '';
+ const Q=F.quarterly||{},bank=(F.kind=='bank')&&!NOT_BANK[tk];
+ const n2=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+fmt(v,2)+'</bdi>';
+ const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
+ if(bank)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— بنك: التعريف مش مصرفي')+'</div></div>';
+ const lq=String(Q.latest_q_end||'');const okWin=(lq==='30-Sep-2026'||lq==='2026-09-30');
+ if(!okWin)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— نافذة ٣٠/٩/٢٠٢٦ مش متاحة — آخر نافذة مقروءة '+(lq?fcfWin(lq):'غير معروفة'))+'</div></div>';
+ const o=Q.ocf_ttm,c=Q.capex_ttm,fc=(isN(o)&&isN(c))?o-c:null;
+ if(!isN(o)||!isN(c))return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+(isN(o)?'الإنفاق الرأسمالي مش مقروء من القوائم المطبوعة':'التدفق التشغيلي مش مقروء من القوائم المطبوعة'))+'</div></div>';
+ const usd=(ROCE[tk]&&ROCE[tk].ccy==='USD');
+ let s2=head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><b>'+L('التدفق النقدي الحر FCF')+'</b><span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+n2(fc)+'</b>'+(usd?'<div class="mut" style="font-size:12px">'+L('بالدولار')+'</div>':'')+'</span></div>'
+  +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('البسط: التدفق التشغيلي ')+n2(o)+L(' مليون · المطروح: الإنفاق الرأسمالي ')+n2(c)+L(' مليون · الناتج ')+n2(fc)+L(' مليون — نافذة ١٢ شهر حتى ')+L(fcfWin(Q.latest_q_end))+'.</div>';
+ if(c<0)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('إنفاق رأسمالي سالب — البند صافي بيع أصول، فالتدفق الحر أعلى من التشغيلي')+'</div>';
+ if(usd)s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('القوائم بالدولار — الرقم مش بالجنيه')+'</div>';
+ if(fc<0)s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L('التدفق الحر سالب: الإنفاق الرأسمالي أكبر من التدفق التشغيلي في النافذة.')+'</div>';
+ s2+='<div class="mut" style="font-size:12px;line-height:1.75">'+L(usd?'المصدر مطبوع بالدولار — معروض بالمليون.':'المصدر مطبوع بالجنيه — معروض بالمليون.')+' · '+L('قوائم '+fcfWin(Q.latest_q_end)+' (الحقول الكانونية)')+'</div></div>';
+ return s2;
+}
 const FUNDM={};
 function fundM(t){const F=window.FUND&&window.FUND.s&&window.FUND.s[t],key=t+'|'+(F?1:0);if(FUNDM[key]&&FUNDM[key].F===F)return FUNDM[key].r;
  const r={items:[],ex:[],notes:[],has:!!(F&&F.periods&&F.periods[0])};FUNDM[key]={F,r};if(!r.has)return r;
@@ -7546,6 +7650,7 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
      return 'القيمة العادلة = ربحية السهم '+(isN(v.E)?fmt(v.E,3):'غير متاحة')+' × مضاعف النشاط '+(isN(v.pe)?fmt(v.pe,2)+'×':'غير متاح')+(_p.meas?(' ('+_p.meas+')'):'')
        +' × معامل النمو AG '+fmt(v.AG,3)+' × تعديل النشاط AX '+fmt(v.AX,3)+' = '+fmtP(v.displayValue);
    }catch(e){return 'القيمة العادلة: غير متاحة'}})(),
+   (function(){const _q=v.peInfo||{};return _q.mixLine||null})(),
    (function(){const _e=v.epsObj||{};return 'عدد الأسهم '+(isN(_e.shares)?fmt(_e.shares,3)+' مليون':'غير موثق')+' · فترة EPS '+((_e.from&&_e.to)?(_e.from+' إلى '+_e.to):'غير موثقة')})(),
    (_fp!=null?('السعر '+( _fp>=0?'أعلى من':'أقل من')+' القيمة المعروضة ('+fmtP(fv)+') بـ '+fmt(Math.abs(_fp),1)+'٪'):null),
    (isN(_ourGap)?('قيمتنا '+fmt(fv)+' '+(_ourGap>=0?'أعلى':'أقل')+' بـ'+fmt(Math.abs(_ourGap),1)+'٪ من منتصف القيم الخارجية ('+fmt(_midAll)+')'):null),
@@ -7730,7 +7835,9 @@ function fvCard2(tk){const x=getRC()[tk]||{},v=x.val||{},pr=px(tk);
  const _peLine=(isN(_peI.value))?('<div class="mut" style="font-size:11.5px;margin-top:3px">'+L(
     ((_peI.members>=2)
       ? ('مضاعف النشاط '+fmt(_peI.value,2)+'× ('+_peI.meas+')')
-      : ('مضاعف القطاع '+fmt(_peI.value,2)+'× — '+_peI.meas))
+      : ((_peI.flag==='mixed1')
+          ? ('مضاعف القطاع المختلط '+fmt(_peI.value,2)+'× — '+_peI.meas)
+          : ('مضاعف القطاع '+fmt(_peI.value,2)+'× — '+_peI.meas)))
     +(isN(_peI.mktPE)?(' · P/E السهم في النشرة '+fmt(_peI.mktPE,2)+'×'):''))+'</div>'):'';
  const _wLine=(isN(v.fvWeightW)&&v.fvWeightW>0&&isN(v.fvBlendVal))
   ?('<div class="mut" style="font-size:11.5px;font-weight:700;margin-top:4px">'+L('مزج تحوّطي — داخلي '+fmt(v.AH)+' · خارجي '+fmt(v.fvExtAvg)+' · وزن '+fmt(v.fvWeightW*100,0)+'٪ · الناتج '+fmt(v.fvBlendVal))+'</div>'):'';
@@ -8533,8 +8640,7 @@ function fin2Tab(tk,fx){
   <b style="font-size:20px"><span class="num">${isN(val)?L(fmt(val,1)+'×'):'نقص بيانات'}</span></b>
   <div class="val-bar">${isN(val)?`<i style="width:${(val/mx*100).toFixed(1)}%;background:var(--${col})"></i>`:''}${isN(secVal)?`<span class="sec-line" style="inset-inline-start:${(secVal/mx*100).toFixed(1)}%"></span>`:''}</div>
   <div class="mut" style="font-size:12px">متوسط القطاع: <span class="num">${isN(secVal)?L(fmt(secVal,1)+'×'):'نقص بيانات'}</span></div></div>`};
- const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div>${marginsBlock(tk)}</div>`;
- /* د) البنود */
+ const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div>${roceBlock(tk)}${surplusBlock(tk)}${fcfBlock(tk)}${pegBlock(tk)}${marginsBlock(tk)}</div>`; /* د) البنود */
  const metrics=`<div class="sector-banner">${L(M.banner)}</div>`
   +M.sectorItems.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
   +M.common.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
