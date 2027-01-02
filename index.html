@@ -1829,7 +1829,8 @@ function pegBlock(tk){
  const bank=(F.kind=='bank')&&!NOT_BANK[tk];
  const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
  const ttl='<b style="font-size:12px">'+L('مضاعف النمو PEG')+'</b>';
- const bad=w=>head+ttl+'<div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+w)+'</div></div>';
+ /* قاعدة أحمد: الوش = وسم + «—» بس، والسبب جوّه (i). */
+ const bad=w=>head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span>'+ttl+infoBtn('pegw_'+tk,'<div class="ibln">'+L(w)+'</div>','سبب تعذر PEG')+'</span><b class="mut" style="white-space:nowrap">'+L('—')+'</b></div></div>';
  if(bank)return bad('بنك: النمو مش قابل للقياس بنفس الطريقة');
  if(PEG_OFF[tk])return bad(PEG_OFF[tk]);
  const e=epsTTM(tk),pr=px(tk);
@@ -1872,6 +1873,11 @@ function fcfYearRows(tk,F,extra){
 /* قرار 2/1/2027 (أحمد، 16:05): لو مسار نافذة الـTTM مش قادر يقرا التدفق التشغيلي أو الكابكس،
    والسنة السنوية المطبوعة في fundamentals فيها الاتنين — يتعرض FCF السنة السنوية بنافذتها بدل «—».
    النافذة تتكتب على سطر الرقم نفسه، والسبب اللي منع نافذة الـTTM يتكتب تحته. */
+function fcfNA(tk,reason,extra){
+ const det=(reason?[reason]:[]).concat(extra||[]);
+ const ih=det.length?infoBtn('fcfa_'+tk,det.map(x=>'<div class="ibln">'+L(x)+'</div>').join(''),'سبب عدم تعرض التدفق'):'';
+ return '<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span><b>'+L('التدفق النقدي الحر FCF')+'</b>'+ih+'</span><b class="mut" style="white-space:nowrap">'+L('—')+'</b></div></div>';
+}
 function fcfAnnualFallback(tk,F,why){
  const ps=((F&&F.periods)||[]).filter(p=>p&&p.months===12&&isN(p.ocf)&&isN(p.capex)).sort((a,b)=>String(b.end).localeCompare(String(a.end)));
  if(!ps.length)return null;
@@ -1883,9 +1889,8 @@ function fcfAnnualFallback(tk,F,why){
  return '<div style="padding:8px 0;border-top:1px solid var(--line)">'
   +'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span><b>'+L('التدفق النقدي الحر FCF')+'</b>'+infoBtnHtml('fcfa_'+tk,detHtml,'التدفق النقدي الحر')+'</span>'
   +'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+L(fmt(fc,2))+'</b><div class="mut" style="font-size:12px">'+L('سنة منتهية '+win)+'</div></span></div>'
-  +'<div class="mut" style="font-size:12px;line-height:1.7;margin-top:4px">'+L('تدفق حر — سنة منتهية '+win)+infoBtn('fcfai_'+tk,det.join('\n'),'تفاصيل التدفق')+'</div>'
   +fcfYearRows(tk,F)
-  +(why?('<div class="mut" style="font-size:12px;line-height:1.7">'+L('— '+why)+'</div>'):'')
+
   +'</div>';
 }
 function fcfBlock(tk){
@@ -1906,20 +1911,18 @@ function fcfBlock(tk){
    if(!same)det.push('النافذتين مختلفتين — مفيش طرح بينهم');
    det.push(W.ocf[2]<12?'نافذة جزئية ('+W.ocf[2]+' أشهر) — الرقم مش سنوي':'نافذة ١٢ شهرًا');
    const body=ttlF+'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+mm(fc)+'</b><div class="mut" style="font-size:12px">'+L(W.ocf[2]<12?('نافذة '+W.ocf[2]+' أشهر — مش سنوي'+(W.ocf[1]?(' · '+W.ocf[1]):'')):(W.ocf[1]||'—'))+'</div></span></div>'
-    +'<div class="mut" style="font-size:12px;line-height:1.7;margin-top:4px">'+L((W.ocf[2]<12?'تدفق حر لنافذة '+W.ocf[2]+' أشهر — مش سنوي':'تدفق حر — '+W.ocf[1]))+infoBtn('fcfi_'+tk,det.join('\n'),'تفاصيل التدفق')+'</div>'
     +fcfYearRows(tk,F,(W.end&&isN(fc))?{lab:(Number(String(W.end).slice(5,7))===12?String(W.end).slice(0,4):('حتى '+String(W.end).slice(5,7)+'/'+String(W.end).slice(0,4))),v:fc/1e6}:null);
    return head+body+'</div>';
   }
   det.push(W.whyOcf||W.whyAll||'التدفق التشغيلي أو الإنفاق الرأسمالي مش مقروء');
-  return head+ttlF+'<b class="mut">—</b></div><div class="mut" style="font-size:12px;line-height:1.7;margin-top:4px">'+L('مفيش رقم متحقق')+infoBtn('fcfi_'+tk,det.join('\n'),'تفاصيل التدفق')+'</div></div>';
+  return fcfNA(tk,(W.whyOcf||W.whyAll||'التدفق التشغيلي أو الإنفاق الرأسمالي مش مقروء'),det);
  }
  /* قرار 2/1/2027 (عكس قاعدة «نافذة واحدة»): كل رقم بنافذته المكتوبة طولها وعمرها.
     النافذة ١٢ شهرًا، واللي بيتفاوت هو عمرها (القدم من ٣٠/٩/٢٠٢٦)، والحد الأقصى ٢٤ شهرًا وإلا «—».
     EGAL · ORWE · CIRA · PHDC · CLHO كانوا «—» بسبب شرط النافذة الواحدة — أرقامهم رجعت بنافذتهم. */
  /* قرار 2/1/2027: لو الفترة اللي بلوك TTM مبني عليها مش مؤكدة، الرقم ميتعرضش — يتكتب سببها. */
  if(Q.ttm_valid===false&&Q.ttm_note){const _fb=fcfAnnualFallback(tk,F,Q.ttm_note);if(_fb)return _fb}
- if(Q.ttm_valid===false&&Q.ttm_note)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div>'
-  +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+Q.ttm_note)+'</div>'+fcfYearRows(tk,F)+'</div>';
+ if(Q.ttm_valid===false&&Q.ttm_note)return fcfNA(tk,Q.ttm_note)+fcfYearRows(tk,F);
  const lq=String(Q.latest_q_end||'');
  const _pd=x=>{const t=String(x||'');let m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t);if(m)return new Date(+m[1],+m[2]-1,+m[3]);
   const n=/^(\d{1,2})-([A-Za-z]{3})-(\d{4})/.exec(t);if(!n)return null;
@@ -1930,12 +1933,12 @@ function fcfBlock(tk){
  const _winTxt=(_dEnd?('نافذة ١٢ شهرًا حتى '+fcfWin(lq)):'');
  const _ageTxt=(_ageM!=null&&_ageM>0)?('عمرها '+_ageM+' شهرًا حتى ٣٠/٩/٢٠٢٦'):'';
  if(!_dEnd){const _fb=fcfAnnualFallback(tk,F,'تاريخ نافذة التدفق مش مقروء');if(_fb)return _fb}
- if(!_dEnd)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— تاريخ نافذة التدفق مش مقروء')+'</div></div>';
+ if(!_dEnd)return fcfNA(tk,'تاريخ نافذة التدفق مش مقروء');
  if(_ageM!=null&&_ageM>24){const _fb=fcfAnnualFallback(tk,F,'النافذة أقدم من ٢٤ شهرًا');if(_fb)return _fb}
- if(_ageM!=null&&_ageM>24)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— النافذة أقدم من ٢٤ شهرًا ('+_ageTxt+')')+'</div></div>';
+ if(_ageM!=null&&_ageM>24)return fcfNA(tk,'النافذة أقدم من ٢٤ شهرًا ('+_ageTxt+')');
  const o=Q.ocf_ttm,c=Q.capex_ttm,fc=(isN(o)&&isN(c))?o-c:null;
  if(!isN(o)||!isN(c)){const _fb=fcfAnnualFallback(tk,F,(isN(o)?'الإنفاق الرأسمالي مش مقروء من أرباع النافذة':'التدفق التشغيلي مش مقروء من أرباع النافذة'));if(_fb)return _fb}
- if(!isN(o)||!isN(c))return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+(isN(o)?'الإنفاق الرأسمالي مش مقروء من القوائم المطبوعة':'التدفق التشغيلي مش مقروء من القوائم المطبوعة'))+'</div></div>';
+ if(!isN(o)||!isN(c))return fcfNA(tk,(isN(o)?'الإنفاق الرأسمالي مش مقروء من القوائم المطبوعة':'التدفق التشغيلي مش مقروء من القوائم المطبوعة'));
  const usd=(ROCE[tk]&&ROCE[tk].ccy==='USD');
  /* الوش: العنوان + الرقم + الصفوف. البسط والمقام والنافذة والمصدر جوه (i) بنود قصيرة. */
  const _fdet=[];
@@ -8827,7 +8830,8 @@ function marginsBlock(tk){
  {const _ck=CHKALL[tk];if(_ck){return '<div style="padding:8px 0;border-top:1px solid var(--line)">'+ttl+'<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('— قيد التحقق: '+_ck+'. مفيش هامش معروض لحد ما الأصول والمطلوبات تتأكد من المطبوع.')+'</div></div>';}
   const _fy=FYCHG[tk];if(_fy){const _lb=Object.keys(_fy.lab).map(k=>_fy.lab[k]).join(' · ');
   return '<div style="padding:8px 0;border-top:1px solid var(--line)">'+ttl+'<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('— '+_fy.note+'، وأعمدة القوائم سنين مالية: '+_lb+'. مفيش هامش معروض لحد ما الأساس يتوحد.')+'</div></div>';}}
- const bad=w=>head+ttl+'<div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+w)+'</div></div>';
+ /* قاعدة أحمد: الوش = وسم + «—» بس، والسبب جوّه (i). */
+ const bad=w=>head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span>'+ttl+infoBtn('pegw_'+tk,'<div class="ibln">'+L(w)+'</div>','سبب تعذر PEG')+'</span><b class="mut" style="white-space:nowrap">'+L('—')+'</b></div></div>';
  const w=fyWin(tk);
  if(!w||w.ok===false&&w.err)return bad('مفيش بيانات أرباع كافية');
  if(!w.ok){
@@ -8879,8 +8883,8 @@ function netCashBlock(tk){
  if(cnt)det.push('عدد الأسهم '+fmt(cnt,2)+' مليون (العدد الحالي مطبَّق على كل السنين)');
  const detHtml=det.map(x=>'<div class="ibln">'+L(x)+'</div>').join('');
  if(D&&D.measurable===false){
-  return head+'<div class="metric-head"><div class="mt"><span>'+ttl+infoBtnHtml('ncp_'+tk,detHtml,'صافي الكاش للسهم')+'</span></div><span class="st" style="background:var(--warn-soft);color:var(--warn)">'+L('مش قابل للقياس')+'</span></div>'
-   +'<div class="mut" style="font-size:12px;line-height:1.6">'+L('بنك: الودائع مش دين')+'</div></div>';
+  return head+'<div class="metric-head"><div class="mt"><span>'+ttl+infoBtnHtml('ncp_'+tk,'<div class="ibln">'+L('بنك: الودائع مش دين')+'</div>'+detHtml,'صافي الكاش للسهم')+'</span></div><span class="st" style="background:var(--warn-soft);color:var(--warn)">'+L('مش قابل للقياس')+'</span></div>'
+   +'</div>';
  }
  /* سلسلة سنوية كاملة من الأحدث للأقدم: كل سنة في النافذة تظهر، والناقص «—» بسببه.
     الرقم الكبير = أول صف (آخر سنة متاحة). */
