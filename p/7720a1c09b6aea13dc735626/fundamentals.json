@@ -2399,37 +2399,38 @@
    "unit": "million EGP",
    "periods": [
     {
-     "end": "2026-08-31",
+     "end": "2025-08-31",
      "months": 12,
      "ocf": 1476.0,
      "capex": 725.97,
      "fcf": 750.03,
-     "ebit": 2286.0,
-     "ebitda": 2571.46,
+     "ebit": 1536.552837,
+     "ebitda": null,
      "total_debt": 4144.0,
      "cash": 927.63,
      "net_debt": 3216.37,
-     "net_debt_ebitda": 1.25
+     "net_debt_ebitda": null
     },
     {
-     "end": "2025-08-31",
+     "end": "2024-08-31",
      "months": 12,
      "ocf": 1251.0,
      "capex": 905.39,
      "fcf": 345.61,
-     "ebit": 1556.0,
-     "ebitda": 1830.81,
+     "ebit": 1000.852876,
+     "ebitda": null,
      "total_debt": 3690.0,
      "cash": 910.26,
      "net_debt": 2779.74,
-     "net_debt_ebitda": 1.52
+     "net_debt_ebitda": null
     }
    ],
    "src": "https://stockanalysis.com/quote/egx/CIRA/financials/ + /balance-sheet/ + /cash-flow-statement/",
    "missing": [],
    "flags": [
     "source: stockanalysis.com (aggregated statements), not Mubasher; revenue, total assets and equity cross-checked against the app's own statement figures and match",
-    "interest expense is not a separate line at this source, so interest cover is not computed"
+    "interest expense is not a separate line at this source, so interest cover is not computed",
+    "تصحيح 2/1/2027: خلية EBIT كانت 2,286.0 و1,556.0 والمطبوع 1,536.55 و1,000.85 مليون — اتصححت من القوائم المجمعة ص٥. وعلامة السنة كانت مزيّحة سنة (2026-08-31 و2025-08-31 ← 2025-08-31 و2024-08-31). EBITDA وصافي الدين/EBITDA اتحطوا null لأنهم كانوا مبنيين على الـEBIT الغلط ومش مقروءين من المطبوع."
    ],
    "quarterly": {
     "fy_end_used": "2026-08-31",

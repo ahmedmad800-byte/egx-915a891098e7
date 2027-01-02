@@ -8792,34 +8792,43 @@ function netCashBlock(tk){
  const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
  const ttl='<b style="font-size:12px">'+L('صافي الكاش للسهم')+'</b>';
  const dmy=e=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(e||''));return m?(m[3]+'/'+m[2]+'/'+m[1]):'—'};
- if(!D)return head+ttl+'<div class="mut" style="font-size:12px;line-height:1.75">'+L('— مفيش ميزانية حديثة مسجلة للنقد والدين')+'</div></div>';
- const ccy=D.currency==='USD'?'دولار':'ج.م';
+ const mc=mcapOf(tk);
+ const F=(window.FUND&&window.FUND.s&&window.FUND.s[tk])||null;
  const det=[];
- det.push('التعريف: '+(window.DEBT.definition||'النقد − الدين'));
- if(isN(D.cash))det.push('النقد '+fmt(D.cash,2)+' مليون');
- if(isN(D.total_debt))det.push('الدين '+fmt(D.total_debt,2)+' مليون');
- if(isN(D.net_debt))det.push('صافي '+(D.net_debt<=0?'الكاش ':'الدين ')+fmt(Math.abs(D.net_debt),2)+' مليون');
- det.push('تاريخ الميزانية '+dmy(D.as_of));
- if(D.read==='visual')det.push('القراءة بصرية من صورة الصفحة');
- if(D.note)det.push(D.note);
+ det.push('التعريف: '+(window.DEBT&&window.DEBT.definition?window.DEBT.definition:'النقد − الدين'));
+ det.push('صافي الكاش للسهم = (النقد − الدين) ÷ عدد الأسهم. القيمة السالبة معناها دين صافي.');
+ if(mc&&isN(mc.count))det.push('عدد الأسهم '+fmt(mc.count,2)+' مليون — العدد الحالي مطبَّق على كل السنين، وعدد كل سنة مش متاح');
+ if(D){if(isN(D.cash))det.push('النقد '+fmt(D.cash,2)+' مليون');if(isN(D.total_debt))det.push('الدين '+fmt(D.total_debt,2)+' مليون');if(isN(D.net_debt))det.push('صافي '+(D.net_debt<=0?'الكاش ':'الدين ')+fmt(Math.abs(D.net_debt),2)+' مليون');det.push('تاريخ الميزانية '+dmy(D.as_of));if(D.read==='visual')det.push('القراءة بصرية من صورة الصفحة');if(D.note)det.push(D.note)}
  const detHtml=det.map(x=>'<div class="ibln">'+L(x)+'</div>').join('');
- if(D.measurable===false){
-  return head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span>'+ttl+infoBtnHtml('ncp_'+tk,detHtml,'صافي الكاش للسهم')+'</span>'
-   +'<b class="mut" style="font-size:14px">—</b></div>'
+ if(D&&D.measurable===false){
+  return head+'<div class="metric-head"><div class="mt"><span>'+ttl+infoBtnHtml('ncp_'+tk,detHtml,'صافي الكاش للسهم')+'</span></div><span class="st" style="background:var(--warn-soft);color:var(--warn)">'+L('مش قابل للقياس')+'</span></div>'
    +'<div class="mut" style="font-size:12px;line-height:1.6">'+L('بنك: الودائع مش دين، فصافي الكاش مش قابل للقياس على نفس التعريف')+'</div></div>';
  }
- const mc=mcapOf(tk);
- if(!isN(D.net_debt)||!mc||!isN(mc.count)||mc.count<=0){
-  return head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span>'+ttl+infoBtnHtml('ncp_'+tk,detHtml,'صافي الكاش للسهم')+'</span><b class="mut" style="font-size:14px">—</b></div>'
-   +'<div class="mut" style="font-size:12px;line-height:1.6">'+L('— '+(isN(D.net_debt)?'عدد الأسهم مش متاح':'النقد أو الدين مش مقروء'))+'</div></div>';
+ const okD=!!(D&&isN(D.net_debt)&&mc&&isN(mc.count)&&mc.count>0);
+ const nc=okD?(-D.net_debt/mc.count):null;
+ const pos=nc!=null&&nc>=0;
+ const badge=nc==null?{t:'نقص بيانات',c:'warn'}:(pos?{t:'صافي كاش',c:'pos'}:{t:'دين صافي',c:'neg'});
+ let s=head+'<div class="metric-head"><div class="mt"><span>'+ttl+infoBtnHtml('ncp_'+tk,detHtml,'صافي الكاش للسهم')+'</span>'
+  +'<div class="mut" style="font-size:12px">'+L('النقد − الدين ÷ عدد الأسهم'+(D?(' · ميزانية '+dmy(D.as_of)):''))+'</div></div>'
+  +'<span class="st" style="background:var(--'+badge.c+'-soft);color:var(--'+badge.c+')">'+L(badge.t)+'</span></div>';
+ s+='<div style="margin-top:6px">'+(nc!=null
+   ?'<b style="font-size:20px;white-space:nowrap;direction:ltr;unicode-bidi:isolate;color:var(--'+(pos?'pos':'neg')+')">'+L(fmt(nc,2))+'</b> <span class="mut" style="font-size:12px">'+L((D.currency==='USD'?'دولار':'ج.م')+' للسهم')+'</span>'
+   :'<b class="mut">—</b> <span class="mut" style="font-size:12px">'+L(okD?'':'عدد الأسهم أو صافي الدين مش متاح')+'</span>')+'</div>';
+ /* سلسلة سنوية: صافي الكاش للسهم في كل سنة مالية من قوائم fundamentals — بار ووسم فرق. */
+ if(F&&mc&&isN(mc.count)&&mc.count>0){
+  const fye=(typeof fin2FYE==='function')?fin2FYE(tk):12;
+  const ps=((F.periods)||[]).filter(p=>p&&p.months===12).sort((a,b)=>String(b.end).localeCompare(String(a.end)));
+  const m=ps.filter(p=>Number(String(p.end).slice(5,7))===Number(fye));
+  if(!m.length)s+='<div class="mut" style="font-size:12px;line-height:1.7;margin-top:6px">'+L('مفيش سلسلة سنوية على سنة الشركة المالية (تنتهي شهر '+fye+')')+'</div>';
+  else{
+   const rows=m.map(p=>({lab:(Number(fye)===12?String(p.end).slice(0,4):('حتى '+String(p.end).slice(5,7)+'/'+String(p.end).slice(0,4))),
+    v:isN(p.net_debt)?(-p.net_debt/mc.count):null,
+    why:isN(p.net_debt)?null:'صافي الدين مش مقروء في سنة '+String(p.end).slice(0,4)}));
+   s+='<div style="margin-top:8px">'+finBarRows(rows)+'</div>';
+  }
  }
- const nc=-D.net_debt/mc.count;
- det.push('عدد الأسهم '+fmt(mc.count,2)+' مليون');
- det.push('القيمة = '+fmt(-D.net_debt,2)+' ÷ '+fmt(mc.count,2)+' = '+fmt(nc,2)+' '+ccy+' للسهم');
- return head+'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">'
-  +'<span>'+ttl+infoBtnHtml('ncp_'+tk,det.map(x=>'<div class="ibln">'+L(x)+'</div>').join(''),'صافي الكاش للسهم')+'</span>'
-  +'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+L(fmt(nc,2))+'</b>'
-  +'<div class="mut" style="font-size:12px">'+L((nc<0?'صافي دين · ':'')+ccy+' للسهم · '+dmy(D.as_of))+'</div></span></div></div>';
+ s+='<div class="mut" style="font-size:12px;line-height:1.7;margin-top:4px">'+L('الرقم الكبير من آخر ميزانية منشورة، والصفوف سنوية من القوائم — كل واحد بتاريخه.')+'</div>';
+ return s+'</div>';
 }
 /* جدول حساسية على ٣ متغيرات بس — عرض فقط، مش داخل في أي قرار ولا في القيمة المعتمدة.
    القيمة المركزية = EPS × مضاعف القطاع × معامل الهبوط × معامل النمو، ومعامل النمو = 1 + 0.5×(النمو − الوسيط) محصور 0.9–1.1.
