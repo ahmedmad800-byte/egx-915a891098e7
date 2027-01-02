@@ -1633,11 +1633,11 @@ const ROCE_AT='2027-01-02';
    مفيش خلط مصادر في سلسلة سهم واحد. المعايرة مقابل المطبوع مسجّلة في `calib` (الحد ٠٫٥٪).
    فحوص: |EBIT−الإيراد| < ٠٫٥٪ من الإيراد ⇒ وقف · EBIT > مجمل الربح ⇒ مراجعة. */
 const FINWIN={
- PHDC:{eb:[5608892711,'سنة ٢٠٢٤',12,'مركّب مطابق لرقم مطبوع'],ocf:[3084378488,'سنة ٢٠٢٤',12],capex:[715945543,'سنة ٢٠٢٤',12]},
- CPCI:{eb:[314138234,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤',6,'مركّب مطابق لرقم مطبوع'],ocf:[132282891,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤',6],capex:[77968133,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤',6]},
- AMOC:{eb:[1165899954,'سنة ١/٧/٢٠٢٤–٣٠/٦/٢٠٢٥',12,'مطبوع مطابق'],ocf:[3607557612,'سنة ١/٧/٢٠٢٤–٣٠/٦/٢٠٢٥',12],capex:[444334385,'سنة ١/٧/٢٠٢٤–٣٠/٦/٢٠٢٥',12]},
- ORWE:{ocf:[3191165733,'سنة ٢٠٢٥',12],capex:[974456834,'سنة ٢٠٢٥',12],eb:null,whyEb:'سطر الربح التشغيلي مش مقروء من القوائم'},
- EGAL:{ocf:[2447384579,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤ (منفردة)',6],capex:[727616960,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤ (منفردة)',6],eb:null,whyEb:'سطر الربح التشغيلي مش مقروء من القوائم'},
+ PHDC:{end:'2024-12-31',eb:[5608892711,'سنة ٢٠٢٤',12,'مركّب مطابق لرقم مطبوع'],ocf:[3084378488,'سنة ٢٠٢٤',12],capex:[715945543,'سنة ٢٠٢٤',12]},
+ CPCI:{end:'2024-12-31',eb:[314138234,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤',6,'مركّب مطابق لرقم مطبوع'],ocf:[132282891,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤',6],capex:[77968133,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤',6]},
+ AMOC:{end:'2025-06-30',eb:[1165899954,'سنة ١/٧/٢٠٢٤–٣٠/٦/٢٠٢٥',12,'مطبوع مطابق'],ocf:[3607557612,'سنة ١/٧/٢٠٢٤–٣٠/٦/٢٠٢٥',12],capex:[444334385,'سنة ١/٧/٢٠٢٤–٣٠/٦/٢٠٢٥',12]},
+ ORWE:{end:'2025-12-31',ocf:[3191165733,'سنة ٢٠٢٥',12],capex:[974456834,'سنة ٢٠٢٥',12],eb:null,whyEb:'سطر الربح التشغيلي مش مقروء من القوائم'},
+ EGAL:{end:'2024-12-31',ocf:[2447384579,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤ (منفردة)',6],capex:[727616960,'٦ أشهر ١/٧–٣١/١٢/٢٠٢٤ (منفردة)',6],eb:null,whyEb:'سطر الربح التشغيلي مش مقروء من القوائم'},
  CIRA:{eb:[1000852876,'سنة ١/٩/٢٠٢٣–٣١/٨/٢٠٢٤',12,'مطبوع مطابق'],ocf:null,capex:null,whyOcf:'التدفق التشغيلي والإنفاق الرأسمالي لنافذة ٩ أشهر مش متحققين — نشرة 9M 2026 (٢٠/٧/٢٠٢٦، عشرة صفحات) فيها قائمة دخل وميزانية بس ومفيش قائمة تدفقات، والمستند اللي كان الرقم منه مش متاح للتحقق'},
  MPCI:{eb:null,ocf:null,capex:null,whyAll:'المركّب مش مطابق لرقم مطبوع'},
  MILS:{eb:null,ocf:null,capex:null,whyAll:'المستند المطبوع مفيهوش قائمة تدفقات ولا سطر ربح تشغيلي'}
@@ -1824,14 +1824,16 @@ function pegBlock(tk){
  if(tk==='ORAS')s2+='<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('أرقام مؤقتة: أرباح قبل الاندماج على أسهم بعده')+'</div>';
  return s2+'</div>';}
 /* صفوف FCF السنوية — بار ووسم فرق. السنة اللي مفيش فيها رقم «—» بسببها وبلا بار. */
-function fcfYearRows(tk,F){
+function fcfYearRows(tk,F,extra){
  const fye=(typeof fin2FYE==='function')?fin2FYE(tk):12;
  const ps=((F&&F.periods)||[]).filter(p=>p&&p.months===12).sort((a,b)=>String(b.end).localeCompare(String(a.end)));
  const m=ps.filter(p=>Number(String(p.end).slice(5,7))===Number(fye));
  if(!m.length)return '<div class="mut" style="font-size:12px;line-height:1.7;margin-top:6px">'+L('مفيش سلسلة سنوية على سنة الشركة المالية (تنتهي شهر '+fye+') — القوائم السنوية المتاحة على شهر '+String((ps[0]||{}).end||'').slice(5,7)+'، فمفيش مقارنة سنوية متسقة')+'</div>';
- const rows=m.map(p=>({lab:(Number(fye)===12?String(p.end).slice(0,4):('حتى '+String(p.end).slice(5,7)+'/'+String(p.end).slice(0,4))),
+ let rows=m.map(p=>({lab:(Number(fye)===12?String(p.end).slice(0,4):('حتى '+String(p.end).slice(5,7)+'/'+String(p.end).slice(0,4))),
   v:(isN(p.ocf)&&isN(p.capex))?(p.ocf-p.capex):null,
   why:(isN(p.ocf)?'الإنفاق الرأسمالي مش مقروء في السنة دي':'التدفق التشغيلي مش مقروء في السنة دي')}));
+ /* السنة اللي الرقم الكبير محسوب عليها تدخل الصفوف لو مش موجودة — مفيش سنة بتختفي. */
+ if(extra&&extra.lab&&!rows.some(r=>r.lab===extra.lab))rows=[{lab:extra.lab,v:extra.v,why:extra.v==null?extra.why:null}].concat(rows);
  return '<div style="margin-top:8px">'+finBarRows(rows)+'</div>'
   +'<div class="mut" style="font-size:12px;line-height:1.7">'+L('الصفوف سنوية (١٢ شهرًا): التدفق التشغيلي − الإنفاق الرأسمالي، بنفس تعريف الرقم اللي فوق.')+'</div>';
 }
@@ -1854,7 +1856,7 @@ function fcfBlock(tk){
    det.push(W.ocf[2]<12?'نافذة جزئية ('+W.ocf[2]+' أشهر) — الرقم مش سنوي':'نافذة ١٢ شهرًا');
    const body=ttlF+'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+mm(fc)+'</b><div class="mut" style="font-size:12px">'+L(W.ocf[2]<12?('نافذة '+W.ocf[2]+' أشهر — مش سنوي'+(W.ocf[1]?(' · '+W.ocf[1]):'')):(W.ocf[1]||'—'))+'</div></span></div>'
     +'<div class="mut" style="font-size:12px;line-height:1.7;margin-top:4px">'+L((W.ocf[2]<12?'تدفق حر لنافذة '+W.ocf[2]+' أشهر — مش سنوي':'تدفق حر — '+W.ocf[1]))+infoBtn('fcfi_'+tk,det.join('\n'),'تفاصيل التدفق')+'</div>'
-    +fcfYearRows(tk,F);
+    +fcfYearRows(tk,F,(W.end&&isN(fc))?{lab:(Number(String(W.end).slice(5,7))===12?String(W.end).slice(0,4):('حتى '+String(W.end).slice(5,7)+'/'+String(W.end).slice(0,4))),v:fc/1e6}:null);
    return head+body+'</div>';
   }
   det.push(W.whyOcf||W.whyAll||'التدفق التشغيلي أو الإنفاق الرأسمالي مش مقروء');
