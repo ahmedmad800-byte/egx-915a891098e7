@@ -1697,17 +1697,20 @@ function roce3Block(tk){
     .p-row (ليب 86px | بار 11px بعرض العمود | القيمة 76px + وسم الفرق 52px في أقصى الشمال)،
     والتلوين من نفس دالة التبويب: --pos تحسّن · --neg تراجع · --warn مفيش مقارنة أو الفرق < 2% — وبلا أي أزرق. */
  const _lab=y=>{const m=String(y.end).slice(5,7);return m==='12'?String(y.y):('حتى '+m+'/'+String(y.y))};
+ const _missY=ys.filter(y=>!isN(y.v)),_whySet=[...new Set(_missY.map(y=>y.why||''))];
+ const _whyOnce=(_missY.length>1&&_whySet.length===1&&_whySet[0])?_whySet[0]:null;
  ys.forEach(y=>{
   const _pr=ys.filter(z=>isN(z.v)&&String(z.end)<String(y.end)).sort((a,b)=>String(b.end).localeCompare(String(a.end)))[0]||null;
   const _pv=(_pr&&isN(_pr.v))?_pr.v:null;
   const _dir=(isN(y.v)&&_pv!=null)?((y.v>_pv)?1:(y.v<_pv?-1:0)):null;
   const _col=!isN(y.v)?'var(--track)':(_dir==null?'var(--warn)':(_dir>0?'var(--pos)':(_dir<0?'var(--neg)':'var(--warn)')));
   const _w=isN(y.v)?Math.max(3,Math.abs(y.v)/mx*100):0;
-  const _chTxt=chBadge(y.v,_pv);
+  const _chTxt=chBadge(y.v,_pv,' نقطة');
   const _pw=(isN(y.v)&&_pv!=null&&isN(_pv)&&!(_pv>0&&y.v>=0))?' pw':'';
   s+='<div class="p-row'+_pw+'"><span class="pl">'+L(_lab(y))+'</span><div class="p-bar"><i style="width:'+_w.toFixed(1)+'%;background:'+_col+'"></i></div><span class="pv"><span class="pvv num">'+L(isN(y.v)?fmt(y.v,2)+'%':'—')+'</span><span class="pvp">'+_chTxt+'</span></span></div>';
-  if(!isN(y.v)&&y.why)s+='<div class="mut" style="font-size:12px;line-height:1.6;margin:2px 0 0">'+L('— '+y.why)+'</div>';
+  if(!isN(y.v)&&y.why&&!_whyOnce)s+='<div class="mut" style="font-size:12px;line-height:1.6;margin:2px 0 0">'+L('— '+y.why)+'</div>';
  });
+ if(_whyOnce)s+='<div class="mut" style="font-size:12px;line-height:1.6;margin:4px 0 0">'+L('— '+_whyOnce)+'</div>';
  s+='</div>';
  return s;}
 
@@ -1731,7 +1734,7 @@ const SURPLUS_AT='2027-01-02';
    والسنة اللي مفيش فيها رقم بتطلع «—» بسببها وبلا بار. */
 /* قرار 2/1/2027 (أحمد): النسبة المئوية على أساس ≤ صفر أو عبر تغيّر الإشارة مالهاش معنى.
    بدالها كلمة، واللون من الاتجاه (الأحدث مقابل الأقدم) مش من النسبة. */
-function chBadge(cur,prev){
+function chBadge(cur,prev,u){
  if(!isN(cur)||prev==null||!isN(prev))return '<span class="mut">-</span>';
  const dir=(cur>prev)?1:(cur<prev?-1:0);
  const dirCol=dir>0?'var(--pos)':(dir<0?'var(--neg)':'var(--warn)');
@@ -1740,8 +1743,15 @@ function chBadge(cur,prev){
   const col=Math.abs(ch)<2?'var(--warn)':(ch>0?'var(--pos)':'var(--neg)');
   return '<span style="color:'+col+'">'+(ch>=0?'▲':'▼')+' <span class="num">'+fmt(Math.abs(ch),1)+'%</span></span>';
  }
- const w=(prev<0&&cur>=0)?'تحول لموجب':((prev>0&&cur<0)?'تحول لسالب':'مقارنة غير ممكنة');
- return '<span style="color:'+dirCol+'">'+L(w)+'</span>';
+ if(prev<0&&cur>=0)return '<span style="color:'+dirCol+'">'+L('تحول لموجب')+'</span>';
+ if(prev>0&&cur<0)return '<span style="color:'+dirCol+'">'+L('تحول لسالب')+'</span>';
+ /* قرار 2/1/2027 (أحمد، 16:05): الأساس ≤ صفر والإشارة واحدة ⇒ النسبة مالهاش معنى،
+    والفرق المطلق واضح ومفيد — يتكتب بالقيمة بلون الاتجاه. «مقارنة غير ممكنة» تفضل بس لما مفيش وحدة. */
+ if(u){
+  const d=cur-prev,sg=d<0?'\u2212':(d>0?'+':'');
+  return '<span style="color:'+dirCol+'"><bdi dir="ltr" style="unicode-bidi:isolate">'+sg+fmt(Math.abs(d),2)+'</bdi>'+L(u)+'</span>';
+ }
+ return '<span style="color:'+dirCol+'">'+L('مقارنة غير ممكنة')+'</span>';
 }
 function finBarRows(rows,opt){
  opt=opt||{};
@@ -1753,7 +1763,7 @@ function finBarRows(rows,opt){
   const dir=(isN(r.v)&&prev!=null&&isN(prev))?((r.v>prev)?1:(r.v<prev?-1:0)):null;
   const col=!isN(r.v)?'var(--track)':(dir==null?'var(--warn)':(dir>0?'var(--pos)':(dir<0?'var(--neg)':'var(--warn)')));
   const w=isN(r.v)?Math.max(3,(mx>0?Math.abs(r.v)/mx*100:0)):0;
-  const chTxt=chBadge(r.v,prev);
+  const chTxt=chBadge(r.v,prev,opt.u);
   const _pw=(isN(r.v)&&prev!=null&&isN(prev)&&!(prev>0&&r.v>=0))?' pw':'';
   const valTxt=isN(r.v)?(opt.fmt?opt.fmt(r.v):fmt(r.v,2)):'—';
   return '<div class="p-row'+_pw+'"><span class="pl">'+L(r.lab)+'</span><div class="p-bar"><i style="width:'+w.toFixed(1)+'%;background:'+col+'"></i></div><span class="pv"><span class="pvv num">'+L(valTxt)+'</span><span class="pvp">'+chTxt+'</span></span></div>'
@@ -1796,7 +1806,7 @@ function surplusBlock(tk){const R=ROCE[tk]||{},S=SURPLUS[tk];const head='<div st
   if(mo<11||mo>13){_rows.push({lab:String(cur.y)+'/'+String(prev.y),v:null,why:'السنة اللي قبلها مش مقروءة — مش سنتين متتاليتين'});continue}
   _rows.push({lab:String(cur.y)+'/'+String(prev.y),v:(dc>0?(de/dc*100):null),why:(dc>0?null:'رأس المال الإضافي صفر أو سالب بين السنتين')});
  }
- if(_rows.length)s+='<div style="margin-top:8px">'+finBarRows(_rows)+'</div>';
+ if(_rows.length)s+='<div style="margin-top:8px">'+finBarRows(_rows,{u:' نقطة'})+'</div>';
  s+='</div>';
  return s;}
 
@@ -1856,8 +1866,27 @@ function fcfYearRows(tk,F,extra){
   why:(isN(p.ocf)?'الإنفاق الرأسمالي مش مقروء في السنة دي':'التدفق التشغيلي مش مقروء في السنة دي')}));
  /* السنة اللي الرقم الكبير محسوب عليها تدخل الصفوف لو مش موجودة — مفيش سنة بتختفي. */
  if(extra&&extra.lab&&!rows.some(r=>r.lab===extra.lab))rows=[{lab:extra.lab,v:extra.v,why:extra.v==null?extra.why:null}].concat(rows);
- return '<div style="margin-top:8px">'+finBarRows(rows)+'</div>'
+ return '<div style="margin-top:8px">'+finBarRows(rows,{u:' مليون'})+'</div>'
   +'<div class="mut" style="font-size:12px;line-height:1.7">'+L('الصفوف سنوية (١٢ شهرًا): التدفق التشغيلي − الإنفاق الرأسمالي، بنفس تعريف الرقم اللي فوق.')+'</div>';
+}
+/* قرار 2/1/2027 (أحمد، 16:05): لو مسار نافذة الـTTM مش قادر يقرا التدفق التشغيلي أو الكابكس،
+   والسنة السنوية المطبوعة في fundamentals فيها الاتنين — يتعرض FCF السنة السنوية بنافذتها بدل «—».
+   النافذة تتكتب على سطر الرقم نفسه، والسبب اللي منع نافذة الـTTM يتكتب تحته. */
+function fcfAnnualFallback(tk,F,why){
+ const ps=((F&&F.periods)||[]).filter(p=>p&&p.months===12&&isN(p.ocf)&&isN(p.capex)).sort((a,b)=>String(b.end).localeCompare(String(a.end)));
+ if(!ps.length)return null;
+ const p=ps[0],fc=p.ocf-p.capex,win=fcfWin(p.end);
+ const det=['البسط: التدفق التشغيلي '+fmt(p.ocf,2)+' مليون · المطروح: الإنفاق الرأسمالي '+fmt(p.capex,2)+' مليون · الناتج '+fmt(fc,2)+' مليون',
+   'سنة مالية منتهية '+win+' (١٢ شهرًا)','المصدر: القوائم السنوية المطبوعة (fundamentals) — مش حساب أرباع'];
+ if(why)det.push(why);
+ const detHtml=det.map(x=>'<div class="ibln">'+L(x)+'</div>').join('');
+ return '<div style="padding:8px 0;border-top:1px solid var(--line)">'
+  +'<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline"><span><b>'+L('التدفق النقدي الحر FCF')+'</b>'+infoBtnHtml('fcfa_'+tk,detHtml,'التدفق النقدي الحر')+'</span>'
+  +'<span style="text-align:left"><b style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">'+L(fmt(fc,2))+'</b><div class="mut" style="font-size:12px">'+L('سنة منتهية '+win)+'</div></span></div>'
+  +'<div class="mut" style="font-size:12px;line-height:1.7;margin-top:4px">'+L('تدفق حر — سنة منتهية '+win)+infoBtn('fcfai_'+tk,det.join('\n'),'تفاصيل التدفق')+'</div>'
+  +fcfYearRows(tk,F)
+  +(why?('<div class="mut" style="font-size:12px;line-height:1.7">'+L('— '+why)+'</div>'):'')
+  +'</div>';
 }
 function fcfBlock(tk){
  const F=window.FUND&&window.FUND.s&&window.FUND.s[tk];if(!F)return '';
@@ -1888,6 +1917,7 @@ function fcfBlock(tk){
     النافذة ١٢ شهرًا، واللي بيتفاوت هو عمرها (القدم من ٣٠/٩/٢٠٢٦)، والحد الأقصى ٢٤ شهرًا وإلا «—».
     EGAL · ORWE · CIRA · PHDC · CLHO كانوا «—» بسبب شرط النافذة الواحدة — أرقامهم رجعت بنافذتهم. */
  /* قرار 2/1/2027: لو الفترة اللي بلوك TTM مبني عليها مش مؤكدة، الرقم ميتعرضش — يتكتب سببها. */
+ if(Q.ttm_valid===false&&Q.ttm_note){const _fb=fcfAnnualFallback(tk,F,Q.ttm_note);if(_fb)return _fb}
  if(Q.ttm_valid===false&&Q.ttm_note)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div>'
   +'<div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+Q.ttm_note)+'</div>'+fcfYearRows(tk,F)+'</div>';
  const lq=String(Q.latest_q_end||'');
@@ -1899,9 +1929,12 @@ function fcfBlock(tk){
  const _ageM=(_dEnd&&_dRef)?((_dRef.getFullYear()-_dEnd.getFullYear())*12+(_dRef.getMonth()-_dEnd.getMonth())):null;
  const _winTxt=(_dEnd?('نافذة ١٢ شهرًا حتى '+fcfWin(lq)):'');
  const _ageTxt=(_ageM!=null&&_ageM>0)?('عمرها '+_ageM+' شهرًا حتى ٣٠/٩/٢٠٢٦'):'';
+ if(!_dEnd){const _fb=fcfAnnualFallback(tk,F,'تاريخ نافذة التدفق مش مقروء');if(_fb)return _fb}
  if(!_dEnd)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— تاريخ نافذة التدفق مش مقروء')+'</div></div>';
+ if(_ageM!=null&&_ageM>24){const _fb=fcfAnnualFallback(tk,F,'النافذة أقدم من ٢٤ شهرًا');if(_fb)return _fb}
  if(_ageM!=null&&_ageM>24)return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— النافذة أقدم من ٢٤ شهرًا ('+_ageTxt+')')+'</div></div>';
  const o=Q.ocf_ttm,c=Q.capex_ttm,fc=(isN(o)&&isN(c))?o-c:null;
+ if(!isN(o)||!isN(c)){const _fb=fcfAnnualFallback(tk,F,(isN(o)?'الإنفاق الرأسمالي مش مقروء من أرباع النافذة':'التدفق التشغيلي مش مقروء من أرباع النافذة'));if(_fb)return _fb}
  if(!isN(o)||!isN(c))return head+'<div style="font-size:12px"><b>'+L('التدفق النقدي الحر FCF')+'</b></div><div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+(isN(o)?'الإنفاق الرأسمالي مش مقروء من القوائم المطبوعة':'التدفق التشغيلي مش مقروء من القوائم المطبوعة'))+'</div></div>';
  const usd=(ROCE[tk]&&ROCE[tk].ccy==='USD');
  /* الوش: العنوان + الرقم + الصفوف. البسط والمقام والنافذة والمصدر جوه (i) بنود قصيرة. */
@@ -3799,7 +3832,7 @@ function signalFlip(tk){return null;try{ /* القيمة ليست بوابة ش�
 /* قرار 2/1/2027 (main، 16:05): POUL اندمجت ٥ شركات في ٩/٢٠٢٦ — رأس المال من 479.001 لـ1,789.35 مليون (٣٫٧٣٥×).
    سلسلة السعر معدّلة (ملساء عند تاريخ الاندماج) والبسط أرباح أرباع قبل الاندماج، والقاسم عدد أسهم بعد الاندماج.
    أساسين مختلفين في نفس القسمة ⇒ المكرر والقيمة العادلة موقوفين لحد ما تتوفر أرباح ١٢ شهر على الأساس الجديد. */
-const EPS_MANUAL_HOLD={POUL:{verdict:'held_data',why:'اندماج ٥ شركات في ٩/٢٠٢٦: رأس المال من 479.001 لـ1,789.35 مليون (معامل 3.735) — البسط أرباح أرباع قبل الاندماج والقاسم عدد أسهم بعد الاندماج، والمكرر بيطلع أقل/أكبر من الحقيقة بالمعامل. موقوف لحد ما تتوفر أرباح ١٢ شهر على الأساس الجديد'}};
+const EPS_MANUAL_HOLD={POUL:{verdict:'held_data',why:'آخر ١٢ شهر لازم تجميع أرباع بعد الاندماج (٢١/٩/٢٠٢٦ — رأس المال 479.001 ← 1,789.351 مليون، معامل 3.7356)، والمطبوع ٩ أشهر بس — مفيش رقم ١٢ شهر مطبوع. مطبوع ٩ أشهر ٢٠٢٦ المجمع: EPS 0.80 · صافي ربح 1,439,879,918 · الأسهم 1,789,351,397'}};
 function epsHold(tk){if(EPS_MANUAL_HOLD[tk])return EPS_MANUAL_HOLD[tk];const c=countCheck(tk);
   if(c&&(c.verdict==='count_contradicted'||c.verdict==='output_implausible'||c.verdict==='held_data'))return c;
   const f=signalFlip(tk);
@@ -8851,7 +8884,8 @@ function netCashBlock(tk){
  }
  /* سلسلة سنوية كاملة من الأحدث للأقدم: كل سنة في النافذة تظهر، والناقص «—» بسببه.
     الرقم الكبير = أول صف (آخر سنة متاحة). */
- const ps=((F&&F.periods)||[]).filter(p=>p&&p.months===12).sort((a,b)=>String(b.end).localeCompare(String(a.end)));
+ /* periods_bs = ميزانيات مطبوعة محفوظة للعرض هنا فقط (سنة أقدم مش داخلة في أي سلسلة تانية). */
+ const ps=((F&&F.periods)||[]).concat(((F&&F.periods_bs)||[])).filter(p=>p&&p.months===12).sort((a,b)=>String(b.end).localeCompare(String(a.end)));
  const byY={};
  ps.forEach(p=>{const y=Number(String(p.end).slice(0,4));if(Number(String(p.end).slice(5,7))===Number(fye)&&!byY[y])byY[y]=p});
  if(dY&&dM===Number(fye)&&!byY[dY]&&D&&isN(D.net_debt))byY[dY]={end:D.as_of,net_debt:D.net_debt,_dl:1};
@@ -8873,7 +8907,7 @@ function netCashBlock(tk){
  s+='<div style="margin-top:6px">'+(nc!=null
    ?'<b style="font-size:20px;white-space:nowrap;direction:ltr;unicode-bidi:isolate;color:var(--'+(pos?'pos':'neg')+')">'+L(fmt(nc,2))+'</b> <span class="mut" style="font-size:12px">'+L(ccy+' للسهم')+'</span>'
    :'<b class="mut">—</b>')+'</div>';
- if(rows.length)s+='<div style="margin-top:8px">'+finBarRows(rows)+'</div>';
+ if(rows.length)s+='<div style="margin-top:8px">'+finBarRows(rows,{u:' ج.م'})+'</div>';
  return s+'</div>';
 }
 /* جدول حساسية على ٣ متغيرات بس — عرض فقط، مش داخل في أي قرار ولا في القيمة المعتمدة.
@@ -8958,16 +8992,19 @@ function fin2Tab(tk,fx){
  const _pb=(bvps&&bvps>0)?pr/bvps:null,pb=_okM(_pb)?_pb:null;
  const secPBs=RAW.filter(r=>ST[r[0]]&&ST[r[0]].sector===s.sector).map(r=>{const m2=mcapOf(r[0]),eq=finCell(r[0],221,15);return (m2&&isN(eq)&&eq>0)?px(r[0])/(eq/m2.count):null}).filter(v=>_okM(v)).sort((a,b)=>a-b);
  const spb=secPBs.length?(secPBs.length%2?secPBs[(secPBs.length-1)/2]:(secPBs[secPBs.length/2-1]+secPBs[secPBs.length/2])/2):null;
- const valCol=(name,val,secVal)=>{
+ const valCol=(name,val,secVal,infoH)=>{
   const tag=(!isN(val)||!isN(secVal))?'نقص بيانات':(val<secVal*0.9?'أرخص':val>secVal*1.1?'أغلى':'قريب');
   const col=tag==='أرخص'?'pos':tag==='أغلى'?'neg':'warn';
   const mx=Math.max(val||0,secVal||0)*1.2||1;
-  return `<div class="val-col"><div class="val-col-top"><b>${L(name)}</b><span class="st" style="background:var(--${col}-soft);color:var(--${col});padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700">${L(tag)}</span></div>
+  return `<div class="val-col"><div class="val-col-top"><b>${L(name)}</b>${infoH||''}<span class="st" style="background:var(--${col}-soft);color:var(--${col});padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700">${L(tag)}</span></div>
   <b style="font-size:20px"><span class="num">${isN(val)?L(fmt(val,1)+'×'):'—'}</span></b>
   <div class="val-bar">${isN(val)?`<i style="width:${(val/mx*100).toFixed(1)}%;background:var(--${col})"></i>`:''}${isN(secVal)?`<span class="sec-line" style="inset-inline-start:${(secVal/mx*100).toFixed(1)}%"></span>`:''}</div>
   <div class="mut" style="font-size:12px">متوسط القطاع (٢٤/١١/٢٠٢٦): <span class="num">${isN(secVal)?L(fmt(secVal,1)+'×'):'نقص بيانات'}</span></div></div>`};
- const _peWhy=(!isN(pe)&&e&&e.why)?('<div class="mut" style="font-size:12px;line-height:1.6;padding:2px 4px 0">'+L('— '+e.why)+'</div>'):'';
- const mult=`<div class="card"><div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div>${_peWhy}${roce3Block(tk)}${netCashBlock(tk)}${surplusBlock(tk)}${fcfBlock(tk)}${pegBlock(tk)}${marginsBlock(tk)}</div>`; /* د) البنود */
+ const _hold=(typeof epsHold==='function')?epsHold(tk):null;
+ const _holdWhy=_hold?(_hold.why||_hold.heldWhy||''):'';
+ const _holdChip=_hold?('<div class="metric-head" style="margin-bottom:4px"><div class="mt"><b style="font-size:12px">'+L('المكرر والقيمة العادلة')+'</b>'+infoBtnHtml('hold_'+tk,'<div class="ibln">'+L(_holdWhy)+'</div>','سبب الوقف')+'</div><span class="st" style="background:var(--warn-soft);color:var(--warn)">'+L('تحت التحقق')+'</span></div>'):'';
+ const _peInfo=(!isN(pe)&&e&&e.why)?infoBtnHtml('pewhy_'+tk,'<div class="ibln">'+L(e.why)+'</div>','سبب وقف المكرر'):'';
+ const mult=`<div class="card">${_holdChip}<div class="val-pair">${valCol('مكرر الربحية P/E',pe,spe,_peInfo)}${valCol('مضاعف الدفترية P/B',pb,spb)}</div>${roce3Block(tk)}${netCashBlock(tk)}${surplusBlock(tk)}${fcfBlock(tk)}${pegBlock(tk)}${marginsBlock(tk)}</div>`; /* د) البنود */
  const metrics=`<div class="sector-banner">${L(M.banner)}</div>`
   +M.sectorItems.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
   +M.common.filter(m=>shown.includes(m)).map(m=>fin2MetricCard(tk,m,per)).join('')
@@ -9017,7 +9054,8 @@ function fin2Tab(tk,fx){
 function Analysis(tk,tab){window.__last=tk;const s=ST[tk];
  if(!s)return `<div class="hd"><div class="t">تحليل السهم</div></div><div class="card">لم أجد هذا السهم. جرّب البحث من الأعلى.</div>${tabs('an')}`;
  const p=position(tk),sg=signalOf(tk),price=px(tk),sc=score(s);
- const ncard=`${(()=>{const h=epsHold(tk);if(!h)return '';
+ /* قرار 2/1/2027 (قاعدة أحمد 16:09): سبب الوقف بيتعرض كوسم على كارت المضاعف + تفصيل في (i) — مش بانر فوق التبويب. */
+ const ncard=`${(()=>{const h=epsHold(tk);if(!h||(typeof EPS_MANUAL_HOLD!=='undefined'&&EPS_MANUAL_HOLD[tk]))return '';
   const B=v=>'<bdi dir="ltr" style="unicode-bidi:isolate">'+L(v)+'</bdi>';
   let body='';
   if(h.verdict==='held_data'){
