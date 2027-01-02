@@ -8603,11 +8603,18 @@ function fyWin(tk){
  }catch(e){return {ok:false,err:e.message}}
 }
 const V=(p,k)=>{const v=(p&&p.key_items||{})[k];return (v&&typeof v==='object')?(v.value):null};
+/* ٢/١/٢٠٢٧ (أحمد): AMOC غيّرت سنتها المالية من يوليو–يونيو ليناير–ديسمبر من ١/٧/٢٠٢٥،
+   وأعمدة القوائم عندنا لسه سنين منتهية ٣٠/٦ (تحقق بالجمع: عمود ٢٠٢٤ = ربع ٣+٤ ٢٠٢٣ + ربع ١+٢ ٢٠٢٤ = 33,767.84 بالظبط،
+   وعمود ٢٠٢٥ = ربع ٣+٤ ٢٠٢٤ + ربع ١+٢ ٢٠٢٥ = 37,622.60). فمفيش نسبة أو هامش يتبنى عليها، والليبل الحقيقي لكل عمود مكتوب تحت. */
+const FYCHG={AMOC:{note:'سنتها المالية كانت يوليو–يونيو وبقت يناير–ديسمبر من ١/٧/٢٠٢٥',
+ lab:{1:'منتهية ٣٠/٦/٢٠٢١',2:'منتهية ٣٠/٦/٢٠٢٢',3:'منتهية ٣٠/٦/٢٠٢٣',4:'منتهية ٣٠/٦/٢٠٢٤',5:'منتهية ٣٠/٦/٢٠٢٥'}}};
 function marginsBlock(tk){
  const F=window.FUND&&window.FUND.s&&window.FUND.s[tk];if(!F)return '';
  const bank=(F.kind=='bank')&&!NOT_BANK[tk];
  const head='<div style="padding:8px 0;border-top:1px solid var(--line)">';
  const ttl='<b style="font-size:12px">'+L('ثبات الهوامش والأرباح — خمس سنوات مالية')+'</b>';
+ {const _fy=FYCHG[tk];if(_fy){const _lb=Object.keys(_fy.lab).map(k=>_fy.lab[k]).join(' · ');
+  return '<div style="padding:8px 0;border-top:1px solid var(--line)">'+ttl+'<div class="mut" style="font-size:12px;line-height:1.75;color:var(--am)">'+L('— '+_fy.note+'، وأعمدة القوائم سنين مالية: '+_lb+'. مفيش هامش معروض لحد ما الأساس يتوحد.')+'</div></div>';}}
  const bad=w=>head+ttl+'<div class="mut" style="font-size:12px;line-height:1.75">'+L('— '+w)+'</div></div>';
  const w=fyWin(tk);
  if(!w||w.ok===false&&w.err)return bad('مفيش بيانات أرباع كافية');
