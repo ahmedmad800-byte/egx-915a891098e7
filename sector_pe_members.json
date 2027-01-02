@@ -12,8 +12,12 @@
   "one_row_per_company": "EGP line when dual-listed",
   "exclude_pe_basis_mismatch": "|mktcap/pe − printed profit| > 5% of printed profit (1.14% treated as rounding, not a conflict)",
   "min_profit_date": "2024-11-24",
-  "sector_value_rule": "n>=3 → median of members · n=2 → their mean if max/min <= 2, else market median · n<=1 → market median",
-  "pe_floor_reason": "P/E <= 1 means earnings exceed the whole market cap — bad data or a one-off; it is not a multiple that measures anything (Remco 0.27, profit 2,810m on ~762m market cap)"
+  "sector_value_rule": "n>=3 → median of members · n=2 → their mean if max/min <= 2 · n<=1 → no activity multiple («—»). The market-median fallback was removed 2/1/2027 (DECISION-LOG.md قرار ١٨).",
+  "pe_floor_reason": "P/E <= 1 means earnings exceed the whole market cap — bad data or a one-off; it is not a multiple that measures anything (Remco 0.27, profit 2,810m on ~762m market cap)",
+  "outlier_rule": "P/E > 3x market median is excluded from the peer set before the multiple is computed",
+  "outlier_threshold_pe": 38.115,
+  "outlier_threshold_note": "3 x market median 12.705 = 38.115 (DECISION-LOG.md قرار ٢٢). Applied 2/1/2027: 17 of 32 multiples changed.",
+  "self_exclusion": "the company itself is removed from its peer set (DECISION-LOG.md قرار ٢٣)"
  },
  "market_median": 12.705,
  "market_members": 158,
@@ -1847,5 +1851,7 @@
    "reason": "pe_out_of_range",
    "detail": "P/E = 207.66 خارج المدى (1, 100]"
   }
- ]
+ ],
+ "companies_total": 263,
+ "companies_total_note": "bulletin title states 263 rows; market_members 158 + excluded 105 = 263"
 }
