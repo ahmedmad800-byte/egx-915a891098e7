@@ -2405,11 +2405,11 @@
      "capex": 725.97,
      "fcf": 750.03,
      "ebit": 1536.552837,
-     "ebitda": null,
+     "ebitda": 1822.016224,
      "total_debt": 4144.0,
      "cash": 927.63,
      "net_debt": 3216.37,
-     "net_debt_ebitda": null
+     "net_debt_ebitda": 1.77
     },
     {
      "end": "2024-08-31",
@@ -2418,11 +2418,11 @@
      "capex": 905.39,
      "fcf": 345.61,
      "ebit": 1000.852876,
-     "ebitda": null,
+     "ebitda": 1275.664688,
      "total_debt": 3690.0,
      "cash": 910.26,
      "net_debt": 2779.74,
-     "net_debt_ebitda": null
+     "net_debt_ebitda": 2.18
     }
    ],
    "src": "https://stockanalysis.com/quote/egx/CIRA/financials/ + /balance-sheet/ + /cash-flow-statement/",
@@ -2430,32 +2430,33 @@
    "flags": [
     "source: stockanalysis.com (aggregated statements), not Mubasher; revenue, total assets and equity cross-checked against the app's own statement figures and match",
     "interest expense is not a separate line at this source, so interest cover is not computed",
-    "تصحيح 2/1/2027: خلية EBIT كانت 2,286.0 و1,556.0 والمطبوع 1,536.55 و1,000.85 مليون — اتصححت من القوائم المجمعة ص٥. وعلامة السنة كانت مزيّحة سنة (2026-08-31 و2025-08-31 ← 2025-08-31 و2024-08-31). EBITDA وصافي الدين/EBITDA اتحطوا null لأنهم كانوا مبنيين على الـEBIT الغلط ومش مقروءين من المطبوع."
+    "EBITDA ٢/١/٢٠٢٧: أرباح التشغيل + D&A — 1,822.016224 مليون (٢٠٢٤/٢٥) و1,275.664688 (٢٠٢٣/٢٤) · D&A 285,463,387 و274,811,812 من ص٨ (إهلاك ثابت 266,512,909 + حق انتفاع 18,950,478). تحقق مستقل: نشرة أرباح CIRA ١٧/١١/٢٠٢٥ قالت EBITDA معدّل 1,821.9 مليون — فرق 0.007٪."
    ],
    "quarterly": {
-    "fy_end_used": "2026-08-31",
-    "latest_q_end": "2026-08-31",
+    "fy_end_used": null,
+    "latest_q_end": null,
     "balance_aligned": true,
     "cf_aligned": true,
-    "revenue_ttm": 5796.0,
-    "ebit_ttm": 2286.0,
-    "net_income_ttm": 1123.0,
-    "ocf_ttm": 2174.0,
-    "capex_ttm": 430.35,
-    "fcf_ttm": 1743.65,
-    "ebitda_ttm": 2621.65,
-    "da_ttm": 335.65,
+    "revenue_ttm": null,
+    "ebit_ttm": null,
+    "net_income_ttm": null,
+    "ocf_ttm": null,
+    "capex_ttm": null,
+    "fcf_ttm": null,
+    "ebitda_ttm": null,
+    "da_ttm": null,
     "total_debt_latest": 4278.0,
     "cash_latest": 1373.0,
     "net_debt_latest": 2905.0,
-    "net_debt_ebitda_ttm": 1.11,
+    "net_debt_ebitda_ttm": null,
     "investing_cf_ttm": -737.27,
     "ocf_plus_investing_cf_ttm": 1436.73,
-    "ttm_valid": true,
+    "ttm_valid": false,
     "ytm_note": "",
     "ytd2026_valid": false,
     "fy2025_qsum_valid": false,
-    "fiscal_basis_note": "TTM is the published TTM column (period ending 2026-08-31), not a quarterly rebuild."
+    "fiscal_basis_note": "",
+    "ttm_note": "فترة الـTTM مش مؤكدة: العمود جاي من مجمِّع خارجي بتاريخ 2026-08-31، والأرقام مش مطابقة للسنة المنتهية 31/8/2025 المطبوعة (OCF 2,174 مقابل 1,476.43 · capex 430.35 مقابل 725.97 · EBIT 2,286 وهو نفسه الرقم الغلط اللي اتصحح). ومفيش قوائم منشورة عن 2025/26. فالبلوك موقوف لحد ما الفترة تتأكد من المطبوع"
    },
    "quarterly_note": "TTM from the published TTM column; no separate quarterly file used"
   },
