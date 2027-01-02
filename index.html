@@ -4010,7 +4010,23 @@ function ttmOf(tk){
  /* القدم = عدد الأعمدة المطبوعة الأحدث من نهاية النافذة، مش فرق شهور (قرار 9 ديسمبر 2026). */
  rec.gapQuarters=allps.filter(p=>p.period_end>rec.to).length;
  rec.stale=rec.gapQuarters>=1;
- rec.staleNote=rec.gapQuarters>=1?'آخر فترة كاملة متاحة — النافذة تنتهي '+rec.to+' وأحدث ربع في الملف '+latest:null;
+ /* قرار 2/1/2027: سبب القدم يتكتب بالبند الناقص، مش «الربع غير صالح» — الربع نفسه مطبوع وصالح،
+    والنقص في أرقامنا إحنا (عمود مش مقروء في الملف). */
+ const _dmy2=x=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(x||''));return m?(m[3]+'/'+m[2]+'/'+m[1]):String(x||'—')};
+ rec.excluded=allps.filter(p=>p.period_end>rec.to).map(p=>{
+   const f=[];let why='';
+   if(pBasis(tk,p.period_end))why='أساسه مش ربع (مطبوع على أساس تاني)';
+   else if(p.row_usable===false)f.push('الصف مش صالح في الكانوني');
+   else{const rv=v(p,'revenue'),ni=v(p,'net_income'),op=v(p,'operating_profit');
+     if(rv==null||!(rv>0))f.push('الإيراد');if(ni==null)f.push('صافي الربح');if(!_bk&&op==null)f.push('الربح التشغيلي');}
+   return {e:p.period_end,missing:f,why};
+ });
+ const _miss=rec.excluded.filter(x=>x.why||x.missing.length),_okNew=rec.excluded.filter(x=>!x.why&&!x.missing.length);
+ let _note='آخر فترة كاملة متاحة — النافذة تنتهي '+_dmy2(rec.to)+'.';
+ if(_miss.length)_note+=' مستبعد لنقص في أرقامنا: '+_miss.map(x=>_dmy2(x.e)+' ('+(x.why||('ناقص: '+x.missing.join(' · ')))+')').join(' · ')+'.';
+ if(_okNew.length)_note+=' وفيه '+(_okNew.length===1?'ربع واحد صالح':(_okNew.length===2?'ربعين صالحين':(_okNew.length<=10?_okNew.length+' أرباع صالحة':_okNew.length+' ربع صالح')))+' بعد آخر كسر ('+_dmy2(_okNew[0].e)+' ← '+_dmy2(_okNew[_okNew.length-1].e)+') — مش كفاية لـ12 شهر لأن الحساب محتاج 4 أرباع متجاورة.';
+ _note+=' الربع نفسه مطبوع وصالح؛ النقص في أرقامنا إحنا، مش في إفصاح الشركة.';
+ rec.staleNote=rec.gapQuarters>=1?_note:null;
  return (_TTMC[tk]=rec)}
 function qRead(tk){
  if(DATA_INCONSISTENT[tk])return {na:true,why:DATA_INCONSISTENT[tk]};

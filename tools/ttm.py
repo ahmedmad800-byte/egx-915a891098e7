@@ -151,7 +151,40 @@ for t, o in Q.items():
     gap_quarters = sum(1 for e in ends if e > rec['ttm_to'])
     rec['stale_quarters'] = gap_quarters
     rec['stale'] = gap_quarters >= 1
-    rec['stale_note'] = 'آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص' if gap_quarters >= 1 else None
+    # قرار 2/1/2027: سبب القدم يتكتب بالبند الناقص مش «الربع غير صالح».
+    # الربع نفسه مطبوع وصالح؛ اللي ناقص هو عمود في أرقامنا (مش في إفصاح الشركة).
+    _newer = [p for p in allps if p['period_end'] > rec['ttm_to']]
+    _miss, _okn = [], []
+    for p in _newer:
+        _f = []
+        if non_quarter(t, p):
+            _miss.append((p['period_end'], 'أساسه مش ربع (مطبوع على أساس تاني)'))
+            continue
+        if p.get('row_usable') is False:
+            _miss.append((p['period_end'], 'الصف مش صالح في الكانوني'))
+            continue
+        if qval(p, 'revenue') is None or (qval(p, 'revenue') or 0) <= 0:
+            _f.append('الإيراد')
+        if qval(p, 'net_income') is None:
+            _f.append('صافي الربح')
+        if t not in BANKS and qval(p, 'operating_profit') is None:
+            _f.append('الربح التشغيلي')
+        if _f:
+            _miss.append((p['period_end'], 'ناقص: ' + ' · '.join(_f)))
+        else:
+            _okn.append(p['period_end'])
+    _ar = lambda n: ('ربع واحد صالح' if n == 1 else ('ربعين صالحين' if n == 2 else (str(n) + ' أرباع صالحة' if n <= 10 else str(n) + ' ربع صالح')))
+    if gap_quarters >= 1:
+        _note = 'آخر فترة كاملة متاحة — النافذة تنتهي ' + rec['ttm_to'] + '.'
+        if _miss:
+            _note += ' مستبعد لنقص في أرقامنا: ' + ' · '.join(e + ' (' + w + ')' for e, w in _miss) + '.'
+        if _okn:
+            _note += (' وفيه ' + _ar(len(_okn)) + ' بعد آخر كسر (' + _okn[0] + ' ← ' + _okn[-1] +
+                      ') — مش كفاية لـ12 شهر لأن الحساب محتاج 4 أرباع متجاورة.')
+        _note += ' الربع نفسه مطبوع وصالح؛ النقص في أرقامنا إحنا، مش في إفصاح الشركة.'
+        rec['stale_note'] = _note
+    else:
+        rec['stale_note'] = None
     counts['stale' if rec['stale'] else 'ok_current'] += 1
     out['tickers'][t] = rec
 # ===== نافذة النصّين المطبوعين: نوع نافذة مختلف، ومينفعش يختلط مع نوافذ الأرباع =====

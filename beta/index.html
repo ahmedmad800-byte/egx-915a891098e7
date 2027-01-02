@@ -3451,7 +3451,7 @@ function ttmOf(tk){
  /* القدم = عدد الأعمدة المطبوعة الأحدث من نهاية النافذة، مش فرق شهور (قرار 9 ديسمبر 2026). */
  rec.gapQuarters=allps.filter(p=>p.period_end>rec.to).length;
  rec.stale=rec.gapQuarters>=1;
- rec.staleNote=rec.gapQuarters>=1?'آخر فترة كاملة متاحة — أحدث ربع غير صالح أو ناقص':null;
+ rec.staleNote=rec.gapQuarters>=1?('آخر فترة كاملة متاحة — النافذة تنتهي '+rec.to+' وفيه '+rec.gapQuarters+' عمود أحدث في الملف؛ الربع الأحدث مطبوع وصالح، والنقص في أرقامنا إحنا'):null;
  return (_TTMC[tk]=rec)}
 function qRead(tk){
  if(DATA_INCONSISTENT[tk])return {na:true,why:DATA_INCONSISTENT[tk]};
