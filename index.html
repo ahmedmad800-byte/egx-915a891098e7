@@ -947,12 +947,12 @@ html[data-theme=dark] .fin2{--canvas:#101419;--card:#181E25;--elevated:#222A34;-
 .metric-head{display:flex;align-items:flex-start;gap:8px}
 .metric-head .mt{flex:1;min-width:0}
 .metric-head .st{flex-shrink:0;align-self:flex-start;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
-.p-row{display:grid;grid-template-columns:86px minmax(0,1fr) 128px;align-items:center;gap:8px;margin-top:8px}
+.p-row{display:grid;grid-template-columns:86px minmax(0,1fr) 214px;align-items:center;gap:8px;margin-top:8px}
 .fin2-effbox{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:12px;font-weight:700}
 .p-row .pl{white-space:nowrap;font-size:12px;color:var(--ts)}
-.p-row .pv{display:grid;grid-template-columns:76px 52px;gap:6px;align-items:center;white-space:nowrap;font-size:12px;min-width:0}
+.p-row .pv{display:grid;grid-template-columns:76px 138px;gap:6px;align-items:center;white-space:nowrap;font-size:12px;min-width:0}
 .p-row .pvv{text-align:left;white-space:nowrap;overflow:hidden}
-.p-row .pvp{text-align:left;white-space:nowrap}
+.p-row .pvp{text-align:left;white-space:nowrap;font-size:11px}
 /* قرار 2/1/2027: وسم الفرق الكلامي (تحول لموجب/لسالب/مقارنة غير ممكنة) أطول من ٥٢px —
    في الصفوف الكلامية الوسم بينزل سطر تحت الرقم بعرض العمود ١٢٨px، والبار بيفضل بنفس العرض في كل الصفوف. */
 .p-row.pw .pv{grid-template-columns:1fr;gap:0;row-gap:1px}
@@ -1705,7 +1705,7 @@ function roce3Block(tk){
   const _dir=(isN(y.v)&&_pv!=null)?((y.v>_pv)?1:(y.v<_pv?-1:0)):null;
   const _col=!isN(y.v)?'var(--track)':(_dir==null?'var(--warn)':(_dir>0?'var(--pos)':(_dir<0?'var(--neg)':'var(--warn)')));
   const _w=isN(y.v)?Math.max(3,Math.abs(y.v)/mx*100):0;
-  const _chTxt=chBadge(y.v,_pv);
+  const _chTxt=chBadge(y.v,_pv,' نقطة');
   const _pw=(isN(y.v)&&_pv!=null&&isN(_pv)&&!(_pv>0&&y.v>=0))?' pw':'';
   s+='<div class="p-row'+_pw+'"><span class="pl">'+L(_lab(y))+'</span><div class="p-bar"><i style="width:'+_w.toFixed(1)+'%;background:'+_col+'"></i></div><span class="pv"><span class="pvv num">'+L(isN(y.v)?fmt(y.v,2)+'%':'—')+'</span><span class="pvp">'+_chTxt+'</span></span></div>';
   /* قرار 2/1/2027 (قاعدة أحمد): مفيش سطر سبب على وش الكارت — السبب كله في (i). */
@@ -1736,13 +1736,17 @@ const SURPLUS_AT='2027-01-02';
    بدالها كلمة، واللون من الاتجاه (الأحدث مقابل الأقدم) مش من النسبة. */
 /* وسم بطاقة — نفس شكل شارات التبويب (st). */
 function stChip(t,c){return '<span class="st" style="background:var(--'+c+'-soft);color:var(--'+c+')">'+L(t)+'</span>'}
-function chBadge(cur,prev){
- /* نفس صيغة التبويب المالي الأصلية بالحرف (main e54e08e سطر 8408): (الجديد − القديم) ÷ |القديم| × 100.
-    مفيش كلمات ولا تقريب ولا وحدة — التبويب هو المرجع. */
+function chBadge(cur,prev,u){
+ /* النسبة = نفس صيغة التبويب المالي الأصلية: (الجديد − القديم) ÷ |القديم| × 100.
+    قرار أحمد 2/1/2027 16:43: الشكل زي plHTML (سطر 3184) — المبلغ + الوحدة ثم النسبة بين قوسين،
+    إشارة +/−، بلا سهم، واللون واحد على العنصر كله. والاتنين من نفس القيم غير المقربة. */
  if(!isN(cur)||!isN(prev)||prev===0)return '<span class="mut">-</span>';
  const ch=(cur-prev)/Math.abs(prev)*100;
  const col=Math.abs(ch)<2?'var(--warn)':(ch>0?'var(--pos)':'var(--neg)');
- return '<span style="color:'+col+'">'+(ch>=0?'▲':'▼')+' <span class="num">'+fmt(Math.abs(ch),1)+'%</span></span>';
+ const d=cur-prev,ds=d<0?'\u2212':'+';
+ const amt='<bdi dir="ltr" style="unicode-bidi:isolate">'+ds+fmt(Math.abs(d),2)+'</bdi>'+(u?L(u):'');
+ const pct='<bdi dir="ltr" style="unicode-bidi:isolate">('+(ch<0?'\u2212':'+')+fmt(Math.abs(ch),1)+'%)</bdi>';
+ return '<span style="color:'+col+'">'+amt+' '+pct+'</span>';
 }
 function finBarRows(rows,opt){
  opt=opt||{};
@@ -1754,7 +1758,7 @@ function finBarRows(rows,opt){
   const dir=(isN(r.v)&&prev!=null&&isN(prev))?((r.v>prev)?1:(r.v<prev?-1:0)):null;
   const col=!isN(r.v)?'var(--track)':(dir==null?'var(--warn)':(dir>0?'var(--pos)':(dir<0?'var(--neg)':'var(--warn)')));
   const w=isN(r.v)?Math.max(3,(mx>0?Math.abs(r.v)/mx*100:0)):0;
-  const chTxt=chBadge(r.v,prev);
+  const chTxt=chBadge(r.v,prev,opt.u);
   const _pw=(isN(r.v)&&prev!=null&&isN(prev)&&!(prev>0&&r.v>=0))?' pw':'';
   const valTxt=isN(r.v)?(opt.fmt?opt.fmt(r.v):fmt(r.v,2)):'—';
   return '<div class="p-row'+_pw+'"><span class="pl">'+L(r.lab)+'</span><div class="p-bar"><i style="width:'+w.toFixed(1)+'%;background:'+col+'"></i></div><span class="pv"><span class="pvv num">'+L(valTxt)+'</span><span class="pvp">'+chTxt+'</span></span></div>';
